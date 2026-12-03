@@ -4922,7 +4922,7 @@ pub fn SVGElement::remove_child(self : SVGElement, child : @Dom.Node) -> @Dom.No
 }
 
 ///|
-extern "js" fn svg_svgelement_add_event_listener(svgelement_self : SVGElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgelement_add_event_listener(svgelement_self : SVGElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (svgelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4935,7 +4935,7 @@ extern "js" fn svg_svgelement_add_event_listener(svgelement_self : SVGElement, t
 ///|
 /// Calls `SVGElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGElement/addEventListener
-pub fn SVGElement::add_event_listener(self : SVGElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SVGElement::add_event_listener(self : SVGElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4943,7 +4943,7 @@ pub fn SVGElement::add_event_listener(self : SVGElement, type_ : String, callbac
 }
 
 ///|
-extern "js" fn svg_svgelement_remove_event_listener(svgelement_self : SVGElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgelement_remove_event_listener(svgelement_self : SVGElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (svgelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4953,7 +4953,7 @@ extern "js" fn svg_svgelement_remove_event_listener(svgelement_self : SVGElement
 ///|
 /// Calls `SVGElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGElement/removeEventListener
-pub fn SVGElement::remove_event_listener(self : SVGElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SVGElement::remove_event_listener(self : SVGElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -9351,7 +9351,7 @@ pub fn SVGGElement::remove_child(self : SVGGElement, child : @Dom.Node) -> @Dom.
 }
 
 ///|
-extern "js" fn svg_svggelement_add_event_listener(svggelement_self : SVGGElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svggelement_add_event_listener(svggelement_self : SVGGElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (svggelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -9364,7 +9364,7 @@ extern "js" fn svg_svggelement_add_event_listener(svggelement_self : SVGGElement
 ///|
 /// Calls `SVGGElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGGElement/addEventListener
-pub fn SVGGElement::add_event_listener(self : SVGGElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SVGGElement::add_event_listener(self : SVGGElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svggelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -9372,7 +9372,7 @@ pub fn SVGGElement::add_event_listener(self : SVGGElement, type_ : String, callb
 }
 
 ///|
-extern "js" fn svg_svggelement_remove_event_listener(svggelement_self : SVGGElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svggelement_remove_event_listener(svggelement_self : SVGGElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (svggelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -9382,7 +9382,7 @@ extern "js" fn svg_svggelement_remove_event_listener(svggelement_self : SVGGElem
 ///|
 /// Calls `SVGGElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGGElement/removeEventListener
-pub fn SVGGElement::remove_event_listener(self : SVGGElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SVGGElement::remove_event_listener(self : SVGGElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svggelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -14343,7 +14343,7 @@ pub fn SVGSVGElement::remove_child(self : SVGSVGElement, child : @Dom.Node) -> @
 }
 
 ///|
-extern "js" fn svg_svgsvgelement_add_event_listener(svgsvgelement_self : SVGSVGElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgsvgelement_add_event_listener(svgsvgelement_self : SVGSVGElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (svgsvgelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -14356,7 +14356,7 @@ extern "js" fn svg_svgsvgelement_add_event_listener(svgsvgelement_self : SVGSVGE
 ///|
 /// Calls `SVGSVGElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGSVGElement/addEventListener
-pub fn SVGSVGElement::add_event_listener(self : SVGSVGElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SVGSVGElement::add_event_listener(self : SVGSVGElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgsvgelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -14364,7 +14364,7 @@ pub fn SVGSVGElement::add_event_listener(self : SVGSVGElement, type_ : String, c
 }
 
 ///|
-extern "js" fn svg_svgsvgelement_remove_event_listener(svgsvgelement_self : SVGSVGElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgsvgelement_remove_event_listener(svgsvgelement_self : SVGSVGElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (svgsvgelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -14374,7 +14374,7 @@ extern "js" fn svg_svgsvgelement_remove_event_listener(svgsvgelement_self : SVGS
 ///|
 /// Calls `SVGSVGElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGSVGElement/removeEventListener
-pub fn SVGSVGElement::remove_event_listener(self : SVGSVGElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SVGSVGElement::remove_event_listener(self : SVGSVGElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgsvgelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -18856,7 +18856,7 @@ pub fn SVGPathElement::remove_child(self : SVGPathElement, child : @Dom.Node) ->
 }
 
 ///|
-extern "js" fn svg_svgpathelement_add_event_listener(svgpathelement_self : SVGPathElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgpathelement_add_event_listener(svgpathelement_self : SVGPathElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (svgpathelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -18869,7 +18869,7 @@ extern "js" fn svg_svgpathelement_add_event_listener(svgpathelement_self : SVGPa
 ///|
 /// Calls `SVGPathElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGPathElement/addEventListener
-pub fn SVGPathElement::add_event_listener(self : SVGPathElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SVGPathElement::add_event_listener(self : SVGPathElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgpathelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -18877,7 +18877,7 @@ pub fn SVGPathElement::add_event_listener(self : SVGPathElement, type_ : String,
 }
 
 ///|
-extern "js" fn svg_svgpathelement_remove_event_listener(svgpathelement_self : SVGPathElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgpathelement_remove_event_listener(svgpathelement_self : SVGPathElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (svgpathelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -18887,7 +18887,7 @@ extern "js" fn svg_svgpathelement_remove_event_listener(svgpathelement_self : SV
 ///|
 /// Calls `SVGPathElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGPathElement/removeEventListener
-pub fn SVGPathElement::remove_event_listener(self : SVGPathElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SVGPathElement::remove_event_listener(self : SVGPathElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgpathelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -23432,7 +23432,7 @@ pub fn SVGRectElement::remove_child(self : SVGRectElement, child : @Dom.Node) ->
 }
 
 ///|
-extern "js" fn svg_svgrectelement_add_event_listener(svgrectelement_self : SVGRectElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgrectelement_add_event_listener(svgrectelement_self : SVGRectElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (svgrectelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -23445,7 +23445,7 @@ extern "js" fn svg_svgrectelement_add_event_listener(svgrectelement_self : SVGRe
 ///|
 /// Calls `SVGRectElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGRectElement/addEventListener
-pub fn SVGRectElement::add_event_listener(self : SVGRectElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SVGRectElement::add_event_listener(self : SVGRectElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgrectelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -23453,7 +23453,7 @@ pub fn SVGRectElement::add_event_listener(self : SVGRectElement, type_ : String,
 }
 
 ///|
-extern "js" fn svg_svgrectelement_remove_event_listener(svgrectelement_self : SVGRectElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgrectelement_remove_event_listener(svgrectelement_self : SVGRectElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (svgrectelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -23463,7 +23463,7 @@ extern "js" fn svg_svgrectelement_remove_event_listener(svgrectelement_self : SV
 ///|
 /// Calls `SVGRectElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGRectElement/removeEventListener
-pub fn SVGRectElement::remove_event_listener(self : SVGRectElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SVGRectElement::remove_event_listener(self : SVGRectElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgrectelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -28031,7 +28031,7 @@ pub fn SVGCircleElement::remove_child(self : SVGCircleElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn svg_svgcircleelement_add_event_listener(svgcircleelement_self : SVGCircleElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgcircleelement_add_event_listener(svgcircleelement_self : SVGCircleElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (svgcircleelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -28044,7 +28044,7 @@ extern "js" fn svg_svgcircleelement_add_event_listener(svgcircleelement_self : S
 ///|
 /// Calls `SVGCircleElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGCircleElement/addEventListener
-pub fn SVGCircleElement::add_event_listener(self : SVGCircleElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SVGCircleElement::add_event_listener(self : SVGCircleElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgcircleelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -28052,7 +28052,7 @@ pub fn SVGCircleElement::add_event_listener(self : SVGCircleElement, type_ : Str
 }
 
 ///|
-extern "js" fn svg_svgcircleelement_remove_event_listener(svgcircleelement_self : SVGCircleElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svgcircleelement_remove_event_listener(svgcircleelement_self : SVGCircleElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (svgcircleelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -28062,7 +28062,7 @@ extern "js" fn svg_svgcircleelement_remove_event_listener(svgcircleelement_self 
 ///|
 /// Calls `SVGCircleElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGCircleElement/removeEventListener
-pub fn SVGCircleElement::remove_event_listener(self : SVGCircleElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SVGCircleElement::remove_event_listener(self : SVGCircleElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svgcircleelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -32719,7 +32719,7 @@ pub fn SVGGeometryElement::remove_child(self : SVGGeometryElement, child : @Dom.
 }
 
 ///|
-extern "js" fn svg_svggeometryelement_add_event_listener(svggeometryelement_self : SVGGeometryElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svggeometryelement_add_event_listener(svggeometryelement_self : SVGGeometryElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (svggeometryelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -32732,7 +32732,7 @@ extern "js" fn svg_svggeometryelement_add_event_listener(svggeometryelement_self
 ///|
 /// Calls `SVGGeometryElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGGeometryElement/addEventListener
-pub fn SVGGeometryElement::add_event_listener(self : SVGGeometryElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SVGGeometryElement::add_event_listener(self : SVGGeometryElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svggeometryelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -32740,7 +32740,7 @@ pub fn SVGGeometryElement::add_event_listener(self : SVGGeometryElement, type_ :
 }
 
 ///|
-extern "js" fn svg_svggeometryelement_remove_event_listener(svggeometryelement_self : SVGGeometryElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svggeometryelement_remove_event_listener(svggeometryelement_self : SVGGeometryElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (svggeometryelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -32750,7 +32750,7 @@ extern "js" fn svg_svggeometryelement_remove_event_listener(svggeometryelement_s
 ///|
 /// Calls `SVGGeometryElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGGeometryElement/removeEventListener
-pub fn SVGGeometryElement::remove_event_listener(self : SVGGeometryElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SVGGeometryElement::remove_event_listener(self : SVGGeometryElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svggeometryelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -37139,7 +37139,7 @@ pub fn SVGGraphicsElement::remove_child(self : SVGGraphicsElement, child : @Dom.
 }
 
 ///|
-extern "js" fn svg_svggraphicselement_add_event_listener(svggraphicselement_self : SVGGraphicsElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svggraphicselement_add_event_listener(svggraphicselement_self : SVGGraphicsElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (svggraphicselement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -37152,7 +37152,7 @@ extern "js" fn svg_svggraphicselement_add_event_listener(svggraphicselement_self
 ///|
 /// Calls `SVGGraphicsElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGGraphicsElement/addEventListener
-pub fn SVGGraphicsElement::add_event_listener(self : SVGGraphicsElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SVGGraphicsElement::add_event_listener(self : SVGGraphicsElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svggraphicselement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -37160,7 +37160,7 @@ pub fn SVGGraphicsElement::add_event_listener(self : SVGGraphicsElement, type_ :
 }
 
 ///|
-extern "js" fn svg_svggraphicselement_remove_event_listener(svggraphicselement_self : SVGGraphicsElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn svg_svggraphicselement_remove_event_listener(svggraphicselement_self : SVGGraphicsElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (svggraphicselement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -37170,7 +37170,7 @@ extern "js" fn svg_svggraphicselement_remove_event_listener(svggraphicselement_s
 ///|
 /// Calls `SVGGraphicsElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SVGGraphicsElement/removeEventListener
-pub fn SVGGraphicsElement::remove_event_listener(self : SVGGraphicsElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SVGGraphicsElement::remove_event_listener(self : SVGGraphicsElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     svg_svggraphicselement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

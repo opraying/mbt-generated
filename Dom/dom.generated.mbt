@@ -1494,7 +1494,7 @@ pub fn Attr::remove_child(self : Attr, child : Node) -> Node raise @JsRuntime.Js
 }
 
 ///|
-extern "js" fn dom_attr_add_event_listener(attr_self : Attr, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_attr_add_event_listener(attr_self : Attr, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (attr_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1507,7 +1507,7 @@ extern "js" fn dom_attr_add_event_listener(attr_self : Attr, type_ : String, cal
 ///|
 /// Calls `Attr.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/addEventListener
-pub fn Attr::add_event_listener(self : Attr, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Attr::add_event_listener(self : Attr, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_attr_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1515,7 +1515,7 @@ pub fn Attr::add_event_listener(self : Attr, type_ : String, callback : @JsRunti
 }
 
 ///|
-extern "js" fn dom_attr_remove_event_listener(attr_self : Attr, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_attr_remove_event_listener(attr_self : Attr, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (attr_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1525,7 +1525,7 @@ extern "js" fn dom_attr_remove_event_listener(attr_self : Attr, type_ : String, 
 ///|
 /// Calls `Attr.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Attr/removeEventListener
-pub fn Attr::remove_event_listener(self : Attr, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Attr::remove_event_listener(self : Attr, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_attr_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -2165,7 +2165,7 @@ pub fn Node::remove_child(self : Node, child : Node) -> Node raise @JsRuntime.Js
 }
 
 ///|
-extern "js" fn dom_node_add_event_listener(node_self : Node, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_node_add_event_listener(node_self : Node, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (node_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2178,7 +2178,7 @@ extern "js" fn dom_node_add_event_listener(node_self : Node, type_ : String, cal
 ///|
 /// Calls `Node.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/addEventListener
-pub fn Node::add_event_listener(self : Node, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Node::add_event_listener(self : Node, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_node_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -2186,7 +2186,7 @@ pub fn Node::add_event_listener(self : Node, type_ : String, callback : @JsRunti
 }
 
 ///|
-extern "js" fn dom_node_remove_event_listener(node_self : Node, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_node_remove_event_listener(node_self : Node, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (node_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2196,7 +2196,7 @@ extern "js" fn dom_node_remove_event_listener(node_self : Node, type_ : String, 
 ///|
 /// Calls `Node.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Node/removeEventListener
-pub fn Node::remove_event_listener(self : Node, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Node::remove_event_listener(self : Node, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_node_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -3111,7 +3111,7 @@ pub fn Text::remove_child(self : Text, child : Node) -> Node raise @JsRuntime.Js
 }
 
 ///|
-extern "js" fn dom_text_add_event_listener(text_self : Text, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_add_event_listener(text_self : Text, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (text_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3124,7 +3124,7 @@ extern "js" fn dom_text_add_event_listener(text_self : Text, type_ : String, cal
 ///|
 /// Calls `Text.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/addEventListener
-pub fn Text::add_event_listener(self : Text, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Text::add_event_listener(self : Text, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_text_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -3132,7 +3132,7 @@ pub fn Text::add_event_listener(self : Text, type_ : String, callback : @JsRunti
 }
 
 ///|
-extern "js" fn dom_text_remove_event_listener(text_self : Text, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_text_remove_event_listener(text_self : Text, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (text_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3142,7 +3142,7 @@ extern "js" fn dom_text_remove_event_listener(text_self : Text, type_ : String, 
 ///|
 /// Calls `Text.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Text/removeEventListener
-pub fn Text::remove_event_listener(self : Text, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Text::remove_event_listener(self : Text, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_text_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -4432,7 +4432,7 @@ pub fn Comment::remove_child(self : Comment, child : Node) -> Node raise @JsRunt
 }
 
 ///|
-extern "js" fn dom_comment_add_event_listener(comment_self : Comment, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_add_event_listener(comment_self : Comment, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (comment_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4445,7 +4445,7 @@ extern "js" fn dom_comment_add_event_listener(comment_self : Comment, type_ : St
 ///|
 /// Calls `Comment.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/addEventListener
-pub fn Comment::add_event_listener(self : Comment, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Comment::add_event_listener(self : Comment, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_comment_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4453,7 +4453,7 @@ pub fn Comment::add_event_listener(self : Comment, type_ : String, callback : @J
 }
 
 ///|
-extern "js" fn dom_comment_remove_event_listener(comment_self : Comment, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_comment_remove_event_listener(comment_self : Comment, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (comment_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4463,7 +4463,7 @@ extern "js" fn dom_comment_remove_event_listener(comment_self : Comment, type_ :
 ///|
 /// Calls `Comment.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Comment/removeEventListener
-pub fn Comment::remove_event_listener(self : Comment, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Comment::remove_event_listener(self : Comment, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_comment_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -7585,7 +7585,7 @@ pub fn Element::remove_child(self : Element, child : Node) -> Node raise @JsRunt
 }
 
 ///|
-extern "js" fn dom_element_add_event_listener(element_self : Element, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_add_event_listener(element_self : Element, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (element_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7598,7 +7598,7 @@ extern "js" fn dom_element_add_event_listener(element_self : Element, type_ : St
 ///|
 /// Calls `Element.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/addEventListener
-pub fn Element::add_event_listener(self : Element, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Element::add_event_listener(self : Element, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_element_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -7606,7 +7606,7 @@ pub fn Element::add_event_listener(self : Element, type_ : String, callback : @J
 }
 
 ///|
-extern "js" fn dom_element_remove_event_listener(element_self : Element, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_element_remove_event_listener(element_self : Element, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (element_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7616,7 +7616,7 @@ extern "js" fn dom_element_remove_event_listener(element_self : Element, type_ :
 ///|
 /// Calls `Element.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Element/removeEventListener
-pub fn Element::remove_event_listener(self : Element, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Element::remove_event_listener(self : Element, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_element_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -10561,7 +10561,7 @@ pub fn Document::remove_child(self : Document, child : Node) -> Node raise @JsRu
 }
 
 ///|
-extern "js" fn dom_document_add_event_listener(document_self : Document, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_add_event_listener(document_self : Document, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (document_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -10574,7 +10574,7 @@ extern "js" fn dom_document_add_event_listener(document_self : Document, type_ :
 ///|
 /// Calls `Document.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/addEventListener
-pub fn Document::add_event_listener(self : Document, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Document::add_event_listener(self : Document, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_document_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -10582,7 +10582,7 @@ pub fn Document::add_event_listener(self : Document, type_ : String, callback : 
 }
 
 ///|
-extern "js" fn dom_document_remove_event_listener(document_self : Document, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_document_remove_event_listener(document_self : Document, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (document_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -10592,7 +10592,7 @@ extern "js" fn dom_document_remove_event_listener(document_self : Document, type
 ///|
 /// Calls `Document.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Document/removeEventListener
-pub fn Document::remove_event_listener(self : Document, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Document::remove_event_listener(self : Document, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_document_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -12409,7 +12409,7 @@ pub fn ShadowRoot::remove_child(self : ShadowRoot, child : Node) -> Node raise @
 }
 
 ///|
-extern "js" fn dom_shadowroot_add_event_listener(shadowroot_self : ShadowRoot, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_add_event_listener(shadowroot_self : ShadowRoot, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (shadowroot_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -12422,7 +12422,7 @@ extern "js" fn dom_shadowroot_add_event_listener(shadowroot_self : ShadowRoot, t
 ///|
 /// Calls `ShadowRoot.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/addEventListener
-pub fn ShadowRoot::add_event_listener(self : ShadowRoot, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn ShadowRoot::add_event_listener(self : ShadowRoot, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_shadowroot_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -12430,7 +12430,7 @@ pub fn ShadowRoot::add_event_listener(self : ShadowRoot, type_ : String, callbac
 }
 
 ///|
-extern "js" fn dom_shadowroot_remove_event_listener(shadowroot_self : ShadowRoot, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_shadowroot_remove_event_listener(shadowroot_self : ShadowRoot, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (shadowroot_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -12440,7 +12440,7 @@ extern "js" fn dom_shadowroot_remove_event_listener(shadowroot_self : ShadowRoot
 ///|
 /// Calls `ShadowRoot.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot/removeEventListener
-pub fn ShadowRoot::remove_event_listener(self : ShadowRoot, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn ShadowRoot::remove_event_listener(self : ShadowRoot, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_shadowroot_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -13417,7 +13417,7 @@ pub fn DocumentType::remove_child(self : DocumentType, child : Node) -> Node rai
 }
 
 ///|
-extern "js" fn dom_documenttype_add_event_listener(documenttype_self : DocumentType, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_documenttype_add_event_listener(documenttype_self : DocumentType, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (documenttype_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -13430,7 +13430,7 @@ extern "js" fn dom_documenttype_add_event_listener(documenttype_self : DocumentT
 ///|
 /// Calls `DocumentType.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/addEventListener
-pub fn DocumentType::add_event_listener(self : DocumentType, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn DocumentType::add_event_listener(self : DocumentType, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_documenttype_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -13438,7 +13438,7 @@ pub fn DocumentType::add_event_listener(self : DocumentType, type_ : String, cal
 }
 
 ///|
-extern "js" fn dom_documenttype_remove_event_listener(documenttype_self : DocumentType, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_documenttype_remove_event_listener(documenttype_self : DocumentType, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (documenttype_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -13448,7 +13448,7 @@ extern "js" fn dom_documenttype_remove_event_listener(documenttype_self : Docume
 ///|
 /// Calls `DocumentType.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentType/removeEventListener
-pub fn DocumentType::remove_event_listener(self : DocumentType, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn DocumentType::remove_event_listener(self : DocumentType, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_documenttype_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -14546,7 +14546,7 @@ pub fn CharacterData::remove_child(self : CharacterData, child : Node) -> Node r
 }
 
 ///|
-extern "js" fn dom_characterdata_add_event_listener(characterdata_self : CharacterData, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_add_event_listener(characterdata_self : CharacterData, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (characterdata_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -14559,7 +14559,7 @@ extern "js" fn dom_characterdata_add_event_listener(characterdata_self : Charact
 ///|
 /// Calls `CharacterData.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/addEventListener
-pub fn CharacterData::add_event_listener(self : CharacterData, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn CharacterData::add_event_listener(self : CharacterData, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_characterdata_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -14567,7 +14567,7 @@ pub fn CharacterData::add_event_listener(self : CharacterData, type_ : String, c
 }
 
 ///|
-extern "js" fn dom_characterdata_remove_event_listener(characterdata_self : CharacterData, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_characterdata_remove_event_listener(characterdata_self : CharacterData, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (characterdata_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -14577,7 +14577,7 @@ extern "js" fn dom_characterdata_remove_event_listener(characterdata_self : Char
 ///|
 /// Calls `CharacterData.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/CharacterData/removeEventListener
-pub fn CharacterData::remove_event_listener(self : CharacterData, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn CharacterData::remove_event_listener(self : CharacterData, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_characterdata_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -15423,7 +15423,7 @@ pub fn DocumentFragment::remove_child(self : DocumentFragment, child : Node) -> 
 }
 
 ///|
-extern "js" fn dom_documentfragment_add_event_listener(documentfragment_self : DocumentFragment, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_documentfragment_add_event_listener(documentfragment_self : DocumentFragment, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (documentfragment_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -15436,7 +15436,7 @@ extern "js" fn dom_documentfragment_add_event_listener(documentfragment_self : D
 ///|
 /// Calls `DocumentFragment.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/addEventListener
-pub fn DocumentFragment::add_event_listener(self : DocumentFragment, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn DocumentFragment::add_event_listener(self : DocumentFragment, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_documentfragment_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -15444,7 +15444,7 @@ pub fn DocumentFragment::add_event_listener(self : DocumentFragment, type_ : Str
 }
 
 ///|
-extern "js" fn dom_documentfragment_remove_event_listener(documentfragment_self : DocumentFragment, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_documentfragment_remove_event_listener(documentfragment_self : DocumentFragment, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (documentfragment_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -15454,7 +15454,7 @@ extern "js" fn dom_documentfragment_remove_event_listener(documentfragment_self 
 ///|
 /// Calls `DocumentFragment.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment/removeEventListener
-pub fn DocumentFragment::remove_event_listener(self : DocumentFragment, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn DocumentFragment::remove_event_listener(self : DocumentFragment, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_documentfragment_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -16463,7 +16463,7 @@ pub fn ProcessingInstruction::remove_child(self : ProcessingInstruction, child :
 }
 
 ///|
-extern "js" fn dom_processinginstruction_add_event_listener(processinginstruction_self : ProcessingInstruction, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_add_event_listener(processinginstruction_self : ProcessingInstruction, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (processinginstruction_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -16476,7 +16476,7 @@ extern "js" fn dom_processinginstruction_add_event_listener(processinginstructio
 ///|
 /// Calls `ProcessingInstruction.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/addEventListener
-pub fn ProcessingInstruction::add_event_listener(self : ProcessingInstruction, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn ProcessingInstruction::add_event_listener(self : ProcessingInstruction, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_processinginstruction_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -16484,7 +16484,7 @@ pub fn ProcessingInstruction::add_event_listener(self : ProcessingInstruction, t
 }
 
 ///|
-extern "js" fn dom_processinginstruction_remove_event_listener(processinginstruction_self : ProcessingInstruction, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn dom_processinginstruction_remove_event_listener(processinginstruction_self : ProcessingInstruction, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (processinginstruction_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -16494,7 +16494,7 @@ extern "js" fn dom_processinginstruction_remove_event_listener(processinginstruc
 ///|
 /// Calls `ProcessingInstruction.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ProcessingInstruction/removeEventListener
-pub fn ProcessingInstruction::remove_event_listener(self : ProcessingInstruction, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn ProcessingInstruction::remove_event_listener(self : ProcessingInstruction, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     dom_processinginstruction_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

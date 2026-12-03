@@ -1265,7 +1265,7 @@ pub fn FontFaceSet::status(self : FontFaceSet) -> FontFaceSetLoadStatus {
 }
 
 ///|
-extern "js" fn css_fontfaceset_add_event_listener(fontfaceset_self : FontFaceSet, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn css_fontfaceset_add_event_listener(fontfaceset_self : FontFaceSet, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (fontfaceset_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1278,7 +1278,7 @@ extern "js" fn css_fontfaceset_add_event_listener(fontfaceset_self : FontFaceSet
 ///|
 /// Calls `FontFaceSet.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/addEventListener
-pub fn FontFaceSet::add_event_listener(self : FontFaceSet, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn FontFaceSet::add_event_listener(self : FontFaceSet, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     css_fontfaceset_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1286,7 +1286,7 @@ pub fn FontFaceSet::add_event_listener(self : FontFaceSet, type_ : String, callb
 }
 
 ///|
-extern "js" fn css_fontfaceset_remove_event_listener(fontfaceset_self : FontFaceSet, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn css_fontfaceset_remove_event_listener(fontfaceset_self : FontFaceSet, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (fontfaceset_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1296,7 +1296,7 @@ extern "js" fn css_fontfaceset_remove_event_listener(fontfaceset_self : FontFace
 ///|
 /// Calls `FontFaceSet.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FontFaceSet/removeEventListener
-pub fn FontFaceSet::remove_event_listener(self : FontFaceSet, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn FontFaceSet::remove_event_listener(self : FontFaceSet, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     css_fontfaceset_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -1773,13 +1773,13 @@ pub fn MediaQueryList::matches(self : MediaQueryList) -> Bool {
 }
 
 ///|
-extern "js" fn css_mediaquerylist_add_listener(mediaquerylist_self : MediaQueryList, callback : @JsRuntime.Any) -> Unit =
+extern "js" fn css_mediaquerylist_add_listener(mediaquerylist_self : MediaQueryList, callback : @Event.EventListener) -> Unit =
   #| (mediaquerylist_self, callback) => mediaquerylist_self.addListener(callback)
 
 ///|
 /// Calls `MediaQueryList.prototype.addListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/addListener
-pub fn MediaQueryList::add_listener(self : MediaQueryList, callback : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
+pub fn MediaQueryList::add_listener(self : MediaQueryList, callback : @Event.EventListener) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     css_mediaquerylist_add_listener(self, callback)
     @JsRuntime.undefined()
@@ -1787,13 +1787,13 @@ pub fn MediaQueryList::add_listener(self : MediaQueryList, callback : @JsRuntime
 }
 
 ///|
-extern "js" fn css_mediaquerylist_remove_listener(mediaquerylist_self : MediaQueryList, callback : @JsRuntime.Any) -> Unit =
+extern "js" fn css_mediaquerylist_remove_listener(mediaquerylist_self : MediaQueryList, callback : @Event.EventListener) -> Unit =
   #| (mediaquerylist_self, callback) => mediaquerylist_self.removeListener(callback)
 
 ///|
 /// Calls `MediaQueryList.prototype.removeListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/removeListener
-pub fn MediaQueryList::remove_listener(self : MediaQueryList, callback : @JsRuntime.Any) -> Unit raise @JsRuntime.JsError {
+pub fn MediaQueryList::remove_listener(self : MediaQueryList, callback : @Event.EventListener) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     css_mediaquerylist_remove_listener(self, callback)
     @JsRuntime.undefined()
@@ -1812,7 +1812,7 @@ pub fn MediaQueryList::set_onchange(self : MediaQueryList, value : (@Event.Event
 }
 
 ///|
-extern "js" fn css_mediaquerylist_add_event_listener(mediaquerylist_self : MediaQueryList, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn css_mediaquerylist_add_event_listener(mediaquerylist_self : MediaQueryList, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (mediaquerylist_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1825,7 +1825,7 @@ extern "js" fn css_mediaquerylist_add_event_listener(mediaquerylist_self : Media
 ///|
 /// Calls `MediaQueryList.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/addEventListener
-pub fn MediaQueryList::add_event_listener(self : MediaQueryList, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn MediaQueryList::add_event_listener(self : MediaQueryList, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     css_mediaquerylist_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1833,7 +1833,7 @@ pub fn MediaQueryList::add_event_listener(self : MediaQueryList, type_ : String,
 }
 
 ///|
-extern "js" fn css_mediaquerylist_remove_event_listener(mediaquerylist_self : MediaQueryList, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn css_mediaquerylist_remove_event_listener(mediaquerylist_self : MediaQueryList, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (mediaquerylist_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1843,7 +1843,7 @@ extern "js" fn css_mediaquerylist_remove_event_listener(mediaquerylist_self : Me
 ///|
 /// Calls `MediaQueryList.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/removeEventListener
-pub fn MediaQueryList::remove_event_listener(self : MediaQueryList, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn MediaQueryList::remove_event_listener(self : MediaQueryList, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     css_mediaquerylist_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

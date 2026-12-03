@@ -122,29 +122,18 @@ pub fn AbortSignal::throw_if_aborted(self : AbortSignal) -> Unit raise @JsRuntim
 }
 
 ///|
-extern "js" fn abort_abortsignal_get_onabort(abortsignal_self : AbortSignal) -> @JsRuntime.Any =
-  #| (abortsignal_self) => abortsignal_self.onabort
-
-///|
-/// Reads `AbortSignal.prototype.onabort`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/onabort
-pub fn AbortSignal::onabort(self : AbortSignal) -> @JsRuntime.Any {
-  abort_abortsignal_get_onabort(self)
-}
-
-///|
 extern "js" fn abort_abortsignal_set_onabort(abortsignal_self : AbortSignal, value : @JsRuntime.Any) -> Unit =
   #| (abortsignal_self, value) => { abortsignal_self.onabort = value; }
 
 ///|
 /// Sets `AbortSignal.prototype.onabort`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/onabort
-pub fn AbortSignal::set_onabort(self : AbortSignal, value : @JsRuntime.Any) -> Unit {
-  abort_abortsignal_set_onabort(self, value)
+pub fn AbortSignal::set_onabort(self : AbortSignal, value : (@Event.Event) -> Unit) -> Unit {
+  abort_abortsignal_set_onabort(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn abort_abortsignal_add_event_listener(abortsignal_self : AbortSignal, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn abort_abortsignal_add_event_listener(abortsignal_self : AbortSignal, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (abortsignal_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -157,7 +146,7 @@ extern "js" fn abort_abortsignal_add_event_listener(abortsignal_self : AbortSign
 ///|
 /// Calls `AbortSignal.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/addEventListener
-pub fn AbortSignal::add_event_listener(self : AbortSignal, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn AbortSignal::add_event_listener(self : AbortSignal, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     abort_abortsignal_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -165,7 +154,7 @@ pub fn AbortSignal::add_event_listener(self : AbortSignal, type_ : String, callb
 }
 
 ///|
-extern "js" fn abort_abortsignal_remove_event_listener(abortsignal_self : AbortSignal, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn abort_abortsignal_remove_event_listener(abortsignal_self : AbortSignal, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (abortsignal_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -175,7 +164,7 @@ extern "js" fn abort_abortsignal_remove_event_listener(abortsignal_self : AbortS
 ///|
 /// Calls `AbortSignal.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/removeEventListener
-pub fn AbortSignal::remove_event_listener(self : AbortSignal, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn AbortSignal::remove_event_listener(self : AbortSignal, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     abort_abortsignal_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

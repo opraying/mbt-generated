@@ -169,7 +169,7 @@ pub fn Performance::clear_measures(self : Performance, measure_name? : String) -
 }
 
 ///|
-extern "js" fn performance_performance_add_event_listener(performance_self : Performance, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn performance_performance_add_event_listener(performance_self : Performance, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (performance_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -182,7 +182,7 @@ extern "js" fn performance_performance_add_event_listener(performance_self : Per
 ///|
 /// Calls `Performance.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/addEventListener
-pub fn Performance::add_event_listener(self : Performance, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Performance::add_event_listener(self : Performance, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     performance_performance_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -190,7 +190,7 @@ pub fn Performance::add_event_listener(self : Performance, type_ : String, callb
 }
 
 ///|
-extern "js" fn performance_performance_remove_event_listener(performance_self : Performance, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn performance_performance_remove_event_listener(performance_self : Performance, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (performance_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -200,7 +200,7 @@ extern "js" fn performance_performance_remove_event_listener(performance_self : 
 ///|
 /// Calls `Performance.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Performance/removeEventListener
-pub fn Performance::remove_event_listener(self : Performance, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Performance::remove_event_listener(self : Performance, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     performance_performance_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

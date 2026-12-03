@@ -5283,7 +5283,7 @@ pub fn HTMLElement::remove_child(self : HTMLElement, child : @Dom.Node) -> @Dom.
 }
 
 ///|
-extern "js" fn html_htmlelement_add_event_listener(htmlelement_self : HTMLElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlelement_add_event_listener(htmlelement_self : HTMLElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5296,7 +5296,7 @@ extern "js" fn html_htmlelement_add_event_listener(htmlelement_self : HTMLElemen
 ///|
 /// Calls `HTMLElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/addEventListener
-pub fn HTMLElement::add_event_listener(self : HTMLElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLElement::add_event_listener(self : HTMLElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -5304,7 +5304,7 @@ pub fn HTMLElement::add_event_listener(self : HTMLElement, type_ : String, callb
 }
 
 ///|
-extern "js" fn html_htmlelement_remove_event_listener(htmlelement_self : HTMLElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlelement_remove_event_listener(htmlelement_self : HTMLElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5314,7 +5314,7 @@ extern "js" fn html_htmlelement_remove_event_listener(htmlelement_self : HTMLEle
 ///|
 /// Calls `HTMLElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/removeEventListener
-pub fn HTMLElement::remove_event_listener(self : HTMLElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLElement::remove_event_listener(self : HTMLElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -10291,7 +10291,7 @@ pub fn HTMLLIElement::remove_child(self : HTMLLIElement, child : @Dom.Node) -> @
 }
 
 ///|
-extern "js" fn html_htmllielement_add_event_listener(htmllielement_self : HTMLLIElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmllielement_add_event_listener(htmllielement_self : HTMLLIElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmllielement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -10304,7 +10304,7 @@ extern "js" fn html_htmllielement_add_event_listener(htmllielement_self : HTMLLI
 ///|
 /// Calls `HTMLLIElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLLIElement/addEventListener
-pub fn HTMLLIElement::add_event_listener(self : HTMLLIElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLLIElement::add_event_listener(self : HTMLLIElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmllielement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -10312,7 +10312,7 @@ pub fn HTMLLIElement::add_event_listener(self : HTMLLIElement, type_ : String, c
 }
 
 ///|
-extern "js" fn html_htmllielement_remove_event_listener(htmllielement_self : HTMLLIElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmllielement_remove_event_listener(htmllielement_self : HTMLLIElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmllielement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -10322,7 +10322,7 @@ extern "js" fn html_htmllielement_remove_event_listener(htmllielement_self : HTM
 ///|
 /// Calls `HTMLLIElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLLIElement/removeEventListener
-pub fn HTMLLIElement::remove_event_listener(self : HTMLLIElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLLIElement::remove_event_listener(self : HTMLLIElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmllielement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -15432,7 +15432,7 @@ pub fn HTMLDivElement::remove_child(self : HTMLDivElement, child : @Dom.Node) ->
 }
 
 ///|
-extern "js" fn html_htmldivelement_add_event_listener(htmldivelement_self : HTMLDivElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmldivelement_add_event_listener(htmldivelement_self : HTMLDivElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmldivelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -15445,7 +15445,7 @@ extern "js" fn html_htmldivelement_add_event_listener(htmldivelement_self : HTML
 ///|
 /// Calls `HTMLDivElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement/addEventListener
-pub fn HTMLDivElement::add_event_listener(self : HTMLDivElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLDivElement::add_event_listener(self : HTMLDivElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmldivelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -15453,7 +15453,7 @@ pub fn HTMLDivElement::add_event_listener(self : HTMLDivElement, type_ : String,
 }
 
 ///|
-extern "js" fn html_htmldivelement_remove_event_listener(htmldivelement_self : HTMLDivElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmldivelement_remove_event_listener(htmldivelement_self : HTMLDivElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmldivelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -15463,7 +15463,7 @@ extern "js" fn html_htmldivelement_remove_event_listener(htmldivelement_self : H
 ///|
 /// Calls `HTMLDivElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLDivElement/removeEventListener
-pub fn HTMLDivElement::remove_event_listener(self : HTMLDivElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLDivElement::remove_event_listener(self : HTMLDivElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmldivelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -20418,7 +20418,7 @@ pub fn HTMLPreElement::remove_child(self : HTMLPreElement, child : @Dom.Node) ->
 }
 
 ///|
-extern "js" fn html_htmlpreelement_add_event_listener(htmlpreelement_self : HTMLPreElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlpreelement_add_event_listener(htmlpreelement_self : HTMLPreElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlpreelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -20431,7 +20431,7 @@ extern "js" fn html_htmlpreelement_add_event_listener(htmlpreelement_self : HTML
 ///|
 /// Calls `HTMLPreElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLPreElement/addEventListener
-pub fn HTMLPreElement::add_event_listener(self : HTMLPreElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLPreElement::add_event_listener(self : HTMLPreElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlpreelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -20439,7 +20439,7 @@ pub fn HTMLPreElement::add_event_listener(self : HTMLPreElement, type_ : String,
 }
 
 ///|
-extern "js" fn html_htmlpreelement_remove_event_listener(htmlpreelement_self : HTMLPreElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlpreelement_remove_event_listener(htmlpreelement_self : HTMLPreElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlpreelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -20449,7 +20449,7 @@ extern "js" fn html_htmlpreelement_remove_event_listener(htmlpreelement_self : H
 ///|
 /// Calls `HTMLPreElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLPreElement/removeEventListener
-pub fn HTMLPreElement::remove_event_listener(self : HTMLPreElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLPreElement::remove_event_listener(self : HTMLPreElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlpreelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -25702,7 +25702,7 @@ pub fn HTMLFormElement::remove_child(self : HTMLFormElement, child : @Dom.Node) 
 }
 
 ///|
-extern "js" fn html_htmlformelement_add_event_listener(htmlformelement_self : HTMLFormElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlformelement_add_event_listener(htmlformelement_self : HTMLFormElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlformelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -25715,7 +25715,7 @@ extern "js" fn html_htmlformelement_add_event_listener(htmlformelement_self : HT
 ///|
 /// Calls `HTMLFormElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/addEventListener
-pub fn HTMLFormElement::add_event_listener(self : HTMLFormElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLFormElement::add_event_listener(self : HTMLFormElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlformelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -25723,7 +25723,7 @@ pub fn HTMLFormElement::add_event_listener(self : HTMLFormElement, type_ : Strin
 }
 
 ///|
-extern "js" fn html_htmlformelement_remove_event_listener(htmlformelement_self : HTMLFormElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlformelement_remove_event_listener(htmlformelement_self : HTMLFormElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlformelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -25733,7 +25733,7 @@ extern "js" fn html_htmlformelement_remove_event_listener(htmlformelement_self :
 ///|
 /// Calls `HTMLFormElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/removeEventListener
-pub fn HTMLFormElement::remove_event_listener(self : HTMLFormElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLFormElement::remove_event_listener(self : HTMLFormElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlformelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -30732,7 +30732,7 @@ pub fn HTMLSlotElement::remove_child(self : HTMLSlotElement, child : @Dom.Node) 
 }
 
 ///|
-extern "js" fn html_htmlslotelement_add_event_listener(htmlslotelement_self : HTMLSlotElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlslotelement_add_event_listener(htmlslotelement_self : HTMLSlotElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlslotelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -30745,7 +30745,7 @@ extern "js" fn html_htmlslotelement_add_event_listener(htmlslotelement_self : HT
 ///|
 /// Calls `HTMLSlotElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLSlotElement/addEventListener
-pub fn HTMLSlotElement::add_event_listener(self : HTMLSlotElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLSlotElement::add_event_listener(self : HTMLSlotElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlslotelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -30753,7 +30753,7 @@ pub fn HTMLSlotElement::add_event_listener(self : HTMLSlotElement, type_ : Strin
 }
 
 ///|
-extern "js" fn html_htmlslotelement_remove_event_listener(htmlslotelement_self : HTMLSlotElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlslotelement_remove_event_listener(htmlslotelement_self : HTMLSlotElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlslotelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -30763,7 +30763,7 @@ extern "js" fn html_htmlslotelement_remove_event_listener(htmlslotelement_self :
 ///|
 /// Calls `HTMLSlotElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLSlotElement/removeEventListener
-pub fn HTMLSlotElement::remove_event_listener(self : HTMLSlotElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLSlotElement::remove_event_listener(self : HTMLSlotElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlslotelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -35696,7 +35696,7 @@ pub fn HTMLSpanElement::remove_child(self : HTMLSpanElement, child : @Dom.Node) 
 }
 
 ///|
-extern "js" fn html_htmlspanelement_add_event_listener(htmlspanelement_self : HTMLSpanElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlspanelement_add_event_listener(htmlspanelement_self : HTMLSpanElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlspanelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -35709,7 +35709,7 @@ extern "js" fn html_htmlspanelement_add_event_listener(htmlspanelement_self : HT
 ///|
 /// Calls `HTMLSpanElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLSpanElement/addEventListener
-pub fn HTMLSpanElement::add_event_listener(self : HTMLSpanElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLSpanElement::add_event_listener(self : HTMLSpanElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlspanelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -35717,7 +35717,7 @@ pub fn HTMLSpanElement::add_event_listener(self : HTMLSpanElement, type_ : Strin
 }
 
 ///|
-extern "js" fn html_htmlspanelement_remove_event_listener(htmlspanelement_self : HTMLSpanElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlspanelement_remove_event_listener(htmlspanelement_self : HTMLSpanElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlspanelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -35727,7 +35727,7 @@ extern "js" fn html_htmlspanelement_remove_event_listener(htmlspanelement_self :
 ///|
 /// Calls `HTMLSpanElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLSpanElement/removeEventListener
-pub fn HTMLSpanElement::remove_event_listener(self : HTMLSpanElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLSpanElement::remove_event_listener(self : HTMLSpanElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlspanelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -41198,7 +41198,7 @@ pub fn HTMLAudioElement::remove_child(self : HTMLAudioElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmlaudioelement_add_event_listener(htmlaudioelement_self : HTMLAudioElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlaudioelement_add_event_listener(htmlaudioelement_self : HTMLAudioElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlaudioelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -41211,7 +41211,7 @@ extern "js" fn html_htmlaudioelement_add_event_listener(htmlaudioelement_self : 
 ///|
 /// Calls `HTMLAudioElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement/addEventListener
-pub fn HTMLAudioElement::add_event_listener(self : HTMLAudioElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLAudioElement::add_event_listener(self : HTMLAudioElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlaudioelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -41219,7 +41219,7 @@ pub fn HTMLAudioElement::add_event_listener(self : HTMLAudioElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmlaudioelement_remove_event_listener(htmlaudioelement_self : HTMLAudioElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlaudioelement_remove_event_listener(htmlaudioelement_self : HTMLAudioElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlaudioelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -41229,7 +41229,7 @@ extern "js" fn html_htmlaudioelement_remove_event_listener(htmlaudioelement_self
 ///|
 /// Calls `HTMLAudioElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement/removeEventListener
-pub fn HTMLAudioElement::remove_event_listener(self : HTMLAudioElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLAudioElement::remove_event_listener(self : HTMLAudioElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlaudioelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -46701,7 +46701,7 @@ pub fn HTMLImageElement::remove_child(self : HTMLImageElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmlimageelement_add_event_listener(htmlimageelement_self : HTMLImageElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlimageelement_add_event_listener(htmlimageelement_self : HTMLImageElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlimageelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -46714,7 +46714,7 @@ extern "js" fn html_htmlimageelement_add_event_listener(htmlimageelement_self : 
 ///|
 /// Calls `HTMLImageElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/addEventListener
-pub fn HTMLImageElement::add_event_listener(self : HTMLImageElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLImageElement::add_event_listener(self : HTMLImageElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlimageelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -46722,7 +46722,7 @@ pub fn HTMLImageElement::add_event_listener(self : HTMLImageElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmlimageelement_remove_event_listener(htmlimageelement_self : HTMLImageElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlimageelement_remove_event_listener(htmlimageelement_self : HTMLImageElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlimageelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -46732,7 +46732,7 @@ extern "js" fn html_htmlimageelement_remove_event_listener(htmlimageelement_self
 ///|
 /// Calls `HTMLImageElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/removeEventListener
-pub fn HTMLImageElement::remove_event_listener(self : HTMLImageElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLImageElement::remove_event_listener(self : HTMLImageElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlimageelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -52867,7 +52867,7 @@ pub fn HTMLInputElement::remove_child(self : HTMLInputElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmlinputelement_add_event_listener(htmlinputelement_self : HTMLInputElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlinputelement_add_event_listener(htmlinputelement_self : HTMLInputElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlinputelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -52880,7 +52880,7 @@ extern "js" fn html_htmlinputelement_add_event_listener(htmlinputelement_self : 
 ///|
 /// Calls `HTMLInputElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/addEventListener
-pub fn HTMLInputElement::add_event_listener(self : HTMLInputElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLInputElement::add_event_listener(self : HTMLInputElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlinputelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -52888,7 +52888,7 @@ pub fn HTMLInputElement::add_event_listener(self : HTMLInputElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmlinputelement_remove_event_listener(htmlinputelement_self : HTMLInputElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlinputelement_remove_event_listener(htmlinputelement_self : HTMLInputElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlinputelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -52898,7 +52898,7 @@ extern "js" fn html_htmlinputelement_remove_event_listener(htmlinputelement_self
 ///|
 /// Calls `HTMLInputElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/removeEventListener
-pub fn HTMLInputElement::remove_event_listener(self : HTMLInputElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLInputElement::remove_event_listener(self : HTMLInputElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlinputelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -57875,7 +57875,7 @@ pub fn HTMLLabelElement::remove_child(self : HTMLLabelElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmllabelelement_add_event_listener(htmllabelelement_self : HTMLLabelElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmllabelelement_add_event_listener(htmllabelelement_self : HTMLLabelElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmllabelelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -57888,7 +57888,7 @@ extern "js" fn html_htmllabelelement_add_event_listener(htmllabelelement_self : 
 ///|
 /// Calls `HTMLLabelElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/addEventListener
-pub fn HTMLLabelElement::add_event_listener(self : HTMLLabelElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLLabelElement::add_event_listener(self : HTMLLabelElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmllabelelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -57896,7 +57896,7 @@ pub fn HTMLLabelElement::add_event_listener(self : HTMLLabelElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmllabelelement_remove_event_listener(htmllabelelement_self : HTMLLabelElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmllabelelement_remove_event_listener(htmllabelelement_self : HTMLLabelElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmllabelelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -57906,7 +57906,7 @@ extern "js" fn html_htmllabelelement_remove_event_listener(htmllabelelement_self
 ///|
 /// Calls `HTMLLabelElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLLabelElement/removeEventListener
-pub fn HTMLLabelElement::remove_event_listener(self : HTMLLabelElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLLabelElement::remove_event_listener(self : HTMLLabelElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmllabelelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -63473,7 +63473,7 @@ pub fn HTMLMediaElement::remove_child(self : HTMLMediaElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmlmediaelement_add_event_listener(htmlmediaelement_self : HTMLMediaElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlmediaelement_add_event_listener(htmlmediaelement_self : HTMLMediaElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlmediaelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -63486,7 +63486,7 @@ extern "js" fn html_htmlmediaelement_add_event_listener(htmlmediaelement_self : 
 ///|
 /// Calls `HTMLMediaElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/addEventListener
-pub fn HTMLMediaElement::add_event_listener(self : HTMLMediaElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLMediaElement::add_event_listener(self : HTMLMediaElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlmediaelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -63494,7 +63494,7 @@ pub fn HTMLMediaElement::add_event_listener(self : HTMLMediaElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmlmediaelement_remove_event_listener(htmlmediaelement_self : HTMLMediaElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlmediaelement_remove_event_listener(htmlmediaelement_self : HTMLMediaElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlmediaelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -63504,7 +63504,7 @@ extern "js" fn html_htmlmediaelement_remove_event_listener(htmlmediaelement_self
 ///|
 /// Calls `HTMLMediaElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/removeEventListener
-pub fn HTMLMediaElement::remove_event_listener(self : HTMLMediaElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLMediaElement::remove_event_listener(self : HTMLMediaElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlmediaelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -68525,7 +68525,7 @@ pub fn HTMLOListElement::remove_child(self : HTMLOListElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmlolistelement_add_event_listener(htmlolistelement_self : HTMLOListElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlolistelement_add_event_listener(htmlolistelement_self : HTMLOListElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlolistelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -68538,7 +68538,7 @@ extern "js" fn html_htmlolistelement_add_event_listener(htmlolistelement_self : 
 ///|
 /// Calls `HTMLOListElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLOListElement/addEventListener
-pub fn HTMLOListElement::add_event_listener(self : HTMLOListElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLOListElement::add_event_listener(self : HTMLOListElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlolistelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -68546,7 +68546,7 @@ pub fn HTMLOListElement::add_event_listener(self : HTMLOListElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmlolistelement_remove_event_listener(htmlolistelement_self : HTMLOListElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlolistelement_remove_event_listener(htmlolistelement_self : HTMLOListElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlolistelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -68556,7 +68556,7 @@ extern "js" fn html_htmlolistelement_remove_event_listener(htmlolistelement_self
 ///|
 /// Calls `HTMLOListElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLOListElement/removeEventListener
-pub fn HTMLOListElement::remove_event_listener(self : HTMLOListElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLOListElement::remove_event_listener(self : HTMLOListElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlolistelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -73577,7 +73577,7 @@ pub fn HTMLStyleElement::remove_child(self : HTMLStyleElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmlstyleelement_add_event_listener(htmlstyleelement_self : HTMLStyleElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlstyleelement_add_event_listener(htmlstyleelement_self : HTMLStyleElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlstyleelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -73590,7 +73590,7 @@ extern "js" fn html_htmlstyleelement_add_event_listener(htmlstyleelement_self : 
 ///|
 /// Calls `HTMLStyleElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLStyleElement/addEventListener
-pub fn HTMLStyleElement::add_event_listener(self : HTMLStyleElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLStyleElement::add_event_listener(self : HTMLStyleElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlstyleelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -73598,7 +73598,7 @@ pub fn HTMLStyleElement::add_event_listener(self : HTMLStyleElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmlstyleelement_remove_event_listener(htmlstyleelement_self : HTMLStyleElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlstyleelement_remove_event_listener(htmlstyleelement_self : HTMLStyleElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlstyleelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -73608,7 +73608,7 @@ extern "js" fn html_htmlstyleelement_remove_event_listener(htmlstyleelement_self
 ///|
 /// Calls `HTMLStyleElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLStyleElement/removeEventListener
-pub fn HTMLStyleElement::remove_event_listener(self : HTMLStyleElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLStyleElement::remove_event_listener(self : HTMLStyleElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlstyleelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -78835,7 +78835,7 @@ pub fn HTMLTableElement::remove_child(self : HTMLTableElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmltableelement_add_event_listener(htmltableelement_self : HTMLTableElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltableelement_add_event_listener(htmltableelement_self : HTMLTableElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmltableelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -78848,7 +78848,7 @@ extern "js" fn html_htmltableelement_add_event_listener(htmltableelement_self : 
 ///|
 /// Calls `HTMLTableElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableElement/addEventListener
-pub fn HTMLTableElement::add_event_listener(self : HTMLTableElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTableElement::add_event_listener(self : HTMLTableElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltableelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -78856,7 +78856,7 @@ pub fn HTMLTableElement::add_event_listener(self : HTMLTableElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmltableelement_remove_event_listener(htmltableelement_self : HTMLTableElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltableelement_remove_event_listener(htmltableelement_self : HTMLTableElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmltableelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -78866,7 +78866,7 @@ extern "js" fn html_htmltableelement_remove_event_listener(htmltableelement_self
 ///|
 /// Calls `HTMLTableElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableElement/removeEventListener
-pub fn HTMLTableElement::remove_event_listener(self : HTMLTableElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTableElement::remove_event_listener(self : HTMLTableElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltableelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -83843,7 +83843,7 @@ pub fn HTMLUListElement::remove_child(self : HTMLUListElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmlulistelement_add_event_listener(htmlulistelement_self : HTMLUListElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlulistelement_add_event_listener(htmlulistelement_self : HTMLUListElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlulistelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -83856,7 +83856,7 @@ extern "js" fn html_htmlulistelement_add_event_listener(htmlulistelement_self : 
 ///|
 /// Calls `HTMLUListElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLUListElement/addEventListener
-pub fn HTMLUListElement::add_event_listener(self : HTMLUListElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLUListElement::add_event_listener(self : HTMLUListElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlulistelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -83864,7 +83864,7 @@ pub fn HTMLUListElement::add_event_listener(self : HTMLUListElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmlulistelement_remove_event_listener(htmlulistelement_self : HTMLUListElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlulistelement_remove_event_listener(htmlulistelement_self : HTMLUListElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlulistelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -83874,7 +83874,7 @@ extern "js" fn html_htmlulistelement_remove_event_listener(htmlulistelement_self
 ///|
 /// Calls `HTMLUListElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLUListElement/removeEventListener
-pub fn HTMLUListElement::remove_event_listener(self : HTMLUListElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLUListElement::remove_event_listener(self : HTMLUListElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlulistelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -89455,7 +89455,7 @@ pub fn HTMLVideoElement::remove_child(self : HTMLVideoElement, child : @Dom.Node
 }
 
 ///|
-extern "js" fn html_htmlvideoelement_add_event_listener(htmlvideoelement_self : HTMLVideoElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlvideoelement_add_event_listener(htmlvideoelement_self : HTMLVideoElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlvideoelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -89468,7 +89468,7 @@ extern "js" fn html_htmlvideoelement_add_event_listener(htmlvideoelement_self : 
 ///|
 /// Calls `HTMLVideoElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/addEventListener
-pub fn HTMLVideoElement::add_event_listener(self : HTMLVideoElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLVideoElement::add_event_listener(self : HTMLVideoElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlvideoelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -89476,7 +89476,7 @@ pub fn HTMLVideoElement::add_event_listener(self : HTMLVideoElement, type_ : Str
 }
 
 ///|
-extern "js" fn html_htmlvideoelement_remove_event_listener(htmlvideoelement_self : HTMLVideoElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlvideoelement_remove_event_listener(htmlvideoelement_self : HTMLVideoElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlvideoelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -89486,7 +89486,7 @@ extern "js" fn html_htmlvideoelement_remove_event_listener(htmlvideoelement_self
 ///|
 /// Calls `HTMLVideoElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/removeEventListener
-pub fn HTMLVideoElement::remove_event_listener(self : HTMLVideoElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLVideoElement::remove_event_listener(self : HTMLVideoElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlvideoelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -94947,7 +94947,7 @@ pub fn HTMLAnchorElement::remove_child(self : HTMLAnchorElement, child : @Dom.No
 }
 
 ///|
-extern "js" fn html_htmlanchorelement_add_event_listener(htmlanchorelement_self : HTMLAnchorElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlanchorelement_add_event_listener(htmlanchorelement_self : HTMLAnchorElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlanchorelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -94960,7 +94960,7 @@ extern "js" fn html_htmlanchorelement_add_event_listener(htmlanchorelement_self 
 ///|
 /// Calls `HTMLAnchorElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLAnchorElement/addEventListener
-pub fn HTMLAnchorElement::add_event_listener(self : HTMLAnchorElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLAnchorElement::add_event_listener(self : HTMLAnchorElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlanchorelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -94968,7 +94968,7 @@ pub fn HTMLAnchorElement::add_event_listener(self : HTMLAnchorElement, type_ : S
 }
 
 ///|
-extern "js" fn html_htmlanchorelement_remove_event_listener(htmlanchorelement_self : HTMLAnchorElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlanchorelement_remove_event_listener(htmlanchorelement_self : HTMLAnchorElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlanchorelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -94978,7 +94978,7 @@ extern "js" fn html_htmlanchorelement_remove_event_listener(htmlanchorelement_se
 ///|
 /// Calls `HTMLAnchorElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLAnchorElement/removeEventListener
-pub fn HTMLAnchorElement::remove_event_listener(self : HTMLAnchorElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLAnchorElement::remove_event_listener(self : HTMLAnchorElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlanchorelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -100288,7 +100288,7 @@ pub fn HTMLButtonElement::remove_child(self : HTMLButtonElement, child : @Dom.No
 }
 
 ///|
-extern "js" fn html_htmlbuttonelement_add_event_listener(htmlbuttonelement_self : HTMLButtonElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlbuttonelement_add_event_listener(htmlbuttonelement_self : HTMLButtonElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlbuttonelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -100301,7 +100301,7 @@ extern "js" fn html_htmlbuttonelement_add_event_listener(htmlbuttonelement_self 
 ///|
 /// Calls `HTMLButtonElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/addEventListener
-pub fn HTMLButtonElement::add_event_listener(self : HTMLButtonElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLButtonElement::add_event_listener(self : HTMLButtonElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlbuttonelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -100309,7 +100309,7 @@ pub fn HTMLButtonElement::add_event_listener(self : HTMLButtonElement, type_ : S
 }
 
 ///|
-extern "js" fn html_htmlbuttonelement_remove_event_listener(htmlbuttonelement_self : HTMLButtonElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlbuttonelement_remove_event_listener(htmlbuttonelement_self : HTMLButtonElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlbuttonelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -100319,7 +100319,7 @@ extern "js" fn html_htmlbuttonelement_remove_event_listener(htmlbuttonelement_se
 ///|
 /// Calls `HTMLButtonElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLButtonElement/removeEventListener
-pub fn HTMLButtonElement::remove_event_listener(self : HTMLButtonElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLButtonElement::remove_event_listener(self : HTMLButtonElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlbuttonelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -105374,7 +105374,7 @@ pub fn HTMLDialogElement::remove_child(self : HTMLDialogElement, child : @Dom.No
 }
 
 ///|
-extern "js" fn html_htmldialogelement_add_event_listener(htmldialogelement_self : HTMLDialogElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmldialogelement_add_event_listener(htmldialogelement_self : HTMLDialogElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmldialogelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -105387,7 +105387,7 @@ extern "js" fn html_htmldialogelement_add_event_listener(htmldialogelement_self 
 ///|
 /// Calls `HTMLDialogElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/addEventListener
-pub fn HTMLDialogElement::add_event_listener(self : HTMLDialogElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLDialogElement::add_event_listener(self : HTMLDialogElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmldialogelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -105395,7 +105395,7 @@ pub fn HTMLDialogElement::add_event_listener(self : HTMLDialogElement, type_ : S
 }
 
 ///|
-extern "js" fn html_htmldialogelement_remove_event_listener(htmldialogelement_self : HTMLDialogElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmldialogelement_remove_event_listener(htmldialogelement_self : HTMLDialogElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmldialogelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -105405,7 +105405,7 @@ extern "js" fn html_htmldialogelement_remove_event_listener(htmldialogelement_se
 ///|
 /// Calls `HTMLDialogElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/removeEventListener
-pub fn HTMLDialogElement::remove_event_listener(self : HTMLDialogElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLDialogElement::remove_event_listener(self : HTMLDialogElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmldialogelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -110712,7 +110712,7 @@ pub fn HTMLIFrameElement::remove_child(self : HTMLIFrameElement, child : @Dom.No
 }
 
 ///|
-extern "js" fn html_htmliframeelement_add_event_listener(htmliframeelement_self : HTMLIFrameElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmliframeelement_add_event_listener(htmliframeelement_self : HTMLIFrameElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmliframeelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -110725,7 +110725,7 @@ extern "js" fn html_htmliframeelement_add_event_listener(htmliframeelement_self 
 ///|
 /// Calls `HTMLIFrameElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLIFrameElement/addEventListener
-pub fn HTMLIFrameElement::add_event_listener(self : HTMLIFrameElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLIFrameElement::add_event_listener(self : HTMLIFrameElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmliframeelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -110733,7 +110733,7 @@ pub fn HTMLIFrameElement::add_event_listener(self : HTMLIFrameElement, type_ : S
 }
 
 ///|
-extern "js" fn html_htmliframeelement_remove_event_listener(htmliframeelement_self : HTMLIFrameElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmliframeelement_remove_event_listener(htmliframeelement_self : HTMLIFrameElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmliframeelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -110743,7 +110743,7 @@ extern "js" fn html_htmliframeelement_remove_event_listener(htmliframeelement_se
 ///|
 /// Calls `HTMLIFrameElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLIFrameElement/removeEventListener
-pub fn HTMLIFrameElement::remove_event_listener(self : HTMLIFrameElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLIFrameElement::remove_event_listener(self : HTMLIFrameElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmliframeelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -115830,7 +115830,7 @@ pub fn HTMLOptionElement::remove_child(self : HTMLOptionElement, child : @Dom.No
 }
 
 ///|
-extern "js" fn html_htmloptionelement_add_event_listener(htmloptionelement_self : HTMLOptionElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmloptionelement_add_event_listener(htmloptionelement_self : HTMLOptionElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmloptionelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -115843,7 +115843,7 @@ extern "js" fn html_htmloptionelement_add_event_listener(htmloptionelement_self 
 ///|
 /// Calls `HTMLOptionElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/addEventListener
-pub fn HTMLOptionElement::add_event_listener(self : HTMLOptionElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLOptionElement::add_event_listener(self : HTMLOptionElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmloptionelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -115851,7 +115851,7 @@ pub fn HTMLOptionElement::add_event_listener(self : HTMLOptionElement, type_ : S
 }
 
 ///|
-extern "js" fn html_htmloptionelement_remove_event_listener(htmloptionelement_self : HTMLOptionElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmloptionelement_remove_event_listener(htmloptionelement_self : HTMLOptionElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmloptionelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -115861,7 +115861,7 @@ extern "js" fn html_htmloptionelement_remove_event_listener(htmloptionelement_se
 ///|
 /// Calls `HTMLOptionElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLOptionElement/removeEventListener
-pub fn HTMLOptionElement::remove_event_listener(self : HTMLOptionElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLOptionElement::remove_event_listener(self : HTMLOptionElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmloptionelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -121104,7 +121104,7 @@ pub fn HTMLScriptElement::remove_child(self : HTMLScriptElement, child : @Dom.No
 }
 
 ///|
-extern "js" fn html_htmlscriptelement_add_event_listener(htmlscriptelement_self : HTMLScriptElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlscriptelement_add_event_listener(htmlscriptelement_self : HTMLScriptElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlscriptelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -121117,7 +121117,7 @@ extern "js" fn html_htmlscriptelement_add_event_listener(htmlscriptelement_self 
 ///|
 /// Calls `HTMLScriptElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLScriptElement/addEventListener
-pub fn HTMLScriptElement::add_event_listener(self : HTMLScriptElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLScriptElement::add_event_listener(self : HTMLScriptElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlscriptelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -121125,7 +121125,7 @@ pub fn HTMLScriptElement::add_event_listener(self : HTMLScriptElement, type_ : S
 }
 
 ///|
-extern "js" fn html_htmlscriptelement_remove_event_listener(htmlscriptelement_self : HTMLScriptElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlscriptelement_remove_event_listener(htmlscriptelement_self : HTMLScriptElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlscriptelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -121135,7 +121135,7 @@ extern "js" fn html_htmlscriptelement_remove_event_listener(htmlscriptelement_se
 ///|
 /// Calls `HTMLScriptElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLScriptElement/removeEventListener
-pub fn HTMLScriptElement::remove_event_listener(self : HTMLScriptElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLScriptElement::remove_event_listener(self : HTMLScriptElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlscriptelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -126456,7 +126456,7 @@ pub fn HTMLSelectElement::remove_child(self : HTMLSelectElement, child : @Dom.No
 }
 
 ///|
-extern "js" fn html_htmlselectelement_add_event_listener(htmlselectelement_self : HTMLSelectElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlselectelement_add_event_listener(htmlselectelement_self : HTMLSelectElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlselectelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -126469,7 +126469,7 @@ extern "js" fn html_htmlselectelement_add_event_listener(htmlselectelement_self 
 ///|
 /// Calls `HTMLSelectElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/addEventListener
-pub fn HTMLSelectElement::add_event_listener(self : HTMLSelectElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLSelectElement::add_event_listener(self : HTMLSelectElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlselectelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -126477,7 +126477,7 @@ pub fn HTMLSelectElement::add_event_listener(self : HTMLSelectElement, type_ : S
 }
 
 ///|
-extern "js" fn html_htmlselectelement_remove_event_listener(htmlselectelement_self : HTMLSelectElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlselectelement_remove_event_listener(htmlselectelement_self : HTMLSelectElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlselectelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -126487,7 +126487,7 @@ extern "js" fn html_htmlselectelement_remove_event_listener(htmlselectelement_se
 ///|
 /// Calls `HTMLSelectElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLSelectElement/removeEventListener
-pub fn HTMLSelectElement::remove_event_listener(self : HTMLSelectElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLSelectElement::remove_event_listener(self : HTMLSelectElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlselectelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -131442,7 +131442,7 @@ pub fn HTMLHeadingElement::remove_child(self : HTMLHeadingElement, child : @Dom.
 }
 
 ///|
-extern "js" fn html_htmlheadingelement_add_event_listener(htmlheadingelement_self : HTMLHeadingElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlheadingelement_add_event_listener(htmlheadingelement_self : HTMLHeadingElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlheadingelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -131455,7 +131455,7 @@ extern "js" fn html_htmlheadingelement_add_event_listener(htmlheadingelement_sel
 ///|
 /// Calls `HTMLHeadingElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLHeadingElement/addEventListener
-pub fn HTMLHeadingElement::add_event_listener(self : HTMLHeadingElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLHeadingElement::add_event_listener(self : HTMLHeadingElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlheadingelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -131463,7 +131463,7 @@ pub fn HTMLHeadingElement::add_event_listener(self : HTMLHeadingElement, type_ :
 }
 
 ///|
-extern "js" fn html_htmlheadingelement_remove_event_listener(htmlheadingelement_self : HTMLHeadingElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlheadingelement_remove_event_listener(htmlheadingelement_self : HTMLHeadingElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlheadingelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -131473,7 +131473,7 @@ extern "js" fn html_htmlheadingelement_remove_event_listener(htmlheadingelement_
 ///|
 /// Calls `HTMLHeadingElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLHeadingElement/removeEventListener
-pub fn HTMLHeadingElement::remove_event_listener(self : HTMLHeadingElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLHeadingElement::remove_event_listener(self : HTMLHeadingElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlheadingelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -136574,7 +136574,7 @@ pub fn HTMLTableRowElement::remove_child(self : HTMLTableRowElement, child : @Do
 }
 
 ///|
-extern "js" fn html_htmltablerowelement_add_event_listener(htmltablerowelement_self : HTMLTableRowElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltablerowelement_add_event_listener(htmltablerowelement_self : HTMLTableRowElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmltablerowelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -136587,7 +136587,7 @@ extern "js" fn html_htmltablerowelement_add_event_listener(htmltablerowelement_s
 ///|
 /// Calls `HTMLTableRowElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableRowElement/addEventListener
-pub fn HTMLTableRowElement::add_event_listener(self : HTMLTableRowElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTableRowElement::add_event_listener(self : HTMLTableRowElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltablerowelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -136595,7 +136595,7 @@ pub fn HTMLTableRowElement::add_event_listener(self : HTMLTableRowElement, type_
 }
 
 ///|
-extern "js" fn html_htmltablerowelement_remove_event_listener(htmltablerowelement_self : HTMLTableRowElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltablerowelement_remove_event_listener(htmltablerowelement_self : HTMLTableRowElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmltablerowelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -136605,7 +136605,7 @@ extern "js" fn html_htmltablerowelement_remove_event_listener(htmltablerowelemen
 ///|
 /// Calls `HTMLTableRowElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableRowElement/removeEventListener
-pub fn HTMLTableRowElement::remove_event_listener(self : HTMLTableRowElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTableRowElement::remove_event_listener(self : HTMLTableRowElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltablerowelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -141703,7 +141703,7 @@ pub fn HTMLTemplateElement::remove_child(self : HTMLTemplateElement, child : @Do
 }
 
 ///|
-extern "js" fn html_htmltemplateelement_add_event_listener(htmltemplateelement_self : HTMLTemplateElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltemplateelement_add_event_listener(htmltemplateelement_self : HTMLTemplateElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmltemplateelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -141716,7 +141716,7 @@ extern "js" fn html_htmltemplateelement_add_event_listener(htmltemplateelement_s
 ///|
 /// Calls `HTMLTemplateElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTemplateElement/addEventListener
-pub fn HTMLTemplateElement::add_event_listener(self : HTMLTemplateElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTemplateElement::add_event_listener(self : HTMLTemplateElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltemplateelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -141724,7 +141724,7 @@ pub fn HTMLTemplateElement::add_event_listener(self : HTMLTemplateElement, type_
 }
 
 ///|
-extern "js" fn html_htmltemplateelement_remove_event_listener(htmltemplateelement_self : HTMLTemplateElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltemplateelement_remove_event_listener(htmltemplateelement_self : HTMLTemplateElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmltemplateelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -141734,7 +141734,7 @@ extern "js" fn html_htmltemplateelement_remove_event_listener(htmltemplateelemen
 ///|
 /// Calls `HTMLTemplateElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTemplateElement/removeEventListener
-pub fn HTMLTemplateElement::remove_event_listener(self : HTMLTemplateElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTemplateElement::remove_event_listener(self : HTMLTemplateElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltemplateelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -147210,7 +147210,7 @@ pub fn HTMLTextAreaElement::remove_child(self : HTMLTextAreaElement, child : @Do
 }
 
 ///|
-extern "js" fn html_htmltextareaelement_add_event_listener(htmltextareaelement_self : HTMLTextAreaElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltextareaelement_add_event_listener(htmltextareaelement_self : HTMLTextAreaElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmltextareaelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -147223,7 +147223,7 @@ extern "js" fn html_htmltextareaelement_add_event_listener(htmltextareaelement_s
 ///|
 /// Calls `HTMLTextAreaElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/addEventListener
-pub fn HTMLTextAreaElement::add_event_listener(self : HTMLTextAreaElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTextAreaElement::add_event_listener(self : HTMLTextAreaElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltextareaelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -147231,7 +147231,7 @@ pub fn HTMLTextAreaElement::add_event_listener(self : HTMLTextAreaElement, type_
 }
 
 ///|
-extern "js" fn html_htmltextareaelement_remove_event_listener(htmltextareaelement_self : HTMLTextAreaElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltextareaelement_remove_event_listener(htmltextareaelement_self : HTMLTextAreaElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmltextareaelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -147241,7 +147241,7 @@ extern "js" fn html_htmltextareaelement_remove_event_listener(htmltextareaelemen
 ///|
 /// Calls `HTMLTextAreaElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTextAreaElement/removeEventListener
-pub fn HTMLTextAreaElement::remove_event_listener(self : HTMLTextAreaElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTextAreaElement::remove_event_listener(self : HTMLTextAreaElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltextareaelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -152196,7 +152196,7 @@ pub fn HTMLParagraphElement::remove_child(self : HTMLParagraphElement, child : @
 }
 
 ///|
-extern "js" fn html_htmlparagraphelement_add_event_listener(htmlparagraphelement_self : HTMLParagraphElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlparagraphelement_add_event_listener(htmlparagraphelement_self : HTMLParagraphElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlparagraphelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -152209,7 +152209,7 @@ extern "js" fn html_htmlparagraphelement_add_event_listener(htmlparagraphelement
 ///|
 /// Calls `HTMLParagraphElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLParagraphElement/addEventListener
-pub fn HTMLParagraphElement::add_event_listener(self : HTMLParagraphElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLParagraphElement::add_event_listener(self : HTMLParagraphElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlparagraphelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -152217,7 +152217,7 @@ pub fn HTMLParagraphElement::add_event_listener(self : HTMLParagraphElement, typ
 }
 
 ///|
-extern "js" fn html_htmlparagraphelement_remove_event_listener(htmlparagraphelement_self : HTMLParagraphElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmlparagraphelement_remove_event_listener(htmlparagraphelement_self : HTMLParagraphElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlparagraphelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -152227,7 +152227,7 @@ extern "js" fn html_htmlparagraphelement_remove_event_listener(htmlparagraphelem
 ///|
 /// Calls `HTMLParagraphElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLParagraphElement/removeEventListener
-pub fn HTMLParagraphElement::remove_event_listener(self : HTMLParagraphElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLParagraphElement::remove_event_listener(self : HTMLParagraphElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmlparagraphelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -157479,7 +157479,7 @@ pub fn HTMLTableCellElement::remove_child(self : HTMLTableCellElement, child : @
 }
 
 ///|
-extern "js" fn html_htmltablecellelement_add_event_listener(htmltablecellelement_self : HTMLTableCellElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltablecellelement_add_event_listener(htmltablecellelement_self : HTMLTableCellElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmltablecellelement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -157492,7 +157492,7 @@ extern "js" fn html_htmltablecellelement_add_event_listener(htmltablecellelement
 ///|
 /// Calls `HTMLTableCellElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableCellElement/addEventListener
-pub fn HTMLTableCellElement::add_event_listener(self : HTMLTableCellElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTableCellElement::add_event_listener(self : HTMLTableCellElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltablecellelement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -157500,7 +157500,7 @@ pub fn HTMLTableCellElement::add_event_listener(self : HTMLTableCellElement, typ
 }
 
 ///|
-extern "js" fn html_htmltablecellelement_remove_event_listener(htmltablecellelement_self : HTMLTableCellElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn html_htmltablecellelement_remove_event_listener(htmltablecellelement_self : HTMLTableCellElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmltablecellelement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -157510,7 +157510,7 @@ extern "js" fn html_htmltablecellelement_remove_event_listener(htmltablecellelem
 ///|
 /// Calls `HTMLTableCellElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLTableCellElement/removeEventListener
-pub fn HTMLTableCellElement::remove_event_listener(self : HTMLTableCellElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLTableCellElement::remove_event_listener(self : HTMLTableCellElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     html_htmltablecellelement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

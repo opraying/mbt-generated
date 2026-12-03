@@ -1783,7 +1783,7 @@ pub fn OffscreenCanvas::set_oncontextrestored(self : OffscreenCanvas, value : (@
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_add_event_listener(offscreencanvas_self : OffscreenCanvas, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvas_add_event_listener(offscreencanvas_self : OffscreenCanvas, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (offscreencanvas_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1796,7 +1796,7 @@ extern "js" fn canvas_offscreencanvas_add_event_listener(offscreencanvas_self : 
 ///|
 /// Calls `OffscreenCanvas.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/addEventListener
-pub fn OffscreenCanvas::add_event_listener(self : OffscreenCanvas, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn OffscreenCanvas::add_event_listener(self : OffscreenCanvas, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     canvas_offscreencanvas_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1804,7 +1804,7 @@ pub fn OffscreenCanvas::add_event_listener(self : OffscreenCanvas, type_ : Strin
 }
 
 ///|
-extern "js" fn canvas_offscreencanvas_remove_event_listener(offscreencanvas_self : OffscreenCanvas, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_offscreencanvas_remove_event_listener(offscreencanvas_self : OffscreenCanvas, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (offscreencanvas_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1814,7 +1814,7 @@ extern "js" fn canvas_offscreencanvas_remove_event_listener(offscreencanvas_self
 ///|
 /// Calls `OffscreenCanvas.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas/removeEventListener
-pub fn OffscreenCanvas::remove_event_listener(self : OffscreenCanvas, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn OffscreenCanvas::remove_event_listener(self : OffscreenCanvas, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     canvas_offscreencanvas_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -6831,7 +6831,7 @@ pub fn HTMLCanvasElement::remove_child(self : HTMLCanvasElement, child : @Dom.No
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_add_event_listener(htmlcanvaselement_self : HTMLCanvasElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_add_event_listener(htmlcanvaselement_self : HTMLCanvasElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (htmlcanvaselement_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6844,7 +6844,7 @@ extern "js" fn canvas_htmlcanvaselement_add_event_listener(htmlcanvaselement_sel
 ///|
 /// Calls `HTMLCanvasElement.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/addEventListener
-pub fn HTMLCanvasElement::add_event_listener(self : HTMLCanvasElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLCanvasElement::add_event_listener(self : HTMLCanvasElement, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     canvas_htmlcanvaselement_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -6852,7 +6852,7 @@ pub fn HTMLCanvasElement::add_event_listener(self : HTMLCanvasElement, type_ : S
 }
 
 ///|
-extern "js" fn canvas_htmlcanvaselement_remove_event_listener(htmlcanvaselement_self : HTMLCanvasElement, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn canvas_htmlcanvaselement_remove_event_listener(htmlcanvaselement_self : HTMLCanvasElement, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (htmlcanvaselement_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6862,7 +6862,7 @@ extern "js" fn canvas_htmlcanvaselement_remove_event_listener(htmlcanvaselement_
 ///|
 /// Calls `HTMLCanvasElement.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/removeEventListener
-pub fn HTMLCanvasElement::remove_event_listener(self : HTMLCanvasElement, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn HTMLCanvasElement::remove_event_listener(self : HTMLCanvasElement, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     canvas_htmlcanvaselement_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

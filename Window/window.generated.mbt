@@ -3035,7 +3035,7 @@ pub fn Window::local_storage(self : Window) -> @Storage.Storage {
 }
 
 ///|
-extern "js" fn window_window_add_event_listener(window_self : Window, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_add_event_listener(window_self : Window, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (window_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3048,7 +3048,7 @@ extern "js" fn window_window_add_event_listener(window_self : Window, type_ : St
 ///|
 /// Calls `Window.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/addEventListener
-pub fn Window::add_event_listener(self : Window, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Window::add_event_listener(self : Window, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     window_window_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -3056,7 +3056,7 @@ pub fn Window::add_event_listener(self : Window, type_ : String, callback : @JsR
 }
 
 ///|
-extern "js" fn window_window_remove_event_listener(window_self : Window, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn window_window_remove_event_listener(window_self : Window, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (window_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3066,7 +3066,7 @@ extern "js" fn window_window_remove_event_listener(window_self : Window, type_ :
 ///|
 /// Calls `Window.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Window/removeEventListener
-pub fn Window::remove_event_listener(self : Window, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Window::remove_event_listener(self : Window, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     window_window_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -4448,7 +4448,7 @@ pub fn VisualViewport::set_onscrollend(self : VisualViewport, value : (@Event.Ev
 }
 
 ///|
-extern "js" fn window_visualviewport_add_event_listener(visualviewport_self : VisualViewport, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn window_visualviewport_add_event_listener(visualviewport_self : VisualViewport, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (visualviewport_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4461,7 +4461,7 @@ extern "js" fn window_visualviewport_add_event_listener(visualviewport_self : Vi
 ///|
 /// Calls `VisualViewport.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport/addEventListener
-pub fn VisualViewport::add_event_listener(self : VisualViewport, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn VisualViewport::add_event_listener(self : VisualViewport, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     window_visualviewport_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4469,7 +4469,7 @@ pub fn VisualViewport::add_event_listener(self : VisualViewport, type_ : String,
 }
 
 ///|
-extern "js" fn window_visualviewport_remove_event_listener(visualviewport_self : VisualViewport, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn window_visualviewport_remove_event_listener(visualviewport_self : VisualViewport, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (visualviewport_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4479,7 +4479,7 @@ extern "js" fn window_visualviewport_remove_event_listener(visualviewport_self :
 ///|
 /// Calls `VisualViewport.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport/removeEventListener
-pub fn VisualViewport::remove_event_listener(self : VisualViewport, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn VisualViewport::remove_event_listener(self : VisualViewport, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     window_visualviewport_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

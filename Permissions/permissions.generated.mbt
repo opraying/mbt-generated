@@ -56,6 +56,51 @@ pub fn PermissionState::from_string(s : String) -> PermissionState? {
 }
 
 ///|
+/// Opaque handle to a JavaScript `Permissions` object (`navigator.permissions`).
+/// Docs: https://w3c.github.io/permissions/
+#external
+pub type Permissions
+
+///|
+/// View this `Permissions` handle as an untyped `@JsRuntime.Any`.
+/// Docs: https://w3c.github.io/permissions/
+pub fn Permissions::as_any(self : Permissions) -> @JsRuntime.Any = "%identity"
+
+///|
+/// `Permissions` implements `@JsRuntime.JsValue`.
+/// Docs: https://w3c.github.io/permissions/
+pub impl @JsRuntime.JsValue for Permissions with as_any(self : Permissions) {
+  self.as_any()
+}
+
+///|
+extern "js" fn permissions_permissions_cast(v : @JsRuntime.Any) -> Bool =
+  #| (v) => { try { const C = globalThis.Permissions; return typeof C === "function" && v instanceof C; } catch (_) { return false; } }
+
+///|
+/// Checked downcast: `Some` when the value is `instanceof Permissions` (`None` on hosts without it).
+/// Docs: https://w3c.github.io/permissions/
+pub fn[S : @JsRuntime.JsValue] Permissions::cast(value : S) -> Permissions? {
+  let raw = value.as_any()
+  if permissions_permissions_cast(raw) {
+    Some(@JsRuntime.from_any(raw))
+  } else {
+    None
+  }
+}
+
+///|
+extern "js" fn permissions_permissions_method_query(permissions_self : Permissions, name : @JsRuntime.Any) -> @JsRuntime.Promise[PermissionStatus] =
+  #| (permissions_self, name) => permissions_self.query({ name })
+
+///|
+/// Calls `Permissions.prototype.query({ name })`.
+/// Docs: https://w3c.github.io/permissions/
+pub async fn Permissions::query(self : Permissions, name~ : String) -> PermissionStatus raise @JsRuntime.JsError {
+  @JsRuntime.try_promise(fn() { permissions_permissions_method_query(self, @JsRuntime.any(name)) }).wait()
+}
+
+///|
 extern "js" fn permissions_permissions_query(name : @JsRuntime.Any) -> @JsRuntime.Promise[PermissionStatus] =
   #| (name) => {
   #|   const _i = {};

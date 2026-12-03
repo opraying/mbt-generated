@@ -90,29 +90,18 @@ pub fn SharedWorker::port(self : SharedWorker) -> @Message.MessagePort {
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_get_onerror(sharedworker_self : SharedWorker) -> @JsRuntime.Any =
-  #| (sharedworker_self) => sharedworker_self.onerror
-
-///|
-/// Reads `SharedWorker.prototype.onerror`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/onerror
-pub fn SharedWorker::onerror(self : SharedWorker) -> @JsRuntime.Any {
-  sharedworker_sharedworker_get_onerror(self)
-}
-
-///|
 extern "js" fn sharedworker_sharedworker_set_onerror(sharedworker_self : SharedWorker, value : @JsRuntime.Any) -> Unit =
   #| (sharedworker_self, value) => { sharedworker_self.onerror = value; }
 
 ///|
 /// Sets `SharedWorker.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/onerror
-pub fn SharedWorker::set_onerror(self : SharedWorker, value : @JsRuntime.Any) -> Unit {
-  sharedworker_sharedworker_set_onerror(self, value)
+pub fn SharedWorker::set_onerror(self : SharedWorker, value : (@Event.Event) -> Unit) -> Unit {
+  sharedworker_sharedworker_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_add_event_listener(sharedworker_self : SharedWorker, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn sharedworker_sharedworker_add_event_listener(sharedworker_self : SharedWorker, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (sharedworker_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -125,7 +114,7 @@ extern "js" fn sharedworker_sharedworker_add_event_listener(sharedworker_self : 
 ///|
 /// Calls `SharedWorker.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/addEventListener
-pub fn SharedWorker::add_event_listener(self : SharedWorker, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SharedWorker::add_event_listener(self : SharedWorker, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     sharedworker_sharedworker_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -133,7 +122,7 @@ pub fn SharedWorker::add_event_listener(self : SharedWorker, type_ : String, cal
 }
 
 ///|
-extern "js" fn sharedworker_sharedworker_remove_event_listener(sharedworker_self : SharedWorker, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn sharedworker_sharedworker_remove_event_listener(sharedworker_self : SharedWorker, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (sharedworker_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -143,7 +132,7 @@ extern "js" fn sharedworker_sharedworker_remove_event_listener(sharedworker_self
 ///|
 /// Calls `SharedWorker.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker/removeEventListener
-pub fn SharedWorker::remove_event_listener(self : SharedWorker, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SharedWorker::remove_event_listener(self : SharedWorker, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     sharedworker_sharedworker_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

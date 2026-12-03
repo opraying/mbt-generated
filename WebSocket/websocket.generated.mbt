@@ -223,7 +223,7 @@ pub fn WebSocket::close(self : WebSocket, code? : Int, reason? : String) -> Unit
 }
 
 ///|
-extern "js" fn websocket_websocket_add_event_listener(websocket_self : WebSocket, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn websocket_websocket_add_event_listener(websocket_self : WebSocket, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (websocket_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -236,7 +236,7 @@ extern "js" fn websocket_websocket_add_event_listener(websocket_self : WebSocket
 ///|
 /// Calls `WebSocket.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/addEventListener
-pub fn WebSocket::add_event_listener(self : WebSocket, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn WebSocket::add_event_listener(self : WebSocket, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     websocket_websocket_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -244,7 +244,7 @@ pub fn WebSocket::add_event_listener(self : WebSocket, type_ : String, callback 
 }
 
 ///|
-extern "js" fn websocket_websocket_remove_event_listener(websocket_self : WebSocket, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn websocket_websocket_remove_event_listener(websocket_self : WebSocket, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (websocket_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -254,7 +254,7 @@ extern "js" fn websocket_websocket_remove_event_listener(websocket_self : WebSoc
 ///|
 /// Calls `WebSocket.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/removeEventListener
-pub fn WebSocket::remove_event_listener(self : WebSocket, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn WebSocket::remove_event_listener(self : WebSocket, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     websocket_websocket_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

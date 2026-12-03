@@ -215,6 +215,97 @@ pub fn NotificationPermission::from_string(s : String) -> NotificationPermission
 }
 
 ///|
+/// Typed handle for JS dictionary `ColorSelectionResult`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open
+#external
+pub type ColorSelectionResult
+
+///|
+/// View this `ColorSelectionResult` as an untyped `@JsRuntime.Any`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open
+pub fn ColorSelectionResult::as_any(self : ColorSelectionResult) -> @JsRuntime.Any = "%identity"
+
+///|
+/// `ColorSelectionResult` implements `@JsRuntime.JsValue`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open
+pub impl @JsRuntime.JsValue for ColorSelectionResult with as_any(self : ColorSelectionResult) {
+  self.as_any()
+}
+
+///|
+extern "js" fn browsersystem_colorselectionresult_get_s_rgb_hex(bag : ColorSelectionResult) -> String =
+  #| (x) => x.sRGBHex
+
+///|
+/// Reads `ColorSelectionResult.sRGBHex`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open
+pub fn ColorSelectionResult::s_rgb_hex(self : ColorSelectionResult) -> String {
+  browsersystem_colorselectionresult_get_s_rgb_hex(self)
+}
+
+///|
+/// Typed handle for JS dictionary `NotificationAction`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
+#external
+pub type NotificationAction
+
+///|
+/// View this `NotificationAction` as an untyped `@JsRuntime.Any`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
+pub fn NotificationAction::as_any(self : NotificationAction) -> @JsRuntime.Any = "%identity"
+
+///|
+/// `NotificationAction` implements `@JsRuntime.JsValue`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
+pub impl @JsRuntime.JsValue for NotificationAction with as_any(self : NotificationAction) {
+  self.as_any()
+}
+
+///|
+extern "js" fn browsersystem_notificationaction_get_action(bag : NotificationAction) -> String =
+  #| (x) => x.action
+
+///|
+/// Reads `NotificationAction.action`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
+pub fn NotificationAction::action(self : NotificationAction) -> String {
+  browsersystem_notificationaction_get_action(self)
+}
+
+///|
+extern "js" fn browsersystem_notificationaction_get_title(bag : NotificationAction) -> String =
+  #| (x) => x.title
+
+///|
+/// Reads `NotificationAction.title`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
+pub fn NotificationAction::title(self : NotificationAction) -> String {
+  browsersystem_notificationaction_get_title(self)
+}
+
+///|
+extern "js" fn browsersystem_notificationaction_get_navigate(bag : NotificationAction) -> @JsRuntime.Any =
+  #| (x) => (x == null ? undefined : x.navigate)
+
+///|
+/// Reads `NotificationAction.navigate`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
+pub fn NotificationAction::navigate(self : NotificationAction) -> String? {
+  @JsRuntime.identity_option(browsersystem_notificationaction_get_navigate(self))
+}
+
+///|
+extern "js" fn browsersystem_notificationaction_get_icon(bag : NotificationAction) -> @JsRuntime.Any =
+  #| (x) => (x == null ? undefined : x.icon)
+
+///|
+/// Reads `NotificationAction.icon`.
+/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
+pub fn NotificationAction::icon(self : NotificationAction) -> String? {
+  @JsRuntime.identity_option(browsersystem_notificationaction_get_icon(self))
+}
+
+///|
 /// Opaque handle to a JavaScript `WakeLock`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLock
 #external
@@ -360,7 +451,7 @@ pub async fn Clipboard::write_text(self : Clipboard, data : String) -> Unit rais
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_add_event_listener(clipboard_self : Clipboard, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_clipboard_add_event_listener(clipboard_self : Clipboard, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (clipboard_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -373,7 +464,7 @@ extern "js" fn browsersystem_clipboard_add_event_listener(clipboard_self : Clipb
 ///|
 /// Calls `Clipboard.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/addEventListener
-pub fn Clipboard::add_event_listener(self : Clipboard, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Clipboard::add_event_listener(self : Clipboard, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     browsersystem_clipboard_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -381,7 +472,7 @@ pub fn Clipboard::add_event_listener(self : Clipboard, type_ : String, callback 
 }
 
 ///|
-extern "js" fn browsersystem_clipboard_remove_event_listener(clipboard_self : Clipboard, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_clipboard_remove_event_listener(clipboard_self : Clipboard, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (clipboard_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -391,7 +482,7 @@ extern "js" fn browsersystem_clipboard_remove_event_listener(clipboard_self : Cl
 ///|
 /// Calls `Clipboard.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/removeEventListener
-pub fn Clipboard::remove_event_listener(self : Clipboard, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Clipboard::remove_event_listener(self : Clipboard, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     browsersystem_clipboard_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -457,7 +548,7 @@ pub fn EyeDropper::new() -> EyeDropper raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn browsersystem_eyedropper_open(eyedropper_self : EyeDropper, signal : @JsRuntime.Any) -> @JsRuntime.Promise[@JsRuntime.Any] =
+extern "js" fn browsersystem_eyedropper_open(eyedropper_self : EyeDropper, signal : @JsRuntime.Any) -> @JsRuntime.Promise[ColorSelectionResult] =
   #| (eyedropper_self, signal) => {
   #|   let _i;
   #|   if (signal !== undefined) (_i || (_i = {})).signal = signal;
@@ -467,7 +558,7 @@ extern "js" fn browsersystem_eyedropper_open(eyedropper_self : EyeDropper, signa
 ///|
 /// Calls `EyeDropper.prototype.open()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper/open
-pub async fn EyeDropper::open(self : EyeDropper, signal? : @Abort.AbortSignal) -> @JsRuntime.Any raise @JsRuntime.JsError {
+pub async fn EyeDropper::open(self : EyeDropper, signal? : @Abort.AbortSignal) -> ColorSelectionResult raise @JsRuntime.JsError {
   @JsRuntime.try_promise(fn() { browsersystem_eyedropper_open(self, @JsRuntime.from_option_undef(signal)) }).wait()
 }
 
@@ -745,7 +836,7 @@ pub fn FileReader::set_onloadend(self : FileReader, value : (@Event.Event) -> Un
 }
 
 ///|
-extern "js" fn browsersystem_filereader_add_event_listener(filereader_self : FileReader, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_add_event_listener(filereader_self : FileReader, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (filereader_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -758,7 +849,7 @@ extern "js" fn browsersystem_filereader_add_event_listener(filereader_self : Fil
 ///|
 /// Calls `FileReader.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/addEventListener
-pub fn FileReader::add_event_listener(self : FileReader, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn FileReader::add_event_listener(self : FileReader, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     browsersystem_filereader_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -766,7 +857,7 @@ pub fn FileReader::add_event_listener(self : FileReader, type_ : String, callbac
 }
 
 ///|
-extern "js" fn browsersystem_filereader_remove_event_listener(filereader_self : FileReader, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_filereader_remove_event_listener(filereader_self : FileReader, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (filereader_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -776,7 +867,7 @@ extern "js" fn browsersystem_filereader_remove_event_listener(filereader_self : 
 ///|
 /// Calls `FileReader.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/FileReader/removeEventListener
-pub fn FileReader::remove_event_listener(self : FileReader, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn FileReader::remove_event_listener(self : FileReader, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     browsersystem_filereader_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -956,7 +1047,7 @@ extern "js" fn browsersystem_notification_new(title : String, dir : @JsRuntime.A
 /// Creates a `Notification` (`new Notification(…)`).
 /// Since: outside the WinterTC baseline; check is_available().
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/Notification
-pub fn Notification::new(title : String, dir? : NotificationDirection, lang? : String, body? : String, navigate? : String, tag? : String, image? : String, icon? : String, badge? : String, timestamp? : Double, renotify? : Bool, silent? : Bool, require_interaction? : Bool, data? : @JsRuntime.Any, actions? : ArrayView[@JsRuntime.Any]) -> Notification raise @JsRuntime.JsError {
+pub fn Notification::new(title : String, dir? : NotificationDirection, lang? : String, body? : String, navigate? : String, tag? : String, image? : String, icon? : String, badge? : String, timestamp? : Double, renotify? : Bool, silent? : Bool, require_interaction? : Bool, data? : @JsRuntime.Any, actions? : ArrayView[NotificationAction]) -> Notification raise @JsRuntime.JsError {
   require_available()
   @JsRuntime.from_any(@JsRuntime.try_sync(fn() { @JsRuntime.as_any(browsersystem_notification_new(title, @JsRuntime.from_option_undef(dir.map(fn(v) { v.to_string() })), @JsRuntime.from_option_undef(lang), @JsRuntime.from_option_undef(body), @JsRuntime.from_option_undef(navigate), @JsRuntime.from_option_undef(tag), @JsRuntime.from_option_undef(image), @JsRuntime.from_option_undef(icon), @JsRuntime.from_option_undef(badge), @JsRuntime.from_option_undef(timestamp), @JsRuntime.from_option_undef(renotify), @JsRuntime.from_option_undef(silent), @JsRuntime.from_option_undef(require_interaction), @JsRuntime.from_option_undef(data), @JsRuntime.from_option_undef((match actions { None => None; Some(a) => Some(FixedArray::from_array(a)) })))) }))
 }
@@ -1195,13 +1286,13 @@ pub fn Notification::data(self : Notification) -> @JsRuntime.Any {
 }
 
 ///|
-extern "js" fn browsersystem_notification_get_actions(notification_self : Notification) -> FixedArray[@JsRuntime.Any] =
+extern "js" fn browsersystem_notification_get_actions(notification_self : Notification) -> FixedArray[NotificationAction] =
   #| (notification_self) => notification_self.actions
 
 ///|
 /// Reads `Notification.prototype.actions`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/actions
-pub fn Notification::actions(self : Notification) -> Array[@JsRuntime.Any] {
+pub fn Notification::actions(self : Notification) -> Array[NotificationAction] {
   Array::from_fixed_array(browsersystem_notification_get_actions(self))
 }
 
@@ -1220,7 +1311,7 @@ pub fn Notification::close(self : Notification) -> Unit raise @JsRuntime.JsError
 }
 
 ///|
-extern "js" fn browsersystem_notification_add_event_listener(notification_self : Notification, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_notification_add_event_listener(notification_self : Notification, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (notification_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1233,7 +1324,7 @@ extern "js" fn browsersystem_notification_add_event_listener(notification_self :
 ///|
 /// Calls `Notification.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/addEventListener
-pub fn Notification::add_event_listener(self : Notification, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Notification::add_event_listener(self : Notification, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     browsersystem_notification_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1241,7 +1332,7 @@ pub fn Notification::add_event_listener(self : Notification, type_ : String, cal
 }
 
 ///|
-extern "js" fn browsersystem_notification_remove_event_listener(notification_self : Notification, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_notification_remove_event_listener(notification_self : Notification, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (notification_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1251,7 +1342,7 @@ extern "js" fn browsersystem_notification_remove_event_listener(notification_sel
 ///|
 /// Calls `Notification.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Notification/removeEventListener
-pub fn Notification::remove_event_listener(self : Notification, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Notification::remove_event_listener(self : Notification, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     browsersystem_notification_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -1463,7 +1554,7 @@ pub fn WakeLockSentinel::set_onrelease(self : WakeLockSentinel, value : (@Event.
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_add_event_listener(wakelocksentinel_self : WakeLockSentinel, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_wakelocksentinel_add_event_listener(wakelocksentinel_self : WakeLockSentinel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (wakelocksentinel_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1476,7 +1567,7 @@ extern "js" fn browsersystem_wakelocksentinel_add_event_listener(wakelocksentine
 ///|
 /// Calls `WakeLockSentinel.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel/addEventListener
-pub fn WakeLockSentinel::add_event_listener(self : WakeLockSentinel, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn WakeLockSentinel::add_event_listener(self : WakeLockSentinel, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     browsersystem_wakelocksentinel_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1484,7 +1575,7 @@ pub fn WakeLockSentinel::add_event_listener(self : WakeLockSentinel, type_ : Str
 }
 
 ///|
-extern "js" fn browsersystem_wakelocksentinel_remove_event_listener(wakelocksentinel_self : WakeLockSentinel, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn browsersystem_wakelocksentinel_remove_event_listener(wakelocksentinel_self : WakeLockSentinel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (wakelocksentinel_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1494,7 +1585,7 @@ extern "js" fn browsersystem_wakelocksentinel_remove_event_listener(wakelocksent
 ///|
 /// Calls `WakeLockSentinel.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/WakeLockSentinel/removeEventListener
-pub fn WakeLockSentinel::remove_event_listener(self : WakeLockSentinel, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn WakeLockSentinel::remove_event_listener(self : WakeLockSentinel, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     browsersystem_wakelocksentinel_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

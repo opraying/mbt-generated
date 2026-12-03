@@ -187,36 +187,14 @@ pub fn Worker::post_message_with_options(self : Worker, message : @JsRuntime.Any
 }
 
 ///|
-extern "js" fn worker_worker_get_onerror(worker_self : Worker) -> @JsRuntime.Any =
-  #| (worker_self) => worker_self.onerror
-
-///|
-/// Reads `Worker.prototype.onerror`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onerror
-pub fn Worker::onerror(self : Worker) -> @JsRuntime.Any {
-  worker_worker_get_onerror(self)
-}
-
-///|
 extern "js" fn worker_worker_set_onerror(worker_self : Worker, value : @JsRuntime.Any) -> Unit =
   #| (worker_self, value) => { worker_self.onerror = value; }
 
 ///|
 /// Sets `Worker.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onerror
-pub fn Worker::set_onerror(self : Worker, value : @JsRuntime.Any) -> Unit {
-  worker_worker_set_onerror(self, value)
-}
-
-///|
-extern "js" fn worker_worker_get_onmessage(worker_self : Worker) -> @JsRuntime.Any =
-  #| (worker_self) => worker_self.onmessage
-
-///|
-/// Reads `Worker.prototype.onmessage`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onmessage
-pub fn Worker::onmessage(self : Worker) -> @JsRuntime.Any {
-  worker_worker_get_onmessage(self)
+pub fn Worker::set_onerror(self : Worker, value : (@Event.Event) -> Unit) -> Unit {
+  worker_worker_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
@@ -226,19 +204,8 @@ extern "js" fn worker_worker_set_onmessage(worker_self : Worker, value : @JsRunt
 ///|
 /// Sets `Worker.prototype.onmessage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onmessage
-pub fn Worker::set_onmessage(self : Worker, value : @JsRuntime.Any) -> Unit {
-  worker_worker_set_onmessage(self, value)
-}
-
-///|
-extern "js" fn worker_worker_get_onmessageerror(worker_self : Worker) -> @JsRuntime.Any =
-  #| (worker_self) => worker_self.onmessageerror
-
-///|
-/// Reads `Worker.prototype.onmessageerror`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onmessageerror
-pub fn Worker::onmessageerror(self : Worker) -> @JsRuntime.Any {
-  worker_worker_get_onmessageerror(self)
+pub fn Worker::set_onmessage(self : Worker, value : (@Event.Event) -> Unit) -> Unit {
+  worker_worker_set_onmessage(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
@@ -248,12 +215,12 @@ extern "js" fn worker_worker_set_onmessageerror(worker_self : Worker, value : @J
 ///|
 /// Sets `Worker.prototype.onmessageerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/onmessageerror
-pub fn Worker::set_onmessageerror(self : Worker, value : @JsRuntime.Any) -> Unit {
-  worker_worker_set_onmessageerror(self, value)
+pub fn Worker::set_onmessageerror(self : Worker, value : (@Event.Event) -> Unit) -> Unit {
+  worker_worker_set_onmessageerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
-extern "js" fn worker_worker_add_event_listener(worker_self : Worker, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn worker_worker_add_event_listener(worker_self : Worker, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (worker_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -266,7 +233,7 @@ extern "js" fn worker_worker_add_event_listener(worker_self : Worker, type_ : St
 ///|
 /// Calls `Worker.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/addEventListener
-pub fn Worker::add_event_listener(self : Worker, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn Worker::add_event_listener(self : Worker, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     worker_worker_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -274,7 +241,7 @@ pub fn Worker::add_event_listener(self : Worker, type_ : String, callback : @JsR
 }
 
 ///|
-extern "js" fn worker_worker_remove_event_listener(worker_self : Worker, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn worker_worker_remove_event_listener(worker_self : Worker, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (worker_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -284,7 +251,7 @@ extern "js" fn worker_worker_remove_event_listener(worker_self : Worker, type_ :
 ///|
 /// Calls `Worker.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/Worker/removeEventListener
-pub fn Worker::remove_event_listener(self : Worker, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn Worker::remove_event_listener(self : Worker, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     worker_worker_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

@@ -142,36 +142,14 @@ pub fn EventSource::ready_state(self : EventSource) -> Int {
 }
 
 ///|
-extern "js" fn eventsource_eventsource_get_onopen(eventsource_self : EventSource) -> @JsRuntime.Any =
-  #| (eventsource_self) => eventsource_self.onopen
-
-///|
-/// Reads `EventSource.prototype.onopen`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onopen
-pub fn EventSource::onopen(self : EventSource) -> @JsRuntime.Any {
-  eventsource_eventsource_get_onopen(self)
-}
-
-///|
 extern "js" fn eventsource_eventsource_set_onopen(eventsource_self : EventSource, value : @JsRuntime.Any) -> Unit =
   #| (eventsource_self, value) => { eventsource_self.onopen = value; }
 
 ///|
 /// Sets `EventSource.prototype.onopen`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onopen
-pub fn EventSource::set_onopen(self : EventSource, value : @JsRuntime.Any) -> Unit {
-  eventsource_eventsource_set_onopen(self, value)
-}
-
-///|
-extern "js" fn eventsource_eventsource_get_onmessage(eventsource_self : EventSource) -> @JsRuntime.Any =
-  #| (eventsource_self) => eventsource_self.onmessage
-
-///|
-/// Reads `EventSource.prototype.onmessage`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onmessage
-pub fn EventSource::onmessage(self : EventSource) -> @JsRuntime.Any {
-  eventsource_eventsource_get_onmessage(self)
+pub fn EventSource::set_onopen(self : EventSource, value : (@Event.Event) -> Unit) -> Unit {
+  eventsource_eventsource_set_onopen(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
@@ -181,19 +159,8 @@ extern "js" fn eventsource_eventsource_set_onmessage(eventsource_self : EventSou
 ///|
 /// Sets `EventSource.prototype.onmessage`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onmessage
-pub fn EventSource::set_onmessage(self : EventSource, value : @JsRuntime.Any) -> Unit {
-  eventsource_eventsource_set_onmessage(self, value)
-}
-
-///|
-extern "js" fn eventsource_eventsource_get_onerror(eventsource_self : EventSource) -> @JsRuntime.Any =
-  #| (eventsource_self) => eventsource_self.onerror
-
-///|
-/// Reads `EventSource.prototype.onerror`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onerror
-pub fn EventSource::onerror(self : EventSource) -> @JsRuntime.Any {
-  eventsource_eventsource_get_onerror(self)
+pub fn EventSource::set_onmessage(self : EventSource, value : (@Event.Event) -> Unit) -> Unit {
+  eventsource_eventsource_set_onmessage(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
@@ -203,8 +170,8 @@ extern "js" fn eventsource_eventsource_set_onerror(eventsource_self : EventSourc
 ///|
 /// Sets `EventSource.prototype.onerror`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/onerror
-pub fn EventSource::set_onerror(self : EventSource, value : @JsRuntime.Any) -> Unit {
-  eventsource_eventsource_set_onerror(self, value)
+pub fn EventSource::set_onerror(self : EventSource, value : (@Event.Event) -> Unit) -> Unit {
+  eventsource_eventsource_set_onerror(self, @JsRuntime.from_fn1(value))
 }
 
 ///|
@@ -222,7 +189,7 @@ pub fn EventSource::close(self : EventSource) -> Unit raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn eventsource_eventsource_add_event_listener(eventsource_self : EventSource, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn eventsource_eventsource_add_event_listener(eventsource_self : EventSource, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (eventsource_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -235,7 +202,7 @@ extern "js" fn eventsource_eventsource_add_event_listener(eventsource_self : Eve
 ///|
 /// Calls `EventSource.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/addEventListener
-pub fn EventSource::add_event_listener(self : EventSource, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn EventSource::add_event_listener(self : EventSource, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     eventsource_eventsource_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -243,7 +210,7 @@ pub fn EventSource::add_event_listener(self : EventSource, type_ : String, callb
 }
 
 ///|
-extern "js" fn eventsource_eventsource_remove_event_listener(eventsource_self : EventSource, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn eventsource_eventsource_remove_event_listener(eventsource_self : EventSource, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (eventsource_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -253,7 +220,7 @@ extern "js" fn eventsource_eventsource_remove_event_listener(eventsource_self : 
 ///|
 /// Calls `EventSource.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/EventSource/removeEventListener
-pub fn EventSource::remove_event_listener(self : EventSource, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn EventSource::remove_event_listener(self : EventSource, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     eventsource_eventsource_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

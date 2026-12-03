@@ -2493,7 +2493,7 @@ pub fn GPUDevice::set_label(self : GPUDevice, value : String) -> Unit {
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_add_event_listener(gpudevice_self : GPUDevice, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpudevice_add_event_listener(gpudevice_self : GPUDevice, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (gpudevice_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2506,7 +2506,7 @@ extern "js" fn webgpu_gpudevice_add_event_listener(gpudevice_self : GPUDevice, t
 ///|
 /// Calls `GPUDevice.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/addEventListener
-pub fn GPUDevice::add_event_listener(self : GPUDevice, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn GPUDevice::add_event_listener(self : GPUDevice, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webgpu_gpudevice_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -2514,7 +2514,7 @@ pub fn GPUDevice::add_event_listener(self : GPUDevice, type_ : String, callback 
 }
 
 ///|
-extern "js" fn webgpu_gpudevice_remove_event_listener(gpudevice_self : GPUDevice, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webgpu_gpudevice_remove_event_listener(gpudevice_self : GPUDevice, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (gpudevice_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2524,7 +2524,7 @@ extern "js" fn webgpu_gpudevice_remove_event_listener(gpudevice_self : GPUDevice
 ///|
 /// Calls `GPUDevice.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/removeEventListener
-pub fn GPUDevice::remove_event_listener(self : GPUDevice, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn GPUDevice::remove_event_listener(self : GPUDevice, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webgpu_gpudevice_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

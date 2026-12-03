@@ -95,17 +95,6 @@ pub fn MessagePort::close(self : MessagePort) -> Unit raise @JsRuntime.JsError {
 }
 
 ///|
-extern "js" fn message_messageport_get_onmessage(messageport_self : MessagePort) -> @JsRuntime.Any =
-  #| (messageport_self) => messageport_self.onmessage
-
-///|
-/// Reads `MessagePort.prototype.onmessage`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/onmessage
-pub fn MessagePort::onmessage(self : MessagePort) -> @JsRuntime.Any {
-  message_messageport_get_onmessage(self)
-}
-
-///|
 extern "js" fn message_messageport_set_onmessage(messageport_self : MessagePort, value : @JsRuntime.Any) -> Unit =
   #| (messageport_self, value) => { messageport_self.onmessage = value; }
 
@@ -114,17 +103,6 @@ extern "js" fn message_messageport_set_onmessage(messageport_self : MessagePort,
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/onmessage
 pub fn MessagePort::set_onmessage(self : MessagePort, value : @JsRuntime.Any) -> Unit {
   message_messageport_set_onmessage(self, value)
-}
-
-///|
-extern "js" fn message_messageport_get_onmessageerror(messageport_self : MessagePort) -> @JsRuntime.Any =
-  #| (messageport_self) => messageport_self.onmessageerror
-
-///|
-/// Reads `MessagePort.prototype.onmessageerror`.
-/// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MessagePort/onmessageerror
-pub fn MessagePort::onmessageerror(self : MessagePort) -> @JsRuntime.Any {
-  message_messageport_get_onmessageerror(self)
 }
 
 ///|

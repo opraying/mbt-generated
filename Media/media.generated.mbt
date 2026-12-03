@@ -1788,7 +1788,7 @@ pub fn MediaSource::is_type_supported(type_ : String) -> Bool raise @JsRuntime.J
 }
 
 ///|
-extern "js" fn media_mediasource_add_event_listener(mediasource_self : MediaSource, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediasource_add_event_listener(mediasource_self : MediaSource, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (mediasource_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1801,7 +1801,7 @@ extern "js" fn media_mediasource_add_event_listener(mediasource_self : MediaSour
 ///|
 /// Calls `MediaSource.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/addEventListener
-pub fn MediaSource::add_event_listener(self : MediaSource, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn MediaSource::add_event_listener(self : MediaSource, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediasource_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1809,7 +1809,7 @@ pub fn MediaSource::add_event_listener(self : MediaSource, type_ : String, callb
 }
 
 ///|
-extern "js" fn media_mediasource_remove_event_listener(mediasource_self : MediaSource, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediasource_remove_event_listener(mediasource_self : MediaSource, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (mediasource_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1819,7 +1819,7 @@ extern "js" fn media_mediasource_remove_event_listener(mediasource_self : MediaS
 ///|
 /// Calls `MediaSource.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaSource/removeEventListener
-pub fn MediaSource::remove_event_listener(self : MediaSource, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn MediaSource::remove_event_listener(self : MediaSource, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediasource_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -2056,7 +2056,7 @@ pub fn MediaStream::set_onremovetrack(self : MediaStream, value : (@Event.Event)
 }
 
 ///|
-extern "js" fn media_mediastream_add_event_listener(mediastream_self : MediaStream, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastream_add_event_listener(mediastream_self : MediaStream, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (mediastream_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2069,7 +2069,7 @@ extern "js" fn media_mediastream_add_event_listener(mediastream_self : MediaStre
 ///|
 /// Calls `MediaStream.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/addEventListener
-pub fn MediaStream::add_event_listener(self : MediaStream, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn MediaStream::add_event_listener(self : MediaStream, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediastream_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -2077,7 +2077,7 @@ pub fn MediaStream::add_event_listener(self : MediaStream, type_ : String, callb
 }
 
 ///|
-extern "js" fn media_mediastream_remove_event_listener(mediastream_self : MediaStream, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastream_remove_event_listener(mediastream_self : MediaStream, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (mediastream_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2087,7 +2087,7 @@ extern "js" fn media_mediastream_remove_event_listener(mediastream_self : MediaS
 ///|
 /// Calls `MediaStream.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStream/removeEventListener
-pub fn MediaStream::remove_event_listener(self : MediaStream, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn MediaStream::remove_event_listener(self : MediaStream, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediastream_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -2207,7 +2207,7 @@ pub async fn MediaDevices::get_user_media(self : MediaDevices, video? : @JsRunti
 }
 
 ///|
-extern "js" fn media_mediadevices_add_event_listener(mediadevices_self : MediaDevices, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediadevices_add_event_listener(mediadevices_self : MediaDevices, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (mediadevices_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2220,7 +2220,7 @@ extern "js" fn media_mediadevices_add_event_listener(mediadevices_self : MediaDe
 ///|
 /// Calls `MediaDevices.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/addEventListener
-pub fn MediaDevices::add_event_listener(self : MediaDevices, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn MediaDevices::add_event_listener(self : MediaDevices, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediadevices_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -2228,7 +2228,7 @@ pub fn MediaDevices::add_event_listener(self : MediaDevices, type_ : String, cal
 }
 
 ///|
-extern "js" fn media_mediadevices_remove_event_listener(mediadevices_self : MediaDevices, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediadevices_remove_event_listener(mediadevices_self : MediaDevices, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (mediadevices_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2238,7 +2238,7 @@ extern "js" fn media_mediadevices_remove_event_listener(mediadevices_self : Medi
 ///|
 /// Calls `MediaDevices.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/removeEventListener
-pub fn MediaDevices::remove_event_listener(self : MediaDevices, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn MediaDevices::remove_event_listener(self : MediaDevices, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediadevices_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -2649,7 +2649,7 @@ pub fn SourceBuffer::remove(self : SourceBuffer, start : Double, end : Double) -
 }
 
 ///|
-extern "js" fn media_sourcebuffer_add_event_listener(sourcebuffer_self : SourceBuffer, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_add_event_listener(sourcebuffer_self : SourceBuffer, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (sourcebuffer_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2662,7 +2662,7 @@ extern "js" fn media_sourcebuffer_add_event_listener(sourcebuffer_self : SourceB
 ///|
 /// Calls `SourceBuffer.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/addEventListener
-pub fn SourceBuffer::add_event_listener(self : SourceBuffer, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SourceBuffer::add_event_listener(self : SourceBuffer, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_sourcebuffer_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -2670,7 +2670,7 @@ pub fn SourceBuffer::add_event_listener(self : SourceBuffer, type_ : String, cal
 }
 
 ///|
-extern "js" fn media_sourcebuffer_remove_event_listener(sourcebuffer_self : SourceBuffer, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebuffer_remove_event_listener(sourcebuffer_self : SourceBuffer, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (sourcebuffer_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2680,7 +2680,7 @@ extern "js" fn media_sourcebuffer_remove_event_listener(sourcebuffer_self : Sour
 ///|
 /// Calls `SourceBuffer.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBuffer/removeEventListener
-pub fn SourceBuffer::remove_event_listener(self : SourceBuffer, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SourceBuffer::remove_event_listener(self : SourceBuffer, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_sourcebuffer_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -2989,7 +2989,7 @@ pub fn MediaRecorder::is_type_supported(type_ : String) -> Bool raise @JsRuntime
 }
 
 ///|
-extern "js" fn media_mediarecorder_add_event_listener(mediarecorder_self : MediaRecorder, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_add_event_listener(mediarecorder_self : MediaRecorder, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (mediarecorder_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3002,7 +3002,7 @@ extern "js" fn media_mediarecorder_add_event_listener(mediarecorder_self : Media
 ///|
 /// Calls `MediaRecorder.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/addEventListener
-pub fn MediaRecorder::add_event_listener(self : MediaRecorder, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn MediaRecorder::add_event_listener(self : MediaRecorder, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediarecorder_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -3010,7 +3010,7 @@ pub fn MediaRecorder::add_event_listener(self : MediaRecorder, type_ : String, c
 }
 
 ///|
-extern "js" fn media_mediarecorder_remove_event_listener(mediarecorder_self : MediaRecorder, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediarecorder_remove_event_listener(mediarecorder_self : MediaRecorder, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (mediarecorder_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3020,7 +3020,7 @@ extern "js" fn media_mediarecorder_remove_event_listener(mediarecorder_self : Me
 ///|
 /// Calls `MediaRecorder.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder/removeEventListener
-pub fn MediaRecorder::remove_event_listener(self : MediaRecorder, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn MediaRecorder::remove_event_listener(self : MediaRecorder, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediarecorder_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -3349,7 +3349,7 @@ pub fn RTCDataChannel::send_bytes_data(self : RTCDataChannel, data : Bytes) -> U
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_add_event_listener(rtcdatachannel_self : RTCDataChannel, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_add_event_listener(rtcdatachannel_self : RTCDataChannel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (rtcdatachannel_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3362,7 +3362,7 @@ extern "js" fn media_rtcdatachannel_add_event_listener(rtcdatachannel_self : RTC
 ///|
 /// Calls `RTCDataChannel.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/addEventListener
-pub fn RTCDataChannel::add_event_listener(self : RTCDataChannel, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn RTCDataChannel::add_event_listener(self : RTCDataChannel, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_rtcdatachannel_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -3370,7 +3370,7 @@ pub fn RTCDataChannel::add_event_listener(self : RTCDataChannel, type_ : String,
 }
 
 ///|
-extern "js" fn media_rtcdatachannel_remove_event_listener(rtcdatachannel_self : RTCDataChannel, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcdatachannel_remove_event_listener(rtcdatachannel_self : RTCDataChannel, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (rtcdatachannel_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3380,7 +3380,7 @@ extern "js" fn media_rtcdatachannel_remove_event_listener(rtcdatachannel_self : 
 ///|
 /// Calls `RTCDataChannel.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/removeEventListener
-pub fn RTCDataChannel::remove_event_listener(self : RTCDataChannel, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn RTCDataChannel::remove_event_listener(self : RTCDataChannel, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_rtcdatachannel_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -4097,7 +4097,7 @@ pub async fn MediaStreamTrack::apply_constraints(self : MediaStreamTrack, width?
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_add_event_listener(mediastreamtrack_self : MediaStreamTrack, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastreamtrack_add_event_listener(mediastreamtrack_self : MediaStreamTrack, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (mediastreamtrack_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4110,7 +4110,7 @@ extern "js" fn media_mediastreamtrack_add_event_listener(mediastreamtrack_self :
 ///|
 /// Calls `MediaStreamTrack.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/addEventListener
-pub fn MediaStreamTrack::add_event_listener(self : MediaStreamTrack, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn MediaStreamTrack::add_event_listener(self : MediaStreamTrack, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediastreamtrack_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4118,7 +4118,7 @@ pub fn MediaStreamTrack::add_event_listener(self : MediaStreamTrack, type_ : Str
 }
 
 ///|
-extern "js" fn media_mediastreamtrack_remove_event_listener(mediastreamtrack_self : MediaStreamTrack, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_mediastreamtrack_remove_event_listener(mediastreamtrack_self : MediaStreamTrack, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (mediastreamtrack_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4128,7 +4128,7 @@ extern "js" fn media_mediastreamtrack_remove_event_listener(mediastreamtrack_sel
 ///|
 /// Calls `MediaStreamTrack.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamTrack/removeEventListener
-pub fn MediaStreamTrack::remove_event_listener(self : MediaStreamTrack, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn MediaStreamTrack::remove_event_listener(self : MediaStreamTrack, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_mediastreamtrack_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -4244,7 +4244,7 @@ pub fn SourceBufferList::item(self : SourceBufferList, index : Int) -> SourceBuf
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_add_event_listener(sourcebufferlist_self : SourceBufferList, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebufferlist_add_event_listener(sourcebufferlist_self : SourceBufferList, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (sourcebufferlist_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4257,7 +4257,7 @@ extern "js" fn media_sourcebufferlist_add_event_listener(sourcebufferlist_self :
 ///|
 /// Calls `SourceBufferList.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList/addEventListener
-pub fn SourceBufferList::add_event_listener(self : SourceBufferList, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn SourceBufferList::add_event_listener(self : SourceBufferList, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_sourcebufferlist_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4265,7 +4265,7 @@ pub fn SourceBufferList::add_event_listener(self : SourceBufferList, type_ : Str
 }
 
 ///|
-extern "js" fn media_sourcebufferlist_remove_event_listener(sourcebufferlist_self : SourceBufferList, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_sourcebufferlist_remove_event_listener(sourcebufferlist_self : SourceBufferList, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (sourcebufferlist_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4275,7 +4275,7 @@ extern "js" fn media_sourcebufferlist_remove_event_listener(sourcebufferlist_sel
 ///|
 /// Calls `SourceBufferList.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/SourceBufferList/removeEventListener
-pub fn SourceBufferList::remove_event_listener(self : SourceBufferList, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn SourceBufferList::remove_event_listener(self : SourceBufferList, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_sourcebufferlist_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -4902,7 +4902,7 @@ pub fn RTCPeerConnection::set_ondatachannel(self : RTCPeerConnection, value : (@
 
 // skip RTCPeerConnection.getStats: unknown interface RTCStatsReport
 ///|
-extern "js" fn media_rtcpeerconnection_add_event_listener(rtcpeerconnection_self : RTCPeerConnection, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_add_event_listener(rtcpeerconnection_self : RTCPeerConnection, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (rtcpeerconnection_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4915,7 +4915,7 @@ extern "js" fn media_rtcpeerconnection_add_event_listener(rtcpeerconnection_self
 ///|
 /// Calls `RTCPeerConnection.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/addEventListener
-pub fn RTCPeerConnection::add_event_listener(self : RTCPeerConnection, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn RTCPeerConnection::add_event_listener(self : RTCPeerConnection, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_rtcpeerconnection_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4923,7 +4923,7 @@ pub fn RTCPeerConnection::add_event_listener(self : RTCPeerConnection, type_ : S
 }
 
 ///|
-extern "js" fn media_rtcpeerconnection_remove_event_listener(rtcpeerconnection_self : RTCPeerConnection, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn media_rtcpeerconnection_remove_event_listener(rtcpeerconnection_self : RTCPeerConnection, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (rtcpeerconnection_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4933,7 +4933,7 @@ extern "js" fn media_rtcpeerconnection_remove_event_listener(rtcpeerconnection_s
 ///|
 /// Calls `RTCPeerConnection.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/removeEventListener
-pub fn RTCPeerConnection::remove_event_listener(self : RTCPeerConnection, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn RTCPeerConnection::remove_event_listener(self : RTCPeerConnection, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     media_rtcpeerconnection_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()

@@ -885,7 +885,7 @@ pub fn GainNode::set_channel_interpretation(self : GainNode, value : ChannelInte
 }
 
 ///|
-extern "js" fn webaudio_gainnode_add_event_listener(gainnode_self : GainNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_gainnode_add_event_listener(gainnode_self : GainNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (gainnode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -898,7 +898,7 @@ extern "js" fn webaudio_gainnode_add_event_listener(gainnode_self : GainNode, ty
 ///|
 /// Calls `GainNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/addEventListener
-pub fn GainNode::add_event_listener(self : GainNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn GainNode::add_event_listener(self : GainNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_gainnode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -906,7 +906,7 @@ pub fn GainNode::add_event_listener(self : GainNode, type_ : String, callback : 
 }
 
 ///|
-extern "js" fn webaudio_gainnode_remove_event_listener(gainnode_self : GainNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_gainnode_remove_event_listener(gainnode_self : GainNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (gainnode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -916,7 +916,7 @@ extern "js" fn webaudio_gainnode_remove_event_listener(gainnode_self : GainNode,
 ///|
 /// Calls `GainNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/GainNode/removeEventListener
-pub fn GainNode::remove_event_listener(self : GainNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn GainNode::remove_event_listener(self : GainNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_gainnode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -1209,7 +1209,7 @@ pub fn AudioNode::set_channel_interpretation(self : AudioNode, value : ChannelIn
 }
 
 ///|
-extern "js" fn webaudio_audionode_add_event_listener(audionode_self : AudioNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audionode_add_event_listener(audionode_self : AudioNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (audionode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1222,7 +1222,7 @@ extern "js" fn webaudio_audionode_add_event_listener(audionode_self : AudioNode,
 ///|
 /// Calls `AudioNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/addEventListener
-pub fn AudioNode::add_event_listener(self : AudioNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn AudioNode::add_event_listener(self : AudioNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audionode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1230,7 +1230,7 @@ pub fn AudioNode::add_event_listener(self : AudioNode, type_ : String, callback 
 }
 
 ///|
-extern "js" fn webaudio_audionode_remove_event_listener(audionode_self : AudioNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audionode_remove_event_listener(audionode_self : AudioNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (audionode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1240,7 +1240,7 @@ extern "js" fn webaudio_audionode_remove_event_listener(audionode_self : AudioNo
 ///|
 /// Calls `AudioNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioNode/removeEventListener
-pub fn AudioNode::remove_event_listener(self : AudioNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn AudioNode::remove_event_listener(self : AudioNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audionode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -1577,7 +1577,7 @@ pub fn DelayNode::set_channel_interpretation(self : DelayNode, value : ChannelIn
 }
 
 ///|
-extern "js" fn webaudio_delaynode_add_event_listener(delaynode_self : DelayNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_delaynode_add_event_listener(delaynode_self : DelayNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (delaynode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1590,7 +1590,7 @@ extern "js" fn webaudio_delaynode_add_event_listener(delaynode_self : DelayNode,
 ///|
 /// Calls `DelayNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/addEventListener
-pub fn DelayNode::add_event_listener(self : DelayNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn DelayNode::add_event_listener(self : DelayNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_delaynode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -1598,7 +1598,7 @@ pub fn DelayNode::add_event_listener(self : DelayNode, type_ : String, callback 
 }
 
 ///|
-extern "js" fn webaudio_delaynode_remove_event_listener(delaynode_self : DelayNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_delaynode_remove_event_listener(delaynode_self : DelayNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (delaynode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -1608,7 +1608,7 @@ extern "js" fn webaudio_delaynode_remove_event_listener(delaynode_self : DelayNo
 ///|
 /// Calls `DelayNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DelayNode/removeEventListener
-pub fn DelayNode::remove_event_listener(self : DelayNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn DelayNode::remove_event_listener(self : DelayNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_delaynode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -2415,7 +2415,7 @@ pub fn AnalyserNode::set_channel_interpretation(self : AnalyserNode, value : Cha
 }
 
 ///|
-extern "js" fn webaudio_analysernode_add_event_listener(analysernode_self : AnalyserNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_analysernode_add_event_listener(analysernode_self : AnalyserNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (analysernode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2428,7 +2428,7 @@ extern "js" fn webaudio_analysernode_add_event_listener(analysernode_self : Anal
 ///|
 /// Calls `AnalyserNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/addEventListener
-pub fn AnalyserNode::add_event_listener(self : AnalyserNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn AnalyserNode::add_event_listener(self : AnalyserNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_analysernode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -2436,7 +2436,7 @@ pub fn AnalyserNode::add_event_listener(self : AnalyserNode, type_ : String, cal
 }
 
 ///|
-extern "js" fn webaudio_analysernode_remove_event_listener(analysernode_self : AnalyserNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_analysernode_remove_event_listener(analysernode_self : AnalyserNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (analysernode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2446,7 +2446,7 @@ extern "js" fn webaudio_analysernode_remove_event_listener(analysernode_self : A
 ///|
 /// Calls `AnalyserNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/removeEventListener
-pub fn AnalyserNode::remove_event_listener(self : AnalyserNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn AnalyserNode::remove_event_listener(self : AnalyserNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_analysernode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -2897,7 +2897,7 @@ pub async fn AudioContext::decode_audio_data(self : AudioContext, audio_data : B
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_add_event_listener(audiocontext_self : AudioContext, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiocontext_add_event_listener(audiocontext_self : AudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (audiocontext_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2910,7 +2910,7 @@ extern "js" fn webaudio_audiocontext_add_event_listener(audiocontext_self : Audi
 ///|
 /// Calls `AudioContext.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/addEventListener
-pub fn AudioContext::add_event_listener(self : AudioContext, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn AudioContext::add_event_listener(self : AudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audiocontext_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -2918,7 +2918,7 @@ pub fn AudioContext::add_event_listener(self : AudioContext, type_ : String, cal
 }
 
 ///|
-extern "js" fn webaudio_audiocontext_remove_event_listener(audiocontext_self : AudioContext, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiocontext_remove_event_listener(audiocontext_self : AudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (audiocontext_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -2928,7 +2928,7 @@ extern "js" fn webaudio_audiocontext_remove_event_listener(audiocontext_self : A
 ///|
 /// Calls `AudioContext.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/removeEventListener
-pub fn AudioContext::remove_event_listener(self : AudioContext, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn AudioContext::remove_event_listener(self : AudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audiocontext_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -3512,7 +3512,7 @@ pub fn ConvolverNode::set_channel_interpretation(self : ConvolverNode, value : C
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_add_event_listener(convolvernode_self : ConvolverNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_convolvernode_add_event_listener(convolvernode_self : ConvolverNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (convolvernode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3525,7 +3525,7 @@ extern "js" fn webaudio_convolvernode_add_event_listener(convolvernode_self : Co
 ///|
 /// Calls `ConvolverNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/addEventListener
-pub fn ConvolverNode::add_event_listener(self : ConvolverNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn ConvolverNode::add_event_listener(self : ConvolverNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_convolvernode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -3533,7 +3533,7 @@ pub fn ConvolverNode::add_event_listener(self : ConvolverNode, type_ : String, c
 }
 
 ///|
-extern "js" fn webaudio_convolvernode_remove_event_listener(convolvernode_self : ConvolverNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_convolvernode_remove_event_listener(convolvernode_self : ConvolverNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (convolvernode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3543,7 +3543,7 @@ extern "js" fn webaudio_convolvernode_remove_event_listener(convolvernode_self :
 ///|
 /// Calls `ConvolverNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/ConvolverNode/removeEventListener
-pub fn ConvolverNode::remove_event_listener(self : ConvolverNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn ConvolverNode::remove_event_listener(self : ConvolverNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_convolvernode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -3980,7 +3980,7 @@ pub fn OscillatorNode::set_channel_interpretation(self : OscillatorNode, value :
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_add_event_listener(oscillatornode_self : OscillatorNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_oscillatornode_add_event_listener(oscillatornode_self : OscillatorNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (oscillatornode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -3993,7 +3993,7 @@ extern "js" fn webaudio_oscillatornode_add_event_listener(oscillatornode_self : 
 ///|
 /// Calls `OscillatorNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/addEventListener
-pub fn OscillatorNode::add_event_listener(self : OscillatorNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn OscillatorNode::add_event_listener(self : OscillatorNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_oscillatornode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4001,7 +4001,7 @@ pub fn OscillatorNode::add_event_listener(self : OscillatorNode, type_ : String,
 }
 
 ///|
-extern "js" fn webaudio_oscillatornode_remove_event_listener(oscillatornode_self : OscillatorNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_oscillatornode_remove_event_listener(oscillatornode_self : OscillatorNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (oscillatornode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4011,7 +4011,7 @@ extern "js" fn webaudio_oscillatornode_remove_event_listener(oscillatornode_self
 ///|
 /// Calls `OscillatorNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode/removeEventListener
-pub fn OscillatorNode::remove_event_listener(self : OscillatorNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn OscillatorNode::remove_event_listener(self : OscillatorNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_oscillatornode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -4303,7 +4303,7 @@ pub async fn BaseAudioContext::decode_audio_data(self : BaseAudioContext, audio_
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_add_event_listener(baseaudiocontext_self : BaseAudioContext, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_baseaudiocontext_add_event_listener(baseaudiocontext_self : BaseAudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (baseaudiocontext_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4316,7 +4316,7 @@ extern "js" fn webaudio_baseaudiocontext_add_event_listener(baseaudiocontext_sel
 ///|
 /// Calls `BaseAudioContext.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/addEventListener
-pub fn BaseAudioContext::add_event_listener(self : BaseAudioContext, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn BaseAudioContext::add_event_listener(self : BaseAudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_baseaudiocontext_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4324,7 +4324,7 @@ pub fn BaseAudioContext::add_event_listener(self : BaseAudioContext, type_ : Str
 }
 
 ///|
-extern "js" fn webaudio_baseaudiocontext_remove_event_listener(baseaudiocontext_self : BaseAudioContext, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_baseaudiocontext_remove_event_listener(baseaudiocontext_self : BaseAudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (baseaudiocontext_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4334,7 +4334,7 @@ extern "js" fn webaudio_baseaudiocontext_remove_event_listener(baseaudiocontext_
 ///|
 /// Calls `BaseAudioContext.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/removeEventListener
-pub fn BaseAudioContext::remove_event_listener(self : BaseAudioContext, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn BaseAudioContext::remove_event_listener(self : BaseAudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_baseaudiocontext_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -4743,7 +4743,7 @@ pub fn BiquadFilterNode::set_channel_interpretation(self : BiquadFilterNode, val
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_add_event_listener(biquadfilternode_self : BiquadFilterNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_biquadfilternode_add_event_listener(biquadfilternode_self : BiquadFilterNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (biquadfilternode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4756,7 +4756,7 @@ extern "js" fn webaudio_biquadfilternode_add_event_listener(biquadfilternode_sel
 ///|
 /// Calls `BiquadFilterNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/addEventListener
-pub fn BiquadFilterNode::add_event_listener(self : BiquadFilterNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn BiquadFilterNode::add_event_listener(self : BiquadFilterNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_biquadfilternode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -4764,7 +4764,7 @@ pub fn BiquadFilterNode::add_event_listener(self : BiquadFilterNode, type_ : Str
 }
 
 ///|
-extern "js" fn webaudio_biquadfilternode_remove_event_listener(biquadfilternode_self : BiquadFilterNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_biquadfilternode_remove_event_listener(biquadfilternode_self : BiquadFilterNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (biquadfilternode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -4774,7 +4774,7 @@ extern "js" fn webaudio_biquadfilternode_remove_event_listener(biquadfilternode_
 ///|
 /// Calls `BiquadFilterNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/BiquadFilterNode/removeEventListener
-pub fn BiquadFilterNode::remove_event_listener(self : BiquadFilterNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn BiquadFilterNode::remove_event_listener(self : BiquadFilterNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_biquadfilternode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -5110,7 +5110,7 @@ pub fn StereoPannerNode::set_channel_interpretation(self : StereoPannerNode, val
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_add_event_listener(stereopannernode_self : StereoPannerNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_stereopannernode_add_event_listener(stereopannernode_self : StereoPannerNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (stereopannernode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5123,7 +5123,7 @@ extern "js" fn webaudio_stereopannernode_add_event_listener(stereopannernode_sel
 ///|
 /// Calls `StereoPannerNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/addEventListener
-pub fn StereoPannerNode::add_event_listener(self : StereoPannerNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn StereoPannerNode::add_event_listener(self : StereoPannerNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_stereopannernode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -5131,7 +5131,7 @@ pub fn StereoPannerNode::add_event_listener(self : StereoPannerNode, type_ : Str
 }
 
 ///|
-extern "js" fn webaudio_stereopannernode_remove_event_listener(stereopannernode_self : StereoPannerNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_stereopannernode_remove_event_listener(stereopannernode_self : StereoPannerNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (stereopannernode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5141,7 +5141,7 @@ extern "js" fn webaudio_stereopannernode_remove_event_listener(stereopannernode_
 ///|
 /// Calls `StereoPannerNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/StereoPannerNode/removeEventListener
-pub fn StereoPannerNode::remove_event_listener(self : StereoPannerNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn StereoPannerNode::remove_event_listener(self : StereoPannerNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_stereopannernode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -5536,7 +5536,7 @@ pub async fn OfflineAudioContext::decode_audio_data(self : OfflineAudioContext, 
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_add_event_listener(offlineaudiocontext_self : OfflineAudioContext, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_offlineaudiocontext_add_event_listener(offlineaudiocontext_self : OfflineAudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (offlineaudiocontext_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5549,7 +5549,7 @@ extern "js" fn webaudio_offlineaudiocontext_add_event_listener(offlineaudioconte
 ///|
 /// Calls `OfflineAudioContext.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/addEventListener
-pub fn OfflineAudioContext::add_event_listener(self : OfflineAudioContext, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn OfflineAudioContext::add_event_listener(self : OfflineAudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_offlineaudiocontext_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -5557,7 +5557,7 @@ pub fn OfflineAudioContext::add_event_listener(self : OfflineAudioContext, type_
 }
 
 ///|
-extern "js" fn webaudio_offlineaudiocontext_remove_event_listener(offlineaudiocontext_self : OfflineAudioContext, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_offlineaudiocontext_remove_event_listener(offlineaudiocontext_self : OfflineAudioContext, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (offlineaudiocontext_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5567,7 +5567,7 @@ extern "js" fn webaudio_offlineaudiocontext_remove_event_listener(offlineaudioco
 ///|
 /// Calls `OfflineAudioContext.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/OfflineAudioContext/removeEventListener
-pub fn OfflineAudioContext::remove_event_listener(self : OfflineAudioContext, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn OfflineAudioContext::remove_event_listener(self : OfflineAudioContext, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_offlineaudiocontext_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -5883,7 +5883,7 @@ pub fn AudioDestinationNode::set_channel_interpretation(self : AudioDestinationN
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_add_event_listener(audiodestinationnode_self : AudioDestinationNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_add_event_listener(audiodestinationnode_self : AudioDestinationNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (audiodestinationnode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5896,7 +5896,7 @@ extern "js" fn webaudio_audiodestinationnode_add_event_listener(audiodestination
 ///|
 /// Calls `AudioDestinationNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/addEventListener
-pub fn AudioDestinationNode::add_event_listener(self : AudioDestinationNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn AudioDestinationNode::add_event_listener(self : AudioDestinationNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audiodestinationnode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -5904,7 +5904,7 @@ pub fn AudioDestinationNode::add_event_listener(self : AudioDestinationNode, typ
 }
 
 ///|
-extern "js" fn webaudio_audiodestinationnode_remove_event_listener(audiodestinationnode_self : AudioDestinationNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiodestinationnode_remove_event_listener(audiodestinationnode_self : AudioDestinationNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (audiodestinationnode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -5914,7 +5914,7 @@ extern "js" fn webaudio_audiodestinationnode_remove_event_listener(audiodestinat
 ///|
 /// Calls `AudioDestinationNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioDestinationNode/removeEventListener
-pub fn AudioDestinationNode::remove_event_listener(self : AudioDestinationNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn AudioDestinationNode::remove_event_listener(self : AudioDestinationNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audiodestinationnode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -6402,7 +6402,7 @@ pub fn AudioBufferSourceNode::set_channel_interpretation(self : AudioBufferSourc
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_add_event_listener(audiobuffersourcenode_self : AudioBufferSourceNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_add_event_listener(audiobuffersourcenode_self : AudioBufferSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (audiobuffersourcenode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6415,7 +6415,7 @@ extern "js" fn webaudio_audiobuffersourcenode_add_event_listener(audiobuffersour
 ///|
 /// Calls `AudioBufferSourceNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/addEventListener
-pub fn AudioBufferSourceNode::add_event_listener(self : AudioBufferSourceNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn AudioBufferSourceNode::add_event_listener(self : AudioBufferSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audiobuffersourcenode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -6423,7 +6423,7 @@ pub fn AudioBufferSourceNode::add_event_listener(self : AudioBufferSourceNode, t
 }
 
 ///|
-extern "js" fn webaudio_audiobuffersourcenode_remove_event_listener(audiobuffersourcenode_self : AudioBufferSourceNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audiobuffersourcenode_remove_event_listener(audiobuffersourcenode_self : AudioBufferSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (audiobuffersourcenode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6433,7 +6433,7 @@ extern "js" fn webaudio_audiobuffersourcenode_remove_event_listener(audiobuffers
 ///|
 /// Calls `AudioBufferSourceNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode/removeEventListener
-pub fn AudioBufferSourceNode::remove_event_listener(self : AudioBufferSourceNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn AudioBufferSourceNode::remove_event_listener(self : AudioBufferSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audiobuffersourcenode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -6840,7 +6840,7 @@ pub fn DynamicsCompressorNode::set_channel_interpretation(self : DynamicsCompres
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_add_event_listener(dynamicscompressornode_self : DynamicsCompressorNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_add_event_listener(dynamicscompressornode_self : DynamicsCompressorNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (dynamicscompressornode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6853,7 +6853,7 @@ extern "js" fn webaudio_dynamicscompressornode_add_event_listener(dynamicscompre
 ///|
 /// Calls `DynamicsCompressorNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/addEventListener
-pub fn DynamicsCompressorNode::add_event_listener(self : DynamicsCompressorNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn DynamicsCompressorNode::add_event_listener(self : DynamicsCompressorNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_dynamicscompressornode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -6861,7 +6861,7 @@ pub fn DynamicsCompressorNode::add_event_listener(self : DynamicsCompressorNode,
 }
 
 ///|
-extern "js" fn webaudio_dynamicscompressornode_remove_event_listener(dynamicscompressornode_self : DynamicsCompressorNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_dynamicscompressornode_remove_event_listener(dynamicscompressornode_self : DynamicsCompressorNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (dynamicscompressornode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -6871,7 +6871,7 @@ extern "js" fn webaudio_dynamicscompressornode_remove_event_listener(dynamicscom
 ///|
 /// Calls `DynamicsCompressorNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/DynamicsCompressorNode/removeEventListener
-pub fn DynamicsCompressorNode::remove_event_listener(self : DynamicsCompressorNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn DynamicsCompressorNode::remove_event_listener(self : DynamicsCompressorNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_dynamicscompressornode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -7215,7 +7215,7 @@ pub fn AudioScheduledSourceNode::set_channel_interpretation(self : AudioSchedule
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_add_event_listener(audioscheduledsourcenode_self : AudioScheduledSourceNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_add_event_listener(audioscheduledsourcenode_self : AudioScheduledSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (audioscheduledsourcenode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7228,7 +7228,7 @@ extern "js" fn webaudio_audioscheduledsourcenode_add_event_listener(audioschedul
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/addEventListener
-pub fn AudioScheduledSourceNode::add_event_listener(self : AudioScheduledSourceNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn AudioScheduledSourceNode::add_event_listener(self : AudioScheduledSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audioscheduledsourcenode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -7236,7 +7236,7 @@ pub fn AudioScheduledSourceNode::add_event_listener(self : AudioScheduledSourceN
 }
 
 ///|
-extern "js" fn webaudio_audioscheduledsourcenode_remove_event_listener(audioscheduledsourcenode_self : AudioScheduledSourceNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_audioscheduledsourcenode_remove_event_listener(audioscheduledsourcenode_self : AudioScheduledSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (audioscheduledsourcenode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7246,7 +7246,7 @@ extern "js" fn webaudio_audioscheduledsourcenode_remove_event_listener(audiosche
 ///|
 /// Calls `AudioScheduledSourceNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/AudioScheduledSourceNode/removeEventListener
-pub fn AudioScheduledSourceNode::remove_event_listener(self : AudioScheduledSourceNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn AudioScheduledSourceNode::remove_event_listener(self : AudioScheduledSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_audioscheduledsourcenode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -7579,7 +7579,7 @@ pub fn MediaStreamAudioSourceNode::set_channel_interpretation(self : MediaStream
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_add_event_listener(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_add_event_listener(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (mediastreamaudiosourcenode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7592,7 +7592,7 @@ extern "js" fn webaudio_mediastreamaudiosourcenode_add_event_listener(mediastrea
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/addEventListener
-pub fn MediaStreamAudioSourceNode::add_event_listener(self : MediaStreamAudioSourceNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn MediaStreamAudioSourceNode::add_event_listener(self : MediaStreamAudioSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_mediastreamaudiosourcenode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -7600,7 +7600,7 @@ pub fn MediaStreamAudioSourceNode::add_event_listener(self : MediaStreamAudioSou
 }
 
 ///|
-extern "js" fn webaudio_mediastreamaudiosourcenode_remove_event_listener(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediastreamaudiosourcenode_remove_event_listener(mediastreamaudiosourcenode_self : MediaStreamAudioSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (mediastreamaudiosourcenode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7610,7 +7610,7 @@ extern "js" fn webaudio_mediastreamaudiosourcenode_remove_event_listener(mediast
 ///|
 /// Calls `MediaStreamAudioSourceNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaStreamAudioSourceNode/removeEventListener
-pub fn MediaStreamAudioSourceNode::remove_event_listener(self : MediaStreamAudioSourceNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn MediaStreamAudioSourceNode::remove_event_listener(self : MediaStreamAudioSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_mediastreamaudiosourcenode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
@@ -7943,7 +7943,7 @@ pub fn MediaElementAudioSourceNode::set_channel_interpretation(self : MediaEleme
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_add_event_listener(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_add_event_listener(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any, once : @JsRuntime.Any, passive : @JsRuntime.Any, signal : @JsRuntime.Any) -> Unit =
   #| (mediaelementaudiosourcenode_self, type_, callback, capture, once, passive, signal) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7956,7 +7956,7 @@ extern "js" fn webaudio_mediaelementaudiosourcenode_add_event_listener(mediaelem
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.addEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/addEventListener
-pub fn MediaElementAudioSourceNode::add_event_listener(self : MediaElementAudioSourceNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
+pub fn MediaElementAudioSourceNode::add_event_listener(self : MediaElementAudioSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool, once? : Bool, passive? : Bool, signal? : @Abort.AbortSignal) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_mediaelementaudiosourcenode_add_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture), @JsRuntime.from_option_undef(once), @JsRuntime.from_option_undef(passive), @JsRuntime.from_option_undef(signal))
     @JsRuntime.undefined()
@@ -7964,7 +7964,7 @@ pub fn MediaElementAudioSourceNode::add_event_listener(self : MediaElementAudioS
 }
 
 ///|
-extern "js" fn webaudio_mediaelementaudiosourcenode_remove_event_listener(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, type_ : String, callback : @JsRuntime.Any, capture : @JsRuntime.Any) -> Unit =
+extern "js" fn webaudio_mediaelementaudiosourcenode_remove_event_listener(mediaelementaudiosourcenode_self : MediaElementAudioSourceNode, type_ : String, callback : @Event.EventListener, capture : @JsRuntime.Any) -> Unit =
   #| (mediaelementaudiosourcenode_self, type_, callback, capture) => {
   #|   let _i;
   #|   if (capture !== undefined) (_i || (_i = {})).capture = capture;
@@ -7974,7 +7974,7 @@ extern "js" fn webaudio_mediaelementaudiosourcenode_remove_event_listener(mediae
 ///|
 /// Calls `MediaElementAudioSourceNode.prototype.removeEventListener()`.
 /// Docs: https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode/removeEventListener
-pub fn MediaElementAudioSourceNode::remove_event_listener(self : MediaElementAudioSourceNode, type_ : String, callback : @JsRuntime.Any, capture? : Bool) -> Unit raise @JsRuntime.JsError {
+pub fn MediaElementAudioSourceNode::remove_event_listener(self : MediaElementAudioSourceNode, type_ : String, callback : @Event.EventListener, capture? : Bool) -> Unit raise @JsRuntime.JsError {
   ignore(@JsRuntime.try_sync(fn() {
     webaudio_mediaelementaudiosourcenode_remove_event_listener(self, type_, callback, @JsRuntime.from_option_undef(capture))
     @JsRuntime.undefined()
