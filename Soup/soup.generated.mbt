@@ -2,19 +2,19 @@
 
 ///|
 /// A constant corresponding to 1 day.
-pub const COOKIE_MAX_AGE_ONE_DAY : Int = 0
+pub const COOKIE_MAX_AGE_ONE_DAY : Int32 = 0
 
 ///|
 /// A constant corresponding to 1 hour.
-pub const COOKIE_MAX_AGE_ONE_HOUR : Int = 3600
+pub const COOKIE_MAX_AGE_ONE_HOUR : Int32 = 3600
 
 ///|
 /// A constant corresponding to 1 week.
-pub const COOKIE_MAX_AGE_ONE_WEEK : Int = 0
+pub const COOKIE_MAX_AGE_ONE_WEEK : Int32 = 0
 
 ///|
 /// A constant corresponding to 1 year.
-pub const COOKIE_MAX_AGE_ONE_YEAR : Int = 0
+pub const COOKIE_MAX_AGE_ONE_YEAR : Int32 = 0
 
 ///|
 /// A macro containing the value
@@ -30,34 +30,34 @@ pub const FORM_MIME_TYPE_URLENCODED : String = "application/x-www-form-urlencode
 
 ///|
 /// An expiration date that is always in the past.
-pub const HSTS_POLICY_MAX_AGE_PAST : Int = 0
+pub const HSTS_POLICY_MAX_AGE_PAST : Int32 = 0
 
 ///|
 /// The set of #GUriFlags libsoup expects all #GUri to use.
-pub const HTTP_URI_FLAGS : Int = 482
+pub const HTTP_URI_FLAGS : Int32 = 482
 
 ///|
 /// Like [func@get_major_version], but from the headers used at application
 /// compile time, rather than from the library linked against at application run
 /// time.
-pub const MAJOR_VERSION : Int = 3
+pub const MAJOR_VERSION : Int32 = 3
 
 ///|
 /// Like [func@get_micro_version], but from the headers used at
 /// application compile time, rather than from the library linked
 /// against at application run time.
-pub const MICRO_VERSION : Int = 4
+pub const MICRO_VERSION : Int32 = 4
 
 ///|
 /// Like [func@get_minor_version], but from the headers used at
 /// application compile time, rather than from the library linked
 /// against at application run time.
-pub const MINOR_VERSION : Int = 4
+pub const MINOR_VERSION : Int32 = 4
 
 ///|
 /// A macro that should be defined by the user prior to including
 /// `libsoup.h`.
-pub const VERSION_MIN_REQUIRED : Int = 2
+pub const VERSION_MIN_REQUIRED : Int32 = 2
 
 ///|
 /// The type of cache; this affects what kinds of responses will be
@@ -67,12 +67,12 @@ pub const VERSION_MIN_REQUIRED : Int = 2
 pub(all) enum CacheType {
   SingleUser
   Shared
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupCacheType` value.
-pub fn CacheType::to_raw(self : CacheType) -> Int {
+pub fn CacheType::to_raw(self : CacheType) -> Int32 {
   match self {
     SingleUser => 0
     Shared => 1
@@ -82,7 +82,7 @@ pub fn CacheType::to_raw(self : CacheType) -> Int {
 
 ///|
 /// Map a C `SoupCacheType` value; unknown values become `Unknown(raw)`.
-pub fn CacheType::from_raw(raw : Int) -> CacheType {
+pub fn CacheType::from_raw(raw : Int32) -> CacheType {
   match raw {
     0 => SingleUser
     1 => Shared
@@ -91,7 +91,7 @@ pub fn CacheType::from_raw(raw : Int) -> CacheType {
 }
 
 ///|
-pub impl Eq for CacheType with equal(self, other) {
+pub impl Eq for CacheType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -99,7 +99,7 @@ pub impl Eq for CacheType with equal(self, other) {
 pub extend CacheType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CacheType with hash_combine(self, hasher) {
+pub impl Hash for CacheType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -107,7 +107,7 @@ pub impl Hash for CacheType with hash_combine(self, hasher) {
 pub extend CacheType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CacheType with output(self, logger) {
+pub impl Show for CacheType with fn output(self, logger) {
   let name = match self {
     SingleUser => "CacheType::SingleUser"
     Shared => "CacheType::Shared"
@@ -120,7 +120,7 @@ pub impl Show for CacheType with output(self, logger) {
 pub extend CacheType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CacheType with to_repr(self) {
+pub impl @debug.Debug for CacheType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -132,19 +132,19 @@ pub extend CacheType with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/flags.Cacheability.html>
 pub(all) struct Cacheability {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SoupCacheability` bits.
-pub fn Cacheability::from_raw(raw : UInt) -> Cacheability {
+pub fn Cacheability::from_raw(raw : UInt32) -> Cacheability {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn Cacheability::empty() -> Cacheability {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -155,7 +155,10 @@ pub fn Cacheability::contains(self : Cacheability, flag : Cacheability) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn Cacheability::intersects(self : Cacheability, flag : Cacheability) -> Bool {
+pub fn Cacheability::intersects(
+  self : Cacheability,
+  flag : Cacheability,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -167,29 +170,32 @@ pub fn Cacheability::is_empty(self : Cacheability) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn Cacheability::without(self : Cacheability, flag : Cacheability) -> Cacheability {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn Cacheability::without(
+  self : Cacheability,
+  flag : Cacheability,
+) -> Cacheability {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for Cacheability with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for Cacheability with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend Cacheability with BitOr::{lor}
 
 ///|
-pub impl BitAnd for Cacheability with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for Cacheability with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend Cacheability with BitAnd::{land}
 
 ///|
-pub impl BitXOr for Cacheability with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for Cacheability with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -198,45 +204,45 @@ pub extend Cacheability with BitXOr::{lxor}
 ///|
 /// The message should be cached
 pub fn Cacheability::cacheable() -> Cacheability {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// The message should be cached
-pub const CACHEABILITY_CACHEABLE : UInt = 1U
+pub const CACHEABILITY_CACHEABLE : UInt32 = 1U
 
 ///|
 /// The message shouldn't be cached
 pub fn Cacheability::uncacheable() -> Cacheability {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The message shouldn't be cached
-pub const CACHEABILITY_UNCACHEABLE : UInt = 2U
+pub const CACHEABILITY_UNCACHEABLE : UInt32 = 2U
 
 ///|
 /// The messages cache should be invalidated
 pub fn Cacheability::invalidates() -> Cacheability {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// The messages cache should be invalidated
-pub const CACHEABILITY_INVALIDATES : UInt = 4U
+pub const CACHEABILITY_INVALIDATES : UInt32 = 4U
 
 ///|
 /// The messages cache should be updated
 pub fn Cacheability::validates() -> Cacheability {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// The messages cache should be updated
-pub const CACHEABILITY_VALIDATES : UInt = 8U
+pub const CACHEABILITY_VALIDATES : UInt32 = 8U
 
 ///|
-pub impl Eq for Cacheability with equal(self, other) {
+pub impl Eq for Cacheability with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -244,7 +250,7 @@ pub impl Eq for Cacheability with equal(self, other) {
 pub extend Cacheability with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Cacheability with hash_combine(self, hasher) {
+pub impl Hash for Cacheability with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -252,7 +258,7 @@ pub impl Hash for Cacheability with hash_combine(self, hasher) {
 pub extend Cacheability with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Cacheability with output(self, logger) {
+pub impl Show for Cacheability with fn output(self, logger) {
   logger.write_string("Cacheability(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -260,7 +266,7 @@ pub impl Show for Cacheability with output(self, logger) {
 pub extend Cacheability with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Cacheability with to_repr(self) {
+pub impl @debug.Debug for Cacheability with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -277,12 +283,12 @@ pub(all) enum CookieJarAcceptPolicy {
   Never
   NoThirdParty
   GrandfatheredThirdParty
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupCookieJarAcceptPolicy` value.
-pub fn CookieJarAcceptPolicy::to_raw(self : CookieJarAcceptPolicy) -> Int {
+pub fn CookieJarAcceptPolicy::to_raw(self : CookieJarAcceptPolicy) -> Int32 {
   match self {
     Always => 0
     Never => 1
@@ -294,7 +300,7 @@ pub fn CookieJarAcceptPolicy::to_raw(self : CookieJarAcceptPolicy) -> Int {
 
 ///|
 /// Map a C `SoupCookieJarAcceptPolicy` value; unknown values become `Unknown(raw)`.
-pub fn CookieJarAcceptPolicy::from_raw(raw : Int) -> CookieJarAcceptPolicy {
+pub fn CookieJarAcceptPolicy::from_raw(raw : Int32) -> CookieJarAcceptPolicy {
   match raw {
     0 => Always
     1 => Never
@@ -305,7 +311,7 @@ pub fn CookieJarAcceptPolicy::from_raw(raw : Int) -> CookieJarAcceptPolicy {
 }
 
 ///|
-pub impl Eq for CookieJarAcceptPolicy with equal(self, other) {
+pub impl Eq for CookieJarAcceptPolicy with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -313,7 +319,7 @@ pub impl Eq for CookieJarAcceptPolicy with equal(self, other) {
 pub extend CookieJarAcceptPolicy with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CookieJarAcceptPolicy with hash_combine(self, hasher) {
+pub impl Hash for CookieJarAcceptPolicy with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -321,7 +327,7 @@ pub impl Hash for CookieJarAcceptPolicy with hash_combine(self, hasher) {
 pub extend CookieJarAcceptPolicy with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CookieJarAcceptPolicy with output(self, logger) {
+pub impl Show for CookieJarAcceptPolicy with fn output(self, logger) {
   let name = match self {
     Always => "CookieJarAcceptPolicy::Always"
     Never => "CookieJarAcceptPolicy::Never"
@@ -336,7 +342,7 @@ pub impl Show for CookieJarAcceptPolicy with output(self, logger) {
 pub extend CookieJarAcceptPolicy with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CookieJarAcceptPolicy with to_repr(self) {
+pub impl @debug.Debug for CookieJarAcceptPolicy with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -350,12 +356,12 @@ pub extend CookieJarAcceptPolicy with @debug.Debug::{to_repr}
 pub(all) enum DateFormat {
   Http
   Cookie
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupDateFormat` value.
-pub fn DateFormat::to_raw(self : DateFormat) -> Int {
+pub fn DateFormat::to_raw(self : DateFormat) -> Int32 {
   match self {
     Http => 1
     Cookie => 2
@@ -365,7 +371,7 @@ pub fn DateFormat::to_raw(self : DateFormat) -> Int {
 
 ///|
 /// Map a C `SoupDateFormat` value; unknown values become `Unknown(raw)`.
-pub fn DateFormat::from_raw(raw : Int) -> DateFormat {
+pub fn DateFormat::from_raw(raw : Int32) -> DateFormat {
   match raw {
     1 => Http
     2 => Cookie
@@ -374,7 +380,7 @@ pub fn DateFormat::from_raw(raw : Int) -> DateFormat {
 }
 
 ///|
-pub impl Eq for DateFormat with equal(self, other) {
+pub impl Eq for DateFormat with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -382,7 +388,7 @@ pub impl Eq for DateFormat with equal(self, other) {
 pub extend DateFormat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DateFormat with hash_combine(self, hasher) {
+pub impl Hash for DateFormat with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -390,7 +396,7 @@ pub impl Hash for DateFormat with hash_combine(self, hasher) {
 pub extend DateFormat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DateFormat with output(self, logger) {
+pub impl Show for DateFormat with fn output(self, logger) {
   let name = match self {
     Http => "DateFormat::Http"
     Cookie => "DateFormat::Cookie"
@@ -403,7 +409,7 @@ pub impl Show for DateFormat with output(self, logger) {
 pub extend DateFormat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DateFormat with to_repr(self) {
+pub impl @debug.Debug for DateFormat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -421,12 +427,12 @@ pub(all) enum Encoding {
   Eof
   Chunked
   Byteranges
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupEncoding` value.
-pub fn Encoding::to_raw(self : Encoding) -> Int {
+pub fn Encoding::to_raw(self : Encoding) -> Int32 {
   match self {
     Unrecognized => 0
     None => 1
@@ -440,7 +446,7 @@ pub fn Encoding::to_raw(self : Encoding) -> Int {
 
 ///|
 /// Map a C `SoupEncoding` value; unknown values become `Unknown(raw)`.
-pub fn Encoding::from_raw(raw : Int) -> Encoding {
+pub fn Encoding::from_raw(raw : Int32) -> Encoding {
   match raw {
     0 => Unrecognized
     1 => None
@@ -453,7 +459,7 @@ pub fn Encoding::from_raw(raw : Int) -> Encoding {
 }
 
 ///|
-pub impl Eq for Encoding with equal(self, other) {
+pub impl Eq for Encoding with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -461,7 +467,7 @@ pub impl Eq for Encoding with equal(self, other) {
 pub extend Encoding with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Encoding with hash_combine(self, hasher) {
+pub impl Hash for Encoding with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -469,7 +475,7 @@ pub impl Hash for Encoding with hash_combine(self, hasher) {
 pub extend Encoding with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Encoding with output(self, logger) {
+pub impl Show for Encoding with fn output(self, logger) {
   let name = match self {
     Unrecognized => "Encoding::Unrecognized"
     None => "Encoding::None"
@@ -486,7 +492,7 @@ pub impl Show for Encoding with output(self, logger) {
 pub extend Encoding with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Encoding with to_repr(self) {
+pub impl @debug.Debug for Encoding with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -498,19 +504,19 @@ pub extend Encoding with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/flags.Expectation.html>
 pub(all) struct Expectation {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SoupExpectation` bits.
-pub fn Expectation::from_raw(raw : UInt) -> Expectation {
+pub fn Expectation::from_raw(raw : UInt32) -> Expectation {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn Expectation::empty() -> Expectation {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -533,29 +539,32 @@ pub fn Expectation::is_empty(self : Expectation) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn Expectation::without(self : Expectation, flag : Expectation) -> Expectation {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn Expectation::without(
+  self : Expectation,
+  flag : Expectation,
+) -> Expectation {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for Expectation with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for Expectation with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend Expectation with BitOr::{lor}
 
 ///|
-pub impl BitAnd for Expectation with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for Expectation with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend Expectation with BitAnd::{land}
 
 ///|
-pub impl BitXOr for Expectation with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for Expectation with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -564,25 +573,25 @@ pub extend Expectation with BitXOr::{lxor}
 ///|
 /// any unrecognized expectation
 pub fn Expectation::unrecognized() -> Expectation {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// any unrecognized expectation
-pub const EXPECTATION_UNRECOGNIZED : UInt = 1U
+pub const EXPECTATION_UNRECOGNIZED : UInt32 = 1U
 
 ///|
 /// "100-continue"
 pub fn Expectation::continue_() -> Expectation {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// "100-continue"
-pub const EXPECTATION_CONTINUE : UInt = 2U
+pub const EXPECTATION_CONTINUE : UInt32 = 2U
 
 ///|
-pub impl Eq for Expectation with equal(self, other) {
+pub impl Eq for Expectation with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -590,7 +599,7 @@ pub impl Eq for Expectation with equal(self, other) {
 pub extend Expectation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Expectation with hash_combine(self, hasher) {
+pub impl Hash for Expectation with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -598,7 +607,7 @@ pub impl Hash for Expectation with hash_combine(self, hasher) {
 pub extend Expectation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Expectation with output(self, logger) {
+pub impl Show for Expectation with fn output(self, logger) {
   logger.write_string("Expectation(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -606,7 +615,7 @@ pub impl Show for Expectation with output(self, logger) {
 pub extend Expectation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Expectation with to_repr(self) {
+pub impl @debug.Debug for Expectation with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -621,12 +630,12 @@ pub(all) enum HTTPVersion {
   Http10
   Http11
   Http20
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupHTTPVersion` value.
-pub fn HTTPVersion::to_raw(self : HTTPVersion) -> Int {
+pub fn HTTPVersion::to_raw(self : HTTPVersion) -> Int32 {
   match self {
     Http10 => 0
     Http11 => 1
@@ -637,7 +646,7 @@ pub fn HTTPVersion::to_raw(self : HTTPVersion) -> Int {
 
 ///|
 /// Map a C `SoupHTTPVersion` value; unknown values become `Unknown(raw)`.
-pub fn HTTPVersion::from_raw(raw : Int) -> HTTPVersion {
+pub fn HTTPVersion::from_raw(raw : Int32) -> HTTPVersion {
   match raw {
     0 => Http10
     1 => Http11
@@ -647,7 +656,7 @@ pub fn HTTPVersion::from_raw(raw : Int) -> HTTPVersion {
 }
 
 ///|
-pub impl Eq for HTTPVersion with equal(self, other) {
+pub impl Eq for HTTPVersion with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -655,7 +664,7 @@ pub impl Eq for HTTPVersion with equal(self, other) {
 pub extend HTTPVersion with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HTTPVersion with hash_combine(self, hasher) {
+pub impl Hash for HTTPVersion with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -663,7 +672,7 @@ pub impl Hash for HTTPVersion with hash_combine(self, hasher) {
 pub extend HTTPVersion with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HTTPVersion with output(self, logger) {
+pub impl Show for HTTPVersion with fn output(self, logger) {
   let name = match self {
     Http10 => "HTTPVersion::Http10"
     Http11 => "HTTPVersion::Http11"
@@ -677,7 +686,7 @@ pub impl Show for HTTPVersion with output(self, logger) {
 pub extend HTTPVersion with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HTTPVersion with to_repr(self) {
+pub impl @debug.Debug for HTTPVersion with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -693,12 +702,12 @@ pub(all) enum LoggerLogLevel {
   Minimal
   Headers
   Body
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupLoggerLogLevel` value.
-pub fn LoggerLogLevel::to_raw(self : LoggerLogLevel) -> Int {
+pub fn LoggerLogLevel::to_raw(self : LoggerLogLevel) -> Int32 {
   match self {
     None => 0
     Minimal => 1
@@ -710,7 +719,7 @@ pub fn LoggerLogLevel::to_raw(self : LoggerLogLevel) -> Int {
 
 ///|
 /// Map a C `SoupLoggerLogLevel` value; unknown values become `Unknown(raw)`.
-pub fn LoggerLogLevel::from_raw(raw : Int) -> LoggerLogLevel {
+pub fn LoggerLogLevel::from_raw(raw : Int32) -> LoggerLogLevel {
   match raw {
     0 => None
     1 => Minimal
@@ -721,7 +730,7 @@ pub fn LoggerLogLevel::from_raw(raw : Int) -> LoggerLogLevel {
 }
 
 ///|
-pub impl Eq for LoggerLogLevel with equal(self, other) {
+pub impl Eq for LoggerLogLevel with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -729,7 +738,7 @@ pub impl Eq for LoggerLogLevel with equal(self, other) {
 pub extend LoggerLogLevel with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LoggerLogLevel with hash_combine(self, hasher) {
+pub impl Hash for LoggerLogLevel with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -737,7 +746,7 @@ pub impl Hash for LoggerLogLevel with hash_combine(self, hasher) {
 pub extend LoggerLogLevel with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LoggerLogLevel with output(self, logger) {
+pub impl Show for LoggerLogLevel with fn output(self, logger) {
   let name = match self {
     None => "LoggerLogLevel::None"
     Minimal => "LoggerLogLevel::Minimal"
@@ -752,7 +761,7 @@ pub impl Show for LoggerLogLevel with output(self, logger) {
 pub extend LoggerLogLevel with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LoggerLogLevel with to_repr(self) {
+pub impl @debug.Debug for LoggerLogLevel with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -767,12 +776,12 @@ pub(all) enum MemoryUse {
   Static
   Take
   Copy
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupMemoryUse` value.
-pub fn MemoryUse::to_raw(self : MemoryUse) -> Int {
+pub fn MemoryUse::to_raw(self : MemoryUse) -> Int32 {
   match self {
     Static => 0
     Take => 1
@@ -783,7 +792,7 @@ pub fn MemoryUse::to_raw(self : MemoryUse) -> Int {
 
 ///|
 /// Map a C `SoupMemoryUse` value; unknown values become `Unknown(raw)`.
-pub fn MemoryUse::from_raw(raw : Int) -> MemoryUse {
+pub fn MemoryUse::from_raw(raw : Int32) -> MemoryUse {
   match raw {
     0 => Static
     1 => Take
@@ -793,7 +802,7 @@ pub fn MemoryUse::from_raw(raw : Int) -> MemoryUse {
 }
 
 ///|
-pub impl Eq for MemoryUse with equal(self, other) {
+pub impl Eq for MemoryUse with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -801,7 +810,7 @@ pub impl Eq for MemoryUse with equal(self, other) {
 pub extend MemoryUse with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MemoryUse with hash_combine(self, hasher) {
+pub impl Hash for MemoryUse with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -809,7 +818,7 @@ pub impl Hash for MemoryUse with hash_combine(self, hasher) {
 pub extend MemoryUse with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MemoryUse with output(self, logger) {
+pub impl Show for MemoryUse with fn output(self, logger) {
   let name = match self {
     Static => "MemoryUse::Static"
     Take => "MemoryUse::Take"
@@ -823,7 +832,7 @@ pub impl Show for MemoryUse with output(self, logger) {
 pub extend MemoryUse with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MemoryUse with to_repr(self) {
+pub impl @debug.Debug for MemoryUse with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -836,19 +845,19 @@ pub extend MemoryUse with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/flags.MessageFlags.html>
 pub(all) struct MessageFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SoupMessageFlags` bits.
-pub fn MessageFlags::from_raw(raw : UInt) -> MessageFlags {
+pub fn MessageFlags::from_raw(raw : UInt32) -> MessageFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn MessageFlags::empty() -> MessageFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -859,7 +868,10 @@ pub fn MessageFlags::contains(self : MessageFlags, flag : MessageFlags) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn MessageFlags::intersects(self : MessageFlags, flag : MessageFlags) -> Bool {
+pub fn MessageFlags::intersects(
+  self : MessageFlags,
+  flag : MessageFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -871,29 +883,32 @@ pub fn MessageFlags::is_empty(self : MessageFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn MessageFlags::without(self : MessageFlags, flag : MessageFlags) -> MessageFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn MessageFlags::without(
+  self : MessageFlags,
+  flag : MessageFlags,
+) -> MessageFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for MessageFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for MessageFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend MessageFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for MessageFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for MessageFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend MessageFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for MessageFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for MessageFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -903,68 +918,68 @@ pub extend MessageFlags with BitXOr::{lxor}
 /// The session should not follow redirect
 /// (3xx) responses received by this message.
 pub fn MessageFlags::no_redirect() -> MessageFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The session should not follow redirect
 /// (3xx) responses received by this message.
-pub const MESSAGEFLAGS_NO_REDIRECT : UInt = 2U
+pub const MESSAGEFLAGS_NO_REDIRECT : UInt32 = 2U
 
 ///|
 /// Requests that the message should be
 /// sent on a newly-created connection, not reusing an existing
 /// persistent connection. Note that messages with non-idempotent
 pub fn MessageFlags::new_connection() -> MessageFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Requests that the message should be
 /// sent on a newly-created connection, not reusing an existing
 /// persistent connection. Note that messages with non-idempotent
-pub const MESSAGEFLAGS_NEW_CONNECTION : UInt = 4U
+pub const MESSAGEFLAGS_NEW_CONNECTION : UInt32 = 4U
 
 ///|
 /// The message is considered idempotent,
 /// regardless its [property@Message:method], and allows reuse of existing
 /// idle connections, instead of always requiring a new one, unless
 pub fn MessageFlags::idempotent() -> MessageFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// The message is considered idempotent,
 /// regardless its [property@Message:method], and allows reuse of existing
 /// idle connections, instead of always requiring a new one, unless
-pub const MESSAGEFLAGS_IDEMPOTENT : UInt = 8U
+pub const MESSAGEFLAGS_IDEMPOTENT : UInt32 = 8U
 
 ///|
 /// The [class@AuthManager] should not use
 /// the credentials cache for this message, neither to use cached credentials
 /// to automatically authenticate this message nor to cache the credentials
 pub fn MessageFlags::do_not_use_auth_cache() -> MessageFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The [class@AuthManager] should not use
 /// the credentials cache for this message, neither to use cached credentials
 /// to automatically authenticate this message nor to cache the credentials
-pub const MESSAGEFLAGS_DO_NOT_USE_AUTH_CACHE : UInt = 16U
+pub const MESSAGEFLAGS_DO_NOT_USE_AUTH_CACHE : UInt32 = 16U
 
 ///|
 /// Metrics will be collected for this message.
 pub fn MessageFlags::collect_metrics() -> MessageFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// Metrics will be collected for this message.
-pub const MESSAGEFLAGS_COLLECT_METRICS : UInt = 32U
+pub const MESSAGEFLAGS_COLLECT_METRICS : UInt32 = 32U
 
 ///|
-pub impl Eq for MessageFlags with equal(self, other) {
+pub impl Eq for MessageFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -972,7 +987,7 @@ pub impl Eq for MessageFlags with equal(self, other) {
 pub extend MessageFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MessageFlags with hash_combine(self, hasher) {
+pub impl Hash for MessageFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -980,7 +995,7 @@ pub impl Hash for MessageFlags with hash_combine(self, hasher) {
 pub extend MessageFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MessageFlags with output(self, logger) {
+pub impl Show for MessageFlags with fn output(self, logger) {
   logger.write_string("MessageFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -988,7 +1003,7 @@ pub impl Show for MessageFlags with output(self, logger) {
 pub extend MessageFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MessageFlags with to_repr(self) {
+pub impl @debug.Debug for MessageFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1004,12 +1019,12 @@ pub(all) enum MessageHeadersType {
   Request
   Response
   Multipart
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupMessageHeadersType` value.
-pub fn MessageHeadersType::to_raw(self : MessageHeadersType) -> Int {
+pub fn MessageHeadersType::to_raw(self : MessageHeadersType) -> Int32 {
   match self {
     Request => 0
     Response => 1
@@ -1020,7 +1035,7 @@ pub fn MessageHeadersType::to_raw(self : MessageHeadersType) -> Int {
 
 ///|
 /// Map a C `SoupMessageHeadersType` value; unknown values become `Unknown(raw)`.
-pub fn MessageHeadersType::from_raw(raw : Int) -> MessageHeadersType {
+pub fn MessageHeadersType::from_raw(raw : Int32) -> MessageHeadersType {
   match raw {
     0 => Request
     1 => Response
@@ -1030,7 +1045,7 @@ pub fn MessageHeadersType::from_raw(raw : Int) -> MessageHeadersType {
 }
 
 ///|
-pub impl Eq for MessageHeadersType with equal(self, other) {
+pub impl Eq for MessageHeadersType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1038,7 +1053,7 @@ pub impl Eq for MessageHeadersType with equal(self, other) {
 pub extend MessageHeadersType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MessageHeadersType with hash_combine(self, hasher) {
+pub impl Hash for MessageHeadersType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1046,7 +1061,7 @@ pub impl Hash for MessageHeadersType with hash_combine(self, hasher) {
 pub extend MessageHeadersType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MessageHeadersType with output(self, logger) {
+pub impl Show for MessageHeadersType with fn output(self, logger) {
   let name = match self {
     Request => "MessageHeadersType::Request"
     Response => "MessageHeadersType::Response"
@@ -1060,7 +1075,7 @@ pub impl Show for MessageHeadersType with output(self, logger) {
 pub extend MessageHeadersType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MessageHeadersType with to_repr(self) {
+pub impl @debug.Debug for MessageHeadersType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1078,12 +1093,12 @@ pub(all) enum MessagePriority {
   Normal
   High
   VeryHigh
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupMessagePriority` value.
-pub fn MessagePriority::to_raw(self : MessagePriority) -> Int {
+pub fn MessagePriority::to_raw(self : MessagePriority) -> Int32 {
   match self {
     VeryLow => 0
     Low => 1
@@ -1096,7 +1111,7 @@ pub fn MessagePriority::to_raw(self : MessagePriority) -> Int {
 
 ///|
 /// Map a C `SoupMessagePriority` value; unknown values become `Unknown(raw)`.
-pub fn MessagePriority::from_raw(raw : Int) -> MessagePriority {
+pub fn MessagePriority::from_raw(raw : Int32) -> MessagePriority {
   match raw {
     0 => VeryLow
     1 => Low
@@ -1108,7 +1123,7 @@ pub fn MessagePriority::from_raw(raw : Int) -> MessagePriority {
 }
 
 ///|
-pub impl Eq for MessagePriority with equal(self, other) {
+pub impl Eq for MessagePriority with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1116,7 +1131,7 @@ pub impl Eq for MessagePriority with equal(self, other) {
 pub extend MessagePriority with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MessagePriority with hash_combine(self, hasher) {
+pub impl Hash for MessagePriority with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1124,7 +1139,7 @@ pub impl Hash for MessagePriority with hash_combine(self, hasher) {
 pub extend MessagePriority with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MessagePriority with output(self, logger) {
+pub impl Show for MessagePriority with fn output(self, logger) {
   let name = match self {
     VeryLow => "MessagePriority::VeryLow"
     Low => "MessagePriority::Low"
@@ -1140,7 +1155,7 @@ pub impl Show for MessagePriority with output(self, logger) {
 pub extend MessagePriority with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MessagePriority with to_repr(self) {
+pub impl @debug.Debug for MessagePriority with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1155,12 +1170,12 @@ pub(all) enum SameSitePolicy {
   None
   Lax
   Strict
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupSameSitePolicy` value.
-pub fn SameSitePolicy::to_raw(self : SameSitePolicy) -> Int {
+pub fn SameSitePolicy::to_raw(self : SameSitePolicy) -> Int32 {
   match self {
     None => 0
     Lax => 1
@@ -1171,7 +1186,7 @@ pub fn SameSitePolicy::to_raw(self : SameSitePolicy) -> Int {
 
 ///|
 /// Map a C `SoupSameSitePolicy` value; unknown values become `Unknown(raw)`.
-pub fn SameSitePolicy::from_raw(raw : Int) -> SameSitePolicy {
+pub fn SameSitePolicy::from_raw(raw : Int32) -> SameSitePolicy {
   match raw {
     0 => None
     1 => Lax
@@ -1181,7 +1196,7 @@ pub fn SameSitePolicy::from_raw(raw : Int) -> SameSitePolicy {
 }
 
 ///|
-pub impl Eq for SameSitePolicy with equal(self, other) {
+pub impl Eq for SameSitePolicy with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1189,7 +1204,7 @@ pub impl Eq for SameSitePolicy with equal(self, other) {
 pub extend SameSitePolicy with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SameSitePolicy with hash_combine(self, hasher) {
+pub impl Hash for SameSitePolicy with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1197,7 +1212,7 @@ pub impl Hash for SameSitePolicy with hash_combine(self, hasher) {
 pub extend SameSitePolicy with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SameSitePolicy with output(self, logger) {
+pub impl Show for SameSitePolicy with fn output(self, logger) {
   let name = match self {
     None => "SameSitePolicy::None"
     Lax => "SameSitePolicy::Lax"
@@ -1211,7 +1226,7 @@ pub impl Show for SameSitePolicy with output(self, logger) {
 pub extend SameSitePolicy with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SameSitePolicy with to_repr(self) {
+pub impl @debug.Debug for SameSitePolicy with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1223,30 +1238,36 @@ pub extend SameSitePolicy with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/flags.ServerListenOptions.html>
 pub(all) struct ServerListenOptions {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SoupServerListenOptions` bits.
-pub fn ServerListenOptions::from_raw(raw : UInt) -> ServerListenOptions {
+pub fn ServerListenOptions::from_raw(raw : UInt32) -> ServerListenOptions {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ServerListenOptions::empty() -> ServerListenOptions {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn ServerListenOptions::contains(self : ServerListenOptions, flag : ServerListenOptions) -> Bool {
+pub fn ServerListenOptions::contains(
+  self : ServerListenOptions,
+  flag : ServerListenOptions,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn ServerListenOptions::intersects(self : ServerListenOptions, flag : ServerListenOptions) -> Bool {
+pub fn ServerListenOptions::intersects(
+  self : ServerListenOptions,
+  flag : ServerListenOptions,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1258,29 +1279,32 @@ pub fn ServerListenOptions::is_empty(self : ServerListenOptions) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn ServerListenOptions::without(self : ServerListenOptions, flag : ServerListenOptions) -> ServerListenOptions {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn ServerListenOptions::without(
+  self : ServerListenOptions,
+  flag : ServerListenOptions,
+) -> ServerListenOptions {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ServerListenOptions with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ServerListenOptions with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ServerListenOptions with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ServerListenOptions with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ServerListenOptions with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ServerListenOptions with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ServerListenOptions with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ServerListenOptions with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1290,36 +1314,36 @@ pub extend ServerListenOptions with BitXOr::{lxor}
 /// Listen for https connections rather
 /// than plain http.
 pub fn ServerListenOptions::https() -> ServerListenOptions {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Listen for https connections rather
 /// than plain http.
-pub const SERVERLISTENOPTIONS_HTTPS : UInt = 1U
+pub const SERVERLISTENOPTIONS_HTTPS : UInt32 = 1U
 
 ///|
 /// Only listen on IPv4 interfaces.
 pub fn ServerListenOptions::ipv4_only() -> ServerListenOptions {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Only listen on IPv4 interfaces.
-pub const SERVERLISTENOPTIONS_IPV4_ONLY : UInt = 2U
+pub const SERVERLISTENOPTIONS_IPV4_ONLY : UInt32 = 2U
 
 ///|
 /// Only listen on IPv6 interfaces.
 pub fn ServerListenOptions::ipv6_only() -> ServerListenOptions {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Only listen on IPv6 interfaces.
-pub const SERVERLISTENOPTIONS_IPV6_ONLY : UInt = 4U
+pub const SERVERLISTENOPTIONS_IPV6_ONLY : UInt32 = 4U
 
 ///|
-pub impl Eq for ServerListenOptions with equal(self, other) {
+pub impl Eq for ServerListenOptions with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1327,7 +1351,7 @@ pub impl Eq for ServerListenOptions with equal(self, other) {
 pub extend ServerListenOptions with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ServerListenOptions with hash_combine(self, hasher) {
+pub impl Hash for ServerListenOptions with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1335,7 +1359,7 @@ pub impl Hash for ServerListenOptions with hash_combine(self, hasher) {
 pub extend ServerListenOptions with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ServerListenOptions with output(self, logger) {
+pub impl Show for ServerListenOptions with fn output(self, logger) {
   logger.write_string("ServerListenOptions(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1343,7 +1367,7 @@ pub impl Show for ServerListenOptions with output(self, logger) {
 pub extend ServerListenOptions with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ServerListenOptions with to_repr(self) {
+pub impl @debug.Debug for ServerListenOptions with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1362,12 +1386,12 @@ pub(all) enum SessionError {
   RedirectNoLocation
   RedirectBadUri
   MessageAlreadyInQueue
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupSessionError` value.
-pub fn SessionError::to_raw(self : SessionError) -> Int {
+pub fn SessionError::to_raw(self : SessionError) -> Int32 {
   match self {
     Parsing => 0
     Encoding => 1
@@ -1382,7 +1406,7 @@ pub fn SessionError::to_raw(self : SessionError) -> Int {
 
 ///|
 /// Map a C `SoupSessionError` value; unknown values become `Unknown(raw)`.
-pub fn SessionError::from_raw(raw : Int) -> SessionError {
+pub fn SessionError::from_raw(raw : Int32) -> SessionError {
   match raw {
     0 => Parsing
     1 => Encoding
@@ -1396,7 +1420,7 @@ pub fn SessionError::from_raw(raw : Int) -> SessionError {
 }
 
 ///|
-pub impl Eq for SessionError with equal(self, other) {
+pub impl Eq for SessionError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1404,7 +1428,7 @@ pub impl Eq for SessionError with equal(self, other) {
 pub extend SessionError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SessionError with hash_combine(self, hasher) {
+pub impl Hash for SessionError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1412,7 +1436,7 @@ pub impl Hash for SessionError with hash_combine(self, hasher) {
 pub extend SessionError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SessionError with output(self, logger) {
+pub impl Show for SessionError with fn output(self, logger) {
   let name = match self {
     Parsing => "SessionError::Parsing"
     Encoding => "SessionError::Encoding"
@@ -1430,7 +1454,7 @@ pub impl Show for SessionError with output(self, logger) {
 pub extend SessionError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SessionError with to_repr(self) {
+pub impl @debug.Debug for SessionError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1438,13 +1462,13 @@ pub impl @debug.Debug for SessionError with to_repr(self) {
 pub extend SessionError with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_soup_session_error_quark_function_SessionError() -> UInt = "mbt_soup_session_error_quark"
+extern "C" fn c_soup_session_error_quark_function_SessionError() -> UInt32 = "mbt_soup_session_error_quark"
 
 ///|
 /// Registers error quark for SoupSession if needed.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/type_func.SessionError.quark.html>
-pub fn SessionError::quark() -> UInt {
+pub fn SessionError::quark() -> UInt32 {
   let raw = c_soup_session_error_quark_function_SessionError()
   raw
 }
@@ -1509,12 +1533,12 @@ pub(all) enum Status {
   HttpVersionNotSupported
   InsufficientStorage
   NotExtended
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupStatus` value.
-pub fn Status::to_raw(self : Status) -> Int {
+pub fn Status::to_raw(self : Status) -> Int32 {
   match self {
     None => 0
     Continue => 100
@@ -1576,7 +1600,7 @@ pub fn Status::to_raw(self : Status) -> Int {
 
 ///|
 /// Map a C `SoupStatus` value; unknown values become `Unknown(raw)`.
-pub fn Status::from_raw(raw : Int) -> Status {
+pub fn Status::from_raw(raw : Int32) -> Status {
   match raw {
     0 => None
     100 => Continue
@@ -1634,7 +1658,7 @@ pub fn Status::from_raw(raw : Int) -> Status {
 }
 
 ///|
-pub impl Eq for Status with equal(self, other) {
+pub impl Eq for Status with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1642,7 +1666,7 @@ pub impl Eq for Status with equal(self, other) {
 pub extend Status with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Status with hash_combine(self, hasher) {
+pub impl Hash for Status with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1650,7 +1674,7 @@ pub impl Hash for Status with hash_combine(self, hasher) {
 pub extend Status with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Status with output(self, logger) {
+pub impl Show for Status with fn output(self, logger) {
   let name = match self {
     None => "Status::None"
     Continue => "Status::Continue"
@@ -1715,7 +1739,7 @@ pub impl Show for Status with output(self, logger) {
 pub extend Status with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Status with to_repr(self) {
+pub impl @debug.Debug for Status with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1723,13 +1747,13 @@ pub impl @debug.Debug for Status with to_repr(self) {
 pub extend Status with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_soup_status_get_phrase_function_Status(p_0 : UInt) -> String = "mbt_soup_status_get_phrase"
+extern "C" fn c_soup_status_get_phrase_function_Status(p_0 : UInt32) -> String = "mbt_soup_status_get_phrase"
 
 ///|
 /// Looks up the stock HTTP description of @status_code.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/type_func.Status.get_phrase.html>
-pub fn Status::get_phrase(status_code : UInt) -> String {
+pub fn Status::get_phrase(status_code : UInt32) -> String {
   let raw = c_soup_status_get_phrase_function_Status(status_code)
   raw
 }
@@ -1744,12 +1768,12 @@ pub(all) enum TLDError {
   NotEnoughDomains
   NoBaseDomain
   NoPslData
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupTLDError` value.
-pub fn TLDError::to_raw(self : TLDError) -> Int {
+pub fn TLDError::to_raw(self : TLDError) -> Int32 {
   match self {
     InvalidHostname => 0
     IsIpAddress => 1
@@ -1762,7 +1786,7 @@ pub fn TLDError::to_raw(self : TLDError) -> Int {
 
 ///|
 /// Map a C `SoupTLDError` value; unknown values become `Unknown(raw)`.
-pub fn TLDError::from_raw(raw : Int) -> TLDError {
+pub fn TLDError::from_raw(raw : Int32) -> TLDError {
   match raw {
     0 => InvalidHostname
     1 => IsIpAddress
@@ -1774,7 +1798,7 @@ pub fn TLDError::from_raw(raw : Int) -> TLDError {
 }
 
 ///|
-pub impl Eq for TLDError with equal(self, other) {
+pub impl Eq for TLDError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1782,7 +1806,7 @@ pub impl Eq for TLDError with equal(self, other) {
 pub extend TLDError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TLDError with hash_combine(self, hasher) {
+pub impl Hash for TLDError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1790,7 +1814,7 @@ pub impl Hash for TLDError with hash_combine(self, hasher) {
 pub extend TLDError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TLDError with output(self, logger) {
+pub impl Show for TLDError with fn output(self, logger) {
   let name = match self {
     InvalidHostname => "TLDError::InvalidHostname"
     IsIpAddress => "TLDError::IsIpAddress"
@@ -1806,7 +1830,7 @@ pub impl Show for TLDError with output(self, logger) {
 pub extend TLDError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TLDError with to_repr(self) {
+pub impl @debug.Debug for TLDError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1814,13 +1838,13 @@ pub impl @debug.Debug for TLDError with to_repr(self) {
 pub extend TLDError with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_soup_tld_error_quark_function_TLDError() -> UInt = "mbt_soup_tld_error_quark"
+extern "C" fn c_soup_tld_error_quark_function_TLDError() -> UInt32 = "mbt_soup_tld_error_quark"
 
 ///|
 /// Registers error quark for soup_tld_get_base_domain() if needed.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/type_func.TLDError.quark.html>
-pub fn TLDError::quark() -> UInt {
+pub fn TLDError::quark() -> UInt32 {
   let raw = c_soup_tld_error_quark_function_TLDError()
   raw
 }
@@ -1841,12 +1865,12 @@ pub(all) enum URIComponent {
   Path
   Query
   Fragment
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupURIComponent` value.
-pub fn URIComponent::to_raw(self : URIComponent) -> Int {
+pub fn URIComponent::to_raw(self : URIComponent) -> Int32 {
   match self {
     None => 0
     Scheme => 1
@@ -1864,7 +1888,7 @@ pub fn URIComponent::to_raw(self : URIComponent) -> Int {
 
 ///|
 /// Map a C `SoupURIComponent` value; unknown values become `Unknown(raw)`.
-pub fn URIComponent::from_raw(raw : Int) -> URIComponent {
+pub fn URIComponent::from_raw(raw : Int32) -> URIComponent {
   match raw {
     0 => None
     1 => Scheme
@@ -1881,7 +1905,7 @@ pub fn URIComponent::from_raw(raw : Int) -> URIComponent {
 }
 
 ///|
-pub impl Eq for URIComponent with equal(self, other) {
+pub impl Eq for URIComponent with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1889,7 +1913,7 @@ pub impl Eq for URIComponent with equal(self, other) {
 pub extend URIComponent with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for URIComponent with hash_combine(self, hasher) {
+pub impl Hash for URIComponent with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1897,7 +1921,7 @@ pub impl Hash for URIComponent with hash_combine(self, hasher) {
 pub extend URIComponent with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for URIComponent with output(self, logger) {
+pub impl Show for URIComponent with fn output(self, logger) {
   let name = match self {
     None => "URIComponent::None"
     Scheme => "URIComponent::Scheme"
@@ -1918,7 +1942,7 @@ pub impl Show for URIComponent with output(self, logger) {
 pub extend URIComponent with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for URIComponent with to_repr(self) {
+pub impl @debug.Debug for URIComponent with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1944,12 +1968,12 @@ pub(all) enum WebsocketCloseCode {
   NoExtension
   ServerError
   TlsHandshake
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupWebsocketCloseCode` value.
-pub fn WebsocketCloseCode::to_raw(self : WebsocketCloseCode) -> Int {
+pub fn WebsocketCloseCode::to_raw(self : WebsocketCloseCode) -> Int32 {
   match self {
     Normal => 1000
     GoingAway => 1001
@@ -1969,7 +1993,7 @@ pub fn WebsocketCloseCode::to_raw(self : WebsocketCloseCode) -> Int {
 
 ///|
 /// Map a C `SoupWebsocketCloseCode` value; unknown values become `Unknown(raw)`.
-pub fn WebsocketCloseCode::from_raw(raw : Int) -> WebsocketCloseCode {
+pub fn WebsocketCloseCode::from_raw(raw : Int32) -> WebsocketCloseCode {
   match raw {
     1000 => Normal
     1001 => GoingAway
@@ -1988,7 +2012,7 @@ pub fn WebsocketCloseCode::from_raw(raw : Int) -> WebsocketCloseCode {
 }
 
 ///|
-pub impl Eq for WebsocketCloseCode with equal(self, other) {
+pub impl Eq for WebsocketCloseCode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1996,7 +2020,7 @@ pub impl Eq for WebsocketCloseCode with equal(self, other) {
 pub extend WebsocketCloseCode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketCloseCode with hash_combine(self, hasher) {
+pub impl Hash for WebsocketCloseCode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2004,7 +2028,7 @@ pub impl Hash for WebsocketCloseCode with hash_combine(self, hasher) {
 pub extend WebsocketCloseCode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketCloseCode with output(self, logger) {
+pub impl Show for WebsocketCloseCode with fn output(self, logger) {
   let name = match self {
     Normal => "WebsocketCloseCode::Normal"
     GoingAway => "WebsocketCloseCode::GoingAway"
@@ -2027,7 +2051,7 @@ pub impl Show for WebsocketCloseCode with output(self, logger) {
 pub extend WebsocketCloseCode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketCloseCode with to_repr(self) {
+pub impl @debug.Debug for WebsocketCloseCode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2042,12 +2066,12 @@ pub(all) enum WebsocketConnectionType {
   UnknownValue
   Client
   Server
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupWebsocketConnectionType` value.
-pub fn WebsocketConnectionType::to_raw(self : WebsocketConnectionType) -> Int {
+pub fn WebsocketConnectionType::to_raw(self : WebsocketConnectionType) -> Int32 {
   match self {
     UnknownValue => 0
     Client => 1
@@ -2058,7 +2082,9 @@ pub fn WebsocketConnectionType::to_raw(self : WebsocketConnectionType) -> Int {
 
 ///|
 /// Map a C `SoupWebsocketConnectionType` value; unknown values become `Unknown(raw)`.
-pub fn WebsocketConnectionType::from_raw(raw : Int) -> WebsocketConnectionType {
+pub fn WebsocketConnectionType::from_raw(
+  raw : Int32,
+) -> WebsocketConnectionType {
   match raw {
     0 => UnknownValue
     1 => Client
@@ -2068,7 +2094,7 @@ pub fn WebsocketConnectionType::from_raw(raw : Int) -> WebsocketConnectionType {
 }
 
 ///|
-pub impl Eq for WebsocketConnectionType with equal(self, other) {
+pub impl Eq for WebsocketConnectionType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2076,7 +2102,7 @@ pub impl Eq for WebsocketConnectionType with equal(self, other) {
 pub extend WebsocketConnectionType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketConnectionType with hash_combine(self, hasher) {
+pub impl Hash for WebsocketConnectionType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2084,7 +2110,7 @@ pub impl Hash for WebsocketConnectionType with hash_combine(self, hasher) {
 pub extend WebsocketConnectionType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketConnectionType with output(self, logger) {
+pub impl Show for WebsocketConnectionType with fn output(self, logger) {
   let name = match self {
     UnknownValue => "WebsocketConnectionType::UnknownValue"
     Client => "WebsocketConnectionType::Client"
@@ -2098,7 +2124,7 @@ pub impl Show for WebsocketConnectionType with output(self, logger) {
 pub extend WebsocketConnectionType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketConnectionType with to_repr(self) {
+pub impl @debug.Debug for WebsocketConnectionType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2112,12 +2138,12 @@ pub extend WebsocketConnectionType with @debug.Debug::{to_repr}
 pub(all) enum WebsocketDataType {
   Text
   Binary
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupWebsocketDataType` value.
-pub fn WebsocketDataType::to_raw(self : WebsocketDataType) -> Int {
+pub fn WebsocketDataType::to_raw(self : WebsocketDataType) -> Int32 {
   match self {
     Text => 1
     Binary => 2
@@ -2127,7 +2153,7 @@ pub fn WebsocketDataType::to_raw(self : WebsocketDataType) -> Int {
 
 ///|
 /// Map a C `SoupWebsocketDataType` value; unknown values become `Unknown(raw)`.
-pub fn WebsocketDataType::from_raw(raw : Int) -> WebsocketDataType {
+pub fn WebsocketDataType::from_raw(raw : Int32) -> WebsocketDataType {
   match raw {
     1 => Text
     2 => Binary
@@ -2136,7 +2162,7 @@ pub fn WebsocketDataType::from_raw(raw : Int) -> WebsocketDataType {
 }
 
 ///|
-pub impl Eq for WebsocketDataType with equal(self, other) {
+pub impl Eq for WebsocketDataType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2144,7 +2170,7 @@ pub impl Eq for WebsocketDataType with equal(self, other) {
 pub extend WebsocketDataType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketDataType with hash_combine(self, hasher) {
+pub impl Hash for WebsocketDataType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2152,7 +2178,7 @@ pub impl Hash for WebsocketDataType with hash_combine(self, hasher) {
 pub extend WebsocketDataType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketDataType with output(self, logger) {
+pub impl Show for WebsocketDataType with fn output(self, logger) {
   let name = match self {
     Text => "WebsocketDataType::Text"
     Binary => "WebsocketDataType::Binary"
@@ -2165,7 +2191,7 @@ pub impl Show for WebsocketDataType with output(self, logger) {
 pub extend WebsocketDataType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketDataType with to_repr(self) {
+pub impl @debug.Debug for WebsocketDataType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2181,12 +2207,12 @@ pub(all) enum WebsocketError {
   NotWebsocket
   BadHandshake
   BadOrigin
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupWebsocketError` value.
-pub fn WebsocketError::to_raw(self : WebsocketError) -> Int {
+pub fn WebsocketError::to_raw(self : WebsocketError) -> Int32 {
   match self {
     Failed => 0
     NotWebsocket => 1
@@ -2198,7 +2224,7 @@ pub fn WebsocketError::to_raw(self : WebsocketError) -> Int {
 
 ///|
 /// Map a C `SoupWebsocketError` value; unknown values become `Unknown(raw)`.
-pub fn WebsocketError::from_raw(raw : Int) -> WebsocketError {
+pub fn WebsocketError::from_raw(raw : Int32) -> WebsocketError {
   match raw {
     0 => Failed
     1 => NotWebsocket
@@ -2209,7 +2235,7 @@ pub fn WebsocketError::from_raw(raw : Int) -> WebsocketError {
 }
 
 ///|
-pub impl Eq for WebsocketError with equal(self, other) {
+pub impl Eq for WebsocketError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2217,7 +2243,7 @@ pub impl Eq for WebsocketError with equal(self, other) {
 pub extend WebsocketError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketError with hash_combine(self, hasher) {
+pub impl Hash for WebsocketError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2225,7 +2251,7 @@ pub impl Hash for WebsocketError with hash_combine(self, hasher) {
 pub extend WebsocketError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketError with output(self, logger) {
+pub impl Show for WebsocketError with fn output(self, logger) {
   let name = match self {
     Failed => "WebsocketError::Failed"
     NotWebsocket => "WebsocketError::NotWebsocket"
@@ -2240,7 +2266,7 @@ pub impl Show for WebsocketError with output(self, logger) {
 pub extend WebsocketError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketError with to_repr(self) {
+pub impl @debug.Debug for WebsocketError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2248,13 +2274,13 @@ pub impl @debug.Debug for WebsocketError with to_repr(self) {
 pub extend WebsocketError with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_soup_websocket_error_quark_function_WebsocketError() -> UInt = "mbt_soup_websocket_error_quark"
+extern "C" fn c_soup_websocket_error_quark_function_WebsocketError() -> UInt32 = "mbt_soup_websocket_error_quark"
 
 ///|
 /// Registers error quark for SoupWebsocket if needed.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/type_func.WebsocketError.quark.html>
-pub fn WebsocketError::quark() -> UInt {
+pub fn WebsocketError::quark() -> UInt32 {
   let raw = c_soup_websocket_error_quark_function_WebsocketError()
   raw
 }
@@ -2267,12 +2293,12 @@ pub(all) enum WebsocketState {
   Open
   Closing
   Closed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SoupWebsocketState` value.
-pub fn WebsocketState::to_raw(self : WebsocketState) -> Int {
+pub fn WebsocketState::to_raw(self : WebsocketState) -> Int32 {
   match self {
     Open => 1
     Closing => 2
@@ -2283,7 +2309,7 @@ pub fn WebsocketState::to_raw(self : WebsocketState) -> Int {
 
 ///|
 /// Map a C `SoupWebsocketState` value; unknown values become `Unknown(raw)`.
-pub fn WebsocketState::from_raw(raw : Int) -> WebsocketState {
+pub fn WebsocketState::from_raw(raw : Int32) -> WebsocketState {
   match raw {
     1 => Open
     2 => Closing
@@ -2293,7 +2319,7 @@ pub fn WebsocketState::from_raw(raw : Int) -> WebsocketState {
 }
 
 ///|
-pub impl Eq for WebsocketState with equal(self, other) {
+pub impl Eq for WebsocketState with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2301,7 +2327,7 @@ pub impl Eq for WebsocketState with equal(self, other) {
 pub extend WebsocketState with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketState with hash_combine(self, hasher) {
+pub impl Hash for WebsocketState with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2309,7 +2335,7 @@ pub impl Hash for WebsocketState with hash_combine(self, hasher) {
 pub extend WebsocketState with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketState with output(self, logger) {
+pub impl Show for WebsocketState with fn output(self, logger) {
   let name = match self {
     Open => "WebsocketState::Open"
     Closing => "WebsocketState::Closing"
@@ -2323,7 +2349,7 @@ pub impl Show for WebsocketState with output(self, logger) {
 pub extend WebsocketState with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketState with to_repr(self) {
+pub impl @debug.Debug for WebsocketState with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2350,12 +2376,12 @@ pub fn Cookie::as_boxed(self : Cookie) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Cookie with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Cookie with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Cookie with equal(self, other) {
+pub impl Eq for Cookie with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2363,7 +2389,7 @@ pub impl Eq for Cookie with equal(self, other) {
 pub extend Cookie with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Cookie with hash_combine(self, hasher) {
+pub impl Hash for Cookie with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2371,7 +2397,7 @@ pub impl Hash for Cookie with hash_combine(self, hasher) {
 pub extend Cookie with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Cookie with output(self, logger) {
+pub impl Show for Cookie with fn output(self, logger) {
   logger.write_string("Cookie@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2379,7 +2405,7 @@ pub impl Show for Cookie with output(self, logger) {
 pub extend Cookie with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Cookie with to_repr(self) {
+pub impl @debug.Debug for Cookie with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2396,29 +2422,43 @@ pub fn Cookie::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Cookie with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Cookie with fn from_boxed(h) {
   Cookie(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Cookie with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Cookie with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Cookie_get_type())
 }
 
 ///|
 #borrow(p_0, p_1, p_2, p_3)
-extern "C" fn c_soup_cookie_new_constructor_Cookie(p_0 : String, p_1 : String, p_2 : String, p_3 : String, p_4 : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_new"
+extern "C" fn c_soup_cookie_new_constructor_Cookie(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : String,
+  p_4 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_new"
 
 ///|
 /// Creates a new #SoupCookie with the given attributes.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.Cookie.new.html>
-pub fn Cookie::new(name : String, value : String, domain : String, path : String, max_age : Int) -> Cookie {
+pub fn Cookie::new(
+  name : String,
+  value : String,
+  domain : String,
+  path : String,
+  max_age : Int32,
+) -> Cookie {
   let arg_0 = name
   let arg_1 = value
   let arg_2 = domain
   let arg_3 = path
-  let raw = c_soup_cookie_new_constructor_Cookie(arg_0, arg_1, arg_2, arg_3, max_age)
+  let raw = c_soup_cookie_new_constructor_Cookie(
+    arg_0, arg_1, arg_2, arg_3, max_age,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -2431,7 +2471,10 @@ pub fn Cookie::new(name : String, value : String, domain : String, path : String
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_applies_to_uri_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_cookie_applies_to_uri"
+extern "C" fn c_soup_cookie_applies_to_uri_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_cookie_applies_to_uri"
 
 ///|
 /// Tests if @cookie should be sent to @uri.
@@ -2448,7 +2491,9 @@ pub fn Cookie::applies_to_uri(self : Cookie, uri : @GLib.Uri) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_copy_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_copy"
+extern "C" fn c_soup_cookie_copy_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_copy"
 
 ///|
 /// Copies @cookie.
@@ -2466,7 +2511,10 @@ pub fn Cookie::copy(self : Cookie) -> Cookie {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_domain_matches_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_soup_cookie_domain_matches"
+extern "C" fn c_soup_cookie_domain_matches_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_soup_cookie_domain_matches"
 
 ///|
 /// Checks if the @cookie's domain and @host match.
@@ -2483,7 +2531,10 @@ pub fn Cookie::domain_matches(self : Cookie, host : String) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_equal_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_cookie_equal"
+extern "C" fn c_soup_cookie_equal_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_cookie_equal"
 
 ///|
 /// Tests if @cookie1 and @cookie2 are equal.
@@ -2500,7 +2551,9 @@ pub fn Cookie::equals(self : Cookie, cookie2 : Cookie) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_get_domain_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_cookie_get_domain"
+extern "C" fn c_soup_cookie_get_domain_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_cookie_get_domain"
 
 ///|
 /// Gets @cookie's domain.
@@ -2515,7 +2568,9 @@ pub fn Cookie::domain(self : Cookie) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_get_expires_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_get_expires"
+extern "C" fn c_soup_cookie_get_expires_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_get_expires"
 
 ///|
 /// Gets @cookie's expiration time.
@@ -2530,7 +2585,9 @@ pub fn Cookie::expires(self : Cookie) -> @GLib.DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_get_http_only_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_cookie_get_http_only"
+extern "C" fn c_soup_cookie_get_http_only_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_cookie_get_http_only"
 
 ///|
 /// Gets @cookie's HttpOnly attribute.
@@ -2545,7 +2602,9 @@ pub fn Cookie::http_only(self : Cookie) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_get_name_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_cookie_get_name"
+extern "C" fn c_soup_cookie_get_name_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_cookie_get_name"
 
 ///|
 /// Gets @cookie's name.
@@ -2560,7 +2619,9 @@ pub fn Cookie::name(self : Cookie) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_get_path_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_cookie_get_path"
+extern "C" fn c_soup_cookie_get_path_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_cookie_get_path"
 
 ///|
 /// Gets @cookie's path.
@@ -2575,7 +2636,9 @@ pub fn Cookie::path(self : Cookie) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_get_same_site_policy_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_soup_cookie_get_same_site_policy"
+extern "C" fn c_soup_cookie_get_same_site_policy_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_soup_cookie_get_same_site_policy"
 
 ///|
 /// Returns the same-site policy for this cookie.
@@ -2590,7 +2653,9 @@ pub fn Cookie::same_site_policy(self : Cookie) -> SameSitePolicy {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_get_secure_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_cookie_get_secure"
+extern "C" fn c_soup_cookie_get_secure_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_cookie_get_secure"
 
 ///|
 /// Gets @cookie's secure attribute.
@@ -2605,7 +2670,9 @@ pub fn Cookie::secure(self : Cookie) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_get_value_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_cookie_get_value"
+extern "C" fn c_soup_cookie_get_value_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_cookie_get_value"
 
 ///|
 /// Gets @cookie's value.
@@ -2620,7 +2687,10 @@ pub fn Cookie::value(self : Cookie) -> String {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_set_domain_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_soup_cookie_set_domain"
+extern "C" fn c_soup_cookie_set_domain_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_cookie_set_domain"
 
 ///|
 /// Sets @cookie's domain to @domain.
@@ -2636,7 +2706,10 @@ pub fn Cookie::set_domain(self : Cookie, domain : String) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_set_expires_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_cookie_set_expires"
+extern "C" fn c_soup_cookie_set_expires_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_cookie_set_expires"
 
 ///|
 /// Sets @cookie's expiration time to @expires.
@@ -2652,7 +2725,10 @@ pub fn Cookie::set_expires(self : Cookie, expires : @GLib.DateTime) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_set_http_only_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_soup_cookie_set_http_only"
+extern "C" fn c_soup_cookie_set_http_only_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_soup_cookie_set_http_only"
 
 ///|
 /// Sets @cookie's HttpOnly attribute to @http_only.
@@ -2666,13 +2742,16 @@ pub fn Cookie::set_http_only(self : Cookie, http_only : Bool) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_set_max_age_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_soup_cookie_set_max_age"
+extern "C" fn c_soup_cookie_set_max_age_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_soup_cookie_set_max_age"
 
 ///|
 /// Sets @cookie's max age to @max_age.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.Cookie.set_max_age.html>
-pub fn Cookie::set_max_age(self : Cookie, max_age : Int) -> Unit {
+pub fn Cookie::set_max_age(self : Cookie, max_age : Int32) -> Unit {
   let self_h = self.0
   c_soup_cookie_set_max_age_method_Cookie(self_h, max_age)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2680,7 +2759,10 @@ pub fn Cookie::set_max_age(self : Cookie, max_age : Int) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_set_name_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_soup_cookie_set_name"
+extern "C" fn c_soup_cookie_set_name_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_cookie_set_name"
 
 ///|
 /// Sets @cookie's name to @name.
@@ -2696,7 +2778,10 @@ pub fn Cookie::set_name(self : Cookie, name : String) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_set_path_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_soup_cookie_set_path"
+extern "C" fn c_soup_cookie_set_path_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_cookie_set_path"
 
 ///|
 /// Sets @cookie's path to @path.
@@ -2712,7 +2797,10 @@ pub fn Cookie::set_path(self : Cookie, path : String) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_set_same_site_policy_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_soup_cookie_set_same_site_policy"
+extern "C" fn c_soup_cookie_set_same_site_policy_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_soup_cookie_set_same_site_policy"
 
 ///|
 /// When used in conjunction with
@@ -2720,7 +2808,10 @@ extern "C" fn c_soup_cookie_set_same_site_policy_method_Cookie(self_h : @LinuxRu
 /// of when this cookie should be exposed.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.Cookie.set_same_site_policy.html>
-pub fn Cookie::set_same_site_policy(self : Cookie, policy : SameSitePolicy) -> Unit {
+pub fn Cookie::set_same_site_policy(
+  self : Cookie,
+  policy : SameSitePolicy,
+) -> Unit {
   let self_h = self.0
   c_soup_cookie_set_same_site_policy_method_Cookie(self_h, policy.to_raw())
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2728,7 +2819,10 @@ pub fn Cookie::set_same_site_policy(self : Cookie, policy : SameSitePolicy) -> U
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_set_secure_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_soup_cookie_set_secure"
+extern "C" fn c_soup_cookie_set_secure_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_soup_cookie_set_secure"
 
 ///|
 /// Sets @cookie's secure attribute to @secure.
@@ -2742,7 +2836,10 @@ pub fn Cookie::set_secure(self : Cookie, secure : Bool) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_set_value_method_Cookie(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_soup_cookie_set_value"
+extern "C" fn c_soup_cookie_set_value_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_cookie_set_value"
 
 ///|
 /// Sets @cookie's value to @value.
@@ -2758,7 +2855,9 @@ pub fn Cookie::set_value(self : Cookie, value : String) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_to_cookie_header_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_cookie_to_cookie_header"
+extern "C" fn c_soup_cookie_to_cookie_header_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_cookie_to_cookie_header"
 
 ///|
 /// Serializes @cookie in the format used by the Cookie header (ie, for
@@ -2774,7 +2873,9 @@ pub fn Cookie::to_cookie_header(self : Cookie) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_to_set_cookie_header_method_Cookie(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_cookie_to_set_cookie_header"
+extern "C" fn c_soup_cookie_to_set_cookie_header_method_Cookie(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_cookie_to_set_cookie_header"
 
 ///|
 /// Serializes @cookie in the format used by the Set-Cookie header.
@@ -2789,7 +2890,10 @@ pub fn Cookie::to_set_cookie_header(self : Cookie) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_cookie_parse_function_Cookie(p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_parse"
+extern "C" fn c_soup_cookie_parse_function_Cookie(
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_parse"
 
 ///|
 /// Parses @header and returns a #SoupCookie.
@@ -2823,12 +2927,12 @@ pub fn HSTSPolicy::as_boxed(self : HSTSPolicy) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for HSTSPolicy with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for HSTSPolicy with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for HSTSPolicy with equal(self, other) {
+pub impl Eq for HSTSPolicy with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2836,7 +2940,7 @@ pub impl Eq for HSTSPolicy with equal(self, other) {
 pub extend HSTSPolicy with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HSTSPolicy with hash_combine(self, hasher) {
+pub impl Hash for HSTSPolicy with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2844,7 +2948,7 @@ pub impl Hash for HSTSPolicy with hash_combine(self, hasher) {
 pub extend HSTSPolicy with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HSTSPolicy with output(self, logger) {
+pub impl Show for HSTSPolicy with fn output(self, logger) {
   logger.write_string("HSTSPolicy@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2852,7 +2956,7 @@ pub impl Show for HSTSPolicy with output(self, logger) {
 pub extend HSTSPolicy with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HSTSPolicy with to_repr(self) {
+pub impl @debug.Debug for HSTSPolicy with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2869,26 +2973,36 @@ pub fn HSTSPolicy::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for HSTSPolicy with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for HSTSPolicy with fn from_boxed(h) {
   HSTSPolicy(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for HSTSPolicy with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for HSTSPolicy with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_HSTSPolicy_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_hsts_policy_new_constructor_HSTSPolicy(p_0 : String, p_1 : UInt64, p_2 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_new"
+extern "C" fn c_soup_hsts_policy_new_constructor_HSTSPolicy(
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_new"
 
 ///|
 /// Creates a new #SoupHSTSPolicy with the given attributes.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.HSTSPolicy.new.html>
-pub fn HSTSPolicy::new(domain : String, max_age : UInt64, include_subdomains : Bool) -> HSTSPolicy {
+pub fn HSTSPolicy::new(
+  domain : String,
+  max_age : UInt64,
+  include_subdomains : Bool,
+) -> HSTSPolicy {
   let arg_0 = domain
-  let raw = c_soup_hsts_policy_new_constructor_HSTSPolicy(arg_0, max_age, include_subdomains)
+  let raw = c_soup_hsts_policy_new_constructor_HSTSPolicy(
+    arg_0, max_age, include_subdomains,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => HSTSPolicy::from_boxed(h)
@@ -2898,7 +3012,9 @@ pub fn HSTSPolicy::new(domain : String, max_age : UInt64, include_subdomains : B
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_hsts_policy_new_from_response_constructor_HSTSPolicy(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_new_from_response"
+extern "C" fn c_soup_hsts_policy_new_from_response_constructor_HSTSPolicy(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_new_from_response"
 
 ///|
 /// Parses @msg's first "Strict-Transport-Security" response header and
@@ -2914,17 +3030,29 @@ pub fn HSTSPolicy::new_from_response(msg : &IsMessage) -> HSTSPolicy? {
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_soup_hsts_policy_new_full_constructor_HSTSPolicy(p_0 : String, p_1 : UInt64, p_2 : @LinuxRuntime.BoxedHandle, p_3 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_new_full"
+extern "C" fn c_soup_hsts_policy_new_full_constructor_HSTSPolicy(
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_new_full"
 
 ///|
 /// Full version of [ctor@HSTSPolicy.new], to use with an existing
 /// expiration date.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.HSTSPolicy.new_full.html>
-pub fn HSTSPolicy::new_full(domain : String, max_age : UInt64, expires : @GLib.DateTime, include_subdomains : Bool) -> HSTSPolicy {
+pub fn HSTSPolicy::new_full(
+  domain : String,
+  max_age : UInt64,
+  expires : @GLib.DateTime,
+  include_subdomains : Bool,
+) -> HSTSPolicy {
   let arg_0 = domain
   let arg_2 = expires.as_boxed()
-  let raw = c_soup_hsts_policy_new_full_constructor_HSTSPolicy(arg_0, max_age, arg_2, include_subdomains)
+  let raw = c_soup_hsts_policy_new_full_constructor_HSTSPolicy(
+    arg_0, max_age, arg_2, include_subdomains,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_2)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -2935,15 +3063,23 @@ pub fn HSTSPolicy::new_full(domain : String, max_age : UInt64, expires : @GLib.D
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_hsts_policy_new_session_policy_constructor_HSTSPolicy(p_0 : String, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_new_session_policy"
+extern "C" fn c_soup_hsts_policy_new_session_policy_constructor_HSTSPolicy(
+  p_0 : String,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_new_session_policy"
 
 ///|
 /// Creates a new session #SoupHSTSPolicy with the given attributes.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.HSTSPolicy.new_session_policy.html>
-pub fn HSTSPolicy::new_session_policy(domain : String, include_subdomains : Bool) -> HSTSPolicy {
+pub fn HSTSPolicy::new_session_policy(
+  domain : String,
+  include_subdomains : Bool,
+) -> HSTSPolicy {
   let arg_0 = domain
-  let raw = c_soup_hsts_policy_new_session_policy_constructor_HSTSPolicy(arg_0, include_subdomains)
+  let raw = c_soup_hsts_policy_new_session_policy_constructor_HSTSPolicy(
+    arg_0, include_subdomains,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => HSTSPolicy::from_boxed(h)
@@ -2953,7 +3089,9 @@ pub fn HSTSPolicy::new_session_policy(domain : String, include_subdomains : Bool
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_policy_copy_method_HSTSPolicy(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_copy"
+extern "C" fn c_soup_hsts_policy_copy_method_HSTSPolicy(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_copy"
 
 ///|
 /// Copies @policy.
@@ -2971,7 +3109,10 @@ pub fn HSTSPolicy::copy(self : HSTSPolicy) -> HSTSPolicy {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_hsts_policy_equal_method_HSTSPolicy(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_hsts_policy_equal"
+extern "C" fn c_soup_hsts_policy_equal_method_HSTSPolicy(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_hsts_policy_equal"
 
 ///|
 /// Tests if @policy1 and @policy2 are equal.
@@ -2988,7 +3129,9 @@ pub fn HSTSPolicy::equals(self : HSTSPolicy, policy2 : HSTSPolicy) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_policy_get_domain_method_HSTSPolicy(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_hsts_policy_get_domain"
+extern "C" fn c_soup_hsts_policy_get_domain_method_HSTSPolicy(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_hsts_policy_get_domain"
 
 ///|
 /// Gets @policy's domain.
@@ -3003,7 +3146,9 @@ pub fn HSTSPolicy::domain(self : HSTSPolicy) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_policy_get_expires_method_HSTSPolicy(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_get_expires"
+extern "C" fn c_soup_hsts_policy_get_expires_method_HSTSPolicy(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_policy_get_expires"
 
 ///|
 /// Returns the expiration date for @policy.
@@ -3021,7 +3166,9 @@ pub fn HSTSPolicy::expires(self : HSTSPolicy) -> @GLib.DateTime {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_policy_get_max_age_method_HSTSPolicy(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_hsts_policy_get_max_age"
+extern "C" fn c_soup_hsts_policy_get_max_age_method_HSTSPolicy(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_hsts_policy_get_max_age"
 
 ///|
 /// Returns the max age for @policy.
@@ -3036,7 +3183,9 @@ pub fn HSTSPolicy::max_age(self : HSTSPolicy) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_policy_includes_subdomains_method_HSTSPolicy(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_hsts_policy_includes_subdomains"
+extern "C" fn c_soup_hsts_policy_includes_subdomains_method_HSTSPolicy(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_hsts_policy_includes_subdomains"
 
 ///|
 /// Gets whether @policy include its subdomains.
@@ -3051,7 +3200,9 @@ pub fn HSTSPolicy::includes_subdomains(self : HSTSPolicy) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_policy_is_expired_method_HSTSPolicy(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_hsts_policy_is_expired"
+extern "C" fn c_soup_hsts_policy_is_expired_method_HSTSPolicy(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_hsts_policy_is_expired"
 
 ///|
 /// Gets whether @policy is expired.
@@ -3066,7 +3217,9 @@ pub fn HSTSPolicy::is_expired(self : HSTSPolicy) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_policy_is_session_policy_method_HSTSPolicy(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_hsts_policy_is_session_policy"
+extern "C" fn c_soup_hsts_policy_is_session_policy_method_HSTSPolicy(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_hsts_policy_is_session_policy"
 
 ///|
 /// Gets whether @policy is a non-permanent, non-expirable session policy.
@@ -3087,7 +3240,9 @@ pub struct MessageBody(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `SoupMessageBody` handle.
-pub fn MessageBody::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> MessageBody {
+pub fn MessageBody::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> MessageBody {
   MessageBody(handle)
 }
 
@@ -3098,12 +3253,12 @@ pub fn MessageBody::as_boxed(self : MessageBody) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MessageBody with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MessageBody with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MessageBody with equal(self, other) {
+pub impl Eq for MessageBody with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3111,7 +3266,7 @@ pub impl Eq for MessageBody with equal(self, other) {
 pub extend MessageBody with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MessageBody with hash_combine(self, hasher) {
+pub impl Hash for MessageBody with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3119,7 +3274,7 @@ pub impl Hash for MessageBody with hash_combine(self, hasher) {
 pub extend MessageBody with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MessageBody with output(self, logger) {
+pub impl Show for MessageBody with fn output(self, logger) {
   logger.write_string("MessageBody@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3127,7 +3282,7 @@ pub impl Show for MessageBody with output(self, logger) {
 pub extend MessageBody with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MessageBody with to_repr(self) {
+pub impl @debug.Debug for MessageBody with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3144,12 +3299,12 @@ pub fn MessageBody::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MessageBody with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MessageBody with fn from_boxed(h) {
   MessageBody(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MessageBody with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MessageBody with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MessageBody_get_type())
 }
 
@@ -3170,7 +3325,10 @@ pub fn MessageBody::new() -> MessageBody {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_body_append_bytes_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_body_append_bytes"
+extern "C" fn c_soup_message_body_append_bytes_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_body_append_bytes"
 
 ///|
 /// Appends the data from @buffer to @body.
@@ -3186,7 +3344,9 @@ pub fn MessageBody::append_bytes(self : MessageBody, buffer : Bytes) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_body_complete_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_body_complete"
+extern "C" fn c_soup_message_body_complete_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_body_complete"
 
 ///|
 /// Tags @body as being complete.
@@ -3200,7 +3360,9 @@ pub fn MessageBody::complete(self : MessageBody) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_body_flatten_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_body_flatten"
+extern "C" fn c_soup_message_body_flatten_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_body_flatten"
 
 ///|
 /// Fills in @body's data field with a buffer containing all of the
@@ -3219,7 +3381,9 @@ pub fn MessageBody::flatten(self : MessageBody) -> Bytes {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_body_get_accumulate_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_message_body_get_accumulate"
+extern "C" fn c_soup_message_body_get_accumulate_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_message_body_get_accumulate"
 
 ///|
 /// Gets the accumulate flag on @body.
@@ -3234,7 +3398,10 @@ pub fn MessageBody::accumulate(self : MessageBody) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_body_get_chunk_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_body_get_chunk"
+extern "C" fn c_soup_message_body_get_chunk_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_body_get_chunk"
 
 ///|
 /// Gets a [struct@GLib.Bytes] containing data from @body starting at @offset.
@@ -3249,7 +3416,10 @@ pub fn MessageBody::get_chunk(self : MessageBody, offset : Int64) -> Bytes? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_body_got_chunk_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_body_got_chunk"
+extern "C" fn c_soup_message_body_got_chunk_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_body_got_chunk"
 
 ///|
 /// Handles the #SoupMessageBody part of receiving a chunk of data from
@@ -3266,13 +3436,19 @@ pub fn MessageBody::got_chunk(self : MessageBody, chunk : Bytes) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_body_set_accumulate_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_soup_message_body_set_accumulate"
+extern "C" fn c_soup_message_body_set_accumulate_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_soup_message_body_set_accumulate"
 
 ///|
 /// Sets or clears the accumulate flag on @body.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageBody.set_accumulate.html>
-pub fn MessageBody::set_accumulate(self : MessageBody, accumulate : Bool) -> Unit {
+pub fn MessageBody::set_accumulate(
+  self : MessageBody,
+  accumulate : Bool,
+) -> Unit {
   let self_h = self.0
   c_soup_message_body_set_accumulate_method_MessageBody(self_h, accumulate)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -3280,7 +3456,9 @@ pub fn MessageBody::set_accumulate(self : MessageBody, accumulate : Bool) -> Uni
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_body_truncate_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_body_truncate"
+extern "C" fn c_soup_message_body_truncate_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_body_truncate"
 
 ///|
 /// Deletes all of the data in @body.
@@ -3294,7 +3472,10 @@ pub fn MessageBody::truncate(self : MessageBody) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_body_wrote_chunk_method_MessageBody(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_body_wrote_chunk"
+extern "C" fn c_soup_message_body_wrote_chunk_method_MessageBody(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_body_wrote_chunk"
 
 ///|
 /// Handles the #SoupMessageBody part of writing a chunk of data to the
@@ -3317,23 +3498,27 @@ pub struct MessageHeaders(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `SoupMessageHeaders` handle.
-pub fn MessageHeaders::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> MessageHeaders {
+pub fn MessageHeaders::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> MessageHeaders {
   MessageHeaders(handle)
 }
 
 ///|
 /// The underlying `SoupMessageHeaders` handle.
-pub fn MessageHeaders::as_boxed(self : MessageHeaders) -> @LinuxRuntime.BoxedHandle {
+pub fn MessageHeaders::as_boxed(
+  self : MessageHeaders,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MessageHeaders with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MessageHeaders with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MessageHeaders with equal(self, other) {
+pub impl Eq for MessageHeaders with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3341,7 +3526,7 @@ pub impl Eq for MessageHeaders with equal(self, other) {
 pub extend MessageHeaders with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MessageHeaders with hash_combine(self, hasher) {
+pub impl Hash for MessageHeaders with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3349,7 +3534,7 @@ pub impl Hash for MessageHeaders with hash_combine(self, hasher) {
 pub extend MessageHeaders with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MessageHeaders with output(self, logger) {
+pub impl Show for MessageHeaders with fn output(self, logger) {
   logger.write_string("MessageHeaders@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3357,7 +3542,7 @@ pub impl Show for MessageHeaders with output(self, logger) {
 pub extend MessageHeaders with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MessageHeaders with to_repr(self) {
+pub impl @debug.Debug for MessageHeaders with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3374,24 +3559,28 @@ pub fn MessageHeaders::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MessageHeaders with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MessageHeaders with fn from_boxed(h) {
   MessageHeaders(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MessageHeaders with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MessageHeaders with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MessageHeaders_get_type())
 }
 
 ///|
-extern "C" fn c_soup_message_headers_new_constructor_MessageHeaders(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_headers_new"
+extern "C" fn c_soup_message_headers_new_constructor_MessageHeaders(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_headers_new"
 
 ///|
 /// Creates a #SoupMessageHeaders.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.MessageHeaders.new.html>
 pub fn MessageHeaders::new(type_ : MessageHeadersType) -> MessageHeaders {
-  let raw = c_soup_message_headers_new_constructor_MessageHeaders(type_.to_raw())
+  let raw = c_soup_message_headers_new_constructor_MessageHeaders(
+    type_.to_raw(),
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => MessageHeaders::from_boxed(h)
     None => abort("unexpected NULL from soup_message_headers_new")
@@ -3400,13 +3589,21 @@ pub fn MessageHeaders::new(type_ : MessageHeadersType) -> MessageHeaders {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_message_headers_append_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Unit = "mbt_soup_message_headers_append"
+extern "C" fn c_soup_message_headers_append_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_soup_message_headers_append"
 
 ///|
 /// Appends a new header with name @name and value @value to @hdrs.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.append.html>
-pub fn MessageHeaders::append(self : MessageHeaders, name : String, value : String) -> Unit {
+pub fn MessageHeaders::append(
+  self : MessageHeaders,
+  name : String,
+  value : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = name
   let arg_1 = value
@@ -3418,7 +3615,9 @@ pub fn MessageHeaders::append(self : MessageHeaders, name : String, value : Stri
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_clean_connection_headers_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_headers_clean_connection_headers"
+extern "C" fn c_soup_message_headers_clean_connection_headers_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_headers_clean_connection_headers"
 
 ///|
 /// Removes all the headers listed in the Connection header.
@@ -3432,7 +3631,9 @@ pub fn MessageHeaders::clean_connection_headers(self : MessageHeaders) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_clear_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_headers_clear"
+extern "C" fn c_soup_message_headers_clear_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_headers_clear"
 
 ///|
 /// Clears @hdrs.
@@ -3446,28 +3647,47 @@ pub fn MessageHeaders::clear(self : MessageHeaders) -> Unit {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_soup_message_headers_foreach_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, cb_has : Bool, cb_invoke : FuncRef[((String, String) -> Unit, String, String) -> Unit], cb_closure : (String, String) -> Unit) -> Unit = "mbt_soup_message_headers_foreach"
+extern "C" fn c_soup_message_headers_foreach_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[((String, String) -> Unit, String, String) -> Unit],
+  cb_closure : (String, String) -> Unit,
+) -> Unit = "mbt_soup_message_headers_foreach"
 
 ///|
 /// Calls @func once for each header value in @hdrs.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.foreach.html>
-pub fn MessageHeaders::foreach(self : MessageHeaders, func : (String, String) -> Unit) -> Unit {
+pub fn MessageHeaders::foreach(
+  self : MessageHeaders,
+  func : (String, String) -> Unit,
+) -> Unit {
   let self_h = self.0
-  let cb_wrapped : (String, String) -> Unit = fn(w_0, w_1) { (func)(w_0, w_1) }
-  c_soup_message_headers_foreach_method_MessageHeaders(self_h, true, fn(g, x_0, x_1) { g(x_0, x_1) }, cb_wrapped)
+  let cb_wrapped : (String, String) -> Unit = fn(w_0, w_1) { func(w_0, w_1) }
+  c_soup_message_headers_foreach_method_MessageHeaders(
+    self_h,
+    true,
+    fn(g, x_0, x_1) { g(x_0, x_1) },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_headers_free_ranges_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_headers_free_ranges"
+extern "C" fn c_soup_message_headers_free_ranges_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_headers_free_ranges"
 
 ///|
 /// Frees the array of ranges returned from [method@MessageHeaders.get_ranges].
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.free_ranges.html>
-pub fn MessageHeaders::free_ranges(self : MessageHeaders, ranges : Range) -> Unit {
+pub fn MessageHeaders::free_ranges(
+  self : MessageHeaders,
+  ranges : Range,
+) -> Unit {
   let self_h = self.0
   let arg_0 = ranges.as_boxed()
   c_soup_message_headers_free_ranges_method_MessageHeaders(self_h, arg_0)
@@ -3476,28 +3696,56 @@ pub fn MessageHeaders::free_ranges(self : MessageHeaders, ranges : Range) -> Uni
 }
 
 ///|
-extern "C" fn c_wrap_box_GLib_HashTable_soup_message_headers_get_content_disposition_method_MessageHeaders_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_hash_table"
+extern "C" fn c_wrap_box_GLib_HashTable_soup_message_headers_get_content_disposition_method_MessageHeaders_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_hash_table"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_soup_message_headers_get_content_disposition_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_soup_message_headers_get_content_disposition"
+extern "C" fn c_soup_message_headers_get_content_disposition_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_soup_message_headers_get_content_disposition"
 
 ///|
 /// Looks up the "Content-Disposition" header in @hdrs, parses it, and
 /// returns its value in *@disposition and *@params.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.get_content_disposition.html>
-pub fn MessageHeaders::content_disposition(self : MessageHeaders) -> (String, @GLib.HashTable)? {
+pub fn MessageHeaders::content_disposition(
+  self : MessageHeaders,
+) -> (String, @GLib.HashTable)? {
   let self_h = self.0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_soup_message_headers_get_content_disposition_method_MessageHeaders(self_h, out_ptrs)
+  let raw = c_soup_message_headers_get_content_disposition_method_MessageHeaders(
+    self_h, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((@LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""), @LinuxRuntime.adopt_boxed(c_wrap_box_GLib_HashTable_soup_message_headers_get_content_disposition_method_MessageHeaders_1(out_ptrs[1], 1)).map(@GLib.HashTable::from_boxed).unwrap())) } else { None }
+  if raw {
+    Some(
+      (
+        @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""),
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_GLib_HashTable_soup_message_headers_get_content_disposition_method_MessageHeaders_1(
+            out_ptrs[1],
+            1,
+          ),
+        )
+        .map(@GLib.HashTable::from_boxed)
+        .unwrap(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_get_content_length_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_soup_message_headers_get_content_length"
+extern "C" fn c_soup_message_headers_get_content_length_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_soup_message_headers_get_content_length"
 
 ///|
 /// Gets the message body length that @hdrs declare.
@@ -3505,14 +3753,19 @@ extern "C" fn c_soup_message_headers_get_content_length_method_MessageHeaders(se
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.get_content_length.html>
 pub fn MessageHeaders::content_length(self : MessageHeaders) -> Int64 {
   let self_h = self.0
-  let raw = c_soup_message_headers_get_content_length_method_MessageHeaders(self_h)
+  let raw = c_soup_message_headers_get_content_length_method_MessageHeaders(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_soup_message_headers_get_content_range_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_soup_message_headers_get_content_range"
+extern "C" fn c_soup_message_headers_get_content_range_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_soup_message_headers_get_content_range"
 
 ///|
 /// Parses @hdrs's Content-Range header and returns it in @start,
@@ -3520,37 +3773,73 @@ extern "C" fn c_soup_message_headers_get_content_range_method_MessageHeaders(sel
 /// was specified as "*", then @total_length will be set to -1.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.get_content_range.html>
-pub fn MessageHeaders::content_range(self : MessageHeaders) -> (Int64, Int64, Int64)? {
+pub fn MessageHeaders::content_range(
+  self : MessageHeaders,
+) -> (Int64, Int64, Int64)? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
-  let raw = c_soup_message_headers_get_content_range_method_MessageHeaders(self_h, out_buf)
+  let raw = c_soup_message_headers_get_content_range_method_MessageHeaders(
+    self_h, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((out_buf[0].reinterpret_as_int64(), out_buf[1].reinterpret_as_int64(), out_buf[2].reinterpret_as_int64())) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0].reinterpret_as_int64(),
+        out_buf[1].reinterpret_as_int64(),
+        out_buf[2].reinterpret_as_int64(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
-extern "C" fn c_wrap_box_GLib_HashTable_soup_message_headers_get_content_type_method_MessageHeaders_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_hash_table"
+extern "C" fn c_wrap_box_GLib_HashTable_soup_message_headers_get_content_type_method_MessageHeaders_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_hash_table"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_soup_message_headers_get_content_type_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> String = "mbt_soup_message_headers_get_content_type"
+extern "C" fn c_soup_message_headers_get_content_type_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> String = "mbt_soup_message_headers_get_content_type"
 
 ///|
 /// Looks up the "Content-Type" header in @hdrs, parses it, and returns
 /// its value in *@content_type and *@params.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.get_content_type.html>
-pub fn MessageHeaders::content_type(self : MessageHeaders) -> (String?, @GLib.HashTable) {
+pub fn MessageHeaders::content_type(
+  self : MessageHeaders,
+) -> (String?, @GLib.HashTable) {
   let self_h = self.0
   let out_ptrs : FixedArray[UInt64] = [0UL]
-  let raw = c_soup_message_headers_get_content_type_method_MessageHeaders(self_h, out_ptrs)
+  let raw = c_soup_message_headers_get_content_type_method_MessageHeaders(
+    self_h, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.string_or_none(raw), @LinuxRuntime.adopt_boxed(c_wrap_box_GLib_HashTable_soup_message_headers_get_content_type_method_MessageHeaders_0(out_ptrs[0], 1)).map(@GLib.HashTable::from_boxed).unwrap())
+  (
+    @LinuxRuntime.string_or_none(raw),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_GLib_HashTable_soup_message_headers_get_content_type_method_MessageHeaders_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(@GLib.HashTable::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_get_encoding_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_soup_message_headers_get_encoding"
+extern "C" fn c_soup_message_headers_get_encoding_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_soup_message_headers_get_encoding"
 
 ///|
 /// Gets the message body encoding that @hdrs declare.
@@ -3565,7 +3854,9 @@ pub fn MessageHeaders::encoding(self : MessageHeaders) -> Encoding {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_get_expectations_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_soup_message_headers_get_expectations"
+extern "C" fn c_soup_message_headers_get_expectations_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_soup_message_headers_get_expectations"
 
 ///|
 /// Gets the expectations declared by @hdrs's "Expect" header.
@@ -3573,35 +3864,49 @@ extern "C" fn c_soup_message_headers_get_expectations_method_MessageHeaders(self
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.get_expectations.html>
 pub fn MessageHeaders::expectations(self : MessageHeaders) -> Expectation {
   let self_h = self.0
-  let raw = c_soup_message_headers_get_expectations_method_MessageHeaders(self_h)
+  let raw = c_soup_message_headers_get_expectations_method_MessageHeaders(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   Expectation::from_raw(raw)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_get_headers_type_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_soup_message_headers_get_headers_type"
+extern "C" fn c_soup_message_headers_get_headers_type_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_soup_message_headers_get_headers_type"
 
 ///|
 /// Gets the type of headers.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.get_headers_type.html>
-pub fn MessageHeaders::headers_type(self : MessageHeaders) -> MessageHeadersType {
+pub fn MessageHeaders::headers_type(
+  self : MessageHeaders,
+) -> MessageHeadersType {
   let self_h = self.0
-  let raw = c_soup_message_headers_get_headers_type_method_MessageHeaders(self_h)
+  let raw = c_soup_message_headers_get_headers_type_method_MessageHeaders(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   MessageHeadersType::from_raw(raw)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_headers_get_list_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> String = "mbt_soup_message_headers_get_list"
+extern "C" fn c_soup_message_headers_get_list_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> String = "mbt_soup_message_headers_get_list"
 
 ///|
 /// Gets the value of header @name in @hdrs.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.get_list.html>
-pub fn MessageHeaders::get_list(self : MessageHeaders, name : String) -> String? {
+pub fn MessageHeaders::get_list(
+  self : MessageHeaders,
+  name : String,
+) -> String? {
   let self_h = self.0
   let arg_0 = name
   let raw = c_soup_message_headers_get_list_method_MessageHeaders(self_h, arg_0)
@@ -3612,7 +3917,10 @@ pub fn MessageHeaders::get_list(self : MessageHeaders, name : String) -> String?
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_headers_get_one_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> String = "mbt_soup_message_headers_get_one"
+extern "C" fn c_soup_message_headers_get_one_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> String = "mbt_soup_message_headers_get_one"
 
 ///|
 /// Gets the value of header @name in @hdrs.
@@ -3629,18 +3937,28 @@ pub fn MessageHeaders::get_one(self : MessageHeaders, name : String) -> String? 
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_message_headers_header_contains_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_soup_message_headers_header_contains"
+extern "C" fn c_soup_message_headers_header_contains_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_soup_message_headers_header_contains"
 
 ///|
 /// Checks whether the list-valued header @name is present in @hdrs,
 /// and contains a case-insensitive match for @token.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.header_contains.html>
-pub fn MessageHeaders::header_contains(self : MessageHeaders, name : String, token : String) -> Bool {
+pub fn MessageHeaders::header_contains(
+  self : MessageHeaders,
+  name : String,
+  token : String,
+) -> Bool {
   let self_h = self.0
   let arg_0 = name
   let arg_1 = token
-  let raw = c_soup_message_headers_header_contains_method_MessageHeaders(self_h, arg_0, arg_1)
+  let raw = c_soup_message_headers_header_contains_method_MessageHeaders(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -3649,18 +3967,28 @@ pub fn MessageHeaders::header_contains(self : MessageHeaders, name : String, tok
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_message_headers_header_equals_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_soup_message_headers_header_equals"
+extern "C" fn c_soup_message_headers_header_equals_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_soup_message_headers_header_equals"
 
 ///|
 /// Checks whether the header @name is present in @hdrs and is
 /// (case-insensitively) equal to @value.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.header_equals.html>
-pub fn MessageHeaders::header_equals(self : MessageHeaders, name : String, value : String) -> Bool {
+pub fn MessageHeaders::header_equals(
+  self : MessageHeaders,
+  name : String,
+  value : String,
+) -> Bool {
   let self_h = self.0
   let arg_0 = name
   let arg_1 = value
-  let raw = c_soup_message_headers_header_equals_method_MessageHeaders(self_h, arg_0, arg_1)
+  let raw = c_soup_message_headers_header_equals_method_MessageHeaders(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -3669,7 +3997,10 @@ pub fn MessageHeaders::header_equals(self : MessageHeaders, name : String, value
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_headers_remove_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_soup_message_headers_remove"
+extern "C" fn c_soup_message_headers_remove_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_message_headers_remove"
 
 ///|
 /// Removes @name from @hdrs.
@@ -3685,13 +4016,21 @@ pub fn MessageHeaders::remove(self : MessageHeaders, name : String) -> Unit {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_message_headers_replace_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Unit = "mbt_soup_message_headers_replace"
+extern "C" fn c_soup_message_headers_replace_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_soup_message_headers_replace"
 
 ///|
 /// Replaces the value of the header @name in @hdrs with @value.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.replace.html>
-pub fn MessageHeaders::replace(self : MessageHeaders, name : String, value : String) -> Unit {
+pub fn MessageHeaders::replace(
+  self : MessageHeaders,
+  name : String,
+  value : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = name
   let arg_1 = value
@@ -3703,18 +4042,28 @@ pub fn MessageHeaders::replace(self : MessageHeaders, name : String, value : Str
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_message_headers_set_content_disposition_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_headers_set_content_disposition"
+extern "C" fn c_soup_message_headers_set_content_disposition_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_headers_set_content_disposition"
 
 ///|
 /// Sets the "Content-Disposition" header in @hdrs to @disposition,
 /// optionally with additional parameters specified in @params.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.set_content_disposition.html>
-pub fn MessageHeaders::set_content_disposition(self : MessageHeaders, disposition : String, params? : @GLib.HashTable) -> Unit {
+pub fn MessageHeaders::set_content_disposition(
+  self : MessageHeaders,
+  disposition : String,
+  params? : @GLib.HashTable,
+) -> Unit {
   let self_h = self.0
   let arg_0 = disposition
   let arg_1 = @LinuxRuntime.boxed_or_none(params.map(fn(x) { x.as_boxed() }))
-  c_soup_message_headers_set_content_disposition_method_MessageHeaders(self_h, arg_0, arg_1)
+  c_soup_message_headers_set_content_disposition_method_MessageHeaders(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3722,46 +4071,76 @@ pub fn MessageHeaders::set_content_disposition(self : MessageHeaders, dispositio
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_set_content_length_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> Unit = "mbt_soup_message_headers_set_content_length"
+extern "C" fn c_soup_message_headers_set_content_length_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_soup_message_headers_set_content_length"
 
 ///|
 /// Sets the message body length that @hdrs will declare, and sets
 /// @hdrs's encoding to %SOUP_ENCODING_CONTENT_LENGTH.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.set_content_length.html>
-pub fn MessageHeaders::set_content_length(self : MessageHeaders, content_length : Int64) -> Unit {
+pub fn MessageHeaders::set_content_length(
+  self : MessageHeaders,
+  content_length : Int64,
+) -> Unit {
   let self_h = self.0
-  c_soup_message_headers_set_content_length_method_MessageHeaders(self_h, content_length)
+  c_soup_message_headers_set_content_length_method_MessageHeaders(
+    self_h, content_length,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_set_content_range_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64, p_1 : Int64, p_2 : Int64) -> Unit = "mbt_soup_message_headers_set_content_range"
+extern "C" fn c_soup_message_headers_set_content_range_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+  p_1 : Int64,
+  p_2 : Int64,
+) -> Unit = "mbt_soup_message_headers_set_content_range"
 
 ///|
 /// Sets @hdrs's Content-Range header according to the given values.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.set_content_range.html>
-pub fn MessageHeaders::set_content_range(self : MessageHeaders, start : Int64, end : Int64, total_length : Int64) -> Unit {
+pub fn MessageHeaders::set_content_range(
+  self : MessageHeaders,
+  start : Int64,
+  end : Int64,
+  total_length : Int64,
+) -> Unit {
   let self_h = self.0
-  c_soup_message_headers_set_content_range_method_MessageHeaders(self_h, start, end, total_length)
+  c_soup_message_headers_set_content_range_method_MessageHeaders(
+    self_h, start, end, total_length,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_message_headers_set_content_type_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_headers_set_content_type"
+extern "C" fn c_soup_message_headers_set_content_type_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_headers_set_content_type"
 
 ///|
 /// Sets the "Content-Type" header in @hdrs to @content_type.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.set_content_type.html>
-pub fn MessageHeaders::set_content_type(self : MessageHeaders, content_type : String, params? : @GLib.HashTable) -> Unit {
+pub fn MessageHeaders::set_content_type(
+  self : MessageHeaders,
+  content_type : String,
+  params? : @GLib.HashTable,
+) -> Unit {
   let self_h = self.0
   let arg_0 = content_type
   let arg_1 = @LinuxRuntime.boxed_or_none(params.map(fn(x) { x.as_boxed() }))
-  c_soup_message_headers_set_content_type_method_MessageHeaders(self_h, arg_0, arg_1)
+  c_soup_message_headers_set_content_type_method_MessageHeaders(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3769,41 +4148,67 @@ pub fn MessageHeaders::set_content_type(self : MessageHeaders, content_type : St
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_set_encoding_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_soup_message_headers_set_encoding"
+extern "C" fn c_soup_message_headers_set_encoding_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_soup_message_headers_set_encoding"
 
 ///|
 /// Sets the message body encoding that @hdrs will declare.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.set_encoding.html>
-pub fn MessageHeaders::set_encoding(self : MessageHeaders, encoding : Encoding) -> Unit {
+pub fn MessageHeaders::set_encoding(
+  self : MessageHeaders,
+  encoding : Encoding,
+) -> Unit {
   let self_h = self.0
-  c_soup_message_headers_set_encoding_method_MessageHeaders(self_h, encoding.to_raw())
+  c_soup_message_headers_set_encoding_method_MessageHeaders(
+    self_h,
+    encoding.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_set_expectations_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_soup_message_headers_set_expectations"
+extern "C" fn c_soup_message_headers_set_expectations_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_soup_message_headers_set_expectations"
 
 ///|
 /// Sets @hdrs's "Expect" header according to @expectations.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.set_expectations.html>
-pub fn MessageHeaders::set_expectations(self : MessageHeaders, expectations : Expectation) -> Unit {
+pub fn MessageHeaders::set_expectations(
+  self : MessageHeaders,
+  expectations : Expectation,
+) -> Unit {
   let self_h = self.0
-  c_soup_message_headers_set_expectations_method_MessageHeaders(self_h, expectations.raw)
+  c_soup_message_headers_set_expectations_method_MessageHeaders(
+    self_h,
+    expectations.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_headers_set_range_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64, p_1 : Int64) -> Unit = "mbt_soup_message_headers_set_range"
+extern "C" fn c_soup_message_headers_set_range_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+  p_1 : Int64,
+) -> Unit = "mbt_soup_message_headers_set_range"
 
 ///|
 /// Sets @hdrs's Range header to request the indicated range.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.set_range.html>
-pub fn MessageHeaders::set_range(self : MessageHeaders, start : Int64, end : Int64) -> Unit {
+pub fn MessageHeaders::set_range(
+  self : MessageHeaders,
+  start : Int64,
+  end : Int64,
+) -> Unit {
   let self_h = self.0
   c_soup_message_headers_set_range_method_MessageHeaders(self_h, start, end)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -3811,13 +4216,21 @@ pub fn MessageHeaders::set_range(self : MessageHeaders, start : Int64, end : Int
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_headers_set_ranges_method_MessageHeaders(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Unit = "mbt_soup_message_headers_set_ranges"
+extern "C" fn c_soup_message_headers_set_ranges_method_MessageHeaders(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_soup_message_headers_set_ranges"
 
 ///|
 /// Sets @hdrs's Range header to request the indicated ranges.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageHeaders.set_ranges.html>
-pub fn MessageHeaders::set_ranges(self : MessageHeaders, ranges : Range, length : Int) -> Unit {
+pub fn MessageHeaders::set_ranges(
+  self : MessageHeaders,
+  ranges : Range,
+  length : Int32,
+) -> Unit {
   let self_h = self.0
   let arg_0 = ranges.as_boxed()
   c_soup_message_headers_set_ranges_method_MessageHeaders(self_h, arg_0, length)
@@ -3834,23 +4247,27 @@ pub struct MessageHeadersIter(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `SoupMessageHeadersIter` handle.
-pub fn MessageHeadersIter::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> MessageHeadersIter {
+pub fn MessageHeadersIter::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> MessageHeadersIter {
   MessageHeadersIter(handle)
 }
 
 ///|
 /// The underlying `SoupMessageHeadersIter` handle.
-pub fn MessageHeadersIter::as_boxed(self : MessageHeadersIter) -> @LinuxRuntime.BoxedHandle {
+pub fn MessageHeadersIter::as_boxed(
+  self : MessageHeadersIter,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MessageHeadersIter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MessageHeadersIter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MessageHeadersIter with equal(self, other) {
+pub impl Eq for MessageHeadersIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3858,7 +4275,7 @@ pub impl Eq for MessageHeadersIter with equal(self, other) {
 pub extend MessageHeadersIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MessageHeadersIter with hash_combine(self, hasher) {
+pub impl Hash for MessageHeadersIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3866,15 +4283,17 @@ pub impl Hash for MessageHeadersIter with hash_combine(self, hasher) {
 pub extend MessageHeadersIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MessageHeadersIter with output(self, logger) {
-  logger.write_string("MessageHeadersIter@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for MessageHeadersIter with fn output(self, logger) {
+  logger.write_string(
+    "MessageHeadersIter@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend MessageHeadersIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MessageHeadersIter with to_repr(self) {
+pub impl @debug.Debug for MessageHeadersIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3892,7 +4311,10 @@ pub fn MessageHeadersIter::new() -> MessageHeadersIter {
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_soup_message_headers_iter_next_method_MessageHeadersIter(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_soup_message_headers_iter_next"
+extern "C" fn c_soup_message_headers_iter_next_method_MessageHeadersIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_soup_message_headers_iter_next"
 
 ///|
 /// Yields the next name/value pair in the [struct@MessageHeaders] being
@@ -3902,14 +4324,27 @@ extern "C" fn c_soup_message_headers_iter_next_method_MessageHeadersIter(self_h 
 pub fn MessageHeadersIter::next(self : MessageHeadersIter) -> (String, String)? {
   let self_h = self.0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_soup_message_headers_iter_next_method_MessageHeadersIter(self_h, out_ptrs)
+  let raw = c_soup_message_headers_iter_next_method_MessageHeadersIter(
+    self_h, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((@LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""), @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=false).unwrap_or(""))) } else { None }
+  if raw {
+    Some(
+      (
+        @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""),
+        @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=false).unwrap_or(""),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_message_headers_iter_init_function_MessageHeadersIter(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_headers_iter_init"
+extern "C" fn c_soup_message_headers_iter_init_function_MessageHeadersIter(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_headers_iter_init"
 
 ///|
 /// Initializes @iter for iterating @hdrs.
@@ -3934,23 +4369,27 @@ pub struct MessageMetrics(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `SoupMessageMetrics` handle.
-pub fn MessageMetrics::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> MessageMetrics {
+pub fn MessageMetrics::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> MessageMetrics {
   MessageMetrics(handle)
 }
 
 ///|
 /// The underlying `SoupMessageMetrics` handle.
-pub fn MessageMetrics::as_boxed(self : MessageMetrics) -> @LinuxRuntime.BoxedHandle {
+pub fn MessageMetrics::as_boxed(
+  self : MessageMetrics,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MessageMetrics with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MessageMetrics with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MessageMetrics with equal(self, other) {
+pub impl Eq for MessageMetrics with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3958,7 +4397,7 @@ pub impl Eq for MessageMetrics with equal(self, other) {
 pub extend MessageMetrics with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MessageMetrics with hash_combine(self, hasher) {
+pub impl Hash for MessageMetrics with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3966,7 +4405,7 @@ pub impl Hash for MessageMetrics with hash_combine(self, hasher) {
 pub extend MessageMetrics with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MessageMetrics with output(self, logger) {
+pub impl Show for MessageMetrics with fn output(self, logger) {
   logger.write_string("MessageMetrics@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3974,7 +4413,7 @@ pub impl Show for MessageMetrics with output(self, logger) {
 pub extend MessageMetrics with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MessageMetrics with to_repr(self) {
+pub impl @debug.Debug for MessageMetrics with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3991,18 +4430,20 @@ pub fn MessageMetrics::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MessageMetrics with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MessageMetrics with fn from_boxed(h) {
   MessageMetrics(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MessageMetrics with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MessageMetrics with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MessageMetrics_get_type())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_copy_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_metrics_copy"
+extern "C" fn c_soup_message_metrics_copy_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_metrics_copy"
 
 ///|
 /// Copies @metrics.
@@ -4020,7 +4461,9 @@ pub fn MessageMetrics::copy(self : MessageMetrics) -> MessageMetrics {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_connect_end_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_connect_end"
+extern "C" fn c_soup_message_metrics_get_connect_end_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_connect_end"
 
 ///|
 /// Get the time immediately after the [class@Message] completed the
@@ -4037,7 +4480,9 @@ pub fn MessageMetrics::get_connect_end(self : MessageMetrics) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_connect_start_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_connect_start"
+extern "C" fn c_soup_message_metrics_get_connect_start_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_connect_start"
 
 ///|
 /// Get the time immediately before the [class@Message] started to
@@ -4046,14 +4491,18 @@ extern "C" fn c_soup_message_metrics_get_connect_start_method_MessageMetrics(sel
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_connect_start.html>
 pub fn MessageMetrics::get_connect_start(self : MessageMetrics) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_connect_start_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_connect_start_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_dns_end_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_dns_end"
+extern "C" fn c_soup_message_metrics_get_dns_end_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_dns_end"
 
 ///|
 /// Get the time immediately after the [class@Message] completed the
@@ -4069,7 +4518,9 @@ pub fn MessageMetrics::dns_end(self : MessageMetrics) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_dns_start_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_dns_start"
+extern "C" fn c_soup_message_metrics_get_dns_start_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_dns_start"
 
 ///|
 /// Get the time immediately before the [class@Message] started the
@@ -4085,7 +4536,9 @@ pub fn MessageMetrics::dns_start(self : MessageMetrics) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_fetch_start_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_fetch_start"
+extern "C" fn c_soup_message_metrics_get_fetch_start_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_fetch_start"
 
 ///|
 /// Get the time immediately before the [class@Message] started to
@@ -4101,7 +4554,9 @@ pub fn MessageMetrics::fetch_start(self : MessageMetrics) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_request_body_bytes_sent_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_request_body_bytes_sent"
+extern "C" fn c_soup_message_metrics_get_request_body_bytes_sent_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_request_body_bytes_sent"
 
 ///|
 /// Get the number of bytes sent to the network for the request body.
@@ -4109,14 +4564,18 @@ extern "C" fn c_soup_message_metrics_get_request_body_bytes_sent_method_MessageM
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_request_body_bytes_sent.html>
 pub fn MessageMetrics::request_body_bytes_sent(self : MessageMetrics) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_request_body_bytes_sent_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_request_body_bytes_sent_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_request_body_size_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_request_body_size"
+extern "C" fn c_soup_message_metrics_get_request_body_size_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_request_body_size"
 
 ///|
 /// Get the request body size in bytes. This is the size of the original body
@@ -4125,29 +4584,39 @@ extern "C" fn c_soup_message_metrics_get_request_body_size_method_MessageMetrics
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_request_body_size.html>
 pub fn MessageMetrics::request_body_size(self : MessageMetrics) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_request_body_size_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_request_body_size_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_request_header_bytes_sent_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_request_header_bytes_sent"
+extern "C" fn c_soup_message_metrics_get_request_header_bytes_sent_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_request_header_bytes_sent"
 
 ///|
 /// Get the number of bytes sent to the network for the request headers.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_request_header_bytes_sent.html>
-pub fn MessageMetrics::request_header_bytes_sent(self : MessageMetrics) -> UInt64 {
+pub fn MessageMetrics::request_header_bytes_sent(
+  self : MessageMetrics,
+) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_request_header_bytes_sent_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_request_header_bytes_sent_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_request_start_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_request_start"
+extern "C" fn c_soup_message_metrics_get_request_start_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_request_start"
 
 ///|
 /// Get the time immediately before the [class@Message] started the
@@ -4156,29 +4625,39 @@ extern "C" fn c_soup_message_metrics_get_request_start_method_MessageMetrics(sel
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_request_start.html>
 pub fn MessageMetrics::request_start(self : MessageMetrics) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_request_start_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_request_start_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_response_body_bytes_received_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_response_body_bytes_received"
+extern "C" fn c_soup_message_metrics_get_response_body_bytes_received_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_response_body_bytes_received"
 
 ///|
 /// Get the number of bytes received from the network for the response body.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_response_body_bytes_received.html>
-pub fn MessageMetrics::response_body_bytes_received(self : MessageMetrics) -> UInt64 {
+pub fn MessageMetrics::response_body_bytes_received(
+  self : MessageMetrics,
+) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_response_body_bytes_received_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_response_body_bytes_received_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_response_body_size_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_response_body_size"
+extern "C" fn c_soup_message_metrics_get_response_body_size_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_response_body_size"
 
 ///|
 /// Get the response body size in bytes.
@@ -4186,14 +4665,18 @@ extern "C" fn c_soup_message_metrics_get_response_body_size_method_MessageMetric
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_response_body_size.html>
 pub fn MessageMetrics::response_body_size(self : MessageMetrics) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_response_body_size_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_response_body_size_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_response_end_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_response_end"
+extern "C" fn c_soup_message_metrics_get_response_end_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_response_end"
 
 ///|
 /// Get the time immediately after the [class@Message] received the last
@@ -4202,29 +4685,39 @@ extern "C" fn c_soup_message_metrics_get_response_end_method_MessageMetrics(self
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_response_end.html>
 pub fn MessageMetrics::response_end(self : MessageMetrics) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_response_end_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_response_end_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_response_header_bytes_received_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_response_header_bytes_received"
+extern "C" fn c_soup_message_metrics_get_response_header_bytes_received_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_response_header_bytes_received"
 
 ///|
 /// Get the number of bytes received from the network for the response headers.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_response_header_bytes_received.html>
-pub fn MessageMetrics::response_header_bytes_received(self : MessageMetrics) -> UInt64 {
+pub fn MessageMetrics::response_header_bytes_received(
+  self : MessageMetrics,
+) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_response_header_bytes_received_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_response_header_bytes_received_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_response_start_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_response_start"
+extern "C" fn c_soup_message_metrics_get_response_start_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_response_start"
 
 ///|
 /// Get the time immediately after the [class@Message] received the first
@@ -4233,14 +4726,18 @@ extern "C" fn c_soup_message_metrics_get_response_start_method_MessageMetrics(se
 /// Docs: <https://libsoup.org/libsoup-3.0/method.MessageMetrics.get_response_start.html>
 pub fn MessageMetrics::response_start(self : MessageMetrics) -> UInt64 {
   let self_h = self.0
-  let raw = c_soup_message_metrics_get_response_start_method_MessageMetrics(self_h)
+  let raw = c_soup_message_metrics_get_response_start_method_MessageMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_metrics_get_tls_start_method_MessageMetrics(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_soup_message_metrics_get_tls_start"
+extern "C" fn c_soup_message_metrics_get_tls_start_method_MessageMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_soup_message_metrics_get_tls_start"
 
 ///|
 /// Get the time immediately before the [class@Message] started the
@@ -4274,12 +4771,12 @@ pub fn Multipart::as_boxed(self : Multipart) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Multipart with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Multipart with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Multipart with equal(self, other) {
+pub impl Eq for Multipart with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4287,7 +4784,7 @@ pub impl Eq for Multipart with equal(self, other) {
 pub extend Multipart with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Multipart with hash_combine(self, hasher) {
+pub impl Hash for Multipart with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4295,7 +4792,7 @@ pub impl Hash for Multipart with hash_combine(self, hasher) {
 pub extend Multipart with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Multipart with output(self, logger) {
+pub impl Show for Multipart with fn output(self, logger) {
   logger.write_string("Multipart@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4303,7 +4800,7 @@ pub impl Show for Multipart with output(self, logger) {
 pub extend Multipart with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Multipart with to_repr(self) {
+pub impl @debug.Debug for Multipart with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4320,18 +4817,20 @@ pub fn Multipart::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Multipart with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Multipart with fn from_boxed(h) {
   Multipart(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Multipart with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Multipart with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Multipart_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_multipart_new_constructor_Multipart(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_new"
+extern "C" fn c_soup_multipart_new_constructor_Multipart(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_new"
 
 ///|
 /// Creates a new empty #SoupMultipart with a randomly-generated
@@ -4350,16 +4849,24 @@ pub fn Multipart::new(mime_type : String) -> Multipart {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_multipart_new_from_message_constructor_Multipart(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_new_from_message"
+extern "C" fn c_soup_multipart_new_from_message_constructor_Multipart(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_new_from_message"
 
 ///|
 /// Parses @headers and @body to form a new #SoupMultipart
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.Multipart.new_from_message.html>
-pub fn Multipart::new_from_message(headers : MessageHeaders, body : Bytes) -> Multipart? {
+pub fn Multipart::new_from_message(
+  headers : MessageHeaders,
+  body : Bytes,
+) -> Multipart? {
   let arg_0 = headers.as_boxed()
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(body)
-  let raw = c_soup_multipart_new_from_message_constructor_Multipart(arg_0, arg_1)
+  let raw = c_soup_multipart_new_from_message_constructor_Multipart(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.adopt_boxed(raw).map(Multipart::from_boxed)
@@ -4367,19 +4874,33 @@ pub fn Multipart::new_from_message(headers : MessageHeaders, body : Bytes) -> Mu
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3)
-extern "C" fn c_soup_multipart_append_form_file_method_Multipart(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String, p_3 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_multipart_append_form_file"
+extern "C" fn c_soup_multipart_append_form_file_method_Multipart(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_multipart_append_form_file"
 
 ///|
 /// Adds a new MIME part containing @body to @multipart
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.Multipart.append_form_file.html>
-pub fn Multipart::append_form_file(self : Multipart, control_name : String, filename : String?, content_type : String?, body : Bytes) -> Unit {
+pub fn Multipart::append_form_file(
+  self : Multipart,
+  control_name : String,
+  filename : String?,
+  content_type : String?,
+  body : Bytes,
+) -> Unit {
   let self_h = self.0
   let arg_0 = control_name
   let arg_1 = @LinuxRuntime.string_or_null(filename)
   let arg_2 = @LinuxRuntime.string_or_null(content_type)
   let arg_3 = @LinuxRuntime.gbytes_from_bytes(body)
-  c_soup_multipart_append_form_file_method_Multipart(self_h, arg_0, arg_1, arg_2, arg_3)
+  c_soup_multipart_append_form_file_method_Multipart(
+    self_h, arg_0, arg_1, arg_2, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -4389,13 +4910,21 @@ pub fn Multipart::append_form_file(self : Multipart, control_name : String, file
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_multipart_append_form_string_method_Multipart(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Unit = "mbt_soup_multipart_append_form_string"
+extern "C" fn c_soup_multipart_append_form_string_method_Multipart(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_soup_multipart_append_form_string"
 
 ///|
 /// Adds a new MIME part containing @data to @multipart.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.Multipart.append_form_string.html>
-pub fn Multipart::append_form_string(self : Multipart, control_name : String, data : String) -> Unit {
+pub fn Multipart::append_form_string(
+  self : Multipart,
+  control_name : String,
+  data : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = control_name
   let arg_1 = data
@@ -4407,13 +4936,21 @@ pub fn Multipart::append_form_string(self : Multipart, control_name : String, da
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_multipart_append_part_method_Multipart(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_multipart_append_part"
+extern "C" fn c_soup_multipart_append_part_method_Multipart(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_multipart_append_part"
 
 ///|
 /// Adds a new MIME part to @multipart with the given headers and body.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.Multipart.append_part.html>
-pub fn Multipart::append_part(self : Multipart, headers : MessageHeaders, body : Bytes) -> Unit {
+pub fn Multipart::append_part(
+  self : Multipart,
+  headers : MessageHeaders,
+  body : Bytes,
+) -> Unit {
   let self_h = self.0
   let arg_0 = headers.as_boxed()
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(body)
@@ -4425,13 +4962,15 @@ pub fn Multipart::append_part(self : Multipart, headers : MessageHeaders, body :
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_multipart_get_length_method_Multipart(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_soup_multipart_get_length"
+extern "C" fn c_soup_multipart_get_length_method_Multipart(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_soup_multipart_get_length"
 
 ///|
 /// Gets the number of body parts in @multipart.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.Multipart.get_length.html>
-pub fn Multipart::length(self : Multipart) -> Int {
+pub fn Multipart::length(self : Multipart) -> Int32 {
   let self_h = self.0
   let raw = c_soup_multipart_get_length_method_Multipart(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4439,36 +4978,78 @@ pub fn Multipart::length(self : Multipart) -> Int {
 }
 
 ///|
-extern "C" fn c_wrap_box_Soup_MessageHeaders_soup_multipart_get_part_method_Multipart_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_soup_message_headers"
+extern "C" fn c_wrap_box_Soup_MessageHeaders_soup_multipart_get_part_method_Multipart_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_soup_message_headers"
 
 ///|
-extern "C" fn c_wrap_box_GLib_GBytes_soup_multipart_get_part_method_Multipart_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_g_bytes"
+extern "C" fn c_wrap_box_GLib_GBytes_soup_multipart_get_part_method_Multipart_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_g_bytes"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_soup_multipart_get_part_method_Multipart(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_soup_multipart_get_part"
+extern "C" fn c_soup_multipart_get_part_method_Multipart(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_soup_multipart_get_part"
 
 ///|
 /// Gets the indicated body part from @multipart.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.Multipart.get_part.html>
-pub fn Multipart::get_part(self : Multipart, part : Int) -> (MessageHeaders, Bytes)? {
+pub fn Multipart::get_part(
+  self : Multipart,
+  part : Int32,
+) -> (MessageHeaders, Bytes)? {
   let self_h = self.0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   let raw = c_soup_multipart_get_part_method_Multipart(self_h, part, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((@LinuxRuntime.adopt_boxed(c_wrap_box_Soup_MessageHeaders_soup_multipart_get_part_method_Multipart_0(out_ptrs[0], 0)).map(MessageHeaders::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_GLib_GBytes_soup_multipart_get_part_method_Multipart_1(out_ptrs[1], 0)).map(@LinuxRuntime.gbytes_to_bytes).unwrap())) } else { None }
+  if raw {
+    Some(
+      (
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_Soup_MessageHeaders_soup_multipart_get_part_method_Multipart_0(
+            out_ptrs[0],
+            0,
+          ),
+        )
+        .map(MessageHeaders::from_boxed)
+        .unwrap(),
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_GLib_GBytes_soup_multipart_get_part_method_Multipart_1(
+            out_ptrs[1],
+            0,
+          ),
+        )
+        .map(@LinuxRuntime.gbytes_to_bytes)
+        .unwrap(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_multipart_to_message_method_Multipart(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_to_message"
+extern "C" fn c_soup_multipart_to_message_method_Multipart(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_to_message"
 
 ///|
 /// Serializes @multipart to @dest_headers and @dest_body.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/method.Multipart.to_message.html>
-pub fn Multipart::to_message(self : Multipart, dest_headers : MessageHeaders) -> Bytes {
+pub fn Multipart::to_message(
+  self : Multipart,
+  dest_headers : MessageHeaders,
+) -> Bytes {
   let self_h = self.0
   let arg_0 = dest_headers.as_boxed()
   let raw = c_soup_multipart_to_message_method_Multipart(self_h, arg_0)
@@ -4499,12 +5080,12 @@ pub fn Range::as_boxed(self : Range) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Range with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Range with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Range with equal(self, other) {
+pub impl Eq for Range with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4512,7 +5093,7 @@ pub impl Eq for Range with equal(self, other) {
 pub extend Range with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Range with hash_combine(self, hasher) {
+pub impl Hash for Range with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4520,7 +5101,7 @@ pub impl Hash for Range with hash_combine(self, hasher) {
 pub extend Range with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Range with output(self, logger) {
+pub impl Show for Range with fn output(self, logger) {
   logger.write_string("Range@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4528,7 +5109,7 @@ pub impl Show for Range with output(self, logger) {
 pub extend Range with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Range with to_repr(self) {
+pub impl @debug.Debug for Range with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4536,11 +5117,14 @@ pub impl @debug.Debug for Range with to_repr(self) {
 pub extend Range with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_Range_new_fields(f_start : Int64, f_end : Int64) -> @LinuxRuntime.BoxedHandle = "mbt_soup_range_new_fields"
+extern "C" fn c_Range_new_fields(
+  f_start : Int64,
+  f_end : Int64,
+) -> @LinuxRuntime.BoxedHandle = "mbt_soup_range_new_fields"
 
 ///|
 /// A new `mbt_soup_rec_Range` from its fields (copied into a boxed value).
-pub fn Range::new(start? : Int64 = 0, end? : Int64 = 0) -> Range {
+pub fn Range::new(start~ : Int64 = 0, end~ : Int64 = 0) -> Range {
   Range(c_Range_new_fields(start, end))
 }
 
@@ -4558,7 +5142,10 @@ pub fn Range::start(self : Range) -> Int64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_Range_set_start(h : @LinuxRuntime.BoxedHandle, val : Int64) -> Unit = "mbt_soup_range_set_start"
+extern "C" fn c_Range_set_start(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int64,
+) -> Unit = "mbt_soup_range_set_start"
 
 ///|
 /// Set the `start` field of `mbt_soup_rec_Range`.
@@ -4581,7 +5168,10 @@ pub fn Range::end(self : Range) -> Int64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_Range_set_end(h : @LinuxRuntime.BoxedHandle, val : Int64) -> Unit = "mbt_soup_range_set_end"
+extern "C" fn c_Range_set_end(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int64,
+) -> Unit = "mbt_soup_range_set_end"
 
 ///|
 /// Set the `end` field of `mbt_soup_rec_Range`.
@@ -4602,45 +5192,60 @@ extern "C" fn c_SessionFeature_get_type() -> UInt64 = "mbt_soup_session_feature_
 ///|
 /// Methods of `SessionFeature`, available on it and every subtype; `as_soup_session_feature` upcasts.
 pub(open) trait IsSessionFeature: @LinuxRuntime.IsGObject {
-  as_soup_session_feature(Self) -> SessionFeature
+  fn as_soup_session_feature(Self) -> SessionFeature
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for SessionFeature with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for SessionFeature with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend SessionFeature with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend SessionFeature with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn SessionFeature::tap(self : SessionFeature, f : (SessionFeature) -> Unit raise?) -> SessionFeature raise? {
+pub fn SessionFeature::tap(
+  self : SessionFeature,
+  f : (SessionFeature) -> Unit raise?,
+) -> SessionFeature raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for SessionFeature with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for SessionFeature with fn from_gobject(h) {
   SessionFeature(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for SessionFeature with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for SessionFeature with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_SessionFeature_get_type())
 }
 
 ///|
-pub extend SessionFeature with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend SessionFeature with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `SessionFeature` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] SessionFeature::cast(obj : S) -> SessionFeature? {
+pub fn[S : @LinuxRuntime.IsGObject] SessionFeature::cast(
+  obj : S,
+) -> SessionFeature? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for SessionFeature with equal(self, other) {
+pub impl Eq for SessionFeature with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4648,7 +5253,7 @@ pub impl Eq for SessionFeature with equal(self, other) {
 pub extend SessionFeature with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SessionFeature with hash_combine(self, hasher) {
+pub impl Hash for SessionFeature with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4656,7 +5261,7 @@ pub impl Hash for SessionFeature with hash_combine(self, hasher) {
 pub extend SessionFeature with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SessionFeature with output(self, logger) {
+pub impl Show for SessionFeature with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4664,7 +5269,7 @@ pub impl Show for SessionFeature with output(self, logger) {
 pub extend SessionFeature with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SessionFeature with to_repr(self) {
+pub impl @debug.Debug for SessionFeature with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4672,7 +5277,9 @@ pub impl @debug.Debug for SessionFeature with to_repr(self) {
 pub extend SessionFeature with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsSessionFeature for SessionFeature with as_soup_session_feature(self) {
+pub impl IsSessionFeature for SessionFeature with fn as_soup_session_feature(
+  self,
+) {
   self
 }
 
@@ -4691,75 +5298,79 @@ extern "C" fn c_Auth_get_type() -> UInt64 = "mbt_soup_auth_get_type"
 ///|
 /// Methods of `Auth`, available on it and every subtype; `as_soup_auth` upcasts.
 pub(open) trait IsAuth: @GObject.IsObject {
-  as_soup_auth(Self) -> Auth
+  fn as_soup_auth(Self) -> Auth
   /// Call this on an auth to authenticate it.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.authenticate.html>
-  authenticate(Self, String, String) -> Unit = _
+  fn authenticate(Self, String, String) -> Unit = _
   /// Tests if @auth is able to authenticate by providing credentials to the
   /// [method@Auth.authenticate].
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.can_authenticate.html>
-  can_authenticate(Self) -> Bool = _
+  fn can_authenticate(Self) -> Bool = _
   /// Call this on an auth to cancel it.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.cancel.html>
-  cancel(Self) -> Unit = _
+  fn cancel(Self) -> Unit = _
   /// Returns the authority (host:port) that @auth is associated with.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.get_authority.html>
-  authority(Self) -> String = _
+  fn authority(Self) -> String = _
   /// Generates an appropriate "Authorization" header for @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.get_authorization.html>
-  get_authorization(Self, &IsMessage) -> String = _
+  fn get_authorization(Self, &IsMessage) -> String = _
   /// Gets an opaque identifier for @auth.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.get_info.html>
-  info(Self) -> String = _
+  fn info(Self) -> String = _
   /// Returns a list of paths on the server which @auth extends over.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.get_protection_space.html>
-  get_protection_space(Self, @GLib.Uri) -> Array[String] = _
+  fn get_protection_space(Self, @GLib.Uri) -> Array[String] = _
   /// Returns @auth's realm.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.get_realm.html>
-  realm(Self) -> String = _
+  fn realm(Self) -> String = _
   /// soup_auth_get_scheme_name: (attributes org.gtk.Method.get_property=scheme-name)
   /// Returns @auth's scheme name. (Eg, "Basic", "Digest", or "NTLM")
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.get_scheme_name.html>
-  scheme_name(Self) -> String = _
+  fn scheme_name(Self) -> String = _
   /// Tests if @auth has been given a username and password.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.is_authenticated.html>
-  is_authenticated(Self) -> Bool = _
+  fn is_authenticated(Self) -> Bool = _
   /// Tests if @auth has been cancelled
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.is_cancelled.html>
-  is_cancelled(Self) -> Bool = _
+  fn is_cancelled(Self) -> Bool = _
   /// Tests whether or not @auth is associated with a proxy server rather
   /// than an "origin" server.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.is_for_proxy.html>
-  is_for_proxy(Self) -> Bool = _
+  fn is_for_proxy(Self) -> Bool = _
   /// Tests if @auth is ready to make a request for @msg with.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.is_ready.html>
-  is_ready(Self, &IsMessage) -> Bool = _
+  fn is_ready(Self, &IsMessage) -> Bool = _
   /// Updates @auth with the information from @msg and @auth_header,
   /// possibly un-authenticating it.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Auth.update.html>
-  update(Self, &IsMessage, String) -> Bool = _
+  fn update(Self, &IsMessage, String) -> Bool = _
 }
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_auth_authenticate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String) -> Unit = "mbt_soup_auth_authenticate"
+extern "C" fn c_soup_auth_authenticate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_soup_auth_authenticate"
 
 ///|
-impl IsAuth with authenticate(self, username : String, password : String) {
+impl IsAuth with fn authenticate(self, username : String, password : String) {
   let self_h = self.as_soup_auth().0
   let arg_0 = username
   let arg_1 = password
@@ -4771,10 +5382,12 @@ impl IsAuth with authenticate(self, username : String, password : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_can_authenticate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_auth_can_authenticate"
+extern "C" fn c_soup_auth_can_authenticate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_auth_can_authenticate"
 
 ///|
-impl IsAuth with can_authenticate(self) {
+impl IsAuth with fn can_authenticate(self) {
   let self_h = self.as_soup_auth().0
   let raw = c_soup_auth_can_authenticate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4783,10 +5396,12 @@ impl IsAuth with can_authenticate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_cancel_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_auth_cancel"
+extern "C" fn c_soup_auth_cancel_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_auth_cancel"
 
 ///|
-impl IsAuth with cancel(self) {
+impl IsAuth with fn cancel(self) {
   let self_h = self.as_soup_auth().0
   c_soup_auth_cancel_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4794,10 +5409,12 @@ impl IsAuth with cancel(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_get_authority_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_auth_get_authority"
+extern "C" fn c_soup_auth_get_authority_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_auth_get_authority"
 
 ///|
-impl IsAuth with authority(self) {
+impl IsAuth with fn authority(self) {
   let self_h = self.as_soup_auth().0
   let raw = c_soup_auth_get_authority_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4806,10 +5423,13 @@ impl IsAuth with authority(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_auth_get_authorization_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_auth_get_authorization"
+extern "C" fn c_soup_auth_get_authorization_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_auth_get_authorization"
 
 ///|
-impl IsAuth with get_authorization(self, msg : &IsMessage) {
+impl IsAuth with fn get_authorization(self, msg : &IsMessage) {
   let self_h = self.as_soup_auth().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let raw = c_soup_auth_get_authorization_method_(self_h, arg_0)
@@ -4820,10 +5440,12 @@ impl IsAuth with get_authorization(self, msg : &IsMessage) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_get_info_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_auth_get_info"
+extern "C" fn c_soup_auth_get_info_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_auth_get_info"
 
 ///|
-impl IsAuth with info(self) {
+impl IsAuth with fn info(self) {
   let self_h = self.as_soup_auth().0
   let raw = c_soup_auth_get_info_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4832,10 +5454,13 @@ impl IsAuth with info(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_auth_get_protection_space_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_soup_auth_get_protection_space"
+extern "C" fn c_soup_auth_get_protection_space_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_soup_auth_get_protection_space"
 
 ///|
-impl IsAuth with get_protection_space(self, source_uri : @GLib.Uri) {
+impl IsAuth with fn get_protection_space(self, source_uri : @GLib.Uri) {
   let self_h = self.as_soup_auth().0
   let arg_0 = source_uri.as_boxed()
   let raw = c_soup_auth_get_protection_space_method_(self_h, arg_0)
@@ -4846,10 +5471,12 @@ impl IsAuth with get_protection_space(self, source_uri : @GLib.Uri) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_get_realm_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_auth_get_realm"
+extern "C" fn c_soup_auth_get_realm_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_auth_get_realm"
 
 ///|
-impl IsAuth with realm(self) {
+impl IsAuth with fn realm(self) {
   let self_h = self.as_soup_auth().0
   let raw = c_soup_auth_get_realm_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4858,10 +5485,12 @@ impl IsAuth with realm(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_get_scheme_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_auth_get_scheme_name"
+extern "C" fn c_soup_auth_get_scheme_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_auth_get_scheme_name"
 
 ///|
-impl IsAuth with scheme_name(self) {
+impl IsAuth with fn scheme_name(self) {
   let self_h = self.as_soup_auth().0
   let raw = c_soup_auth_get_scheme_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4870,10 +5499,12 @@ impl IsAuth with scheme_name(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_is_authenticated_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_auth_is_authenticated"
+extern "C" fn c_soup_auth_is_authenticated_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_auth_is_authenticated"
 
 ///|
-impl IsAuth with is_authenticated(self) {
+impl IsAuth with fn is_authenticated(self) {
   let self_h = self.as_soup_auth().0
   let raw = c_soup_auth_is_authenticated_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4882,10 +5513,12 @@ impl IsAuth with is_authenticated(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_is_cancelled_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_auth_is_cancelled"
+extern "C" fn c_soup_auth_is_cancelled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_auth_is_cancelled"
 
 ///|
-impl IsAuth with is_cancelled(self) {
+impl IsAuth with fn is_cancelled(self) {
   let self_h = self.as_soup_auth().0
   let raw = c_soup_auth_is_cancelled_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4894,10 +5527,12 @@ impl IsAuth with is_cancelled(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_is_for_proxy_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_auth_is_for_proxy"
+extern "C" fn c_soup_auth_is_for_proxy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_auth_is_for_proxy"
 
 ///|
-impl IsAuth with is_for_proxy(self) {
+impl IsAuth with fn is_for_proxy(self) {
   let self_h = self.as_soup_auth().0
   let raw = c_soup_auth_is_for_proxy_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4906,10 +5541,13 @@ impl IsAuth with is_for_proxy(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_auth_is_ready_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_auth_is_ready"
+extern "C" fn c_soup_auth_is_ready_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_auth_is_ready"
 
 ///|
-impl IsAuth with is_ready(self, msg : &IsMessage) {
+impl IsAuth with fn is_ready(self, msg : &IsMessage) {
   let self_h = self.as_soup_auth().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let raw = c_soup_auth_is_ready_method_(self_h, arg_0)
@@ -4920,10 +5558,14 @@ impl IsAuth with is_ready(self, msg : &IsMessage) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_auth_update_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : String) -> Bool = "mbt_soup_auth_update"
+extern "C" fn c_soup_auth_update_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+) -> Bool = "mbt_soup_auth_update"
 
 ///|
-impl IsAuth with update(self, msg : &IsMessage, auth_header : String) {
+impl IsAuth with fn update(self, msg : &IsMessage, auth_header : String) {
   let self_h = self.as_soup_auth().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_1 = auth_header
@@ -4936,14 +5578,22 @@ impl IsAuth with update(self, msg : &IsMessage, auth_header : String) {
 
 ///|
 #borrow(p_1, p_2)
-extern "C" fn c_soup_auth_new_constructor_Auth(p_0 : UInt64, p_1 : @LinuxRuntime.GObjectHandle, p_2 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_auth_new"
+extern "C" fn c_soup_auth_new_constructor_Auth(
+  p_0 : UInt64,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_auth_new"
 
 ///|
 /// Creates a new #SoupAuth of type @type with the information from
 /// @msg and @auth_header.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.Auth.new.html>
-pub fn Auth::new(type_ : @LinuxRuntime.GType, msg : &IsMessage, auth_header : String) -> Auth? {
+pub fn Auth::new(
+  type_ : @LinuxRuntime.GType,
+  msg : &IsMessage,
+  auth_header : String,
+) -> Auth? {
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_2 = auth_header
   let raw = c_soup_auth_new_constructor_Auth(type_.raw(), arg_1, arg_2)
@@ -4953,12 +5603,19 @@ pub fn Auth::new(type_ : @LinuxRuntime.GType, msg : &IsMessage, auth_header : St
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Auth with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Auth with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Auth with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Auth with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -4968,12 +5625,12 @@ pub fn Auth::tap(self : Auth, f : (Auth) -> Unit raise?) -> Auth raise? {
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Auth with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Auth with fn from_gobject(h) {
   Auth(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Auth with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Auth with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Auth_get_type())
 }
 
@@ -4987,7 +5644,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Auth::cast(obj : S) -> Auth? {
 }
 
 ///|
-pub impl Eq for Auth with equal(self, other) {
+pub impl Eq for Auth with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4995,7 +5652,7 @@ pub impl Eq for Auth with equal(self, other) {
 pub extend Auth with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Auth with hash_combine(self, hasher) {
+pub impl Hash for Auth with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5003,7 +5660,7 @@ pub impl Hash for Auth with hash_combine(self, hasher) {
 pub extend Auth with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Auth with output(self, logger) {
+pub impl Show for Auth with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5011,7 +5668,7 @@ pub impl Show for Auth with output(self, logger) {
 pub extend Auth with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Auth with to_repr(self) {
+pub impl @debug.Debug for Auth with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5019,15 +5676,31 @@ pub impl @debug.Debug for Auth with to_repr(self) {
 pub extend Auth with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuth for Auth with as_soup_auth(self) {
+pub impl IsAuth for Auth with fn as_soup_auth(self) {
   self
 }
 
 ///|
-pub extend Auth with IsAuth::{as_soup_auth, authenticate, can_authenticate, cancel, authority, get_authorization, info, get_protection_space, realm, scheme_name, is_authenticated, is_cancelled, is_for_proxy, is_ready, update}
+pub extend Auth with IsAuth::{
+  as_soup_auth,
+  authenticate,
+  can_authenticate,
+  cancel,
+  authority,
+  get_authorization,
+  info,
+  get_protection_space,
+  realm,
+  scheme_name,
+  is_authenticated,
+  is_cancelled,
+  is_for_proxy,
+  is_ready,
+  update,
+}
 
 ///|
-pub impl @GObject.IsObject for Auth with as_gobject_object(self) {
+pub impl @GObject.IsObject for Auth with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5036,12 +5709,41 @@ pub impl @GObject.IsObject for Auth with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Auth::connect_notify(self : Auth, f : (Auth, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Auth::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Auth::connect_notify(
+  self : Auth,
+  f : (Auth, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Auth::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Auth with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Auth with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// HTTP "Basic" authentication.
@@ -5055,36 +5757,49 @@ extern "C" fn c_AuthBasic_get_type() -> UInt64 = "mbt_soup_auth_basic_get_type"
 ///|
 /// Methods of `AuthBasic`, available on it and every subtype; `as_soup_auth_basic` upcasts.
 pub(open) trait IsAuthBasic: IsAuth {
-  as_soup_auth_basic(Self) -> AuthBasic
+  fn as_soup_auth_basic(Self) -> AuthBasic
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AuthBasic with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AuthBasic with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AuthBasic with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AuthBasic with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AuthBasic::tap(self : AuthBasic, f : (AuthBasic) -> Unit raise?) -> AuthBasic raise? {
+pub fn AuthBasic::tap(
+  self : AuthBasic,
+  f : (AuthBasic) -> Unit raise?,
+) -> AuthBasic raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthBasic with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AuthBasic with fn from_gobject(h) {
   AuthBasic(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthBasic with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AuthBasic with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AuthBasic_get_type())
 }
 
 ///|
-pub extend AuthBasic with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AuthBasic with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AuthBasic` or a subtype (implements it, for interfaces).
@@ -5093,7 +5808,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AuthBasic::cast(obj : S) -> AuthBasic? {
 }
 
 ///|
-pub impl Eq for AuthBasic with equal(self, other) {
+pub impl Eq for AuthBasic with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5101,7 +5816,7 @@ pub impl Eq for AuthBasic with equal(self, other) {
 pub extend AuthBasic with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AuthBasic with hash_combine(self, hasher) {
+pub impl Hash for AuthBasic with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5109,7 +5824,7 @@ pub impl Hash for AuthBasic with hash_combine(self, hasher) {
 pub extend AuthBasic with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AuthBasic with output(self, logger) {
+pub impl Show for AuthBasic with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5117,7 +5832,7 @@ pub impl Show for AuthBasic with output(self, logger) {
 pub extend AuthBasic with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AuthBasic with to_repr(self) {
+pub impl @debug.Debug for AuthBasic with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5125,7 +5840,7 @@ pub impl @debug.Debug for AuthBasic with to_repr(self) {
 pub extend AuthBasic with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuthBasic for AuthBasic with as_soup_auth_basic(self) {
+pub impl IsAuthBasic for AuthBasic with fn as_soup_auth_basic(self) {
   self
 }
 
@@ -5133,15 +5848,31 @@ pub impl IsAuthBasic for AuthBasic with as_soup_auth_basic(self) {
 pub extend AuthBasic with IsAuthBasic::{as_soup_auth_basic}
 
 ///|
-pub impl IsAuth for AuthBasic with as_soup_auth(self) {
+pub impl IsAuth for AuthBasic with fn as_soup_auth(self) {
   Auth::from_gobject(self.0)
 }
 
 ///|
-pub extend AuthBasic with IsAuth::{as_soup_auth, authenticate, can_authenticate, cancel, authority, get_authorization, info, get_protection_space, realm, scheme_name, is_authenticated, is_cancelled, is_for_proxy, is_ready, update}
+pub extend AuthBasic with IsAuth::{
+  as_soup_auth,
+  authenticate,
+  can_authenticate,
+  cancel,
+  authority,
+  get_authorization,
+  info,
+  get_protection_space,
+  realm,
+  scheme_name,
+  is_authenticated,
+  is_cancelled,
+  is_for_proxy,
+  is_ready,
+  update,
+}
 
 ///|
-pub impl @GObject.IsObject for AuthBasic with as_gobject_object(self) {
+pub impl @GObject.IsObject for AuthBasic with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5150,12 +5881,41 @@ pub impl @GObject.IsObject for AuthBasic with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AuthBasic::connect_notify(self : AuthBasic, f : (AuthBasic, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AuthBasic::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AuthBasic::connect_notify(
+  self : AuthBasic,
+  f : (AuthBasic, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AuthBasic::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AuthBasic with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend AuthBasic with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// HTTP "Digest" authentication.
@@ -5169,36 +5929,49 @@ extern "C" fn c_AuthDigest_get_type() -> UInt64 = "mbt_soup_auth_digest_get_type
 ///|
 /// Methods of `AuthDigest`, available on it and every subtype; `as_soup_auth_digest` upcasts.
 pub(open) trait IsAuthDigest: IsAuth {
-  as_soup_auth_digest(Self) -> AuthDigest
+  fn as_soup_auth_digest(Self) -> AuthDigest
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AuthDigest with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AuthDigest with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AuthDigest with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AuthDigest with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AuthDigest::tap(self : AuthDigest, f : (AuthDigest) -> Unit raise?) -> AuthDigest raise? {
+pub fn AuthDigest::tap(
+  self : AuthDigest,
+  f : (AuthDigest) -> Unit raise?,
+) -> AuthDigest raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthDigest with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AuthDigest with fn from_gobject(h) {
   AuthDigest(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthDigest with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AuthDigest with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AuthDigest_get_type())
 }
 
 ///|
-pub extend AuthDigest with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AuthDigest with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AuthDigest` or a subtype (implements it, for interfaces).
@@ -5207,7 +5980,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AuthDigest::cast(obj : S) -> AuthDigest? {
 }
 
 ///|
-pub impl Eq for AuthDigest with equal(self, other) {
+pub impl Eq for AuthDigest with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5215,7 +5988,7 @@ pub impl Eq for AuthDigest with equal(self, other) {
 pub extend AuthDigest with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AuthDigest with hash_combine(self, hasher) {
+pub impl Hash for AuthDigest with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5223,7 +5996,7 @@ pub impl Hash for AuthDigest with hash_combine(self, hasher) {
 pub extend AuthDigest with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AuthDigest with output(self, logger) {
+pub impl Show for AuthDigest with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5231,7 +6004,7 @@ pub impl Show for AuthDigest with output(self, logger) {
 pub extend AuthDigest with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AuthDigest with to_repr(self) {
+pub impl @debug.Debug for AuthDigest with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5239,7 +6012,7 @@ pub impl @debug.Debug for AuthDigest with to_repr(self) {
 pub extend AuthDigest with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuthDigest for AuthDigest with as_soup_auth_digest(self) {
+pub impl IsAuthDigest for AuthDigest with fn as_soup_auth_digest(self) {
   self
 }
 
@@ -5247,15 +6020,31 @@ pub impl IsAuthDigest for AuthDigest with as_soup_auth_digest(self) {
 pub extend AuthDigest with IsAuthDigest::{as_soup_auth_digest}
 
 ///|
-pub impl IsAuth for AuthDigest with as_soup_auth(self) {
+pub impl IsAuth for AuthDigest with fn as_soup_auth(self) {
   Auth::from_gobject(self.0)
 }
 
 ///|
-pub extend AuthDigest with IsAuth::{as_soup_auth, authenticate, can_authenticate, cancel, authority, get_authorization, info, get_protection_space, realm, scheme_name, is_authenticated, is_cancelled, is_for_proxy, is_ready, update}
+pub extend AuthDigest with IsAuth::{
+  as_soup_auth,
+  authenticate,
+  can_authenticate,
+  cancel,
+  authority,
+  get_authorization,
+  info,
+  get_protection_space,
+  realm,
+  scheme_name,
+  is_authenticated,
+  is_cancelled,
+  is_for_proxy,
+  is_ready,
+  update,
+}
 
 ///|
-pub impl @GObject.IsObject for AuthDigest with as_gobject_object(self) {
+pub impl @GObject.IsObject for AuthDigest with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5264,12 +6053,41 @@ pub impl @GObject.IsObject for AuthDigest with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AuthDigest::connect_notify(self : AuthDigest, f : (AuthDigest, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AuthDigest::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AuthDigest::connect_notify(
+  self : AuthDigest,
+  f : (AuthDigest, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AuthDigest::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AuthDigest with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend AuthDigest with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Server-side authentication.
@@ -5283,54 +6101,60 @@ extern "C" fn c_AuthDomain_get_type() -> UInt64 = "mbt_soup_auth_domain_get_type
 ///|
 /// Methods of `AuthDomain`, available on it and every subtype; `as_soup_auth_domain` upcasts.
 pub(open) trait IsAuthDomain: @GObject.IsObject {
-  as_soup_auth_domain(Self) -> AuthDomain
+  fn as_soup_auth_domain(Self) -> AuthDomain
   /// Checks if @msg contains appropriate authorization for @domain to
   /// accept it.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.accepts.html>
-  accepts(Self, &IsServerMessage) -> String? = _
+  fn accepts(Self, &IsServerMessage) -> String? = _
   /// Adds @path to @domain.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.add_path.html>
-  add_path(Self, String) -> Unit = _
+  fn add_path(Self, String) -> Unit = _
   /// Adds a "WWW-Authenticate" or "Proxy-Authenticate" header to @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.challenge.html>
-  challenge(Self, &IsServerMessage) -> Unit = _
+  fn challenge(Self, &IsServerMessage) -> Unit = _
   /// Checks if @msg authenticates to @domain via @username and
   /// @password.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.check_password.html>
-  check_password(Self, &IsServerMessage, String, String) -> Bool = _
+  fn check_password(Self, &IsServerMessage, String, String) -> Bool = _
   /// Checks if @domain requires @msg to be authenticated (according to
   /// its paths and filter function).
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.covers.html>
-  covers(Self, &IsServerMessage) -> Bool = _
+  fn covers(Self, &IsServerMessage) -> Bool = _
   /// Gets the realm name associated with @domain.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.get_realm.html>
-  realm(Self) -> String = _
+  fn realm(Self) -> String = _
   /// Removes @path from @domain.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.remove_path.html>
-  remove_path(Self, String) -> Unit = _
+  fn remove_path(Self, String) -> Unit = _
   /// Adds @filter as an authentication filter to @domain.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.set_filter.html>
-  set_filter(Self, (AuthDomain, ServerMessage) -> Bool) -> Unit = _
+  fn set_filter(Self, (AuthDomain, ServerMessage) -> Bool) -> Unit = _
   /// Sets @auth_callback as an authentication-handling callback for @domain.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomain.set_generic_auth_callback.html>
-  set_generic_auth_callback(Self, (AuthDomain, ServerMessage, String) -> Bool) -> Unit = _
+  fn set_generic_auth_callback(
+    Self,
+    (AuthDomain, ServerMessage, String) -> Bool,
+  ) -> Unit = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_auth_domain_accepts_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_auth_domain_accepts"
+extern "C" fn c_soup_auth_domain_accepts_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_auth_domain_accepts"
 
 ///|
-impl IsAuthDomain with accepts(self, msg : &IsServerMessage) {
+impl IsAuthDomain with fn accepts(self, msg : &IsServerMessage) {
   let self_h = self.as_soup_auth_domain().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let raw = c_soup_auth_domain_accepts_method_(self_h, arg_0)
@@ -5341,10 +6165,13 @@ impl IsAuthDomain with accepts(self, msg : &IsServerMessage) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_auth_domain_add_path_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_soup_auth_domain_add_path"
+extern "C" fn c_soup_auth_domain_add_path_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_auth_domain_add_path"
 
 ///|
-impl IsAuthDomain with add_path(self, path : String) {
+impl IsAuthDomain with fn add_path(self, path : String) {
   let self_h = self.as_soup_auth_domain().0
   let arg_0 = path
   c_soup_auth_domain_add_path_method_(self_h, arg_0)
@@ -5354,10 +6181,13 @@ impl IsAuthDomain with add_path(self, path : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_auth_domain_challenge_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_auth_domain_challenge"
+extern "C" fn c_soup_auth_domain_challenge_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_auth_domain_challenge"
 
 ///|
-impl IsAuthDomain with challenge(self, msg : &IsServerMessage) {
+impl IsAuthDomain with fn challenge(self, msg : &IsServerMessage) {
   let self_h = self.as_soup_auth_domain().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   c_soup_auth_domain_challenge_method_(self_h, arg_0)
@@ -5367,15 +6197,27 @@ impl IsAuthDomain with challenge(self, msg : &IsServerMessage) {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_soup_auth_domain_check_password_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : String) -> Bool = "mbt_soup_auth_domain_check_password"
+extern "C" fn c_soup_auth_domain_check_password_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : String,
+) -> Bool = "mbt_soup_auth_domain_check_password"
 
 ///|
-impl IsAuthDomain with check_password(self, msg : &IsServerMessage, username : String, password : String) {
+impl IsAuthDomain with fn check_password(
+  self,
+  msg : &IsServerMessage,
+  username : String,
+  password : String,
+) {
   let self_h = self.as_soup_auth_domain().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_1 = username
   let arg_2 = password
-  let raw = c_soup_auth_domain_check_password_method_(self_h, arg_0, arg_1, arg_2)
+  let raw = c_soup_auth_domain_check_password_method_(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -5385,10 +6227,13 @@ impl IsAuthDomain with check_password(self, msg : &IsServerMessage, username : S
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_auth_domain_covers_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_auth_domain_covers"
+extern "C" fn c_soup_auth_domain_covers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_auth_domain_covers"
 
 ///|
-impl IsAuthDomain with covers(self, msg : &IsServerMessage) {
+impl IsAuthDomain with fn covers(self, msg : &IsServerMessage) {
   let self_h = self.as_soup_auth_domain().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let raw = c_soup_auth_domain_covers_method_(self_h, arg_0)
@@ -5399,10 +6244,12 @@ impl IsAuthDomain with covers(self, msg : &IsServerMessage) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_domain_get_realm_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_auth_domain_get_realm"
+extern "C" fn c_soup_auth_domain_get_realm_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_auth_domain_get_realm"
 
 ///|
-impl IsAuthDomain with realm(self) {
+impl IsAuthDomain with fn realm(self) {
   let self_h = self.as_soup_auth_domain().0
   let raw = c_soup_auth_domain_get_realm_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5411,10 +6258,13 @@ impl IsAuthDomain with realm(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_auth_domain_remove_path_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_soup_auth_domain_remove_path"
+extern "C" fn c_soup_auth_domain_remove_path_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_auth_domain_remove_path"
 
 ///|
-impl IsAuthDomain with remove_path(self, path : String) {
+impl IsAuthDomain with fn remove_path(self, path : String) {
   let self_h = self.as_soup_auth_domain().0
   let arg_0 = path
   c_soup_auth_domain_remove_path_method_(self_h, arg_0)
@@ -5424,55 +6274,139 @@ impl IsAuthDomain with remove_path(self, path : String) {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_soup_auth_domain_set_filter_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool) -> Unit = "mbt_soup_auth_domain_set_filter"
+extern "C" fn c_soup_auth_domain_set_filter_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
+  cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool,
+) -> Unit = "mbt_soup_auth_domain_set_filter"
 
 ///|
-impl IsAuthDomain with set_filter(self, filter) {
+impl IsAuthDomain with fn set_filter(self, filter) {
   let self_h = self.as_soup_auth_domain().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool = fn(w_0, w_1) { (filter)(AuthDomain::from_gobject(w_0), ServerMessage::from_gobject(w_1)) }
-  c_soup_auth_domain_set_filter_method_(self_h, true, fn(g, x_0, x_1) { if g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap()) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool = fn(
+    w_0,
+    w_1,
+  ) {
+    filter(AuthDomain::from_gobject(w_0), ServerMessage::from_gobject(w_1))
+  }
+  c_soup_auth_domain_set_filter_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_soup_auth_domain_set_generic_auth_callback_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, String) -> Int], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String) -> Bool) -> Unit = "mbt_soup_auth_domain_set_generic_auth_callback"
+extern "C" fn c_soup_auth_domain_set_generic_auth_callback_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      String,
+    ) -> Int32,
+  ],
+  cb_closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+  ) -> Bool,
+) -> Unit = "mbt_soup_auth_domain_set_generic_auth_callback"
 
 ///|
-impl IsAuthDomain with set_generic_auth_callback(self, auth_callback) {
+impl IsAuthDomain with fn set_generic_auth_callback(self, auth_callback) {
   let self_h = self.as_soup_auth_domain().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String) -> Bool = fn(w_0, w_1, w_2) { (auth_callback)(AuthDomain::from_gobject(w_0), ServerMessage::from_gobject(w_1), w_2) }
-  c_soup_auth_domain_set_generic_auth_callback_method_(self_h, true, fn(g, x_0, x_1, x_2) { if g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap(), x_2) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+  ) -> Bool = fn(w_0, w_1, w_2) {
+    auth_callback(
+      AuthDomain::from_gobject(w_0),
+      ServerMessage::from_gobject(w_1),
+      w_2,
+    )
+  }
+  c_soup_auth_domain_set_generic_auth_callback_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1, x_2) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+          x_2,
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AuthDomain with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AuthDomain with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AuthDomain with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AuthDomain with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AuthDomain::tap(self : AuthDomain, f : (AuthDomain) -> Unit raise?) -> AuthDomain raise? {
+pub fn AuthDomain::tap(
+  self : AuthDomain,
+  f : (AuthDomain) -> Unit raise?,
+) -> AuthDomain raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthDomain with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AuthDomain with fn from_gobject(h) {
   AuthDomain(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthDomain with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AuthDomain with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AuthDomain_get_type())
 }
 
 ///|
-pub extend AuthDomain with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AuthDomain with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AuthDomain` or a subtype (implements it, for interfaces).
@@ -5481,7 +6415,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AuthDomain::cast(obj : S) -> AuthDomain? {
 }
 
 ///|
-pub impl Eq for AuthDomain with equal(self, other) {
+pub impl Eq for AuthDomain with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5489,7 +6423,7 @@ pub impl Eq for AuthDomain with equal(self, other) {
 pub extend AuthDomain with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AuthDomain with hash_combine(self, hasher) {
+pub impl Hash for AuthDomain with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5497,7 +6431,7 @@ pub impl Hash for AuthDomain with hash_combine(self, hasher) {
 pub extend AuthDomain with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AuthDomain with output(self, logger) {
+pub impl Show for AuthDomain with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5505,7 +6439,7 @@ pub impl Show for AuthDomain with output(self, logger) {
 pub extend AuthDomain with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AuthDomain with to_repr(self) {
+pub impl @debug.Debug for AuthDomain with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5513,15 +6447,26 @@ pub impl @debug.Debug for AuthDomain with to_repr(self) {
 pub extend AuthDomain with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuthDomain for AuthDomain with as_soup_auth_domain(self) {
+pub impl IsAuthDomain for AuthDomain with fn as_soup_auth_domain(self) {
   self
 }
 
 ///|
-pub extend AuthDomain with IsAuthDomain::{as_soup_auth_domain, accepts, add_path, challenge, check_password, covers, realm, remove_path, set_filter, set_generic_auth_callback}
+pub extend AuthDomain with IsAuthDomain::{
+  as_soup_auth_domain,
+  accepts,
+  add_path,
+  challenge,
+  check_password,
+  covers,
+  realm,
+  remove_path,
+  set_filter,
+  set_generic_auth_callback,
+}
 
 ///|
-pub impl @GObject.IsObject for AuthDomain with as_gobject_object(self) {
+pub impl @GObject.IsObject for AuthDomain with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5530,12 +6475,41 @@ pub impl @GObject.IsObject for AuthDomain with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AuthDomain::connect_notify(self : AuthDomain, f : (AuthDomain, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AuthDomain::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AuthDomain::connect_notify(
+  self : AuthDomain,
+  f : (AuthDomain, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AuthDomain::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AuthDomain with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend AuthDomain with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Server-side "Basic" authentication.
@@ -5549,62 +6523,126 @@ extern "C" fn c_AuthDomainBasic_get_type() -> UInt64 = "mbt_soup_auth_domain_bas
 ///|
 /// Methods of `AuthDomainBasic`, available on it and every subtype; `as_soup_auth_domain_basic` upcasts.
 pub(open) trait IsAuthDomainBasic: IsAuthDomain {
-  as_soup_auth_domain_basic(Self) -> AuthDomainBasic
+  fn as_soup_auth_domain_basic(Self) -> AuthDomainBasic
   /// Sets the callback that @domain will use to authenticate incoming
   /// requests.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthDomainBasic.set_auth_callback.html>
-  set_auth_callback(Self, (AuthDomainBasic, ServerMessage, String, String) -> Bool) -> Unit = _
+  fn set_auth_callback(
+    Self,
+    (AuthDomainBasic, ServerMessage, String, String) -> Bool,
+  ) -> Unit = _
 }
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_soup_auth_domain_basic_set_auth_callback_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, String) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, String, String) -> Int], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, String) -> Bool) -> Unit = "mbt_soup_auth_domain_basic_set_auth_callback"
+extern "C" fn c_soup_auth_domain_basic_set_auth_callback_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, String) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      String,
+      String,
+    ) -> Int32,
+  ],
+  cb_closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+    String,
+  ) -> Bool,
+) -> Unit = "mbt_soup_auth_domain_basic_set_auth_callback"
 
 ///|
-impl IsAuthDomainBasic with set_auth_callback(self, callback) {
+impl IsAuthDomainBasic with fn set_auth_callback(self, callback) {
   let self_h = self.as_soup_auth_domain_basic().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, String) -> Bool = fn(w_0, w_1, w_2, w_3) { (callback)(AuthDomainBasic::from_gobject(w_0), ServerMessage::from_gobject(w_1), w_2, w_3) }
-  c_soup_auth_domain_basic_set_auth_callback_method_(self_h, true, fn(g, x_0, x_1, x_2, x_3) { if g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap(), x_2, x_3) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+    String,
+  ) -> Bool = fn(w_0, w_1, w_2, w_3) {
+    callback(
+      AuthDomainBasic::from_gobject(w_0),
+      ServerMessage::from_gobject(w_1),
+      w_2,
+      w_3,
+    )
+  }
+  c_soup_auth_domain_basic_set_auth_callback_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1, x_2, x_3) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+          x_2,
+          x_3,
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AuthDomainBasic with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AuthDomainBasic with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AuthDomainBasic with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AuthDomainBasic with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AuthDomainBasic::tap(self : AuthDomainBasic, f : (AuthDomainBasic) -> Unit raise?) -> AuthDomainBasic raise? {
+pub fn AuthDomainBasic::tap(
+  self : AuthDomainBasic,
+  f : (AuthDomainBasic) -> Unit raise?,
+) -> AuthDomainBasic raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthDomainBasic with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AuthDomainBasic with fn from_gobject(h) {
   AuthDomainBasic(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthDomainBasic with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AuthDomainBasic with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AuthDomainBasic_get_type())
 }
 
 ///|
-pub extend AuthDomainBasic with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AuthDomainBasic with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AuthDomainBasic` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AuthDomainBasic::cast(obj : S) -> AuthDomainBasic? {
+pub fn[S : @LinuxRuntime.IsGObject] AuthDomainBasic::cast(
+  obj : S,
+) -> AuthDomainBasic? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AuthDomainBasic with equal(self, other) {
+pub impl Eq for AuthDomainBasic with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5612,7 +6650,7 @@ pub impl Eq for AuthDomainBasic with equal(self, other) {
 pub extend AuthDomainBasic with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AuthDomainBasic with hash_combine(self, hasher) {
+pub impl Hash for AuthDomainBasic with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5620,7 +6658,7 @@ pub impl Hash for AuthDomainBasic with hash_combine(self, hasher) {
 pub extend AuthDomainBasic with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AuthDomainBasic with output(self, logger) {
+pub impl Show for AuthDomainBasic with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5628,7 +6666,7 @@ pub impl Show for AuthDomainBasic with output(self, logger) {
 pub extend AuthDomainBasic with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AuthDomainBasic with to_repr(self) {
+pub impl @debug.Debug for AuthDomainBasic with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5636,23 +6674,39 @@ pub impl @debug.Debug for AuthDomainBasic with to_repr(self) {
 pub extend AuthDomainBasic with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuthDomainBasic for AuthDomainBasic with as_soup_auth_domain_basic(self) {
+pub impl IsAuthDomainBasic for AuthDomainBasic with fn as_soup_auth_domain_basic(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AuthDomainBasic with IsAuthDomainBasic::{as_soup_auth_domain_basic, set_auth_callback}
+pub extend AuthDomainBasic with IsAuthDomainBasic::{
+  as_soup_auth_domain_basic,
+  set_auth_callback,
+}
 
 ///|
-pub impl IsAuthDomain for AuthDomainBasic with as_soup_auth_domain(self) {
+pub impl IsAuthDomain for AuthDomainBasic with fn as_soup_auth_domain(self) {
   AuthDomain::from_gobject(self.0)
 }
 
 ///|
-pub extend AuthDomainBasic with IsAuthDomain::{as_soup_auth_domain, accepts, add_path, challenge, check_password, covers, realm, remove_path, set_filter, set_generic_auth_callback}
+pub extend AuthDomainBasic with IsAuthDomain::{
+  as_soup_auth_domain,
+  accepts,
+  add_path,
+  challenge,
+  check_password,
+  covers,
+  realm,
+  remove_path,
+  set_filter,
+  set_generic_auth_callback,
+}
 
 ///|
-pub impl @GObject.IsObject for AuthDomainBasic with as_gobject_object(self) {
+pub impl @GObject.IsObject for AuthDomainBasic with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5661,12 +6715,44 @@ pub impl @GObject.IsObject for AuthDomainBasic with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AuthDomainBasic::connect_notify(self : AuthDomainBasic, f : (AuthDomainBasic, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AuthDomainBasic::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AuthDomainBasic::connect_notify(
+  self : AuthDomainBasic,
+  f : (AuthDomainBasic, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AuthDomainBasic::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AuthDomainBasic with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend AuthDomainBasic with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Server-side "Digest" authentication.
@@ -5680,23 +6766,33 @@ extern "C" fn c_AuthDomainDigest_get_type() -> UInt64 = "mbt_soup_auth_domain_di
 ///|
 /// Methods of `AuthDomainDigest`, available on it and every subtype; `as_soup_auth_domain_digest` upcasts.
 pub(open) trait IsAuthDomainDigest: IsAuthDomain {
-  as_soup_auth_domain_digest(Self) -> AuthDomainDigest
+  fn as_soup_auth_domain_digest(Self) -> AuthDomainDigest
 }
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_soup_auth_domain_digest_encode_password_function_AuthDomainDigest(p_0 : String, p_1 : String, p_2 : String) -> String = "mbt_soup_auth_domain_digest_encode_password"
+extern "C" fn c_soup_auth_domain_digest_encode_password_function_AuthDomainDigest(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> String = "mbt_soup_auth_domain_digest_encode_password"
 
 ///|
 /// Encodes the username/realm/password triplet for Digest
 /// authentication.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/type_func.AuthDomainDigest.encode_password.html>
-pub fn AuthDomainDigest::encode_password(username : String, realm : String, password : String) -> String {
+pub fn AuthDomainDigest::encode_password(
+  username : String,
+  realm : String,
+  password : String,
+) -> String {
   let arg_0 = username
   let arg_1 = realm
   let arg_2 = password
-  let raw = c_soup_auth_domain_digest_encode_password_function_AuthDomainDigest(arg_0, arg_1, arg_2)
+  let raw = c_soup_auth_domain_digest_encode_password_function_AuthDomainDigest(
+    arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -5704,41 +6800,56 @@ pub fn AuthDomainDigest::encode_password(username : String, realm : String, pass
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AuthDomainDigest with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AuthDomainDigest with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AuthDomainDigest with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AuthDomainDigest with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AuthDomainDigest::tap(self : AuthDomainDigest, f : (AuthDomainDigest) -> Unit raise?) -> AuthDomainDigest raise? {
+pub fn AuthDomainDigest::tap(
+  self : AuthDomainDigest,
+  f : (AuthDomainDigest) -> Unit raise?,
+) -> AuthDomainDigest raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthDomainDigest with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AuthDomainDigest with fn from_gobject(h) {
   AuthDomainDigest(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthDomainDigest with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AuthDomainDigest with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AuthDomainDigest_get_type())
 }
 
 ///|
-pub extend AuthDomainDigest with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AuthDomainDigest with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AuthDomainDigest` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AuthDomainDigest::cast(obj : S) -> AuthDomainDigest? {
+pub fn[S : @LinuxRuntime.IsGObject] AuthDomainDigest::cast(
+  obj : S,
+) -> AuthDomainDigest? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AuthDomainDigest with equal(self, other) {
+pub impl Eq for AuthDomainDigest with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5746,7 +6857,7 @@ pub impl Eq for AuthDomainDigest with equal(self, other) {
 pub extend AuthDomainDigest with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AuthDomainDigest with hash_combine(self, hasher) {
+pub impl Hash for AuthDomainDigest with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5754,7 +6865,7 @@ pub impl Hash for AuthDomainDigest with hash_combine(self, hasher) {
 pub extend AuthDomainDigest with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AuthDomainDigest with output(self, logger) {
+pub impl Show for AuthDomainDigest with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5762,7 +6873,7 @@ pub impl Show for AuthDomainDigest with output(self, logger) {
 pub extend AuthDomainDigest with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AuthDomainDigest with to_repr(self) {
+pub impl @debug.Debug for AuthDomainDigest with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5770,23 +6881,38 @@ pub impl @debug.Debug for AuthDomainDigest with to_repr(self) {
 pub extend AuthDomainDigest with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuthDomainDigest for AuthDomainDigest with as_soup_auth_domain_digest(self) {
+pub impl IsAuthDomainDigest for AuthDomainDigest with fn as_soup_auth_domain_digest(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AuthDomainDigest with IsAuthDomainDigest::{as_soup_auth_domain_digest}
+pub extend AuthDomainDigest with IsAuthDomainDigest::{
+  as_soup_auth_domain_digest,
+}
 
 ///|
-pub impl IsAuthDomain for AuthDomainDigest with as_soup_auth_domain(self) {
+pub impl IsAuthDomain for AuthDomainDigest with fn as_soup_auth_domain(self) {
   AuthDomain::from_gobject(self.0)
 }
 
 ///|
-pub extend AuthDomainDigest with IsAuthDomain::{as_soup_auth_domain, accepts, add_path, challenge, check_password, covers, realm, remove_path, set_filter, set_generic_auth_callback}
+pub extend AuthDomainDigest with IsAuthDomain::{
+  as_soup_auth_domain,
+  accepts,
+  add_path,
+  challenge,
+  check_password,
+  covers,
+  realm,
+  remove_path,
+  set_filter,
+  set_generic_auth_callback,
+}
 
 ///|
-pub impl @GObject.IsObject for AuthDomainDigest with as_gobject_object(self) {
+pub impl @GObject.IsObject for AuthDomainDigest with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5795,12 +6921,44 @@ pub impl @GObject.IsObject for AuthDomainDigest with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AuthDomainDigest::connect_notify(self : AuthDomainDigest, f : (AuthDomainDigest, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AuthDomainDigest::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AuthDomainDigest::connect_notify(
+  self : AuthDomainDigest,
+  f : (AuthDomainDigest, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AuthDomainDigest::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AuthDomainDigest with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend AuthDomainDigest with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// HTTP client-side authentication handler.
@@ -5814,24 +6972,26 @@ extern "C" fn c_AuthManager_get_type() -> UInt64 = "mbt_soup_auth_manager_get_ty
 ///|
 /// Methods of `AuthManager`, available on it and every subtype; `as_soup_auth_manager` upcasts.
 pub(open) trait IsAuthManager: @GObject.IsObject {
-  as_soup_auth_manager(Self) -> AuthManager
+  fn as_soup_auth_manager(Self) -> AuthManager
   /// Clear all credentials cached by @manager.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthManager.clear_cached_credentials.html>
-  clear_cached_credentials(Self) -> Unit = _
+  fn clear_cached_credentials(Self) -> Unit = _
   /// Records that @auth is to be used under @uri, as though a
   /// WWW-Authenticate header had been received at that URI.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.AuthManager.use_auth.html>
-  use_auth(Self, @GLib.Uri, &IsAuth) -> Unit = _
+  fn use_auth(Self, @GLib.Uri, &IsAuth) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_auth_manager_clear_cached_credentials_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_auth_manager_clear_cached_credentials"
+extern "C" fn c_soup_auth_manager_clear_cached_credentials_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_auth_manager_clear_cached_credentials"
 
 ///|
-impl IsAuthManager with clear_cached_credentials(self) {
+impl IsAuthManager with fn clear_cached_credentials(self) {
   let self_h = self.as_soup_auth_manager().0
   c_soup_auth_manager_clear_cached_credentials_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5839,10 +6999,14 @@ impl IsAuthManager with clear_cached_credentials(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_auth_manager_use_auth_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_auth_manager_use_auth"
+extern "C" fn c_soup_auth_manager_use_auth_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_auth_manager_use_auth"
 
 ///|
-impl IsAuthManager with use_auth(self, uri : @GLib.Uri, auth : &IsAuth) {
+impl IsAuthManager with fn use_auth(self, uri : @GLib.Uri, auth : &IsAuth) {
   let self_h = self.as_soup_auth_manager().0
   let arg_0 = uri.as_boxed()
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(auth)
@@ -5853,32 +7017,45 @@ impl IsAuthManager with use_auth(self, uri : @GLib.Uri, auth : &IsAuth) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AuthManager with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AuthManager with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AuthManager with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AuthManager with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AuthManager::tap(self : AuthManager, f : (AuthManager) -> Unit raise?) -> AuthManager raise? {
+pub fn AuthManager::tap(
+  self : AuthManager,
+  f : (AuthManager) -> Unit raise?,
+) -> AuthManager raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthManager with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AuthManager with fn from_gobject(h) {
   AuthManager(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthManager with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AuthManager with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AuthManager_get_type())
 }
 
 ///|
-pub extend AuthManager with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AuthManager with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AuthManager` or a subtype (implements it, for interfaces).
@@ -5887,7 +7064,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AuthManager::cast(obj : S) -> AuthManager? {
 }
 
 ///|
-pub impl Eq for AuthManager with equal(self, other) {
+pub impl Eq for AuthManager with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5895,7 +7072,7 @@ pub impl Eq for AuthManager with equal(self, other) {
 pub extend AuthManager with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AuthManager with hash_combine(self, hasher) {
+pub impl Hash for AuthManager with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5903,7 +7080,7 @@ pub impl Hash for AuthManager with hash_combine(self, hasher) {
 pub extend AuthManager with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AuthManager with output(self, logger) {
+pub impl Show for AuthManager with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5911,7 +7088,7 @@ pub impl Show for AuthManager with output(self, logger) {
 pub extend AuthManager with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AuthManager with to_repr(self) {
+pub impl @debug.Debug for AuthManager with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5919,15 +7096,19 @@ pub impl @debug.Debug for AuthManager with to_repr(self) {
 pub extend AuthManager with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuthManager for AuthManager with as_soup_auth_manager(self) {
+pub impl IsAuthManager for AuthManager with fn as_soup_auth_manager(self) {
   self
 }
 
 ///|
-pub extend AuthManager with IsAuthManager::{as_soup_auth_manager, clear_cached_credentials, use_auth}
+pub extend AuthManager with IsAuthManager::{
+  as_soup_auth_manager,
+  clear_cached_credentials,
+  use_auth,
+}
 
 ///|
-pub impl @GObject.IsObject for AuthManager with as_gobject_object(self) {
+pub impl @GObject.IsObject for AuthManager with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5936,15 +7117,44 @@ pub impl @GObject.IsObject for AuthManager with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AuthManager::connect_notify(self : AuthManager, f : (AuthManager, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AuthManager::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AuthManager::connect_notify(
+  self : AuthManager,
+  f : (AuthManager, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AuthManager::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AuthManager with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend AuthManager with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for AuthManager with as_soup_session_feature(self) {
+pub impl IsSessionFeature for AuthManager with fn as_soup_session_feature(self) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -5963,36 +7173,49 @@ extern "C" fn c_AuthNTLM_get_type() -> UInt64 = "mbt_soup_auth_ntlm_get_type"
 ///|
 /// Methods of `AuthNTLM`, available on it and every subtype; `as_soup_auth_ntlm` upcasts.
 pub(open) trait IsAuthNTLM: IsAuth {
-  as_soup_auth_ntlm(Self) -> AuthNTLM
+  fn as_soup_auth_ntlm(Self) -> AuthNTLM
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AuthNTLM with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AuthNTLM with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AuthNTLM with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AuthNTLM with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AuthNTLM::tap(self : AuthNTLM, f : (AuthNTLM) -> Unit raise?) -> AuthNTLM raise? {
+pub fn AuthNTLM::tap(
+  self : AuthNTLM,
+  f : (AuthNTLM) -> Unit raise?,
+) -> AuthNTLM raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthNTLM with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AuthNTLM with fn from_gobject(h) {
   AuthNTLM(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthNTLM with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AuthNTLM with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AuthNTLM_get_type())
 }
 
 ///|
-pub extend AuthNTLM with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AuthNTLM with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AuthNTLM` or a subtype (implements it, for interfaces).
@@ -6001,7 +7224,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AuthNTLM::cast(obj : S) -> AuthNTLM? {
 }
 
 ///|
-pub impl Eq for AuthNTLM with equal(self, other) {
+pub impl Eq for AuthNTLM with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6009,7 +7232,7 @@ pub impl Eq for AuthNTLM with equal(self, other) {
 pub extend AuthNTLM with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AuthNTLM with hash_combine(self, hasher) {
+pub impl Hash for AuthNTLM with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6017,7 +7240,7 @@ pub impl Hash for AuthNTLM with hash_combine(self, hasher) {
 pub extend AuthNTLM with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AuthNTLM with output(self, logger) {
+pub impl Show for AuthNTLM with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6025,7 +7248,7 @@ pub impl Show for AuthNTLM with output(self, logger) {
 pub extend AuthNTLM with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AuthNTLM with to_repr(self) {
+pub impl @debug.Debug for AuthNTLM with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6033,7 +7256,7 @@ pub impl @debug.Debug for AuthNTLM with to_repr(self) {
 pub extend AuthNTLM with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuthNTLM for AuthNTLM with as_soup_auth_ntlm(self) {
+pub impl IsAuthNTLM for AuthNTLM with fn as_soup_auth_ntlm(self) {
   self
 }
 
@@ -6041,15 +7264,31 @@ pub impl IsAuthNTLM for AuthNTLM with as_soup_auth_ntlm(self) {
 pub extend AuthNTLM with IsAuthNTLM::{as_soup_auth_ntlm}
 
 ///|
-pub impl IsAuth for AuthNTLM with as_soup_auth(self) {
+pub impl IsAuth for AuthNTLM with fn as_soup_auth(self) {
   Auth::from_gobject(self.0)
 }
 
 ///|
-pub extend AuthNTLM with IsAuth::{as_soup_auth, authenticate, can_authenticate, cancel, authority, get_authorization, info, get_protection_space, realm, scheme_name, is_authenticated, is_cancelled, is_for_proxy, is_ready, update}
+pub extend AuthNTLM with IsAuth::{
+  as_soup_auth,
+  authenticate,
+  can_authenticate,
+  cancel,
+  authority,
+  get_authorization,
+  info,
+  get_protection_space,
+  realm,
+  scheme_name,
+  is_authenticated,
+  is_cancelled,
+  is_for_proxy,
+  is_ready,
+  update,
+}
 
 ///|
-pub impl @GObject.IsObject for AuthNTLM with as_gobject_object(self) {
+pub impl @GObject.IsObject for AuthNTLM with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -6058,12 +7297,41 @@ pub impl @GObject.IsObject for AuthNTLM with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AuthNTLM::connect_notify(self : AuthNTLM, f : (AuthNTLM, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AuthNTLM::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AuthNTLM::connect_notify(
+  self : AuthNTLM,
+  f : (AuthNTLM, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AuthNTLM::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AuthNTLM with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend AuthNTLM with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// HTTP-based GSS-Negotiate authentication, as defined by
@@ -6078,7 +7346,7 @@ extern "C" fn c_AuthNegotiate_get_type() -> UInt64 = "mbt_soup_auth_negotiate_ge
 ///|
 /// Methods of `AuthNegotiate`, available on it and every subtype; `as_soup_auth_negotiate` upcasts.
 pub(open) trait IsAuthNegotiate: IsAuth {
-  as_soup_auth_negotiate(Self) -> AuthNegotiate
+  fn as_soup_auth_negotiate(Self) -> AuthNegotiate
 }
 
 ///|
@@ -6094,41 +7362,56 @@ pub fn AuthNegotiate::supported() -> Bool {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AuthNegotiate with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AuthNegotiate with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AuthNegotiate with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AuthNegotiate with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AuthNegotiate::tap(self : AuthNegotiate, f : (AuthNegotiate) -> Unit raise?) -> AuthNegotiate raise? {
+pub fn AuthNegotiate::tap(
+  self : AuthNegotiate,
+  f : (AuthNegotiate) -> Unit raise?,
+) -> AuthNegotiate raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthNegotiate with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AuthNegotiate with fn from_gobject(h) {
   AuthNegotiate(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AuthNegotiate with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AuthNegotiate with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AuthNegotiate_get_type())
 }
 
 ///|
-pub extend AuthNegotiate with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AuthNegotiate with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AuthNegotiate` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AuthNegotiate::cast(obj : S) -> AuthNegotiate? {
+pub fn[S : @LinuxRuntime.IsGObject] AuthNegotiate::cast(
+  obj : S,
+) -> AuthNegotiate? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AuthNegotiate with equal(self, other) {
+pub impl Eq for AuthNegotiate with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6136,7 +7419,7 @@ pub impl Eq for AuthNegotiate with equal(self, other) {
 pub extend AuthNegotiate with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AuthNegotiate with hash_combine(self, hasher) {
+pub impl Hash for AuthNegotiate with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6144,7 +7427,7 @@ pub impl Hash for AuthNegotiate with hash_combine(self, hasher) {
 pub extend AuthNegotiate with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AuthNegotiate with output(self, logger) {
+pub impl Show for AuthNegotiate with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6152,7 +7435,7 @@ pub impl Show for AuthNegotiate with output(self, logger) {
 pub extend AuthNegotiate with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AuthNegotiate with to_repr(self) {
+pub impl @debug.Debug for AuthNegotiate with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6160,7 +7443,7 @@ pub impl @debug.Debug for AuthNegotiate with to_repr(self) {
 pub extend AuthNegotiate with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAuthNegotiate for AuthNegotiate with as_soup_auth_negotiate(self) {
+pub impl IsAuthNegotiate for AuthNegotiate with fn as_soup_auth_negotiate(self) {
   self
 }
 
@@ -6168,15 +7451,31 @@ pub impl IsAuthNegotiate for AuthNegotiate with as_soup_auth_negotiate(self) {
 pub extend AuthNegotiate with IsAuthNegotiate::{as_soup_auth_negotiate}
 
 ///|
-pub impl IsAuth for AuthNegotiate with as_soup_auth(self) {
+pub impl IsAuth for AuthNegotiate with fn as_soup_auth(self) {
   Auth::from_gobject(self.0)
 }
 
 ///|
-pub extend AuthNegotiate with IsAuth::{as_soup_auth, authenticate, can_authenticate, cancel, authority, get_authorization, info, get_protection_space, realm, scheme_name, is_authenticated, is_cancelled, is_for_proxy, is_ready, update}
+pub extend AuthNegotiate with IsAuth::{
+  as_soup_auth,
+  authenticate,
+  can_authenticate,
+  cancel,
+  authority,
+  get_authorization,
+  info,
+  get_protection_space,
+  realm,
+  scheme_name,
+  is_authenticated,
+  is_cancelled,
+  is_for_proxy,
+  is_ready,
+  update,
+}
 
 ///|
-pub impl @GObject.IsObject for AuthNegotiate with as_gobject_object(self) {
+pub impl @GObject.IsObject for AuthNegotiate with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -6185,12 +7484,44 @@ pub impl @GObject.IsObject for AuthNegotiate with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AuthNegotiate::connect_notify(self : AuthNegotiate, f : (AuthNegotiate, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AuthNegotiate::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AuthNegotiate::connect_notify(
+  self : AuthNegotiate,
+  f : (AuthNegotiate, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AuthNegotiate::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AuthNegotiate with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend AuthNegotiate with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// File-based cache for HTTP resources.
@@ -6204,40 +7535,42 @@ extern "C" fn c_Cache_get_type() -> UInt64 = "mbt_soup_cache_get_type"
 ///|
 /// Methods of `Cache`, available on it and every subtype; `as_soup_cache` upcasts.
 pub(open) trait IsCache: @GObject.IsObject {
-  as_soup_cache(Self) -> Cache
+  fn as_soup_cache(Self) -> Cache
   /// Will remove all entries in the @cache plus all the cache files.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Cache.clear.html>
-  clear(Self) -> Unit = _
+  fn clear(Self) -> Unit = _
   /// Synchronously writes the cache index out to disk.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Cache.dump.html>
-  dump(Self) -> Unit = _
+  fn dump(Self) -> Unit = _
   /// Forces all pending writes in the @cache to be
   /// committed to disk.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Cache.flush.html>
-  flush(Self) -> Unit = _
+  fn flush(Self) -> Unit = _
   /// Gets the maximum size of the cache.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Cache.get_max_size.html>
-  max_size(Self) -> UInt = _
+  fn max_size(Self) -> UInt32 = _
   /// Loads the contents of @cache's index into memory.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Cache.load.html>
-  load(Self) -> Unit = _
+  fn load(Self) -> Unit = _
   /// Sets the maximum size of the cache.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Cache.set_max_size.html>
-  set_max_size(Self, UInt) -> Unit = _
+  fn set_max_size(Self, UInt32) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cache_clear_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_cache_clear"
+extern "C" fn c_soup_cache_clear_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_cache_clear"
 
 ///|
-impl IsCache with clear(self) {
+impl IsCache with fn clear(self) {
   let self_h = self.as_soup_cache().0
   c_soup_cache_clear_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6245,10 +7578,12 @@ impl IsCache with clear(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cache_dump_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_cache_dump"
+extern "C" fn c_soup_cache_dump_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_cache_dump"
 
 ///|
-impl IsCache with dump(self) {
+impl IsCache with fn dump(self) {
   let self_h = self.as_soup_cache().0
   c_soup_cache_dump_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6256,10 +7591,12 @@ impl IsCache with dump(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cache_flush_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_cache_flush"
+extern "C" fn c_soup_cache_flush_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_cache_flush"
 
 ///|
-impl IsCache with flush(self) {
+impl IsCache with fn flush(self) {
   let self_h = self.as_soup_cache().0
   c_soup_cache_flush_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6267,10 +7604,12 @@ impl IsCache with flush(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cache_get_max_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_cache_get_max_size"
+extern "C" fn c_soup_cache_get_max_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_cache_get_max_size"
 
 ///|
-impl IsCache with max_size(self) {
+impl IsCache with fn max_size(self) {
   let self_h = self.as_soup_cache().0
   let raw = c_soup_cache_get_max_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6279,10 +7618,12 @@ impl IsCache with max_size(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cache_load_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_cache_load"
+extern "C" fn c_soup_cache_load_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_cache_load"
 
 ///|
-impl IsCache with load(self) {
+impl IsCache with fn load(self) {
   let self_h = self.as_soup_cache().0
   c_soup_cache_load_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6290,10 +7631,13 @@ impl IsCache with load(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cache_set_max_size_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_soup_cache_set_max_size"
+extern "C" fn c_soup_cache_set_max_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_soup_cache_set_max_size"
 
 ///|
-impl IsCache with set_max_size(self, max_size : UInt) {
+impl IsCache with fn set_max_size(self, max_size : UInt32) {
   let self_h = self.as_soup_cache().0
   c_soup_cache_set_max_size_method_(self_h, max_size)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6301,7 +7645,10 @@ impl IsCache with set_max_size(self, max_size : UInt) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_cache_new_constructor_Cache(p_0 : String, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_cache_new"
+extern "C" fn c_soup_cache_new_constructor_Cache(
+  p_0 : String,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_cache_new"
 
 ///|
 /// Creates a new #SoupCache.
@@ -6318,12 +7665,19 @@ pub fn Cache::new(cache_dir : String?, cache_type : CacheType) -> Cache {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Cache with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Cache with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Cache with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Cache with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -6333,12 +7687,12 @@ pub fn Cache::tap(self : Cache, f : (Cache) -> Unit raise?) -> Cache raise? {
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Cache with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Cache with fn from_gobject(h) {
   Cache(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Cache with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Cache with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Cache_get_type())
 }
 
@@ -6352,7 +7706,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Cache::cast(obj : S) -> Cache? {
 }
 
 ///|
-pub impl Eq for Cache with equal(self, other) {
+pub impl Eq for Cache with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6360,7 +7714,7 @@ pub impl Eq for Cache with equal(self, other) {
 pub extend Cache with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Cache with hash_combine(self, hasher) {
+pub impl Hash for Cache with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6368,7 +7722,7 @@ pub impl Hash for Cache with hash_combine(self, hasher) {
 pub extend Cache with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Cache with output(self, logger) {
+pub impl Show for Cache with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6376,7 +7730,7 @@ pub impl Show for Cache with output(self, logger) {
 pub extend Cache with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Cache with to_repr(self) {
+pub impl @debug.Debug for Cache with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6384,15 +7738,23 @@ pub impl @debug.Debug for Cache with to_repr(self) {
 pub extend Cache with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsCache for Cache with as_soup_cache(self) {
+pub impl IsCache for Cache with fn as_soup_cache(self) {
   self
 }
 
 ///|
-pub extend Cache with IsCache::{as_soup_cache, clear, dump, flush, max_size, load, set_max_size}
+pub extend Cache with IsCache::{
+  as_soup_cache,
+  clear,
+  dump,
+  flush,
+  max_size,
+  load,
+  set_max_size,
+}
 
 ///|
-pub impl @GObject.IsObject for Cache with as_gobject_object(self) {
+pub impl @GObject.IsObject for Cache with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -6401,15 +7763,44 @@ pub impl @GObject.IsObject for Cache with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Cache::connect_notify(self : Cache, f : (Cache, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Cache::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Cache::connect_notify(
+  self : Cache,
+  f : (Cache, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Cache::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Cache with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Cache with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for Cache with as_soup_session_feature(self) {
+pub impl IsSessionFeature for Cache with fn as_soup_session_feature(self) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -6428,45 +7819,60 @@ extern "C" fn c_ContentDecoder_get_type() -> UInt64 = "mbt_soup_content_decoder_
 ///|
 /// Methods of `ContentDecoder`, available on it and every subtype; `as_soup_content_decoder` upcasts.
 pub(open) trait IsContentDecoder: @GObject.IsObject {
-  as_soup_content_decoder(Self) -> ContentDecoder
+  fn as_soup_content_decoder(Self) -> ContentDecoder
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for ContentDecoder with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for ContentDecoder with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend ContentDecoder with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend ContentDecoder with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn ContentDecoder::tap(self : ContentDecoder, f : (ContentDecoder) -> Unit raise?) -> ContentDecoder raise? {
+pub fn ContentDecoder::tap(
+  self : ContentDecoder,
+  f : (ContentDecoder) -> Unit raise?,
+) -> ContentDecoder raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ContentDecoder with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for ContentDecoder with fn from_gobject(h) {
   ContentDecoder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ContentDecoder with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for ContentDecoder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ContentDecoder_get_type())
 }
 
 ///|
-pub extend ContentDecoder with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend ContentDecoder with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `ContentDecoder` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] ContentDecoder::cast(obj : S) -> ContentDecoder? {
+pub fn[S : @LinuxRuntime.IsGObject] ContentDecoder::cast(
+  obj : S,
+) -> ContentDecoder? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for ContentDecoder with equal(self, other) {
+pub impl Eq for ContentDecoder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6474,7 +7880,7 @@ pub impl Eq for ContentDecoder with equal(self, other) {
 pub extend ContentDecoder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ContentDecoder with hash_combine(self, hasher) {
+pub impl Hash for ContentDecoder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6482,7 +7888,7 @@ pub impl Hash for ContentDecoder with hash_combine(self, hasher) {
 pub extend ContentDecoder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ContentDecoder with output(self, logger) {
+pub impl Show for ContentDecoder with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6490,7 +7896,7 @@ pub impl Show for ContentDecoder with output(self, logger) {
 pub extend ContentDecoder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ContentDecoder with to_repr(self) {
+pub impl @debug.Debug for ContentDecoder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6498,7 +7904,9 @@ pub impl @debug.Debug for ContentDecoder with to_repr(self) {
 pub extend ContentDecoder with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsContentDecoder for ContentDecoder with as_soup_content_decoder(self) {
+pub impl IsContentDecoder for ContentDecoder with fn as_soup_content_decoder(
+  self,
+) {
   self
 }
 
@@ -6506,7 +7914,7 @@ pub impl IsContentDecoder for ContentDecoder with as_soup_content_decoder(self) 
 pub extend ContentDecoder with IsContentDecoder::{as_soup_content_decoder}
 
 ///|
-pub impl @GObject.IsObject for ContentDecoder with as_gobject_object(self) {
+pub impl @GObject.IsObject for ContentDecoder with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -6515,15 +7923,49 @@ pub impl @GObject.IsObject for ContentDecoder with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn ContentDecoder::connect_notify(self : ContentDecoder, f : (ContentDecoder, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(ContentDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn ContentDecoder::connect_notify(
+  self : ContentDecoder,
+  f : (ContentDecoder, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        ContentDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend ContentDecoder with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend ContentDecoder with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for ContentDecoder with as_soup_session_feature(self) {
+pub impl IsSessionFeature for ContentDecoder with fn as_soup_session_feature(
+  self,
+) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -6542,22 +7984,30 @@ extern "C" fn c_ContentSniffer_get_type() -> UInt64 = "mbt_soup_content_sniffer_
 ///|
 /// Methods of `ContentSniffer`, available on it and every subtype; `as_soup_content_sniffer` upcasts.
 pub(open) trait IsContentSniffer: @GObject.IsObject {
-  as_soup_content_sniffer(Self) -> ContentSniffer
+  fn as_soup_content_sniffer(Self) -> ContentSniffer
   /// Sniffs @buffer to determine its Content-Type.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ContentSniffer.sniff.html>
-  sniff(Self, &IsMessage, Bytes) -> (String, @GLib.HashTable) = _
+  fn sniff(Self, &IsMessage, Bytes) -> (String, @GLib.HashTable) = _
 }
 
 ///|
-extern "C" fn c_wrap_box_GLib_HashTable_soup_content_sniffer_sniff_method__0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_hash_table"
+extern "C" fn c_wrap_box_GLib_HashTable_soup_content_sniffer_sniff_method__0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_hash_table"
 
 ///|
 #borrow(self_h, p_0, p_1, out_ptrs)
-extern "C" fn c_soup_content_sniffer_sniff_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> String = "mbt_soup_content_sniffer_sniff"
+extern "C" fn c_soup_content_sniffer_sniff_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> String = "mbt_soup_content_sniffer_sniff"
 
 ///|
-impl IsContentSniffer with sniff(self, msg : &IsMessage, buffer : Bytes) {
+impl IsContentSniffer with fn sniff(self, msg : &IsMessage, buffer : Bytes) {
   let self_h = self.as_soup_content_sniffer().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(buffer)
@@ -6566,7 +8016,17 @@ impl IsContentSniffer with sniff(self, msg : &IsMessage, buffer : Bytes) {
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
-  (raw, @LinuxRuntime.adopt_boxed(c_wrap_box_GLib_HashTable_soup_content_sniffer_sniff_method__0(out_ptrs[0], 1)).map(@GLib.HashTable::from_boxed).unwrap())
+  (
+    raw,
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_GLib_HashTable_soup_content_sniffer_sniff_method__0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(@GLib.HashTable::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
@@ -6585,41 +8045,56 @@ pub fn ContentSniffer::new() -> ContentSniffer {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for ContentSniffer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for ContentSniffer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend ContentSniffer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend ContentSniffer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn ContentSniffer::tap(self : ContentSniffer, f : (ContentSniffer) -> Unit raise?) -> ContentSniffer raise? {
+pub fn ContentSniffer::tap(
+  self : ContentSniffer,
+  f : (ContentSniffer) -> Unit raise?,
+) -> ContentSniffer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ContentSniffer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for ContentSniffer with fn from_gobject(h) {
   ContentSniffer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ContentSniffer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for ContentSniffer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ContentSniffer_get_type())
 }
 
 ///|
-pub extend ContentSniffer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend ContentSniffer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `ContentSniffer` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] ContentSniffer::cast(obj : S) -> ContentSniffer? {
+pub fn[S : @LinuxRuntime.IsGObject] ContentSniffer::cast(
+  obj : S,
+) -> ContentSniffer? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for ContentSniffer with equal(self, other) {
+pub impl Eq for ContentSniffer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6627,7 +8102,7 @@ pub impl Eq for ContentSniffer with equal(self, other) {
 pub extend ContentSniffer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ContentSniffer with hash_combine(self, hasher) {
+pub impl Hash for ContentSniffer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6635,7 +8110,7 @@ pub impl Hash for ContentSniffer with hash_combine(self, hasher) {
 pub extend ContentSniffer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ContentSniffer with output(self, logger) {
+pub impl Show for ContentSniffer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6643,7 +8118,7 @@ pub impl Show for ContentSniffer with output(self, logger) {
 pub extend ContentSniffer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ContentSniffer with to_repr(self) {
+pub impl @debug.Debug for ContentSniffer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6651,15 +8126,20 @@ pub impl @debug.Debug for ContentSniffer with to_repr(self) {
 pub extend ContentSniffer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsContentSniffer for ContentSniffer with as_soup_content_sniffer(self) {
+pub impl IsContentSniffer for ContentSniffer with fn as_soup_content_sniffer(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ContentSniffer with IsContentSniffer::{as_soup_content_sniffer, sniff}
+pub extend ContentSniffer with IsContentSniffer::{
+  as_soup_content_sniffer,
+  sniff,
+}
 
 ///|
-pub impl @GObject.IsObject for ContentSniffer with as_gobject_object(self) {
+pub impl @GObject.IsObject for ContentSniffer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -6668,15 +8148,49 @@ pub impl @GObject.IsObject for ContentSniffer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn ContentSniffer::connect_notify(self : ContentSniffer, f : (ContentSniffer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(ContentSniffer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn ContentSniffer::connect_notify(
+  self : ContentSniffer,
+  f : (ContentSniffer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        ContentSniffer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend ContentSniffer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend ContentSniffer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for ContentSniffer with as_soup_session_feature(self) {
+pub impl IsSessionFeature for ContentSniffer with fn as_soup_session_feature(
+  self,
+) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -6695,62 +8209,65 @@ extern "C" fn c_CookieJar_get_type() -> UInt64 = "mbt_soup_cookie_jar_get_type"
 ///|
 /// Methods of `CookieJar`, available on it and every subtype; `as_soup_cookie_jar` upcasts.
 pub(open) trait IsCookieJar: @GObject.IsObject {
-  as_soup_cookie_jar(Self) -> CookieJar
+  fn as_soup_cookie_jar(Self) -> CookieJar
   /// Adds @cookie to @jar.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.add_cookie.html>
-  add_cookie(Self, Cookie) -> Unit = _
+  fn add_cookie(Self, Cookie) -> Unit = _
   /// Adds @cookie to @jar.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.add_cookie_full.html>
-  add_cookie_full(Self, Cookie, uri? : @GLib.Uri, first_party? : @GLib.Uri) -> Unit = _
+  fn add_cookie_full(Self, Cookie, uri? : @GLib.Uri, first_party? : @GLib.Uri) -> Unit = _
   /// Adds @cookie to @jar.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.add_cookie_with_first_party.html>
-  add_cookie_with_first_party(Self, @GLib.Uri, Cookie) -> Unit = _
+  fn add_cookie_with_first_party(Self, @GLib.Uri, Cookie) -> Unit = _
   /// Deletes @cookie from @jar.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.delete_cookie.html>
-  delete_cookie(Self, Cookie) -> Unit = _
+  fn delete_cookie(Self, Cookie) -> Unit = _
   /// Gets @jar's [enum@CookieJarAcceptPolicy].
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.get_accept_policy.html>
-  accept_policy(Self) -> CookieJarAcceptPolicy = _
+  fn accept_policy(Self) -> CookieJarAcceptPolicy = _
   /// Retrieves (in Cookie-header form) the list of cookies that would
   /// be sent with a request to @uri.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.get_cookies.html>
-  get_cookies(Self, @GLib.Uri, Bool) -> String? = _
+  fn get_cookies(Self, @GLib.Uri, Bool) -> String? = _
   /// Gets whether @jar stores cookies persistenly.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.is_persistent.html>
-  is_persistent(Self) -> Bool = _
+  fn is_persistent(Self) -> Bool = _
   /// Sets @policy as the cookie acceptance policy for @jar.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.set_accept_policy.html>
-  set_accept_policy(Self, CookieJarAcceptPolicy) -> Unit = _
+  fn set_accept_policy(Self, CookieJarAcceptPolicy) -> Unit = _
   /// Adds @cookie to @jar, exactly as though it had appeared in a
   /// Set-Cookie header returned from a request to @uri.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.set_cookie.html>
-  set_cookie(Self, @GLib.Uri, String) -> Unit = _
+  fn set_cookie(Self, @GLib.Uri, String) -> Unit = _
   /// Adds @cookie to @jar, exactly as though it had appeared in a
   /// Set-Cookie header returned from a request to @uri.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.CookieJar.set_cookie_with_first_party.html>
-  set_cookie_with_first_party(Self, @GLib.Uri, @GLib.Uri, String) -> Unit = _
+  fn set_cookie_with_first_party(Self, @GLib.Uri, @GLib.Uri, String) -> Unit = _
   /// Emitted when @jar changes.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.CookieJar.changed.html>
-  connect_changed(Self, (CookieJar, Cookie, Cookie) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_changed(Self, (CookieJar, Cookie, Cookie) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_jar_add_cookie_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_cookie_jar_add_cookie"
+extern "C" fn c_soup_cookie_jar_add_cookie_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_cookie_jar_add_cookie"
 
 ///|
-impl IsCookieJar with add_cookie(self, cookie : Cookie) {
+impl IsCookieJar with fn add_cookie(self, cookie : Cookie) {
   let self_h = self.as_soup_cookie_jar().0
   let arg_0 = cookie.as_boxed()
   c_soup_cookie_jar_add_cookie_method_(self_h, arg_0)
@@ -6760,14 +8277,26 @@ impl IsCookieJar with add_cookie(self, cookie : Cookie) {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_soup_cookie_jar_add_cookie_full_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_cookie_jar_add_cookie_full"
+extern "C" fn c_soup_cookie_jar_add_cookie_full_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_cookie_jar_add_cookie_full"
 
 ///|
-impl IsCookieJar with add_cookie_full(self, cookie : Cookie, uri? : @GLib.Uri, first_party? : @GLib.Uri) {
+impl IsCookieJar with fn add_cookie_full(
+  self,
+  cookie : Cookie,
+  uri? : @GLib.Uri,
+  first_party? : @GLib.Uri,
+) {
   let self_h = self.as_soup_cookie_jar().0
   let arg_0 = cookie.as_boxed()
   let arg_1 = @LinuxRuntime.boxed_or_none(uri.map(fn(x) { x.as_boxed() }))
-  let arg_2 = @LinuxRuntime.boxed_or_none(first_party.map(fn(x) { x.as_boxed() }))
+  let arg_2 = @LinuxRuntime.boxed_or_none(
+    first_party.map(fn(x) { x.as_boxed() }),
+  )
   c_soup_cookie_jar_add_cookie_full_method_(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -6777,10 +8306,18 @@ impl IsCookieJar with add_cookie_full(self, cookie : Cookie, uri? : @GLib.Uri, f
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_cookie_jar_add_cookie_with_first_party_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_cookie_jar_add_cookie_with_first_party"
+extern "C" fn c_soup_cookie_jar_add_cookie_with_first_party_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_cookie_jar_add_cookie_with_first_party"
 
 ///|
-impl IsCookieJar with add_cookie_with_first_party(self, first_party : @GLib.Uri, cookie : Cookie) {
+impl IsCookieJar with fn add_cookie_with_first_party(
+  self,
+  first_party : @GLib.Uri,
+  cookie : Cookie,
+) {
   let self_h = self.as_soup_cookie_jar().0
   let arg_0 = first_party.as_boxed()
   let arg_1 = cookie.as_boxed()
@@ -6792,10 +8329,13 @@ impl IsCookieJar with add_cookie_with_first_party(self, first_party : @GLib.Uri,
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_jar_delete_cookie_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_cookie_jar_delete_cookie"
+extern "C" fn c_soup_cookie_jar_delete_cookie_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_cookie_jar_delete_cookie"
 
 ///|
-impl IsCookieJar with delete_cookie(self, cookie : Cookie) {
+impl IsCookieJar with fn delete_cookie(self, cookie : Cookie) {
   let self_h = self.as_soup_cookie_jar().0
   let arg_0 = cookie.as_boxed()
   c_soup_cookie_jar_delete_cookie_method_(self_h, arg_0)
@@ -6805,10 +8345,12 @@ impl IsCookieJar with delete_cookie(self, cookie : Cookie) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_jar_get_accept_policy_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_cookie_jar_get_accept_policy"
+extern "C" fn c_soup_cookie_jar_get_accept_policy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_cookie_jar_get_accept_policy"
 
 ///|
-impl IsCookieJar with accept_policy(self) {
+impl IsCookieJar with fn accept_policy(self) {
   let self_h = self.as_soup_cookie_jar().0
   let raw = c_soup_cookie_jar_get_accept_policy_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6817,10 +8359,14 @@ impl IsCookieJar with accept_policy(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_cookie_jar_get_cookies_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Bool) -> String = "mbt_soup_cookie_jar_get_cookies"
+extern "C" fn c_soup_cookie_jar_get_cookies_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Bool,
+) -> String = "mbt_soup_cookie_jar_get_cookies"
 
 ///|
-impl IsCookieJar with get_cookies(self, uri : @GLib.Uri, for_http : Bool) {
+impl IsCookieJar with fn get_cookies(self, uri : @GLib.Uri, for_http : Bool) {
   let self_h = self.as_soup_cookie_jar().0
   let arg_0 = uri.as_boxed()
   let raw = c_soup_cookie_jar_get_cookies_method_(self_h, arg_0, for_http)
@@ -6831,10 +8377,12 @@ impl IsCookieJar with get_cookies(self, uri : @GLib.Uri, for_http : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_jar_is_persistent_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_cookie_jar_is_persistent"
+extern "C" fn c_soup_cookie_jar_is_persistent_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_cookie_jar_is_persistent"
 
 ///|
-impl IsCookieJar with is_persistent(self) {
+impl IsCookieJar with fn is_persistent(self) {
   let self_h = self.as_soup_cookie_jar().0
   let raw = c_soup_cookie_jar_is_persistent_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6843,10 +8391,13 @@ impl IsCookieJar with is_persistent(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_cookie_jar_set_accept_policy_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_soup_cookie_jar_set_accept_policy"
+extern "C" fn c_soup_cookie_jar_set_accept_policy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_soup_cookie_jar_set_accept_policy"
 
 ///|
-impl IsCookieJar with set_accept_policy(self, policy : CookieJarAcceptPolicy) {
+impl IsCookieJar with fn set_accept_policy(self, policy : CookieJarAcceptPolicy) {
   let self_h = self.as_soup_cookie_jar().0
   c_soup_cookie_jar_set_accept_policy_method_(self_h, policy.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6854,10 +8405,14 @@ impl IsCookieJar with set_accept_policy(self, policy : CookieJarAcceptPolicy) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_cookie_jar_set_cookie_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> Unit = "mbt_soup_cookie_jar_set_cookie"
+extern "C" fn c_soup_cookie_jar_set_cookie_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> Unit = "mbt_soup_cookie_jar_set_cookie"
 
 ///|
-impl IsCookieJar with set_cookie(self, uri : @GLib.Uri, cookie : String) {
+impl IsCookieJar with fn set_cookie(self, uri : @GLib.Uri, cookie : String) {
   let self_h = self.as_soup_cookie_jar().0
   let arg_0 = uri.as_boxed()
   let arg_1 = cookie
@@ -6869,15 +8424,27 @@ impl IsCookieJar with set_cookie(self, uri : @GLib.Uri, cookie : String) {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_soup_cookie_jar_set_cookie_with_first_party_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : String) -> Unit = "mbt_soup_cookie_jar_set_cookie_with_first_party"
+extern "C" fn c_soup_cookie_jar_set_cookie_with_first_party_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : String,
+) -> Unit = "mbt_soup_cookie_jar_set_cookie_with_first_party"
 
 ///|
-impl IsCookieJar with set_cookie_with_first_party(self, uri : @GLib.Uri, first_party : @GLib.Uri, cookie : String) {
+impl IsCookieJar with fn set_cookie_with_first_party(
+  self,
+  uri : @GLib.Uri,
+  first_party : @GLib.Uri,
+  cookie : String,
+) {
   let self_h = self.as_soup_cookie_jar().0
   let arg_0 = uri.as_boxed()
   let arg_1 = first_party.as_boxed()
   let arg_2 = cookie
-  c_soup_cookie_jar_set_cookie_with_first_party_method_(self_h, arg_0, arg_1, arg_2)
+  c_soup_cookie_jar_set_cookie_with_first_party_method_(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -6889,20 +8456,53 @@ impl IsCookieJar with set_cookie_with_first_party(self, uri : @GLib.Uri, first_p
 extern "C" fn c_connect_sig_void_box_soup_cookie_box_soup_cookie(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit,
+  invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.BoxedHandle,
+        @LinuxRuntime.BoxedHandle,
+      ) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+  ) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_soup_connect_void_box_soup_cookie_box_soup_cookie"
 
 ///|
-impl IsCookieJar with connect_changed(self, f, after?) {
+impl IsCookieJar with fn connect_changed(self, f, after?) {
   let sig = "changed"
   let h = self.as_soup_cookie_jar().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_box_soup_cookie_box_soup_cookie(h, sig, fn(g, x_self, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap(), @LinuxRuntime.adopt_boxed(x_1).unwrap()) }, fn(w_self, w_0, w_1) { f(CookieJar::from_gobject(w_self), Cookie::from_boxed(w_0), Cookie::from_boxed(w_1)) }, aft)
+  let raw_id = c_connect_sig_void_box_soup_cookie_box_soup_cookie(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+      )
+    },
+    fn(w_self, w_0, w_1) {
+      f(
+        CookieJar::from_gobject(w_self),
+        Cookie::from_boxed(w_0),
+        Cookie::from_boxed(w_1),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -6923,32 +8523,45 @@ pub fn CookieJar::new() -> CookieJar {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for CookieJar with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for CookieJar with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend CookieJar with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend CookieJar with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn CookieJar::tap(self : CookieJar, f : (CookieJar) -> Unit raise?) -> CookieJar raise? {
+pub fn CookieJar::tap(
+  self : CookieJar,
+  f : (CookieJar) -> Unit raise?,
+) -> CookieJar raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CookieJar with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for CookieJar with fn from_gobject(h) {
   CookieJar(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CookieJar with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for CookieJar with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_CookieJar_get_type())
 }
 
 ///|
-pub extend CookieJar with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend CookieJar with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `CookieJar` or a subtype (implements it, for interfaces).
@@ -6957,7 +8570,7 @@ pub fn[S : @LinuxRuntime.IsGObject] CookieJar::cast(obj : S) -> CookieJar? {
 }
 
 ///|
-pub impl Eq for CookieJar with equal(self, other) {
+pub impl Eq for CookieJar with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6965,7 +8578,7 @@ pub impl Eq for CookieJar with equal(self, other) {
 pub extend CookieJar with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CookieJar with hash_combine(self, hasher) {
+pub impl Hash for CookieJar with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6973,7 +8586,7 @@ pub impl Hash for CookieJar with hash_combine(self, hasher) {
 pub extend CookieJar with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CookieJar with output(self, logger) {
+pub impl Show for CookieJar with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6981,7 +8594,7 @@ pub impl Show for CookieJar with output(self, logger) {
 pub extend CookieJar with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CookieJar with to_repr(self) {
+pub impl @debug.Debug for CookieJar with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6989,15 +8602,28 @@ pub impl @debug.Debug for CookieJar with to_repr(self) {
 pub extend CookieJar with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsCookieJar for CookieJar with as_soup_cookie_jar(self) {
+pub impl IsCookieJar for CookieJar with fn as_soup_cookie_jar(self) {
   self
 }
 
 ///|
-pub extend CookieJar with IsCookieJar::{as_soup_cookie_jar, add_cookie, add_cookie_full, add_cookie_with_first_party, delete_cookie, accept_policy, get_cookies, is_persistent, set_accept_policy, set_cookie, set_cookie_with_first_party, connect_changed}
+pub extend CookieJar with IsCookieJar::{
+  as_soup_cookie_jar,
+  add_cookie,
+  add_cookie_full,
+  add_cookie_with_first_party,
+  delete_cookie,
+  accept_policy,
+  get_cookies,
+  is_persistent,
+  set_accept_policy,
+  set_cookie,
+  set_cookie_with_first_party,
+  connect_changed,
+}
 
 ///|
-pub impl @GObject.IsObject for CookieJar with as_gobject_object(self) {
+pub impl @GObject.IsObject for CookieJar with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7006,15 +8632,44 @@ pub impl @GObject.IsObject for CookieJar with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn CookieJar::connect_notify(self : CookieJar, f : (CookieJar, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(CookieJar::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn CookieJar::connect_notify(
+  self : CookieJar,
+  f : (CookieJar, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(CookieJar::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend CookieJar with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend CookieJar with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for CookieJar with as_soup_session_feature(self) {
+pub impl IsSessionFeature for CookieJar with fn as_soup_session_feature(self) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -7033,12 +8688,15 @@ extern "C" fn c_CookieJarDB_get_type() -> UInt64 = "mbt_soup_cookie_jar_db_get_t
 ///|
 /// Methods of `CookieJarDB`, available on it and every subtype; `as_soup_cookie_jar_db` upcasts.
 pub(open) trait IsCookieJarDB: IsCookieJar {
-  as_soup_cookie_jar_db(Self) -> CookieJarDB
+  fn as_soup_cookie_jar_db(Self) -> CookieJarDB
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_cookie_jar_db_new_constructor_CookieJarDB(p_0 : String, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_jar_db_new"
+extern "C" fn c_soup_cookie_jar_db_new_constructor_CookieJarDB(
+  p_0 : String,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_jar_db_new"
 
 ///|
 /// Creates a #SoupCookieJarDB.
@@ -7055,32 +8713,45 @@ pub fn CookieJarDB::new(filename : String, read_only : Bool) -> CookieJarDB {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for CookieJarDB with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for CookieJarDB with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend CookieJarDB with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend CookieJarDB with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn CookieJarDB::tap(self : CookieJarDB, f : (CookieJarDB) -> Unit raise?) -> CookieJarDB raise? {
+pub fn CookieJarDB::tap(
+  self : CookieJarDB,
+  f : (CookieJarDB) -> Unit raise?,
+) -> CookieJarDB raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CookieJarDB with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for CookieJarDB with fn from_gobject(h) {
   CookieJarDB(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CookieJarDB with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for CookieJarDB with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_CookieJarDB_get_type())
 }
 
 ///|
-pub extend CookieJarDB with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend CookieJarDB with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `CookieJarDB` or a subtype (implements it, for interfaces).
@@ -7089,7 +8760,7 @@ pub fn[S : @LinuxRuntime.IsGObject] CookieJarDB::cast(obj : S) -> CookieJarDB? {
 }
 
 ///|
-pub impl Eq for CookieJarDB with equal(self, other) {
+pub impl Eq for CookieJarDB with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7097,7 +8768,7 @@ pub impl Eq for CookieJarDB with equal(self, other) {
 pub extend CookieJarDB with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CookieJarDB with hash_combine(self, hasher) {
+pub impl Hash for CookieJarDB with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7105,7 +8776,7 @@ pub impl Hash for CookieJarDB with hash_combine(self, hasher) {
 pub extend CookieJarDB with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CookieJarDB with output(self, logger) {
+pub impl Show for CookieJarDB with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7113,7 +8784,7 @@ pub impl Show for CookieJarDB with output(self, logger) {
 pub extend CookieJarDB with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CookieJarDB with to_repr(self) {
+pub impl @debug.Debug for CookieJarDB with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7121,7 +8792,7 @@ pub impl @debug.Debug for CookieJarDB with to_repr(self) {
 pub extend CookieJarDB with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsCookieJarDB for CookieJarDB with as_soup_cookie_jar_db(self) {
+pub impl IsCookieJarDB for CookieJarDB with fn as_soup_cookie_jar_db(self) {
   self
 }
 
@@ -7129,7 +8800,7 @@ pub impl IsCookieJarDB for CookieJarDB with as_soup_cookie_jar_db(self) {
 pub extend CookieJarDB with IsCookieJarDB::{as_soup_cookie_jar_db}
 
 ///|
-pub impl IsCookieJar for CookieJarDB with as_soup_cookie_jar(self) {
+pub impl IsCookieJar for CookieJarDB with fn as_soup_cookie_jar(self) {
   CookieJar::from_gobject(self.0)
 }
 
@@ -7137,15 +8808,41 @@ pub impl IsCookieJar for CookieJarDB with as_soup_cookie_jar(self) {
 /// Emitted when @jar changes.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/signal.CookieJar.changed.html>
-pub fn CookieJarDB::connect_changed(self : CookieJarDB, f : (CookieJarDB, Cookie, Cookie) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  IsCookieJar::connect_changed(self, fn(s, a_0, a_1) { f(CookieJarDB::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn CookieJarDB::connect_changed(
+  self : CookieJarDB,
+  f : (CookieJarDB, Cookie, Cookie) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  IsCookieJar::connect_changed(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        CookieJarDB::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend CookieJarDB with IsCookieJar::{as_soup_cookie_jar, add_cookie, add_cookie_full, add_cookie_with_first_party, delete_cookie, accept_policy, get_cookies, is_persistent, set_accept_policy, set_cookie, set_cookie_with_first_party}
+pub extend CookieJarDB with IsCookieJar::{
+  as_soup_cookie_jar,
+  add_cookie,
+  add_cookie_full,
+  add_cookie_with_first_party,
+  delete_cookie,
+  accept_policy,
+  get_cookies,
+  is_persistent,
+  set_accept_policy,
+  set_cookie,
+  set_cookie_with_first_party,
+}
 
 ///|
-pub impl @GObject.IsObject for CookieJarDB with as_gobject_object(self) {
+pub impl @GObject.IsObject for CookieJarDB with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7154,15 +8851,44 @@ pub impl @GObject.IsObject for CookieJarDB with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn CookieJarDB::connect_notify(self : CookieJarDB, f : (CookieJarDB, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(CookieJarDB::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn CookieJarDB::connect_notify(
+  self : CookieJarDB,
+  f : (CookieJarDB, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(CookieJarDB::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend CookieJarDB with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend CookieJarDB with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for CookieJarDB with as_soup_session_feature(self) {
+pub impl IsSessionFeature for CookieJarDB with fn as_soup_session_feature(self) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -7181,12 +8907,15 @@ extern "C" fn c_CookieJarText_get_type() -> UInt64 = "mbt_soup_cookie_jar_text_g
 ///|
 /// Methods of `CookieJarText`, available on it and every subtype; `as_soup_cookie_jar_text` upcasts.
 pub(open) trait IsCookieJarText: IsCookieJar {
-  as_soup_cookie_jar_text(Self) -> CookieJarText
+  fn as_soup_cookie_jar_text(Self) -> CookieJarText
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_cookie_jar_text_new_constructor_CookieJarText(p_0 : String, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_jar_text_new"
+extern "C" fn c_soup_cookie_jar_text_new_constructor_CookieJarText(
+  p_0 : String,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_cookie_jar_text_new"
 
 ///|
 /// Creates a #SoupCookieJarText.
@@ -7194,7 +8923,9 @@ extern "C" fn c_soup_cookie_jar_text_new_constructor_CookieJarText(p_0 : String,
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.CookieJarText.new.html>
 pub fn CookieJarText::new(filename : String, read_only : Bool) -> CookieJarText {
   let arg_0 = filename
-  let raw = c_soup_cookie_jar_text_new_constructor_CookieJarText(arg_0, read_only)
+  let raw = c_soup_cookie_jar_text_new_constructor_CookieJarText(
+    arg_0, read_only,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => CookieJarText::from_gobject(h)
@@ -7203,41 +8934,56 @@ pub fn CookieJarText::new(filename : String, read_only : Bool) -> CookieJarText 
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for CookieJarText with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for CookieJarText with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend CookieJarText with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend CookieJarText with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn CookieJarText::tap(self : CookieJarText, f : (CookieJarText) -> Unit raise?) -> CookieJarText raise? {
+pub fn CookieJarText::tap(
+  self : CookieJarText,
+  f : (CookieJarText) -> Unit raise?,
+) -> CookieJarText raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CookieJarText with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for CookieJarText with fn from_gobject(h) {
   CookieJarText(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CookieJarText with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for CookieJarText with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_CookieJarText_get_type())
 }
 
 ///|
-pub extend CookieJarText with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend CookieJarText with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `CookieJarText` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] CookieJarText::cast(obj : S) -> CookieJarText? {
+pub fn[S : @LinuxRuntime.IsGObject] CookieJarText::cast(
+  obj : S,
+) -> CookieJarText? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for CookieJarText with equal(self, other) {
+pub impl Eq for CookieJarText with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7245,7 +8991,7 @@ pub impl Eq for CookieJarText with equal(self, other) {
 pub extend CookieJarText with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CookieJarText with hash_combine(self, hasher) {
+pub impl Hash for CookieJarText with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7253,7 +8999,7 @@ pub impl Hash for CookieJarText with hash_combine(self, hasher) {
 pub extend CookieJarText with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CookieJarText with output(self, logger) {
+pub impl Show for CookieJarText with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7261,7 +9007,7 @@ pub impl Show for CookieJarText with output(self, logger) {
 pub extend CookieJarText with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CookieJarText with to_repr(self) {
+pub impl @debug.Debug for CookieJarText with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7269,7 +9015,7 @@ pub impl @debug.Debug for CookieJarText with to_repr(self) {
 pub extend CookieJarText with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsCookieJarText for CookieJarText with as_soup_cookie_jar_text(self) {
+pub impl IsCookieJarText for CookieJarText with fn as_soup_cookie_jar_text(self) {
   self
 }
 
@@ -7277,7 +9023,7 @@ pub impl IsCookieJarText for CookieJarText with as_soup_cookie_jar_text(self) {
 pub extend CookieJarText with IsCookieJarText::{as_soup_cookie_jar_text}
 
 ///|
-pub impl IsCookieJar for CookieJarText with as_soup_cookie_jar(self) {
+pub impl IsCookieJar for CookieJarText with fn as_soup_cookie_jar(self) {
   CookieJar::from_gobject(self.0)
 }
 
@@ -7285,15 +9031,41 @@ pub impl IsCookieJar for CookieJarText with as_soup_cookie_jar(self) {
 /// Emitted when @jar changes.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/signal.CookieJar.changed.html>
-pub fn CookieJarText::connect_changed(self : CookieJarText, f : (CookieJarText, Cookie, Cookie) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  IsCookieJar::connect_changed(self, fn(s, a_0, a_1) { f(CookieJarText::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn CookieJarText::connect_changed(
+  self : CookieJarText,
+  f : (CookieJarText, Cookie, Cookie) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  IsCookieJar::connect_changed(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        CookieJarText::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend CookieJarText with IsCookieJar::{as_soup_cookie_jar, add_cookie, add_cookie_full, add_cookie_with_first_party, delete_cookie, accept_policy, get_cookies, is_persistent, set_accept_policy, set_cookie, set_cookie_with_first_party}
+pub extend CookieJarText with IsCookieJar::{
+  as_soup_cookie_jar,
+  add_cookie,
+  add_cookie_full,
+  add_cookie_with_first_party,
+  delete_cookie,
+  accept_policy,
+  get_cookies,
+  is_persistent,
+  set_accept_policy,
+  set_cookie,
+  set_cookie_with_first_party,
+}
 
 ///|
-pub impl @GObject.IsObject for CookieJarText with as_gobject_object(self) {
+pub impl @GObject.IsObject for CookieJarText with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7302,15 +9074,49 @@ pub impl @GObject.IsObject for CookieJarText with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn CookieJarText::connect_notify(self : CookieJarText, f : (CookieJarText, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(CookieJarText::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn CookieJarText::connect_notify(
+  self : CookieJarText,
+  f : (CookieJarText, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        CookieJarText::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend CookieJarText with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend CookieJarText with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for CookieJarText with as_soup_session_feature(self) {
+pub impl IsSessionFeature for CookieJarText with fn as_soup_session_feature(
+  self,
+) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -7329,39 +9135,46 @@ extern "C" fn c_HSTSEnforcer_get_type() -> UInt64 = "mbt_soup_hsts_enforcer_get_
 ///|
 /// Methods of `HSTSEnforcer`, available on it and every subtype; `as_soup_hsts_enforcer` upcasts.
 pub(open) trait IsHSTSEnforcer: @GObject.IsObject {
-  as_soup_hsts_enforcer(Self) -> HSTSEnforcer
+  fn as_soup_hsts_enforcer(Self) -> HSTSEnforcer
   /// Gets a list of domains for which there are policies in @enforcer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.HSTSEnforcer.get_domains.html>
-  get_domains(Self, Bool) -> Array[String] = _
+  fn get_domains(Self, Bool) -> Array[String] = _
   /// Gets whether @hsts_enforcer has a currently valid policy for @domain.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.HSTSEnforcer.has_valid_policy.html>
-  has_valid_policy(Self, String) -> Bool = _
+  fn has_valid_policy(Self, String) -> Bool = _
   /// Gets whether @hsts_enforcer stores policies persistenly.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.HSTSEnforcer.is_persistent.html>
-  is_persistent(Self) -> Bool = _
+  fn is_persistent(Self) -> Bool = _
   /// Sets @policy to @hsts_enforcer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.HSTSEnforcer.set_policy.html>
-  set_policy(Self, HSTSPolicy) -> Unit = _
+  fn set_policy(Self, HSTSPolicy) -> Unit = _
   /// Sets a session policy for @domain.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.HSTSEnforcer.set_session_policy.html>
-  set_session_policy(Self, String, Bool) -> Unit = _
+  fn set_session_policy(Self, String, Bool) -> Unit = _
   /// Emitted when @hsts_enforcer changes.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.HSTSEnforcer.changed.html>
-  connect_changed(Self, (HSTSEnforcer, HSTSPolicy, HSTSPolicy) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_changed(
+    Self,
+    (HSTSEnforcer, HSTSPolicy, HSTSPolicy) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_enforcer_get_domains_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> FixedArray[String] = "mbt_soup_hsts_enforcer_get_domains"
+extern "C" fn c_soup_hsts_enforcer_get_domains_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> FixedArray[String] = "mbt_soup_hsts_enforcer_get_domains"
 
 ///|
-impl IsHSTSEnforcer with get_domains(self, session_policies : Bool) {
+impl IsHSTSEnforcer with fn get_domains(self, session_policies : Bool) {
   let self_h = self.as_soup_hsts_enforcer().0
   let raw = c_soup_hsts_enforcer_get_domains_method_(self_h, session_policies)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7370,10 +9183,13 @@ impl IsHSTSEnforcer with get_domains(self, session_policies : Bool) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_hsts_enforcer_has_valid_policy_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_soup_hsts_enforcer_has_valid_policy"
+extern "C" fn c_soup_hsts_enforcer_has_valid_policy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_soup_hsts_enforcer_has_valid_policy"
 
 ///|
-impl IsHSTSEnforcer with has_valid_policy(self, domain : String) {
+impl IsHSTSEnforcer with fn has_valid_policy(self, domain : String) {
   let self_h = self.as_soup_hsts_enforcer().0
   let arg_0 = domain
   let raw = c_soup_hsts_enforcer_has_valid_policy_method_(self_h, arg_0)
@@ -7384,10 +9200,12 @@ impl IsHSTSEnforcer with has_valid_policy(self, domain : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_hsts_enforcer_is_persistent_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_hsts_enforcer_is_persistent"
+extern "C" fn c_soup_hsts_enforcer_is_persistent_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_hsts_enforcer_is_persistent"
 
 ///|
-impl IsHSTSEnforcer with is_persistent(self) {
+impl IsHSTSEnforcer with fn is_persistent(self) {
   let self_h = self.as_soup_hsts_enforcer().0
   let raw = c_soup_hsts_enforcer_is_persistent_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7396,10 +9214,13 @@ impl IsHSTSEnforcer with is_persistent(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_hsts_enforcer_set_policy_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_hsts_enforcer_set_policy"
+extern "C" fn c_soup_hsts_enforcer_set_policy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_hsts_enforcer_set_policy"
 
 ///|
-impl IsHSTSEnforcer with set_policy(self, policy : HSTSPolicy) {
+impl IsHSTSEnforcer with fn set_policy(self, policy : HSTSPolicy) {
   let self_h = self.as_soup_hsts_enforcer().0
   let arg_0 = policy.as_boxed()
   c_soup_hsts_enforcer_set_policy_method_(self_h, arg_0)
@@ -7409,13 +9230,23 @@ impl IsHSTSEnforcer with set_policy(self, policy : HSTSPolicy) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_hsts_enforcer_set_session_policy_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Bool) -> Unit = "mbt_soup_hsts_enforcer_set_session_policy"
+extern "C" fn c_soup_hsts_enforcer_set_session_policy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Bool,
+) -> Unit = "mbt_soup_hsts_enforcer_set_session_policy"
 
 ///|
-impl IsHSTSEnforcer with set_session_policy(self, domain : String, include_subdomains : Bool) {
+impl IsHSTSEnforcer with fn set_session_policy(
+  self,
+  domain : String,
+  include_subdomains : Bool,
+) {
   let self_h = self.as_soup_hsts_enforcer().0
   let arg_0 = domain
-  c_soup_hsts_enforcer_set_session_policy_method_(self_h, arg_0, include_subdomains)
+  c_soup_hsts_enforcer_set_session_policy_method_(
+    self_h, arg_0, include_subdomains,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
@@ -7425,20 +9256,53 @@ impl IsHSTSEnforcer with set_session_policy(self, domain : String, include_subdo
 extern "C" fn c_connect_sig_void_box_soup_hsts_policy_box_soup_hsts_policy(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit,
+  invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.BoxedHandle,
+        @LinuxRuntime.BoxedHandle,
+      ) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+  ) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_soup_connect_void_box_soup_hsts_policy_box_soup_hsts_policy"
 
 ///|
-impl IsHSTSEnforcer with connect_changed(self, f, after?) {
+impl IsHSTSEnforcer with fn connect_changed(self, f, after?) {
   let sig = "changed"
   let h = self.as_soup_hsts_enforcer().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_box_soup_hsts_policy_box_soup_hsts_policy(h, sig, fn(g, x_self, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap(), @LinuxRuntime.adopt_boxed(x_1).unwrap()) }, fn(w_self, w_0, w_1) { f(HSTSEnforcer::from_gobject(w_self), HSTSPolicy::from_boxed(w_0), HSTSPolicy::from_boxed(w_1)) }, aft)
+  let raw_id = c_connect_sig_void_box_soup_hsts_policy_box_soup_hsts_policy(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+      )
+    },
+    fn(w_self, w_0, w_1) {
+      f(
+        HSTSEnforcer::from_gobject(w_self),
+        HSTSPolicy::from_boxed(w_0),
+        HSTSPolicy::from_boxed(w_1),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -7459,41 +9323,56 @@ pub fn HSTSEnforcer::new() -> HSTSEnforcer {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for HSTSEnforcer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for HSTSEnforcer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend HSTSEnforcer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend HSTSEnforcer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn HSTSEnforcer::tap(self : HSTSEnforcer, f : (HSTSEnforcer) -> Unit raise?) -> HSTSEnforcer raise? {
+pub fn HSTSEnforcer::tap(
+  self : HSTSEnforcer,
+  f : (HSTSEnforcer) -> Unit raise?,
+) -> HSTSEnforcer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for HSTSEnforcer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for HSTSEnforcer with fn from_gobject(h) {
   HSTSEnforcer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for HSTSEnforcer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for HSTSEnforcer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_HSTSEnforcer_get_type())
 }
 
 ///|
-pub extend HSTSEnforcer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend HSTSEnforcer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `HSTSEnforcer` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] HSTSEnforcer::cast(obj : S) -> HSTSEnforcer? {
+pub fn[S : @LinuxRuntime.IsGObject] HSTSEnforcer::cast(
+  obj : S,
+) -> HSTSEnforcer? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for HSTSEnforcer with equal(self, other) {
+pub impl Eq for HSTSEnforcer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7501,7 +9380,7 @@ pub impl Eq for HSTSEnforcer with equal(self, other) {
 pub extend HSTSEnforcer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HSTSEnforcer with hash_combine(self, hasher) {
+pub impl Hash for HSTSEnforcer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7509,7 +9388,7 @@ pub impl Hash for HSTSEnforcer with hash_combine(self, hasher) {
 pub extend HSTSEnforcer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HSTSEnforcer with output(self, logger) {
+pub impl Show for HSTSEnforcer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7517,7 +9396,7 @@ pub impl Show for HSTSEnforcer with output(self, logger) {
 pub extend HSTSEnforcer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HSTSEnforcer with to_repr(self) {
+pub impl @debug.Debug for HSTSEnforcer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7525,15 +9404,23 @@ pub impl @debug.Debug for HSTSEnforcer with to_repr(self) {
 pub extend HSTSEnforcer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsHSTSEnforcer for HSTSEnforcer with as_soup_hsts_enforcer(self) {
+pub impl IsHSTSEnforcer for HSTSEnforcer with fn as_soup_hsts_enforcer(self) {
   self
 }
 
 ///|
-pub extend HSTSEnforcer with IsHSTSEnforcer::{as_soup_hsts_enforcer, get_domains, has_valid_policy, is_persistent, set_policy, set_session_policy, connect_changed}
+pub extend HSTSEnforcer with IsHSTSEnforcer::{
+  as_soup_hsts_enforcer,
+  get_domains,
+  has_valid_policy,
+  is_persistent,
+  set_policy,
+  set_session_policy,
+  connect_changed,
+}
 
 ///|
-pub impl @GObject.IsObject for HSTSEnforcer with as_gobject_object(self) {
+pub impl @GObject.IsObject for HSTSEnforcer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7542,15 +9429,44 @@ pub impl @GObject.IsObject for HSTSEnforcer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn HSTSEnforcer::connect_notify(self : HSTSEnforcer, f : (HSTSEnforcer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(HSTSEnforcer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn HSTSEnforcer::connect_notify(
+  self : HSTSEnforcer,
+  f : (HSTSEnforcer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(HSTSEnforcer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend HSTSEnforcer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend HSTSEnforcer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for HSTSEnforcer with as_soup_session_feature(self) {
+pub impl IsSessionFeature for HSTSEnforcer with fn as_soup_session_feature(self) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -7569,12 +9485,14 @@ extern "C" fn c_HSTSEnforcerDB_get_type() -> UInt64 = "mbt_soup_hsts_enforcer_db
 ///|
 /// Methods of `HSTSEnforcerDB`, available on it and every subtype; `as_soup_hsts_enforcer_db` upcasts.
 pub(open) trait IsHSTSEnforcerDB: IsHSTSEnforcer {
-  as_soup_hsts_enforcer_db(Self) -> HSTSEnforcerDB
+  fn as_soup_hsts_enforcer_db(Self) -> HSTSEnforcerDB
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_hsts_enforcer_db_new_constructor_HSTSEnforcerDB(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_enforcer_db_new"
+extern "C" fn c_soup_hsts_enforcer_db_new_constructor_HSTSEnforcerDB(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_hsts_enforcer_db_new"
 
 ///|
 /// Creates a #SoupHSTSEnforcerDB.
@@ -7591,41 +9509,56 @@ pub fn HSTSEnforcerDB::new(filename : String) -> HSTSEnforcerDB {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for HSTSEnforcerDB with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for HSTSEnforcerDB with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend HSTSEnforcerDB with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend HSTSEnforcerDB with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn HSTSEnforcerDB::tap(self : HSTSEnforcerDB, f : (HSTSEnforcerDB) -> Unit raise?) -> HSTSEnforcerDB raise? {
+pub fn HSTSEnforcerDB::tap(
+  self : HSTSEnforcerDB,
+  f : (HSTSEnforcerDB) -> Unit raise?,
+) -> HSTSEnforcerDB raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for HSTSEnforcerDB with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for HSTSEnforcerDB with fn from_gobject(h) {
   HSTSEnforcerDB(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for HSTSEnforcerDB with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for HSTSEnforcerDB with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_HSTSEnforcerDB_get_type())
 }
 
 ///|
-pub extend HSTSEnforcerDB with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend HSTSEnforcerDB with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `HSTSEnforcerDB` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] HSTSEnforcerDB::cast(obj : S) -> HSTSEnforcerDB? {
+pub fn[S : @LinuxRuntime.IsGObject] HSTSEnforcerDB::cast(
+  obj : S,
+) -> HSTSEnforcerDB? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for HSTSEnforcerDB with equal(self, other) {
+pub impl Eq for HSTSEnforcerDB with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7633,7 +9566,7 @@ pub impl Eq for HSTSEnforcerDB with equal(self, other) {
 pub extend HSTSEnforcerDB with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HSTSEnforcerDB with hash_combine(self, hasher) {
+pub impl Hash for HSTSEnforcerDB with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7641,7 +9574,7 @@ pub impl Hash for HSTSEnforcerDB with hash_combine(self, hasher) {
 pub extend HSTSEnforcerDB with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HSTSEnforcerDB with output(self, logger) {
+pub impl Show for HSTSEnforcerDB with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7649,7 +9582,7 @@ pub impl Show for HSTSEnforcerDB with output(self, logger) {
 pub extend HSTSEnforcerDB with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HSTSEnforcerDB with to_repr(self) {
+pub impl @debug.Debug for HSTSEnforcerDB with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7657,7 +9590,9 @@ pub impl @debug.Debug for HSTSEnforcerDB with to_repr(self) {
 pub extend HSTSEnforcerDB with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsHSTSEnforcerDB for HSTSEnforcerDB with as_soup_hsts_enforcer_db(self) {
+pub impl IsHSTSEnforcerDB for HSTSEnforcerDB with fn as_soup_hsts_enforcer_db(
+  self,
+) {
   self
 }
 
@@ -7665,7 +9600,7 @@ pub impl IsHSTSEnforcerDB for HSTSEnforcerDB with as_soup_hsts_enforcer_db(self)
 pub extend HSTSEnforcerDB with IsHSTSEnforcerDB::{as_soup_hsts_enforcer_db}
 
 ///|
-pub impl IsHSTSEnforcer for HSTSEnforcerDB with as_soup_hsts_enforcer(self) {
+pub impl IsHSTSEnforcer for HSTSEnforcerDB with fn as_soup_hsts_enforcer(self) {
   HSTSEnforcer::from_gobject(self.0)
 }
 
@@ -7673,15 +9608,36 @@ pub impl IsHSTSEnforcer for HSTSEnforcerDB with as_soup_hsts_enforcer(self) {
 /// Emitted when @hsts_enforcer changes.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/signal.HSTSEnforcer.changed.html>
-pub fn HSTSEnforcerDB::connect_changed(self : HSTSEnforcerDB, f : (HSTSEnforcerDB, HSTSPolicy, HSTSPolicy) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  IsHSTSEnforcer::connect_changed(self, fn(s, a_0, a_1) { f(HSTSEnforcerDB::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn HSTSEnforcerDB::connect_changed(
+  self : HSTSEnforcerDB,
+  f : (HSTSEnforcerDB, HSTSPolicy, HSTSPolicy) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  IsHSTSEnforcer::connect_changed(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        HSTSEnforcerDB::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend HSTSEnforcerDB with IsHSTSEnforcer::{as_soup_hsts_enforcer, get_domains, has_valid_policy, is_persistent, set_policy, set_session_policy}
+pub extend HSTSEnforcerDB with IsHSTSEnforcer::{
+  as_soup_hsts_enforcer,
+  get_domains,
+  has_valid_policy,
+  is_persistent,
+  set_policy,
+  set_session_policy,
+}
 
 ///|
-pub impl @GObject.IsObject for HSTSEnforcerDB with as_gobject_object(self) {
+pub impl @GObject.IsObject for HSTSEnforcerDB with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7690,15 +9646,49 @@ pub impl @GObject.IsObject for HSTSEnforcerDB with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn HSTSEnforcerDB::connect_notify(self : HSTSEnforcerDB, f : (HSTSEnforcerDB, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(HSTSEnforcerDB::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn HSTSEnforcerDB::connect_notify(
+  self : HSTSEnforcerDB,
+  f : (HSTSEnforcerDB, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        HSTSEnforcerDB::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend HSTSEnforcerDB with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend HSTSEnforcerDB with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for HSTSEnforcerDB with as_soup_session_feature(self) {
+pub impl IsSessionFeature for HSTSEnforcerDB with fn as_soup_session_feature(
+  self,
+) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -7717,23 +9707,25 @@ extern "C" fn c_Logger_get_type() -> UInt64 = "mbt_soup_logger_get_type"
 ///|
 /// Methods of `Logger`, available on it and every subtype; `as_soup_logger` upcasts.
 pub(open) trait IsLogger: @GObject.IsObject {
-  as_soup_logger(Self) -> Logger
+  fn as_soup_logger(Self) -> Logger
   /// Get the maximum body size for @logger.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Logger.get_max_body_size.html>
-  max_body_size(Self) -> Int = _
+  fn max_body_size(Self) -> Int32 = _
   /// Sets the maximum body size for @logger (-1 means no limit).
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Logger.set_max_body_size.html>
-  set_max_body_size(Self, Int) -> Unit = _
+  fn set_max_body_size(Self, Int32) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_logger_get_max_body_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_logger_get_max_body_size"
+extern "C" fn c_soup_logger_get_max_body_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_logger_get_max_body_size"
 
 ///|
-impl IsLogger with max_body_size(self) {
+impl IsLogger with fn max_body_size(self) {
   let self_h = self.as_soup_logger().0
   let raw = c_soup_logger_get_max_body_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7742,17 +9734,22 @@ impl IsLogger with max_body_size(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_logger_set_max_body_size_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_soup_logger_set_max_body_size"
+extern "C" fn c_soup_logger_set_max_body_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_soup_logger_set_max_body_size"
 
 ///|
-impl IsLogger with set_max_body_size(self, max_body_size : Int) {
+impl IsLogger with fn set_max_body_size(self, max_body_size : Int32) {
   let self_h = self.as_soup_logger().0
   c_soup_logger_set_max_body_size_method_(self_h, max_body_size)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-extern "C" fn c_soup_logger_new_constructor_Logger(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_logger_new"
+extern "C" fn c_soup_logger_new_constructor_Logger(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_logger_new"
 
 ///|
 /// Creates a new #SoupLogger with the given debug level.
@@ -7767,12 +9764,19 @@ pub fn Logger::new(level : LoggerLogLevel) -> Logger {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Logger with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Logger with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Logger with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Logger with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -7782,12 +9786,12 @@ pub fn Logger::tap(self : Logger, f : (Logger) -> Unit raise?) -> Logger raise? 
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Logger with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Logger with fn from_gobject(h) {
   Logger(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Logger with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Logger with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Logger_get_type())
 }
 
@@ -7801,7 +9805,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Logger::cast(obj : S) -> Logger? {
 }
 
 ///|
-pub impl Eq for Logger with equal(self, other) {
+pub impl Eq for Logger with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7809,7 +9813,7 @@ pub impl Eq for Logger with equal(self, other) {
 pub extend Logger with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Logger with hash_combine(self, hasher) {
+pub impl Hash for Logger with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7817,7 +9821,7 @@ pub impl Hash for Logger with hash_combine(self, hasher) {
 pub extend Logger with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Logger with output(self, logger) {
+pub impl Show for Logger with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7825,7 +9829,7 @@ pub impl Show for Logger with output(self, logger) {
 pub extend Logger with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Logger with to_repr(self) {
+pub impl @debug.Debug for Logger with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7833,15 +9837,19 @@ pub impl @debug.Debug for Logger with to_repr(self) {
 pub extend Logger with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsLogger for Logger with as_soup_logger(self) {
+pub impl IsLogger for Logger with fn as_soup_logger(self) {
   self
 }
 
 ///|
-pub extend Logger with IsLogger::{as_soup_logger, max_body_size, set_max_body_size}
+pub extend Logger with IsLogger::{
+  as_soup_logger,
+  max_body_size,
+  set_max_body_size,
+}
 
 ///|
-pub impl @GObject.IsObject for Logger with as_gobject_object(self) {
+pub impl @GObject.IsObject for Logger with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7850,15 +9858,44 @@ pub impl @GObject.IsObject for Logger with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Logger::connect_notify(self : Logger, f : (Logger, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Logger::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Logger::connect_notify(
+  self : Logger,
+  f : (Logger, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Logger::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Logger with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Logger with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for Logger with as_soup_session_feature(self) {
+pub impl IsSessionFeature for Logger with fn as_soup_session_feature(self) {
   SessionFeature::from_gobject(self.0)
 }
 
@@ -7877,263 +9914,286 @@ extern "C" fn c_Message_get_type() -> UInt64 = "mbt_soup_message_get_type"
 ///|
 /// Methods of `Message`, available on it and every subtype; `as_soup_message` upcasts.
 pub(open) trait IsMessage: @GObject.IsObject {
-  as_soup_message(Self) -> Message
+  fn as_soup_message(Self) -> Message
   /// Adds @flags to the set of @msg's flags.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.add_flags.html>
-  add_flags(Self, MessageFlags) -> Unit = _
+  fn add_flags(Self, MessageFlags) -> Unit = _
   /// Disables the actions of [iface@SessionFeature]s with the
   /// given @feature_type (or a subclass of that type) on @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.disable_feature.html>
-  disable_feature(Self, @LinuxRuntime.GType) -> Unit = _
+  fn disable_feature(Self, @LinuxRuntime.GType) -> Unit = _
   /// Returns the unique idenfier for the last connection used.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_connection_id.html>
-  connection_id(Self) -> UInt64 = _
+  fn connection_id(Self) -> UInt64 = _
   /// Gets @msg's first-party [struct@GLib.Uri].
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_first_party.html>
-  first_party(Self) -> @GLib.Uri = _
+  fn first_party(Self) -> @GLib.Uri = _
   /// Gets the flags on @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_flags.html>
-  flags(Self) -> MessageFlags = _
+  fn flags(Self) -> MessageFlags = _
   /// Returns whether HTTP/1 version is currently demanded for the @msg send.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_force_http1.html>
-  force_http1(Self) -> Bool = _
+  fn force_http1(Self) -> Bool = _
   /// Gets the HTTP version of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_http_version.html>
-  http_version(Self) -> HTTPVersion = _
+  fn http_version(Self) -> HTTPVersion = _
   /// Gets whether @msg is intended to be used to send `OPTIONS *` to a server.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_is_options_ping.html>
-  is_options_ping(Self) -> Bool = _
+  fn is_options_ping(Self) -> Bool = _
   /// Returns if this message is set as a top level navigation.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_is_top_level_navigation.html>
-  is_top_level_navigation(Self) -> Bool = _
+  fn is_top_level_navigation(Self) -> Bool = _
   /// Returns the method of this message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_method.html>
-  get_method(Self) -> String = _
+  fn get_method(Self) -> String = _
   /// Get the [struct@MessageMetrics] of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_metrics.html>
-  metrics(Self) -> MessageMetrics? = _
+  fn metrics(Self) -> MessageMetrics? = _
   /// Retrieves the [enum@MessagePriority].
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_priority.html>
-  priority(Self) -> MessagePriority = _
+  fn priority(Self) -> MessagePriority = _
   /// Returns the reason phrase for the status of this message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_reason_phrase.html>
-  reason_phrase(Self) -> String? = _
+  fn reason_phrase(Self) -> String? = _
   /// Get the remote [class@Gio.SocketAddress] of the connection associated with
   /// the message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_remote_address.html>
-  remote_address(Self) -> @Gio.SocketAddress? = _
+  fn remote_address(Self) -> @Gio.SocketAddress? = _
   /// Returns the headers sent with the request.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_request_headers.html>
-  request_headers(Self) -> MessageHeaders = _
+  fn request_headers(Self) -> MessageHeaders = _
   /// Returns the headers recieved with the response.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_response_headers.html>
-  response_headers(Self) -> MessageHeaders = _
+  fn response_headers(Self) -> MessageHeaders = _
   /// Gets @msg's site for cookies #GUri.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_site_for_cookies.html>
-  site_for_cookies(Self) -> @GLib.Uri = _
+  fn site_for_cookies(Self) -> @GLib.Uri = _
   /// Returns the set status of this message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_status.html>
-  status(Self) -> Status = _
+  fn status(Self) -> Status = _
   /// Gets the name of the TLS ciphersuite negotiated for @msg's connection.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_tls_ciphersuite_name.html>
-  tls_ciphersuite_name(Self) -> String = _
+  fn tls_ciphersuite_name(Self) -> String = _
   /// Gets the peer's [class@Gio.TlsCertificate] associated with @msg's connection.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_tls_peer_certificate.html>
-  tls_peer_certificate(Self) -> @Gio.TlsCertificate? = _
+  fn tls_peer_certificate(Self) -> @Gio.TlsCertificate? = _
   /// Gets the errors associated with validating @msg's TLS peer certificate.
   /// Note that this is not set yet during the emission of
   /// [signal@Message::accept-certificate] signal.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_tls_peer_certificate_errors.html>
-  tls_peer_certificate_errors(Self) -> @Gio.TlsCertificateFlags = _
+  fn tls_peer_certificate_errors(Self) -> @Gio.TlsCertificateFlags = _
   /// Gets the TLS protocol version negotiated for @msg's connection.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_tls_protocol_version.html>
-  tls_protocol_version(Self) -> @Gio.TlsProtocolVersion = _
+  fn tls_protocol_version(Self) -> @Gio.TlsProtocolVersion = _
   /// Gets @msg's URI.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.get_uri.html>
-  uri(Self) -> @GLib.Uri = _
+  fn uri(Self) -> @GLib.Uri = _
   /// Get whether [iface@SessionFeature]s of the given @feature_type
   /// (or a subclass of that type) are disabled on @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.is_feature_disabled.html>
-  is_feature_disabled(Self, @LinuxRuntime.GType) -> Bool = _
+  fn is_feature_disabled(Self, @LinuxRuntime.GType) -> Bool = _
   /// Determines whether or not @msg's connection can be kept alive for
   /// further requests after processing @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.is_keepalive.html>
-  is_keepalive(Self) -> Bool = _
+  fn is_keepalive(Self) -> Bool = _
   /// Queries if @flags are present in the set of @msg's flags.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.query_flags.html>
-  query_flags(Self, MessageFlags) -> Bool = _
+  fn query_flags(Self, MessageFlags) -> Bool = _
   /// Removes @flags from the set of @msg's flags.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.remove_flags.html>
-  remove_flags(Self, MessageFlags) -> Unit = _
+  fn remove_flags(Self, MessageFlags) -> Unit = _
   /// Sets @first_party as the main document #GUri for @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_first_party.html>
-  set_first_party(Self, @GLib.Uri) -> Unit = _
+  fn set_first_party(Self, @GLib.Uri) -> Unit = _
   /// Sets the specified flags on @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_flags.html>
-  set_flags(Self, MessageFlags) -> Unit = _
+  fn set_flags(Self, MessageFlags) -> Unit = _
   /// Sets whether HTTP/1 version should be used when sending this message.
   /// Some connections can still override it, if needed.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_force_http1.html>
-  set_force_http1(Self, Bool) -> Unit = _
+  fn set_force_http1(Self, Bool) -> Unit = _
   /// Set whether @msg is intended to be used to send `OPTIONS *` to a server.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_is_options_ping.html>
-  set_is_options_ping(Self, Bool) -> Unit = _
+  fn set_is_options_ping(Self, Bool) -> Unit = _
   /// Sets whether the current request is a top-level navitation.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_is_top_level_navigation.html>
-  set_is_top_level_navigation(Self, Bool) -> Unit = _
+  fn set_is_top_level_navigation(Self, Bool) -> Unit = _
   /// Set @msg's HTTP method to @method.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_method.html>
-  set_method(Self, String) -> Unit = _
+  fn set_method(Self, String) -> Unit = _
   /// Sets the priority of a message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_priority.html>
-  set_priority(Self, MessagePriority) -> Unit = _
+  fn set_priority(Self, MessagePriority) -> Unit = _
   /// Set the request body of a #SoupMessage.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_request_body.html>
-  set_request_body(Self, String?, &@Gio.IsInputStream?, Int64) -> Unit = _
+  fn set_request_body(Self, String?, &@Gio.IsInputStream?, Int64) -> Unit = _
   /// Set the request body of a #SoupMessage from [struct@GLib.Bytes].
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_request_body_from_bytes.html>
-  set_request_body_from_bytes(Self, String?, bytes? : Bytes) -> Unit = _
+  fn set_request_body_from_bytes(Self, String?, bytes? : Bytes) -> Unit = _
   /// Sets @site_for_cookies as the policy URL for same-site cookies for @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_site_for_cookies.html>
-  set_site_for_cookies(Self, @GLib.Uri?) -> Unit = _
+  fn set_site_for_cookies(Self, @GLib.Uri?) -> Unit = _
   /// Sets the @certificate to be used by @msg's connection when a
   /// client certificate is requested during the TLS handshake.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_tls_client_certificate.html>
-  set_tls_client_certificate(Self, &@Gio.IsTlsCertificate?) -> Unit = _
+  fn set_tls_client_certificate(Self, &@Gio.IsTlsCertificate?) -> Unit = _
   /// Sets @msg's URI to @uri.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.set_uri.html>
-  set_uri(Self, @GLib.Uri) -> Unit = _
+  fn set_uri(Self, @GLib.Uri) -> Unit = _
   /// Completes a certificate password request.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Message.tls_client_certificate_password_request_complete.html>
-  tls_client_certificate_password_request_complete(Self) -> Unit = _
+  fn tls_client_certificate_password_request_complete(Self) -> Unit = _
   /// Emitted during the @msg's connection TLS handshake
   /// after an unacceptable TLS certificate has been received.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.accept-certificate.html>
-  connect_accept_certificate(Self, (Message, @Gio.TlsCertificate, @Gio.TlsCertificateFlags) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_accept_certificate(
+    Self,
+    (Message, @Gio.TlsCertificate, @Gio.TlsCertificateFlags) -> Bool,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when the message requires authentication.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.authenticate.html>
-  connect_authenticate(Self, (Message, Auth, Bool) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_authenticate(Self, (Message, Auth, Bool) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// This signal is emitted after [signal@Message::got-headers].
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.content-sniffed.html>
-  connect_content_sniffed(Self, (Message, String, @GLib.HashTable) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_content_sniffed(
+    Self,
+    (Message, String, @GLib.HashTable) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when all HTTP processing is finished for a message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.finished.html>
-  connect_finished(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_finished(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted after receiving the complete message response body.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.got-body.html>
-  connect_got_body(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_got_body(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted after reading a portion of the message
   /// body from the network.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.got-body-data.html>
-  connect_got_body_data(Self, (Message, UInt) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_got_body_data(Self, (Message, UInt32) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted after receiving the Status-Line and response headers.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.got-headers.html>
-  connect_got_headers(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_got_headers(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted after receiving a 1xx (Informational) response for
   /// a (client-side) message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.got-informational.html>
-  connect_got_informational(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_got_informational(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when [class@HSTSEnforcer] has upgraded the protocol
   /// for @msg to HTTPS as a result of matching its domain with
   /// a HSTS policy.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.hsts-enforced.html>
-  connect_hsts_enforced(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_hsts_enforced(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted to indicate that some network-related event
   /// related to @msg has occurred.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.network-event.html>
-  connect_network_event(Self, (Message, @Gio.SocketClientEvent, @Gio.IOStream) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_network_event(
+    Self,
+    (Message, @Gio.SocketClientEvent, @Gio.IOStream) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted during the @msg's connection TLS handshake when
   /// @tls_connection requests a certificate from the client.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.request-certificate.html>
-  connect_request_certificate(Self, (Message, @Gio.TlsClientConnection) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_request_certificate(
+    Self,
+    (Message, @Gio.TlsClientConnection) -> Bool,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted during the @msg's connection TLS handshake when
   /// @tls_connection requests a certificate password from the client.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.request-certificate-password.html>
-  connect_request_certificate_password(Self, (Message, @Gio.TlsPassword) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_request_certificate_password(
+    Self,
+    (Message, @Gio.TlsPassword) -> Bool,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when a request that was already sent once is now
   /// being sent again.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.restarted.html>
-  connect_restarted(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_restarted(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted just before a message is sent.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.starting.html>
-  connect_starting(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_starting(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted immediately after writing the complete body for a
   /// message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.wrote-body.html>
-  connect_wrote_body(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_wrote_body(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted immediately after writing a portion of the message
   /// body to the network.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.wrote-body-data.html>
-  connect_wrote_body_data(Self, (Message, UInt) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_wrote_body_data(Self, (Message, UInt32) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted immediately after writing the request headers for a
   /// message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Message.wrote-headers.html>
-  connect_wrote_headers(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_wrote_headers(Self, (Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_add_flags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_soup_message_add_flags"
+extern "C" fn c_soup_message_add_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_soup_message_add_flags"
 
 ///|
-impl IsMessage with add_flags(self, flags : MessageFlags) {
+impl IsMessage with fn add_flags(self, flags : MessageFlags) {
   let self_h = self.as_soup_message().0
   c_soup_message_add_flags_method_(self_h, flags.raw)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8141,10 +10201,13 @@ impl IsMessage with add_flags(self, flags : MessageFlags) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_disable_feature_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_soup_message_disable_feature"
+extern "C" fn c_soup_message_disable_feature_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_soup_message_disable_feature"
 
 ///|
-impl IsMessage with disable_feature(self, feature_type : @LinuxRuntime.GType) {
+impl IsMessage with fn disable_feature(self, feature_type : @LinuxRuntime.GType) {
   let self_h = self.as_soup_message().0
   c_soup_message_disable_feature_method_(self_h, feature_type.raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8152,10 +10215,12 @@ impl IsMessage with disable_feature(self, feature_type : @LinuxRuntime.GType) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_connection_id_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_soup_message_get_connection_id"
+extern "C" fn c_soup_message_get_connection_id_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_soup_message_get_connection_id"
 
 ///|
-impl IsMessage with connection_id(self) {
+impl IsMessage with fn connection_id(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_connection_id_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8164,10 +10229,12 @@ impl IsMessage with connection_id(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_first_party_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_first_party"
+extern "C" fn c_soup_message_get_first_party_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_first_party"
 
 ///|
-impl IsMessage with first_party(self) {
+impl IsMessage with fn first_party(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_first_party_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8179,10 +10246,12 @@ impl IsMessage with first_party(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_flags_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_message_get_flags"
+extern "C" fn c_soup_message_get_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_message_get_flags"
 
 ///|
-impl IsMessage with flags(self) {
+impl IsMessage with fn flags(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_flags_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8191,10 +10260,12 @@ impl IsMessage with flags(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_force_http1_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_message_get_force_http1"
+extern "C" fn c_soup_message_get_force_http1_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_message_get_force_http1"
 
 ///|
-impl IsMessage with force_http1(self) {
+impl IsMessage with fn force_http1(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_force_http1_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8203,10 +10274,12 @@ impl IsMessage with force_http1(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_http_version_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_message_get_http_version"
+extern "C" fn c_soup_message_get_http_version_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_message_get_http_version"
 
 ///|
-impl IsMessage with http_version(self) {
+impl IsMessage with fn http_version(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_http_version_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8215,10 +10288,12 @@ impl IsMessage with http_version(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_is_options_ping_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_message_get_is_options_ping"
+extern "C" fn c_soup_message_get_is_options_ping_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_message_get_is_options_ping"
 
 ///|
-impl IsMessage with is_options_ping(self) {
+impl IsMessage with fn is_options_ping(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_is_options_ping_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8227,10 +10302,12 @@ impl IsMessage with is_options_ping(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_is_top_level_navigation_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_message_get_is_top_level_navigation"
+extern "C" fn c_soup_message_get_is_top_level_navigation_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_message_get_is_top_level_navigation"
 
 ///|
-impl IsMessage with is_top_level_navigation(self) {
+impl IsMessage with fn is_top_level_navigation(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_is_top_level_navigation_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8239,10 +10316,12 @@ impl IsMessage with is_top_level_navigation(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_method_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_message_get_method"
+extern "C" fn c_soup_message_get_method_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_message_get_method"
 
 ///|
-impl IsMessage with get_method(self) {
+impl IsMessage with fn get_method(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_method_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8251,10 +10330,12 @@ impl IsMessage with get_method(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_metrics_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_metrics"
+extern "C" fn c_soup_message_get_metrics_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_metrics"
 
 ///|
-impl IsMessage with metrics(self) {
+impl IsMessage with fn metrics(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_metrics_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8263,10 +10344,12 @@ impl IsMessage with metrics(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_priority_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_message_get_priority"
+extern "C" fn c_soup_message_get_priority_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_message_get_priority"
 
 ///|
-impl IsMessage with priority(self) {
+impl IsMessage with fn priority(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_priority_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8275,10 +10358,12 @@ impl IsMessage with priority(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_reason_phrase_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_message_get_reason_phrase"
+extern "C" fn c_soup_message_get_reason_phrase_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_message_get_reason_phrase"
 
 ///|
-impl IsMessage with reason_phrase(self) {
+impl IsMessage with fn reason_phrase(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_reason_phrase_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8287,10 +10372,12 @@ impl IsMessage with reason_phrase(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_remote_address_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_remote_address"
+extern "C" fn c_soup_message_get_remote_address_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_remote_address"
 
 ///|
-impl IsMessage with remote_address(self) {
+impl IsMessage with fn remote_address(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_remote_address_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8299,10 +10386,12 @@ impl IsMessage with remote_address(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_request_headers_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_request_headers"
+extern "C" fn c_soup_message_get_request_headers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_request_headers"
 
 ///|
-impl IsMessage with request_headers(self) {
+impl IsMessage with fn request_headers(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_request_headers_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8314,10 +10403,12 @@ impl IsMessage with request_headers(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_response_headers_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_response_headers"
+extern "C" fn c_soup_message_get_response_headers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_response_headers"
 
 ///|
-impl IsMessage with response_headers(self) {
+impl IsMessage with fn response_headers(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_response_headers_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8329,10 +10420,12 @@ impl IsMessage with response_headers(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_site_for_cookies_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_site_for_cookies"
+extern "C" fn c_soup_message_get_site_for_cookies_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_site_for_cookies"
 
 ///|
-impl IsMessage with site_for_cookies(self) {
+impl IsMessage with fn site_for_cookies(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_site_for_cookies_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8344,10 +10437,12 @@ impl IsMessage with site_for_cookies(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_status_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_message_get_status"
+extern "C" fn c_soup_message_get_status_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_message_get_status"
 
 ///|
-impl IsMessage with status(self) {
+impl IsMessage with fn status(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_status_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8356,10 +10451,12 @@ impl IsMessage with status(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_tls_ciphersuite_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_message_get_tls_ciphersuite_name"
+extern "C" fn c_soup_message_get_tls_ciphersuite_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_message_get_tls_ciphersuite_name"
 
 ///|
-impl IsMessage with tls_ciphersuite_name(self) {
+impl IsMessage with fn tls_ciphersuite_name(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_tls_ciphersuite_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8368,10 +10465,12 @@ impl IsMessage with tls_ciphersuite_name(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_tls_peer_certificate_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_tls_peer_certificate"
+extern "C" fn c_soup_message_get_tls_peer_certificate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_tls_peer_certificate"
 
 ///|
-impl IsMessage with tls_peer_certificate(self) {
+impl IsMessage with fn tls_peer_certificate(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_tls_peer_certificate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8380,10 +10479,12 @@ impl IsMessage with tls_peer_certificate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_tls_peer_certificate_errors_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_message_get_tls_peer_certificate_errors"
+extern "C" fn c_soup_message_get_tls_peer_certificate_errors_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_message_get_tls_peer_certificate_errors"
 
 ///|
-impl IsMessage with tls_peer_certificate_errors(self) {
+impl IsMessage with fn tls_peer_certificate_errors(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_tls_peer_certificate_errors_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8392,10 +10493,12 @@ impl IsMessage with tls_peer_certificate_errors(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_tls_protocol_version_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_message_get_tls_protocol_version"
+extern "C" fn c_soup_message_get_tls_protocol_version_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_message_get_tls_protocol_version"
 
 ///|
-impl IsMessage with tls_protocol_version(self) {
+impl IsMessage with fn tls_protocol_version(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_tls_protocol_version_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8404,10 +10507,12 @@ impl IsMessage with tls_protocol_version(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_get_uri_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_uri"
+extern "C" fn c_soup_message_get_uri_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_get_uri"
 
 ///|
-impl IsMessage with uri(self) {
+impl IsMessage with fn uri(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_get_uri_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8419,22 +10524,33 @@ impl IsMessage with uri(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_is_feature_disabled_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Bool = "mbt_soup_message_is_feature_disabled"
+extern "C" fn c_soup_message_is_feature_disabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Bool = "mbt_soup_message_is_feature_disabled"
 
 ///|
-impl IsMessage with is_feature_disabled(self, feature_type : @LinuxRuntime.GType) {
+impl IsMessage with fn is_feature_disabled(
+  self,
+  feature_type : @LinuxRuntime.GType,
+) {
   let self_h = self.as_soup_message().0
-  let raw = c_soup_message_is_feature_disabled_method_(self_h, feature_type.raw())
+  let raw = c_soup_message_is_feature_disabled_method_(
+    self_h,
+    feature_type.raw(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_is_keepalive_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_message_is_keepalive"
+extern "C" fn c_soup_message_is_keepalive_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_message_is_keepalive"
 
 ///|
-impl IsMessage with is_keepalive(self) {
+impl IsMessage with fn is_keepalive(self) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_is_keepalive_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8443,10 +10559,13 @@ impl IsMessage with is_keepalive(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_query_flags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Bool = "mbt_soup_message_query_flags"
+extern "C" fn c_soup_message_query_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_soup_message_query_flags"
 
 ///|
-impl IsMessage with query_flags(self, flags : MessageFlags) {
+impl IsMessage with fn query_flags(self, flags : MessageFlags) {
   let self_h = self.as_soup_message().0
   let raw = c_soup_message_query_flags_method_(self_h, flags.raw)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8455,10 +10574,13 @@ impl IsMessage with query_flags(self, flags : MessageFlags) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_remove_flags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_soup_message_remove_flags"
+extern "C" fn c_soup_message_remove_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_soup_message_remove_flags"
 
 ///|
-impl IsMessage with remove_flags(self, flags : MessageFlags) {
+impl IsMessage with fn remove_flags(self, flags : MessageFlags) {
   let self_h = self.as_soup_message().0
   c_soup_message_remove_flags_method_(self_h, flags.raw)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8466,10 +10588,13 @@ impl IsMessage with remove_flags(self, flags : MessageFlags) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_set_first_party_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_set_first_party"
+extern "C" fn c_soup_message_set_first_party_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_set_first_party"
 
 ///|
-impl IsMessage with set_first_party(self, first_party : @GLib.Uri) {
+impl IsMessage with fn set_first_party(self, first_party : @GLib.Uri) {
   let self_h = self.as_soup_message().0
   let arg_0 = first_party.as_boxed()
   c_soup_message_set_first_party_method_(self_h, arg_0)
@@ -8479,10 +10604,13 @@ impl IsMessage with set_first_party(self, first_party : @GLib.Uri) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_set_flags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_soup_message_set_flags"
+extern "C" fn c_soup_message_set_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_soup_message_set_flags"
 
 ///|
-impl IsMessage with set_flags(self, flags : MessageFlags) {
+impl IsMessage with fn set_flags(self, flags : MessageFlags) {
   let self_h = self.as_soup_message().0
   c_soup_message_set_flags_method_(self_h, flags.raw)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8490,10 +10618,13 @@ impl IsMessage with set_flags(self, flags : MessageFlags) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_set_force_http1_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_soup_message_set_force_http1"
+extern "C" fn c_soup_message_set_force_http1_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_soup_message_set_force_http1"
 
 ///|
-impl IsMessage with set_force_http1(self, value : Bool) {
+impl IsMessage with fn set_force_http1(self, value : Bool) {
   let self_h = self.as_soup_message().0
   c_soup_message_set_force_http1_method_(self_h, value)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8501,10 +10632,13 @@ impl IsMessage with set_force_http1(self, value : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_set_is_options_ping_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_soup_message_set_is_options_ping"
+extern "C" fn c_soup_message_set_is_options_ping_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_soup_message_set_is_options_ping"
 
 ///|
-impl IsMessage with set_is_options_ping(self, is_options_ping : Bool) {
+impl IsMessage with fn set_is_options_ping(self, is_options_ping : Bool) {
   let self_h = self.as_soup_message().0
   c_soup_message_set_is_options_ping_method_(self_h, is_options_ping)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8512,21 +10646,32 @@ impl IsMessage with set_is_options_ping(self, is_options_ping : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_set_is_top_level_navigation_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_soup_message_set_is_top_level_navigation"
+extern "C" fn c_soup_message_set_is_top_level_navigation_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_soup_message_set_is_top_level_navigation"
 
 ///|
-impl IsMessage with set_is_top_level_navigation(self, is_top_level_navigation : Bool) {
+impl IsMessage with fn set_is_top_level_navigation(
+  self,
+  is_top_level_navigation : Bool,
+) {
   let self_h = self.as_soup_message().0
-  c_soup_message_set_is_top_level_navigation_method_(self_h, is_top_level_navigation)
+  c_soup_message_set_is_top_level_navigation_method_(
+    self_h, is_top_level_navigation,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_set_method_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_soup_message_set_method"
+extern "C" fn c_soup_message_set_method_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_message_set_method"
 
 ///|
-impl IsMessage with set_method(self, method_ : String) {
+impl IsMessage with fn set_method(self, method_ : String) {
   let self_h = self.as_soup_message().0
   let arg_0 = method_
   c_soup_message_set_method_method_(self_h, arg_0)
@@ -8536,10 +10681,13 @@ impl IsMessage with set_method(self, method_ : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_set_priority_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_soup_message_set_priority"
+extern "C" fn c_soup_message_set_priority_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_soup_message_set_priority"
 
 ///|
-impl IsMessage with set_priority(self, priority : MessagePriority) {
+impl IsMessage with fn set_priority(self, priority : MessagePriority) {
   let self_h = self.as_soup_message().0
   c_soup_message_set_priority_method_(self_h, priority.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8547,13 +10695,25 @@ impl IsMessage with set_priority(self, priority : MessagePriority) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_message_set_request_body_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : Int64) -> Unit = "mbt_soup_message_set_request_body"
+extern "C" fn c_soup_message_set_request_body_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : Int64,
+) -> Unit = "mbt_soup_message_set_request_body"
 
 ///|
-impl IsMessage with set_request_body(self, content_type : String?, stream : &@Gio.IsInputStream?, content_length : Int64) {
+impl IsMessage with fn set_request_body(
+  self,
+  content_type : String?,
+  stream : &@Gio.IsInputStream?,
+  content_length : Int64,
+) {
   let self_h = self.as_soup_message().0
   let arg_0 = @LinuxRuntime.string_or_null(content_type)
-  let arg_1 = @LinuxRuntime.gobject_or_none(stream.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    stream.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_soup_message_set_request_body_method_(self_h, arg_0, arg_1, content_length)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -8562,13 +10722,23 @@ impl IsMessage with set_request_body(self, content_type : String?, stream : &@Gi
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_message_set_request_body_from_bytes_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_set_request_body_from_bytes"
+extern "C" fn c_soup_message_set_request_body_from_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_set_request_body_from_bytes"
 
 ///|
-impl IsMessage with set_request_body_from_bytes(self, content_type : String?, bytes? : Bytes) {
+impl IsMessage with fn set_request_body_from_bytes(
+  self,
+  content_type : String?,
+  bytes? : Bytes,
+) {
   let self_h = self.as_soup_message().0
   let arg_0 = @LinuxRuntime.string_or_null(content_type)
-  let arg_1 = @LinuxRuntime.boxed_or_none(bytes.map(@LinuxRuntime.gbytes_from_bytes))
+  let arg_1 = @LinuxRuntime.boxed_or_none(
+    bytes.map(@LinuxRuntime.gbytes_from_bytes),
+  )
   c_soup_message_set_request_body_from_bytes_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -8577,12 +10747,17 @@ impl IsMessage with set_request_body_from_bytes(self, content_type : String?, by
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_set_site_for_cookies_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_set_site_for_cookies"
+extern "C" fn c_soup_message_set_site_for_cookies_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_set_site_for_cookies"
 
 ///|
-impl IsMessage with set_site_for_cookies(self, site_for_cookies : @GLib.Uri?) {
+impl IsMessage with fn set_site_for_cookies(self, site_for_cookies : @GLib.Uri?) {
   let self_h = self.as_soup_message().0
-  let arg_0 = @LinuxRuntime.boxed_or_none(site_for_cookies.map(fn(x) { x.as_boxed() }))
+  let arg_0 = @LinuxRuntime.boxed_or_none(
+    site_for_cookies.map(fn(x) { x.as_boxed() }),
+  )
   c_soup_message_set_site_for_cookies_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -8590,12 +10765,20 @@ impl IsMessage with set_site_for_cookies(self, site_for_cookies : @GLib.Uri?) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_set_tls_client_certificate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_message_set_tls_client_certificate"
+extern "C" fn c_soup_message_set_tls_client_certificate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_message_set_tls_client_certificate"
 
 ///|
-impl IsMessage with set_tls_client_certificate(self, certificate : &@Gio.IsTlsCertificate?) {
+impl IsMessage with fn set_tls_client_certificate(
+  self,
+  certificate : &@Gio.IsTlsCertificate?,
+) {
   let self_h = self.as_soup_message().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(certificate.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    certificate.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_soup_message_set_tls_client_certificate_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -8603,10 +10786,13 @@ impl IsMessage with set_tls_client_certificate(self, certificate : &@Gio.IsTlsCe
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_message_set_uri_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_message_set_uri"
+extern "C" fn c_soup_message_set_uri_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_message_set_uri"
 
 ///|
-impl IsMessage with set_uri(self, uri : @GLib.Uri) {
+impl IsMessage with fn set_uri(self, uri : @GLib.Uri) {
   let self_h = self.as_soup_message().0
   let arg_0 = uri.as_boxed()
   c_soup_message_set_uri_method_(self_h, arg_0)
@@ -8616,12 +10802,16 @@ impl IsMessage with set_uri(self, uri : @GLib.Uri) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_message_tls_client_certificate_password_request_complete_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_message_tls_client_certificate_password_request_complete"
+extern "C" fn c_soup_message_tls_client_certificate_password_request_complete_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_message_tls_client_certificate_password_request_complete"
 
 ///|
-impl IsMessage with tls_client_certificate_password_request_complete(self) {
+impl IsMessage with fn tls_client_certificate_password_request_complete(self) {
   let self_h = self.as_soup_message().0
-  c_soup_message_tls_client_certificate_password_request_complete_method_(self_h)
+  c_soup_message_tls_client_certificate_password_request_complete_method_(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
@@ -8630,20 +10820,49 @@ impl IsMessage with tls_client_certificate_password_request_complete(self) {
 extern "C" fn c_connect_sig_bool_obj_bits(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, UInt) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, UInt) -> Int],
-  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, UInt) -> Bool,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, UInt32) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      UInt32,
+    ) -> Int32,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, UInt32) -> Bool,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_bool_obj_u32"
 
 ///|
-impl IsMessage with connect_accept_certificate(self, f, after?) {
+impl IsMessage with fn connect_accept_certificate(self, f, after?) {
   let sig = "accept-certificate"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_bool_obj_bits(h, sig, fn(g, x_self, x_0, x_1) { if g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1) { 1 } else { 0 } }, fn(w_self, w_0, w_1) { f(Message::from_gobject(w_self), @Gio.TlsCertificate::from_gobject(w_0), @Gio.TlsCertificateFlags::from_raw(w_1)) }, aft)
+  let raw_id = c_connect_sig_bool_obj_bits(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          x_1,
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    fn(w_self, w_0, w_1) {
+      f(
+        Message::from_gobject(w_self),
+        @Gio.TlsCertificate::from_gobject(w_0),
+        @Gio.TlsCertificateFlags::from_raw(w_1),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -8653,20 +10872,45 @@ impl IsMessage with connect_accept_certificate(self, f, after?) {
 extern "C" fn c_connect_sig_bool_obj_bool(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, Bool) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, Bool) -> Int],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, Bool) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      Bool,
+    ) -> Int32,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, Bool) -> Bool,
   after : Bool,
 ) -> UInt64 = "mbt_soup_connect_bool_obj_bool"
 
 ///|
-impl IsMessage with connect_authenticate(self, f, after?) {
+impl IsMessage with fn connect_authenticate(self, f, after?) {
   let sig = "authenticate"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_bool_obj_bool(h, sig, fn(g, x_self, x_0, x_1) { if g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1) { 1 } else { 0 } }, fn(w_self, w_0, w_1) { f(Message::from_gobject(w_self), Auth::from_gobject(w_0), w_1) }, aft)
+  let raw_id = c_connect_sig_bool_obj_bool(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          x_1,
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    fn(w_self, w_0, w_1) {
+      f(Message::from_gobject(w_self), Auth::from_gobject(w_0), w_1)
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -8676,20 +10920,41 @@ impl IsMessage with connect_authenticate(self, f, after?) {
 extern "C" fn c_connect_sig_void_str_box_glib_hash_table(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, String, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      String,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_soup_connect_void_str_box_glib_hash_table"
 
 ///|
-impl IsMessage with connect_content_sniffed(self, f, after?) {
+impl IsMessage with fn connect_content_sniffed(self, f, after?) {
   let sig = "content-sniffed"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_str_box_glib_hash_table(h, sig, fn(g, x_self, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0, @LinuxRuntime.adopt_boxed(x_1).unwrap()) }, fn(w_self, w_0, w_1) { f(Message::from_gobject(w_self), w_0, @GLib.HashTable::from_boxed(w_1)) }, aft)
+  let raw_id = c_connect_sig_void_str_box_glib_hash_table(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        x_0,
+        @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+      )
+    },
+    fn(w_self, w_0, w_1) {
+      f(Message::from_gobject(w_self), w_0, @GLib.HashTable::from_boxed(w_1))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -8699,33 +10964,47 @@ impl IsMessage with connect_content_sniffed(self, f, after?) {
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsMessage with connect_finished(self, f, after?) {
+impl IsMessage with fn connect_finished(self, f, after?) {
   let sig = "finished"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_got_body(self, f, after?) {
+impl IsMessage with fn connect_got_body(self, f, after?) {
   let sig = "got-body"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -8735,59 +11014,89 @@ impl IsMessage with connect_got_body(self, f, after?) {
 extern "C" fn c_connect_sig_void_u32(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, UInt) -> Unit, @LinuxRuntime.NullableHandle, UInt) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, UInt) -> Unit,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, UInt32) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      UInt32,
+    ) -> Unit,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, UInt32) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void_u32"
 
 ///|
-impl IsMessage with connect_got_body_data(self, f, after?) {
+impl IsMessage with fn connect_got_body_data(self, f, after?) {
   let sig = "got-body-data"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_u32(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) }, fn(w_self, w_0) { f(Message::from_gobject(w_self), w_0) }, aft)
+  let raw_id = c_connect_sig_void_u32(
+    h,
+    sig,
+    fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) },
+    fn(w_self, w_0) { f(Message::from_gobject(w_self), w_0) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_got_headers(self, f, after?) {
+impl IsMessage with fn connect_got_headers(self, f, after?) {
   let sig = "got-headers"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_got_informational(self, f, after?) {
+impl IsMessage with fn connect_got_informational(self, f, after?) {
   let sig = "got-informational"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_hsts_enforced(self, f, after?) {
+impl IsMessage with fn connect_hsts_enforced(self, f, after?) {
   let sig = "hsts-enforced"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -8797,20 +11106,45 @@ impl IsMessage with connect_hsts_enforced(self, f, after?) {
 extern "C" fn c_connect_sig_void_enum_obj(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, Int, @LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle, Int, @LinuxRuntime.NullableHandle) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, Int, @LinuxRuntime.GObjectHandle) -> Unit,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, Int32, @LinuxRuntime.GObjectHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      Int32,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, Int32, @LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void_i32_obj"
 
 ///|
-impl IsMessage with connect_network_event(self, f, after?) {
+impl IsMessage with fn connect_network_event(self, f, after?) {
   let sig = "network-event"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_enum_obj(h, sig, fn(g, x_self, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0, @LinuxRuntime.adopt_gobject(x_1).unwrap()) }, fn(w_self, w_0, w_1) { f(Message::from_gobject(w_self), @Gio.SocketClientEvent::from_raw(w_0), @Gio.IOStream::from_gobject(w_1)) }, aft)
+  let raw_id = c_connect_sig_void_enum_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        x_0,
+        @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+      )
+    },
+    fn(w_self, w_0, w_1) {
+      f(
+        Message::from_gobject(w_self),
+        @Gio.SocketClientEvent::from_raw(w_0),
+        @Gio.IOStream::from_gobject(w_1),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -8820,105 +11154,181 @@ impl IsMessage with connect_network_event(self, f, after?) {
 extern "C" fn c_connect_sig_bool_obj(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_bool_obj"
 
 ///|
-impl IsMessage with connect_request_certificate(self, f, after?) {
+impl IsMessage with fn connect_request_certificate(self, f, after?) {
   let sig = "request-certificate"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_bool_obj(h, sig, fn(g, x_self, x_0) { if g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) { 1 } else { 0 } }, fn(w_self, w_0) { f(Message::from_gobject(w_self), @Gio.TlsClientConnection::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_bool_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    fn(w_self, w_0) {
+      f(
+        Message::from_gobject(w_self),
+        @Gio.TlsClientConnection::from_gobject(w_0),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_request_certificate_password(self, f, after?) {
+impl IsMessage with fn connect_request_certificate_password(self, f, after?) {
   let sig = "request-certificate-password"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_bool_obj(h, sig, fn(g, x_self, x_0) { if g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) { 1 } else { 0 } }, fn(w_self, w_0) { f(Message::from_gobject(w_self), @Gio.TlsPassword::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_bool_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    fn(w_self, w_0) {
+      f(Message::from_gobject(w_self), @Gio.TlsPassword::from_gobject(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_restarted(self, f, after?) {
+impl IsMessage with fn connect_restarted(self, f, after?) {
   let sig = "restarted"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_starting(self, f, after?) {
+impl IsMessage with fn connect_starting(self, f, after?) {
   let sig = "starting"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_wrote_body(self, f, after?) {
+impl IsMessage with fn connect_wrote_body(self, f, after?) {
   let sig = "wrote-body"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_wrote_body_data(self, f, after?) {
+impl IsMessage with fn connect_wrote_body_data(self, f, after?) {
   let sig = "wrote-body-data"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_u32(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) }, fn(w_self, w_0) { f(Message::from_gobject(w_self), w_0) }, aft)
+  let raw_id = c_connect_sig_void_u32(
+    h,
+    sig,
+    fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) },
+    fn(w_self, w_0) { f(Message::from_gobject(w_self), w_0) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMessage with connect_wrote_headers(self, f, after?) {
+impl IsMessage with fn connect_wrote_headers(self, f, after?) {
   let sig = "wrote-headers"
   let h = self.as_soup_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Message::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Message::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_message_new_constructor_Message(p_0 : String, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_new"
+extern "C" fn c_soup_message_new_constructor_Message(
+  p_0 : String,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_new"
 
 ///|
 /// Creates a new empty #SoupMessage, which will connect to @uri.
@@ -8935,14 +11345,20 @@ pub fn Message::new(method_ : String, uri_string : String) -> Message? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_message_new_from_multipart_constructor_Message(p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_new_from_multipart"
+extern "C" fn c_soup_message_new_from_multipart_constructor_Message(
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_new_from_multipart"
 
 ///|
 /// Creates a new #SoupMessage and sets it up to send @multipart to
 /// @uri_string via POST.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.Message.new_from_multipart.html>
-pub fn Message::new_from_multipart(uri_string : String, multipart : Multipart) -> Message? {
+pub fn Message::new_from_multipart(
+  uri_string : String,
+  multipart : Multipart,
+) -> Message? {
   let arg_0 = uri_string
   let arg_1 = multipart.as_boxed()
   let raw = c_soup_message_new_from_multipart_constructor_Message(arg_0, arg_1)
@@ -8953,7 +11369,10 @@ pub fn Message::new_from_multipart(uri_string : String, multipart : Multipart) -
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_message_new_from_uri_constructor_Message(p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_new_from_uri"
+extern "C" fn c_soup_message_new_from_uri_constructor_Message(
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_new_from_uri"
 
 ///|
 /// Creates a new empty #SoupMessage, which will connect to @uri.
@@ -8973,7 +11392,9 @@ pub fn Message::new_from_uri(method_ : String, uri : @GLib.Uri) -> Message {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_message_new_options_ping_constructor_Message(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_new_options_ping"
+extern "C" fn c_soup_message_new_options_ping_constructor_Message(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_message_new_options_ping"
 
 ///|
 /// Creates a new #SoupMessage to send `OPTIONS *` to a server. The path of
@@ -8991,27 +11412,37 @@ pub fn Message::new_options_ping(base_uri : @GLib.Uri) -> Message {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Message with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Message with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Message with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Message with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Message::tap(self : Message, f : (Message) -> Unit raise?) -> Message raise? {
+pub fn Message::tap(
+  self : Message,
+  f : (Message) -> Unit raise?,
+) -> Message raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Message with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Message with fn from_gobject(h) {
   Message(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Message with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Message with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Message_get_type())
 }
 
@@ -9025,7 +11456,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Message::cast(obj : S) -> Message? {
 }
 
 ///|
-pub impl Eq for Message with equal(self, other) {
+pub impl Eq for Message with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9033,7 +11464,7 @@ pub impl Eq for Message with equal(self, other) {
 pub extend Message with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Message with hash_combine(self, hasher) {
+pub impl Hash for Message with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9041,7 +11472,7 @@ pub impl Hash for Message with hash_combine(self, hasher) {
 pub extend Message with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Message with output(self, logger) {
+pub impl Show for Message with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9049,7 +11480,7 @@ pub impl Show for Message with output(self, logger) {
 pub extend Message with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Message with to_repr(self) {
+pub impl @debug.Debug for Message with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9057,15 +11488,74 @@ pub impl @debug.Debug for Message with to_repr(self) {
 pub extend Message with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsMessage for Message with as_soup_message(self) {
+pub impl IsMessage for Message with fn as_soup_message(self) {
   self
 }
 
 ///|
-pub extend Message with IsMessage::{as_soup_message, add_flags, disable_feature, connection_id, first_party, flags, force_http1, http_version, is_options_ping, is_top_level_navigation, get_method, metrics, priority, reason_phrase, remote_address, request_headers, response_headers, site_for_cookies, status, tls_ciphersuite_name, tls_peer_certificate, tls_peer_certificate_errors, tls_protocol_version, uri, is_feature_disabled, is_keepalive, query_flags, remove_flags, set_first_party, set_flags, set_force_http1, set_is_options_ping, set_is_top_level_navigation, set_method, set_priority, set_request_body, set_request_body_from_bytes, set_site_for_cookies, set_tls_client_certificate, set_uri, tls_client_certificate_password_request_complete, connect_accept_certificate, connect_authenticate, connect_content_sniffed, connect_finished, connect_got_body, connect_got_body_data, connect_got_headers, connect_got_informational, connect_hsts_enforced, connect_network_event, connect_request_certificate, connect_request_certificate_password, connect_restarted, connect_starting, connect_wrote_body, connect_wrote_body_data, connect_wrote_headers}
+pub extend Message with IsMessage::{
+  as_soup_message,
+  add_flags,
+  disable_feature,
+  connection_id,
+  first_party,
+  flags,
+  force_http1,
+  http_version,
+  is_options_ping,
+  is_top_level_navigation,
+  get_method,
+  metrics,
+  priority,
+  reason_phrase,
+  remote_address,
+  request_headers,
+  response_headers,
+  site_for_cookies,
+  status,
+  tls_ciphersuite_name,
+  tls_peer_certificate,
+  tls_peer_certificate_errors,
+  tls_protocol_version,
+  uri,
+  is_feature_disabled,
+  is_keepalive,
+  query_flags,
+  remove_flags,
+  set_first_party,
+  set_flags,
+  set_force_http1,
+  set_is_options_ping,
+  set_is_top_level_navigation,
+  set_method,
+  set_priority,
+  set_request_body,
+  set_request_body_from_bytes,
+  set_site_for_cookies,
+  set_tls_client_certificate,
+  set_uri,
+  tls_client_certificate_password_request_complete,
+  connect_accept_certificate,
+  connect_authenticate,
+  connect_content_sniffed,
+  connect_finished,
+  connect_got_body,
+  connect_got_body_data,
+  connect_got_headers,
+  connect_got_informational,
+  connect_hsts_enforced,
+  connect_network_event,
+  connect_request_certificate,
+  connect_request_certificate_password,
+  connect_restarted,
+  connect_starting,
+  connect_wrote_body,
+  connect_wrote_body_data,
+  connect_wrote_headers,
+}
 
 ///|
-pub impl @GObject.IsObject for Message with as_gobject_object(self) {
+pub impl @GObject.IsObject for Message with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9074,12 +11564,41 @@ pub impl @GObject.IsObject for Message with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Message::connect_notify(self : Message, f : (Message, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Message::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Message::connect_notify(
+  self : Message,
+  f : (Message, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Message::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Message with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Message with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Handles streams of multipart messages.
@@ -9093,27 +11612,33 @@ extern "C" fn c_MultipartInputStream_get_type() -> UInt64 = "mbt_soup_multipart_
 ///|
 /// Methods of `MultipartInputStream`, available on it and every subtype; `as_soup_multipart_input_stream` upcasts.
 pub(open) trait IsMultipartInputStream: @Gio.IsFilterInputStream {
-  as_soup_multipart_input_stream(Self) -> MultipartInputStream
+  fn as_soup_multipart_input_stream(Self) -> MultipartInputStream
   /// Obtains the headers for the part currently being processed.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.MultipartInputStream.get_headers.html>
-  headers(Self) -> MessageHeaders? = _
+  fn headers(Self) -> MessageHeaders? = _
   /// Obtains an input stream for the next part.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.MultipartInputStream.next_part.html>
-  next_part(Self, cancellable? : &@Gio.IsCancellable) -> @Gio.InputStream raise @LinuxRuntime.GError = _
+  fn next_part(Self, cancellable? : &@Gio.IsCancellable) -> @Gio.InputStream raise @LinuxRuntime.GError = _
   /// Obtains a [class@Gio.InputStream] for the next request.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.MultipartInputStream.next_part_async.html>
-  async next_part_async(Self, io_priority? : Int, cancellable? : &@Gio.IsCancellable) -> @Gio.InputStream raise @LinuxRuntime.GError = _
+  async fn next_part_async(
+    Self,
+    io_priority? : Int32,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> @Gio.InputStream raise @LinuxRuntime.GError = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_multipart_input_stream_get_headers_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_input_stream_get_headers"
+extern "C" fn c_soup_multipart_input_stream_get_headers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_input_stream_get_headers"
 
 ///|
-impl IsMultipartInputStream with headers(self) {
+impl IsMultipartInputStream with fn headers(self) {
   let self_h = self.as_soup_multipart_input_stream().0
   let raw = c_soup_multipart_input_stream_get_headers_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9122,12 +11647,20 @@ impl IsMultipartInputStream with headers(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_multipart_input_stream_next_part_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_input_stream_next_part"
+extern "C" fn c_soup_multipart_input_stream_next_part_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_input_stream_next_part"
 
 ///|
-impl IsMultipartInputStream with next_part(self, cancellable? : &@Gio.IsCancellable) {
+impl IsMultipartInputStream with fn next_part(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_multipart_input_stream().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_soup_multipart_input_stream_next_part_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -9140,47 +11673,77 @@ impl IsMultipartInputStream with next_part(self, cancellable? : &@Gio.IsCancella
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_soup_multipart_input_stream_next_part_async_async_start_MultipartInputStream(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_soup_multipart_input_stream_next_part_async__async_start"
+extern "C" fn c_soup_multipart_input_stream_next_part_async_async_start_MultipartInputStream(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_soup_multipart_input_stream_next_part_async__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_soup_multipart_input_stream_next_part_finish_async_finish_MultipartInputStream(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_input_stream_next_part_finish__async_finish"
+extern "C" fn c_soup_multipart_input_stream_next_part_finish_async_finish_MultipartInputStream(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_input_stream_next_part_finish__async_finish"
 
 ///|
-impl IsMultipartInputStream with next_part_async(self, io_priority? : Int, cancellable? : &@Gio.IsCancellable) {
+impl IsMultipartInputStream with fn next_part_async(
+  self,
+  io_priority? : Int32,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_multipart_input_stream().0
   let arg_1 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_soup_multipart_input_stream_next_part_async_async_start_MultipartInputStream(self_h, io_priority.unwrap_or(0), arg_1, box_.callback_addr(), box_.retain_userdata())
+  c_soup_multipart_input_stream_next_part_async_async_start_MultipartInputStream(
+    self_h,
+    io_priority.unwrap_or(0),
+    arg_1,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_1)
   let res = box_.wait(cancellable=arg_1)
-  let raw = c_soup_multipart_input_stream_next_part_finish_async_finish_MultipartInputStream(self_h, res)
+  let raw = c_soup_multipart_input_stream_next_part_finish_async_finish_MultipartInputStream(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => @Gio.InputStream::from_gobject(h)
-    None => abort("unexpected NULL from soup_multipart_input_stream_next_part_finish")
+    None =>
+      abort("unexpected NULL from soup_multipart_input_stream_next_part_finish")
   }
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_multipart_input_stream_new_constructor_MultipartInputStream(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_input_stream_new"
+extern "C" fn c_soup_multipart_input_stream_new_constructor_MultipartInputStream(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_multipart_input_stream_new"
 
 ///|
 /// Creates a new #SoupMultipartInputStream that wraps the
 /// [class@Gio.InputStream] obtained by sending the [class@Message].
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.MultipartInputStream.new.html>
-pub fn MultipartInputStream::new(msg : &IsMessage, base_stream : &@Gio.IsInputStream) -> MultipartInputStream {
+pub fn MultipartInputStream::new(
+  msg : &IsMessage,
+  base_stream : &@Gio.IsInputStream,
+) -> MultipartInputStream {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(base_stream)
-  let raw = c_soup_multipart_input_stream_new_constructor_MultipartInputStream(arg_0, arg_1)
+  let raw = c_soup_multipart_input_stream_new_constructor_MultipartInputStream(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -9190,41 +11753,60 @@ pub fn MultipartInputStream::new(msg : &IsMessage, base_stream : &@Gio.IsInputSt
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for MultipartInputStream with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for MultipartInputStream with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend MultipartInputStream with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend MultipartInputStream with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn MultipartInputStream::tap(self : MultipartInputStream, f : (MultipartInputStream) -> Unit raise?) -> MultipartInputStream raise? {
+pub fn MultipartInputStream::tap(
+  self : MultipartInputStream,
+  f : (MultipartInputStream) -> Unit raise?,
+) -> MultipartInputStream raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for MultipartInputStream with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for MultipartInputStream with fn from_gobject(
+  h,
+) {
   MultipartInputStream(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for MultipartInputStream with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for MultipartInputStream with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MultipartInputStream_get_type())
 }
 
 ///|
-pub extend MultipartInputStream with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend MultipartInputStream with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `MultipartInputStream` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] MultipartInputStream::cast(obj : S) -> MultipartInputStream? {
+pub fn[S : @LinuxRuntime.IsGObject] MultipartInputStream::cast(
+  obj : S,
+) -> MultipartInputStream? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for MultipartInputStream with equal(self, other) {
+pub impl Eq for MultipartInputStream with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9232,7 +11814,7 @@ pub impl Eq for MultipartInputStream with equal(self, other) {
 pub extend MultipartInputStream with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MultipartInputStream with hash_combine(self, hasher) {
+pub impl Hash for MultipartInputStream with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9240,7 +11822,7 @@ pub impl Hash for MultipartInputStream with hash_combine(self, hasher) {
 pub extend MultipartInputStream with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MultipartInputStream with output(self, logger) {
+pub impl Show for MultipartInputStream with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9248,7 +11830,7 @@ pub impl Show for MultipartInputStream with output(self, logger) {
 pub extend MultipartInputStream with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MultipartInputStream with to_repr(self) {
+pub impl @debug.Debug for MultipartInputStream with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9256,31 +11838,62 @@ pub impl @debug.Debug for MultipartInputStream with to_repr(self) {
 pub extend MultipartInputStream with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsMultipartInputStream for MultipartInputStream with as_soup_multipart_input_stream(self) {
+pub impl IsMultipartInputStream for MultipartInputStream with fn as_soup_multipart_input_stream(
+  self,
+) {
   self
 }
 
 ///|
-pub extend MultipartInputStream with IsMultipartInputStream::{as_soup_multipart_input_stream, headers, next_part, next_part_async}
+pub extend MultipartInputStream with IsMultipartInputStream::{
+  as_soup_multipart_input_stream,
+  headers,
+  next_part,
+  next_part_async,
+}
 
 ///|
-pub impl @Gio.IsFilterInputStream for MultipartInputStream with as_gio_filter_input_stream(self) {
+pub impl @Gio.IsFilterInputStream for MultipartInputStream with fn as_gio_filter_input_stream(
+  self,
+) {
   @Gio.FilterInputStream::from_gobject(self.0)
 }
 
 ///|
-pub extend MultipartInputStream with @Gio.IsFilterInputStream::{as_gio_filter_input_stream, base_stream, close_base_stream, set_close_base_stream}
+pub extend MultipartInputStream with @Gio.IsFilterInputStream::{
+  as_gio_filter_input_stream,
+  base_stream,
+  close_base_stream,
+  set_close_base_stream,
+}
 
 ///|
-pub impl @Gio.IsInputStream for MultipartInputStream with as_gio_input_stream(self) {
+pub impl @Gio.IsInputStream for MultipartInputStream with fn as_gio_input_stream(
+  self,
+) {
   @Gio.InputStream::from_gobject(self.0)
 }
 
 ///|
-pub extend MultipartInputStream with @Gio.IsInputStream::{as_gio_input_stream, clear_pending, close, has_pending, is_closed, read_bytes, read_finish, set_pending, skip, close_async, read_bytes_async, skip_async}
+pub extend MultipartInputStream with @Gio.IsInputStream::{
+  as_gio_input_stream,
+  clear_pending,
+  close,
+  has_pending,
+  is_closed,
+  read_bytes,
+  read_finish,
+  set_pending,
+  skip,
+  close_async,
+  read_bytes_async,
+  skip_async,
+}
 
 ///|
-pub impl @GObject.IsObject for MultipartInputStream with as_gobject_object(self) {
+pub impl @GObject.IsObject for MultipartInputStream with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9289,20 +11902,61 @@ pub impl @GObject.IsObject for MultipartInputStream with as_gobject_object(self)
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn MultipartInputStream::connect_notify(self : MultipartInputStream, f : (MultipartInputStream, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(MultipartInputStream::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn MultipartInputStream::connect_notify(
+  self : MultipartInputStream,
+  f : (MultipartInputStream, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        MultipartInputStream::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend MultipartInputStream with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend MultipartInputStream with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsPollableInputStream for MultipartInputStream with as_gio_pollable_input_stream(self) {
+pub impl @Gio.IsPollableInputStream for MultipartInputStream with fn as_gio_pollable_input_stream(
+  self,
+) {
   @Gio.PollableInputStream::from_gobject(self.0)
 }
 
 ///|
-pub extend MultipartInputStream with @Gio.IsPollableInputStream::{as_gio_pollable_input_stream, can_poll, create_source, is_readable}
+pub extend MultipartInputStream with @Gio.IsPollableInputStream::{
+  as_gio_pollable_input_stream,
+  can_poll,
+  create_source,
+  is_readable,
+}
 
 ///|
 /// A HTTP server.
@@ -9316,134 +11970,179 @@ extern "C" fn c_Server_get_type() -> UInt64 = "mbt_soup_server_get_type"
 ///|
 /// Methods of `Server`, available on it and every subtype; `as_soup_server` upcasts.
 pub(open) trait IsServer: @GObject.IsObject {
-  as_soup_server(Self) -> Server
+  fn as_soup_server(Self) -> Server
   /// Adds a new client stream to the @server.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.accept_iostream.html>
-  accept_iostream(Self, &@Gio.IsIOStream, local_addr? : &@Gio.IsSocketAddress, remote_addr? : &@Gio.IsSocketAddress) -> Bool raise @LinuxRuntime.GError = _
+  fn accept_iostream(
+    Self,
+    &@Gio.IsIOStream,
+    local_addr? : &@Gio.IsSocketAddress,
+    remote_addr? : &@Gio.IsSocketAddress,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Adds an authentication domain to @server.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.add_auth_domain.html>
-  add_auth_domain(Self, &IsAuthDomain) -> Unit = _
+  fn add_auth_domain(Self, &IsAuthDomain) -> Unit = _
   /// Adds an "early" handler to @server for requests prefixed by @path.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.add_early_handler.html>
-  add_early_handler(Self, String?, (Server, ServerMessage, String, @GLib.HashTable?) -> Unit) -> Unit = _
+  fn add_early_handler(
+    Self,
+    String?,
+    (Server, ServerMessage, String, @GLib.HashTable?) -> Unit,
+  ) -> Unit = _
   /// Adds a handler to @server for requests prefixed by @path.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.add_handler.html>
-  add_handler(Self, String?, (Server, ServerMessage, String, @GLib.HashTable?) -> Unit) -> Unit = _
+  fn add_handler(
+    Self,
+    String?,
+    (Server, ServerMessage, String, @GLib.HashTable?) -> Unit,
+  ) -> Unit = _
   /// Add support for a WebSocket extension of the given @extension_type.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.add_websocket_extension.html>
-  add_websocket_extension(Self, @LinuxRuntime.GType) -> Unit = _
+  fn add_websocket_extension(Self, @LinuxRuntime.GType) -> Unit = _
   /// Adds a WebSocket handler to @server for requests prefixed by @path.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.add_websocket_handler.html>
-  add_websocket_handler(Self, String?, String?, ArrayView[String]?, (Server, ServerMessage, String, WebsocketConnection) -> Unit) -> Unit = _
+  fn add_websocket_handler(
+    Self,
+    String?,
+    String?,
+    ArrayView[String]?,
+    (Server, ServerMessage, String, WebsocketConnection) -> Unit,
+  ) -> Unit = _
   /// Closes and frees @server's listening sockets.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.disconnect.html>
-  disconnect(Self) -> Unit = _
+  fn disconnect(Self) -> Unit = _
   /// Gets @server's list of listening sockets.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.get_listeners.html>
-  listeners(Self) -> Array[@Gio.Socket] = _
+  fn listeners(Self) -> Array[@Gio.Socket] = _
   /// Gets the @server SSL/TLS client authentication mode.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.get_tls_auth_mode.html>
-  tls_auth_mode(Self) -> @Gio.TlsAuthenticationMode = _
+  fn tls_auth_mode(Self) -> @Gio.TlsAuthenticationMode = _
   /// Gets the @server SSL/TLS certificate.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.get_tls_certificate.html>
-  tls_certificate(Self) -> @Gio.TlsCertificate? = _
+  fn tls_certificate(Self) -> @Gio.TlsCertificate? = _
   /// Gets the @server SSL/TLS database.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.get_tls_database.html>
-  tls_database(Self) -> @Gio.TlsDatabase? = _
+  fn tls_database(Self) -> @Gio.TlsDatabase? = _
   /// Checks whether @server is capable of https.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.is_https.html>
-  is_https(Self) -> Bool = _
+  fn is_https(Self) -> Bool = _
   /// Attempts to set up @server to listen for connections on @address.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.listen.html>
-  listen(Self, &@Gio.IsSocketAddress, options? : ServerListenOptions) -> Bool raise @LinuxRuntime.GError = _
+  fn listen(Self, &@Gio.IsSocketAddress, options? : ServerListenOptions) -> Bool raise @LinuxRuntime.GError = _
   /// Attempts to set up @server to listen for connections on all interfaces
   /// on the system.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.listen_all.html>
-  listen_all(Self, UInt, options? : ServerListenOptions) -> Bool raise @LinuxRuntime.GError = _
+  fn listen_all(Self, UInt32, options? : ServerListenOptions) -> Bool raise @LinuxRuntime.GError = _
   /// Attempts to set up @server to listen for connections on "localhost".
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.listen_local.html>
-  listen_local(Self, UInt, options? : ServerListenOptions) -> Bool raise @LinuxRuntime.GError = _
+  fn listen_local(Self, UInt32, options? : ServerListenOptions) -> Bool raise @LinuxRuntime.GError = _
   /// Attempts to set up @server to listen for connections on @socket.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.listen_socket.html>
-  listen_socket(Self, &@Gio.IsSocket, options? : ServerListenOptions) -> Bool raise @LinuxRuntime.GError = _
+  fn listen_socket(Self, &@Gio.IsSocket, options? : ServerListenOptions) -> Bool raise @LinuxRuntime.GError = _
   /// Pauses I/O on @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.pause_message.html>
-  pause_message(Self, &IsServerMessage) -> Unit = _
+  fn pause_message(Self, &IsServerMessage) -> Unit = _
   /// Removes @auth_domain from @server.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.remove_auth_domain.html>
-  remove_auth_domain(Self, &IsAuthDomain) -> Unit = _
+  fn remove_auth_domain(Self, &IsAuthDomain) -> Unit = _
   /// Removes all handlers (early and normal) registered at @path.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.remove_handler.html>
-  remove_handler(Self, String) -> Unit = _
+  fn remove_handler(Self, String) -> Unit = _
   /// Removes support for WebSocket extension of type @extension_type (or any subclass of
   /// @extension_type) from @server.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.remove_websocket_extension.html>
-  remove_websocket_extension(Self, @LinuxRuntime.GType) -> Unit = _
+  fn remove_websocket_extension(Self, @LinuxRuntime.GType) -> Unit = _
   /// Sets @server's #GTlsAuthenticationMode to use for SSL/TLS client authentication.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.set_tls_auth_mode.html>
-  set_tls_auth_mode(Self, @Gio.TlsAuthenticationMode) -> Unit = _
+  fn set_tls_auth_mode(Self, @Gio.TlsAuthenticationMode) -> Unit = _
   /// Sets @server up to do https, using the given SSL/TLS @certificate.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.set_tls_certificate.html>
-  set_tls_certificate(Self, &@Gio.IsTlsCertificate) -> Unit = _
+  fn set_tls_certificate(Self, &@Gio.IsTlsCertificate) -> Unit = _
   /// Sets @server's #GTlsDatabase to use for validating SSL/TLS client certificates.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.set_tls_database.html>
-  set_tls_database(Self, &@Gio.IsTlsDatabase) -> Unit = _
+  fn set_tls_database(Self, &@Gio.IsTlsDatabase) -> Unit = _
   /// Resumes I/O on @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Server.unpause_message.html>
-  unpause_message(Self, &IsServerMessage) -> Unit = _
+  fn unpause_message(Self, &IsServerMessage) -> Unit = _
   /// Emitted when processing has failed for a message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Server.request-aborted.html>
-  connect_request_aborted(Self, (Server, ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_request_aborted(
+    Self,
+    (Server, ServerMessage) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when the server has finished writing a response to
   /// a request.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Server.request-finished.html>
-  connect_request_finished(Self, (Server, ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_request_finished(
+    Self,
+    (Server, ServerMessage) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when the server has successfully read a request.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Server.request-read.html>
-  connect_request_read(Self, (Server, ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_request_read(Self, (Server, ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when the server has started reading a new request.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Server.request-started.html>
-  connect_request_started(Self, (Server, ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_request_started(
+    Self,
+    (Server, ServerMessage) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_soup_server_accept_iostream_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle, p_2 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_server_accept_iostream"
+extern "C" fn c_soup_server_accept_iostream_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_server_accept_iostream"
 
 ///|
-impl IsServer with accept_iostream(self, stream : &@Gio.IsIOStream, local_addr? : &@Gio.IsSocketAddress, remote_addr? : &@Gio.IsSocketAddress) {
+impl IsServer with fn accept_iostream(
+  self,
+  stream : &@Gio.IsIOStream,
+  local_addr? : &@Gio.IsSocketAddress,
+  remote_addr? : &@Gio.IsSocketAddress,
+) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(stream)
-  let arg_1 = @LinuxRuntime.gobject_or_none(local_addr.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let arg_2 = @LinuxRuntime.gobject_or_none(remote_addr.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    local_addr.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    remote_addr.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_soup_server_accept_iostream_method_(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -9455,10 +12154,13 @@ impl IsServer with accept_iostream(self, stream : &@Gio.IsIOStream, local_addr? 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_add_auth_domain_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_add_auth_domain"
+extern "C" fn c_soup_server_add_auth_domain_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_add_auth_domain"
 
 ///|
-impl IsServer with add_auth_domain(self, auth_domain : &IsAuthDomain) {
+impl IsServer with fn add_auth_domain(self, auth_domain : &IsAuthDomain) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(auth_domain)
   c_soup_server_add_auth_domain_method_(self_h, arg_0)
@@ -9468,38 +12170,142 @@ impl IsServer with add_auth_domain(self, auth_domain : &IsAuthDomain) {
 
 ///|
 #borrow(self_h, p_0, cb_closure)
-extern "C" fn c_soup_server_add_early_handler_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle?) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, String, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle?) -> Unit) -> Unit = "mbt_soup_server_add_early_handler"
+extern "C" fn c_soup_server_add_early_handler_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.GObjectHandle,
+        String,
+        @LinuxRuntime.BoxedHandle?,
+      ) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      String,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  cb_closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+    @LinuxRuntime.BoxedHandle?,
+  ) -> Unit,
+) -> Unit = "mbt_soup_server_add_early_handler"
 
 ///|
-impl IsServer with add_early_handler(self, path : String?, callback) {
+impl IsServer with fn add_early_handler(self, path : String?, callback) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.string_or_null(path)
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle?) -> Unit = fn(w_0, w_1, w_2, w_3) { (callback)(Server::from_gobject(w_0), ServerMessage::from_gobject(w_1), w_2, w_3.map(@GLib.HashTable::from_boxed)) }
-  c_soup_server_add_early_handler_method_(self_h, arg_0, true, fn(g, x_0, x_1, x_2, x_3) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap(), x_2, @LinuxRuntime.adopt_boxed(x_3)) }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+    @LinuxRuntime.BoxedHandle?,
+  ) -> Unit = fn(w_0, w_1, w_2, w_3) {
+    callback(
+      Server::from_gobject(w_0),
+      ServerMessage::from_gobject(w_1),
+      w_2,
+      w_3.map(@GLib.HashTable::from_boxed),
+    )
+  }
+  c_soup_server_add_early_handler_method_(
+    self_h,
+    arg_0,
+    true,
+    fn(g, x_0, x_1, x_2, x_3) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+        x_2,
+        @LinuxRuntime.adopt_boxed(x_3),
+      )
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
 #borrow(self_h, p_0, cb_closure)
-extern "C" fn c_soup_server_add_handler_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle?) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, String, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle?) -> Unit) -> Unit = "mbt_soup_server_add_handler"
+extern "C" fn c_soup_server_add_handler_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.GObjectHandle,
+        String,
+        @LinuxRuntime.BoxedHandle?,
+      ) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      String,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  cb_closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+    @LinuxRuntime.BoxedHandle?,
+  ) -> Unit,
+) -> Unit = "mbt_soup_server_add_handler"
 
 ///|
-impl IsServer with add_handler(self, path : String?, callback) {
+impl IsServer with fn add_handler(self, path : String?, callback) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.string_or_null(path)
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.BoxedHandle?) -> Unit = fn(w_0, w_1, w_2, w_3) { (callback)(Server::from_gobject(w_0), ServerMessage::from_gobject(w_1), w_2, w_3.map(@GLib.HashTable::from_boxed)) }
-  c_soup_server_add_handler_method_(self_h, arg_0, true, fn(g, x_0, x_1, x_2, x_3) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap(), x_2, @LinuxRuntime.adopt_boxed(x_3)) }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+    @LinuxRuntime.BoxedHandle?,
+  ) -> Unit = fn(w_0, w_1, w_2, w_3) {
+    callback(
+      Server::from_gobject(w_0),
+      ServerMessage::from_gobject(w_1),
+      w_2,
+      w_3.map(@GLib.HashTable::from_boxed),
+    )
+  }
+  c_soup_server_add_handler_method_(
+    self_h,
+    arg_0,
+    true,
+    fn(g, x_0, x_1, x_2, x_3) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+        x_2,
+        @LinuxRuntime.adopt_boxed(x_3),
+      )
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_add_websocket_extension_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_soup_server_add_websocket_extension"
+extern "C" fn c_soup_server_add_websocket_extension_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_soup_server_add_websocket_extension"
 
 ///|
-impl IsServer with add_websocket_extension(self, extension_type : @LinuxRuntime.GType) {
+impl IsServer with fn add_websocket_extension(
+  self,
+  extension_type : @LinuxRuntime.GType,
+) {
   let self_h = self.as_soup_server().0
   c_soup_server_add_websocket_extension_method_(self_h, extension_type.raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9507,16 +12313,75 @@ impl IsServer with add_websocket_extension(self, extension_type : @LinuxRuntime.
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, cb_closure)
-extern "C" fn c_soup_server_add_websocket_handler_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String, p_2 : FixedArray[String], cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, String, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.GObjectHandle) -> Unit) -> Unit = "mbt_soup_server_add_websocket_handler"
+extern "C" fn c_soup_server_add_websocket_handler_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : FixedArray[String],
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.GObjectHandle,
+        String,
+        @LinuxRuntime.GObjectHandle,
+      ) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      String,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  cb_closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+    @LinuxRuntime.GObjectHandle,
+  ) -> Unit,
+) -> Unit = "mbt_soup_server_add_websocket_handler"
 
 ///|
-impl IsServer with add_websocket_handler(self, path : String?, origin : String?, protocols : ArrayView[String]?, callback) {
+impl IsServer with fn add_websocket_handler(
+  self,
+  path : String?,
+  origin : String?,
+  protocols : ArrayView[String]?,
+  callback,
+) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.string_or_null(path)
   let arg_1 = @LinuxRuntime.string_or_null(origin)
   let arg_2 = @LinuxRuntime.strv_or_null(protocols)
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, String, @LinuxRuntime.GObjectHandle) -> Unit = fn(w_0, w_1, w_2, w_3) { (callback)(Server::from_gobject(w_0), ServerMessage::from_gobject(w_1), w_2, WebsocketConnection::from_gobject(w_3)) }
-  c_soup_server_add_websocket_handler_method_(self_h, arg_0, arg_1, arg_2, true, fn(g, x_0, x_1, x_2, x_3) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap(), x_2, @LinuxRuntime.adopt_gobject(x_3).unwrap()) }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.GObjectHandle,
+    String,
+    @LinuxRuntime.GObjectHandle,
+  ) -> Unit = fn(w_0, w_1, w_2, w_3) {
+    callback(
+      Server::from_gobject(w_0),
+      ServerMessage::from_gobject(w_1),
+      w_2,
+      WebsocketConnection::from_gobject(w_3),
+    )
+  }
+  c_soup_server_add_websocket_handler_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    true,
+    fn(g, x_0, x_1, x_2, x_3) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+        x_2,
+        @LinuxRuntime.adopt_gobject(x_3).unwrap(),
+      )
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -9525,10 +12390,12 @@ impl IsServer with add_websocket_handler(self, path : String?, origin : String?,
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_disconnect_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_disconnect"
+extern "C" fn c_soup_server_disconnect_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_disconnect"
 
 ///|
-impl IsServer with disconnect(self) {
+impl IsServer with fn disconnect(self) {
   let self_h = self.as_soup_server().0
   c_soup_server_disconnect_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9536,10 +12403,12 @@ impl IsServer with disconnect(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_get_listeners_method_(self_h : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_soup_server_get_listeners"
+extern "C" fn c_soup_server_get_listeners_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_soup_server_get_listeners"
 
 ///|
-impl IsServer with listeners(self) {
+impl IsServer with fn listeners(self) {
   let self_h = self.as_soup_server().0
   let raw = c_soup_server_get_listeners_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9548,10 +12417,12 @@ impl IsServer with listeners(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_get_tls_auth_mode_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_server_get_tls_auth_mode"
+extern "C" fn c_soup_server_get_tls_auth_mode_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_server_get_tls_auth_mode"
 
 ///|
-impl IsServer with tls_auth_mode(self) {
+impl IsServer with fn tls_auth_mode(self) {
   let self_h = self.as_soup_server().0
   let raw = c_soup_server_get_tls_auth_mode_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9560,10 +12431,12 @@ impl IsServer with tls_auth_mode(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_get_tls_certificate_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_get_tls_certificate"
+extern "C" fn c_soup_server_get_tls_certificate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_get_tls_certificate"
 
 ///|
-impl IsServer with tls_certificate(self) {
+impl IsServer with fn tls_certificate(self) {
   let self_h = self.as_soup_server().0
   let raw = c_soup_server_get_tls_certificate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9572,10 +12445,12 @@ impl IsServer with tls_certificate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_get_tls_database_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_get_tls_database"
+extern "C" fn c_soup_server_get_tls_database_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_get_tls_database"
 
 ///|
-impl IsServer with tls_database(self) {
+impl IsServer with fn tls_database(self) {
   let self_h = self.as_soup_server().0
   let raw = c_soup_server_get_tls_database_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9584,10 +12459,12 @@ impl IsServer with tls_database(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_is_https_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_server_is_https"
+extern "C" fn c_soup_server_is_https_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_server_is_https"
 
 ///|
-impl IsServer with is_https(self) {
+impl IsServer with fn is_https(self) {
   let self_h = self.as_soup_server().0
   let raw = c_soup_server_is_https_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9596,13 +12473,28 @@ impl IsServer with is_https(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_listen_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt) -> Bool = "mbt_soup_server_listen"
+extern "C" fn c_soup_server_listen_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt32,
+) -> Bool = "mbt_soup_server_listen"
 
 ///|
-impl IsServer with listen(self, address : &@Gio.IsSocketAddress, options? : ServerListenOptions) {
+impl IsServer with fn listen(
+  self,
+  address : &@Gio.IsSocketAddress,
+  options? : ServerListenOptions,
+) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(address)
-  let raw = c_soup_server_listen_method_(self_h, arg_0, match options { Some(f) => f.raw; None => 0U })
+  let raw = c_soup_server_listen_method_(
+    self_h,
+    arg_0,
+    match options {
+      Some(f) => f.raw
+      None => 0U
+    },
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.check_gerror()
@@ -9611,12 +12503,27 @@ impl IsServer with listen(self, address : &@Gio.IsSocketAddress, options? : Serv
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_listen_all_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : UInt) -> Bool = "mbt_soup_server_listen_all"
+extern "C" fn c_soup_server_listen_all_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+) -> Bool = "mbt_soup_server_listen_all"
 
 ///|
-impl IsServer with listen_all(self, port : UInt, options? : ServerListenOptions) {
+impl IsServer with fn listen_all(
+  self,
+  port : UInt32,
+  options? : ServerListenOptions,
+) {
   let self_h = self.as_soup_server().0
-  let raw = c_soup_server_listen_all_method_(self_h, port, match options { Some(f) => f.raw; None => 0U })
+  let raw = c_soup_server_listen_all_method_(
+    self_h,
+    port,
+    match options {
+      Some(f) => f.raw
+      None => 0U
+    },
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.check_gerror()
   raw
@@ -9624,12 +12531,27 @@ impl IsServer with listen_all(self, port : UInt, options? : ServerListenOptions)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_listen_local_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : UInt) -> Bool = "mbt_soup_server_listen_local"
+extern "C" fn c_soup_server_listen_local_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+) -> Bool = "mbt_soup_server_listen_local"
 
 ///|
-impl IsServer with listen_local(self, port : UInt, options? : ServerListenOptions) {
+impl IsServer with fn listen_local(
+  self,
+  port : UInt32,
+  options? : ServerListenOptions,
+) {
   let self_h = self.as_soup_server().0
-  let raw = c_soup_server_listen_local_method_(self_h, port, match options { Some(f) => f.raw; None => 0U })
+  let raw = c_soup_server_listen_local_method_(
+    self_h,
+    port,
+    match options {
+      Some(f) => f.raw
+      None => 0U
+    },
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.check_gerror()
   raw
@@ -9637,13 +12559,28 @@ impl IsServer with listen_local(self, port : UInt, options? : ServerListenOption
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_listen_socket_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt) -> Bool = "mbt_soup_server_listen_socket"
+extern "C" fn c_soup_server_listen_socket_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt32,
+) -> Bool = "mbt_soup_server_listen_socket"
 
 ///|
-impl IsServer with listen_socket(self, socket : &@Gio.IsSocket, options? : ServerListenOptions) {
+impl IsServer with fn listen_socket(
+  self,
+  socket : &@Gio.IsSocket,
+  options? : ServerListenOptions,
+) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(socket)
-  let raw = c_soup_server_listen_socket_method_(self_h, arg_0, match options { Some(f) => f.raw; None => 0U })
+  let raw = c_soup_server_listen_socket_method_(
+    self_h,
+    arg_0,
+    match options {
+      Some(f) => f.raw
+      None => 0U
+    },
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.check_gerror()
@@ -9652,10 +12589,13 @@ impl IsServer with listen_socket(self, socket : &@Gio.IsSocket, options? : Serve
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_pause_message_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_pause_message"
+extern "C" fn c_soup_server_pause_message_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_pause_message"
 
 ///|
-impl IsServer with pause_message(self, msg : &IsServerMessage) {
+impl IsServer with fn pause_message(self, msg : &IsServerMessage) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   c_soup_server_pause_message_method_(self_h, arg_0)
@@ -9665,10 +12605,13 @@ impl IsServer with pause_message(self, msg : &IsServerMessage) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_remove_auth_domain_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_remove_auth_domain"
+extern "C" fn c_soup_server_remove_auth_domain_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_remove_auth_domain"
 
 ///|
-impl IsServer with remove_auth_domain(self, auth_domain : &IsAuthDomain) {
+impl IsServer with fn remove_auth_domain(self, auth_domain : &IsAuthDomain) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(auth_domain)
   c_soup_server_remove_auth_domain_method_(self_h, arg_0)
@@ -9678,10 +12621,13 @@ impl IsServer with remove_auth_domain(self, auth_domain : &IsAuthDomain) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_remove_handler_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_soup_server_remove_handler"
+extern "C" fn c_soup_server_remove_handler_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_server_remove_handler"
 
 ///|
-impl IsServer with remove_handler(self, path : String) {
+impl IsServer with fn remove_handler(self, path : String) {
   let self_h = self.as_soup_server().0
   let arg_0 = path
   c_soup_server_remove_handler_method_(self_h, arg_0)
@@ -9691,10 +12637,16 @@ impl IsServer with remove_handler(self, path : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_remove_websocket_extension_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_soup_server_remove_websocket_extension"
+extern "C" fn c_soup_server_remove_websocket_extension_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_soup_server_remove_websocket_extension"
 
 ///|
-impl IsServer with remove_websocket_extension(self, extension_type : @LinuxRuntime.GType) {
+impl IsServer with fn remove_websocket_extension(
+  self,
+  extension_type : @LinuxRuntime.GType,
+) {
   let self_h = self.as_soup_server().0
   c_soup_server_remove_websocket_extension_method_(self_h, extension_type.raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9702,10 +12654,13 @@ impl IsServer with remove_websocket_extension(self, extension_type : @LinuxRunti
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_set_tls_auth_mode_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_soup_server_set_tls_auth_mode"
+extern "C" fn c_soup_server_set_tls_auth_mode_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_soup_server_set_tls_auth_mode"
 
 ///|
-impl IsServer with set_tls_auth_mode(self, mode : @Gio.TlsAuthenticationMode) {
+impl IsServer with fn set_tls_auth_mode(self, mode : @Gio.TlsAuthenticationMode) {
   let self_h = self.as_soup_server().0
   c_soup_server_set_tls_auth_mode_method_(self_h, mode.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9713,10 +12668,16 @@ impl IsServer with set_tls_auth_mode(self, mode : @Gio.TlsAuthenticationMode) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_set_tls_certificate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_set_tls_certificate"
+extern "C" fn c_soup_server_set_tls_certificate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_set_tls_certificate"
 
 ///|
-impl IsServer with set_tls_certificate(self, certificate : &@Gio.IsTlsCertificate) {
+impl IsServer with fn set_tls_certificate(
+  self,
+  certificate : &@Gio.IsTlsCertificate,
+) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(certificate)
   c_soup_server_set_tls_certificate_method_(self_h, arg_0)
@@ -9726,10 +12687,13 @@ impl IsServer with set_tls_certificate(self, certificate : &@Gio.IsTlsCertificat
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_set_tls_database_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_set_tls_database"
+extern "C" fn c_soup_server_set_tls_database_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_set_tls_database"
 
 ///|
-impl IsServer with set_tls_database(self, tls_database : &@Gio.IsTlsDatabase) {
+impl IsServer with fn set_tls_database(self, tls_database : &@Gio.IsTlsDatabase) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(tls_database)
   c_soup_server_set_tls_database_method_(self_h, arg_0)
@@ -9739,10 +12703,13 @@ impl IsServer with set_tls_database(self, tls_database : &@Gio.IsTlsDatabase) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_server_unpause_message_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_unpause_message"
+extern "C" fn c_soup_server_unpause_message_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_unpause_message"
 
 ///|
-impl IsServer with unpause_message(self, msg : &IsServerMessage) {
+impl IsServer with fn unpause_message(self, msg : &IsServerMessage) {
   let self_h = self.as_soup_server().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   c_soup_server_unpause_message_method_(self_h, arg_0)
@@ -9755,70 +12722,135 @@ impl IsServer with unpause_message(self, msg : &IsServerMessage) {
 extern "C" fn c_connect_sig_void_obj(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void_obj"
 
 ///|
-impl IsServer with connect_request_aborted(self, f, after?) {
+impl IsServer with fn connect_request_aborted(self, f, after?) {
   let sig = "request-aborted"
   let h = self.as_soup_server().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_obj(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) }, fn(w_self, w_0) { f(Server::from_gobject(w_self), ServerMessage::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(Server::from_gobject(w_self), ServerMessage::from_gobject(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServer with connect_request_finished(self, f, after?) {
+impl IsServer with fn connect_request_finished(self, f, after?) {
   let sig = "request-finished"
   let h = self.as_soup_server().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_obj(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) }, fn(w_self, w_0) { f(Server::from_gobject(w_self), ServerMessage::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(Server::from_gobject(w_self), ServerMessage::from_gobject(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServer with connect_request_read(self, f, after?) {
+impl IsServer with fn connect_request_read(self, f, after?) {
   let sig = "request-read"
   let h = self.as_soup_server().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_obj(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) }, fn(w_self, w_0) { f(Server::from_gobject(w_self), ServerMessage::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(Server::from_gobject(w_self), ServerMessage::from_gobject(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServer with connect_request_started(self, f, after?) {
+impl IsServer with fn connect_request_started(self, f, after?) {
   let sig = "request-started"
   let h = self.as_soup_server().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_obj(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) }, fn(w_self, w_0) { f(Server::from_gobject(w_self), ServerMessage::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(Server::from_gobject(w_self), ServerMessage::from_gobject(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Server with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Server with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Server with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Server with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -9828,12 +12860,12 @@ pub fn Server::tap(self : Server, f : (Server) -> Unit raise?) -> Server raise? 
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Server with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Server with fn from_gobject(h) {
   Server(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Server with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Server with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Server_get_type())
 }
 
@@ -9847,7 +12879,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Server::cast(obj : S) -> Server? {
 }
 
 ///|
-pub impl Eq for Server with equal(self, other) {
+pub impl Eq for Server with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9855,7 +12887,7 @@ pub impl Eq for Server with equal(self, other) {
 pub extend Server with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Server with hash_combine(self, hasher) {
+pub impl Hash for Server with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9863,7 +12895,7 @@ pub impl Hash for Server with hash_combine(self, hasher) {
 pub extend Server with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Server with output(self, logger) {
+pub impl Show for Server with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9871,7 +12903,7 @@ pub impl Show for Server with output(self, logger) {
 pub extend Server with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Server with to_repr(self) {
+pub impl @debug.Debug for Server with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9879,15 +12911,45 @@ pub impl @debug.Debug for Server with to_repr(self) {
 pub extend Server with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsServer for Server with as_soup_server(self) {
+pub impl IsServer for Server with fn as_soup_server(self) {
   self
 }
 
 ///|
-pub extend Server with IsServer::{as_soup_server, accept_iostream, add_auth_domain, add_early_handler, add_handler, add_websocket_extension, add_websocket_handler, disconnect, listeners, tls_auth_mode, tls_certificate, tls_database, is_https, listen, listen_all, listen_local, listen_socket, pause_message, remove_auth_domain, remove_handler, remove_websocket_extension, set_tls_auth_mode, set_tls_certificate, set_tls_database, unpause_message, connect_request_aborted, connect_request_finished, connect_request_read, connect_request_started}
+pub extend Server with IsServer::{
+  as_soup_server,
+  accept_iostream,
+  add_auth_domain,
+  add_early_handler,
+  add_handler,
+  add_websocket_extension,
+  add_websocket_handler,
+  disconnect,
+  listeners,
+  tls_auth_mode,
+  tls_certificate,
+  tls_database,
+  is_https,
+  listen,
+  listen_all,
+  listen_local,
+  listen_socket,
+  pause_message,
+  remove_auth_domain,
+  remove_handler,
+  remove_websocket_extension,
+  set_tls_auth_mode,
+  set_tls_certificate,
+  set_tls_database,
+  unpause_message,
+  connect_request_aborted,
+  connect_request_finished,
+  connect_request_read,
+  connect_request_started,
+}
 
 ///|
-pub impl @GObject.IsObject for Server with as_gobject_object(self) {
+pub impl @GObject.IsObject for Server with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9896,12 +12958,41 @@ pub impl @GObject.IsObject for Server with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Server::connect_notify(self : Server, f : (Server, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Server::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Server::connect_notify(
+  self : Server,
+  f : (Server, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Server::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Server with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Server with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// An HTTP server request and response pair.
@@ -9915,168 +13006,182 @@ extern "C" fn c_ServerMessage_get_type() -> UInt64 = "mbt_soup_server_message_ge
 ///|
 /// Methods of `ServerMessage`, available on it and every subtype; `as_soup_server_message` upcasts.
 pub(open) trait IsServerMessage: @GObject.IsObject {
-  as_soup_server_message(Self) -> ServerMessage
+  fn as_soup_server_message(Self) -> ServerMessage
   /// Get the HTTP version of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_http_version.html>
-  http_version(Self) -> HTTPVersion = _
+  fn http_version(Self) -> HTTPVersion = _
   /// Retrieves the [class@Gio.SocketAddress] associated with the local end
   /// of a connection.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_local_address.html>
-  local_address(Self) -> @Gio.SocketAddress? = _
+  fn local_address(Self) -> @Gio.SocketAddress? = _
   /// Get the HTTP method of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_method.html>
-  get_method(Self) -> String = _
+  fn get_method(Self) -> String = _
   /// Get the HTTP reason phrase of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_reason_phrase.html>
-  reason_phrase(Self) -> String? = _
+  fn reason_phrase(Self) -> String? = _
   /// Retrieves the [class@Gio.SocketAddress] associated with the remote end
   /// of a connection.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_remote_address.html>
-  remote_address(Self) -> @Gio.SocketAddress? = _
+  fn remote_address(Self) -> @Gio.SocketAddress? = _
   /// Retrieves the IP address associated with the remote end of a
   /// connection.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_remote_host.html>
-  remote_host(Self) -> String? = _
+  fn remote_host(Self) -> String? = _
   /// Get the request body of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_request_body.html>
-  request_body(Self) -> MessageBody = _
+  fn request_body(Self) -> MessageBody = _
   /// Get the request headers of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_request_headers.html>
-  request_headers(Self) -> MessageHeaders = _
+  fn request_headers(Self) -> MessageHeaders = _
   /// Get the response body of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_response_body.html>
-  response_body(Self) -> MessageBody = _
+  fn response_body(Self) -> MessageBody = _
   /// Get the response headers of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_response_headers.html>
-  response_headers(Self) -> MessageHeaders = _
+  fn response_headers(Self) -> MessageHeaders = _
   /// Retrieves the [class@Gio.Socket] that @msg is associated with.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_socket.html>
-  socket(Self) -> @Gio.Socket? = _
+  fn socket(Self) -> @Gio.Socket? = _
   /// Get the HTTP status code of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_status.html>
-  status(Self) -> UInt = _
+  fn status(Self) -> UInt32 = _
   /// Gets the peer's #GTlsCertificate associated with @msg's connection.
   /// Note that this is not set yet during the emission of
   /// SoupServerMessage::accept-certificate signal.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_tls_peer_certificate.html>
-  tls_peer_certificate(Self) -> @Gio.TlsCertificate? = _
+  fn tls_peer_certificate(Self) -> @Gio.TlsCertificate? = _
   /// Gets the errors associated with validating @msg's TLS peer certificate.
   /// Note that this is not set yet during the emission of
   /// SoupServerMessage::accept-certificate signal.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_tls_peer_certificate_errors.html>
-  tls_peer_certificate_errors(Self) -> @Gio.TlsCertificateFlags = _
+  fn tls_peer_certificate_errors(Self) -> @Gio.TlsCertificateFlags = _
   /// Get @msg's URI.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.get_uri.html>
-  uri(Self) -> @GLib.Uri = _
+  fn uri(Self) -> @GLib.Uri = _
   /// Gets if @msg represents an OPTIONS message with the path `*`.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.is_options_ping.html>
-  is_options_ping(Self) -> Bool = _
+  fn is_options_ping(Self) -> Bool = _
   /// Pauses I/O on @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.pause.html>
-  pause(Self) -> Unit = _
+  fn pause(Self) -> Unit = _
   /// Set the HTTP version of @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.set_http_version.html>
-  set_http_version(Self, HTTPVersion) -> Unit = _
+  fn set_http_version(Self, HTTPVersion) -> Unit = _
   /// Sets @msg's status_code to @status_code and adds a Location header
   /// pointing to @redirect_uri. Use this from a [class@Server] when you
   /// want to redirect the client to another URI.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.set_redirect.html>
-  set_redirect(Self, UInt, String) -> Unit = _
+  fn set_redirect(Self, UInt32, String) -> Unit = _
   /// Sets @msg's status code to @status_code.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.set_status.html>
-  set_status(Self, UInt, reason_phrase? : String) -> Unit = _
+  fn set_status(Self, UInt32, reason_phrase? : String) -> Unit = _
   /// "Steals" the HTTP connection associated with @msg from its #SoupServer. This
   /// happens immediately, regardless of the current state of the connection; if
   /// the response to @msg has not yet finished being sent, then it will be
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.steal_connection.html>
-  steal_connection(Self) -> @Gio.IOStream = _
+  fn steal_connection(Self) -> @Gio.IOStream = _
   /// Resumes I/O on @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.ServerMessage.unpause.html>
-  unpause(Self) -> Unit = _
+  fn unpause(Self) -> Unit = _
   /// Emitted during the @msg's connection TLS handshake
   /// after client TLS certificate has been received.
   /// You can return %TRUE to accept @tls_certificate despite
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.accept-certificate.html>
-  connect_accept_certificate(Self, (ServerMessage, @Gio.TlsCertificate, @Gio.TlsCertificateFlags) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_accept_certificate(
+    Self,
+    (ServerMessage, @Gio.TlsCertificate, @Gio.TlsCertificateFlags) -> Bool,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when the @msg's socket is connected and the TLS handshake completed.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.connected.html>
-  connect_connected(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_connected(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when the @msg's socket is disconnected.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.disconnected.html>
-  connect_disconnected(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_disconnected(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when all HTTP processing is finished for a message.
   /// (After [signal@ServerMessage::wrote-body]).
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.finished.html>
-  connect_finished(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_finished(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted after receiving the complete request body.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.got-body.html>
-  connect_got_body(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_got_body(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted after receiving a chunk of a message body.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.got-chunk.html>
-  connect_got_chunk(Self, (ServerMessage, @GLib.GBytes) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_got_chunk(
+    Self,
+    (ServerMessage, @GLib.GBytes) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted after receiving the Request-Line and request headers.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.got-headers.html>
-  connect_got_headers(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_got_headers(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted immediately after writing the complete response body for a
   /// message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.wrote-body.html>
-  connect_wrote_body(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_wrote_body(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted immediately after writing a portion of the message
   /// body to the network.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.wrote-body-data.html>
-  connect_wrote_body_data(Self, (ServerMessage, UInt) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_wrote_body_data(
+    Self,
+    (ServerMessage, UInt32) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted immediately after writing a body chunk for a message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.wrote-chunk.html>
-  connect_wrote_chunk(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_wrote_chunk(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted immediately after writing the response headers for a
   /// message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.wrote-headers.html>
-  connect_wrote_headers(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_wrote_headers(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted immediately after writing a 1xx (Informational) response.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.ServerMessage.wrote-informational.html>
-  connect_wrote_informational(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_wrote_informational(Self, (ServerMessage) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_http_version_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_server_message_get_http_version"
+extern "C" fn c_soup_server_message_get_http_version_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_server_message_get_http_version"
 
 ///|
-impl IsServerMessage with http_version(self) {
+impl IsServerMessage with fn http_version(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_http_version_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10085,10 +13190,12 @@ impl IsServerMessage with http_version(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_local_address_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_local_address"
+extern "C" fn c_soup_server_message_get_local_address_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_local_address"
 
 ///|
-impl IsServerMessage with local_address(self) {
+impl IsServerMessage with fn local_address(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_local_address_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10097,10 +13204,12 @@ impl IsServerMessage with local_address(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_method_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_server_message_get_method"
+extern "C" fn c_soup_server_message_get_method_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_server_message_get_method"
 
 ///|
-impl IsServerMessage with get_method(self) {
+impl IsServerMessage with fn get_method(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_method_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10109,10 +13218,12 @@ impl IsServerMessage with get_method(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_reason_phrase_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_server_message_get_reason_phrase"
+extern "C" fn c_soup_server_message_get_reason_phrase_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_server_message_get_reason_phrase"
 
 ///|
-impl IsServerMessage with reason_phrase(self) {
+impl IsServerMessage with fn reason_phrase(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_reason_phrase_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10121,10 +13232,12 @@ impl IsServerMessage with reason_phrase(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_remote_address_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_remote_address"
+extern "C" fn c_soup_server_message_get_remote_address_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_remote_address"
 
 ///|
-impl IsServerMessage with remote_address(self) {
+impl IsServerMessage with fn remote_address(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_remote_address_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10133,10 +13246,12 @@ impl IsServerMessage with remote_address(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_remote_host_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_server_message_get_remote_host"
+extern "C" fn c_soup_server_message_get_remote_host_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_server_message_get_remote_host"
 
 ///|
-impl IsServerMessage with remote_host(self) {
+impl IsServerMessage with fn remote_host(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_remote_host_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10145,10 +13260,12 @@ impl IsServerMessage with remote_host(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_request_body_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_request_body"
+extern "C" fn c_soup_server_message_get_request_body_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_request_body"
 
 ///|
-impl IsServerMessage with request_body(self) {
+impl IsServerMessage with fn request_body(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_request_body_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10160,25 +13277,30 @@ impl IsServerMessage with request_body(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_request_headers_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_request_headers"
+extern "C" fn c_soup_server_message_get_request_headers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_request_headers"
 
 ///|
-impl IsServerMessage with request_headers(self) {
+impl IsServerMessage with fn request_headers(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_request_headers_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => MessageHeaders::from_boxed(h)
-    None => abort("unexpected NULL from soup_server_message_get_request_headers")
+    None =>
+      abort("unexpected NULL from soup_server_message_get_request_headers")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_response_body_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_response_body"
+extern "C" fn c_soup_server_message_get_response_body_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_response_body"
 
 ///|
-impl IsServerMessage with response_body(self) {
+impl IsServerMessage with fn response_body(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_response_body_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10190,25 +13312,30 @@ impl IsServerMessage with response_body(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_response_headers_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_response_headers"
+extern "C" fn c_soup_server_message_get_response_headers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_response_headers"
 
 ///|
-impl IsServerMessage with response_headers(self) {
+impl IsServerMessage with fn response_headers(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_response_headers_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => MessageHeaders::from_boxed(h)
-    None => abort("unexpected NULL from soup_server_message_get_response_headers")
+    None =>
+      abort("unexpected NULL from soup_server_message_get_response_headers")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_socket_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_socket"
+extern "C" fn c_soup_server_message_get_socket_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_socket"
 
 ///|
-impl IsServerMessage with socket(self) {
+impl IsServerMessage with fn socket(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_socket_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10217,10 +13344,12 @@ impl IsServerMessage with socket(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_status_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_server_message_get_status"
+extern "C" fn c_soup_server_message_get_status_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_server_message_get_status"
 
 ///|
-impl IsServerMessage with status(self) {
+impl IsServerMessage with fn status(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_status_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10229,10 +13358,12 @@ impl IsServerMessage with status(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_tls_peer_certificate_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_tls_peer_certificate"
+extern "C" fn c_soup_server_message_get_tls_peer_certificate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_tls_peer_certificate"
 
 ///|
-impl IsServerMessage with tls_peer_certificate(self) {
+impl IsServerMessage with fn tls_peer_certificate(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_tls_peer_certificate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10241,22 +13372,28 @@ impl IsServerMessage with tls_peer_certificate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_tls_peer_certificate_errors_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_server_message_get_tls_peer_certificate_errors"
+extern "C" fn c_soup_server_message_get_tls_peer_certificate_errors_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_server_message_get_tls_peer_certificate_errors"
 
 ///|
-impl IsServerMessage with tls_peer_certificate_errors(self) {
+impl IsServerMessage with fn tls_peer_certificate_errors(self) {
   let self_h = self.as_soup_server_message().0
-  let raw = c_soup_server_message_get_tls_peer_certificate_errors_method_(self_h)
+  let raw = c_soup_server_message_get_tls_peer_certificate_errors_method_(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @Gio.TlsCertificateFlags::from_raw(raw)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_get_uri_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_uri"
+extern "C" fn c_soup_server_message_get_uri_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_get_uri"
 
 ///|
-impl IsServerMessage with uri(self) {
+impl IsServerMessage with fn uri(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_get_uri_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10268,10 +13405,12 @@ impl IsServerMessage with uri(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_is_options_ping_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_server_message_is_options_ping"
+extern "C" fn c_soup_server_message_is_options_ping_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_server_message_is_options_ping"
 
 ///|
-impl IsServerMessage with is_options_ping(self) {
+impl IsServerMessage with fn is_options_ping(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_is_options_ping_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10280,10 +13419,12 @@ impl IsServerMessage with is_options_ping(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_pause_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_message_pause"
+extern "C" fn c_soup_server_message_pause_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_message_pause"
 
 ///|
-impl IsServerMessage with pause(self) {
+impl IsServerMessage with fn pause(self) {
   let self_h = self.as_soup_server_message().0
   c_soup_server_message_pause_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10291,10 +13432,13 @@ impl IsServerMessage with pause(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_set_http_version_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_soup_server_message_set_http_version"
+extern "C" fn c_soup_server_message_set_http_version_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_soup_server_message_set_http_version"
 
 ///|
-impl IsServerMessage with set_http_version(self, version : HTTPVersion) {
+impl IsServerMessage with fn set_http_version(self, version : HTTPVersion) {
   let self_h = self.as_soup_server_message().0
   c_soup_server_message_set_http_version_method_(self_h, version.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10302,10 +13446,18 @@ impl IsServerMessage with set_http_version(self, version : HTTPVersion) {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_soup_server_message_set_redirect_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : String) -> Unit = "mbt_soup_server_message_set_redirect"
+extern "C" fn c_soup_server_message_set_redirect_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : String,
+) -> Unit = "mbt_soup_server_message_set_redirect"
 
 ///|
-impl IsServerMessage with set_redirect(self, status_code : UInt, redirect_uri : String) {
+impl IsServerMessage with fn set_redirect(
+  self,
+  status_code : UInt32,
+  redirect_uri : String,
+) {
   let self_h = self.as_soup_server_message().0
   let arg_1 = redirect_uri
   c_soup_server_message_set_redirect_method_(self_h, status_code, arg_1)
@@ -10315,10 +13467,18 @@ impl IsServerMessage with set_redirect(self, status_code : UInt, redirect_uri : 
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_soup_server_message_set_status_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : String) -> Unit = "mbt_soup_server_message_set_status"
+extern "C" fn c_soup_server_message_set_status_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : String,
+) -> Unit = "mbt_soup_server_message_set_status"
 
 ///|
-impl IsServerMessage with set_status(self, status_code : UInt, reason_phrase? : String) {
+impl IsServerMessage with fn set_status(
+  self,
+  status_code : UInt32,
+  reason_phrase? : String,
+) {
   let self_h = self.as_soup_server_message().0
   let arg_1 = @LinuxRuntime.string_or_null(reason_phrase)
   c_soup_server_message_set_status_method_(self_h, status_code, arg_1)
@@ -10328,10 +13488,12 @@ impl IsServerMessage with set_status(self, status_code : UInt, reason_phrase? : 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_steal_connection_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_steal_connection"
+extern "C" fn c_soup_server_message_steal_connection_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_server_message_steal_connection"
 
 ///|
-impl IsServerMessage with steal_connection(self) {
+impl IsServerMessage with fn steal_connection(self) {
   let self_h = self.as_soup_server_message().0
   let raw = c_soup_server_message_steal_connection_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10343,76 +13505,124 @@ impl IsServerMessage with steal_connection(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_server_message_unpause_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_server_message_unpause"
+extern "C" fn c_soup_server_message_unpause_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_server_message_unpause"
 
 ///|
-impl IsServerMessage with unpause(self) {
+impl IsServerMessage with fn unpause(self) {
   let self_h = self.as_soup_server_message().0
   c_soup_server_message_unpause_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-impl IsServerMessage with connect_accept_certificate(self, f, after?) {
+impl IsServerMessage with fn connect_accept_certificate(self, f, after?) {
   let sig = "accept-certificate"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_bool_obj_bits(h, sig, fn(g, x_self, x_0, x_1) { if g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1) { 1 } else { 0 } }, fn(w_self, w_0, w_1) { f(ServerMessage::from_gobject(w_self), @Gio.TlsCertificate::from_gobject(w_0), @Gio.TlsCertificateFlags::from_raw(w_1)) }, aft)
+  let raw_id = c_connect_sig_bool_obj_bits(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          x_1,
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    fn(w_self, w_0, w_1) {
+      f(
+        ServerMessage::from_gobject(w_self),
+        @Gio.TlsCertificate::from_gobject(w_0),
+        @Gio.TlsCertificateFlags::from_raw(w_1),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_connected(self, f, after?) {
+impl IsServerMessage with fn connect_connected(self, f, after?) {
   let sig = "connected"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_disconnected(self, f, after?) {
+impl IsServerMessage with fn connect_disconnected(self, f, after?) {
   let sig = "disconnected"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_finished(self, f, after?) {
+impl IsServerMessage with fn connect_finished(self, f, after?) {
   let sig = "finished"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_got_body(self, f, after?) {
+impl IsServerMessage with fn connect_got_body(self, f, after?) {
   let sig = "got-body"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -10422,138 +13632,208 @@ impl IsServerMessage with connect_got_body(self, f, after?) {
 extern "C" fn c_connect_sig_void_box_glib_g_bytes(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_soup_connect_void_box_glib_g_bytes"
 
 ///|
-impl IsServerMessage with connect_got_chunk(self, f, after?) {
+impl IsServerMessage with fn connect_got_chunk(self, f, after?) {
   let sig = "got-chunk"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_box_glib_g_bytes(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) }, fn(w_self, w_0) { f(ServerMessage::from_gobject(w_self), @GLib.GBytes::from_boxed(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_box_glib_g_bytes(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(ServerMessage::from_gobject(w_self), @GLib.GBytes::from_boxed(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_got_headers(self, f, after?) {
+impl IsServerMessage with fn connect_got_headers(self, f, after?) {
   let sig = "got-headers"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_wrote_body(self, f, after?) {
+impl IsServerMessage with fn connect_wrote_body(self, f, after?) {
   let sig = "wrote-body"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_wrote_body_data(self, f, after?) {
+impl IsServerMessage with fn connect_wrote_body_data(self, f, after?) {
   let sig = "wrote-body-data"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_u32(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) }, fn(w_self, w_0) { f(ServerMessage::from_gobject(w_self), w_0) }, aft)
+  let raw_id = c_connect_sig_void_u32(
+    h,
+    sig,
+    fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) },
+    fn(w_self, w_0) { f(ServerMessage::from_gobject(w_self), w_0) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_wrote_chunk(self, f, after?) {
+impl IsServerMessage with fn connect_wrote_chunk(self, f, after?) {
   let sig = "wrote-chunk"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_wrote_headers(self, f, after?) {
+impl IsServerMessage with fn connect_wrote_headers(self, f, after?) {
   let sig = "wrote-headers"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsServerMessage with connect_wrote_informational(self, f, after?) {
+impl IsServerMessage with fn connect_wrote_informational(self, f, after?) {
   let sig = "wrote-informational"
   let h = self.as_soup_server_message().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(ServerMessage::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(ServerMessage::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for ServerMessage with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for ServerMessage with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend ServerMessage with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend ServerMessage with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn ServerMessage::tap(self : ServerMessage, f : (ServerMessage) -> Unit raise?) -> ServerMessage raise? {
+pub fn ServerMessage::tap(
+  self : ServerMessage,
+  f : (ServerMessage) -> Unit raise?,
+) -> ServerMessage raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ServerMessage with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for ServerMessage with fn from_gobject(h) {
   ServerMessage(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ServerMessage with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for ServerMessage with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ServerMessage_get_type())
 }
 
 ///|
-pub extend ServerMessage with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend ServerMessage with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `ServerMessage` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] ServerMessage::cast(obj : S) -> ServerMessage? {
+pub fn[S : @LinuxRuntime.IsGObject] ServerMessage::cast(
+  obj : S,
+) -> ServerMessage? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for ServerMessage with equal(self, other) {
+pub impl Eq for ServerMessage with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10561,7 +13841,7 @@ pub impl Eq for ServerMessage with equal(self, other) {
 pub extend ServerMessage with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ServerMessage with hash_combine(self, hasher) {
+pub impl Hash for ServerMessage with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10569,7 +13849,7 @@ pub impl Hash for ServerMessage with hash_combine(self, hasher) {
 pub extend ServerMessage with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ServerMessage with output(self, logger) {
+pub impl Show for ServerMessage with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -10577,7 +13857,7 @@ pub impl Show for ServerMessage with output(self, logger) {
 pub extend ServerMessage with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ServerMessage with to_repr(self) {
+pub impl @debug.Debug for ServerMessage with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10585,15 +13865,51 @@ pub impl @debug.Debug for ServerMessage with to_repr(self) {
 pub extend ServerMessage with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsServerMessage for ServerMessage with as_soup_server_message(self) {
+pub impl IsServerMessage for ServerMessage with fn as_soup_server_message(self) {
   self
 }
 
 ///|
-pub extend ServerMessage with IsServerMessage::{as_soup_server_message, http_version, local_address, get_method, reason_phrase, remote_address, remote_host, request_body, request_headers, response_body, response_headers, socket, status, tls_peer_certificate, tls_peer_certificate_errors, uri, is_options_ping, pause, set_http_version, set_redirect, set_status, steal_connection, unpause, connect_accept_certificate, connect_connected, connect_disconnected, connect_finished, connect_got_body, connect_got_chunk, connect_got_headers, connect_wrote_body, connect_wrote_body_data, connect_wrote_chunk, connect_wrote_headers, connect_wrote_informational}
+pub extend ServerMessage with IsServerMessage::{
+  as_soup_server_message,
+  http_version,
+  local_address,
+  get_method,
+  reason_phrase,
+  remote_address,
+  remote_host,
+  request_body,
+  request_headers,
+  response_body,
+  response_headers,
+  socket,
+  status,
+  tls_peer_certificate,
+  tls_peer_certificate_errors,
+  uri,
+  is_options_ping,
+  pause,
+  set_http_version,
+  set_redirect,
+  set_status,
+  steal_connection,
+  unpause,
+  connect_accept_certificate,
+  connect_connected,
+  connect_disconnected,
+  connect_finished,
+  connect_got_body,
+  connect_got_chunk,
+  connect_got_headers,
+  connect_wrote_body,
+  connect_wrote_body_data,
+  connect_wrote_chunk,
+  connect_wrote_headers,
+  connect_wrote_informational,
+}
 
 ///|
-pub impl @GObject.IsObject for ServerMessage with as_gobject_object(self) {
+pub impl @GObject.IsObject for ServerMessage with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -10602,12 +13918,44 @@ pub impl @GObject.IsObject for ServerMessage with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn ServerMessage::connect_notify(self : ServerMessage, f : (ServerMessage, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(ServerMessage::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn ServerMessage::connect_notify(
+  self : ServerMessage,
+  f : (ServerMessage, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        ServerMessage::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend ServerMessage with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend ServerMessage with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Soup session state object.
@@ -10621,197 +13969,234 @@ extern "C" fn c_Session_get_type() -> UInt64 = "mbt_soup_session_get_type"
 ///|
 /// Methods of `Session`, available on it and every subtype; `as_soup_session` upcasts.
 pub(open) trait IsSession: @GObject.IsObject {
-  as_soup_session(Self) -> Session
+  fn as_soup_session(Self) -> Session
   /// Cancels all pending requests in @session and closes all idle
   /// persistent connections.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.abort.html>
-  abort(Self) -> Unit = _
+  fn abort(Self) -> Unit = _
   /// Adds @feature's functionality to @session. You cannot add multiple
   /// features of the same [alias@GLib.Type] to a session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.add_feature.html>
-  add_feature(Self, &IsSessionFeature) -> Unit = _
+  fn add_feature(Self, &IsSessionFeature) -> Unit = _
   /// If @feature_type is the type of a class that implements
   /// [iface@SessionFeature], this creates a new feature of that type and
   /// adds it to @session as with [method@Session.add_feature]. You can use
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.add_feature_by_type.html>
-  add_feature_by_type(Self, @LinuxRuntime.GType) -> Unit = _
+  fn add_feature_by_type(Self, @LinuxRuntime.GType) -> Unit = _
   /// Get the value used by @session for the "Accept-Language" header on new
   /// requests.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_accept_language.html>
-  accept_language(Self) -> String? = _
+  fn accept_language(Self) -> String? = _
   /// Gets whether @session automatically sets the "Accept-Language" header on new
   /// requests.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_accept_language_auto.html>
-  accept_language_auto(Self) -> Bool = _
+  fn accept_language_auto(Self) -> Bool = _
   /// Gets the [class@Message] of the @result asynchronous operation This is useful
   /// to get the [class@Message] of an asynchronous operation started by @session
   /// from its [callback@Gio.AsyncReadyCallback].
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_async_result_message.html>
-  get_async_result_message(Self, &@Gio.IsAsyncResult) -> Message? = _
+  fn get_async_result_message(Self, &@Gio.IsAsyncResult) -> Message? = _
   /// Gets the feature in @session of type @feature_type.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_feature.html>
-  get_feature(Self, @LinuxRuntime.GType) -> SessionFeature? = _
+  fn get_feature(Self, @LinuxRuntime.GType) -> SessionFeature? = _
   /// Gets the feature in @session of type @feature_type, provided
   /// that it is not disabled for @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_feature_for_message.html>
-  get_feature_for_message(Self, @LinuxRuntime.GType, &IsMessage) -> SessionFeature? = _
+  fn get_feature_for_message(Self, @LinuxRuntime.GType, &IsMessage) -> SessionFeature? = _
   /// Get the timeout in seconds for idle connection lifetime currently used by
   /// @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_idle_timeout.html>
-  idle_timeout(Self) -> UInt = _
+  fn idle_timeout(Self) -> UInt32 = _
   /// Get the [class@Gio.InetSocketAddress] to use for the client side of
   /// connections in @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_local_address.html>
-  local_address(Self) -> @Gio.InetSocketAddress? = _
+  fn local_address(Self) -> @Gio.InetSocketAddress? = _
   /// Get the maximum number of connections that @session can open at once.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_max_conns.html>
-  max_conns(Self) -> UInt = _
+  fn max_conns(Self) -> UInt32 = _
   /// Get the maximum number of connections that @session can open at once to a
   /// given host.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_max_conns_per_host.html>
-  max_conns_per_host(Self) -> UInt = _
+  fn max_conns_per_host(Self) -> UInt32 = _
   /// Get the [iface@Gio.ProxyResolver] currently used by @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_proxy_resolver.html>
-  proxy_resolver(Self) -> @Gio.ProxyResolver? = _
+  fn proxy_resolver(Self) -> @Gio.ProxyResolver? = _
   /// Gets the remote connectable if one set.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_remote_connectable.html>
-  remote_connectable(Self) -> @Gio.SocketConnectable? = _
+  fn remote_connectable(Self) -> @Gio.SocketConnectable? = _
   /// Get the timeout in seconds for socket I/O operations currently used by
   /// @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_timeout.html>
-  timeout(Self) -> UInt = _
+  fn timeout(Self) -> UInt32 = _
   /// Get the [class@Gio.TlsDatabase] currently used by @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_tls_database.html>
-  tls_database(Self) -> @Gio.TlsDatabase? = _
+  fn tls_database(Self) -> @Gio.TlsDatabase? = _
   /// Get the [class@Gio.TlsInteraction] currently used by @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_tls_interaction.html>
-  tls_interaction(Self) -> @Gio.TlsInteraction? = _
+  fn tls_interaction(Self) -> @Gio.TlsInteraction? = _
   /// Get the value used by @session for the "User-Agent" header on new requests.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.get_user_agent.html>
-  user_agent(Self) -> String? = _
+  fn user_agent(Self) -> String? = _
   /// Tests if @session has at a feature of type @feature_type (which can
   /// be the type of either a [iface@SessionFeature], or else a subtype of
   /// some class managed by another feature, such as [class@Auth]).
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.has_feature.html>
-  has_feature(Self, @LinuxRuntime.GType) -> Bool = _
+  fn has_feature(Self, @LinuxRuntime.GType) -> Bool = _
   /// Removes @feature's functionality from @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.remove_feature.html>
-  remove_feature(Self, &IsSessionFeature) -> Unit = _
+  fn remove_feature(Self, &IsSessionFeature) -> Unit = _
   /// Removes all features of type @feature_type (or any subclass of
   /// @feature_type) from @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.remove_feature_by_type.html>
-  remove_feature_by_type(Self, @LinuxRuntime.GType) -> Unit = _
+  fn remove_feature_by_type(Self, @LinuxRuntime.GType) -> Unit = _
   /// Synchronously sends @msg and waits for the beginning of a response.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.send.html>
-  send(Self, &IsMessage, cancellable? : &@Gio.IsCancellable) -> @Gio.InputStream raise @LinuxRuntime.GError = _
+  fn send(Self, &IsMessage, cancellable? : &@Gio.IsCancellable) -> @Gio.InputStream raise @LinuxRuntime.GError = _
   /// Synchronously sends @msg and reads the response body.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.send_and_read.html>
-  send_and_read(Self, &IsMessage, cancellable? : &@Gio.IsCancellable) -> Bytes raise @LinuxRuntime.GError = _
+  fn send_and_read(Self, &IsMessage, cancellable? : &@Gio.IsCancellable) -> Bytes raise @LinuxRuntime.GError = _
   /// Synchronously sends @msg and splices the response body stream into @out_stream.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.send_and_splice.html>
-  send_and_splice(Self, &IsMessage, &@Gio.IsOutputStream, flags? : @Gio.OutputStreamSpliceFlags, cancellable? : &@Gio.IsCancellable) -> Int64 raise @LinuxRuntime.GError = _
+  fn send_and_splice(
+    Self,
+    &IsMessage,
+    &@Gio.IsOutputStream,
+    flags? : @Gio.OutputStreamSpliceFlags,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Int64 raise @LinuxRuntime.GError = _
   /// Set the value to use for the "Accept-Language" header on [class@Message]s
   /// sent from @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.set_accept_language.html>
-  set_accept_language(Self, String) -> Unit = _
+  fn set_accept_language(Self, String) -> Unit = _
   /// Set whether @session will automatically set the "Accept-Language" header on
   /// requests using a value generated from system languages based on
   /// [func@GLib.get_language_names].
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.set_accept_language_auto.html>
-  set_accept_language_auto(Self, Bool) -> Unit = _
+  fn set_accept_language_auto(Self, Bool) -> Unit = _
   /// Set a timeout in seconds for idle connection lifetime to be used by @session
   /// on new connections.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.set_idle_timeout.html>
-  set_idle_timeout(Self, UInt) -> Unit = _
+  fn set_idle_timeout(Self, UInt32) -> Unit = _
   /// Set a [iface@Gio.ProxyResolver] to be used by @session on new connections.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.set_proxy_resolver.html>
-  set_proxy_resolver(Self, &@Gio.IsProxyResolver?) -> Unit = _
+  fn set_proxy_resolver(Self, &@Gio.IsProxyResolver?) -> Unit = _
   /// Set a timeout in seconds for socket I/O operations to be used by @session
   /// on new connections.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.set_timeout.html>
-  set_timeout(Self, UInt) -> Unit = _
+  fn set_timeout(Self, UInt32) -> Unit = _
   /// Set a [class@GIo.TlsDatabase] to be used by @session on new connections.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.set_tls_database.html>
-  set_tls_database(Self, &@Gio.IsTlsDatabase?) -> Unit = _
+  fn set_tls_database(Self, &@Gio.IsTlsDatabase?) -> Unit = _
   /// Set a [class@Gio.TlsInteraction] to be used by @session on new connections.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.set_tls_interaction.html>
-  set_tls_interaction(Self, &@Gio.IsTlsInteraction?) -> Unit = _
+  fn set_tls_interaction(Self, &@Gio.IsTlsInteraction?) -> Unit = _
   /// Set the value to use for the "User-Agent" header on [class@Message]s sent
   /// from @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.set_user_agent.html>
-  set_user_agent(Self, String) -> Unit = _
+  fn set_user_agent(Self, String) -> Unit = _
   /// Start a preconnection to @msg.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.preconnect_async.html>
-  async preconnect_async(Self, &IsMessage, io_priority? : Int, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn preconnect_async(
+    Self,
+    &IsMessage,
+    io_priority? : Int32,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Asynchronously sends @msg and reads the response body.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.send_and_read_async.html>
-  async send_and_read_async(Self, &IsMessage, io_priority? : Int, cancellable? : &@Gio.IsCancellable) -> Bytes raise @LinuxRuntime.GError = _
+  async fn send_and_read_async(
+    Self,
+    &IsMessage,
+    io_priority? : Int32,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bytes raise @LinuxRuntime.GError = _
   /// Asynchronously sends @msg and splices the response body stream into @out_stream.
   /// When @callback is called, then either @msg has been sent and its response body
   /// spliced, or else an error has occurred.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.send_and_splice_async.html>
-  async send_and_splice_async(Self, &IsMessage, &@Gio.IsOutputStream, flags? : @Gio.OutputStreamSpliceFlags, io_priority? : Int, cancellable? : &@Gio.IsCancellable) -> Int64 raise @LinuxRuntime.GError = _
+  async fn send_and_splice_async(
+    Self,
+    &IsMessage,
+    &@Gio.IsOutputStream,
+    flags? : @Gio.OutputStreamSpliceFlags,
+    io_priority? : Int32,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Int64 raise @LinuxRuntime.GError = _
   /// Asynchronously sends @msg and waits for the beginning of a response.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.send_async.html>
-  async send_async(Self, &IsMessage, io_priority? : Int, cancellable? : &@Gio.IsCancellable) -> @Gio.InputStream raise @LinuxRuntime.GError = _
+  async fn send_async(
+    Self,
+    &IsMessage,
+    io_priority? : Int32,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> @Gio.InputStream raise @LinuxRuntime.GError = _
   /// Asynchronously creates a [class@WebsocketConnection] to communicate with a
   /// remote server.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.Session.websocket_connect_async.html>
-  async websocket_connect_async(Self, &IsMessage, origin? : String, protocols? : ArrayView[String], io_priority? : Int, cancellable? : &@Gio.IsCancellable) -> WebsocketConnection raise @LinuxRuntime.GError = _
+  async fn websocket_connect_async(
+    Self,
+    &IsMessage,
+    origin? : String,
+    protocols? : ArrayView[String],
+    io_priority? : Int32,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> WebsocketConnection raise @LinuxRuntime.GError = _
   /// Emitted when a request is queued on @session.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Session.request-queued.html>
-  connect_request_queued(Self, (Session, Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_request_queued(Self, (Session, Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when a request is removed from @session's queue,
   /// indicating that @session is done with it.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.Session.request-unqueued.html>
-  connect_request_unqueued(Self, (Session, Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_request_unqueued(Self, (Session, Message) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_abort_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_session_abort"
+extern "C" fn c_soup_session_abort_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_session_abort"
 
 ///|
-impl IsSession with abort(self) {
+impl IsSession with fn abort(self) {
   let self_h = self.as_soup_session().0
   c_soup_session_abort_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10819,10 +14204,13 @@ impl IsSession with abort(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_session_add_feature_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_session_add_feature"
+extern "C" fn c_soup_session_add_feature_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_session_add_feature"
 
 ///|
-impl IsSession with add_feature(self, feature : &IsSessionFeature) {
+impl IsSession with fn add_feature(self, feature : &IsSessionFeature) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(feature)
   c_soup_session_add_feature_method_(self_h, arg_0)
@@ -10832,10 +14220,16 @@ impl IsSession with add_feature(self, feature : &IsSessionFeature) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_add_feature_by_type_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_soup_session_add_feature_by_type"
+extern "C" fn c_soup_session_add_feature_by_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_soup_session_add_feature_by_type"
 
 ///|
-impl IsSession with add_feature_by_type(self, feature_type : @LinuxRuntime.GType) {
+impl IsSession with fn add_feature_by_type(
+  self,
+  feature_type : @LinuxRuntime.GType,
+) {
   let self_h = self.as_soup_session().0
   c_soup_session_add_feature_by_type_method_(self_h, feature_type.raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10843,10 +14237,12 @@ impl IsSession with add_feature_by_type(self, feature_type : @LinuxRuntime.GType
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_accept_language_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_session_get_accept_language"
+extern "C" fn c_soup_session_get_accept_language_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_session_get_accept_language"
 
 ///|
-impl IsSession with accept_language(self) {
+impl IsSession with fn accept_language(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_accept_language_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10855,10 +14251,12 @@ impl IsSession with accept_language(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_accept_language_auto_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_session_get_accept_language_auto"
+extern "C" fn c_soup_session_get_accept_language_auto_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_session_get_accept_language_auto"
 
 ///|
-impl IsSession with accept_language_auto(self) {
+impl IsSession with fn accept_language_auto(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_accept_language_auto_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10867,10 +14265,16 @@ impl IsSession with accept_language_auto(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_session_get_async_result_message_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_async_result_message"
+extern "C" fn c_soup_session_get_async_result_message_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_async_result_message"
 
 ///|
-impl IsSession with get_async_result_message(self, result : &@Gio.IsAsyncResult) {
+impl IsSession with fn get_async_result_message(
+  self,
+  result : &@Gio.IsAsyncResult,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_soup_session_get_async_result_message_method_(self_h, arg_0)
@@ -10881,10 +14285,13 @@ impl IsSession with get_async_result_message(self, result : &@Gio.IsAsyncResult)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_feature_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_feature"
+extern "C" fn c_soup_session_get_feature_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_feature"
 
 ///|
-impl IsSession with get_feature(self, feature_type : @LinuxRuntime.GType) {
+impl IsSession with fn get_feature(self, feature_type : @LinuxRuntime.GType) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_feature_method_(self_h, feature_type.raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10893,13 +14300,25 @@ impl IsSession with get_feature(self, feature_type : @LinuxRuntime.GType) {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_soup_session_get_feature_for_message_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_feature_for_message"
+extern "C" fn c_soup_session_get_feature_for_message_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_feature_for_message"
 
 ///|
-impl IsSession with get_feature_for_message(self, feature_type : @LinuxRuntime.GType, msg : &IsMessage) {
+impl IsSession with fn get_feature_for_message(
+  self,
+  feature_type : @LinuxRuntime.GType,
+  msg : &IsMessage,
+) {
   let self_h = self.as_soup_session().0
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(msg)
-  let raw = c_soup_session_get_feature_for_message_method_(self_h, feature_type.raw(), arg_1)
+  let raw = c_soup_session_get_feature_for_message_method_(
+    self_h,
+    feature_type.raw(),
+    arg_1,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_1)
   @LinuxRuntime.adopt_gobject(raw).map(SessionFeature::from_gobject)
@@ -10907,10 +14326,12 @@ impl IsSession with get_feature_for_message(self, feature_type : @LinuxRuntime.G
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_idle_timeout_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_session_get_idle_timeout"
+extern "C" fn c_soup_session_get_idle_timeout_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_session_get_idle_timeout"
 
 ///|
-impl IsSession with idle_timeout(self) {
+impl IsSession with fn idle_timeout(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_idle_timeout_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10919,10 +14340,12 @@ impl IsSession with idle_timeout(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_local_address_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_local_address"
+extern "C" fn c_soup_session_get_local_address_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_local_address"
 
 ///|
-impl IsSession with local_address(self) {
+impl IsSession with fn local_address(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_local_address_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10931,10 +14354,12 @@ impl IsSession with local_address(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_max_conns_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_session_get_max_conns"
+extern "C" fn c_soup_session_get_max_conns_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_session_get_max_conns"
 
 ///|
-impl IsSession with max_conns(self) {
+impl IsSession with fn max_conns(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_max_conns_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10943,10 +14368,12 @@ impl IsSession with max_conns(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_max_conns_per_host_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_session_get_max_conns_per_host"
+extern "C" fn c_soup_session_get_max_conns_per_host_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_session_get_max_conns_per_host"
 
 ///|
-impl IsSession with max_conns_per_host(self) {
+impl IsSession with fn max_conns_per_host(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_max_conns_per_host_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10955,10 +14382,12 @@ impl IsSession with max_conns_per_host(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_proxy_resolver_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_proxy_resolver"
+extern "C" fn c_soup_session_get_proxy_resolver_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_proxy_resolver"
 
 ///|
-impl IsSession with proxy_resolver(self) {
+impl IsSession with fn proxy_resolver(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_proxy_resolver_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10967,10 +14396,12 @@ impl IsSession with proxy_resolver(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_remote_connectable_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_remote_connectable"
+extern "C" fn c_soup_session_get_remote_connectable_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_remote_connectable"
 
 ///|
-impl IsSession with remote_connectable(self) {
+impl IsSession with fn remote_connectable(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_remote_connectable_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10979,10 +14410,12 @@ impl IsSession with remote_connectable(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_timeout_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_session_get_timeout"
+extern "C" fn c_soup_session_get_timeout_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_session_get_timeout"
 
 ///|
-impl IsSession with timeout(self) {
+impl IsSession with fn timeout(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_timeout_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10991,10 +14424,12 @@ impl IsSession with timeout(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_tls_database_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_tls_database"
+extern "C" fn c_soup_session_get_tls_database_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_tls_database"
 
 ///|
-impl IsSession with tls_database(self) {
+impl IsSession with fn tls_database(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_tls_database_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11003,10 +14438,12 @@ impl IsSession with tls_database(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_tls_interaction_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_tls_interaction"
+extern "C" fn c_soup_session_get_tls_interaction_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_get_tls_interaction"
 
 ///|
-impl IsSession with tls_interaction(self) {
+impl IsSession with fn tls_interaction(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_tls_interaction_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11015,10 +14452,12 @@ impl IsSession with tls_interaction(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_get_user_agent_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_session_get_user_agent"
+extern "C" fn c_soup_session_get_user_agent_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_session_get_user_agent"
 
 ///|
-impl IsSession with user_agent(self) {
+impl IsSession with fn user_agent(self) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_get_user_agent_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11027,10 +14466,13 @@ impl IsSession with user_agent(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_has_feature_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Bool = "mbt_soup_session_has_feature"
+extern "C" fn c_soup_session_has_feature_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Bool = "mbt_soup_session_has_feature"
 
 ///|
-impl IsSession with has_feature(self, feature_type : @LinuxRuntime.GType) {
+impl IsSession with fn has_feature(self, feature_type : @LinuxRuntime.GType) {
   let self_h = self.as_soup_session().0
   let raw = c_soup_session_has_feature_method_(self_h, feature_type.raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11039,10 +14481,13 @@ impl IsSession with has_feature(self, feature_type : @LinuxRuntime.GType) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_session_remove_feature_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_session_remove_feature"
+extern "C" fn c_soup_session_remove_feature_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_session_remove_feature"
 
 ///|
-impl IsSession with remove_feature(self, feature : &IsSessionFeature) {
+impl IsSession with fn remove_feature(self, feature : &IsSessionFeature) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(feature)
   c_soup_session_remove_feature_method_(self_h, arg_0)
@@ -11052,10 +14497,16 @@ impl IsSession with remove_feature(self, feature : &IsSessionFeature) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_remove_feature_by_type_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_soup_session_remove_feature_by_type"
+extern "C" fn c_soup_session_remove_feature_by_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_soup_session_remove_feature_by_type"
 
 ///|
-impl IsSession with remove_feature_by_type(self, feature_type : @LinuxRuntime.GType) {
+impl IsSession with fn remove_feature_by_type(
+  self,
+  feature_type : @LinuxRuntime.GType,
+) {
   let self_h = self.as_soup_session().0
   c_soup_session_remove_feature_by_type_method_(self_h, feature_type.raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11063,13 +14514,23 @@ impl IsSession with remove_feature_by_type(self, feature_type : @LinuxRuntime.GT
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_session_send_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_send"
+extern "C" fn c_soup_session_send_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_send"
 
 ///|
-impl IsSession with send(self, msg : &IsMessage, cancellable? : &@Gio.IsCancellable) {
+impl IsSession with fn send(
+  self,
+  msg : &IsMessage,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_soup_session_send_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -11083,13 +14544,23 @@ impl IsSession with send(self, msg : &IsMessage, cancellable? : &@Gio.IsCancella
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_soup_session_send_and_read_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_send_and_read"
+extern "C" fn c_soup_session_send_and_read_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_send_and_read"
 
 ///|
-impl IsSession with send_and_read(self, msg : &IsMessage, cancellable? : &@Gio.IsCancellable) {
+impl IsSession with fn send_and_read(
+  self,
+  msg : &IsMessage,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_soup_session_send_and_read_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -11103,15 +14574,38 @@ impl IsSession with send_and_read(self, msg : &IsMessage, cancellable? : &@Gio.I
 
 ///|
 #borrow(self_h, p_0, p_1, p_3)
-extern "C" fn c_soup_session_send_and_splice_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle) -> Int64 = "mbt_soup_session_send_and_splice"
+extern "C" fn c_soup_session_send_and_splice_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+) -> Int64 = "mbt_soup_session_send_and_splice"
 
 ///|
-impl IsSession with send_and_splice(self, msg : &IsMessage, out_stream : &@Gio.IsOutputStream, flags? : @Gio.OutputStreamSpliceFlags, cancellable? : &@Gio.IsCancellable) {
+impl IsSession with fn send_and_splice(
+  self,
+  msg : &IsMessage,
+  out_stream : &@Gio.IsOutputStream,
+  flags? : @Gio.OutputStreamSpliceFlags,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(out_stream)
-  let arg_3 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_soup_session_send_and_splice_method_(self_h, arg_0, arg_1, match flags { Some(f) => f.raw; None => 0U }, arg_3)
+  let arg_3 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_soup_session_send_and_splice_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -11122,10 +14616,13 @@ impl IsSession with send_and_splice(self, msg : &IsMessage, out_stream : &@Gio.I
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_session_set_accept_language_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_soup_session_set_accept_language"
+extern "C" fn c_soup_session_set_accept_language_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_session_set_accept_language"
 
 ///|
-impl IsSession with set_accept_language(self, accept_language : String) {
+impl IsSession with fn set_accept_language(self, accept_language : String) {
   let self_h = self.as_soup_session().0
   let arg_0 = accept_language
   c_soup_session_set_accept_language_method_(self_h, arg_0)
@@ -11135,10 +14632,16 @@ impl IsSession with set_accept_language(self, accept_language : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_set_accept_language_auto_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_soup_session_set_accept_language_auto"
+extern "C" fn c_soup_session_set_accept_language_auto_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_soup_session_set_accept_language_auto"
 
 ///|
-impl IsSession with set_accept_language_auto(self, accept_language_auto : Bool) {
+impl IsSession with fn set_accept_language_auto(
+  self,
+  accept_language_auto : Bool,
+) {
   let self_h = self.as_soup_session().0
   c_soup_session_set_accept_language_auto_method_(self_h, accept_language_auto)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11146,10 +14649,13 @@ impl IsSession with set_accept_language_auto(self, accept_language_auto : Bool) 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_set_idle_timeout_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_soup_session_set_idle_timeout"
+extern "C" fn c_soup_session_set_idle_timeout_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_soup_session_set_idle_timeout"
 
 ///|
-impl IsSession with set_idle_timeout(self, timeout : UInt) {
+impl IsSession with fn set_idle_timeout(self, timeout : UInt32) {
   let self_h = self.as_soup_session().0
   c_soup_session_set_idle_timeout_method_(self_h, timeout)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11157,12 +14663,20 @@ impl IsSession with set_idle_timeout(self, timeout : UInt) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_session_set_proxy_resolver_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_session_set_proxy_resolver"
+extern "C" fn c_soup_session_set_proxy_resolver_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_session_set_proxy_resolver"
 
 ///|
-impl IsSession with set_proxy_resolver(self, proxy_resolver : &@Gio.IsProxyResolver?) {
+impl IsSession with fn set_proxy_resolver(
+  self,
+  proxy_resolver : &@Gio.IsProxyResolver?,
+) {
   let self_h = self.as_soup_session().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(proxy_resolver.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    proxy_resolver.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_soup_session_set_proxy_resolver_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -11170,10 +14684,13 @@ impl IsSession with set_proxy_resolver(self, proxy_resolver : &@Gio.IsProxyResol
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_session_set_timeout_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_soup_session_set_timeout"
+extern "C" fn c_soup_session_set_timeout_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_soup_session_set_timeout"
 
 ///|
-impl IsSession with set_timeout(self, timeout : UInt) {
+impl IsSession with fn set_timeout(self, timeout : UInt32) {
   let self_h = self.as_soup_session().0
   c_soup_session_set_timeout_method_(self_h, timeout)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11181,12 +14698,20 @@ impl IsSession with set_timeout(self, timeout : UInt) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_session_set_tls_database_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_session_set_tls_database"
+extern "C" fn c_soup_session_set_tls_database_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_session_set_tls_database"
 
 ///|
-impl IsSession with set_tls_database(self, tls_database : &@Gio.IsTlsDatabase?) {
+impl IsSession with fn set_tls_database(
+  self,
+  tls_database : &@Gio.IsTlsDatabase?,
+) {
   let self_h = self.as_soup_session().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(tls_database.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    tls_database.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_soup_session_set_tls_database_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -11194,12 +14719,20 @@ impl IsSession with set_tls_database(self, tls_database : &@Gio.IsTlsDatabase?) 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_session_set_tls_interaction_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_session_set_tls_interaction"
+extern "C" fn c_soup_session_set_tls_interaction_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_session_set_tls_interaction"
 
 ///|
-impl IsSession with set_tls_interaction(self, tls_interaction : &@Gio.IsTlsInteraction?) {
+impl IsSession with fn set_tls_interaction(
+  self,
+  tls_interaction : &@Gio.IsTlsInteraction?,
+) {
   let self_h = self.as_soup_session().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(tls_interaction.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    tls_interaction.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_soup_session_set_tls_interaction_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -11207,10 +14740,13 @@ impl IsSession with set_tls_interaction(self, tls_interaction : &@Gio.IsTlsInter
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_session_set_user_agent_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_soup_session_set_user_agent"
+extern "C" fn c_soup_session_set_user_agent_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_session_set_user_agent"
 
 ///|
-impl IsSession with set_user_agent(self, user_agent : String) {
+impl IsSession with fn set_user_agent(self, user_agent : String) {
   let self_h = self.as_soup_session().0
   let arg_0 = user_agent
   c_soup_session_set_user_agent_method_(self_h, arg_0)
@@ -11220,14 +14756,29 @@ impl IsSession with set_user_agent(self, user_agent : String) {
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_soup_session_preconnect_async_async_start_Session(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_soup_session_preconnect_async__async_start"
+extern "C" fn c_soup_session_preconnect_async_async_start_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_soup_session_preconnect_async__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_soup_session_preconnect_finish_async_finish_Session(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_soup_session_preconnect_finish__async_finish"
+extern "C" fn c_soup_session_preconnect_finish_async_finish_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_soup_session_preconnect_finish__async_finish"
 
 ///|
-impl IsSession with preconnect_async(self, msg : &IsMessage, io_priority? : Int, cancellable? : &@Gio.IsCancellable) {
+impl IsSession with fn preconnect_async(
+  self,
+  msg : &IsMessage,
+  io_priority? : Int32,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_2 = match cancellable {
@@ -11235,7 +14786,14 @@ impl IsSession with preconnect_async(self, msg : &IsMessage, io_priority? : Int,
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_soup_session_preconnect_async_async_start_Session(self_h, arg_0, io_priority.unwrap_or(0), arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_soup_session_preconnect_async_async_start_Session(
+    self_h,
+    arg_0,
+    io_priority.unwrap_or(0),
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_2)
@@ -11249,14 +14807,29 @@ impl IsSession with preconnect_async(self, msg : &IsMessage, io_priority? : Int,
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_soup_session_send_and_read_async_async_start_Session(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_soup_session_send_and_read_async__async_start"
+extern "C" fn c_soup_session_send_and_read_async_async_start_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_soup_session_send_and_read_async__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_soup_session_send_and_read_finish_async_finish_Session(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_send_and_read_finish__async_finish"
+extern "C" fn c_soup_session_send_and_read_finish_async_finish_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_send_and_read_finish__async_finish"
 
 ///|
-impl IsSession with send_and_read_async(self, msg : &IsMessage, io_priority? : Int, cancellable? : &@Gio.IsCancellable) {
+impl IsSession with fn send_and_read_async(
+  self,
+  msg : &IsMessage,
+  io_priority? : Int32,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_2 = match cancellable {
@@ -11264,12 +14837,21 @@ impl IsSession with send_and_read_async(self, msg : &IsMessage, io_priority? : I
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_soup_session_send_and_read_async_async_start_Session(self_h, arg_0, io_priority.unwrap_or(0), arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_soup_session_send_and_read_async_async_start_Session(
+    self_h,
+    arg_0,
+    io_priority.unwrap_or(0),
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_2)
   let res = box_.wait(cancellable=arg_2)
-  let raw = c_soup_session_send_and_read_finish_async_finish_Session(self_h, res)
+  let raw = c_soup_session_send_and_read_finish_async_finish_Session(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -11281,14 +14863,33 @@ impl IsSession with send_and_read_async(self, msg : &IsMessage, io_priority? : I
 
 ///|
 #borrow(self_h, p_0, p_1, p_4)
-extern "C" fn c_soup_session_send_and_splice_async_async_start_Session(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle, p_2 : UInt, p_3 : Int, p_4 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_soup_session_send_and_splice_async__async_start"
+extern "C" fn c_soup_session_send_and_splice_async_async_start_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : UInt32,
+  p_3 : Int32,
+  p_4 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_soup_session_send_and_splice_async__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_soup_session_send_and_splice_finish_async_finish_Session(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Int64 = "mbt_soup_session_send_and_splice_finish__async_finish"
+extern "C" fn c_soup_session_send_and_splice_finish_async_finish_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Int64 = "mbt_soup_session_send_and_splice_finish__async_finish"
 
 ///|
-impl IsSession with send_and_splice_async(self, msg : &IsMessage, out_stream : &@Gio.IsOutputStream, flags? : @Gio.OutputStreamSpliceFlags, io_priority? : Int, cancellable? : &@Gio.IsCancellable) {
+impl IsSession with fn send_and_splice_async(
+  self,
+  msg : &IsMessage,
+  out_stream : &@Gio.IsOutputStream,
+  flags? : @Gio.OutputStreamSpliceFlags,
+  io_priority? : Int32,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(out_stream)
@@ -11297,13 +14898,27 @@ impl IsSession with send_and_splice_async(self, msg : &IsMessage, out_stream : &
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_soup_session_send_and_splice_async_async_start_Session(self_h, arg_0, arg_1, match flags { Some(f) => f.raw; None => 0U }, io_priority.unwrap_or(0), arg_4, box_.callback_addr(), box_.retain_userdata())
+  c_soup_session_send_and_splice_async_async_start_Session(
+    self_h,
+    arg_0,
+    arg_1,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    io_priority.unwrap_or(0),
+    arg_4,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_4)
   let res = box_.wait(cancellable=arg_4)
-  let raw = c_soup_session_send_and_splice_finish_async_finish_Session(self_h, res)
+  let raw = c_soup_session_send_and_splice_finish_async_finish_Session(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -11312,14 +14927,29 @@ impl IsSession with send_and_splice_async(self, msg : &IsMessage, out_stream : &
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_soup_session_send_async_async_start_Session(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_soup_session_send_async__async_start"
+extern "C" fn c_soup_session_send_async_async_start_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_soup_session_send_async__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_soup_session_send_finish_async_finish_Session(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_send_finish__async_finish"
+extern "C" fn c_soup_session_send_finish_async_finish_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_send_finish__async_finish"
 
 ///|
-impl IsSession with send_async(self, msg : &IsMessage, io_priority? : Int, cancellable? : &@Gio.IsCancellable) {
+impl IsSession with fn send_async(
+  self,
+  msg : &IsMessage,
+  io_priority? : Int32,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_2 = match cancellable {
@@ -11327,7 +14957,14 @@ impl IsSession with send_async(self, msg : &IsMessage, io_priority? : Int, cance
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_soup_session_send_async_async_start_Session(self_h, arg_0, io_priority.unwrap_or(0), arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_soup_session_send_async_async_start_Session(
+    self_h,
+    arg_0,
+    io_priority.unwrap_or(0),
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_2)
@@ -11344,14 +14981,33 @@ impl IsSession with send_async(self, msg : &IsMessage, io_priority? : Int, cance
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_4)
-extern "C" fn c_soup_session_websocket_connect_async_async_start_Session(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : FixedArray[String], p_3 : Int, p_4 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_soup_session_websocket_connect_async__async_start"
+extern "C" fn c_soup_session_websocket_connect_async_async_start_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : FixedArray[String],
+  p_3 : Int32,
+  p_4 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_soup_session_websocket_connect_async__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_soup_session_websocket_connect_finish_async_finish_Session(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_websocket_connect_finish__async_finish"
+extern "C" fn c_soup_session_websocket_connect_finish_async_finish_Session(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_session_websocket_connect_finish__async_finish"
 
 ///|
-impl IsSession with websocket_connect_async(self, msg : &IsMessage, origin? : String, protocols? : ArrayView[String], io_priority? : Int, cancellable? : &@Gio.IsCancellable) {
+impl IsSession with fn websocket_connect_async(
+  self,
+  msg : &IsMessage,
+  origin? : String,
+  protocols? : ArrayView[String],
+  io_priority? : Int32,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_soup_session().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(msg)
   let arg_1 = @LinuxRuntime.string_or_null(origin)
@@ -11361,14 +15017,25 @@ impl IsSession with websocket_connect_async(self, msg : &IsMessage, origin? : St
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_soup_session_websocket_connect_async_async_start_Session(self_h, arg_0, arg_1, arg_2, io_priority.unwrap_or(0), arg_4, box_.callback_addr(), box_.retain_userdata())
+  c_soup_session_websocket_connect_async_async_start_Session(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    io_priority.unwrap_or(0),
+    arg_4,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_strv(arg_2)
   @LinuxRuntime.keep_alive_gobject(arg_4)
   let res = box_.wait(cancellable=arg_4)
-  let raw = c_soup_session_websocket_connect_finish_async_finish_Session(self_h, res)
+  let raw = c_soup_session_websocket_connect_finish_async_finish_Session(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -11379,27 +15046,53 @@ impl IsSession with websocket_connect_async(self, msg : &IsMessage, origin? : St
 }
 
 ///|
-impl IsSession with connect_request_queued(self, f, after?) {
+impl IsSession with fn connect_request_queued(self, f, after?) {
   let sig = "request-queued"
   let h = self.as_soup_session().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_obj(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) }, fn(w_self, w_0) { f(Session::from_gobject(w_self), Message::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(Session::from_gobject(w_self), Message::from_gobject(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsSession with connect_request_unqueued(self, f, after?) {
+impl IsSession with fn connect_request_unqueued(self, f, after?) {
   let sig = "request-unqueued"
   let h = self.as_soup_session().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_obj(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) }, fn(w_self, w_0) { f(Session::from_gobject(w_self), Message::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(Session::from_gobject(w_self), Message::from_gobject(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -11420,27 +15113,37 @@ pub fn Session::new() -> Session {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Session with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Session with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Session with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Session with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Session::tap(self : Session, f : (Session) -> Unit raise?) -> Session raise? {
+pub fn Session::tap(
+  self : Session,
+  f : (Session) -> Unit raise?,
+) -> Session raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Session with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Session with fn from_gobject(h) {
   Session(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Session with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Session with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Session_get_type())
 }
 
@@ -11454,7 +15157,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Session::cast(obj : S) -> Session? {
 }
 
 ///|
-pub impl Eq for Session with equal(self, other) {
+pub impl Eq for Session with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -11462,7 +15165,7 @@ pub impl Eq for Session with equal(self, other) {
 pub extend Session with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Session with hash_combine(self, hasher) {
+pub impl Hash for Session with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -11470,7 +15173,7 @@ pub impl Hash for Session with hash_combine(self, hasher) {
 pub extend Session with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Session with output(self, logger) {
+pub impl Show for Session with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -11478,7 +15181,7 @@ pub impl Show for Session with output(self, logger) {
 pub extend Session with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Session with to_repr(self) {
+pub impl @debug.Debug for Session with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -11486,15 +15189,56 @@ pub impl @debug.Debug for Session with to_repr(self) {
 pub extend Session with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsSession for Session with as_soup_session(self) {
+pub impl IsSession for Session with fn as_soup_session(self) {
   self
 }
 
 ///|
-pub extend Session with IsSession::{as_soup_session, abort, add_feature, add_feature_by_type, accept_language, accept_language_auto, get_async_result_message, get_feature, get_feature_for_message, idle_timeout, local_address, max_conns, max_conns_per_host, proxy_resolver, remote_connectable, timeout, tls_database, tls_interaction, user_agent, has_feature, remove_feature, remove_feature_by_type, send, send_and_read, send_and_splice, set_accept_language, set_accept_language_auto, set_idle_timeout, set_proxy_resolver, set_timeout, set_tls_database, set_tls_interaction, set_user_agent, preconnect_async, send_and_read_async, send_and_splice_async, send_async, websocket_connect_async, connect_request_queued, connect_request_unqueued}
+pub extend Session with IsSession::{
+  as_soup_session,
+  abort,
+  add_feature,
+  add_feature_by_type,
+  accept_language,
+  accept_language_auto,
+  get_async_result_message,
+  get_feature,
+  get_feature_for_message,
+  idle_timeout,
+  local_address,
+  max_conns,
+  max_conns_per_host,
+  proxy_resolver,
+  remote_connectable,
+  timeout,
+  tls_database,
+  tls_interaction,
+  user_agent,
+  has_feature,
+  remove_feature,
+  remove_feature_by_type,
+  send,
+  send_and_read,
+  send_and_splice,
+  set_accept_language,
+  set_accept_language_auto,
+  set_idle_timeout,
+  set_proxy_resolver,
+  set_timeout,
+  set_tls_database,
+  set_tls_interaction,
+  set_user_agent,
+  preconnect_async,
+  send_and_read_async,
+  send_and_splice_async,
+  send_async,
+  websocket_connect_async,
+  connect_request_queued,
+  connect_request_unqueued,
+}
 
 ///|
-pub impl @GObject.IsObject for Session with as_gobject_object(self) {
+pub impl @GObject.IsObject for Session with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -11503,12 +15247,41 @@ pub impl @GObject.IsObject for Session with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Session::connect_notify(self : Session, f : (Session, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Session::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Session::connect_notify(
+  self : Session,
+  f : (Session, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Session::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Session with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Session with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// The WebSocket Protocol
@@ -11522,102 +15295,118 @@ extern "C" fn c_WebsocketConnection_get_type() -> UInt64 = "mbt_soup_websocket_c
 ///|
 /// Methods of `WebsocketConnection`, available on it and every subtype; `as_soup_websocket_connection` upcasts.
 pub(open) trait IsWebsocketConnection: @GObject.IsObject {
-  as_soup_websocket_connection(Self) -> WebsocketConnection
+  fn as_soup_websocket_connection(Self) -> WebsocketConnection
   /// Close the connection in an orderly fashion.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.close.html>
-  close(Self, UInt16, data? : String) -> Unit = _
+  fn close(Self, UInt16, data? : String) -> Unit = _
   /// Get the close code received from the WebSocket peer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_close_code.html>
-  close_code(Self) -> UInt16 = _
+  fn close_code(Self) -> UInt16 = _
   /// Get the close data received from the WebSocket peer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_close_data.html>
-  close_data(Self) -> String = _
+  fn close_data(Self) -> String = _
   /// Get the connection type (client/server) of the connection.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_connection_type.html>
-  connection_type(Self) -> WebsocketConnectionType = _
+  fn connection_type(Self) -> WebsocketConnectionType = _
   /// Get the extensions chosen via negotiation with the peer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_extensions.html>
-  extensions(Self) -> Array[WebsocketExtension] = _
+  fn extensions(Self) -> Array[WebsocketExtension] = _
   /// Get the I/O stream the WebSocket is communicating over.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_io_stream.html>
-  io_stream(Self) -> @Gio.IOStream = _
+  fn io_stream(Self) -> @Gio.IOStream = _
   /// Gets the keepalive interval in seconds or 0 if disabled.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_keepalive_interval.html>
-  keepalive_interval(Self) -> UInt = _
+  fn keepalive_interval(Self) -> UInt32 = _
   /// Gets the maximum payload size allowed for incoming packets.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_max_incoming_payload_size.html>
-  max_incoming_payload_size(Self) -> UInt64 = _
+  fn max_incoming_payload_size(Self) -> UInt64 = _
   /// Get the origin of the WebSocket.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_origin.html>
-  origin(Self) -> String? = _
+  fn origin(Self) -> String? = _
   /// Get the protocol chosen via negotiation with the peer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_protocol.html>
-  protocol(Self) -> String? = _
+  fn protocol(Self) -> String? = _
   /// Get the current state of the WebSocket.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_state.html>
-  state(Self) -> WebsocketState = _
+  fn state(Self) -> WebsocketState = _
   /// Get the URI of the WebSocket.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.get_uri.html>
-  uri(Self) -> @GLib.Uri = _
+  fn uri(Self) -> @GLib.Uri = _
   /// Send a message of the given @type to the peer. Note that this method,
   /// allows to send text messages containing %NULL characters.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.send_message.html>
-  send_message(Self, WebsocketDataType, Bytes) -> Unit = _
+  fn send_message(Self, WebsocketDataType, Bytes) -> Unit = _
   /// Send a %NULL-terminated text (UTF-8) message to the peer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.send_text.html>
-  send_text(Self, String) -> Unit = _
+  fn send_text(Self, String) -> Unit = _
   /// Sets the interval in seconds on when to send a ping message which will serve
   /// as a keepalive message.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.set_keepalive_interval.html>
-  set_keepalive_interval(Self, UInt) -> Unit = _
+  fn set_keepalive_interval(Self, UInt32) -> Unit = _
   /// Sets the maximum payload size allowed for incoming packets.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketConnection.set_max_incoming_payload_size.html>
-  set_max_incoming_payload_size(Self, UInt64) -> Unit = _
+  fn set_max_incoming_payload_size(Self, UInt64) -> Unit = _
   /// Emitted when the connection has completely closed.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.WebsocketConnection.closed.html>
-  connect_closed(Self, (WebsocketConnection) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_closed(Self, (WebsocketConnection) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// This signal will be emitted during an orderly close.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.WebsocketConnection.closing.html>
-  connect_closing(Self, (WebsocketConnection) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_closing(Self, (WebsocketConnection) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when an error occurred on the WebSocket.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.WebsocketConnection.error.html>
-  connect_error(Self, (WebsocketConnection, @GLib.GError) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_error(
+    Self,
+    (WebsocketConnection, @GLib.GError) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when we receive a message from the peer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.WebsocketConnection.message.html>
-  connect_message(Self, (WebsocketConnection, Int, @GLib.GBytes) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_message(
+    Self,
+    (WebsocketConnection, Int32, @GLib.GBytes) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when we receive a Pong frame (solicited or
   /// unsolicited) from the peer.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/signal.WebsocketConnection.pong.html>
-  connect_pong(Self, (WebsocketConnection, @GLib.GBytes) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_pong(
+    Self,
+    (WebsocketConnection, @GLib.GBytes) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_soup_websocket_connection_close_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt16, p_1 : String) -> Unit = "mbt_soup_websocket_connection_close"
+extern "C" fn c_soup_websocket_connection_close_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt16,
+  p_1 : String,
+) -> Unit = "mbt_soup_websocket_connection_close"
 
 ///|
-impl IsWebsocketConnection with close(self, code : UInt16, data? : String) {
+impl IsWebsocketConnection with fn close(self, code : UInt16, data? : String) {
   let self_h = self.as_soup_websocket_connection().0
   let arg_1 = @LinuxRuntime.string_or_null(data)
   c_soup_websocket_connection_close_method_(self_h, code, arg_1)
@@ -11627,10 +15416,12 @@ impl IsWebsocketConnection with close(self, code : UInt16, data? : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_close_code_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt16 = "mbt_soup_websocket_connection_get_close_code"
+extern "C" fn c_soup_websocket_connection_get_close_code_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt16 = "mbt_soup_websocket_connection_get_close_code"
 
 ///|
-impl IsWebsocketConnection with close_code(self) {
+impl IsWebsocketConnection with fn close_code(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_close_code_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11639,10 +15430,12 @@ impl IsWebsocketConnection with close_code(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_close_data_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_websocket_connection_get_close_data"
+extern "C" fn c_soup_websocket_connection_get_close_data_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_websocket_connection_get_close_data"
 
 ///|
-impl IsWebsocketConnection with close_data(self) {
+impl IsWebsocketConnection with fn close_data(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_close_data_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11651,10 +15444,12 @@ impl IsWebsocketConnection with close_data(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_connection_type_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_websocket_connection_get_connection_type"
+extern "C" fn c_soup_websocket_connection_get_connection_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_websocket_connection_get_connection_type"
 
 ///|
-impl IsWebsocketConnection with connection_type(self) {
+impl IsWebsocketConnection with fn connection_type(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_connection_type_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11663,10 +15458,12 @@ impl IsWebsocketConnection with connection_type(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_extensions_method_(self_h : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_soup_websocket_connection_get_extensions"
+extern "C" fn c_soup_websocket_connection_get_extensions_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_soup_websocket_connection_get_extensions"
 
 ///|
-impl IsWebsocketConnection with extensions(self) {
+impl IsWebsocketConnection with fn extensions(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_extensions_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11675,25 +15472,30 @@ impl IsWebsocketConnection with extensions(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_io_stream_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_websocket_connection_get_io_stream"
+extern "C" fn c_soup_websocket_connection_get_io_stream_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_websocket_connection_get_io_stream"
 
 ///|
-impl IsWebsocketConnection with io_stream(self) {
+impl IsWebsocketConnection with fn io_stream(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_io_stream_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => @Gio.IOStream::from_gobject(h)
-    None => abort("unexpected NULL from soup_websocket_connection_get_io_stream")
+    None =>
+      abort("unexpected NULL from soup_websocket_connection_get_io_stream")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_keepalive_interval_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_soup_websocket_connection_get_keepalive_interval"
+extern "C" fn c_soup_websocket_connection_get_keepalive_interval_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_soup_websocket_connection_get_keepalive_interval"
 
 ///|
-impl IsWebsocketConnection with keepalive_interval(self) {
+impl IsWebsocketConnection with fn keepalive_interval(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_keepalive_interval_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11702,22 +15504,28 @@ impl IsWebsocketConnection with keepalive_interval(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_max_incoming_payload_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_soup_websocket_connection_get_max_incoming_payload_size"
+extern "C" fn c_soup_websocket_connection_get_max_incoming_payload_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_soup_websocket_connection_get_max_incoming_payload_size"
 
 ///|
-impl IsWebsocketConnection with max_incoming_payload_size(self) {
+impl IsWebsocketConnection with fn max_incoming_payload_size(self) {
   let self_h = self.as_soup_websocket_connection().0
-  let raw = c_soup_websocket_connection_get_max_incoming_payload_size_method_(self_h)
+  let raw = c_soup_websocket_connection_get_max_incoming_payload_size_method_(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_origin_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_websocket_connection_get_origin"
+extern "C" fn c_soup_websocket_connection_get_origin_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_websocket_connection_get_origin"
 
 ///|
-impl IsWebsocketConnection with origin(self) {
+impl IsWebsocketConnection with fn origin(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_origin_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11726,10 +15534,12 @@ impl IsWebsocketConnection with origin(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_protocol_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_websocket_connection_get_protocol"
+extern "C" fn c_soup_websocket_connection_get_protocol_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_websocket_connection_get_protocol"
 
 ///|
-impl IsWebsocketConnection with protocol(self) {
+impl IsWebsocketConnection with fn protocol(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_protocol_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11738,10 +15548,12 @@ impl IsWebsocketConnection with protocol(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_state_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_soup_websocket_connection_get_state"
+extern "C" fn c_soup_websocket_connection_get_state_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_soup_websocket_connection_get_state"
 
 ///|
-impl IsWebsocketConnection with state(self) {
+impl IsWebsocketConnection with fn state(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_state_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11750,10 +15562,12 @@ impl IsWebsocketConnection with state(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_get_uri_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_websocket_connection_get_uri"
+extern "C" fn c_soup_websocket_connection_get_uri_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_websocket_connection_get_uri"
 
 ///|
-impl IsWebsocketConnection with uri(self) {
+impl IsWebsocketConnection with fn uri(self) {
   let self_h = self.as_soup_websocket_connection().0
   let raw = c_soup_websocket_connection_get_uri_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11765,23 +15579,38 @@ impl IsWebsocketConnection with uri(self) {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_soup_websocket_connection_send_message_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_websocket_connection_send_message"
+extern "C" fn c_soup_websocket_connection_send_message_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_websocket_connection_send_message"
 
 ///|
-impl IsWebsocketConnection with send_message(self, type_ : WebsocketDataType, message : Bytes) {
+impl IsWebsocketConnection with fn send_message(
+  self,
+  type_ : WebsocketDataType,
+  message : Bytes,
+) {
   let self_h = self.as_soup_websocket_connection().0
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(message)
-  c_soup_websocket_connection_send_message_method_(self_h, type_.to_raw(), arg_1)
+  c_soup_websocket_connection_send_message_method_(
+    self_h,
+    type_.to_raw(),
+    arg_1,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_1)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_soup_websocket_connection_send_text_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_soup_websocket_connection_send_text"
+extern "C" fn c_soup_websocket_connection_send_text_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_soup_websocket_connection_send_text"
 
 ///|
-impl IsWebsocketConnection with send_text(self, text : String) {
+impl IsWebsocketConnection with fn send_text(self, text : String) {
   let self_h = self.as_soup_websocket_connection().0
   let arg_0 = text
   c_soup_websocket_connection_send_text_method_(self_h, arg_0)
@@ -11791,10 +15620,16 @@ impl IsWebsocketConnection with send_text(self, text : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_set_keepalive_interval_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_soup_websocket_connection_set_keepalive_interval"
+extern "C" fn c_soup_websocket_connection_set_keepalive_interval_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_soup_websocket_connection_set_keepalive_interval"
 
 ///|
-impl IsWebsocketConnection with set_keepalive_interval(self, interval : UInt) {
+impl IsWebsocketConnection with fn set_keepalive_interval(
+  self,
+  interval : UInt32,
+) {
   let self_h = self.as_soup_websocket_connection().0
   c_soup_websocket_connection_set_keepalive_interval_method_(self_h, interval)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11802,37 +15637,57 @@ impl IsWebsocketConnection with set_keepalive_interval(self, interval : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_connection_set_max_incoming_payload_size_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_soup_websocket_connection_set_max_incoming_payload_size"
+extern "C" fn c_soup_websocket_connection_set_max_incoming_payload_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_soup_websocket_connection_set_max_incoming_payload_size"
 
 ///|
-impl IsWebsocketConnection with set_max_incoming_payload_size(self, max_incoming_payload_size : UInt64) {
+impl IsWebsocketConnection with fn set_max_incoming_payload_size(
+  self,
+  max_incoming_payload_size : UInt64,
+) {
   let self_h = self.as_soup_websocket_connection().0
-  c_soup_websocket_connection_set_max_incoming_payload_size_method_(self_h, max_incoming_payload_size)
+  c_soup_websocket_connection_set_max_incoming_payload_size_method_(
+    self_h, max_incoming_payload_size,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-impl IsWebsocketConnection with connect_closed(self, f, after?) {
+impl IsWebsocketConnection with fn connect_closed(self, f, after?) {
   let sig = "closed"
   let h = self.as_soup_websocket_connection().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(WebsocketConnection::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(WebsocketConnection::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsWebsocketConnection with connect_closing(self, f, after?) {
+impl IsWebsocketConnection with fn connect_closing(self, f, after?) {
   let sig = "closing"
   let h = self.as_soup_websocket_connection().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(WebsocketConnection::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(WebsocketConnection::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -11842,20 +15697,42 @@ impl IsWebsocketConnection with connect_closing(self, f, after?) {
 extern "C" fn c_connect_sig_void_box_glib_g_error(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_soup_connect_void_box_glib_g_error"
 
 ///|
-impl IsWebsocketConnection with connect_error(self, f, after?) {
+impl IsWebsocketConnection with fn connect_error(self, f, after?) {
   let sig = "error"
   let h = self.as_soup_websocket_connection().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_box_glib_g_error(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) }, fn(w_self, w_0) { f(WebsocketConnection::from_gobject(w_self), @GLib.GError::from_boxed(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_box_glib_g_error(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(
+        WebsocketConnection::from_gobject(w_self),
+        @GLib.GError::from_boxed(w_0),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -11865,52 +15742,114 @@ impl IsWebsocketConnection with connect_error(self, f, after?) {
 extern "C" fn c_connect_sig_void_i32_box_glib_g_bytes(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, Int, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, Int, @LinuxRuntime.NullableHandle) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, Int, @LinuxRuntime.BoxedHandle) -> Unit,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, Int32, @LinuxRuntime.BoxedHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      Int32,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, Int32, @LinuxRuntime.BoxedHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_soup_connect_void_i32_box_glib_g_bytes"
 
 ///|
-impl IsWebsocketConnection with connect_message(self, f, after?) {
+impl IsWebsocketConnection with fn connect_message(self, f, after?) {
   let sig = "message"
   let h = self.as_soup_websocket_connection().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_i32_box_glib_g_bytes(h, sig, fn(g, x_self, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0, @LinuxRuntime.adopt_boxed(x_1).unwrap()) }, fn(w_self, w_0, w_1) { f(WebsocketConnection::from_gobject(w_self), w_0, @GLib.GBytes::from_boxed(w_1)) }, aft)
+  let raw_id = c_connect_sig_void_i32_box_glib_g_bytes(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        x_0,
+        @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+      )
+    },
+    fn(w_self, w_0, w_1) {
+      f(
+        WebsocketConnection::from_gobject(w_self),
+        w_0,
+        @GLib.GBytes::from_boxed(w_1),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsWebsocketConnection with connect_pong(self, f, after?) {
+impl IsWebsocketConnection with fn connect_pong(self, f, after?) {
   let sig = "pong"
   let h = self.as_soup_websocket_connection().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_box_glib_g_bytes(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) }, fn(w_self, w_0) { f(WebsocketConnection::from_gobject(w_self), @GLib.GBytes::from_boxed(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_box_glib_g_bytes(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(
+        WebsocketConnection::from_gobject(w_self),
+        @GLib.GBytes::from_boxed(w_0),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
 #borrow(p_0, p_1, p_3, p_4, p_5)
-extern "C" fn c_soup_websocket_connection_new_constructor_WebsocketConnection(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int, p_3 : String, p_4 : String, p_5 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_soup_websocket_connection_new"
+extern "C" fn c_soup_websocket_connection_new_constructor_WebsocketConnection(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : String,
+  p_5 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_websocket_connection_new"
 
 ///|
 /// Creates a #SoupWebsocketConnection on @stream with the given active @extensions.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/ctor.WebsocketConnection.new.html>
-pub fn WebsocketConnection::new(stream : &@Gio.IsIOStream, uri : @GLib.Uri, type_ : WebsocketConnectionType, origin : String?, protocol : String?, extensions : @GLib.List) -> WebsocketConnection {
+pub fn WebsocketConnection::new(
+  stream : &@Gio.IsIOStream,
+  uri : @GLib.Uri,
+  type_ : WebsocketConnectionType,
+  origin : String?,
+  protocol : String?,
+  extensions : @GLib.List,
+) -> WebsocketConnection {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(stream)
   let arg_1 = uri.as_boxed()
   let arg_3 = @LinuxRuntime.string_or_null(origin)
   let arg_4 = @LinuxRuntime.string_or_null(protocol)
   let arg_5 = extensions.as_boxed()
-  let raw = c_soup_websocket_connection_new_constructor_WebsocketConnection(arg_0, arg_1, type_.to_raw(), arg_3, arg_4, arg_5)
+  let raw = c_soup_websocket_connection_new_constructor_WebsocketConnection(
+    arg_0,
+    arg_1,
+    type_.to_raw(),
+    arg_3,
+    arg_4,
+    arg_5,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -11923,41 +15862,60 @@ pub fn WebsocketConnection::new(stream : &@Gio.IsIOStream, uri : @GLib.Uri, type
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WebsocketConnection with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WebsocketConnection with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend WebsocketConnection with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WebsocketConnection with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WebsocketConnection::tap(self : WebsocketConnection, f : (WebsocketConnection) -> Unit raise?) -> WebsocketConnection raise? {
+pub fn WebsocketConnection::tap(
+  self : WebsocketConnection,
+  f : (WebsocketConnection) -> Unit raise?,
+) -> WebsocketConnection raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WebsocketConnection with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WebsocketConnection with fn from_gobject(
+  h,
+) {
   WebsocketConnection(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WebsocketConnection with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WebsocketConnection with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WebsocketConnection_get_type())
 }
 
 ///|
-pub extend WebsocketConnection with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WebsocketConnection with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WebsocketConnection` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WebsocketConnection::cast(obj : S) -> WebsocketConnection? {
+pub fn[S : @LinuxRuntime.IsGObject] WebsocketConnection::cast(
+  obj : S,
+) -> WebsocketConnection? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WebsocketConnection with equal(self, other) {
+pub impl Eq for WebsocketConnection with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -11965,7 +15923,7 @@ pub impl Eq for WebsocketConnection with equal(self, other) {
 pub extend WebsocketConnection with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketConnection with hash_combine(self, hasher) {
+pub impl Hash for WebsocketConnection with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -11973,7 +15931,7 @@ pub impl Hash for WebsocketConnection with hash_combine(self, hasher) {
 pub extend WebsocketConnection with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketConnection with output(self, logger) {
+pub impl Show for WebsocketConnection with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -11981,7 +15939,7 @@ pub impl Show for WebsocketConnection with output(self, logger) {
 pub extend WebsocketConnection with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketConnection with to_repr(self) {
+pub impl @debug.Debug for WebsocketConnection with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -11989,15 +15947,42 @@ pub impl @debug.Debug for WebsocketConnection with to_repr(self) {
 pub extend WebsocketConnection with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWebsocketConnection for WebsocketConnection with as_soup_websocket_connection(self) {
+pub impl IsWebsocketConnection for WebsocketConnection with fn as_soup_websocket_connection(
+  self,
+) {
   self
 }
 
 ///|
-pub extend WebsocketConnection with IsWebsocketConnection::{as_soup_websocket_connection, close, close_code, close_data, connection_type, extensions, io_stream, keepalive_interval, max_incoming_payload_size, origin, protocol, state, uri, send_message, send_text, set_keepalive_interval, set_max_incoming_payload_size, connect_closed, connect_closing, connect_error, connect_message, connect_pong}
+pub extend WebsocketConnection with IsWebsocketConnection::{
+  as_soup_websocket_connection,
+  close,
+  close_code,
+  close_data,
+  connection_type,
+  extensions,
+  io_stream,
+  keepalive_interval,
+  max_incoming_payload_size,
+  origin,
+  protocol,
+  state,
+  uri,
+  send_message,
+  send_text,
+  set_keepalive_interval,
+  set_max_incoming_payload_size,
+  connect_closed,
+  connect_closing,
+  connect_error,
+  connect_message,
+  connect_pong,
+}
 
 ///|
-pub impl @GObject.IsObject for WebsocketConnection with as_gobject_object(self) {
+pub impl @GObject.IsObject for WebsocketConnection with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -12006,12 +15991,46 @@ pub impl @GObject.IsObject for WebsocketConnection with as_gobject_object(self) 
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WebsocketConnection::connect_notify(self : WebsocketConnection, f : (WebsocketConnection, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WebsocketConnection::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WebsocketConnection::connect_notify(
+  self : WebsocketConnection,
+  f : (WebsocketConnection, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WebsocketConnection::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WebsocketConnection with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WebsocketConnection with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// A WebSocket extension
@@ -12025,30 +16044,42 @@ extern "C" fn c_WebsocketExtension_get_type() -> UInt64 = "mbt_soup_websocket_ex
 ///|
 /// Methods of `WebsocketExtension`, available on it and every subtype; `as_soup_websocket_extension` upcasts.
 pub(open) trait IsWebsocketExtension: @GObject.IsObject {
-  as_soup_websocket_extension(Self) -> WebsocketExtension
+  fn as_soup_websocket_extension(Self) -> WebsocketExtension
   /// Configures @extension with the given @params.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketExtension.configure.html>
-  configure(Self, WebsocketConnectionType, params? : @GLib.HashTable) -> Bool raise @LinuxRuntime.GError = _
+  fn configure(Self, WebsocketConnectionType, params? : @GLib.HashTable) -> Bool raise @LinuxRuntime.GError = _
   /// Get the parameters strings to be included in the request header.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketExtension.get_request_params.html>
-  request_params(Self) -> String? = _
+  fn request_params(Self) -> String? = _
   /// Get the parameters strings to be included in the response header.
   ///
   /// Docs: <https://libsoup.org/libsoup-3.0/method.WebsocketExtension.get_response_params.html>
-  response_params(Self) -> String? = _
+  fn response_params(Self) -> String? = _
 }
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_soup_websocket_extension_configure_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_websocket_extension_configure"
+extern "C" fn c_soup_websocket_extension_configure_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_websocket_extension_configure"
 
 ///|
-impl IsWebsocketExtension with configure(self, connection_type : WebsocketConnectionType, params? : @GLib.HashTable) {
+impl IsWebsocketExtension with fn configure(
+  self,
+  connection_type : WebsocketConnectionType,
+  params? : @GLib.HashTable,
+) {
   let self_h = self.as_soup_websocket_extension().0
   let arg_1 = @LinuxRuntime.boxed_or_none(params.map(fn(x) { x.as_boxed() }))
-  let raw = c_soup_websocket_extension_configure_method_(self_h, connection_type.to_raw(), arg_1)
+  let raw = c_soup_websocket_extension_configure_method_(
+    self_h,
+    connection_type.to_raw(),
+    arg_1,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.check_gerror()
@@ -12057,10 +16088,12 @@ impl IsWebsocketExtension with configure(self, connection_type : WebsocketConnec
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_extension_get_request_params_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_websocket_extension_get_request_params"
+extern "C" fn c_soup_websocket_extension_get_request_params_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_websocket_extension_get_request_params"
 
 ///|
-impl IsWebsocketExtension with request_params(self) {
+impl IsWebsocketExtension with fn request_params(self) {
   let self_h = self.as_soup_websocket_extension().0
   let raw = c_soup_websocket_extension_get_request_params_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12069,10 +16102,12 @@ impl IsWebsocketExtension with request_params(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_soup_websocket_extension_get_response_params_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_soup_websocket_extension_get_response_params"
+extern "C" fn c_soup_websocket_extension_get_response_params_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_soup_websocket_extension_get_response_params"
 
 ///|
-impl IsWebsocketExtension with response_params(self) {
+impl IsWebsocketExtension with fn response_params(self) {
   let self_h = self.as_soup_websocket_extension().0
   let raw = c_soup_websocket_extension_get_response_params_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12080,41 +16115,58 @@ impl IsWebsocketExtension with response_params(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WebsocketExtension with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WebsocketExtension with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WebsocketExtension with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WebsocketExtension with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WebsocketExtension::tap(self : WebsocketExtension, f : (WebsocketExtension) -> Unit raise?) -> WebsocketExtension raise? {
+pub fn WebsocketExtension::tap(
+  self : WebsocketExtension,
+  f : (WebsocketExtension) -> Unit raise?,
+) -> WebsocketExtension raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WebsocketExtension with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WebsocketExtension with fn from_gobject(
+  h,
+) {
   WebsocketExtension(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WebsocketExtension with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WebsocketExtension with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WebsocketExtension_get_type())
 }
 
 ///|
-pub extend WebsocketExtension with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WebsocketExtension with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WebsocketExtension` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WebsocketExtension::cast(obj : S) -> WebsocketExtension? {
+pub fn[S : @LinuxRuntime.IsGObject] WebsocketExtension::cast(
+  obj : S,
+) -> WebsocketExtension? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WebsocketExtension with equal(self, other) {
+pub impl Eq for WebsocketExtension with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12122,7 +16174,7 @@ pub impl Eq for WebsocketExtension with equal(self, other) {
 pub extend WebsocketExtension with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketExtension with hash_combine(self, hasher) {
+pub impl Hash for WebsocketExtension with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12130,7 +16182,7 @@ pub impl Hash for WebsocketExtension with hash_combine(self, hasher) {
 pub extend WebsocketExtension with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketExtension with output(self, logger) {
+pub impl Show for WebsocketExtension with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -12138,7 +16190,7 @@ pub impl Show for WebsocketExtension with output(self, logger) {
 pub extend WebsocketExtension with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketExtension with to_repr(self) {
+pub impl @debug.Debug for WebsocketExtension with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12146,15 +16198,24 @@ pub impl @debug.Debug for WebsocketExtension with to_repr(self) {
 pub extend WebsocketExtension with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWebsocketExtension for WebsocketExtension with as_soup_websocket_extension(self) {
+pub impl IsWebsocketExtension for WebsocketExtension with fn as_soup_websocket_extension(
+  self,
+) {
   self
 }
 
 ///|
-pub extend WebsocketExtension with IsWebsocketExtension::{as_soup_websocket_extension, configure, request_params, response_params}
+pub extend WebsocketExtension with IsWebsocketExtension::{
+  as_soup_websocket_extension,
+  configure,
+  request_params,
+  response_params,
+}
 
 ///|
-pub impl @GObject.IsObject for WebsocketExtension with as_gobject_object(self) {
+pub impl @GObject.IsObject for WebsocketExtension with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -12163,12 +16224,44 @@ pub impl @GObject.IsObject for WebsocketExtension with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WebsocketExtension::connect_notify(self : WebsocketExtension, f : (WebsocketExtension, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WebsocketExtension::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WebsocketExtension::connect_notify(
+  self : WebsocketExtension,
+  f : (WebsocketExtension, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WebsocketExtension::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WebsocketExtension with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WebsocketExtension with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// A SoupWebsocketExtensionDeflate is a [class@WebsocketExtension]
@@ -12183,45 +16276,64 @@ extern "C" fn c_WebsocketExtensionDeflate_get_type() -> UInt64 = "mbt_soup_webso
 ///|
 /// Methods of `WebsocketExtensionDeflate`, available on it and every subtype; `as_soup_websocket_extension_deflate` upcasts.
 pub(open) trait IsWebsocketExtensionDeflate: IsWebsocketExtension {
-  as_soup_websocket_extension_deflate(Self) -> WebsocketExtensionDeflate
+  fn as_soup_websocket_extension_deflate(Self) -> WebsocketExtensionDeflate
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WebsocketExtensionDeflate with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WebsocketExtensionDeflate with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend WebsocketExtensionDeflate with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WebsocketExtensionDeflate with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WebsocketExtensionDeflate::tap(self : WebsocketExtensionDeflate, f : (WebsocketExtensionDeflate) -> Unit raise?) -> WebsocketExtensionDeflate raise? {
+pub fn WebsocketExtensionDeflate::tap(
+  self : WebsocketExtensionDeflate,
+  f : (WebsocketExtensionDeflate) -> Unit raise?,
+) -> WebsocketExtensionDeflate raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WebsocketExtensionDeflate with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WebsocketExtensionDeflate with fn from_gobject(
+  h,
+) {
   WebsocketExtensionDeflate(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WebsocketExtensionDeflate with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WebsocketExtensionDeflate with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WebsocketExtensionDeflate_get_type())
 }
 
 ///|
-pub extend WebsocketExtensionDeflate with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WebsocketExtensionDeflate with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WebsocketExtensionDeflate` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WebsocketExtensionDeflate::cast(obj : S) -> WebsocketExtensionDeflate? {
+pub fn[S : @LinuxRuntime.IsGObject] WebsocketExtensionDeflate::cast(
+  obj : S,
+) -> WebsocketExtensionDeflate? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WebsocketExtensionDeflate with equal(self, other) {
+pub impl Eq for WebsocketExtensionDeflate with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12229,7 +16341,7 @@ pub impl Eq for WebsocketExtensionDeflate with equal(self, other) {
 pub extend WebsocketExtensionDeflate with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketExtensionDeflate with hash_combine(self, hasher) {
+pub impl Hash for WebsocketExtensionDeflate with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12237,7 +16349,7 @@ pub impl Hash for WebsocketExtensionDeflate with hash_combine(self, hasher) {
 pub extend WebsocketExtensionDeflate with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketExtensionDeflate with output(self, logger) {
+pub impl Show for WebsocketExtensionDeflate with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -12245,7 +16357,7 @@ pub impl Show for WebsocketExtensionDeflate with output(self, logger) {
 pub extend WebsocketExtensionDeflate with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketExtensionDeflate with to_repr(self) {
+pub impl @debug.Debug for WebsocketExtensionDeflate with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12253,23 +16365,36 @@ pub impl @debug.Debug for WebsocketExtensionDeflate with to_repr(self) {
 pub extend WebsocketExtensionDeflate with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWebsocketExtensionDeflate for WebsocketExtensionDeflate with as_soup_websocket_extension_deflate(self) {
+pub impl IsWebsocketExtensionDeflate for WebsocketExtensionDeflate with fn as_soup_websocket_extension_deflate(
+  self,
+) {
   self
 }
 
 ///|
-pub extend WebsocketExtensionDeflate with IsWebsocketExtensionDeflate::{as_soup_websocket_extension_deflate}
+pub extend WebsocketExtensionDeflate with IsWebsocketExtensionDeflate::{
+  as_soup_websocket_extension_deflate,
+}
 
 ///|
-pub impl IsWebsocketExtension for WebsocketExtensionDeflate with as_soup_websocket_extension(self) {
+pub impl IsWebsocketExtension for WebsocketExtensionDeflate with fn as_soup_websocket_extension(
+  self,
+) {
   WebsocketExtension::from_gobject(self.0)
 }
 
 ///|
-pub extend WebsocketExtensionDeflate with IsWebsocketExtension::{as_soup_websocket_extension, configure, request_params, response_params}
+pub extend WebsocketExtensionDeflate with IsWebsocketExtension::{
+  as_soup_websocket_extension,
+  configure,
+  request_params,
+  response_params,
+}
 
 ///|
-pub impl @GObject.IsObject for WebsocketExtensionDeflate with as_gobject_object(self) {
+pub impl @GObject.IsObject for WebsocketExtensionDeflate with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -12278,12 +16403,46 @@ pub impl @GObject.IsObject for WebsocketExtensionDeflate with as_gobject_object(
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WebsocketExtensionDeflate::connect_notify(self : WebsocketExtensionDeflate, f : (WebsocketExtensionDeflate, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WebsocketExtensionDeflate::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WebsocketExtensionDeflate::connect_notify(
+  self : WebsocketExtensionDeflate,
+  f : (WebsocketExtensionDeflate, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WebsocketExtensionDeflate::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WebsocketExtensionDeflate with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WebsocketExtensionDeflate with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// SoupWebsocketExtensionManager is the [iface@SessionFeature] that handles WebSockets
@@ -12298,45 +16457,64 @@ extern "C" fn c_WebsocketExtensionManager_get_type() -> UInt64 = "mbt_soup_webso
 ///|
 /// Methods of `WebsocketExtensionManager`, available on it and every subtype; `as_soup_websocket_extension_manager` upcasts.
 pub(open) trait IsWebsocketExtensionManager: @GObject.IsObject {
-  as_soup_websocket_extension_manager(Self) -> WebsocketExtensionManager
+  fn as_soup_websocket_extension_manager(Self) -> WebsocketExtensionManager
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WebsocketExtensionManager with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WebsocketExtensionManager with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend WebsocketExtensionManager with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WebsocketExtensionManager with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WebsocketExtensionManager::tap(self : WebsocketExtensionManager, f : (WebsocketExtensionManager) -> Unit raise?) -> WebsocketExtensionManager raise? {
+pub fn WebsocketExtensionManager::tap(
+  self : WebsocketExtensionManager,
+  f : (WebsocketExtensionManager) -> Unit raise?,
+) -> WebsocketExtensionManager raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WebsocketExtensionManager with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WebsocketExtensionManager with fn from_gobject(
+  h,
+) {
   WebsocketExtensionManager(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WebsocketExtensionManager with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WebsocketExtensionManager with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WebsocketExtensionManager_get_type())
 }
 
 ///|
-pub extend WebsocketExtensionManager with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WebsocketExtensionManager with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WebsocketExtensionManager` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WebsocketExtensionManager::cast(obj : S) -> WebsocketExtensionManager? {
+pub fn[S : @LinuxRuntime.IsGObject] WebsocketExtensionManager::cast(
+  obj : S,
+) -> WebsocketExtensionManager? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WebsocketExtensionManager with equal(self, other) {
+pub impl Eq for WebsocketExtensionManager with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12344,7 +16522,7 @@ pub impl Eq for WebsocketExtensionManager with equal(self, other) {
 pub extend WebsocketExtensionManager with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WebsocketExtensionManager with hash_combine(self, hasher) {
+pub impl Hash for WebsocketExtensionManager with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12352,7 +16530,7 @@ pub impl Hash for WebsocketExtensionManager with hash_combine(self, hasher) {
 pub extend WebsocketExtensionManager with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WebsocketExtensionManager with output(self, logger) {
+pub impl Show for WebsocketExtensionManager with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -12360,7 +16538,7 @@ pub impl Show for WebsocketExtensionManager with output(self, logger) {
 pub extend WebsocketExtensionManager with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WebsocketExtensionManager with to_repr(self) {
+pub impl @debug.Debug for WebsocketExtensionManager with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12368,15 +16546,21 @@ pub impl @debug.Debug for WebsocketExtensionManager with to_repr(self) {
 pub extend WebsocketExtensionManager with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWebsocketExtensionManager for WebsocketExtensionManager with as_soup_websocket_extension_manager(self) {
+pub impl IsWebsocketExtensionManager for WebsocketExtensionManager with fn as_soup_websocket_extension_manager(
+  self,
+) {
   self
 }
 
 ///|
-pub extend WebsocketExtensionManager with IsWebsocketExtensionManager::{as_soup_websocket_extension_manager}
+pub extend WebsocketExtensionManager with IsWebsocketExtensionManager::{
+  as_soup_websocket_extension_manager,
+}
 
 ///|
-pub impl @GObject.IsObject for WebsocketExtensionManager with as_gobject_object(self) {
+pub impl @GObject.IsObject for WebsocketExtensionManager with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -12385,37 +16569,81 @@ pub impl @GObject.IsObject for WebsocketExtensionManager with as_gobject_object(
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WebsocketExtensionManager::connect_notify(self : WebsocketExtensionManager, f : (WebsocketExtensionManager, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WebsocketExtensionManager::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WebsocketExtensionManager::connect_notify(
+  self : WebsocketExtensionManager,
+  f : (WebsocketExtensionManager, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WebsocketExtensionManager::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WebsocketExtensionManager with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WebsocketExtensionManager with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsSessionFeature for WebsocketExtensionManager with as_soup_session_feature(self) {
+pub impl IsSessionFeature for WebsocketExtensionManager with fn as_soup_session_feature(
+  self,
+) {
   SessionFeature::from_gobject(self.0)
 }
 
 ///|
-pub extend WebsocketExtensionManager with IsSessionFeature::{as_soup_session_feature}
+pub extend WebsocketExtensionManager with IsSessionFeature::{
+  as_soup_session_feature,
+}
 
 ///|
-extern "C" fn c_soup_check_version_function_(p_0 : UInt, p_1 : UInt, p_2 : UInt) -> Bool = "mbt_soup_check_version"
+extern "C" fn c_soup_check_version_function_(
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+) -> Bool = "mbt_soup_check_version"
 
 ///|
 /// Like [func@CHECK_VERSION], but the check for soup_check_version is
 /// at runtime instead of compile time.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.check_version.html>
-pub fn check_version(major : UInt, minor : UInt, micro : UInt) -> Bool {
+pub fn check_version(major : UInt32, minor : UInt32, micro : UInt32) -> Bool {
   let raw = c_soup_check_version_function_(major, minor, micro)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_cookies_to_cookie_header_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_cookies_to_cookie_header"
+extern "C" fn c_soup_cookies_to_cookie_header_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_cookies_to_cookie_header"
 
 ///|
 /// Serializes a [struct@GLib.SList] of #SoupCookie into a string suitable for
@@ -12431,7 +16659,10 @@ pub fn cookies_to_cookie_header(cookies : @GLib.SList) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_cookies_to_request_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_cookies_to_request"
+extern "C" fn c_soup_cookies_to_request_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_cookies_to_request"
 
 ///|
 /// Adds the name and value of each cookie in @cookies to @msg's
@@ -12448,7 +16679,10 @@ pub fn cookies_to_request(cookies : @GLib.SList, msg : &IsMessage) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_cookies_to_response_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_soup_cookies_to_response"
+extern "C" fn c_soup_cookies_to_response_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_soup_cookies_to_response"
 
 ///|
 /// Appends a "Set-Cookie" response header to @msg for each cookie in
@@ -12465,7 +16699,9 @@ pub fn cookies_to_response(cookies : @GLib.SList, msg : &IsMessage) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_date_time_new_from_http_string_function_(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_date_time_new_from_http_string"
+extern "C" fn c_soup_date_time_new_from_http_string_function_(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_date_time_new_from_http_string"
 
 ///|
 /// Parses @date_string and tries to extract a date from it.
@@ -12480,13 +16716,19 @@ pub fn date_time_new_from_http_string(date_string : String) -> @GLib.DateTime? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_date_time_to_string_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> String = "mbt_soup_date_time_to_string"
+extern "C" fn c_soup_date_time_to_string_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> String = "mbt_soup_date_time_to_string"
 
 ///|
 /// Converts @date to a string in the format described by @format.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.date_time_to_string.html>
-pub fn date_time_to_string(date : @GLib.DateTime, format : DateFormat) -> String {
+pub fn date_time_to_string(
+  date : @GLib.DateTime,
+  format : DateFormat,
+) -> String {
   let arg_0 = date.as_boxed()
   let raw = c_soup_date_time_to_string_function_(arg_0, format.to_raw())
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -12495,7 +16737,9 @@ pub fn date_time_to_string(date : @GLib.DateTime, format : DateFormat) -> String
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_form_decode_function_(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_form_decode"
+extern "C" fn c_soup_form_decode_function_(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_form_decode"
 
 ///|
 /// Decodes @form.
@@ -12512,29 +16756,53 @@ pub fn form_decode(encoded_form : String) -> @GLib.HashTable {
 }
 
 ///|
-extern "C" fn c_wrap_box_GLib_GBytes_soup_form_decode_multipart_function__2(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_g_bytes"
+extern "C" fn c_wrap_box_GLib_GBytes_soup_form_decode_multipart_function__2(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_g_bytes"
 
 ///|
 #borrow(p_0, p_1, out_ptrs)
-extern "C" fn c_soup_form_decode_multipart_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String, out_ptrs : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_soup_form_decode_multipart"
+extern "C" fn c_soup_form_decode_multipart_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+  out_ptrs : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_form_decode_multipart"
 
 ///|
 /// Decodes the "multipart/form-data" request in @multipart.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.form_decode_multipart.html>
-pub fn form_decode_multipart(multipart : Multipart, file_control_name? : String) -> (@GLib.HashTable?, String, String, Bytes) {
+pub fn form_decode_multipart(
+  multipart : Multipart,
+  file_control_name? : String,
+) -> (@GLib.HashTable?, String, String, Bytes) {
   let arg_0 = multipart.as_boxed()
   let arg_1 = @LinuxRuntime.string_or_null(file_control_name)
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   let raw = c_soup_form_decode_multipart_function_(arg_0, arg_1, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
-  (@LinuxRuntime.adopt_boxed(raw).map(@GLib.HashTable::from_boxed), @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""), @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=true).unwrap_or(""), @LinuxRuntime.adopt_boxed(c_wrap_box_GLib_GBytes_soup_form_decode_multipart_function__2(out_ptrs[2], 1)).map(@LinuxRuntime.gbytes_to_bytes).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@GLib.HashTable::from_boxed),
+    @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""),
+    @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=true).unwrap_or(""),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_GLib_GBytes_soup_form_decode_multipart_function__2(
+        out_ptrs[2],
+        1,
+      ),
+    )
+    .map(@LinuxRuntime.gbytes_to_bytes)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_form_encode_hash_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_soup_form_encode_hash"
+extern "C" fn c_soup_form_encode_hash_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_soup_form_encode_hash"
 
 ///|
 /// Encodes @form_data_set into a value of type
@@ -12549,44 +16817,47 @@ pub fn form_encode_hash(form_data_set : @GLib.HashTable) -> String {
 }
 
 ///|
-extern "C" fn c_soup_get_major_version_function_() -> UInt = "mbt_soup_get_major_version"
+extern "C" fn c_soup_get_major_version_function_() -> UInt32 = "mbt_soup_get_major_version"
 
 ///|
 /// Returns the major version number of the libsoup library.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.get_major_version.html>
-pub fn get_major_version() -> UInt {
+pub fn get_major_version() -> UInt32 {
   let raw = c_soup_get_major_version_function_()
   raw
 }
 
 ///|
-extern "C" fn c_soup_get_micro_version_function_() -> UInt = "mbt_soup_get_micro_version"
+extern "C" fn c_soup_get_micro_version_function_() -> UInt32 = "mbt_soup_get_micro_version"
 
 ///|
 /// Returns the micro version number of the libsoup library.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.get_micro_version.html>
-pub fn get_micro_version() -> UInt {
+pub fn get_micro_version() -> UInt32 {
   let raw = c_soup_get_micro_version_function_()
   raw
 }
 
 ///|
-extern "C" fn c_soup_get_minor_version_function_() -> UInt = "mbt_soup_get_minor_version"
+extern "C" fn c_soup_get_minor_version_function_() -> UInt32 = "mbt_soup_get_minor_version"
 
 ///|
 /// Returns the minor version number of the libsoup library.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.get_minor_version.html>
-pub fn get_minor_version() -> UInt {
+pub fn get_minor_version() -> UInt32 {
   let raw = c_soup_get_minor_version_function_()
   raw
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_header_contains_function_(p_0 : String, p_1 : String) -> Bool = "mbt_soup_header_contains"
+extern "C" fn c_soup_header_contains_function_(
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_soup_header_contains"
 
 ///|
 /// Parses @header to see if it contains the token @token (matched
@@ -12604,7 +16875,9 @@ pub fn header_contains(header : String, token : String) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_header_free_param_list_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_soup_header_free_param_list"
+extern "C" fn c_soup_header_free_param_list_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_soup_header_free_param_list"
 
 ///|
 /// Frees @param_list.
@@ -12618,14 +16891,22 @@ pub fn header_free_param_list(param_list : @GLib.HashTable) -> Unit {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_soup_header_g_string_append_param_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String, p_2 : String) -> Unit = "mbt_soup_header_g_string_append_param"
+extern "C" fn c_soup_header_g_string_append_param_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+  p_2 : String,
+) -> Unit = "mbt_soup_header_g_string_append_param"
 
 ///|
 /// Appends something like `name=value` to @string, taking care to quote @value
 /// if needed, and if so, to escape any quotes or backslashes in @value.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.header_g_string_append_param.html>
-pub fn header_g_string_append_param(string : @GLib.GString, name : String, value? : String) -> Unit {
+pub fn header_g_string_append_param(
+  string : @GLib.GString,
+  name : String,
+  value? : String,
+) -> Unit {
   let arg_0 = string.as_boxed()
   let arg_1 = name
   let arg_2 = @LinuxRuntime.string_or_null(value)
@@ -12637,14 +16918,22 @@ pub fn header_g_string_append_param(string : @GLib.GString, name : String, value
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_soup_header_g_string_append_param_quoted_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String, p_2 : String) -> Unit = "mbt_soup_header_g_string_append_param_quoted"
+extern "C" fn c_soup_header_g_string_append_param_quoted_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+  p_2 : String,
+) -> Unit = "mbt_soup_header_g_string_append_param_quoted"
 
 ///|
 /// Appends something like `name="value"` to
 /// @string, taking care to escape any quotes or backslashes in @value.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.header_g_string_append_param_quoted.html>
-pub fn header_g_string_append_param_quoted(string : @GLib.GString, name : String, value : String) -> Unit {
+pub fn header_g_string_append_param_quoted(
+  string : @GLib.GString,
+  name : String,
+  value : String,
+) -> Unit {
   let arg_0 = string.as_boxed()
   let arg_1 = name
   let arg_2 = value
@@ -12656,7 +16945,9 @@ pub fn header_g_string_append_param_quoted(string : @GLib.GString, name : String
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_header_parse_list_function_(p_0 : String) -> FixedArray[String] = "mbt_soup_header_parse_list"
+extern "C" fn c_soup_header_parse_list_function_(
+  p_0 : String,
+) -> FixedArray[String] = "mbt_soup_header_parse_list"
 
 ///|
 /// Parses a header whose content is described by RFC2616 as `#something`.
@@ -12671,7 +16962,9 @@ pub fn header_parse_list(header : String) -> Array[String] {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_header_parse_param_list_function_(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_header_parse_param_list"
+extern "C" fn c_soup_header_parse_param_list_function_(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_header_parse_param_list"
 
 ///|
 /// Parses a header which is a comma-delimited list of something like:
@@ -12690,7 +16983,9 @@ pub fn header_parse_param_list(header : String) -> @GLib.HashTable {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_header_parse_param_list_strict_function_(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_header_parse_param_list_strict"
+extern "C" fn c_soup_header_parse_param_list_strict_function_(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_header_parse_param_list_strict"
 
 ///|
 /// A strict version of [func@header_parse_param_list]
@@ -12705,11 +17000,17 @@ pub fn header_parse_param_list_strict(header : String) -> @GLib.HashTable? {
 }
 
 ///|
-extern "C" fn c_wrap_box_GLib_SList_soup_header_parse_quality_list_function__0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_s_list"
+extern "C" fn c_wrap_box_GLib_SList_soup_header_parse_quality_list_function__0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_wrap_box_glib_s_list"
 
 ///|
 #borrow(p_0, out_ptrs)
-extern "C" fn c_soup_header_parse_quality_list_function_(p_0 : String, out_ptrs : FixedArray[UInt64]) -> FixedArray[String] = "mbt_soup_header_parse_quality_list"
+extern "C" fn c_soup_header_parse_quality_list_function_(
+  p_0 : String,
+  out_ptrs : FixedArray[UInt64],
+) -> FixedArray[String] = "mbt_soup_header_parse_quality_list"
 
 ///|
 /// Parses a header whose content is a list of items with optional
@@ -12717,17 +17018,31 @@ extern "C" fn c_soup_header_parse_quality_list_function_(p_0 : String, out_ptrs 
 /// Accept-Language, TE).
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.header_parse_quality_list.html>
-pub fn header_parse_quality_list(header : String) -> (Array[String], @GLib.SList) {
+pub fn header_parse_quality_list(
+  header : String,
+) -> (Array[String], @GLib.SList) {
   let arg_0 = header
   let out_ptrs : FixedArray[UInt64] = [0UL]
   let raw = c_soup_header_parse_quality_list_function_(arg_0, out_ptrs)
   @LinuxRuntime.keep_alive_string(arg_0)
-  (@LinuxRuntime.strv_to_array(raw), @LinuxRuntime.adopt_boxed(c_wrap_box_GLib_SList_soup_header_parse_quality_list_function__0(out_ptrs[0], 1)).map(@GLib.SList::from_boxed).unwrap())
+  (
+    @LinuxRuntime.strv_to_array(raw),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_GLib_SList_soup_header_parse_quality_list_function__0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(@GLib.SList::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_header_parse_semi_param_list_function_(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_header_parse_semi_param_list"
+extern "C" fn c_soup_header_parse_semi_param_list_function_(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_header_parse_semi_param_list"
 
 ///|
 /// Parses a header which is a semicolon-delimited list of something
@@ -12746,7 +17061,9 @@ pub fn header_parse_semi_param_list(header : String) -> @GLib.HashTable {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_header_parse_semi_param_list_strict_function_(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_soup_header_parse_semi_param_list_strict"
+extern "C" fn c_soup_header_parse_semi_param_list_strict_function_(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_header_parse_semi_param_list_strict"
 
 ///|
 /// A strict version of [func@header_parse_semi_param_list]
@@ -12762,14 +17079,18 @@ pub fn header_parse_semi_param_list_strict(header : String) -> @GLib.HashTable? 
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_soup_headers_parse_function_(p_0 : String, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_headers_parse"
+extern "C" fn c_soup_headers_parse_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_headers_parse"
 
 ///|
 /// Parses the headers of an HTTP request or response in @str and
 /// stores the results in @dest.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.headers_parse.html>
-pub fn headers_parse(str : String, len : Int, dest : MessageHeaders) -> Bool {
+pub fn headers_parse(str : String, len : Int32, dest : MessageHeaders) -> Bool {
   let arg_0 = str
   let arg_2 = dest.as_boxed()
   let raw = c_soup_headers_parse_function_(arg_0, len, arg_2)
@@ -12780,65 +17101,122 @@ pub fn headers_parse(str : String, len : Int, dest : MessageHeaders) -> Bool {
 
 ///|
 #borrow(p_0, p_2, out_buf, out_ptrs)
-extern "C" fn c_soup_headers_parse_request_function_(p_0 : String, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64], out_ptrs : FixedArray[UInt64]) -> UInt = "mbt_soup_headers_parse_request"
+extern "C" fn c_soup_headers_parse_request_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+  out_ptrs : FixedArray[UInt64],
+) -> UInt32 = "mbt_soup_headers_parse_request"
 
 ///|
 /// Parses the headers of an HTTP request in @str and stores the
 /// results in @req_method, @req_path, @ver, and @req_headers.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.headers_parse_request.html>
-pub fn headers_parse_request(str : String, len : Int, req_headers : MessageHeaders) -> (UInt, String, String, HTTPVersion) {
+pub fn headers_parse_request(
+  str : String,
+  len : Int32,
+  req_headers : MessageHeaders,
+) -> (UInt32, String, String, HTTPVersion) {
   let arg_0 = str
   let arg_2 = req_headers.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_soup_headers_parse_request_function_(arg_0, len, arg_2, out_buf, out_ptrs)
+  let raw = c_soup_headers_parse_request_function_(
+    arg_0, len, arg_2, out_buf, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_2)
-  (raw, @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""), @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=true).unwrap_or(""), HTTPVersion::from_raw(out_buf[0].to_int()))
+  (
+    raw,
+    @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""),
+    @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=true).unwrap_or(""),
+    HTTPVersion::from_raw(out_buf[0].to_int()),
+  )
 }
 
 ///|
 #borrow(p_0, p_2, out_buf, out_ptrs)
-extern "C" fn c_soup_headers_parse_response_function_(p_0 : String, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64], out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_soup_headers_parse_response"
+extern "C" fn c_soup_headers_parse_response_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_soup_headers_parse_response"
 
 ///|
 /// Parses the headers of an HTTP response in @str and stores the
 /// results in @ver, @status_code, @reason_phrase, and @headers.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.headers_parse_response.html>
-pub fn headers_parse_response(str : String, len : Int, headers : MessageHeaders) -> (HTTPVersion, UInt, String)? {
+pub fn headers_parse_response(
+  str : String,
+  len : Int32,
+  headers : MessageHeaders,
+) -> (HTTPVersion, UInt32, String)? {
   let arg_0 = str
   let arg_2 = headers.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let out_ptrs : FixedArray[UInt64] = [0UL]
-  let raw = c_soup_headers_parse_response_function_(arg_0, len, arg_2, out_buf, out_ptrs)
+  let raw = c_soup_headers_parse_response_function_(
+    arg_0, len, arg_2, out_buf, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_2)
-  if raw { Some((HTTPVersion::from_raw(out_buf[0].to_int()), out_buf[1].to_uint(), @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""))) } else { None }
+  if raw {
+    Some(
+      (
+        HTTPVersion::from_raw(out_buf[0].to_int()),
+        out_buf[1].to_uint(),
+        @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf, out_ptrs)
-extern "C" fn c_soup_headers_parse_status_line_function_(p_0 : String, out_buf : FixedArray[UInt64], out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_soup_headers_parse_status_line"
+extern "C" fn c_soup_headers_parse_status_line_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_soup_headers_parse_status_line"
 
 ///|
 /// Parses the HTTP Status-Line string in @status_line into @ver,
 /// @status_code, and @reason_phrase.
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.headers_parse_status_line.html>
-pub fn headers_parse_status_line(status_line : String) -> (HTTPVersion, UInt, String)? {
+pub fn headers_parse_status_line(
+  status_line : String,
+) -> (HTTPVersion, UInt32, String)? {
   let arg_0 = status_line
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let out_ptrs : FixedArray[UInt64] = [0UL]
   let raw = c_soup_headers_parse_status_line_function_(arg_0, out_buf, out_ptrs)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some((HTTPVersion::from_raw(out_buf[0].to_int()), out_buf[1].to_uint(), @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""))) } else { None }
+  if raw {
+    Some(
+      (
+        HTTPVersion::from_raw(out_buf[0].to_int()),
+        out_buf[1].to_uint(),
+        @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_soup_tld_domain_is_public_suffix_function_(p_0 : String) -> Bool = "mbt_soup_tld_domain_is_public_suffix"
+extern "C" fn c_soup_tld_domain_is_public_suffix_function_(
+  p_0 : String,
+) -> Bool = "mbt_soup_tld_domain_is_public_suffix"
 
 ///|
 /// Looks whether the @domain passed as argument is a public domain
@@ -12860,7 +17238,9 @@ extern "C" fn c_soup_tld_get_base_domain_function_(p_0 : String) -> String = "mb
 /// Finds the base domain for a given @hostname
 ///
 /// Docs: <https://libsoup.org/libsoup-3.0/func.tld_get_base_domain.html>
-pub fn tld_get_base_domain(hostname : String) -> String raise @LinuxRuntime.GError {
+pub fn tld_get_base_domain(
+  hostname : String,
+) -> String raise @LinuxRuntime.GError {
   let arg_0 = hostname
   let raw = c_soup_tld_get_base_domain_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -12870,7 +17250,10 @@ pub fn tld_get_base_domain(hostname : String) -> String raise @LinuxRuntime.GErr
 
 ///|
 #borrow(p_0, out_ptrs)
-extern "C" fn c_soup_uri_decode_data_uri_function_(p_0 : String, out_ptrs : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_soup_uri_decode_data_uri"
+extern "C" fn c_soup_uri_decode_data_uri_function_(
+  p_0 : String,
+  out_ptrs : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_soup_uri_decode_data_uri"
 
 ///|
 /// Decodes the given data URI and returns its contents and @content_type.
@@ -12881,12 +17264,18 @@ pub fn uri_decode_data_uri(uri : String) -> (Bytes, String) {
   let out_ptrs : FixedArray[UInt64] = [0UL]
   let raw = c_soup_uri_decode_data_uri_function_(arg_0, out_ptrs)
   @LinuxRuntime.keep_alive_string(arg_0)
-  (@LinuxRuntime.adopt_boxed(raw).map(@LinuxRuntime.gbytes_to_bytes).unwrap(), @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""))
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@LinuxRuntime.gbytes_to_bytes).unwrap(),
+    @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""),
+  )
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_soup_uri_equal_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_soup_uri_equal"
+extern "C" fn c_soup_uri_equal_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_soup_uri_equal"
 
 ///|
 /// Tests whether or not @uri1 and @uri2 are equal in all parts.

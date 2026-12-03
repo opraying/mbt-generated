@@ -2,71 +2,71 @@
 
 ///|
 /// Mask containing the bits of #GParamSpec.flags which are reserved for GLib.
-pub const PARAM_MASK : Int = 255
+pub const PARAM_MASK : Int32 = 255
 
 ///|
 /// It is recommended to use this for all properties by default, as it allows for
 /// internal performance improvements in GObject.
-pub const PARAM_STATIC_STRINGS : Int = 224
+pub const PARAM_STATIC_STRINGS : Int32 = 224
 
 ///|
 /// Minimum shift count to be used for user defined flags, to be stored in
-pub const PARAM_USER_SHIFT : Int = 8
+pub const PARAM_USER_SHIFT : Int32 = 8
 
 ///|
 /// A mask for all #GSignalFlags bits.
-pub const SIGNAL_FLAGS_MASK : Int = 511
+pub const SIGNAL_FLAGS_MASK : Int32 = 511
 
 ///|
 /// A mask for all #GSignalMatchType bits.
-pub const SIGNAL_MATCH_MASK : Int = 63
+pub const SIGNAL_MATCH_MASK : Int32 = 63
 
 ///|
 /// An integer constant that represents the number of identifiers reserved
 /// for types that are assigned at compile-time.
-pub const TYPE_FUNDAMENTAL_MAX : Int = 1020
+pub const TYPE_FUNDAMENTAL_MAX : Int32 = 1020
 
 ///|
 /// Shift value used in converting numbers to type IDs.
-pub const TYPE_FUNDAMENTAL_SHIFT : Int = 2
+pub const TYPE_FUNDAMENTAL_SHIFT : Int32 = 2
 
 ///|
 /// First fundamental type number to create a new fundamental type id with
 /// G_TYPE_MAKE_FUNDAMENTAL() reserved for BSE.
-pub const TYPE_RESERVED_BSE_FIRST : Int = 32
+pub const TYPE_RESERVED_BSE_FIRST : Int32 = 32
 
 ///|
 /// Last fundamental type number reserved for BSE.
-pub const TYPE_RESERVED_BSE_LAST : Int = 48
+pub const TYPE_RESERVED_BSE_LAST : Int32 = 48
 
 ///|
 /// First fundamental type number to create a new fundamental type id with
 /// G_TYPE_MAKE_FUNDAMENTAL() reserved for GLib.
-pub const TYPE_RESERVED_GLIB_FIRST : Int = 22
+pub const TYPE_RESERVED_GLIB_FIRST : Int32 = 22
 
 ///|
 /// Last fundamental type number reserved for GLib.
-pub const TYPE_RESERVED_GLIB_LAST : Int = 31
+pub const TYPE_RESERVED_GLIB_LAST : Int32 = 31
 
 ///|
 /// First available fundamental type number to create new fundamental
 /// type id with G_TYPE_MAKE_FUNDAMENTAL().
-pub const TYPE_RESERVED_USER_FIRST : Int = 49
+pub const TYPE_RESERVED_USER_FIRST : Int32 = 49
 
 ///|
 /// The maximal number of #GTypeCValues which can be collected for a
 /// single #GValue.
-pub const VALUE_COLLECT_FORMAT_MAX_LENGTH : Int = 8
+pub const VALUE_COLLECT_FORMAT_MAX_LENGTH : Int32 = 8
 
 ///|
 /// Flag to indicate that a string in a [struct@GObject.Value] is canonical and
 /// will exist for the duration of the process.
-pub const VALUE_INTERNED_STRING : Int = 268435456
+pub const VALUE_INTERNED_STRING : Int32 = 268435456
 
 ///|
 /// Flag to indicate that allocated data in a [struct@GObject.Value] shouldn’t be
 /// copied.
-pub const VALUE_NOCOPY_CONTENTS : Int = 134217728
+pub const VALUE_NOCOPY_CONTENTS : Int32 = 134217728
 
 ///|
 /// Flags to be passed to g_object_bind_property() or
@@ -74,19 +74,19 @@ pub const VALUE_NOCOPY_CONTENTS : Int = 134217728
 ///
 /// Docs: <https://docs.gtk.org/gobject/flags.BindingFlags.html>
 pub(all) struct BindingFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GBindingFlags` bits.
-pub fn BindingFlags::from_raw(raw : UInt) -> BindingFlags {
+pub fn BindingFlags::from_raw(raw : UInt32) -> BindingFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn BindingFlags::empty() -> BindingFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -97,7 +97,10 @@ pub fn BindingFlags::contains(self : BindingFlags, flag : BindingFlags) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn BindingFlags::intersects(self : BindingFlags, flag : BindingFlags) -> Bool {
+pub fn BindingFlags::intersects(
+  self : BindingFlags,
+  flag : BindingFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -109,29 +112,32 @@ pub fn BindingFlags::is_empty(self : BindingFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn BindingFlags::without(self : BindingFlags, flag : BindingFlags) -> BindingFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn BindingFlags::without(
+  self : BindingFlags,
+  flag : BindingFlags,
+) -> BindingFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for BindingFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for BindingFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend BindingFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for BindingFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for BindingFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend BindingFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for BindingFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for BindingFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -141,58 +147,58 @@ pub extend BindingFlags with BitXOr::{lxor}
 /// The default binding; if the source property
 /// changes, the target property is updated with its value.
 pub fn BindingFlags::default() -> BindingFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// The default binding; if the source property
 /// changes, the target property is updated with its value.
-pub const BINDINGFLAGS_DEFAULT : UInt = 0U
+pub const BINDINGFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// Bidirectional binding; if either the
 /// property of the source or the property of the target changes,
 /// the other is updated.
 pub fn BindingFlags::bidirectional() -> BindingFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Bidirectional binding; if either the
 /// property of the source or the property of the target changes,
 /// the other is updated.
-pub const BINDINGFLAGS_BIDIRECTIONAL : UInt = 1U
+pub const BINDINGFLAGS_BIDIRECTIONAL : UInt32 = 1U
 
 ///|
 /// Synchronize the values of the source and
 /// target properties when creating the binding; the direction of
 /// the synchronization is always from the source to the target.
 pub fn BindingFlags::sync_create() -> BindingFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Synchronize the values of the source and
 /// target properties when creating the binding; the direction of
 /// the synchronization is always from the source to the target.
-pub const BINDINGFLAGS_SYNC_CREATE : UInt = 2U
+pub const BINDINGFLAGS_SYNC_CREATE : UInt32 = 2U
 
 ///|
 /// If the two properties being bound are
 /// booleans, setting one to %TRUE will result in the other being
 /// set to %FALSE and vice versa. This flag will only work for
 pub fn BindingFlags::invert_boolean() -> BindingFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// If the two properties being bound are
 /// booleans, setting one to %TRUE will result in the other being
 /// set to %FALSE and vice versa. This flag will only work for
-pub const BINDINGFLAGS_INVERT_BOOLEAN : UInt = 4U
+pub const BINDINGFLAGS_INVERT_BOOLEAN : UInt32 = 4U
 
 ///|
-pub impl Eq for BindingFlags with equal(self, other) {
+pub impl Eq for BindingFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -200,7 +206,7 @@ pub impl Eq for BindingFlags with equal(self, other) {
 pub extend BindingFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BindingFlags with hash_combine(self, hasher) {
+pub impl Hash for BindingFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -208,7 +214,7 @@ pub impl Hash for BindingFlags with hash_combine(self, hasher) {
 pub extend BindingFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BindingFlags with output(self, logger) {
+pub impl Show for BindingFlags with fn output(self, logger) {
   logger.write_string("BindingFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -216,7 +222,7 @@ pub impl Show for BindingFlags with output(self, logger) {
 pub extend BindingFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BindingFlags with to_repr(self) {
+pub impl @debug.Debug for BindingFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -229,19 +235,19 @@ pub extend BindingFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/gobject/flags.ConnectFlags.html>
 pub(all) struct ConnectFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GConnectFlags` bits.
-pub fn ConnectFlags::from_raw(raw : UInt) -> ConnectFlags {
+pub fn ConnectFlags::from_raw(raw : UInt32) -> ConnectFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ConnectFlags::empty() -> ConnectFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -252,7 +258,10 @@ pub fn ConnectFlags::contains(self : ConnectFlags, flag : ConnectFlags) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn ConnectFlags::intersects(self : ConnectFlags, flag : ConnectFlags) -> Bool {
+pub fn ConnectFlags::intersects(
+  self : ConnectFlags,
+  flag : ConnectFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -264,29 +273,32 @@ pub fn ConnectFlags::is_empty(self : ConnectFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn ConnectFlags::without(self : ConnectFlags, flag : ConnectFlags) -> ConnectFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn ConnectFlags::without(
+  self : ConnectFlags,
+  flag : ConnectFlags,
+) -> ConnectFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ConnectFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ConnectFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ConnectFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ConnectFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ConnectFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ConnectFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ConnectFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ConnectFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -295,41 +307,41 @@ pub extend ConnectFlags with BitXOr::{lxor}
 ///|
 /// Default behaviour (no special flags).
 pub fn ConnectFlags::default() -> ConnectFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Default behaviour (no special flags).
-pub const CONNECTFLAGS_DEFAULT : UInt = 0U
+pub const CONNECTFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// If set, the handler should be called after the
 /// default handler of the signal. Normally, the handler is called before
 /// the default handler.
 pub fn ConnectFlags::after() -> ConnectFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// If set, the handler should be called after the
 /// default handler of the signal. Normally, the handler is called before
 /// the default handler.
-pub const CONNECTFLAGS_AFTER : UInt = 1U
+pub const CONNECTFLAGS_AFTER : UInt32 = 1U
 
 ///|
 /// If set, the instance and data should be swapped when
 /// calling the handler; see g_signal_connect_swapped() for an example.
 pub fn ConnectFlags::swapped() -> ConnectFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// If set, the instance and data should be swapped when
 /// calling the handler; see g_signal_connect_swapped() for an example.
-pub const CONNECTFLAGS_SWAPPED : UInt = 2U
+pub const CONNECTFLAGS_SWAPPED : UInt32 = 2U
 
 ///|
-pub impl Eq for ConnectFlags with equal(self, other) {
+pub impl Eq for ConnectFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -337,7 +349,7 @@ pub impl Eq for ConnectFlags with equal(self, other) {
 pub extend ConnectFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ConnectFlags with hash_combine(self, hasher) {
+pub impl Hash for ConnectFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -345,7 +357,7 @@ pub impl Hash for ConnectFlags with hash_combine(self, hasher) {
 pub extend ConnectFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ConnectFlags with output(self, logger) {
+pub impl Show for ConnectFlags with fn output(self, logger) {
   logger.write_string("ConnectFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -353,7 +365,7 @@ pub impl Show for ConnectFlags with output(self, logger) {
 pub extend ConnectFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ConnectFlags with to_repr(self) {
+pub impl @debug.Debug for ConnectFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -363,19 +375,19 @@ pub extend ConnectFlags with @debug.Debug::{to_repr}
 ///|
 /// Docs: <https://docs.gtk.org/gobject/flags.IOCondition.html>
 pub(all) struct IOCondition {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GIOCondition` bits.
-pub fn IOCondition::from_raw(raw : UInt) -> IOCondition {
+pub fn IOCondition::from_raw(raw : UInt32) -> IOCondition {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn IOCondition::empty() -> IOCondition {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -398,29 +410,32 @@ pub fn IOCondition::is_empty(self : IOCondition) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn IOCondition::without(self : IOCondition, flag : IOCondition) -> IOCondition {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn IOCondition::without(
+  self : IOCondition,
+  flag : IOCondition,
+) -> IOCondition {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for IOCondition with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for IOCondition with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend IOCondition with BitOr::{lor}
 
 ///|
-pub impl BitAnd for IOCondition with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for IOCondition with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend IOCondition with BitAnd::{land}
 
 ///|
-pub impl BitXOr for IOCondition with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for IOCondition with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -429,65 +444,65 @@ pub extend IOCondition with BitXOr::{lxor}
 ///|
 /// The `In` flag of `IOCondition`.
 pub fn IOCondition::in_() -> IOCondition {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Raw bits of `IOCondition` member `In`.
-pub const IOCONDITION_IN : UInt = 1U
+pub const IOCONDITION_IN : UInt32 = 1U
 
 ///|
 /// The `Out` flag of `IOCondition`.
 pub fn IOCondition::out() -> IOCondition {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Raw bits of `IOCondition` member `Out`.
-pub const IOCONDITION_OUT : UInt = 4U
+pub const IOCONDITION_OUT : UInt32 = 4U
 
 ///|
 /// The `Pri` flag of `IOCondition`.
 pub fn IOCondition::pri() -> IOCondition {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Raw bits of `IOCondition` member `Pri`.
-pub const IOCONDITION_PRI : UInt = 2U
+pub const IOCONDITION_PRI : UInt32 = 2U
 
 ///|
 /// The `Err` flag of `IOCondition`.
 pub fn IOCondition::err() -> IOCondition {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Raw bits of `IOCondition` member `Err`.
-pub const IOCONDITION_ERR : UInt = 8U
+pub const IOCONDITION_ERR : UInt32 = 8U
 
 ///|
 /// The `Hup` flag of `IOCondition`.
 pub fn IOCondition::hup() -> IOCondition {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Raw bits of `IOCondition` member `Hup`.
-pub const IOCONDITION_HUP : UInt = 16U
+pub const IOCONDITION_HUP : UInt32 = 16U
 
 ///|
 /// The `Nval` flag of `IOCondition`.
 pub fn IOCondition::nval() -> IOCondition {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// Raw bits of `IOCondition` member `Nval`.
-pub const IOCONDITION_NVAL : UInt = 32U
+pub const IOCONDITION_NVAL : UInt32 = 32U
 
 ///|
-pub impl Eq for IOCondition with equal(self, other) {
+pub impl Eq for IOCondition with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -495,7 +510,7 @@ pub impl Eq for IOCondition with equal(self, other) {
 pub extend IOCondition with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for IOCondition with hash_combine(self, hasher) {
+pub impl Hash for IOCondition with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -503,7 +518,7 @@ pub impl Hash for IOCondition with hash_combine(self, hasher) {
 pub extend IOCondition with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for IOCondition with output(self, logger) {
+pub impl Show for IOCondition with fn output(self, logger) {
   logger.write_string("IOCondition(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -511,7 +526,7 @@ pub impl Show for IOCondition with output(self, logger) {
 pub extend IOCondition with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for IOCondition with to_repr(self) {
+pub impl @debug.Debug for IOCondition with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -524,19 +539,19 @@ pub extend IOCondition with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/gobject/flags.ParamFlags.html>
 pub(all) struct ParamFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GParamFlags` bits.
-pub fn ParamFlags::from_raw(raw : UInt) -> ParamFlags {
+pub fn ParamFlags::from_raw(raw : UInt32) -> ParamFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ParamFlags::empty() -> ParamFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -560,28 +575,28 @@ pub fn ParamFlags::is_empty(self : ParamFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn ParamFlags::without(self : ParamFlags, flag : ParamFlags) -> ParamFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ParamFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ParamFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ParamFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ParamFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ParamFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ParamFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ParamFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ParamFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -590,151 +605,151 @@ pub extend ParamFlags with BitXOr::{lxor}
 ///|
 /// the parameter is readable
 pub fn ParamFlags::readable() -> ParamFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the parameter is readable
-pub const PARAMFLAGS_READABLE : UInt = 1U
+pub const PARAMFLAGS_READABLE : UInt32 = 1U
 
 ///|
 /// the parameter is writable
 pub fn ParamFlags::writable() -> ParamFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// the parameter is writable
-pub const PARAMFLAGS_WRITABLE : UInt = 2U
+pub const PARAMFLAGS_WRITABLE : UInt32 = 2U
 
 ///|
 /// alias for %G_PARAM_READABLE | %G_PARAM_WRITABLE
 pub fn ParamFlags::readwrite() -> ParamFlags {
-  { raw: 3U }
+  { raw: 3U, }
 }
 
 ///|
 /// alias for %G_PARAM_READABLE | %G_PARAM_WRITABLE
-pub const PARAMFLAGS_READWRITE : UInt = 3U
+pub const PARAMFLAGS_READWRITE : UInt32 = 3U
 
 ///|
 /// the parameter will be set upon object construction.
 /// See [vfunc@Object.constructed] for more details
 pub fn ParamFlags::construct() -> ParamFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// the parameter will be set upon object construction.
 /// See [vfunc@Object.constructed] for more details
-pub const PARAMFLAGS_CONSTRUCT : UInt = 4U
+pub const PARAMFLAGS_CONSTRUCT : UInt32 = 4U
 
 ///|
 /// the parameter can only be set upon object construction.
 /// See [vfunc@Object.constructed] for more details
 pub fn ParamFlags::construct_only() -> ParamFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// the parameter can only be set upon object construction.
 /// See [vfunc@Object.constructed] for more details
-pub const PARAMFLAGS_CONSTRUCT_ONLY : UInt = 8U
+pub const PARAMFLAGS_CONSTRUCT_ONLY : UInt32 = 8U
 
 ///|
 /// upon parameter conversion (see g_param_value_convert())
 /// strict validation is not required
 pub fn ParamFlags::lax_validation() -> ParamFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// upon parameter conversion (see g_param_value_convert())
 /// strict validation is not required
-pub const PARAMFLAGS_LAX_VALIDATION : UInt = 16U
+pub const PARAMFLAGS_LAX_VALIDATION : UInt32 = 16U
 
 ///|
 /// the string used as name when constructing the
 /// parameter is guaranteed to remain valid and
 /// unmodified for the lifetime of the parameter.
 pub fn ParamFlags::static_name() -> ParamFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// the string used as name when constructing the
 /// parameter is guaranteed to remain valid and
 /// unmodified for the lifetime of the parameter.
-pub const PARAMFLAGS_STATIC_NAME : UInt = 32U
+pub const PARAMFLAGS_STATIC_NAME : UInt32 = 32U
 
 ///|
 /// internal
 pub fn ParamFlags::private() -> ParamFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// internal
-pub const PARAMFLAGS_PRIVATE : UInt = 32U
+pub const PARAMFLAGS_PRIVATE : UInt32 = 32U
 
 ///|
 /// the string used as nick when constructing the
 /// parameter is guaranteed to remain valid and
 /// unmmodified for the lifetime of the parameter.
 pub fn ParamFlags::static_nick() -> ParamFlags {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// the string used as nick when constructing the
 /// parameter is guaranteed to remain valid and
 /// unmmodified for the lifetime of the parameter.
-pub const PARAMFLAGS_STATIC_NICK : UInt = 64U
+pub const PARAMFLAGS_STATIC_NICK : UInt32 = 64U
 
 ///|
 /// the string used as blurb when constructing the
 /// parameter is guaranteed to remain valid and
 /// unmodified for the lifetime of the parameter.
 pub fn ParamFlags::static_blurb() -> ParamFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// the string used as blurb when constructing the
 /// parameter is guaranteed to remain valid and
 /// unmodified for the lifetime of the parameter.
-pub const PARAMFLAGS_STATIC_BLURB : UInt = 128U
+pub const PARAMFLAGS_STATIC_BLURB : UInt32 = 128U
 
 ///|
 /// calls to g_object_set_property() for this
 /// property will not automatically result in a "notify" signal being
 /// emitted: the implementation must call g_object_notify() themselves
 pub fn ParamFlags::explicit_notify() -> ParamFlags {
-  { raw: 1073741824U }
+  { raw: 1073741824U, }
 }
 
 ///|
 /// calls to g_object_set_property() for this
 /// property will not automatically result in a "notify" signal being
 /// emitted: the implementation must call g_object_notify() themselves
-pub const PARAMFLAGS_EXPLICIT_NOTIFY : UInt = 1073741824U
+pub const PARAMFLAGS_EXPLICIT_NOTIFY : UInt32 = 1073741824U
 
 ///|
 /// the parameter is deprecated and will be removed
 /// in a future version. A warning will be generated if it is used
 /// while running with G_ENABLE_DIAGNOSTIC=1.
 pub fn ParamFlags::deprecated() -> ParamFlags {
-  { raw: 2147483648U }
+  { raw: 2147483648U, }
 }
 
 ///|
 /// the parameter is deprecated and will be removed
 /// in a future version. A warning will be generated if it is used
 /// while running with G_ENABLE_DIAGNOSTIC=1.
-pub const PARAMFLAGS_DEPRECATED : UInt = 2147483648U
+pub const PARAMFLAGS_DEPRECATED : UInt32 = 2147483648U
 
 ///|
-pub impl Eq for ParamFlags with equal(self, other) {
+pub impl Eq for ParamFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -742,7 +757,7 @@ pub impl Eq for ParamFlags with equal(self, other) {
 pub extend ParamFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamFlags with hash_combine(self, hasher) {
+pub impl Hash for ParamFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -750,7 +765,7 @@ pub impl Hash for ParamFlags with hash_combine(self, hasher) {
 pub extend ParamFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamFlags with output(self, logger) {
+pub impl Show for ParamFlags with fn output(self, logger) {
   logger.write_string("ParamFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -758,7 +773,7 @@ pub impl Show for ParamFlags with output(self, logger) {
 pub extend ParamFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamFlags with to_repr(self) {
+pub impl @debug.Debug for ParamFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -770,19 +785,19 @@ pub extend ParamFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/gobject/flags.SignalFlags.html>
 pub(all) struct SignalFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GSignalFlags` bits.
-pub fn SignalFlags::from_raw(raw : UInt) -> SignalFlags {
+pub fn SignalFlags::from_raw(raw : UInt32) -> SignalFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn SignalFlags::empty() -> SignalFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -805,29 +820,32 @@ pub fn SignalFlags::is_empty(self : SignalFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn SignalFlags::without(self : SignalFlags, flag : SignalFlags) -> SignalFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn SignalFlags::without(
+  self : SignalFlags,
+  flag : SignalFlags,
+) -> SignalFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for SignalFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for SignalFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend SignalFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for SignalFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for SignalFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend SignalFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for SignalFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for SignalFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -836,117 +854,117 @@ pub extend SignalFlags with BitXOr::{lxor}
 ///|
 /// Invoke the default signal handler in the first emission stage
 pub fn SignalFlags::run_first() -> SignalFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Invoke the default signal handler in the first emission stage
-pub const SIGNALFLAGS_RUN_FIRST : UInt = 1U
+pub const SIGNALFLAGS_RUN_FIRST : UInt32 = 1U
 
 ///|
 /// Invoke the default signal handler in the third emission stage
 pub fn SignalFlags::run_last() -> SignalFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Invoke the default signal handler in the third emission stage
-pub const SIGNALFLAGS_RUN_LAST : UInt = 2U
+pub const SIGNALFLAGS_RUN_LAST : UInt32 = 2U
 
 ///|
 /// Invoke the default signal handler in the last emission stage
 pub fn SignalFlags::run_cleanup() -> SignalFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Invoke the default signal handler in the last emission stage
-pub const SIGNALFLAGS_RUN_CLEANUP : UInt = 4U
+pub const SIGNALFLAGS_RUN_CLEANUP : UInt32 = 4U
 
 ///|
 /// Signals being emitted for an object while currently being in
 /// emission for this very object will not be emitted recursively,
 /// but instead cause the first emission to be restarted.
 pub fn SignalFlags::no_recurse() -> SignalFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Signals being emitted for an object while currently being in
 /// emission for this very object will not be emitted recursively,
 /// but instead cause the first emission to be restarted.
-pub const SIGNALFLAGS_NO_RECURSE : UInt = 8U
+pub const SIGNALFLAGS_NO_RECURSE : UInt32 = 8U
 
 ///|
 /// This signal supports `::detail` appendices to the signal name
 /// upon handler connections and emissions.
 pub fn SignalFlags::detailed() -> SignalFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// This signal supports `::detail` appendices to the signal name
 /// upon handler connections and emissions.
-pub const SIGNALFLAGS_DETAILED : UInt = 16U
+pub const SIGNALFLAGS_DETAILED : UInt32 = 16U
 
 ///|
 /// Action signals are signals that may freely be emitted on alive
 /// objects from user code via [func@GObject.signal_emit] and friends, without
 /// the need of being embedded into extra code that performs pre or
 pub fn SignalFlags::action() -> SignalFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// Action signals are signals that may freely be emitted on alive
 /// objects from user code via [func@GObject.signal_emit] and friends, without
 /// the need of being embedded into extra code that performs pre or
-pub const SIGNALFLAGS_ACTION : UInt = 32U
+pub const SIGNALFLAGS_ACTION : UInt32 = 32U
 
 ///|
 /// No emissions hooks are supported for this signal.
 pub fn SignalFlags::no_hooks() -> SignalFlags {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// No emissions hooks are supported for this signal.
-pub const SIGNALFLAGS_NO_HOOKS : UInt = 64U
+pub const SIGNALFLAGS_NO_HOOKS : UInt32 = 64U
 
 ///|
 /// Varargs signal emission will always collect the arguments, even if there
 /// are no signal handlers connected.
 pub fn SignalFlags::must_collect() -> SignalFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// Varargs signal emission will always collect the arguments, even if there
 /// are no signal handlers connected.
-pub const SIGNALFLAGS_MUST_COLLECT : UInt = 128U
+pub const SIGNALFLAGS_MUST_COLLECT : UInt32 = 128U
 
 ///|
 /// The signal is deprecated and will be removed in a future version.
 pub fn SignalFlags::deprecated() -> SignalFlags {
-  { raw: 256U }
+  { raw: 256U, }
 }
 
 ///|
 /// The signal is deprecated and will be removed in a future version.
-pub const SIGNALFLAGS_DEPRECATED : UInt = 256U
+pub const SIGNALFLAGS_DEPRECATED : UInt32 = 256U
 
 ///|
 /// The signal accumulator was invoked for the first time.
 pub fn SignalFlags::accumulator_first_run() -> SignalFlags {
-  { raw: 131072U }
+  { raw: 131072U, }
 }
 
 ///|
 /// The signal accumulator was invoked for the first time.
-pub const SIGNALFLAGS_ACCUMULATOR_FIRST_RUN : UInt = 131072U
+pub const SIGNALFLAGS_ACCUMULATOR_FIRST_RUN : UInt32 = 131072U
 
 ///|
-pub impl Eq for SignalFlags with equal(self, other) {
+pub impl Eq for SignalFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -954,7 +972,7 @@ pub impl Eq for SignalFlags with equal(self, other) {
 pub extend SignalFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SignalFlags with hash_combine(self, hasher) {
+pub impl Hash for SignalFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -962,7 +980,7 @@ pub impl Hash for SignalFlags with hash_combine(self, hasher) {
 pub extend SignalFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SignalFlags with output(self, logger) {
+pub impl Show for SignalFlags with fn output(self, logger) {
   logger.write_string("SignalFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -970,7 +988,7 @@ pub impl Show for SignalFlags with output(self, logger) {
 pub extend SignalFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SignalFlags with to_repr(self) {
+pub impl @debug.Debug for SignalFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -984,30 +1002,36 @@ pub extend SignalFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/gobject/flags.SignalMatchType.html>
 pub(all) struct SignalMatchType {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GSignalMatchType` bits.
-pub fn SignalMatchType::from_raw(raw : UInt) -> SignalMatchType {
+pub fn SignalMatchType::from_raw(raw : UInt32) -> SignalMatchType {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn SignalMatchType::empty() -> SignalMatchType {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn SignalMatchType::contains(self : SignalMatchType, flag : SignalMatchType) -> Bool {
+pub fn SignalMatchType::contains(
+  self : SignalMatchType,
+  flag : SignalMatchType,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn SignalMatchType::intersects(self : SignalMatchType, flag : SignalMatchType) -> Bool {
+pub fn SignalMatchType::intersects(
+  self : SignalMatchType,
+  flag : SignalMatchType,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1019,29 +1043,32 @@ pub fn SignalMatchType::is_empty(self : SignalMatchType) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn SignalMatchType::without(self : SignalMatchType, flag : SignalMatchType) -> SignalMatchType {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn SignalMatchType::without(
+  self : SignalMatchType,
+  flag : SignalMatchType,
+) -> SignalMatchType {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for SignalMatchType with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for SignalMatchType with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend SignalMatchType with BitOr::{lor}
 
 ///|
-pub impl BitAnd for SignalMatchType with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for SignalMatchType with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend SignalMatchType with BitAnd::{land}
 
 ///|
-pub impl BitXOr for SignalMatchType with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for SignalMatchType with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1050,65 +1077,65 @@ pub extend SignalMatchType with BitXOr::{lxor}
 ///|
 /// The signal id must be equal.
 pub fn SignalMatchType::id() -> SignalMatchType {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// The signal id must be equal.
-pub const SIGNALMATCHTYPE_ID : UInt = 1U
+pub const SIGNALMATCHTYPE_ID : UInt32 = 1U
 
 ///|
 /// The signal detail must be equal.
 pub fn SignalMatchType::detail() -> SignalMatchType {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The signal detail must be equal.
-pub const SIGNALMATCHTYPE_DETAIL : UInt = 2U
+pub const SIGNALMATCHTYPE_DETAIL : UInt32 = 2U
 
 ///|
 /// The closure must be the same.
 pub fn SignalMatchType::closure() -> SignalMatchType {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// The closure must be the same.
-pub const SIGNALMATCHTYPE_CLOSURE : UInt = 4U
+pub const SIGNALMATCHTYPE_CLOSURE : UInt32 = 4U
 
 ///|
 /// The C closure callback must be the same.
 pub fn SignalMatchType::func() -> SignalMatchType {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// The C closure callback must be the same.
-pub const SIGNALMATCHTYPE_FUNC : UInt = 8U
+pub const SIGNALMATCHTYPE_FUNC : UInt32 = 8U
 
 ///|
 /// The closure data must be the same.
 pub fn SignalMatchType::data() -> SignalMatchType {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The closure data must be the same.
-pub const SIGNALMATCHTYPE_DATA : UInt = 16U
+pub const SIGNALMATCHTYPE_DATA : UInt32 = 16U
 
 ///|
 /// Only unblocked signals may be matched.
 pub fn SignalMatchType::unblocked() -> SignalMatchType {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// Only unblocked signals may be matched.
-pub const SIGNALMATCHTYPE_UNBLOCKED : UInt = 32U
+pub const SIGNALMATCHTYPE_UNBLOCKED : UInt32 = 32U
 
 ///|
-pub impl Eq for SignalMatchType with equal(self, other) {
+pub impl Eq for SignalMatchType with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1116,7 +1143,7 @@ pub impl Eq for SignalMatchType with equal(self, other) {
 pub extend SignalMatchType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SignalMatchType with hash_combine(self, hasher) {
+pub impl Hash for SignalMatchType with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1124,7 +1151,7 @@ pub impl Hash for SignalMatchType with hash_combine(self, hasher) {
 pub extend SignalMatchType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SignalMatchType with output(self, logger) {
+pub impl Show for SignalMatchType with fn output(self, logger) {
   logger.write_string("SignalMatchType(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1132,7 +1159,7 @@ pub impl Show for SignalMatchType with output(self, logger) {
 pub extend SignalMatchType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SignalMatchType with to_repr(self) {
+pub impl @debug.Debug for SignalMatchType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1145,30 +1172,36 @@ pub extend SignalMatchType with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/gobject/flags.TypeDebugFlags.html>
 pub(all) struct TypeDebugFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GTypeDebugFlags` bits.
-pub fn TypeDebugFlags::from_raw(raw : UInt) -> TypeDebugFlags {
+pub fn TypeDebugFlags::from_raw(raw : UInt32) -> TypeDebugFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn TypeDebugFlags::empty() -> TypeDebugFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn TypeDebugFlags::contains(self : TypeDebugFlags, flag : TypeDebugFlags) -> Bool {
+pub fn TypeDebugFlags::contains(
+  self : TypeDebugFlags,
+  flag : TypeDebugFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn TypeDebugFlags::intersects(self : TypeDebugFlags, flag : TypeDebugFlags) -> Bool {
+pub fn TypeDebugFlags::intersects(
+  self : TypeDebugFlags,
+  flag : TypeDebugFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1180,29 +1213,32 @@ pub fn TypeDebugFlags::is_empty(self : TypeDebugFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn TypeDebugFlags::without(self : TypeDebugFlags, flag : TypeDebugFlags) -> TypeDebugFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn TypeDebugFlags::without(
+  self : TypeDebugFlags,
+  flag : TypeDebugFlags,
+) -> TypeDebugFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for TypeDebugFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for TypeDebugFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend TypeDebugFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for TypeDebugFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for TypeDebugFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend TypeDebugFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for TypeDebugFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for TypeDebugFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1211,55 +1247,55 @@ pub extend TypeDebugFlags with BitXOr::{lxor}
 ///|
 /// Print no messages
 pub fn TypeDebugFlags::none() -> TypeDebugFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Print no messages
-pub const TYPEDEBUGFLAGS_NONE : UInt = 0U
+pub const TYPEDEBUGFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Print messages about object bookkeeping
 pub fn TypeDebugFlags::objects() -> TypeDebugFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Print messages about object bookkeeping
-pub const TYPEDEBUGFLAGS_OBJECTS : UInt = 1U
+pub const TYPEDEBUGFLAGS_OBJECTS : UInt32 = 1U
 
 ///|
 /// Print messages about signal emissions
 pub fn TypeDebugFlags::signals() -> TypeDebugFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Print messages about signal emissions
-pub const TYPEDEBUGFLAGS_SIGNALS : UInt = 2U
+pub const TYPEDEBUGFLAGS_SIGNALS : UInt32 = 2U
 
 ///|
 /// Keep a count of instances of each type
 pub fn TypeDebugFlags::instance_count() -> TypeDebugFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Keep a count of instances of each type
-pub const TYPEDEBUGFLAGS_INSTANCE_COUNT : UInt = 4U
+pub const TYPEDEBUGFLAGS_INSTANCE_COUNT : UInt32 = 4U
 
 ///|
 /// Mask covering all debug flags
 pub fn TypeDebugFlags::mask() -> TypeDebugFlags {
-  { raw: 7U }
+  { raw: 7U, }
 }
 
 ///|
 /// Mask covering all debug flags
-pub const TYPEDEBUGFLAGS_MASK : UInt = 7U
+pub const TYPEDEBUGFLAGS_MASK : UInt32 = 7U
 
 ///|
-pub impl Eq for TypeDebugFlags with equal(self, other) {
+pub impl Eq for TypeDebugFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1267,7 +1303,7 @@ pub impl Eq for TypeDebugFlags with equal(self, other) {
 pub extend TypeDebugFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeDebugFlags with hash_combine(self, hasher) {
+pub impl Hash for TypeDebugFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1275,7 +1311,7 @@ pub impl Hash for TypeDebugFlags with hash_combine(self, hasher) {
 pub extend TypeDebugFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeDebugFlags with output(self, logger) {
+pub impl Show for TypeDebugFlags with fn output(self, logger) {
   logger.write_string("TypeDebugFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1283,7 +1319,7 @@ pub impl Show for TypeDebugFlags with output(self, logger) {
 pub extend TypeDebugFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeDebugFlags with to_repr(self) {
+pub impl @debug.Debug for TypeDebugFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1295,19 +1331,19 @@ pub extend TypeDebugFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/gobject/flags.TypeFlags.html>
 pub(all) struct TypeFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GTypeFlags` bits.
-pub fn TypeFlags::from_raw(raw : UInt) -> TypeFlags {
+pub fn TypeFlags::from_raw(raw : UInt32) -> TypeFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn TypeFlags::empty() -> TypeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -1331,28 +1367,28 @@ pub fn TypeFlags::is_empty(self : TypeFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn TypeFlags::without(self : TypeFlags, flag : TypeFlags) -> TypeFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for TypeFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for TypeFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend TypeFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for TypeFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for TypeFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend TypeFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for TypeFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for TypeFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1361,67 +1397,67 @@ pub extend TypeFlags with BitXOr::{lxor}
 ///|
 /// No special flags.
 pub fn TypeFlags::none() -> TypeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No special flags.
-pub const TYPEFLAGS_NONE : UInt = 0U
+pub const TYPEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Indicates an abstract type. No instances can be
 /// created for an abstract type
 pub fn TypeFlags::abstract_() -> TypeFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Indicates an abstract type. No instances can be
 /// created for an abstract type
-pub const TYPEFLAGS_ABSTRACT : UInt = 16U
+pub const TYPEFLAGS_ABSTRACT : UInt32 = 16U
 
 ///|
 /// Indicates an abstract value type, i.e. a type
 /// that introduces a value table, but can't be used for
 /// g_value_init()
 pub fn TypeFlags::value_abstract() -> TypeFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// Indicates an abstract value type, i.e. a type
 /// that introduces a value table, but can't be used for
 /// g_value_init()
-pub const TYPEFLAGS_VALUE_ABSTRACT : UInt = 32U
+pub const TYPEFLAGS_VALUE_ABSTRACT : UInt32 = 32U
 
 ///|
 /// Indicates a final type. A final type is a non-derivable
 /// leaf node in a deep derivable type hierarchy tree. Since: 2.70
 pub fn TypeFlags::final_() -> TypeFlags {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// Indicates a final type. A final type is a non-derivable
 /// leaf node in a deep derivable type hierarchy tree. Since: 2.70
-pub const TYPEFLAGS_FINAL : UInt = 64U
+pub const TYPEFLAGS_FINAL : UInt32 = 64U
 
 ///|
 /// The type is deprecated and may be removed in a
 /// future version. A warning will be emitted if it is instantiated while
 /// running with `G_ENABLE_DIAGNOSTIC=1`. Since 2.76
 pub fn TypeFlags::deprecated() -> TypeFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// The type is deprecated and may be removed in a
 /// future version. A warning will be emitted if it is instantiated while
 /// running with `G_ENABLE_DIAGNOSTIC=1`. Since 2.76
-pub const TYPEFLAGS_DEPRECATED : UInt = 128U
+pub const TYPEFLAGS_DEPRECATED : UInt32 = 128U
 
 ///|
-pub impl Eq for TypeFlags with equal(self, other) {
+pub impl Eq for TypeFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1429,7 +1465,7 @@ pub impl Eq for TypeFlags with equal(self, other) {
 pub extend TypeFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeFlags with hash_combine(self, hasher) {
+pub impl Hash for TypeFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1437,7 +1473,7 @@ pub impl Hash for TypeFlags with hash_combine(self, hasher) {
 pub extend TypeFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeFlags with output(self, logger) {
+pub impl Show for TypeFlags with fn output(self, logger) {
   logger.write_string("TypeFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1445,7 +1481,7 @@ pub impl Show for TypeFlags with output(self, logger) {
 pub extend TypeFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeFlags with to_repr(self) {
+pub impl @debug.Debug for TypeFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1458,30 +1494,36 @@ pub extend TypeFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/gobject/flags.TypeFundamentalFlags.html>
 pub(all) struct TypeFundamentalFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GTypeFundamentalFlags` bits.
-pub fn TypeFundamentalFlags::from_raw(raw : UInt) -> TypeFundamentalFlags {
+pub fn TypeFundamentalFlags::from_raw(raw : UInt32) -> TypeFundamentalFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn TypeFundamentalFlags::empty() -> TypeFundamentalFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn TypeFundamentalFlags::contains(self : TypeFundamentalFlags, flag : TypeFundamentalFlags) -> Bool {
+pub fn TypeFundamentalFlags::contains(
+  self : TypeFundamentalFlags,
+  flag : TypeFundamentalFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn TypeFundamentalFlags::intersects(self : TypeFundamentalFlags, flag : TypeFundamentalFlags) -> Bool {
+pub fn TypeFundamentalFlags::intersects(
+  self : TypeFundamentalFlags,
+  flag : TypeFundamentalFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1493,29 +1535,32 @@ pub fn TypeFundamentalFlags::is_empty(self : TypeFundamentalFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn TypeFundamentalFlags::without(self : TypeFundamentalFlags, flag : TypeFundamentalFlags) -> TypeFundamentalFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn TypeFundamentalFlags::without(
+  self : TypeFundamentalFlags,
+  flag : TypeFundamentalFlags,
+) -> TypeFundamentalFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for TypeFundamentalFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for TypeFundamentalFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend TypeFundamentalFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for TypeFundamentalFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for TypeFundamentalFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend TypeFundamentalFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for TypeFundamentalFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for TypeFundamentalFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1524,45 +1569,45 @@ pub extend TypeFundamentalFlags with BitXOr::{lxor}
 ///|
 /// Indicates a classed type
 pub fn TypeFundamentalFlags::classed() -> TypeFundamentalFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Indicates a classed type
-pub const TYPEFUNDAMENTALFLAGS_CLASSED : UInt = 1U
+pub const TYPEFUNDAMENTALFLAGS_CLASSED : UInt32 = 1U
 
 ///|
 /// Indicates an instantiatable type (implies classed)
 pub fn TypeFundamentalFlags::instantiatable() -> TypeFundamentalFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Indicates an instantiatable type (implies classed)
-pub const TYPEFUNDAMENTALFLAGS_INSTANTIATABLE : UInt = 2U
+pub const TYPEFUNDAMENTALFLAGS_INSTANTIATABLE : UInt32 = 2U
 
 ///|
 /// Indicates a flat derivable type
 pub fn TypeFundamentalFlags::derivable() -> TypeFundamentalFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Indicates a flat derivable type
-pub const TYPEFUNDAMENTALFLAGS_DERIVABLE : UInt = 4U
+pub const TYPEFUNDAMENTALFLAGS_DERIVABLE : UInt32 = 4U
 
 ///|
 /// Indicates a deep derivable type (implies derivable)
 pub fn TypeFundamentalFlags::deep_derivable() -> TypeFundamentalFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Indicates a deep derivable type (implies derivable)
-pub const TYPEFUNDAMENTALFLAGS_DEEP_DERIVABLE : UInt = 8U
+pub const TYPEFUNDAMENTALFLAGS_DEEP_DERIVABLE : UInt32 = 8U
 
 ///|
-pub impl Eq for TypeFundamentalFlags with equal(self, other) {
+pub impl Eq for TypeFundamentalFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1570,7 +1615,7 @@ pub impl Eq for TypeFundamentalFlags with equal(self, other) {
 pub extend TypeFundamentalFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeFundamentalFlags with hash_combine(self, hasher) {
+pub impl Hash for TypeFundamentalFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1578,7 +1623,7 @@ pub impl Hash for TypeFundamentalFlags with hash_combine(self, hasher) {
 pub extend TypeFundamentalFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeFundamentalFlags with output(self, logger) {
+pub impl Show for TypeFundamentalFlags with fn output(self, logger) {
   logger.write_string("TypeFundamentalFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1586,7 +1631,7 @@ pub impl Show for TypeFundamentalFlags with output(self, logger) {
 pub extend TypeFundamentalFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeFundamentalFlags with to_repr(self) {
+pub impl @debug.Debug for TypeFundamentalFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1612,12 +1657,12 @@ pub fn ParamSpec::as_boxed(self : ParamSpec) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpec with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpec with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpec with equal(self, other) {
+pub impl Eq for ParamSpec with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1625,7 +1670,7 @@ pub impl Eq for ParamSpec with equal(self, other) {
 pub extend ParamSpec with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpec with hash_combine(self, hasher) {
+pub impl Hash for ParamSpec with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1633,7 +1678,7 @@ pub impl Hash for ParamSpec with hash_combine(self, hasher) {
 pub extend ParamSpec with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpec with output(self, logger) {
+pub impl Show for ParamSpec with fn output(self, logger) {
   logger.write_string("ParamSpec@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1641,19 +1686,20 @@ pub impl Show for ParamSpec with output(self, logger) {
 pub extend ParamSpec with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpec with to_repr(self) {
+pub impl @debug.Debug for ParamSpec with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpec with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpec {
-  as_gobject_param_spec(Self) -> ParamSpec
+  fn as_gobject_param_spec(Self) -> ParamSpec
 }
 
 ///|
-pub impl IsParamSpec for ParamSpec with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpec with fn as_gobject_param_spec(self) {
   self
 }
 
@@ -1662,7 +1708,9 @@ pub extend ParamSpec with IsParamSpec::{as_gobject_param_spec}
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_param_spec_get_blurb_method_ParamSpec(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_param_spec_get_blurb"
+extern "C" fn c_g_param_spec_get_blurb_method_ParamSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_param_spec_get_blurb"
 
 ///|
 /// Get the short description of a #GParamSpec.
@@ -1677,7 +1725,9 @@ pub fn ParamSpec::blurb(self : ParamSpec) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_param_spec_get_default_value_method_ParamSpec(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_get_default_value"
+extern "C" fn c_g_param_spec_get_default_value_method_ParamSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_get_default_value"
 
 ///|
 /// Gets the default value of @pspec as a pointer to a #GValue.
@@ -1695,7 +1745,9 @@ pub fn ParamSpec::default_value(self : ParamSpec) -> Value {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_param_spec_get_name_method_ParamSpec(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_param_spec_get_name"
+extern "C" fn c_g_param_spec_get_name_method_ParamSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_param_spec_get_name"
 
 ///|
 /// Get the name of a #GParamSpec.
@@ -1710,13 +1762,15 @@ pub fn ParamSpec::name(self : ParamSpec) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_param_spec_get_name_quark_method_ParamSpec(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gobject_g_param_spec_get_name_quark"
+extern "C" fn c_g_param_spec_get_name_quark_method_ParamSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gobject_g_param_spec_get_name_quark"
 
 ///|
 /// Gets the GQuark for the name.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.ParamSpec.get_name_quark.html>
-pub fn ParamSpec::name_quark(self : ParamSpec) -> UInt {
+pub fn ParamSpec::name_quark(self : ParamSpec) -> UInt32 {
   let self_h = self.0
   let raw = c_g_param_spec_get_name_quark_method_ParamSpec(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1725,7 +1779,9 @@ pub fn ParamSpec::name_quark(self : ParamSpec) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_param_spec_get_nick_method_ParamSpec(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_param_spec_get_nick"
+extern "C" fn c_g_param_spec_get_nick_method_ParamSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_param_spec_get_nick"
 
 ///|
 /// Get the nickname of a #GParamSpec.
@@ -1740,7 +1796,9 @@ pub fn ParamSpec::nick(self : ParamSpec) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_param_spec_get_redirect_target_method_ParamSpec(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_get_redirect_target"
+extern "C" fn c_g_param_spec_get_redirect_target_method_ParamSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_get_redirect_target"
 
 ///|
 /// If the paramspec redirects operations to another paramspec,
@@ -1757,7 +1815,9 @@ pub fn ParamSpec::redirect_target(self : ParamSpec) -> ParamSpec? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_param_spec_sink_method_ParamSpec(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_param_spec_sink"
+extern "C" fn c_g_param_spec_sink_method_ParamSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_param_spec_sink"
 
 ///|
 /// The initial reference count of a newly created #GParamSpec is 1,
@@ -1773,7 +1833,9 @@ pub fn ParamSpec::sink(self : ParamSpec) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_param_spec_is_valid_name_function_ParamSpec(p_0 : String) -> Bool = "mbt_gobject_g_param_spec_is_valid_name"
+extern "C" fn c_g_param_spec_is_valid_name_function_ParamSpec(
+  p_0 : String,
+) -> Bool = "mbt_gobject_g_param_spec_is_valid_name"
 
 ///|
 /// Validate a property name for a #GParamSpec. This can be useful for
@@ -1796,23 +1858,27 @@ pub struct ParamSpecBoolean(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecBoolean` handle.
-pub fn ParamSpecBoolean::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecBoolean {
+pub fn ParamSpecBoolean::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecBoolean {
   ParamSpecBoolean(handle)
 }
 
 ///|
 /// The underlying `GParamSpecBoolean` handle.
-pub fn ParamSpecBoolean::as_boxed(self : ParamSpecBoolean) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecBoolean::as_boxed(
+  self : ParamSpecBoolean,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecBoolean with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecBoolean with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecBoolean with equal(self, other) {
+pub impl Eq for ParamSpecBoolean with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1820,7 +1886,7 @@ pub impl Eq for ParamSpecBoolean with equal(self, other) {
 pub extend ParamSpecBoolean with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecBoolean with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecBoolean with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1828,7 +1894,7 @@ pub impl Hash for ParamSpecBoolean with hash_combine(self, hasher) {
 pub extend ParamSpecBoolean with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecBoolean with output(self, logger) {
+pub impl Show for ParamSpecBoolean with fn output(self, logger) {
   logger.write_string("ParamSpecBoolean@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1836,27 +1902,32 @@ pub impl Show for ParamSpecBoolean with output(self, logger) {
 pub extend ParamSpecBoolean with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecBoolean with to_repr(self) {
+pub impl @debug.Debug for ParamSpecBoolean with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecBoolean with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecBoolean: IsParamSpec {
-  as_gobject_param_spec_boolean(Self) -> ParamSpecBoolean
+  fn as_gobject_param_spec_boolean(Self) -> ParamSpecBoolean
 }
 
 ///|
-pub impl IsParamSpecBoolean for ParamSpecBoolean with as_gobject_param_spec_boolean(self) {
+pub impl IsParamSpecBoolean for ParamSpecBoolean with fn as_gobject_param_spec_boolean(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecBoolean with IsParamSpecBoolean::{as_gobject_param_spec_boolean}
+pub extend ParamSpecBoolean with IsParamSpecBoolean::{
+  as_gobject_param_spec_boolean,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecBoolean with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecBoolean with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -1871,23 +1942,27 @@ pub struct ParamSpecBoxed(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecBoxed` handle.
-pub fn ParamSpecBoxed::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecBoxed {
+pub fn ParamSpecBoxed::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecBoxed {
   ParamSpecBoxed(handle)
 }
 
 ///|
 /// The underlying `GParamSpecBoxed` handle.
-pub fn ParamSpecBoxed::as_boxed(self : ParamSpecBoxed) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecBoxed::as_boxed(
+  self : ParamSpecBoxed,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecBoxed with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecBoxed with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecBoxed with equal(self, other) {
+pub impl Eq for ParamSpecBoxed with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1895,7 +1970,7 @@ pub impl Eq for ParamSpecBoxed with equal(self, other) {
 pub extend ParamSpecBoxed with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecBoxed with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecBoxed with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1903,7 +1978,7 @@ pub impl Hash for ParamSpecBoxed with hash_combine(self, hasher) {
 pub extend ParamSpecBoxed with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecBoxed with output(self, logger) {
+pub impl Show for ParamSpecBoxed with fn output(self, logger) {
   logger.write_string("ParamSpecBoxed@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1911,19 +1986,22 @@ pub impl Show for ParamSpecBoxed with output(self, logger) {
 pub extend ParamSpecBoxed with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecBoxed with to_repr(self) {
+pub impl @debug.Debug for ParamSpecBoxed with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecBoxed with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecBoxed: IsParamSpec {
-  as_gobject_param_spec_boxed(Self) -> ParamSpecBoxed
+  fn as_gobject_param_spec_boxed(Self) -> ParamSpecBoxed
 }
 
 ///|
-pub impl IsParamSpecBoxed for ParamSpecBoxed with as_gobject_param_spec_boxed(self) {
+pub impl IsParamSpecBoxed for ParamSpecBoxed with fn as_gobject_param_spec_boxed(
+  self,
+) {
   self
 }
 
@@ -1931,7 +2009,7 @@ pub impl IsParamSpecBoxed for ParamSpecBoxed with as_gobject_param_spec_boxed(se
 pub extend ParamSpecBoxed with IsParamSpecBoxed::{as_gobject_param_spec_boxed}
 
 ///|
-pub impl IsParamSpec for ParamSpecBoxed with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecBoxed with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -1946,23 +2024,27 @@ pub struct ParamSpecChar(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecChar` handle.
-pub fn ParamSpecChar::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecChar {
+pub fn ParamSpecChar::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecChar {
   ParamSpecChar(handle)
 }
 
 ///|
 /// The underlying `GParamSpecChar` handle.
-pub fn ParamSpecChar::as_boxed(self : ParamSpecChar) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecChar::as_boxed(
+  self : ParamSpecChar,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecChar with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecChar with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecChar with equal(self, other) {
+pub impl Eq for ParamSpecChar with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1970,7 +2052,7 @@ pub impl Eq for ParamSpecChar with equal(self, other) {
 pub extend ParamSpecChar with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecChar with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecChar with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1978,7 +2060,7 @@ pub impl Hash for ParamSpecChar with hash_combine(self, hasher) {
 pub extend ParamSpecChar with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecChar with output(self, logger) {
+pub impl Show for ParamSpecChar with fn output(self, logger) {
   logger.write_string("ParamSpecChar@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1986,19 +2068,22 @@ pub impl Show for ParamSpecChar with output(self, logger) {
 pub extend ParamSpecChar with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecChar with to_repr(self) {
+pub impl @debug.Debug for ParamSpecChar with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecChar with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecChar: IsParamSpec {
-  as_gobject_param_spec_char(Self) -> ParamSpecChar
+  fn as_gobject_param_spec_char(Self) -> ParamSpecChar
 }
 
 ///|
-pub impl IsParamSpecChar for ParamSpecChar with as_gobject_param_spec_char(self) {
+pub impl IsParamSpecChar for ParamSpecChar with fn as_gobject_param_spec_char(
+  self,
+) {
   self
 }
 
@@ -2006,7 +2091,7 @@ pub impl IsParamSpecChar for ParamSpecChar with as_gobject_param_spec_char(self)
 pub extend ParamSpecChar with IsParamSpecChar::{as_gobject_param_spec_char}
 
 ///|
-pub impl IsParamSpec for ParamSpecChar with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecChar with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2021,23 +2106,27 @@ pub struct ParamSpecDouble(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecDouble` handle.
-pub fn ParamSpecDouble::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecDouble {
+pub fn ParamSpecDouble::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecDouble {
   ParamSpecDouble(handle)
 }
 
 ///|
 /// The underlying `GParamSpecDouble` handle.
-pub fn ParamSpecDouble::as_boxed(self : ParamSpecDouble) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecDouble::as_boxed(
+  self : ParamSpecDouble,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecDouble with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecDouble with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecDouble with equal(self, other) {
+pub impl Eq for ParamSpecDouble with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2045,7 +2134,7 @@ pub impl Eq for ParamSpecDouble with equal(self, other) {
 pub extend ParamSpecDouble with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecDouble with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecDouble with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2053,7 +2142,7 @@ pub impl Hash for ParamSpecDouble with hash_combine(self, hasher) {
 pub extend ParamSpecDouble with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecDouble with output(self, logger) {
+pub impl Show for ParamSpecDouble with fn output(self, logger) {
   logger.write_string("ParamSpecDouble@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2061,27 +2150,32 @@ pub impl Show for ParamSpecDouble with output(self, logger) {
 pub extend ParamSpecDouble with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecDouble with to_repr(self) {
+pub impl @debug.Debug for ParamSpecDouble with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecDouble with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecDouble: IsParamSpec {
-  as_gobject_param_spec_double(Self) -> ParamSpecDouble
+  fn as_gobject_param_spec_double(Self) -> ParamSpecDouble
 }
 
 ///|
-pub impl IsParamSpecDouble for ParamSpecDouble with as_gobject_param_spec_double(self) {
+pub impl IsParamSpecDouble for ParamSpecDouble with fn as_gobject_param_spec_double(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecDouble with IsParamSpecDouble::{as_gobject_param_spec_double}
+pub extend ParamSpecDouble with IsParamSpecDouble::{
+  as_gobject_param_spec_double,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecDouble with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecDouble with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2097,23 +2191,27 @@ pub struct ParamSpecEnum(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecEnum` handle.
-pub fn ParamSpecEnum::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecEnum {
+pub fn ParamSpecEnum::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecEnum {
   ParamSpecEnum(handle)
 }
 
 ///|
 /// The underlying `GParamSpecEnum` handle.
-pub fn ParamSpecEnum::as_boxed(self : ParamSpecEnum) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecEnum::as_boxed(
+  self : ParamSpecEnum,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecEnum with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecEnum with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecEnum with equal(self, other) {
+pub impl Eq for ParamSpecEnum with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2121,7 +2219,7 @@ pub impl Eq for ParamSpecEnum with equal(self, other) {
 pub extend ParamSpecEnum with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecEnum with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecEnum with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2129,7 +2227,7 @@ pub impl Hash for ParamSpecEnum with hash_combine(self, hasher) {
 pub extend ParamSpecEnum with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecEnum with output(self, logger) {
+pub impl Show for ParamSpecEnum with fn output(self, logger) {
   logger.write_string("ParamSpecEnum@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2137,19 +2235,22 @@ pub impl Show for ParamSpecEnum with output(self, logger) {
 pub extend ParamSpecEnum with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecEnum with to_repr(self) {
+pub impl @debug.Debug for ParamSpecEnum with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecEnum with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecEnum: IsParamSpec {
-  as_gobject_param_spec_enum(Self) -> ParamSpecEnum
+  fn as_gobject_param_spec_enum(Self) -> ParamSpecEnum
 }
 
 ///|
-pub impl IsParamSpecEnum for ParamSpecEnum with as_gobject_param_spec_enum(self) {
+pub impl IsParamSpecEnum for ParamSpecEnum with fn as_gobject_param_spec_enum(
+  self,
+) {
   self
 }
 
@@ -2157,7 +2258,7 @@ pub impl IsParamSpecEnum for ParamSpecEnum with as_gobject_param_spec_enum(self)
 pub extend ParamSpecEnum with IsParamSpecEnum::{as_gobject_param_spec_enum}
 
 ///|
-pub impl IsParamSpec for ParamSpecEnum with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecEnum with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2173,23 +2274,27 @@ pub struct ParamSpecFlags(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecFlags` handle.
-pub fn ParamSpecFlags::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecFlags {
+pub fn ParamSpecFlags::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecFlags {
   ParamSpecFlags(handle)
 }
 
 ///|
 /// The underlying `GParamSpecFlags` handle.
-pub fn ParamSpecFlags::as_boxed(self : ParamSpecFlags) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecFlags::as_boxed(
+  self : ParamSpecFlags,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecFlags with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecFlags with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecFlags with equal(self, other) {
+pub impl Eq for ParamSpecFlags with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2197,7 +2302,7 @@ pub impl Eq for ParamSpecFlags with equal(self, other) {
 pub extend ParamSpecFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecFlags with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2205,7 +2310,7 @@ pub impl Hash for ParamSpecFlags with hash_combine(self, hasher) {
 pub extend ParamSpecFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecFlags with output(self, logger) {
+pub impl Show for ParamSpecFlags with fn output(self, logger) {
   logger.write_string("ParamSpecFlags@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2213,19 +2318,22 @@ pub impl Show for ParamSpecFlags with output(self, logger) {
 pub extend ParamSpecFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecFlags with to_repr(self) {
+pub impl @debug.Debug for ParamSpecFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecFlags with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecFlags: IsParamSpec {
-  as_gobject_param_spec_flags(Self) -> ParamSpecFlags
+  fn as_gobject_param_spec_flags(Self) -> ParamSpecFlags
 }
 
 ///|
-pub impl IsParamSpecFlags for ParamSpecFlags with as_gobject_param_spec_flags(self) {
+pub impl IsParamSpecFlags for ParamSpecFlags with fn as_gobject_param_spec_flags(
+  self,
+) {
   self
 }
 
@@ -2233,7 +2341,7 @@ pub impl IsParamSpecFlags for ParamSpecFlags with as_gobject_param_spec_flags(se
 pub extend ParamSpecFlags with IsParamSpecFlags::{as_gobject_param_spec_flags}
 
 ///|
-pub impl IsParamSpec for ParamSpecFlags with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecFlags with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2248,23 +2356,27 @@ pub struct ParamSpecFloat(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecFloat` handle.
-pub fn ParamSpecFloat::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecFloat {
+pub fn ParamSpecFloat::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecFloat {
   ParamSpecFloat(handle)
 }
 
 ///|
 /// The underlying `GParamSpecFloat` handle.
-pub fn ParamSpecFloat::as_boxed(self : ParamSpecFloat) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecFloat::as_boxed(
+  self : ParamSpecFloat,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecFloat with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecFloat with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecFloat with equal(self, other) {
+pub impl Eq for ParamSpecFloat with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2272,7 +2384,7 @@ pub impl Eq for ParamSpecFloat with equal(self, other) {
 pub extend ParamSpecFloat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecFloat with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecFloat with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2280,7 +2392,7 @@ pub impl Hash for ParamSpecFloat with hash_combine(self, hasher) {
 pub extend ParamSpecFloat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecFloat with output(self, logger) {
+pub impl Show for ParamSpecFloat with fn output(self, logger) {
   logger.write_string("ParamSpecFloat@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2288,19 +2400,22 @@ pub impl Show for ParamSpecFloat with output(self, logger) {
 pub extend ParamSpecFloat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecFloat with to_repr(self) {
+pub impl @debug.Debug for ParamSpecFloat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecFloat with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecFloat: IsParamSpec {
-  as_gobject_param_spec_float(Self) -> ParamSpecFloat
+  fn as_gobject_param_spec_float(Self) -> ParamSpecFloat
 }
 
 ///|
-pub impl IsParamSpecFloat for ParamSpecFloat with as_gobject_param_spec_float(self) {
+pub impl IsParamSpecFloat for ParamSpecFloat with fn as_gobject_param_spec_float(
+  self,
+) {
   self
 }
 
@@ -2308,7 +2423,7 @@ pub impl IsParamSpecFloat for ParamSpecFloat with as_gobject_param_spec_float(se
 pub extend ParamSpecFloat with IsParamSpecFloat::{as_gobject_param_spec_float}
 
 ///|
-pub impl IsParamSpec for ParamSpecFloat with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecFloat with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2323,23 +2438,27 @@ pub struct ParamSpecGType(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecGType` handle.
-pub fn ParamSpecGType::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecGType {
+pub fn ParamSpecGType::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecGType {
   ParamSpecGType(handle)
 }
 
 ///|
 /// The underlying `GParamSpecGType` handle.
-pub fn ParamSpecGType::as_boxed(self : ParamSpecGType) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecGType::as_boxed(
+  self : ParamSpecGType,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecGType with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecGType with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecGType with equal(self, other) {
+pub impl Eq for ParamSpecGType with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2347,7 +2466,7 @@ pub impl Eq for ParamSpecGType with equal(self, other) {
 pub extend ParamSpecGType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecGType with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecGType with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2355,7 +2474,7 @@ pub impl Hash for ParamSpecGType with hash_combine(self, hasher) {
 pub extend ParamSpecGType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecGType with output(self, logger) {
+pub impl Show for ParamSpecGType with fn output(self, logger) {
   logger.write_string("ParamSpecGType@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2363,19 +2482,22 @@ pub impl Show for ParamSpecGType with output(self, logger) {
 pub extend ParamSpecGType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecGType with to_repr(self) {
+pub impl @debug.Debug for ParamSpecGType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecGType with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecGType: IsParamSpec {
-  as_gobject_param_spec_g_type(Self) -> ParamSpecGType
+  fn as_gobject_param_spec_g_type(Self) -> ParamSpecGType
 }
 
 ///|
-pub impl IsParamSpecGType for ParamSpecGType with as_gobject_param_spec_g_type(self) {
+pub impl IsParamSpecGType for ParamSpecGType with fn as_gobject_param_spec_g_type(
+  self,
+) {
   self
 }
 
@@ -2383,7 +2505,7 @@ pub impl IsParamSpecGType for ParamSpecGType with as_gobject_param_spec_g_type(s
 pub extend ParamSpecGType with IsParamSpecGType::{as_gobject_param_spec_g_type}
 
 ///|
-pub impl IsParamSpec for ParamSpecGType with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecGType with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2398,7 +2520,9 @@ pub struct ParamSpecInt(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecInt` handle.
-pub fn ParamSpecInt::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecInt {
+pub fn ParamSpecInt::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecInt {
   ParamSpecInt(handle)
 }
 
@@ -2409,12 +2533,12 @@ pub fn ParamSpecInt::as_boxed(self : ParamSpecInt) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecInt with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecInt with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecInt with equal(self, other) {
+pub impl Eq for ParamSpecInt with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2422,7 +2546,7 @@ pub impl Eq for ParamSpecInt with equal(self, other) {
 pub extend ParamSpecInt with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecInt with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecInt with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2430,7 +2554,7 @@ pub impl Hash for ParamSpecInt with hash_combine(self, hasher) {
 pub extend ParamSpecInt with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecInt with output(self, logger) {
+pub impl Show for ParamSpecInt with fn output(self, logger) {
   logger.write_string("ParamSpecInt@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2438,19 +2562,20 @@ pub impl Show for ParamSpecInt with output(self, logger) {
 pub extend ParamSpecInt with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecInt with to_repr(self) {
+pub impl @debug.Debug for ParamSpecInt with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecInt with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecInt: IsParamSpec {
-  as_gobject_param_spec_int(Self) -> ParamSpecInt
+  fn as_gobject_param_spec_int(Self) -> ParamSpecInt
 }
 
 ///|
-pub impl IsParamSpecInt for ParamSpecInt with as_gobject_param_spec_int(self) {
+pub impl IsParamSpecInt for ParamSpecInt with fn as_gobject_param_spec_int(self) {
   self
 }
 
@@ -2458,7 +2583,7 @@ pub impl IsParamSpecInt for ParamSpecInt with as_gobject_param_spec_int(self) {
 pub extend ParamSpecInt with IsParamSpecInt::{as_gobject_param_spec_int}
 
 ///|
-pub impl IsParamSpec for ParamSpecInt with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecInt with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2473,23 +2598,27 @@ pub struct ParamSpecInt64(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecInt64` handle.
-pub fn ParamSpecInt64::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecInt64 {
+pub fn ParamSpecInt64::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecInt64 {
   ParamSpecInt64(handle)
 }
 
 ///|
 /// The underlying `GParamSpecInt64` handle.
-pub fn ParamSpecInt64::as_boxed(self : ParamSpecInt64) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecInt64::as_boxed(
+  self : ParamSpecInt64,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecInt64 with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecInt64 with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecInt64 with equal(self, other) {
+pub impl Eq for ParamSpecInt64 with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2497,7 +2626,7 @@ pub impl Eq for ParamSpecInt64 with equal(self, other) {
 pub extend ParamSpecInt64 with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecInt64 with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecInt64 with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2505,7 +2634,7 @@ pub impl Hash for ParamSpecInt64 with hash_combine(self, hasher) {
 pub extend ParamSpecInt64 with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecInt64 with output(self, logger) {
+pub impl Show for ParamSpecInt64 with fn output(self, logger) {
   logger.write_string("ParamSpecInt64@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2513,19 +2642,22 @@ pub impl Show for ParamSpecInt64 with output(self, logger) {
 pub extend ParamSpecInt64 with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecInt64 with to_repr(self) {
+pub impl @debug.Debug for ParamSpecInt64 with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecInt64 with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecInt64: IsParamSpec {
-  as_gobject_param_spec_int64(Self) -> ParamSpecInt64
+  fn as_gobject_param_spec_int64(Self) -> ParamSpecInt64
 }
 
 ///|
-pub impl IsParamSpecInt64 for ParamSpecInt64 with as_gobject_param_spec_int64(self) {
+pub impl IsParamSpecInt64 for ParamSpecInt64 with fn as_gobject_param_spec_int64(
+  self,
+) {
   self
 }
 
@@ -2533,7 +2665,7 @@ pub impl IsParamSpecInt64 for ParamSpecInt64 with as_gobject_param_spec_int64(se
 pub extend ParamSpecInt64 with IsParamSpecInt64::{as_gobject_param_spec_int64}
 
 ///|
-pub impl IsParamSpec for ParamSpecInt64 with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecInt64 with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2548,23 +2680,27 @@ pub struct ParamSpecLong(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecLong` handle.
-pub fn ParamSpecLong::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecLong {
+pub fn ParamSpecLong::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecLong {
   ParamSpecLong(handle)
 }
 
 ///|
 /// The underlying `GParamSpecLong` handle.
-pub fn ParamSpecLong::as_boxed(self : ParamSpecLong) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecLong::as_boxed(
+  self : ParamSpecLong,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecLong with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecLong with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecLong with equal(self, other) {
+pub impl Eq for ParamSpecLong with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2572,7 +2708,7 @@ pub impl Eq for ParamSpecLong with equal(self, other) {
 pub extend ParamSpecLong with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecLong with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecLong with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2580,7 +2716,7 @@ pub impl Hash for ParamSpecLong with hash_combine(self, hasher) {
 pub extend ParamSpecLong with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecLong with output(self, logger) {
+pub impl Show for ParamSpecLong with fn output(self, logger) {
   logger.write_string("ParamSpecLong@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2588,19 +2724,22 @@ pub impl Show for ParamSpecLong with output(self, logger) {
 pub extend ParamSpecLong with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecLong with to_repr(self) {
+pub impl @debug.Debug for ParamSpecLong with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecLong with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecLong: IsParamSpec {
-  as_gobject_param_spec_long(Self) -> ParamSpecLong
+  fn as_gobject_param_spec_long(Self) -> ParamSpecLong
 }
 
 ///|
-pub impl IsParamSpecLong for ParamSpecLong with as_gobject_param_spec_long(self) {
+pub impl IsParamSpecLong for ParamSpecLong with fn as_gobject_param_spec_long(
+  self,
+) {
   self
 }
 
@@ -2608,7 +2747,7 @@ pub impl IsParamSpecLong for ParamSpecLong with as_gobject_param_spec_long(self)
 pub extend ParamSpecLong with IsParamSpecLong::{as_gobject_param_spec_long}
 
 ///|
-pub impl IsParamSpec for ParamSpecLong with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecLong with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2623,23 +2762,27 @@ pub struct ParamSpecObject(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecObject` handle.
-pub fn ParamSpecObject::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecObject {
+pub fn ParamSpecObject::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecObject {
   ParamSpecObject(handle)
 }
 
 ///|
 /// The underlying `GParamSpecObject` handle.
-pub fn ParamSpecObject::as_boxed(self : ParamSpecObject) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecObject::as_boxed(
+  self : ParamSpecObject,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecObject with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecObject with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecObject with equal(self, other) {
+pub impl Eq for ParamSpecObject with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2647,7 +2790,7 @@ pub impl Eq for ParamSpecObject with equal(self, other) {
 pub extend ParamSpecObject with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecObject with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecObject with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2655,7 +2798,7 @@ pub impl Hash for ParamSpecObject with hash_combine(self, hasher) {
 pub extend ParamSpecObject with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecObject with output(self, logger) {
+pub impl Show for ParamSpecObject with fn output(self, logger) {
   logger.write_string("ParamSpecObject@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2663,27 +2806,32 @@ pub impl Show for ParamSpecObject with output(self, logger) {
 pub extend ParamSpecObject with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecObject with to_repr(self) {
+pub impl @debug.Debug for ParamSpecObject with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecObject with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecObject: IsParamSpec {
-  as_gobject_param_spec_object(Self) -> ParamSpecObject
+  fn as_gobject_param_spec_object(Self) -> ParamSpecObject
 }
 
 ///|
-pub impl IsParamSpecObject for ParamSpecObject with as_gobject_param_spec_object(self) {
+pub impl IsParamSpecObject for ParamSpecObject with fn as_gobject_param_spec_object(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecObject with IsParamSpecObject::{as_gobject_param_spec_object}
+pub extend ParamSpecObject with IsParamSpecObject::{
+  as_gobject_param_spec_object,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecObject with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecObject with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2699,23 +2847,27 @@ pub struct ParamSpecOverride(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecOverride` handle.
-pub fn ParamSpecOverride::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecOverride {
+pub fn ParamSpecOverride::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecOverride {
   ParamSpecOverride(handle)
 }
 
 ///|
 /// The underlying `GParamSpecOverride` handle.
-pub fn ParamSpecOverride::as_boxed(self : ParamSpecOverride) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecOverride::as_boxed(
+  self : ParamSpecOverride,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecOverride with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecOverride with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecOverride with equal(self, other) {
+pub impl Eq for ParamSpecOverride with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2723,7 +2875,7 @@ pub impl Eq for ParamSpecOverride with equal(self, other) {
 pub extend ParamSpecOverride with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecOverride with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecOverride with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2731,35 +2883,42 @@ pub impl Hash for ParamSpecOverride with hash_combine(self, hasher) {
 pub extend ParamSpecOverride with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecOverride with output(self, logger) {
-  logger.write_string("ParamSpecOverride@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for ParamSpecOverride with fn output(self, logger) {
+  logger.write_string(
+    "ParamSpecOverride@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend ParamSpecOverride with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecOverride with to_repr(self) {
+pub impl @debug.Debug for ParamSpecOverride with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecOverride with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecOverride: IsParamSpec {
-  as_gobject_param_spec_override(Self) -> ParamSpecOverride
+  fn as_gobject_param_spec_override(Self) -> ParamSpecOverride
 }
 
 ///|
-pub impl IsParamSpecOverride for ParamSpecOverride with as_gobject_param_spec_override(self) {
+pub impl IsParamSpecOverride for ParamSpecOverride with fn as_gobject_param_spec_override(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecOverride with IsParamSpecOverride::{as_gobject_param_spec_override}
+pub extend ParamSpecOverride with IsParamSpecOverride::{
+  as_gobject_param_spec_override,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecOverride with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecOverride with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2775,23 +2934,27 @@ pub struct ParamSpecParam(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecParam` handle.
-pub fn ParamSpecParam::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecParam {
+pub fn ParamSpecParam::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecParam {
   ParamSpecParam(handle)
 }
 
 ///|
 /// The underlying `GParamSpecParam` handle.
-pub fn ParamSpecParam::as_boxed(self : ParamSpecParam) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecParam::as_boxed(
+  self : ParamSpecParam,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecParam with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecParam with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecParam with equal(self, other) {
+pub impl Eq for ParamSpecParam with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2799,7 +2962,7 @@ pub impl Eq for ParamSpecParam with equal(self, other) {
 pub extend ParamSpecParam with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecParam with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecParam with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2807,7 +2970,7 @@ pub impl Hash for ParamSpecParam with hash_combine(self, hasher) {
 pub extend ParamSpecParam with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecParam with output(self, logger) {
+pub impl Show for ParamSpecParam with fn output(self, logger) {
   logger.write_string("ParamSpecParam@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2815,19 +2978,22 @@ pub impl Show for ParamSpecParam with output(self, logger) {
 pub extend ParamSpecParam with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecParam with to_repr(self) {
+pub impl @debug.Debug for ParamSpecParam with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecParam with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecParam: IsParamSpec {
-  as_gobject_param_spec_param(Self) -> ParamSpecParam
+  fn as_gobject_param_spec_param(Self) -> ParamSpecParam
 }
 
 ///|
-pub impl IsParamSpecParam for ParamSpecParam with as_gobject_param_spec_param(self) {
+pub impl IsParamSpecParam for ParamSpecParam with fn as_gobject_param_spec_param(
+  self,
+) {
   self
 }
 
@@ -2835,7 +3001,7 @@ pub impl IsParamSpecParam for ParamSpecParam with as_gobject_param_spec_param(se
 pub extend ParamSpecParam with IsParamSpecParam::{as_gobject_param_spec_param}
 
 ///|
-pub impl IsParamSpec for ParamSpecParam with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecParam with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2850,23 +3016,27 @@ pub struct ParamSpecPointer(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecPointer` handle.
-pub fn ParamSpecPointer::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecPointer {
+pub fn ParamSpecPointer::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecPointer {
   ParamSpecPointer(handle)
 }
 
 ///|
 /// The underlying `GParamSpecPointer` handle.
-pub fn ParamSpecPointer::as_boxed(self : ParamSpecPointer) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecPointer::as_boxed(
+  self : ParamSpecPointer,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecPointer with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecPointer with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecPointer with equal(self, other) {
+pub impl Eq for ParamSpecPointer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2874,7 +3044,7 @@ pub impl Eq for ParamSpecPointer with equal(self, other) {
 pub extend ParamSpecPointer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecPointer with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecPointer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2882,7 +3052,7 @@ pub impl Hash for ParamSpecPointer with hash_combine(self, hasher) {
 pub extend ParamSpecPointer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecPointer with output(self, logger) {
+pub impl Show for ParamSpecPointer with fn output(self, logger) {
   logger.write_string("ParamSpecPointer@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2890,27 +3060,32 @@ pub impl Show for ParamSpecPointer with output(self, logger) {
 pub extend ParamSpecPointer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecPointer with to_repr(self) {
+pub impl @debug.Debug for ParamSpecPointer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecPointer with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecPointer: IsParamSpec {
-  as_gobject_param_spec_pointer(Self) -> ParamSpecPointer
+  fn as_gobject_param_spec_pointer(Self) -> ParamSpecPointer
 }
 
 ///|
-pub impl IsParamSpecPointer for ParamSpecPointer with as_gobject_param_spec_pointer(self) {
+pub impl IsParamSpecPointer for ParamSpecPointer with fn as_gobject_param_spec_pointer(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecPointer with IsParamSpecPointer::{as_gobject_param_spec_pointer}
+pub extend ParamSpecPointer with IsParamSpecPointer::{
+  as_gobject_param_spec_pointer,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecPointer with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecPointer with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -2926,23 +3101,27 @@ pub struct ParamSpecString(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecString` handle.
-pub fn ParamSpecString::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecString {
+pub fn ParamSpecString::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecString {
   ParamSpecString(handle)
 }
 
 ///|
 /// The underlying `GParamSpecString` handle.
-pub fn ParamSpecString::as_boxed(self : ParamSpecString) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecString::as_boxed(
+  self : ParamSpecString,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecString with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecString with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecString with equal(self, other) {
+pub impl Eq for ParamSpecString with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2950,7 +3129,7 @@ pub impl Eq for ParamSpecString with equal(self, other) {
 pub extend ParamSpecString with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecString with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecString with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2958,7 +3137,7 @@ pub impl Hash for ParamSpecString with hash_combine(self, hasher) {
 pub extend ParamSpecString with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecString with output(self, logger) {
+pub impl Show for ParamSpecString with fn output(self, logger) {
   logger.write_string("ParamSpecString@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2966,27 +3145,32 @@ pub impl Show for ParamSpecString with output(self, logger) {
 pub extend ParamSpecString with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecString with to_repr(self) {
+pub impl @debug.Debug for ParamSpecString with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecString with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecString: IsParamSpec {
-  as_gobject_param_spec_string(Self) -> ParamSpecString
+  fn as_gobject_param_spec_string(Self) -> ParamSpecString
 }
 
 ///|
-pub impl IsParamSpecString for ParamSpecString with as_gobject_param_spec_string(self) {
+pub impl IsParamSpecString for ParamSpecString with fn as_gobject_param_spec_string(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecString with IsParamSpecString::{as_gobject_param_spec_string}
+pub extend ParamSpecString with IsParamSpecString::{
+  as_gobject_param_spec_string,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecString with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecString with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -3001,23 +3185,27 @@ pub struct ParamSpecUChar(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecUChar` handle.
-pub fn ParamSpecUChar::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecUChar {
+pub fn ParamSpecUChar::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecUChar {
   ParamSpecUChar(handle)
 }
 
 ///|
 /// The underlying `GParamSpecUChar` handle.
-pub fn ParamSpecUChar::as_boxed(self : ParamSpecUChar) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecUChar::as_boxed(
+  self : ParamSpecUChar,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecUChar with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecUChar with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecUChar with equal(self, other) {
+pub impl Eq for ParamSpecUChar with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3025,7 +3213,7 @@ pub impl Eq for ParamSpecUChar with equal(self, other) {
 pub extend ParamSpecUChar with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecUChar with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecUChar with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3033,7 +3221,7 @@ pub impl Hash for ParamSpecUChar with hash_combine(self, hasher) {
 pub extend ParamSpecUChar with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecUChar with output(self, logger) {
+pub impl Show for ParamSpecUChar with fn output(self, logger) {
   logger.write_string("ParamSpecUChar@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3041,19 +3229,22 @@ pub impl Show for ParamSpecUChar with output(self, logger) {
 pub extend ParamSpecUChar with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecUChar with to_repr(self) {
+pub impl @debug.Debug for ParamSpecUChar with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecUChar with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecUChar: IsParamSpec {
-  as_gobject_param_spec_u_char(Self) -> ParamSpecUChar
+  fn as_gobject_param_spec_u_char(Self) -> ParamSpecUChar
 }
 
 ///|
-pub impl IsParamSpecUChar for ParamSpecUChar with as_gobject_param_spec_u_char(self) {
+pub impl IsParamSpecUChar for ParamSpecUChar with fn as_gobject_param_spec_u_char(
+  self,
+) {
   self
 }
 
@@ -3061,7 +3252,7 @@ pub impl IsParamSpecUChar for ParamSpecUChar with as_gobject_param_spec_u_char(s
 pub extend ParamSpecUChar with IsParamSpecUChar::{as_gobject_param_spec_u_char}
 
 ///|
-pub impl IsParamSpec for ParamSpecUChar with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecUChar with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -3076,23 +3267,27 @@ pub struct ParamSpecUInt(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecUInt` handle.
-pub fn ParamSpecUInt::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecUInt {
+pub fn ParamSpecUInt::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecUInt {
   ParamSpecUInt(handle)
 }
 
 ///|
 /// The underlying `GParamSpecUInt` handle.
-pub fn ParamSpecUInt::as_boxed(self : ParamSpecUInt) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecUInt::as_boxed(
+  self : ParamSpecUInt,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecUInt with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecUInt with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecUInt with equal(self, other) {
+pub impl Eq for ParamSpecUInt with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3100,7 +3295,7 @@ pub impl Eq for ParamSpecUInt with equal(self, other) {
 pub extend ParamSpecUInt with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecUInt with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecUInt with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3108,7 +3303,7 @@ pub impl Hash for ParamSpecUInt with hash_combine(self, hasher) {
 pub extend ParamSpecUInt with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecUInt with output(self, logger) {
+pub impl Show for ParamSpecUInt with fn output(self, logger) {
   logger.write_string("ParamSpecUInt@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3116,19 +3311,22 @@ pub impl Show for ParamSpecUInt with output(self, logger) {
 pub extend ParamSpecUInt with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecUInt with to_repr(self) {
+pub impl @debug.Debug for ParamSpecUInt with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecUInt with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecUInt: IsParamSpec {
-  as_gobject_param_spec_u_int(Self) -> ParamSpecUInt
+  fn as_gobject_param_spec_u_int(Self) -> ParamSpecUInt
 }
 
 ///|
-pub impl IsParamSpecUInt for ParamSpecUInt with as_gobject_param_spec_u_int(self) {
+pub impl IsParamSpecUInt for ParamSpecUInt with fn as_gobject_param_spec_u_int(
+  self,
+) {
   self
 }
 
@@ -3136,7 +3334,7 @@ pub impl IsParamSpecUInt for ParamSpecUInt with as_gobject_param_spec_u_int(self
 pub extend ParamSpecUInt with IsParamSpecUInt::{as_gobject_param_spec_u_int}
 
 ///|
-pub impl IsParamSpec for ParamSpecUInt with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecUInt with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -3151,23 +3349,27 @@ pub struct ParamSpecUInt64(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecUInt64` handle.
-pub fn ParamSpecUInt64::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecUInt64 {
+pub fn ParamSpecUInt64::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecUInt64 {
   ParamSpecUInt64(handle)
 }
 
 ///|
 /// The underlying `GParamSpecUInt64` handle.
-pub fn ParamSpecUInt64::as_boxed(self : ParamSpecUInt64) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecUInt64::as_boxed(
+  self : ParamSpecUInt64,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecUInt64 with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecUInt64 with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecUInt64 with equal(self, other) {
+pub impl Eq for ParamSpecUInt64 with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3175,7 +3377,7 @@ pub impl Eq for ParamSpecUInt64 with equal(self, other) {
 pub extend ParamSpecUInt64 with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecUInt64 with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecUInt64 with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3183,7 +3385,7 @@ pub impl Hash for ParamSpecUInt64 with hash_combine(self, hasher) {
 pub extend ParamSpecUInt64 with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecUInt64 with output(self, logger) {
+pub impl Show for ParamSpecUInt64 with fn output(self, logger) {
   logger.write_string("ParamSpecUInt64@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3191,27 +3393,32 @@ pub impl Show for ParamSpecUInt64 with output(self, logger) {
 pub extend ParamSpecUInt64 with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecUInt64 with to_repr(self) {
+pub impl @debug.Debug for ParamSpecUInt64 with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecUInt64 with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecUInt64: IsParamSpec {
-  as_gobject_param_spec_u_int64(Self) -> ParamSpecUInt64
+  fn as_gobject_param_spec_u_int64(Self) -> ParamSpecUInt64
 }
 
 ///|
-pub impl IsParamSpecUInt64 for ParamSpecUInt64 with as_gobject_param_spec_u_int64(self) {
+pub impl IsParamSpecUInt64 for ParamSpecUInt64 with fn as_gobject_param_spec_u_int64(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecUInt64 with IsParamSpecUInt64::{as_gobject_param_spec_u_int64}
+pub extend ParamSpecUInt64 with IsParamSpecUInt64::{
+  as_gobject_param_spec_u_int64,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecUInt64 with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecUInt64 with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -3226,23 +3433,27 @@ pub struct ParamSpecULong(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecULong` handle.
-pub fn ParamSpecULong::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecULong {
+pub fn ParamSpecULong::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecULong {
   ParamSpecULong(handle)
 }
 
 ///|
 /// The underlying `GParamSpecULong` handle.
-pub fn ParamSpecULong::as_boxed(self : ParamSpecULong) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecULong::as_boxed(
+  self : ParamSpecULong,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecULong with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecULong with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecULong with equal(self, other) {
+pub impl Eq for ParamSpecULong with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3250,7 +3461,7 @@ pub impl Eq for ParamSpecULong with equal(self, other) {
 pub extend ParamSpecULong with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecULong with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecULong with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3258,7 +3469,7 @@ pub impl Hash for ParamSpecULong with hash_combine(self, hasher) {
 pub extend ParamSpecULong with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecULong with output(self, logger) {
+pub impl Show for ParamSpecULong with fn output(self, logger) {
   logger.write_string("ParamSpecULong@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3266,19 +3477,22 @@ pub impl Show for ParamSpecULong with output(self, logger) {
 pub extend ParamSpecULong with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecULong with to_repr(self) {
+pub impl @debug.Debug for ParamSpecULong with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecULong with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecULong: IsParamSpec {
-  as_gobject_param_spec_u_long(Self) -> ParamSpecULong
+  fn as_gobject_param_spec_u_long(Self) -> ParamSpecULong
 }
 
 ///|
-pub impl IsParamSpecULong for ParamSpecULong with as_gobject_param_spec_u_long(self) {
+pub impl IsParamSpecULong for ParamSpecULong with fn as_gobject_param_spec_u_long(
+  self,
+) {
   self
 }
 
@@ -3286,7 +3500,7 @@ pub impl IsParamSpecULong for ParamSpecULong with as_gobject_param_spec_u_long(s
 pub extend ParamSpecULong with IsParamSpecULong::{as_gobject_param_spec_u_long}
 
 ///|
-pub impl IsParamSpec for ParamSpecULong with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecULong with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -3301,23 +3515,27 @@ pub struct ParamSpecUnichar(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecUnichar` handle.
-pub fn ParamSpecUnichar::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecUnichar {
+pub fn ParamSpecUnichar::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecUnichar {
   ParamSpecUnichar(handle)
 }
 
 ///|
 /// The underlying `GParamSpecUnichar` handle.
-pub fn ParamSpecUnichar::as_boxed(self : ParamSpecUnichar) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecUnichar::as_boxed(
+  self : ParamSpecUnichar,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecUnichar with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecUnichar with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecUnichar with equal(self, other) {
+pub impl Eq for ParamSpecUnichar with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3325,7 +3543,7 @@ pub impl Eq for ParamSpecUnichar with equal(self, other) {
 pub extend ParamSpecUnichar with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecUnichar with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecUnichar with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3333,7 +3551,7 @@ pub impl Hash for ParamSpecUnichar with hash_combine(self, hasher) {
 pub extend ParamSpecUnichar with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecUnichar with output(self, logger) {
+pub impl Show for ParamSpecUnichar with fn output(self, logger) {
   logger.write_string("ParamSpecUnichar@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3341,27 +3559,32 @@ pub impl Show for ParamSpecUnichar with output(self, logger) {
 pub extend ParamSpecUnichar with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecUnichar with to_repr(self) {
+pub impl @debug.Debug for ParamSpecUnichar with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecUnichar with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecUnichar: IsParamSpec {
-  as_gobject_param_spec_unichar(Self) -> ParamSpecUnichar
+  fn as_gobject_param_spec_unichar(Self) -> ParamSpecUnichar
 }
 
 ///|
-pub impl IsParamSpecUnichar for ParamSpecUnichar with as_gobject_param_spec_unichar(self) {
+pub impl IsParamSpecUnichar for ParamSpecUnichar with fn as_gobject_param_spec_unichar(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecUnichar with IsParamSpecUnichar::{as_gobject_param_spec_unichar}
+pub extend ParamSpecUnichar with IsParamSpecUnichar::{
+  as_gobject_param_spec_unichar,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecUnichar with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecUnichar with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -3376,23 +3599,27 @@ pub struct ParamSpecValueArray(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecValueArray` handle.
-pub fn ParamSpecValueArray::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecValueArray {
+pub fn ParamSpecValueArray::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecValueArray {
   ParamSpecValueArray(handle)
 }
 
 ///|
 /// The underlying `GParamSpecValueArray` handle.
-pub fn ParamSpecValueArray::as_boxed(self : ParamSpecValueArray) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecValueArray::as_boxed(
+  self : ParamSpecValueArray,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecValueArray with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecValueArray with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecValueArray with equal(self, other) {
+pub impl Eq for ParamSpecValueArray with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3400,7 +3627,7 @@ pub impl Eq for ParamSpecValueArray with equal(self, other) {
 pub extend ParamSpecValueArray with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecValueArray with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecValueArray with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3408,35 +3635,42 @@ pub impl Hash for ParamSpecValueArray with hash_combine(self, hasher) {
 pub extend ParamSpecValueArray with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecValueArray with output(self, logger) {
-  logger.write_string("ParamSpecValueArray@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for ParamSpecValueArray with fn output(self, logger) {
+  logger.write_string(
+    "ParamSpecValueArray@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend ParamSpecValueArray with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecValueArray with to_repr(self) {
+pub impl @debug.Debug for ParamSpecValueArray with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecValueArray with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecValueArray: IsParamSpec {
-  as_gobject_param_spec_value_array(Self) -> ParamSpecValueArray
+  fn as_gobject_param_spec_value_array(Self) -> ParamSpecValueArray
 }
 
 ///|
-pub impl IsParamSpecValueArray for ParamSpecValueArray with as_gobject_param_spec_value_array(self) {
+pub impl IsParamSpecValueArray for ParamSpecValueArray with fn as_gobject_param_spec_value_array(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecValueArray with IsParamSpecValueArray::{as_gobject_param_spec_value_array}
+pub extend ParamSpecValueArray with IsParamSpecValueArray::{
+  as_gobject_param_spec_value_array,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecValueArray with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecValueArray with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -3451,23 +3685,27 @@ pub struct ParamSpecVariant(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GParamSpecVariant` handle.
-pub fn ParamSpecVariant::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParamSpecVariant {
+pub fn ParamSpecVariant::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParamSpecVariant {
   ParamSpecVariant(handle)
 }
 
 ///|
 /// The underlying `GParamSpecVariant` handle.
-pub fn ParamSpecVariant::as_boxed(self : ParamSpecVariant) -> @LinuxRuntime.BoxedHandle {
+pub fn ParamSpecVariant::as_boxed(
+  self : ParamSpecVariant,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParamSpecVariant with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParamSpecVariant with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParamSpecVariant with equal(self, other) {
+pub impl Eq for ParamSpecVariant with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3475,7 +3713,7 @@ pub impl Eq for ParamSpecVariant with equal(self, other) {
 pub extend ParamSpecVariant with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParamSpecVariant with hash_combine(self, hasher) {
+pub impl Hash for ParamSpecVariant with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3483,7 +3721,7 @@ pub impl Hash for ParamSpecVariant with hash_combine(self, hasher) {
 pub extend ParamSpecVariant with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParamSpecVariant with output(self, logger) {
+pub impl Show for ParamSpecVariant with fn output(self, logger) {
   logger.write_string("ParamSpecVariant@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3491,27 +3729,32 @@ pub impl Show for ParamSpecVariant with output(self, logger) {
 pub extend ParamSpecVariant with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParamSpecVariant with to_repr(self) {
+pub impl @debug.Debug for ParamSpecVariant with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
 ///|
 pub extend ParamSpecVariant with @debug.Debug::{to_repr}
 
+///|
 pub(open) trait IsParamSpecVariant: IsParamSpec {
-  as_gobject_param_spec_variant(Self) -> ParamSpecVariant
+  fn as_gobject_param_spec_variant(Self) -> ParamSpecVariant
 }
 
 ///|
-pub impl IsParamSpecVariant for ParamSpecVariant with as_gobject_param_spec_variant(self) {
+pub impl IsParamSpecVariant for ParamSpecVariant with fn as_gobject_param_spec_variant(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ParamSpecVariant with IsParamSpecVariant::{as_gobject_param_spec_variant}
+pub extend ParamSpecVariant with IsParamSpecVariant::{
+  as_gobject_param_spec_variant,
+}
 
 ///|
-pub impl IsParamSpec for ParamSpecVariant with as_gobject_param_spec(self) {
+pub impl IsParamSpec for ParamSpecVariant with fn as_gobject_param_spec(self) {
   ParamSpec::from_boxed(self.0)
 }
 
@@ -3537,12 +3780,12 @@ pub fn Closure::as_boxed(self : Closure) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Closure with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Closure with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Closure with equal(self, other) {
+pub impl Eq for Closure with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3550,7 +3793,7 @@ pub impl Eq for Closure with equal(self, other) {
 pub extend Closure with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Closure with hash_combine(self, hasher) {
+pub impl Hash for Closure with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3558,7 +3801,7 @@ pub impl Hash for Closure with hash_combine(self, hasher) {
 pub extend Closure with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Closure with output(self, logger) {
+pub impl Show for Closure with fn output(self, logger) {
   logger.write_string("Closure@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3566,7 +3809,7 @@ pub impl Show for Closure with output(self, logger) {
 pub extend Closure with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Closure with to_repr(self) {
+pub impl @debug.Debug for Closure with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3583,18 +3826,21 @@ pub fn Closure::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Closure with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Closure with fn from_boxed(h) {
   Closure(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Closure with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Closure with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Closure_get_type())
 }
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_closure_new_object_constructor_Closure(p_0 : UInt, p_1 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_closure_new_object"
+extern "C" fn c_g_closure_new_object_constructor_Closure(
+  p_0 : UInt32,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_closure_new_object"
 
 ///|
 /// A variant of g_closure_new_simple() which stores @object in the
@@ -3602,7 +3848,10 @@ extern "C" fn c_g_closure_new_object_constructor_Closure(p_0 : UInt, p_1 : @Linu
 /// @object and the created closure. This function is mainly useful
 ///
 /// Docs: <https://docs.gtk.org/gobject/ctor.Closure.new_object.html>
-pub fn Closure::new_object(sizeof_closure : UInt, object : &IsObject) -> Closure {
+pub fn Closure::new_object(
+  sizeof_closure : UInt32,
+  object : &IsObject,
+) -> Closure {
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(object)
   let raw = c_g_closure_new_object_constructor_Closure(sizeof_closure, arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -3614,7 +3863,9 @@ pub fn Closure::new_object(sizeof_closure : UInt, object : &IsObject) -> Closure
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_closure_invalidate_method_Closure(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_closure_invalidate"
+extern "C" fn c_g_closure_invalidate_method_Closure(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_closure_invalidate"
 
 ///|
 /// Sets a flag on the closure to indicate that its calling
@@ -3630,7 +3881,9 @@ pub fn Closure::invalidate(self : Closure) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_closure_sink_method_Closure(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_closure_sink"
+extern "C" fn c_g_closure_sink_method_Closure(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_closure_sink"
 
 ///|
 /// Takes over the initial ownership of a closure.
@@ -3662,12 +3915,12 @@ pub fn EnumClass::as_boxed(self : EnumClass) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for EnumClass with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for EnumClass with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for EnumClass with equal(self, other) {
+pub impl Eq for EnumClass with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3675,7 +3928,7 @@ pub impl Eq for EnumClass with equal(self, other) {
 pub extend EnumClass with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for EnumClass with hash_combine(self, hasher) {
+pub impl Hash for EnumClass with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3683,7 +3936,7 @@ pub impl Hash for EnumClass with hash_combine(self, hasher) {
 pub extend EnumClass with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for EnumClass with output(self, logger) {
+pub impl Show for EnumClass with fn output(self, logger) {
   logger.write_string("EnumClass@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3691,7 +3944,7 @@ pub impl Show for EnumClass with output(self, logger) {
 pub extend EnumClass with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for EnumClass with to_repr(self) {
+pub impl @debug.Debug for EnumClass with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3727,12 +3980,12 @@ pub fn EnumValue::as_boxed(self : EnumValue) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for EnumValue with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for EnumValue with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for EnumValue with equal(self, other) {
+pub impl Eq for EnumValue with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3740,7 +3993,7 @@ pub impl Eq for EnumValue with equal(self, other) {
 pub extend EnumValue with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for EnumValue with hash_combine(self, hasher) {
+pub impl Hash for EnumValue with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3748,7 +4001,7 @@ pub impl Hash for EnumValue with hash_combine(self, hasher) {
 pub extend EnumValue with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for EnumValue with output(self, logger) {
+pub impl Show for EnumValue with fn output(self, logger) {
   logger.write_string("EnumValue@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3756,7 +4009,7 @@ pub impl Show for EnumValue with output(self, logger) {
 pub extend EnumValue with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for EnumValue with to_repr(self) {
+pub impl @debug.Debug for EnumValue with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3792,12 +4045,12 @@ pub fn FlagsClass::as_boxed(self : FlagsClass) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for FlagsClass with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for FlagsClass with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for FlagsClass with equal(self, other) {
+pub impl Eq for FlagsClass with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3805,7 +4058,7 @@ pub impl Eq for FlagsClass with equal(self, other) {
 pub extend FlagsClass with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FlagsClass with hash_combine(self, hasher) {
+pub impl Hash for FlagsClass with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3813,7 +4066,7 @@ pub impl Hash for FlagsClass with hash_combine(self, hasher) {
 pub extend FlagsClass with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FlagsClass with output(self, logger) {
+pub impl Show for FlagsClass with fn output(self, logger) {
   logger.write_string("FlagsClass@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3821,7 +4074,7 @@ pub impl Show for FlagsClass with output(self, logger) {
 pub extend FlagsClass with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FlagsClass with to_repr(self) {
+pub impl @debug.Debug for FlagsClass with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3857,12 +4110,12 @@ pub fn FlagsValue::as_boxed(self : FlagsValue) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for FlagsValue with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for FlagsValue with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for FlagsValue with equal(self, other) {
+pub impl Eq for FlagsValue with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3870,7 +4123,7 @@ pub impl Eq for FlagsValue with equal(self, other) {
 pub extend FlagsValue with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FlagsValue with hash_combine(self, hasher) {
+pub impl Hash for FlagsValue with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3878,7 +4131,7 @@ pub impl Hash for FlagsValue with hash_combine(self, hasher) {
 pub extend FlagsValue with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FlagsValue with output(self, logger) {
+pub impl Show for FlagsValue with fn output(self, logger) {
   logger.write_string("FlagsValue@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3886,7 +4139,7 @@ pub impl Show for FlagsValue with output(self, logger) {
 pub extend FlagsValue with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FlagsValue with to_repr(self) {
+pub impl @debug.Debug for FlagsValue with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3910,23 +4163,27 @@ pub struct ObjectConstructParam(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GObjectConstructParam` handle.
-pub fn ObjectConstructParam::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ObjectConstructParam {
+pub fn ObjectConstructParam::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ObjectConstructParam {
   ObjectConstructParam(handle)
 }
 
 ///|
 /// The underlying `GObjectConstructParam` handle.
-pub fn ObjectConstructParam::as_boxed(self : ObjectConstructParam) -> @LinuxRuntime.BoxedHandle {
+pub fn ObjectConstructParam::as_boxed(
+  self : ObjectConstructParam,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ObjectConstructParam with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ObjectConstructParam with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ObjectConstructParam with equal(self, other) {
+pub impl Eq for ObjectConstructParam with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3934,7 +4191,7 @@ pub impl Eq for ObjectConstructParam with equal(self, other) {
 pub extend ObjectConstructParam with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ObjectConstructParam with hash_combine(self, hasher) {
+pub impl Hash for ObjectConstructParam with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3942,15 +4199,17 @@ pub impl Hash for ObjectConstructParam with hash_combine(self, hasher) {
 pub extend ObjectConstructParam with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ObjectConstructParam with output(self, logger) {
-  logger.write_string("ObjectConstructParam@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for ObjectConstructParam with fn output(self, logger) {
+  logger.write_string(
+    "ObjectConstructParam@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend ObjectConstructParam with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ObjectConstructParam with to_repr(self) {
+pub impl @debug.Debug for ObjectConstructParam with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3975,23 +4234,27 @@ pub struct SignalInvocationHint(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GSignalInvocationHint` handle.
-pub fn SignalInvocationHint::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> SignalInvocationHint {
+pub fn SignalInvocationHint::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> SignalInvocationHint {
   SignalInvocationHint(handle)
 }
 
 ///|
 /// The underlying `GSignalInvocationHint` handle.
-pub fn SignalInvocationHint::as_boxed(self : SignalInvocationHint) -> @LinuxRuntime.BoxedHandle {
+pub fn SignalInvocationHint::as_boxed(
+  self : SignalInvocationHint,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for SignalInvocationHint with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for SignalInvocationHint with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for SignalInvocationHint with equal(self, other) {
+pub impl Eq for SignalInvocationHint with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3999,7 +4262,7 @@ pub impl Eq for SignalInvocationHint with equal(self, other) {
 pub extend SignalInvocationHint with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SignalInvocationHint with hash_combine(self, hasher) {
+pub impl Hash for SignalInvocationHint with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4007,15 +4270,17 @@ pub impl Hash for SignalInvocationHint with hash_combine(self, hasher) {
 pub extend SignalInvocationHint with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SignalInvocationHint with output(self, logger) {
-  logger.write_string("SignalInvocationHint@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for SignalInvocationHint with fn output(self, logger) {
+  logger.write_string(
+    "SignalInvocationHint@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend SignalInvocationHint with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SignalInvocationHint with to_repr(self) {
+pub impl @debug.Debug for SignalInvocationHint with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4039,7 +4304,9 @@ pub struct SignalQuery(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GSignalQuery` handle.
-pub fn SignalQuery::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> SignalQuery {
+pub fn SignalQuery::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> SignalQuery {
   SignalQuery(handle)
 }
 
@@ -4050,12 +4317,12 @@ pub fn SignalQuery::as_boxed(self : SignalQuery) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for SignalQuery with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for SignalQuery with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for SignalQuery with equal(self, other) {
+pub impl Eq for SignalQuery with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4063,7 +4330,7 @@ pub impl Eq for SignalQuery with equal(self, other) {
 pub extend SignalQuery with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SignalQuery with hash_combine(self, hasher) {
+pub impl Hash for SignalQuery with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4071,7 +4338,7 @@ pub impl Hash for SignalQuery with hash_combine(self, hasher) {
 pub extend SignalQuery with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SignalQuery with output(self, logger) {
+pub impl Show for SignalQuery with fn output(self, logger) {
   logger.write_string("SignalQuery@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4079,7 +4346,7 @@ pub impl Show for SignalQuery with output(self, logger) {
 pub extend SignalQuery with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SignalQuery with to_repr(self) {
+pub impl @debug.Debug for SignalQuery with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4114,12 +4381,12 @@ pub fn TypeClass::as_boxed(self : TypeClass) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TypeClass with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TypeClass with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TypeClass with equal(self, other) {
+pub impl Eq for TypeClass with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4127,7 +4394,7 @@ pub impl Eq for TypeClass with equal(self, other) {
 pub extend TypeClass with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeClass with hash_combine(self, hasher) {
+pub impl Hash for TypeClass with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4135,7 +4402,7 @@ pub impl Hash for TypeClass with hash_combine(self, hasher) {
 pub extend TypeClass with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeClass with output(self, logger) {
+pub impl Show for TypeClass with fn output(self, logger) {
   logger.write_string("TypeClass@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4143,7 +4410,7 @@ pub impl Show for TypeClass with output(self, logger) {
 pub extend TypeClass with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeClass with to_repr(self) {
+pub impl @debug.Debug for TypeClass with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4161,7 +4428,10 @@ pub fn TypeClass::new() -> TypeClass {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_type_class_add_private_method_TypeClass(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Unit = "mbt_gobject_g_type_class_add_private"
+extern "C" fn c_g_type_class_add_private_method_TypeClass(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gobject_g_type_class_add_private"
 
 ///|
 /// Registers a private structure for an instantiatable type.
@@ -4175,7 +4445,9 @@ pub fn TypeClass::add_private(self : TypeClass, private_size : UInt64) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_type_class_peek_parent_method_TypeClass(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_class_peek_parent"
+extern "C" fn c_g_type_class_peek_parent_method_TypeClass(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_class_peek_parent"
 
 ///|
 /// Retrieves the class structure of the immediate parent type of the
@@ -4193,7 +4465,9 @@ pub fn TypeClass::peek_parent(self : TypeClass) -> TypeClass {
 }
 
 ///|
-extern "C" fn c_g_type_class_peek_function_TypeClass(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_class_peek"
+extern "C" fn c_g_type_class_peek_function_TypeClass(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_class_peek"
 
 ///|
 /// Retrieves the class for a give type.
@@ -4205,7 +4479,9 @@ pub fn TypeClass::peek(type_ : @LinuxRuntime.GType) -> TypeClass? {
 }
 
 ///|
-extern "C" fn c_g_type_class_peek_static_function_TypeClass(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_class_peek_static"
+extern "C" fn c_g_type_class_peek_static_function_TypeClass(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_class_peek_static"
 
 ///|
 /// A more efficient version of g_type_class_peek() which works only for
@@ -4218,7 +4494,9 @@ pub fn TypeClass::peek_static(type_ : @LinuxRuntime.GType) -> TypeClass? {
 }
 
 ///|
-extern "C" fn c_g_type_class_ref_function_TypeClass(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_class_ref"
+extern "C" fn c_g_type_class_ref_function_TypeClass(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_class_ref"
 
 ///|
 /// Increments the reference count of the class structure belonging to
@@ -4242,23 +4520,27 @@ pub struct TypeFundamentalInfo(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GTypeFundamentalInfo` handle.
-pub fn TypeFundamentalInfo::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> TypeFundamentalInfo {
+pub fn TypeFundamentalInfo::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> TypeFundamentalInfo {
   TypeFundamentalInfo(handle)
 }
 
 ///|
 /// The underlying `GTypeFundamentalInfo` handle.
-pub fn TypeFundamentalInfo::as_boxed(self : TypeFundamentalInfo) -> @LinuxRuntime.BoxedHandle {
+pub fn TypeFundamentalInfo::as_boxed(
+  self : TypeFundamentalInfo,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TypeFundamentalInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TypeFundamentalInfo with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TypeFundamentalInfo with equal(self, other) {
+pub impl Eq for TypeFundamentalInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4266,7 +4548,7 @@ pub impl Eq for TypeFundamentalInfo with equal(self, other) {
 pub extend TypeFundamentalInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeFundamentalInfo with hash_combine(self, hasher) {
+pub impl Hash for TypeFundamentalInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4274,15 +4556,17 @@ pub impl Hash for TypeFundamentalInfo with hash_combine(self, hasher) {
 pub extend TypeFundamentalInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeFundamentalInfo with output(self, logger) {
-  logger.write_string("TypeFundamentalInfo@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for TypeFundamentalInfo with fn output(self, logger) {
+  logger.write_string(
+    "TypeFundamentalInfo@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend TypeFundamentalInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeFundamentalInfo with to_repr(self) {
+pub impl @debug.Debug for TypeFundamentalInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4306,7 +4590,9 @@ pub struct TypeInstance(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GTypeInstance` handle.
-pub fn TypeInstance::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> TypeInstance {
+pub fn TypeInstance::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> TypeInstance {
   TypeInstance(handle)
 }
 
@@ -4317,12 +4603,12 @@ pub fn TypeInstance::as_boxed(self : TypeInstance) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TypeInstance with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TypeInstance with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TypeInstance with equal(self, other) {
+pub impl Eq for TypeInstance with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4330,7 +4616,7 @@ pub impl Eq for TypeInstance with equal(self, other) {
 pub extend TypeInstance with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeInstance with hash_combine(self, hasher) {
+pub impl Hash for TypeInstance with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4338,7 +4624,7 @@ pub impl Hash for TypeInstance with hash_combine(self, hasher) {
 pub extend TypeInstance with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeInstance with output(self, logger) {
+pub impl Show for TypeInstance with fn output(self, logger) {
   logger.write_string("TypeInstance@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4346,7 +4632,7 @@ pub impl Show for TypeInstance with output(self, logger) {
 pub extend TypeInstance with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeInstance with to_repr(self) {
+pub impl @debug.Debug for TypeInstance with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4370,23 +4656,27 @@ pub struct TypeInterface(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GTypeInterface` handle.
-pub fn TypeInterface::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> TypeInterface {
+pub fn TypeInterface::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> TypeInterface {
   TypeInterface(handle)
 }
 
 ///|
 /// The underlying `GTypeInterface` handle.
-pub fn TypeInterface::as_boxed(self : TypeInterface) -> @LinuxRuntime.BoxedHandle {
+pub fn TypeInterface::as_boxed(
+  self : TypeInterface,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TypeInterface with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TypeInterface with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TypeInterface with equal(self, other) {
+pub impl Eq for TypeInterface with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4394,7 +4684,7 @@ pub impl Eq for TypeInterface with equal(self, other) {
 pub extend TypeInterface with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeInterface with hash_combine(self, hasher) {
+pub impl Hash for TypeInterface with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4402,7 +4692,7 @@ pub impl Hash for TypeInterface with hash_combine(self, hasher) {
 pub extend TypeInterface with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeInterface with output(self, logger) {
+pub impl Show for TypeInterface with fn output(self, logger) {
   logger.write_string("TypeInterface@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4410,7 +4700,7 @@ pub impl Show for TypeInterface with output(self, logger) {
 pub extend TypeInterface with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeInterface with to_repr(self) {
+pub impl @debug.Debug for TypeInterface with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4428,7 +4718,9 @@ pub fn TypeInterface::new() -> TypeInterface {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_type_interface_peek_parent_method_TypeInterface(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_interface_peek_parent"
+extern "C" fn c_g_type_interface_peek_parent_method_TypeInterface(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_interface_peek_parent"
 
 ///|
 /// Returns the corresponding #GTypeInterface structure of the parent type
@@ -4443,7 +4735,10 @@ pub fn TypeInterface::peek_parent(self : TypeInterface) -> TypeInterface? {
 }
 
 ///|
-extern "C" fn c_g_type_interface_add_prerequisite_function_TypeInterface(p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gobject_g_type_interface_add_prerequisite"
+extern "C" fn c_g_type_interface_add_prerequisite_function_TypeInterface(
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gobject_g_type_interface_add_prerequisite"
 
 ///|
 /// Adds @prerequisite_type to the list of prerequisites of @interface_type.
@@ -4451,12 +4746,21 @@ extern "C" fn c_g_type_interface_add_prerequisite_function_TypeInterface(p_0 : U
 /// @prerequisite_type. Prerequisites can be thought of as an alternative to
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.TypeInterface.add_prerequisite.html>
-pub fn TypeInterface::add_prerequisite(interface_type : @LinuxRuntime.GType, prerequisite_type : @LinuxRuntime.GType) -> Unit {
-  c_g_type_interface_add_prerequisite_function_TypeInterface(interface_type.raw(), prerequisite_type.raw())
+pub fn TypeInterface::add_prerequisite(
+  interface_type : @LinuxRuntime.GType,
+  prerequisite_type : @LinuxRuntime.GType,
+) -> Unit {
+  c_g_type_interface_add_prerequisite_function_TypeInterface(
+    interface_type.raw(),
+    prerequisite_type.raw(),
+  )
 }
 
 ///|
-extern "C" fn c_g_type_interface_get_plugin_function_TypeInterface(p_0 : UInt64, p_1 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_interface_get_plugin"
+extern "C" fn c_g_type_interface_get_plugin_function_TypeInterface(
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_interface_get_plugin"
 
 ///|
 /// Returns the #GTypePlugin structure for the dynamic interface
@@ -4464,8 +4768,14 @@ extern "C" fn c_g_type_interface_get_plugin_function_TypeInterface(p_0 : UInt64,
 /// if @interface_type has not been added to @instance_type or does
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.TypeInterface.get_plugin.html>
-pub fn TypeInterface::get_plugin(instance_type : @LinuxRuntime.GType, interface_type : @LinuxRuntime.GType) -> TypePlugin {
-  let raw = c_g_type_interface_get_plugin_function_TypeInterface(instance_type.raw(), interface_type.raw())
+pub fn TypeInterface::get_plugin(
+  instance_type : @LinuxRuntime.GType,
+  interface_type : @LinuxRuntime.GType,
+) -> TypePlugin {
+  let raw = c_g_type_interface_get_plugin_function_TypeInterface(
+    instance_type.raw(),
+    interface_type.raw(),
+  )
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => TypePlugin::from_gobject(h)
     None => abort("unexpected NULL from g_type_interface_get_plugin")
@@ -4473,7 +4783,9 @@ pub fn TypeInterface::get_plugin(instance_type : @LinuxRuntime.GType, interface_
 }
 
 ///|
-extern "C" fn c_g_type_interface_instantiatable_prerequisite_function_TypeInterface(p_0 : UInt64) -> UInt64 = "mbt_gobject_g_type_interface_instantiatable_prerequisite"
+extern "C" fn c_g_type_interface_instantiatable_prerequisite_function_TypeInterface(
+  p_0 : UInt64,
+) -> UInt64 = "mbt_gobject_g_type_interface_instantiatable_prerequisite"
 
 ///|
 /// Returns the most specific instantiatable prerequisite of an
@@ -4481,36 +4793,55 @@ extern "C" fn c_g_type_interface_instantiatable_prerequisite_function_TypeInterf
 /// prerequisite, %G_TYPE_INVALID is returned.
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.TypeInterface.instantiatable_prerequisite.html>
-pub fn TypeInterface::instantiatable_prerequisite(interface_type : @LinuxRuntime.GType) -> @LinuxRuntime.GType {
-  let raw = c_g_type_interface_instantiatable_prerequisite_function_TypeInterface(interface_type.raw())
+pub fn TypeInterface::instantiatable_prerequisite(
+  interface_type : @LinuxRuntime.GType,
+) -> @LinuxRuntime.GType {
+  let raw = c_g_type_interface_instantiatable_prerequisite_function_TypeInterface(
+    interface_type.raw(),
+  )
   @LinuxRuntime.GType::from_raw(raw)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_interface_peek_function_TypeInterface(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_interface_peek"
+extern "C" fn c_g_type_interface_peek_function_TypeInterface(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_interface_peek"
 
 ///|
 /// Returns the #GTypeInterface structure of an interface to which the
 /// passed in class conforms.
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.TypeInterface.peek.html>
-pub fn TypeInterface::peek(instance_class : TypeClass, iface_type : @LinuxRuntime.GType) -> TypeInterface? {
+pub fn TypeInterface::peek(
+  instance_class : TypeClass,
+  iface_type : @LinuxRuntime.GType,
+) -> TypeInterface? {
   let arg_0 = instance_class.as_boxed()
-  let raw = c_g_type_interface_peek_function_TypeInterface(arg_0, iface_type.raw())
+  let raw = c_g_type_interface_peek_function_TypeInterface(
+    arg_0,
+    iface_type.raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(TypeInterface::from_boxed)
 }
 
 ///|
-extern "C" fn c_g_type_interface_prerequisites_function_TypeInterface(p_0 : UInt64) -> FixedArray[UInt64] = "mbt_gobject_g_type_interface_prerequisites"
+extern "C" fn c_g_type_interface_prerequisites_function_TypeInterface(
+  p_0 : UInt64,
+) -> FixedArray[UInt64] = "mbt_gobject_g_type_interface_prerequisites"
 
 ///|
 /// Returns the prerequisites of an interfaces type.
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.TypeInterface.prerequisites.html>
-pub fn TypeInterface::prerequisites(interface_type : @LinuxRuntime.GType) -> Array[@LinuxRuntime.GType] {
-  let raw = c_g_type_interface_prerequisites_function_TypeInterface(interface_type.raw())
+pub fn TypeInterface::prerequisites(
+  interface_type : @LinuxRuntime.GType,
+) -> Array[@LinuxRuntime.GType] {
+  let raw = c_g_type_interface_prerequisites_function_TypeInterface(
+    interface_type.raw(),
+  )
   Array::from_fixed_array(raw).map(@LinuxRuntime.GType::from_raw)
 }
 
@@ -4533,12 +4864,12 @@ pub fn TypeQuery::as_boxed(self : TypeQuery) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TypeQuery with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TypeQuery with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TypeQuery with equal(self, other) {
+pub impl Eq for TypeQuery with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4546,7 +4877,7 @@ pub impl Eq for TypeQuery with equal(self, other) {
 pub extend TypeQuery with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeQuery with hash_combine(self, hasher) {
+pub impl Hash for TypeQuery with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4554,7 +4885,7 @@ pub impl Hash for TypeQuery with hash_combine(self, hasher) {
 pub extend TypeQuery with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeQuery with output(self, logger) {
+pub impl Show for TypeQuery with fn output(self, logger) {
   logger.write_string("TypeQuery@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4562,7 +4893,7 @@ pub impl Show for TypeQuery with output(self, logger) {
 pub extend TypeQuery with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeQuery with to_repr(self) {
+pub impl @debug.Debug for TypeQuery with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4597,12 +4928,12 @@ pub fn Value::as_boxed(self : Value) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Value with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Value with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Value with equal(self, other) {
+pub impl Eq for Value with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4610,7 +4941,7 @@ pub impl Eq for Value with equal(self, other) {
 pub extend Value with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Value with hash_combine(self, hasher) {
+pub impl Hash for Value with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4618,7 +4949,7 @@ pub impl Hash for Value with hash_combine(self, hasher) {
 pub extend Value with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Value with output(self, logger) {
+pub impl Show for Value with fn output(self, logger) {
   logger.write_string("Value@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4626,7 +4957,7 @@ pub impl Show for Value with output(self, logger) {
 pub extend Value with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Value with to_repr(self) {
+pub impl @debug.Debug for Value with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4643,18 +4974,21 @@ pub fn Value::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Value with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Value with fn from_boxed(h) {
   Value(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Value with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Value with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Value_get_type())
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_copy_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_value_copy"
+extern "C" fn c_g_value_copy_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_value_copy"
 
 ///|
 /// Copies the value of @src_value into @dest_value.
@@ -4670,7 +5004,9 @@ pub fn Value::copy(self : Value, dest_value : Value) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_dup_object_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_dup_object"
+extern "C" fn c_g_value_dup_object_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_dup_object"
 
 ///|
 /// Get the contents of a %G_TYPE_OBJECT derived #GValue, increasing
@@ -4687,7 +5023,9 @@ pub fn Value::dup_object(self : Value) -> Object? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_dup_string_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_value_dup_string"
+extern "C" fn c_g_value_dup_string_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_value_dup_string"
 
 ///|
 /// Get a copy the contents of a %G_TYPE_STRING #GValue.
@@ -4702,7 +5040,9 @@ pub fn Value::dup_string(self : Value) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_dup_variant_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_dup_variant"
+extern "C" fn c_g_value_dup_variant_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_dup_variant"
 
 ///|
 /// Get the contents of a variant #GValue, increasing its refcount. The returned
@@ -4717,7 +5057,9 @@ pub fn Value::dup_variant(self : Value) -> @GLib.Variant? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_fits_pointer_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gobject_g_value_fits_pointer"
+extern "C" fn c_g_value_fits_pointer_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gobject_g_value_fits_pointer"
 
 ///|
 /// Determines if @value will fit inside the size of a pointer value.
@@ -4732,7 +5074,9 @@ pub fn Value::fits_pointer(self : Value) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_boolean_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gobject_g_value_get_boolean"
+extern "C" fn c_g_value_get_boolean_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gobject_g_value_get_boolean"
 
 ///|
 /// Get the contents of a %G_TYPE_BOOLEAN #GValue.
@@ -4747,7 +5091,9 @@ pub fn Value::boolean(self : Value) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_double_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Double = "mbt_gobject_g_value_get_double"
+extern "C" fn c_g_value_get_double_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Double = "mbt_gobject_g_value_get_double"
 
 ///|
 /// Get the contents of a %G_TYPE_DOUBLE #GValue.
@@ -4762,13 +5108,15 @@ pub fn Value::double(self : Value) -> Double {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_enum_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gobject_g_value_get_enum"
+extern "C" fn c_g_value_get_enum_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gobject_g_value_get_enum"
 
 ///|
 /// Get the contents of a %G_TYPE_ENUM #GValue.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.get_enum.html>
-pub fn Value::get_enum(self : Value) -> Int {
+pub fn Value::get_enum(self : Value) -> Int32 {
   let self_h = self.0
   let raw = c_g_value_get_enum_method_Value(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4777,13 +5125,15 @@ pub fn Value::get_enum(self : Value) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_flags_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gobject_g_value_get_flags"
+extern "C" fn c_g_value_get_flags_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gobject_g_value_get_flags"
 
 ///|
 /// Get the contents of a %G_TYPE_FLAGS #GValue.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.get_flags.html>
-pub fn Value::flags(self : Value) -> UInt {
+pub fn Value::flags(self : Value) -> UInt32 {
   let self_h = self.0
   let raw = c_g_value_get_flags_method_Value(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4792,7 +5142,9 @@ pub fn Value::flags(self : Value) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_float_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gobject_g_value_get_float"
+extern "C" fn c_g_value_get_float_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gobject_g_value_get_float"
 
 ///|
 /// Get the contents of a %G_TYPE_FLOAT #GValue.
@@ -4807,7 +5159,9 @@ pub fn Value::float(self : Value) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_gtype_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gobject_g_value_get_gtype"
+extern "C" fn c_g_value_get_gtype_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gobject_g_value_get_gtype"
 
 ///|
 /// Get the contents of a %G_TYPE_GTYPE #GValue.
@@ -4822,13 +5176,15 @@ pub fn Value::gtype(self : Value) -> @LinuxRuntime.GType {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_int_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gobject_g_value_get_int"
+extern "C" fn c_g_value_get_int_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gobject_g_value_get_int"
 
 ///|
 /// Get the contents of a %G_TYPE_INT #GValue.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.get_int.html>
-pub fn Value::int(self : Value) -> Int {
+pub fn Value::int(self : Value) -> Int32 {
   let self_h = self.0
   let raw = c_g_value_get_int_method_Value(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4837,7 +5193,9 @@ pub fn Value::int(self : Value) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_int64_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_gobject_g_value_get_int64"
+extern "C" fn c_g_value_get_int64_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_gobject_g_value_get_int64"
 
 ///|
 /// Get the contents of a %G_TYPE_INT64 #GValue.
@@ -4852,7 +5210,9 @@ pub fn Value::int64(self : Value) -> Int64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_long_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_gobject_g_value_get_long"
+extern "C" fn c_g_value_get_long_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_gobject_g_value_get_long"
 
 ///|
 /// Get the contents of a %G_TYPE_LONG #GValue.
@@ -4867,7 +5227,9 @@ pub fn Value::long(self : Value) -> Int64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_object_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_get_object"
+extern "C" fn c_g_value_get_object_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_get_object"
 
 ///|
 /// Get the contents of a %G_TYPE_OBJECT derived #GValue.
@@ -4882,7 +5244,9 @@ pub fn Value::object(self : Value) -> Object? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_param_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_get_param"
+extern "C" fn c_g_value_get_param_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_get_param"
 
 ///|
 /// Get the contents of a %G_TYPE_PARAM #GValue.
@@ -4900,13 +5264,15 @@ pub fn Value::param(self : Value) -> ParamSpec {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_schar_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gobject_g_value_get_schar"
+extern "C" fn c_g_value_get_schar_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gobject_g_value_get_schar"
 
 ///|
 /// Get the contents of a %G_TYPE_CHAR #GValue.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.get_schar.html>
-pub fn Value::schar(self : Value) -> Int {
+pub fn Value::schar(self : Value) -> Int32 {
   let self_h = self.0
   let raw = c_g_value_get_schar_method_Value(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4915,7 +5281,9 @@ pub fn Value::schar(self : Value) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_string_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_value_get_string"
+extern "C" fn c_g_value_get_string_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_value_get_string"
 
 ///|
 /// Get the contents of a %G_TYPE_STRING #GValue.
@@ -4930,7 +5298,9 @@ pub fn Value::string(self : Value) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_uchar_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Byte = "mbt_gobject_g_value_get_uchar"
+extern "C" fn c_g_value_get_uchar_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Byte = "mbt_gobject_g_value_get_uchar"
 
 ///|
 /// Get the contents of a %G_TYPE_UCHAR #GValue.
@@ -4945,13 +5315,15 @@ pub fn Value::uchar(self : Value) -> Byte {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_uint_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gobject_g_value_get_uint"
+extern "C" fn c_g_value_get_uint_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gobject_g_value_get_uint"
 
 ///|
 /// Get the contents of a %G_TYPE_UINT #GValue.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.get_uint.html>
-pub fn Value::uint(self : Value) -> UInt {
+pub fn Value::uint(self : Value) -> UInt32 {
   let self_h = self.0
   let raw = c_g_value_get_uint_method_Value(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4960,7 +5332,9 @@ pub fn Value::uint(self : Value) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_uint64_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gobject_g_value_get_uint64"
+extern "C" fn c_g_value_get_uint64_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gobject_g_value_get_uint64"
 
 ///|
 /// Get the contents of a %G_TYPE_UINT64 #GValue.
@@ -4975,7 +5349,9 @@ pub fn Value::uint64(self : Value) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_ulong_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gobject_g_value_get_ulong"
+extern "C" fn c_g_value_get_ulong_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gobject_g_value_get_ulong"
 
 ///|
 /// Get the contents of a %G_TYPE_ULONG #GValue.
@@ -4990,7 +5366,9 @@ pub fn Value::ulong(self : Value) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_get_variant_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_get_variant"
+extern "C" fn c_g_value_get_variant_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_get_variant"
 
 ///|
 /// Get the contents of a variant #GValue.
@@ -5005,7 +5383,10 @@ pub fn Value::variant(self : Value) -> @GLib.Variant? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_init_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_init"
+extern "C" fn c_g_value_init_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_init"
 
 ///|
 /// Initializes @value to store values of the given @type, and sets its value
@@ -5024,7 +5405,10 @@ pub fn Value::init_(self : Value, g_type : @LinuxRuntime.GType) -> Value {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_init_from_instance_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_value_init_from_instance"
+extern "C" fn c_g_value_init_from_instance_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_value_init_from_instance"
 
 ///|
 /// Initializes and sets @value from an instantiatable type.
@@ -5040,7 +5424,9 @@ pub fn Value::init_from_instance(self : Value, instance : TypeInstance) -> Unit 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_reset_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_reset"
+extern "C" fn c_g_value_reset_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_reset"
 
 ///|
 /// Clears the current value in @value and resets it to the initial value
@@ -5060,7 +5446,10 @@ pub fn Value::reset(self : Value) -> Value {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_boolean_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_gobject_g_value_set_boolean"
+extern "C" fn c_g_value_set_boolean_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gobject_g_value_set_boolean"
 
 ///|
 /// Set the contents of a %G_TYPE_BOOLEAN #GValue to @v_boolean.
@@ -5074,7 +5463,10 @@ pub fn Value::set_boolean(self : Value, v_boolean : Bool) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_double_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double) -> Unit = "mbt_gobject_g_value_set_double"
+extern "C" fn c_g_value_set_double_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+) -> Unit = "mbt_gobject_g_value_set_double"
 
 ///|
 /// Set the contents of a %G_TYPE_DOUBLE #GValue to @v_double.
@@ -5088,13 +5480,16 @@ pub fn Value::set_double(self : Value, v_double : Double) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_enum_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_gobject_g_value_set_enum"
+extern "C" fn c_g_value_set_enum_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gobject_g_value_set_enum"
 
 ///|
 /// Set the contents of a %G_TYPE_ENUM #GValue to @v_enum.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.set_enum.html>
-pub fn Value::set_enum(self : Value, v_enum : Int) -> Unit {
+pub fn Value::set_enum(self : Value, v_enum : Int32) -> Unit {
   let self_h = self.0
   c_g_value_set_enum_method_Value(self_h, v_enum)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5102,13 +5497,16 @@ pub fn Value::set_enum(self : Value, v_enum : Int) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_flags_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_gobject_g_value_set_flags"
+extern "C" fn c_g_value_set_flags_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gobject_g_value_set_flags"
 
 ///|
 /// Set the contents of a %G_TYPE_FLAGS #GValue to @v_flags.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.set_flags.html>
-pub fn Value::set_flags(self : Value, v_flags : UInt) -> Unit {
+pub fn Value::set_flags(self : Value, v_flags : UInt32) -> Unit {
   let self_h = self.0
   c_g_value_set_flags_method_Value(self_h, v_flags)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5116,7 +5514,10 @@ pub fn Value::set_flags(self : Value, v_flags : UInt) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_float_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_gobject_g_value_set_float"
+extern "C" fn c_g_value_set_float_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_gobject_g_value_set_float"
 
 ///|
 /// Set the contents of a %G_TYPE_FLOAT #GValue to @v_float.
@@ -5130,7 +5531,10 @@ pub fn Value::set_float(self : Value, v_float : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_gtype_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Unit = "mbt_gobject_g_value_set_gtype"
+extern "C" fn c_g_value_set_gtype_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gobject_g_value_set_gtype"
 
 ///|
 /// Set the contents of a %G_TYPE_GTYPE #GValue to @v_gtype.
@@ -5144,13 +5548,16 @@ pub fn Value::set_gtype(self : Value, v_gtype : @LinuxRuntime.GType) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_int_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_gobject_g_value_set_int"
+extern "C" fn c_g_value_set_int_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gobject_g_value_set_int"
 
 ///|
 /// Set the contents of a %G_TYPE_INT #GValue to @v_int.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.set_int.html>
-pub fn Value::set_int(self : Value, v_int : Int) -> Unit {
+pub fn Value::set_int(self : Value, v_int : Int32) -> Unit {
   let self_h = self.0
   c_g_value_set_int_method_Value(self_h, v_int)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5158,7 +5565,10 @@ pub fn Value::set_int(self : Value, v_int : Int) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_int64_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> Unit = "mbt_gobject_g_value_set_int64"
+extern "C" fn c_g_value_set_int64_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_gobject_g_value_set_int64"
 
 ///|
 /// Set the contents of a %G_TYPE_INT64 #GValue to @v_int64.
@@ -5172,7 +5582,10 @@ pub fn Value::set_int64(self : Value, v_int64 : Int64) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_set_interned_string_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_gobject_g_value_set_interned_string"
+extern "C" fn c_g_value_set_interned_string_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_gobject_g_value_set_interned_string"
 
 ///|
 /// Set the contents of a %G_TYPE_STRING #GValue to @v_string.  The string is
@@ -5190,7 +5603,10 @@ pub fn Value::set_interned_string(self : Value, v_string : String?) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_long_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> Unit = "mbt_gobject_g_value_set_long"
+extern "C" fn c_g_value_set_long_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_gobject_g_value_set_long"
 
 ///|
 /// Set the contents of a %G_TYPE_LONG #GValue to @v_long.
@@ -5204,7 +5620,10 @@ pub fn Value::set_long(self : Value, v_long : Int64) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_set_object_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_value_set_object"
+extern "C" fn c_g_value_set_object_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_value_set_object"
 
 ///|
 /// Set the contents of a %G_TYPE_OBJECT derived #GValue to @v_object.
@@ -5212,7 +5631,9 @@ extern "C" fn c_g_value_set_object_method_Value(self_h : @LinuxRuntime.BoxedHand
 /// Docs: <https://docs.gtk.org/gobject/method.Value.set_object.html>
 pub fn Value::set_object(self : Value, v_object : &IsObject?) -> Unit {
   let self_h = self.0
-  let arg_0 = @LinuxRuntime.gobject_or_none(v_object.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    v_object.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_g_value_set_object_method_Value(self_h, arg_0)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -5220,7 +5641,10 @@ pub fn Value::set_object(self : Value, v_object : &IsObject?) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_set_param_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_value_set_param"
+extern "C" fn c_g_value_set_param_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_value_set_param"
 
 ///|
 /// Set the contents of a %G_TYPE_PARAM #GValue to @param.
@@ -5236,13 +5660,16 @@ pub fn Value::set_param(self : Value, param : ParamSpec?) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_schar_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_gobject_g_value_set_schar"
+extern "C" fn c_g_value_set_schar_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gobject_g_value_set_schar"
 
 ///|
 /// Set the contents of a %G_TYPE_CHAR #GValue to @v_char.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.set_schar.html>
-pub fn Value::set_schar(self : Value, v_char : Int) -> Unit {
+pub fn Value::set_schar(self : Value, v_char : Int32) -> Unit {
   let self_h = self.0
   c_g_value_set_schar_method_Value(self_h, v_char)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5250,7 +5677,10 @@ pub fn Value::set_schar(self : Value, v_char : Int) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_set_static_string_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_gobject_g_value_set_static_string"
+extern "C" fn c_g_value_set_static_string_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_gobject_g_value_set_static_string"
 
 ///|
 /// Set the contents of a %G_TYPE_STRING #GValue to @v_string.
@@ -5268,7 +5698,10 @@ pub fn Value::set_static_string(self : Value, v_string : String?) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_set_string_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_gobject_g_value_set_string"
+extern "C" fn c_g_value_set_string_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_gobject_g_value_set_string"
 
 ///|
 /// Set the contents of a %G_TYPE_STRING #GValue to a copy of @v_string.
@@ -5284,13 +5717,19 @@ pub fn Value::set_string(self : Value, v_string : String?) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_set_string_take_ownership_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_gobject_g_value_set_string_take_ownership"
+extern "C" fn c_g_value_set_string_take_ownership_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_gobject_g_value_set_string_take_ownership"
 
 ///|
 /// This is an internal function introduced mainly for C marshallers.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.set_string_take_ownership.html>
-pub fn Value::set_string_take_ownership(self : Value, v_string : String?) -> Unit {
+pub fn Value::set_string_take_ownership(
+  self : Value,
+  v_string : String?,
+) -> Unit {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(v_string)
   c_g_value_set_string_take_ownership_method_Value(self_h, arg_0)
@@ -5300,7 +5739,10 @@ pub fn Value::set_string_take_ownership(self : Value, v_string : String?) -> Uni
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_uchar_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : Byte) -> Unit = "mbt_gobject_g_value_set_uchar"
+extern "C" fn c_g_value_set_uchar_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Byte,
+) -> Unit = "mbt_gobject_g_value_set_uchar"
 
 ///|
 /// Set the contents of a %G_TYPE_UCHAR #GValue to @v_uchar.
@@ -5314,13 +5756,16 @@ pub fn Value::set_uchar(self : Value, v_uchar : Byte) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_uint_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_gobject_g_value_set_uint"
+extern "C" fn c_g_value_set_uint_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gobject_g_value_set_uint"
 
 ///|
 /// Set the contents of a %G_TYPE_UINT #GValue to @v_uint.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.Value.set_uint.html>
-pub fn Value::set_uint(self : Value, v_uint : UInt) -> Unit {
+pub fn Value::set_uint(self : Value, v_uint : UInt32) -> Unit {
   let self_h = self.0
   c_g_value_set_uint_method_Value(self_h, v_uint)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5328,7 +5773,10 @@ pub fn Value::set_uint(self : Value, v_uint : UInt) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_uint64_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Unit = "mbt_gobject_g_value_set_uint64"
+extern "C" fn c_g_value_set_uint64_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gobject_g_value_set_uint64"
 
 ///|
 /// Set the contents of a %G_TYPE_UINT64 #GValue to @v_uint64.
@@ -5342,7 +5790,10 @@ pub fn Value::set_uint64(self : Value, v_uint64 : UInt64) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_set_ulong_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Unit = "mbt_gobject_g_value_set_ulong"
+extern "C" fn c_g_value_set_ulong_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gobject_g_value_set_ulong"
 
 ///|
 /// Set the contents of a %G_TYPE_ULONG #GValue to @v_ulong.
@@ -5356,7 +5807,10 @@ pub fn Value::set_ulong(self : Value, v_ulong : UInt64) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_set_variant_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_value_set_variant"
+extern "C" fn c_g_value_set_variant_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_value_set_variant"
 
 ///|
 /// Set the contents of a variant #GValue to @variant.
@@ -5373,7 +5827,9 @@ pub fn Value::set_variant(self : Value, variant : @GLib.Variant?) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_steal_string_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_value_steal_string"
+extern "C" fn c_g_value_steal_string_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_value_steal_string"
 
 ///|
 /// Steal ownership on contents of a %G_TYPE_STRING #GValue.
@@ -5389,7 +5845,10 @@ pub fn Value::steal_string(self : Value) -> String? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_take_variant_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_value_take_variant"
+extern "C" fn c_g_value_take_variant_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_value_take_variant"
 
 ///|
 /// Set the contents of a variant #GValue to @variant, and takes over
@@ -5407,7 +5866,10 @@ pub fn Value::take_variant(self : Value, variant : @GLib.Variant?) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_transform_method_Value(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gobject_g_value_transform"
+extern "C" fn c_g_value_transform_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gobject_g_value_transform"
 
 ///|
 /// Tries to cast the contents of @src_value into a type appropriate
@@ -5425,7 +5887,9 @@ pub fn Value::transform(self : Value, dest_value : Value) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_unset_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_value_unset"
+extern "C" fn c_g_value_unset_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_value_unset"
 
 ///|
 /// Clears the current value in @value (if any) and ‘unsets’ the type.
@@ -5438,28 +5902,46 @@ pub fn Value::unset(self : Value) -> Unit {
 }
 
 ///|
-extern "C" fn c_g_value_type_compatible_function_Value(p_0 : UInt64, p_1 : UInt64) -> Bool = "mbt_gobject_g_value_type_compatible"
+extern "C" fn c_g_value_type_compatible_function_Value(
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Bool = "mbt_gobject_g_value_type_compatible"
 
 ///|
 /// Checks whether a [method@GObject.Value.copy] is able to copy values of type
 /// @src_type into values of type @dest_type.
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.Value.type_compatible.html>
-pub fn Value::type_compatible(src_type : @LinuxRuntime.GType, dest_type : @LinuxRuntime.GType) -> Bool {
-  let raw = c_g_value_type_compatible_function_Value(src_type.raw(), dest_type.raw())
+pub fn Value::type_compatible(
+  src_type : @LinuxRuntime.GType,
+  dest_type : @LinuxRuntime.GType,
+) -> Bool {
+  let raw = c_g_value_type_compatible_function_Value(
+    src_type.raw(),
+    dest_type.raw(),
+  )
   raw
 }
 
 ///|
-extern "C" fn c_g_value_type_transformable_function_Value(p_0 : UInt64, p_1 : UInt64) -> Bool = "mbt_gobject_g_value_type_transformable"
+extern "C" fn c_g_value_type_transformable_function_Value(
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Bool = "mbt_gobject_g_value_type_transformable"
 
 ///|
 /// Checks whether [method@GObject.Value.transform] is able to transform values
 /// of type @src_type into values of type @dest_type.
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.Value.type_transformable.html>
-pub fn Value::type_transformable(src_type : @LinuxRuntime.GType, dest_type : @LinuxRuntime.GType) -> Bool {
-  let raw = c_g_value_type_transformable_function_Value(src_type.raw(), dest_type.raw())
+pub fn Value::type_transformable(
+  src_type : @LinuxRuntime.GType,
+  dest_type : @LinuxRuntime.GType,
+) -> Bool {
+  let raw = c_g_value_type_transformable_function_Value(
+    src_type.raw(),
+    dest_type.raw(),
+  )
   raw
 }
 
@@ -5482,12 +5964,12 @@ pub fn ValueArray::as_boxed(self : ValueArray) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ValueArray with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ValueArray with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ValueArray with equal(self, other) {
+pub impl Eq for ValueArray with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5495,7 +5977,7 @@ pub impl Eq for ValueArray with equal(self, other) {
 pub extend ValueArray with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ValueArray with hash_combine(self, hasher) {
+pub impl Hash for ValueArray with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5503,7 +5985,7 @@ pub impl Hash for ValueArray with hash_combine(self, hasher) {
 pub extend ValueArray with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ValueArray with output(self, logger) {
+pub impl Show for ValueArray with fn output(self, logger) {
   logger.write_string("ValueArray@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5511,7 +5993,7 @@ pub impl Show for ValueArray with output(self, logger) {
 pub extend ValueArray with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ValueArray with to_repr(self) {
+pub impl @debug.Debug for ValueArray with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5528,17 +6010,19 @@ pub fn ValueArray::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ValueArray with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ValueArray with fn from_boxed(h) {
   ValueArray(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ValueArray with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ValueArray with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ValueArray_get_type())
 }
 
 ///|
-extern "C" fn c_g_value_array_new_constructor_ValueArray(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_new"
+extern "C" fn c_g_value_array_new_constructor_ValueArray(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_new"
 
 ///|
 /// Allocate and initialize a new #GValueArray, optionally preserve space
@@ -5546,7 +6030,7 @@ extern "C" fn c_g_value_array_new_constructor_ValueArray(p_0 : UInt) -> @LinuxRu
 /// regardless of the value of @n_prealloced.
 ///
 /// Docs: <https://docs.gtk.org/gobject/ctor.ValueArray.new.html>
-pub fn ValueArray::new(n_prealloced : UInt) -> ValueArray {
+pub fn ValueArray::new(n_prealloced : UInt32) -> ValueArray {
   let raw = c_g_value_array_new_constructor_ValueArray(n_prealloced)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => ValueArray::from_boxed(h)
@@ -5556,7 +6040,10 @@ pub fn ValueArray::new(n_prealloced : UInt) -> ValueArray {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_array_append_method_ValueArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_append"
+extern "C" fn c_g_value_array_append_method_ValueArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_append"
 
 ///|
 /// Insert a copy of @value as last element of @value_array. If @value is
@@ -5577,7 +6064,9 @@ pub fn ValueArray::append(self : ValueArray, value : Value?) -> ValueArray {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_array_copy_method_ValueArray(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_copy"
+extern "C" fn c_g_value_array_copy_method_ValueArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_copy"
 
 ///|
 /// Construct an exact copy of a #GValueArray by duplicating all its
@@ -5596,13 +6085,16 @@ pub fn ValueArray::copy(self : ValueArray) -> ValueArray {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_array_get_nth_method_ValueArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_get_nth"
+extern "C" fn c_g_value_array_get_nth_method_ValueArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_get_nth"
 
 ///|
 /// Return a pointer to the value at @index_ contained in @value_array.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.ValueArray.get_nth.html>
-pub fn ValueArray::get_nth(self : ValueArray, index : UInt) -> Value {
+pub fn ValueArray::get_nth(self : ValueArray, index : UInt32) -> Value {
   let self_h = self.0
   let raw = c_g_value_array_get_nth_method_ValueArray(self_h, index)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5614,14 +6106,22 @@ pub fn ValueArray::get_nth(self : ValueArray, index : UInt) -> Value {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_g_value_array_insert_method_ValueArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_insert"
+extern "C" fn c_g_value_array_insert_method_ValueArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_insert"
 
 ///|
 /// Insert a copy of @value at specified position into @value_array. If @value
 /// is %NULL, an uninitialized value is inserted.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.ValueArray.insert.html>
-pub fn ValueArray::insert(self : ValueArray, index : UInt, value? : Value) -> ValueArray {
+pub fn ValueArray::insert(
+  self : ValueArray,
+  index : UInt32,
+  value? : Value,
+) -> ValueArray {
   let self_h = self.0
   let arg_1 = @LinuxRuntime.boxed_or_none(value.map(fn(x) { x.as_boxed() }))
   let raw = c_g_value_array_insert_method_ValueArray(self_h, index, arg_1)
@@ -5635,7 +6135,10 @@ pub fn ValueArray::insert(self : ValueArray, index : UInt, value? : Value) -> Va
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_value_array_prepend_method_ValueArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_prepend"
+extern "C" fn c_g_value_array_prepend_method_ValueArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_prepend"
 
 ///|
 /// Insert a copy of @value as first element of @value_array. If @value is
@@ -5656,13 +6159,16 @@ pub fn ValueArray::prepend(self : ValueArray, value : Value?) -> ValueArray {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_value_array_remove_method_ValueArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_remove"
+extern "C" fn c_g_value_array_remove_method_ValueArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_value_array_remove"
 
 ///|
 /// Remove the value at position @index_ from @value_array.
 ///
 /// Docs: <https://docs.gtk.org/gobject/method.ValueArray.remove.html>
-pub fn ValueArray::remove(self : ValueArray, index : UInt) -> ValueArray {
+pub fn ValueArray::remove(self : ValueArray, index : UInt32) -> ValueArray {
   let self_h = self.0
   let raw = c_g_value_array_remove_method_ValueArray(self_h, index)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5691,12 +6197,12 @@ pub fn WeakRef::as_boxed(self : WeakRef) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for WeakRef with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for WeakRef with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for WeakRef with equal(self, other) {
+pub impl Eq for WeakRef with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5704,7 +6210,7 @@ pub impl Eq for WeakRef with equal(self, other) {
 pub extend WeakRef with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WeakRef with hash_combine(self, hasher) {
+pub impl Hash for WeakRef with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5712,7 +6218,7 @@ pub impl Hash for WeakRef with hash_combine(self, hasher) {
 pub extend WeakRef with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WeakRef with output(self, logger) {
+pub impl Show for WeakRef with fn output(self, logger) {
   logger.write_string("WeakRef@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5720,7 +6226,7 @@ pub impl Show for WeakRef with output(self, logger) {
 pub extend WeakRef with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WeakRef with to_repr(self) {
+pub impl @debug.Debug for WeakRef with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5748,27 +6254,29 @@ extern "C" fn c_TypePlugin_get_type() -> UInt64 = "mbt_gobject_g_type_plugin_get
 ///|
 /// Methods of `TypePlugin`, available on it and every subtype; `as_gobject_type_plugin` upcasts.
 pub(open) trait IsTypePlugin: @LinuxRuntime.IsGObject {
-  as_gobject_type_plugin(Self) -> TypePlugin
+  fn as_gobject_type_plugin(Self) -> TypePlugin
   /// Calls the @unuse_plugin function from the #GTypePluginClass of
   /// @plugin.  There should be no need to use this function outside of
   /// the GObject type system itself.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.TypePlugin.unuse.html>
-  unuse(Self) -> Unit = _
+  fn unuse(Self) -> Unit = _
   /// Calls the @use_plugin function from the #GTypePluginClass of
   /// @plugin.  There should be no need to use this function outside of
   /// the GObject type system itself.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.TypePlugin.use.html>
-  use_(Self) -> Unit = _
+  fn use_(Self) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_type_plugin_unuse_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_type_plugin_unuse"
+extern "C" fn c_g_type_plugin_unuse_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_type_plugin_unuse"
 
 ///|
-impl IsTypePlugin with unuse(self) {
+impl IsTypePlugin with fn unuse(self) {
   let self_h = self.as_gobject_type_plugin().0
   c_g_type_plugin_unuse_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5776,42 +6284,57 @@ impl IsTypePlugin with unuse(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_type_plugin_use_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_type_plugin_use"
+extern "C" fn c_g_type_plugin_use_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_type_plugin_use"
 
 ///|
-impl IsTypePlugin with use_(self) {
+impl IsTypePlugin with fn use_(self) {
   let self_h = self.as_gobject_type_plugin().0
   c_g_type_plugin_use_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for TypePlugin with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for TypePlugin with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend TypePlugin with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend TypePlugin with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn TypePlugin::tap(self : TypePlugin, f : (TypePlugin) -> Unit raise?) -> TypePlugin raise? {
+pub fn TypePlugin::tap(
+  self : TypePlugin,
+  f : (TypePlugin) -> Unit raise?,
+) -> TypePlugin raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for TypePlugin with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for TypePlugin with fn from_gobject(h) {
   TypePlugin(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for TypePlugin with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for TypePlugin with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TypePlugin_get_type())
 }
 
 ///|
-pub extend TypePlugin with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend TypePlugin with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `TypePlugin` or a subtype (implements it, for interfaces).
@@ -5820,7 +6343,7 @@ pub fn[S : @LinuxRuntime.IsGObject] TypePlugin::cast(obj : S) -> TypePlugin? {
 }
 
 ///|
-pub impl Eq for TypePlugin with equal(self, other) {
+pub impl Eq for TypePlugin with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5828,7 +6351,7 @@ pub impl Eq for TypePlugin with equal(self, other) {
 pub extend TypePlugin with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypePlugin with hash_combine(self, hasher) {
+pub impl Hash for TypePlugin with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5836,7 +6359,7 @@ pub impl Hash for TypePlugin with hash_combine(self, hasher) {
 pub extend TypePlugin with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypePlugin with output(self, logger) {
+pub impl Show for TypePlugin with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5844,7 +6367,7 @@ pub impl Show for TypePlugin with output(self, logger) {
 pub extend TypePlugin with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypePlugin with to_repr(self) {
+pub impl @debug.Debug for TypePlugin with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5852,7 +6375,7 @@ pub impl @debug.Debug for TypePlugin with to_repr(self) {
 pub extend TypePlugin with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsTypePlugin for TypePlugin with as_gobject_type_plugin(self) {
+pub impl IsTypePlugin for TypePlugin with fn as_gobject_type_plugin(self) {
   self
 }
 
@@ -5872,50 +6395,52 @@ extern "C" fn c_Binding_get_type() -> UInt64 = "mbt_gobject_g_binding_get_type"
 ///|
 /// Methods of `Binding`, available on it and every subtype; `as_gobject_binding` upcasts.
 pub(open) trait IsBinding: IsObject {
-  as_gobject_binding(Self) -> Binding
+  fn as_gobject_binding(Self) -> Binding
   /// Retrieves the #GObject instance used as the source of the binding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Binding.dup_source.html>
-  dup_source(Self) -> Object? = _
+  fn dup_source(Self) -> Object? = _
   /// Retrieves the #GObject instance used as the target of the binding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Binding.dup_target.html>
-  dup_target(Self) -> Object? = _
+  fn dup_target(Self) -> Object? = _
   /// Retrieves the flags passed when constructing the #GBinding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Binding.get_flags.html>
-  flags(Self) -> BindingFlags = _
+  fn flags(Self) -> BindingFlags = _
   /// Retrieves the #GObject instance used as the source of the binding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Binding.get_source.html>
-  source(Self) -> Object? = _
+  fn source(Self) -> Object? = _
   /// Retrieves the name of the property of #GBinding:source used as the source
   /// of the binding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Binding.get_source_property.html>
-  source_property(Self) -> String = _
+  fn source_property(Self) -> String = _
   /// Retrieves the #GObject instance used as the target of the binding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Binding.get_target.html>
-  target(Self) -> Object? = _
+  fn target(Self) -> Object? = _
   /// Retrieves the name of the property of #GBinding:target used as the target
   /// of the binding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Binding.get_target_property.html>
-  target_property(Self) -> String = _
+  fn target_property(Self) -> String = _
   /// Explicitly releases the binding between the source and the target
   /// property expressed by @binding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Binding.unbind.html>
-  unbind(Self) -> Unit = _
+  fn unbind(Self) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_dup_source_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_dup_source"
+extern "C" fn c_g_binding_dup_source_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_dup_source"
 
 ///|
-impl IsBinding with dup_source(self) {
+impl IsBinding with fn dup_source(self) {
   let self_h = self.as_gobject_binding().0
   let raw = c_g_binding_dup_source_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5924,10 +6449,12 @@ impl IsBinding with dup_source(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_dup_target_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_dup_target"
+extern "C" fn c_g_binding_dup_target_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_dup_target"
 
 ///|
-impl IsBinding with dup_target(self) {
+impl IsBinding with fn dup_target(self) {
   let self_h = self.as_gobject_binding().0
   let raw = c_g_binding_dup_target_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5936,10 +6463,12 @@ impl IsBinding with dup_target(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_get_flags_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gobject_g_binding_get_flags"
+extern "C" fn c_g_binding_get_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gobject_g_binding_get_flags"
 
 ///|
-impl IsBinding with flags(self) {
+impl IsBinding with fn flags(self) {
   let self_h = self.as_gobject_binding().0
   let raw = c_g_binding_get_flags_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5948,10 +6477,12 @@ impl IsBinding with flags(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_get_source_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_get_source"
+extern "C" fn c_g_binding_get_source_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_get_source"
 
 ///|
-impl IsBinding with source(self) {
+impl IsBinding with fn source(self) {
   let self_h = self.as_gobject_binding().0
   let raw = c_g_binding_get_source_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5960,10 +6491,12 @@ impl IsBinding with source(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_get_source_property_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_gobject_g_binding_get_source_property"
+extern "C" fn c_g_binding_get_source_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_gobject_g_binding_get_source_property"
 
 ///|
-impl IsBinding with source_property(self) {
+impl IsBinding with fn source_property(self) {
   let self_h = self.as_gobject_binding().0
   let raw = c_g_binding_get_source_property_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5972,10 +6505,12 @@ impl IsBinding with source_property(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_get_target_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_get_target"
+extern "C" fn c_g_binding_get_target_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_get_target"
 
 ///|
-impl IsBinding with target(self) {
+impl IsBinding with fn target(self) {
   let self_h = self.as_gobject_binding().0
   let raw = c_g_binding_get_target_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5984,10 +6519,12 @@ impl IsBinding with target(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_get_target_property_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_gobject_g_binding_get_target_property"
+extern "C" fn c_g_binding_get_target_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_gobject_g_binding_get_target_property"
 
 ///|
-impl IsBinding with target_property(self) {
+impl IsBinding with fn target_property(self) {
   let self_h = self.as_gobject_binding().0
   let raw = c_g_binding_get_target_property_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5996,37 +6533,49 @@ impl IsBinding with target_property(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_unbind_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_binding_unbind"
+extern "C" fn c_g_binding_unbind_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_binding_unbind"
 
 ///|
-impl IsBinding with unbind(self) {
+impl IsBinding with fn unbind(self) {
   let self_h = self.as_gobject_binding().0
   c_g_binding_unbind_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Binding with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Binding with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Binding with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Binding with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Binding::tap(self : Binding, f : (Binding) -> Unit raise?) -> Binding raise? {
+pub fn Binding::tap(
+  self : Binding,
+  f : (Binding) -> Unit raise?,
+) -> Binding raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Binding with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Binding with fn from_gobject(h) {
   Binding(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Binding with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Binding with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Binding_get_type())
 }
 
@@ -6040,7 +6589,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Binding::cast(obj : S) -> Binding? {
 }
 
 ///|
-pub impl Eq for Binding with equal(self, other) {
+pub impl Eq for Binding with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6048,7 +6597,7 @@ pub impl Eq for Binding with equal(self, other) {
 pub extend Binding with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Binding with hash_combine(self, hasher) {
+pub impl Hash for Binding with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6056,7 +6605,7 @@ pub impl Hash for Binding with hash_combine(self, hasher) {
 pub extend Binding with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Binding with output(self, logger) {
+pub impl Show for Binding with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6064,7 +6613,7 @@ pub impl Show for Binding with output(self, logger) {
 pub extend Binding with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Binding with to_repr(self) {
+pub impl @debug.Debug for Binding with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6072,15 +6621,25 @@ pub impl @debug.Debug for Binding with to_repr(self) {
 pub extend Binding with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsBinding for Binding with as_gobject_binding(self) {
+pub impl IsBinding for Binding with fn as_gobject_binding(self) {
   self
 }
 
 ///|
-pub extend Binding with IsBinding::{as_gobject_binding, dup_source, dup_target, flags, source, source_property, target, target_property, unbind}
+pub extend Binding with IsBinding::{
+  as_gobject_binding,
+  dup_source,
+  dup_target,
+  flags,
+  source,
+  source_property,
+  target,
+  target_property,
+  unbind,
+}
 
 ///|
-pub impl IsObject for Binding with as_gobject_object(self) {
+pub impl IsObject for Binding with fn as_gobject_object(self) {
   Object::from_gobject(self.0)
 }
 
@@ -6089,12 +6648,41 @@ pub impl IsObject for Binding with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Binding::connect_notify(self : Binding, f : (Binding, ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  IsObject::connect_notify(self, fn(s, a_0) { f(Binding::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Binding::connect_notify(
+  self : Binding,
+  f : (Binding, ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Binding::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Binding with IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Binding with IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// `GBindingGroup` can be used to bind multiple properties
@@ -6109,42 +6697,71 @@ extern "C" fn c_BindingGroup_get_type() -> UInt64 = "mbt_gobject_g_binding_group
 ///|
 /// Methods of `BindingGroup`, available on it and every subtype; `as_gobject_binding_group` upcasts.
 pub(open) trait IsBindingGroup: IsObject {
-  as_gobject_binding_group(Self) -> BindingGroup
+  fn as_gobject_binding_group(Self) -> BindingGroup
   /// Creates a binding between @source_property on the source object
   /// and @target_property on @target. Whenever the @source_property
   /// is changed the @target_property is updated using the same value.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.BindingGroup.bind.html>
-  bind(Self, String, &IsObject, String, flags? : BindingFlags) -> Unit = _
+  fn bind(Self, String, &IsObject, String, flags? : BindingFlags) -> Unit = _
   /// Creates a binding between @source_property on the source object and
   /// @target_property on @target, allowing you to set the transformation
   /// functions to be used by the binding. The binding flag
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.BindingGroup.bind_with_closures.html>
-  bind_with_closures(Self, String, &IsObject, String, flags? : BindingFlags, transform_to? : Closure, transform_from? : Closure) -> Unit = _
+  fn bind_with_closures(
+    Self,
+    String,
+    &IsObject,
+    String,
+    flags? : BindingFlags,
+    transform_to? : Closure,
+    transform_from? : Closure,
+  ) -> Unit = _
   /// Gets the source object used for binding properties.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.BindingGroup.dup_source.html>
-  dup_source(Self) -> Object? = _
+  fn dup_source(Self) -> Object? = _
   /// Sets @source as the source object used for creating property
   /// bindings. If there is already a source object all bindings from it
   /// will be removed.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.BindingGroup.set_source.html>
-  set_source(Self, &IsObject?) -> Unit = _
+  fn set_source(Self, &IsObject?) -> Unit = _
 }
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_binding_group_bind_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : String, p_3 : UInt) -> Unit = "mbt_gobject_g_binding_group_bind"
+extern "C" fn c_g_binding_group_bind_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : String,
+  p_3 : UInt32,
+) -> Unit = "mbt_gobject_g_binding_group_bind"
 
 ///|
-impl IsBindingGroup with bind(self, source_property : String, target : &IsObject, target_property : String, flags? : BindingFlags) {
+impl IsBindingGroup with fn bind(
+  self,
+  source_property : String,
+  target : &IsObject,
+  target_property : String,
+  flags? : BindingFlags,
+) {
   let self_h = self.as_gobject_binding_group().0
   let arg_0 = source_property
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(target)
   let arg_2 = target_property
-  c_g_binding_group_bind_method_(self_h, arg_0, arg_1, arg_2, match flags { Some(f) => f.raw; None => 0U })
+  c_g_binding_group_bind_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -6153,17 +6770,48 @@ impl IsBindingGroup with bind(self, source_property : String, target : &IsObject
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_4, p_5)
-extern "C" fn c_g_binding_group_bind_with_closures_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : String, p_3 : UInt, p_4 : @LinuxRuntime.BoxedHandle, p_5 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_binding_group_bind_with_closures"
+extern "C" fn c_g_binding_group_bind_with_closures_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : String,
+  p_3 : UInt32,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_binding_group_bind_with_closures"
 
 ///|
-impl IsBindingGroup with bind_with_closures(self, source_property : String, target : &IsObject, target_property : String, flags? : BindingFlags, transform_to? : Closure, transform_from? : Closure) {
+impl IsBindingGroup with fn bind_with_closures(
+  self,
+  source_property : String,
+  target : &IsObject,
+  target_property : String,
+  flags? : BindingFlags,
+  transform_to? : Closure,
+  transform_from? : Closure,
+) {
   let self_h = self.as_gobject_binding_group().0
   let arg_0 = source_property
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(target)
   let arg_2 = target_property
-  let arg_4 = @LinuxRuntime.boxed_or_none(transform_to.map(fn(x) { x.as_boxed() }))
-  let arg_5 = @LinuxRuntime.boxed_or_none(transform_from.map(fn(x) { x.as_boxed() }))
-  c_g_binding_group_bind_with_closures_method_(self_h, arg_0, arg_1, arg_2, match flags { Some(f) => f.raw; None => 0U }, arg_4, arg_5)
+  let arg_4 = @LinuxRuntime.boxed_or_none(
+    transform_to.map(fn(x) { x.as_boxed() }),
+  )
+  let arg_5 = @LinuxRuntime.boxed_or_none(
+    transform_from.map(fn(x) { x.as_boxed() }),
+  )
+  c_g_binding_group_bind_with_closures_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    arg_4,
+    arg_5,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -6174,10 +6822,12 @@ impl IsBindingGroup with bind_with_closures(self, source_property : String, targ
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_binding_group_dup_source_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_group_dup_source"
+extern "C" fn c_g_binding_group_dup_source_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_binding_group_dup_source"
 
 ///|
-impl IsBindingGroup with dup_source(self) {
+impl IsBindingGroup with fn dup_source(self) {
   let self_h = self.as_gobject_binding_group().0
   let raw = c_g_binding_group_dup_source_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6186,12 +6836,17 @@ impl IsBindingGroup with dup_source(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_binding_group_set_source_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_binding_group_set_source"
+extern "C" fn c_g_binding_group_set_source_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_binding_group_set_source"
 
 ///|
-impl IsBindingGroup with set_source(self, source : &IsObject?) {
+impl IsBindingGroup with fn set_source(self, source : &IsObject?) {
   let self_h = self.as_gobject_binding_group().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(source.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    source.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_g_binding_group_set_source_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -6213,41 +6868,56 @@ pub fn BindingGroup::new() -> BindingGroup {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for BindingGroup with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for BindingGroup with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend BindingGroup with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend BindingGroup with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn BindingGroup::tap(self : BindingGroup, f : (BindingGroup) -> Unit raise?) -> BindingGroup raise? {
+pub fn BindingGroup::tap(
+  self : BindingGroup,
+  f : (BindingGroup) -> Unit raise?,
+) -> BindingGroup raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BindingGroup with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for BindingGroup with fn from_gobject(h) {
   BindingGroup(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BindingGroup with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for BindingGroup with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BindingGroup_get_type())
 }
 
 ///|
-pub extend BindingGroup with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend BindingGroup with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `BindingGroup` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] BindingGroup::cast(obj : S) -> BindingGroup? {
+pub fn[S : @LinuxRuntime.IsGObject] BindingGroup::cast(
+  obj : S,
+) -> BindingGroup? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for BindingGroup with equal(self, other) {
+pub impl Eq for BindingGroup with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6255,7 +6925,7 @@ pub impl Eq for BindingGroup with equal(self, other) {
 pub extend BindingGroup with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BindingGroup with hash_combine(self, hasher) {
+pub impl Hash for BindingGroup with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6263,7 +6933,7 @@ pub impl Hash for BindingGroup with hash_combine(self, hasher) {
 pub extend BindingGroup with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BindingGroup with output(self, logger) {
+pub impl Show for BindingGroup with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6271,7 +6941,7 @@ pub impl Show for BindingGroup with output(self, logger) {
 pub extend BindingGroup with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BindingGroup with to_repr(self) {
+pub impl @debug.Debug for BindingGroup with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6279,15 +6949,21 @@ pub impl @debug.Debug for BindingGroup with to_repr(self) {
 pub extend BindingGroup with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsBindingGroup for BindingGroup with as_gobject_binding_group(self) {
+pub impl IsBindingGroup for BindingGroup with fn as_gobject_binding_group(self) {
   self
 }
 
 ///|
-pub extend BindingGroup with IsBindingGroup::{as_gobject_binding_group, bind, bind_with_closures, dup_source, set_source}
+pub extend BindingGroup with IsBindingGroup::{
+  as_gobject_binding_group,
+  bind,
+  bind_with_closures,
+  dup_source,
+  set_source,
+}
 
 ///|
-pub impl IsObject for BindingGroup with as_gobject_object(self) {
+pub impl IsObject for BindingGroup with fn as_gobject_object(self) {
   Object::from_gobject(self.0)
 }
 
@@ -6296,12 +6972,41 @@ pub impl IsObject for BindingGroup with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn BindingGroup::connect_notify(self : BindingGroup, f : (BindingGroup, ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  IsObject::connect_notify(self, fn(s, a_0) { f(BindingGroup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn BindingGroup::connect_notify(
+  self : BindingGroup,
+  f : (BindingGroup, ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(BindingGroup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BindingGroup with IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend BindingGroup with IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// A type for objects that have an initially floating reference.
@@ -6315,45 +7020,60 @@ extern "C" fn c_InitiallyUnowned_get_type() -> UInt64 = "mbt_gobject_g_initially
 ///|
 /// Methods of `InitiallyUnowned`, available on it and every subtype; `as_gobject_initially_unowned` upcasts.
 pub(open) trait IsInitiallyUnowned: IsObject {
-  as_gobject_initially_unowned(Self) -> InitiallyUnowned
+  fn as_gobject_initially_unowned(Self) -> InitiallyUnowned
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for InitiallyUnowned with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for InitiallyUnowned with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend InitiallyUnowned with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend InitiallyUnowned with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn InitiallyUnowned::tap(self : InitiallyUnowned, f : (InitiallyUnowned) -> Unit raise?) -> InitiallyUnowned raise? {
+pub fn InitiallyUnowned::tap(
+  self : InitiallyUnowned,
+  f : (InitiallyUnowned) -> Unit raise?,
+) -> InitiallyUnowned raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for InitiallyUnowned with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for InitiallyUnowned with fn from_gobject(h) {
   InitiallyUnowned(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for InitiallyUnowned with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for InitiallyUnowned with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_InitiallyUnowned_get_type())
 }
 
 ///|
-pub extend InitiallyUnowned with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend InitiallyUnowned with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `InitiallyUnowned` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] InitiallyUnowned::cast(obj : S) -> InitiallyUnowned? {
+pub fn[S : @LinuxRuntime.IsGObject] InitiallyUnowned::cast(
+  obj : S,
+) -> InitiallyUnowned? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for InitiallyUnowned with equal(self, other) {
+pub impl Eq for InitiallyUnowned with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6361,7 +7081,7 @@ pub impl Eq for InitiallyUnowned with equal(self, other) {
 pub extend InitiallyUnowned with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for InitiallyUnowned with hash_combine(self, hasher) {
+pub impl Hash for InitiallyUnowned with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6369,7 +7089,7 @@ pub impl Hash for InitiallyUnowned with hash_combine(self, hasher) {
 pub extend InitiallyUnowned with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for InitiallyUnowned with output(self, logger) {
+pub impl Show for InitiallyUnowned with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6377,7 +7097,7 @@ pub impl Show for InitiallyUnowned with output(self, logger) {
 pub extend InitiallyUnowned with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for InitiallyUnowned with to_repr(self) {
+pub impl @debug.Debug for InitiallyUnowned with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6385,15 +7105,19 @@ pub impl @debug.Debug for InitiallyUnowned with to_repr(self) {
 pub extend InitiallyUnowned with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsInitiallyUnowned for InitiallyUnowned with as_gobject_initially_unowned(self) {
+pub impl IsInitiallyUnowned for InitiallyUnowned with fn as_gobject_initially_unowned(
+  self,
+) {
   self
 }
 
 ///|
-pub extend InitiallyUnowned with IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend InitiallyUnowned with IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl IsObject for InitiallyUnowned with as_gobject_object(self) {
+pub impl IsObject for InitiallyUnowned with fn as_gobject_object(self) {
   Object::from_gobject(self.0)
 }
 
@@ -6402,12 +7126,44 @@ pub impl IsObject for InitiallyUnowned with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn InitiallyUnowned::connect_notify(self : InitiallyUnowned, f : (InitiallyUnowned, ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  IsObject::connect_notify(self, fn(s, a_0) { f(InitiallyUnowned::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn InitiallyUnowned::connect_notify(
+  self : InitiallyUnowned,
+  f : (InitiallyUnowned, ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        InitiallyUnowned::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend InitiallyUnowned with IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend InitiallyUnowned with IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// The base object type.
@@ -6421,99 +7177,133 @@ extern "C" fn c_Object_get_type() -> UInt64 = "mbt_gobject_g_object_get_type"
 ///|
 /// Methods of `Object`, available on it and every subtype; `as_gobject_object` upcasts.
 pub(open) trait IsObject: @LinuxRuntime.IsGObject {
-  as_gobject_object(Self) -> Object
+  fn as_gobject_object(Self) -> Object
   /// Creates a binding between @source_property on @source and @target_property
   /// on @target.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.bind_property.html>
-  bind_property(Self, String, &IsObject, String, flags? : BindingFlags) -> Binding = _
+  fn bind_property(Self, String, &IsObject, String, flags? : BindingFlags) -> Binding = _
   /// Creates a binding between @source_property on @source and @target_property
   /// on @target, allowing you to set the transformation functions to be used by
   /// the binding.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.bind_property_with_closures.html>
-  bind_property_with_closures(Self, String, &IsObject, String, BindingFlags, Closure, Closure) -> Binding = _
+  fn bind_property_with_closures(
+    Self,
+    String,
+    &IsObject,
+    String,
+    BindingFlags,
+    Closure,
+    Closure,
+  ) -> Binding = _
   /// This function is intended for #GObject implementations to re-enforce
   /// a [floating](floating-refs.html) object reference. Doing this is seldom
   /// required: all #GInitiallyUnowneds are created with a floating reference
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.force_floating.html>
-  force_floating(Self) -> Unit = _
+  fn force_floating(Self) -> Unit = _
   /// Increases the freeze count on @object. If the freeze count is
   /// non-zero, the emission of "notify" signals on @object is
   /// stopped. The signals are queued until the freeze count is decreased
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.freeze_notify.html>
-  freeze_notify(Self) -> Unit = _
+  fn freeze_notify(Self) -> Unit = _
   /// Gets a property of an object.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.get_property.html>
-  get_property(Self, String, Value) -> Unit = _
+  fn get_property(Self, String, Value) -> Unit = _
   /// Checks whether @object has a [floating](floating-refs.html) reference.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.is_floating.html>
-  gir_is_floating(Self) -> Bool = _
+  fn gir_is_floating(Self) -> Bool = _
   /// Emits a "notify" signal for the property @property_name on @object.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.notify.html>
-  notify(Self, String) -> Unit = _
+  fn notify(Self, String) -> Unit = _
   /// Emits a "notify" signal for the property specified by @pspec on @object.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.notify_by_pspec.html>
-  notify_by_pspec(Self, ParamSpec) -> Unit = _
+  fn notify_by_pspec(Self, ParamSpec) -> Unit = _
   /// Increases the reference count of @object.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.ref.html>
-  ref_(Self) -> Object = _
+  fn ref_(Self) -> Object = _
   /// Increase the reference count of @object, and possibly remove the
   /// [floating](floating-refs.html) reference, if @object has a floating reference.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.ref_sink.html>
-  ref_sink(Self) -> Object = _
+  fn ref_sink(Self) -> Object = _
   /// Releases all references to other objects. This can be used to break
   /// reference cycles.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.run_dispose.html>
-  run_dispose(Self) -> Unit = _
+  fn run_dispose(Self) -> Unit = _
   /// Sets a property on an object.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.set_property.html>
-  set_property(Self, String, Value) -> Unit = _
+  fn set_property(Self, String, Value) -> Unit = _
   /// Reverts the effect of a previous call to
   /// g_object_freeze_notify(). The freeze count is decreased on @object
   /// and when it reaches zero, queued "notify" signals are emitted.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.thaw_notify.html>
-  thaw_notify(Self) -> Unit = _
+  fn thaw_notify(Self) -> Unit = _
   /// Decreases the reference count of @object. When its reference count
   /// drops to 0, the object is finalized (i.e. its memory is freed).
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.unref.html>
-  unref(Self) -> Unit = _
+  fn unref(Self) -> Unit = _
   /// This function essentially limits the life time of the @closure to
   /// the life time of the object. That is, when the object is finalized,
   /// the @closure is invalidated by calling g_closure_invalidate() on
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.Object.watch_closure.html>
-  watch_closure(Self, Closure) -> Unit = _
+  fn watch_closure(Self, Closure) -> Unit = _
   /// The notify signal is emitted on an object when one of its properties has
   /// its value set through g_object_set_property(), g_object_set(), et al.
   ///
   /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-  connect_notify(Self, (Object, ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_notify(
+    Self,
+    (Object, ParamSpec) -> Unit,
+    detail? : String,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_object_bind_property_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : String, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_bind_property"
+extern "C" fn c_g_object_bind_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : String,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_bind_property"
 
 ///|
-impl IsObject with bind_property(self, source_property : String, target : &IsObject, target_property : String, flags? : BindingFlags) {
+impl IsObject with fn bind_property(
+  self,
+  source_property : String,
+  target : &IsObject,
+  target_property : String,
+  flags? : BindingFlags,
+) {
   let self_h = self.as_gobject_object().0
   let arg_0 = source_property
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(target)
   let arg_2 = target_property
-  let raw = c_g_object_bind_property_method_(self_h, arg_0, arg_1, arg_2, match flags { Some(f) => f.raw; None => 0U })
+  let raw = c_g_object_bind_property_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -6526,17 +7316,41 @@ impl IsObject with bind_property(self, source_property : String, target : &IsObj
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_4, p_5)
-extern "C" fn c_g_object_bind_property_with_closures_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : String, p_3 : UInt, p_4 : @LinuxRuntime.BoxedHandle, p_5 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_bind_property_with_closures"
+extern "C" fn c_g_object_bind_property_with_closures_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : String,
+  p_3 : UInt32,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_bind_property_with_closures"
 
 ///|
-impl IsObject with bind_property_with_closures(self, source_property : String, target : &IsObject, target_property : String, flags : BindingFlags, transform_to : Closure, transform_from : Closure) {
+impl IsObject with fn bind_property_with_closures(
+  self,
+  source_property : String,
+  target : &IsObject,
+  target_property : String,
+  flags : BindingFlags,
+  transform_to : Closure,
+  transform_from : Closure,
+) {
   let self_h = self.as_gobject_object().0
   let arg_0 = source_property
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(target)
   let arg_2 = target_property
   let arg_4 = transform_to.as_boxed()
   let arg_5 = transform_from.as_boxed()
-  let raw = c_g_object_bind_property_with_closures_method_(self_h, arg_0, arg_1, arg_2, flags.raw, arg_4, arg_5)
+  let raw = c_g_object_bind_property_with_closures_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    flags.raw,
+    arg_4,
+    arg_5,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -6551,10 +7365,12 @@ impl IsObject with bind_property_with_closures(self, source_property : String, t
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_object_force_floating_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_object_force_floating"
+extern "C" fn c_g_object_force_floating_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_object_force_floating"
 
 ///|
-impl IsObject with force_floating(self) {
+impl IsObject with fn force_floating(self) {
   let self_h = self.as_gobject_object().0
   c_g_object_force_floating_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6562,10 +7378,12 @@ impl IsObject with force_floating(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_object_freeze_notify_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_object_freeze_notify"
+extern "C" fn c_g_object_freeze_notify_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_object_freeze_notify"
 
 ///|
-impl IsObject with freeze_notify(self) {
+impl IsObject with fn freeze_notify(self) {
   let self_h = self.as_gobject_object().0
   c_g_object_freeze_notify_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6573,10 +7391,14 @@ impl IsObject with freeze_notify(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_object_get_property_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_object_get_property"
+extern "C" fn c_g_object_get_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_object_get_property"
 
 ///|
-impl IsObject with get_property(self, property_name : String, value : Value) {
+impl IsObject with fn get_property(self, property_name : String, value : Value) {
   let self_h = self.as_gobject_object().0
   let arg_0 = property_name
   let arg_1 = value.as_boxed()
@@ -6588,10 +7410,12 @@ impl IsObject with get_property(self, property_name : String, value : Value) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_object_is_floating_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gobject_g_object_is_floating"
+extern "C" fn c_g_object_is_floating_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gobject_g_object_is_floating"
 
 ///|
-impl IsObject with gir_is_floating(self) {
+impl IsObject with fn gir_is_floating(self) {
   let self_h = self.as_gobject_object().0
   let raw = c_g_object_is_floating_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6600,10 +7424,13 @@ impl IsObject with gir_is_floating(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_object_notify_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_gobject_g_object_notify"
+extern "C" fn c_g_object_notify_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_gobject_g_object_notify"
 
 ///|
-impl IsObject with notify(self, property_name : String) {
+impl IsObject with fn notify(self, property_name : String) {
   let self_h = self.as_gobject_object().0
   let arg_0 = property_name
   c_g_object_notify_method_(self_h, arg_0)
@@ -6613,10 +7440,13 @@ impl IsObject with notify(self, property_name : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_object_notify_by_pspec_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_object_notify_by_pspec"
+extern "C" fn c_g_object_notify_by_pspec_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_object_notify_by_pspec"
 
 ///|
-impl IsObject with notify_by_pspec(self, pspec : ParamSpec) {
+impl IsObject with fn notify_by_pspec(self, pspec : ParamSpec) {
   let self_h = self.as_gobject_object().0
   let arg_0 = pspec.as_boxed()
   c_g_object_notify_by_pspec_method_(self_h, arg_0)
@@ -6626,10 +7456,12 @@ impl IsObject with notify_by_pspec(self, pspec : ParamSpec) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_object_ref_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_ref"
+extern "C" fn c_g_object_ref_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_ref"
 
 ///|
-impl IsObject with ref_(self) {
+impl IsObject with fn ref_(self) {
   let self_h = self.as_gobject_object().0
   let raw = c_g_object_ref_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6641,10 +7473,12 @@ impl IsObject with ref_(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_object_ref_sink_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_ref_sink"
+extern "C" fn c_g_object_ref_sink_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_ref_sink"
 
 ///|
-impl IsObject with ref_sink(self) {
+impl IsObject with fn ref_sink(self) {
   let self_h = self.as_gobject_object().0
   let raw = c_g_object_ref_sink_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6656,10 +7490,12 @@ impl IsObject with ref_sink(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_object_run_dispose_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_object_run_dispose"
+extern "C" fn c_g_object_run_dispose_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_object_run_dispose"
 
 ///|
-impl IsObject with run_dispose(self) {
+impl IsObject with fn run_dispose(self) {
   let self_h = self.as_gobject_object().0
   c_g_object_run_dispose_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6667,10 +7503,14 @@ impl IsObject with run_dispose(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_object_set_property_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_object_set_property"
+extern "C" fn c_g_object_set_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_object_set_property"
 
 ///|
-impl IsObject with set_property(self, property_name : String, value : Value) {
+impl IsObject with fn set_property(self, property_name : String, value : Value) {
   let self_h = self.as_gobject_object().0
   let arg_0 = property_name
   let arg_1 = value.as_boxed()
@@ -6682,10 +7522,12 @@ impl IsObject with set_property(self, property_name : String, value : Value) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_object_thaw_notify_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_object_thaw_notify"
+extern "C" fn c_g_object_thaw_notify_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_object_thaw_notify"
 
 ///|
-impl IsObject with thaw_notify(self) {
+impl IsObject with fn thaw_notify(self) {
   let self_h = self.as_gobject_object().0
   c_g_object_thaw_notify_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6693,10 +7535,12 @@ impl IsObject with thaw_notify(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_object_unref_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_object_unref"
+extern "C" fn c_g_object_unref_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_object_unref"
 
 ///|
-impl IsObject with unref(self) {
+impl IsObject with fn unref(self) {
   let self_h = self.as_gobject_object().0
   c_g_object_unref_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6704,10 +7548,13 @@ impl IsObject with unref(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_object_watch_closure_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_object_watch_closure"
+extern "C" fn c_g_object_watch_closure_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_object_watch_closure"
 
 ///|
-impl IsObject with watch_closure(self, closure : Closure) {
+impl IsObject with fn watch_closure(self, closure : Closure) {
   let self_h = self.as_gobject_object().0
   let arg_0 = closure.as_boxed()
   c_g_object_watch_closure_method_(self_h, arg_0)
@@ -6720,13 +7567,19 @@ impl IsObject with watch_closure(self, closure : Closure) {
 extern "C" fn c_connect_sig_void_box_gobject_param_spec(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_gobject_connect_void_box_gobject_param_spec"
 
 ///|
-impl IsObject with connect_notify(self, f, detail?, after?) {
+impl IsObject with fn connect_notify(self, f, detail?, after?) {
   let sig = match detail {
     Some(d) => if d.is_empty() { "notify" } else { "notify::\{d}" }
     None => "notify"
@@ -6736,14 +7589,30 @@ impl IsObject with connect_notify(self, f, detail?, after?) {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_box_gobject_param_spec(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) }, fn(w_self, w_0) { f(Object::from_gobject(w_self), ParamSpec::from_boxed(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_box_gobject_param_spec(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(Object::from_gobject(w_self), ParamSpec::from_boxed(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_object_interface_find_property_function_Object(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_interface_find_property"
+extern "C" fn c_g_object_interface_find_property_function_Object(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_object_interface_find_property"
 
 ///|
 /// Find the #GParamSpec with the given name for an
@@ -6751,7 +7620,10 @@ extern "C" fn c_g_object_interface_find_property_function_Object(p_0 : @LinuxRun
 /// will be the default vtable from g_type_default_interface_ref(), or,
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.Object.interface_find_property.html>
-pub fn Object::interface_find_property(g_iface : TypeInterface, property_name : String) -> ParamSpec {
+pub fn Object::interface_find_property(
+  g_iface : TypeInterface,
+  property_name : String,
+) -> ParamSpec {
   let arg_0 = g_iface.as_boxed()
   let arg_1 = property_name
   let raw = c_g_object_interface_find_property_function_Object(arg_0, arg_1)
@@ -6765,7 +7637,10 @@ pub fn Object::interface_find_property(g_iface : TypeInterface, property_name : 
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_object_interface_install_property_function_Object(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_object_interface_install_property"
+extern "C" fn c_g_object_interface_install_property_function_Object(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_object_interface_install_property"
 
 ///|
 /// Add a property to an interface; this is only useful for interfaces
@@ -6773,7 +7648,10 @@ extern "C" fn c_g_object_interface_install_property_function_Object(p_0 : @Linux
 /// interface forces all objects classes with that interface to have a
 ///
 /// Docs: <https://docs.gtk.org/gobject/type_func.Object.interface_install_property.html>
-pub fn Object::interface_install_property(g_iface : TypeInterface, pspec : ParamSpec) -> Unit {
+pub fn Object::interface_install_property(
+  g_iface : TypeInterface,
+  pspec : ParamSpec,
+) -> Unit {
   let arg_0 = g_iface.as_boxed()
   let arg_1 = pspec.as_boxed()
   c_g_object_interface_install_property_function_Object(arg_0, arg_1)
@@ -6782,12 +7660,19 @@ pub fn Object::interface_install_property(g_iface : TypeInterface, pspec : Param
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Object with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Object with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Object with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Object with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -6797,12 +7682,12 @@ pub fn Object::tap(self : Object, f : (Object) -> Unit raise?) -> Object raise? 
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Object with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Object with fn from_gobject(h) {
   Object(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Object with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Object with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Object_get_type())
 }
 
@@ -6816,7 +7701,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Object::cast(obj : S) -> Object? {
 }
 
 ///|
-pub impl Eq for Object with equal(self, other) {
+pub impl Eq for Object with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6824,7 +7709,7 @@ pub impl Eq for Object with equal(self, other) {
 pub extend Object with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Object with hash_combine(self, hasher) {
+pub impl Hash for Object with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6832,7 +7717,7 @@ pub impl Hash for Object with hash_combine(self, hasher) {
 pub extend Object with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Object with output(self, logger) {
+pub impl Show for Object with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6840,7 +7725,7 @@ pub impl Show for Object with output(self, logger) {
 pub extend Object with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Object with to_repr(self) {
+pub impl @debug.Debug for Object with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6848,12 +7733,30 @@ pub impl @debug.Debug for Object with to_repr(self) {
 pub extend Object with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsObject for Object with as_gobject_object(self) {
+pub impl IsObject for Object with fn as_gobject_object(self) {
   self
 }
 
 ///|
-pub extend Object with IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure, connect_notify}
+pub extend Object with IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+  connect_notify,
+}
 
 ///|
 /// `GSignalGroup` manages a collection of signals on a `GObject`.
@@ -6867,57 +7770,59 @@ extern "C" fn c_SignalGroup_get_type() -> UInt64 = "mbt_gobject_g_signal_group_g
 ///|
 /// Methods of `SignalGroup`, available on it and every subtype; `as_gobject_signal_group` upcasts.
 pub(open) trait IsSignalGroup: IsObject {
-  as_gobject_signal_group(Self) -> SignalGroup
+  fn as_gobject_signal_group(Self) -> SignalGroup
   /// Blocks all signal handlers managed by @self so they will not
   /// be called during any signal emissions. Must be unblocked exactly
   /// the same number of times it has been blocked to become active again.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.SignalGroup.block.html>
-  block(Self) -> Unit = _
+  fn block(Self) -> Unit = _
   /// Connects @closure to the signal @detailed_signal on #GSignalGroup:target.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.SignalGroup.connect_closure.html>
-  connect_closure(Self, String, Closure, Bool) -> Unit = _
+  fn connect_closure(Self, String, Closure, Bool) -> Unit = _
   /// Connects @c_handler to the signal @detailed_signal
   /// on the target instance of @self.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.SignalGroup.connect_data.html>
-  connect_data(Self, String, ConnectFlags, () -> Unit) -> Unit = _
+  fn connect_data(Self, String, ConnectFlags, () -> Unit) -> Unit = _
   /// Gets the target instance used when connecting signals.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.SignalGroup.dup_target.html>
-  dup_target(Self) -> Object? = _
+  fn dup_target(Self) -> Object? = _
   /// Sets the target instance used when connecting signals. Any signal
   /// that has been registered with g_signal_group_connect_object() or
   /// similar functions will be connected to this object.
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.SignalGroup.set_target.html>
-  set_target(Self, &IsObject?) -> Unit = _
+  fn set_target(Self, &IsObject?) -> Unit = _
   /// Unblocks all signal handlers managed by @self so they will be
   /// called again during any signal emissions unless it is blocked
   /// again. Must be unblocked exactly the same number of times it
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.SignalGroup.unblock.html>
-  unblock(Self) -> Unit = _
+  fn unblock(Self) -> Unit = _
   /// This signal is emitted when #GSignalGroup:target is set to a new value
   /// other than %NULL. It is similar to #GObject::notify on `target` except it
   /// will not emit when #GSignalGroup:target is %NULL and also allows for
   ///
   /// Docs: <https://docs.gtk.org/gobject/signal.SignalGroup.bind.html>
-  connect_bind(Self, (SignalGroup, Object) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_bind(Self, (SignalGroup, Object) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// This signal is emitted when the target instance of @self is set to a
   /// new #GObject.
   ///
   /// Docs: <https://docs.gtk.org/gobject/signal.SignalGroup.unbind.html>
-  connect_unbind(Self, (SignalGroup) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_unbind(Self, (SignalGroup) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_signal_group_block_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_signal_group_block"
+extern "C" fn c_g_signal_group_block_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_signal_group_block"
 
 ///|
-impl IsSignalGroup with block(self) {
+impl IsSignalGroup with fn block(self) {
   let self_h = self.as_gobject_signal_group().0
   c_g_signal_group_block_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6925,10 +7830,20 @@ impl IsSignalGroup with block(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_signal_group_connect_closure_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Bool) -> Unit = "mbt_gobject_g_signal_group_connect_closure"
+extern "C" fn c_g_signal_group_connect_closure_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Bool,
+) -> Unit = "mbt_gobject_g_signal_group_connect_closure"
 
 ///|
-impl IsSignalGroup with connect_closure(self, detailed_signal : String, closure : Closure, after : Bool) {
+impl IsSignalGroup with fn connect_closure(
+  self,
+  detailed_signal : String,
+  closure : Closure,
+  after : Bool,
+) {
   let self_h = self.as_gobject_signal_group().0
   let arg_0 = detailed_signal
   let arg_1 = closure.as_boxed()
@@ -6940,24 +7855,45 @@ impl IsSignalGroup with connect_closure(self, detailed_signal : String, closure 
 
 ///|
 #borrow(self_h, p_0, cb_closure)
-extern "C" fn c_g_signal_group_connect_data_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : UInt, cb_has : Bool, cb_invoke : FuncRef[(() -> Unit) -> Unit], cb_closure : () -> Unit) -> Unit = "mbt_gobject_g_signal_group_connect_data"
+extern "C" fn c_g_signal_group_connect_data_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : UInt32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Unit) -> Unit],
+  cb_closure : () -> Unit,
+) -> Unit = "mbt_gobject_g_signal_group_connect_data"
 
 ///|
-impl IsSignalGroup with connect_data(self, detailed_signal : String, flags : ConnectFlags, c_handler) {
+impl IsSignalGroup with fn connect_data(
+  self,
+  detailed_signal : String,
+  flags : ConnectFlags,
+  c_handler,
+) {
   let self_h = self.as_gobject_signal_group().0
   let arg_0 = detailed_signal
-  let cb_wrapped : () -> Unit = fn() { (c_handler)() }
-  c_g_signal_group_connect_data_method_(self_h, arg_0, flags.raw, true, fn(g) { g() }, cb_wrapped)
+  let cb_wrapped : () -> Unit = fn() { c_handler() }
+  c_g_signal_group_connect_data_method_(
+    self_h,
+    arg_0,
+    flags.raw,
+    true,
+    fn(g) { g() },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_signal_group_dup_target_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_group_dup_target"
+extern "C" fn c_g_signal_group_dup_target_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_group_dup_target"
 
 ///|
-impl IsSignalGroup with dup_target(self) {
+impl IsSignalGroup with fn dup_target(self) {
   let self_h = self.as_gobject_signal_group().0
   let raw = c_g_signal_group_dup_target_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6966,12 +7902,17 @@ impl IsSignalGroup with dup_target(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_signal_group_set_target_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_signal_group_set_target"
+extern "C" fn c_g_signal_group_set_target_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_signal_group_set_target"
 
 ///|
-impl IsSignalGroup with set_target(self, target : &IsObject?) {
+impl IsSignalGroup with fn set_target(self, target : &IsObject?) {
   let self_h = self.as_gobject_signal_group().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(target.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    target.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_g_signal_group_set_target_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -6979,10 +7920,12 @@ impl IsSignalGroup with set_target(self, target : &IsObject?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_signal_group_unblock_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_signal_group_unblock"
+extern "C" fn c_g_signal_group_unblock_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_signal_group_unblock"
 
 ///|
-impl IsSignalGroup with unblock(self) {
+impl IsSignalGroup with fn unblock(self) {
   let self_h = self.as_gobject_signal_group().0
   c_g_signal_group_unblock_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6993,20 +7936,39 @@ impl IsSignalGroup with unblock(self) {
 extern "C" fn c_connect_sig_void_obj(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void_obj"
 
 ///|
-impl IsSignalGroup with connect_bind(self, f, after?) {
+impl IsSignalGroup with fn connect_bind(self, f, after?) {
   let sig = "bind"
   let h = self.as_gobject_signal_group().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_obj(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap()) }, fn(w_self, w_0) { f(SignalGroup::from_gobject(w_self), Object::from_gobject(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_obj(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(SignalGroup::from_gobject(w_self), Object::from_gobject(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -7016,26 +7978,36 @@ impl IsSignalGroup with connect_bind(self, f, after?) {
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsSignalGroup with connect_unbind(self, f, after?) {
+impl IsSignalGroup with fn connect_unbind(self, f, after?) {
   let sig = "unbind"
   let h = self.as_gobject_signal_group().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(SignalGroup::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(SignalGroup::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-extern "C" fn c_g_signal_group_new_constructor_SignalGroup(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_group_new"
+extern "C" fn c_g_signal_group_new_constructor_SignalGroup(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_group_new"
 
 ///|
 /// Creates a new #GSignalGroup for target instances of @target_type.
@@ -7050,32 +8022,45 @@ pub fn SignalGroup::new(target_type : @LinuxRuntime.GType) -> SignalGroup {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for SignalGroup with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for SignalGroup with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend SignalGroup with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend SignalGroup with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn SignalGroup::tap(self : SignalGroup, f : (SignalGroup) -> Unit raise?) -> SignalGroup raise? {
+pub fn SignalGroup::tap(
+  self : SignalGroup,
+  f : (SignalGroup) -> Unit raise?,
+) -> SignalGroup raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for SignalGroup with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for SignalGroup with fn from_gobject(h) {
   SignalGroup(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for SignalGroup with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for SignalGroup with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_SignalGroup_get_type())
 }
 
 ///|
-pub extend SignalGroup with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend SignalGroup with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `SignalGroup` or a subtype (implements it, for interfaces).
@@ -7084,7 +8069,7 @@ pub fn[S : @LinuxRuntime.IsGObject] SignalGroup::cast(obj : S) -> SignalGroup? {
 }
 
 ///|
-pub impl Eq for SignalGroup with equal(self, other) {
+pub impl Eq for SignalGroup with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7092,7 +8077,7 @@ pub impl Eq for SignalGroup with equal(self, other) {
 pub extend SignalGroup with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SignalGroup with hash_combine(self, hasher) {
+pub impl Hash for SignalGroup with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7100,7 +8085,7 @@ pub impl Hash for SignalGroup with hash_combine(self, hasher) {
 pub extend SignalGroup with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SignalGroup with output(self, logger) {
+pub impl Show for SignalGroup with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7108,7 +8093,7 @@ pub impl Show for SignalGroup with output(self, logger) {
 pub extend SignalGroup with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SignalGroup with to_repr(self) {
+pub impl @debug.Debug for SignalGroup with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7116,15 +8101,25 @@ pub impl @debug.Debug for SignalGroup with to_repr(self) {
 pub extend SignalGroup with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsSignalGroup for SignalGroup with as_gobject_signal_group(self) {
+pub impl IsSignalGroup for SignalGroup with fn as_gobject_signal_group(self) {
   self
 }
 
 ///|
-pub extend SignalGroup with IsSignalGroup::{as_gobject_signal_group, block, connect_closure, connect_data, dup_target, set_target, unblock, connect_bind, connect_unbind}
+pub extend SignalGroup with IsSignalGroup::{
+  as_gobject_signal_group,
+  block,
+  connect_closure,
+  connect_data,
+  dup_target,
+  set_target,
+  unblock,
+  connect_bind,
+  connect_unbind,
+}
 
 ///|
-pub impl IsObject for SignalGroup with as_gobject_object(self) {
+pub impl IsObject for SignalGroup with fn as_gobject_object(self) {
   Object::from_gobject(self.0)
 }
 
@@ -7133,12 +8128,41 @@ pub impl IsObject for SignalGroup with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn SignalGroup::connect_notify(self : SignalGroup, f : (SignalGroup, ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  IsObject::connect_notify(self, fn(s, a_0) { f(SignalGroup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn SignalGroup::connect_notify(
+  self : SignalGroup,
+  f : (SignalGroup, ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(SignalGroup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend SignalGroup with IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend SignalGroup with IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// `GTypeModule` provides a simple implementation of the `GTypePlugin`
@@ -7153,30 +8177,33 @@ extern "C" fn c_TypeModule_get_type() -> UInt64 = "mbt_gobject_g_type_module_get
 ///|
 /// Methods of `TypeModule`, available on it and every subtype; `as_gobject_type_module` upcasts.
 pub(open) trait IsTypeModule: IsObject {
-  as_gobject_type_module(Self) -> TypeModule
+  fn as_gobject_type_module(Self) -> TypeModule
   /// Sets the name for a #GTypeModule
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.TypeModule.set_name.html>
-  set_name(Self, String) -> Unit = _
+  fn set_name(Self, String) -> Unit = _
   /// Decreases the use count of a #GTypeModule by one. If the
   /// result is zero, the module will be unloaded. (However, the
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.TypeModule.unuse.html>
-  unuse(Self) -> Unit = _
+  fn unuse(Self) -> Unit = _
   /// Increases the use count of a #GTypeModule by one. If the
   /// use count was zero before, the plugin will be loaded.
   /// If loading the plugin fails, the use count is reset to
   ///
   /// Docs: <https://docs.gtk.org/gobject/method.TypeModule.use.html>
-  use_(Self) -> Bool = _
+  fn use_(Self) -> Bool = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_type_module_set_name_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_gobject_g_type_module_set_name"
+extern "C" fn c_g_type_module_set_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_gobject_g_type_module_set_name"
 
 ///|
-impl IsTypeModule with set_name(self, name : String) {
+impl IsTypeModule with fn set_name(self, name : String) {
   let self_h = self.as_gobject_type_module().0
   let arg_0 = name
   c_g_type_module_set_name_method_(self_h, arg_0)
@@ -7186,10 +8213,12 @@ impl IsTypeModule with set_name(self, name : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_type_module_unuse_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_type_module_unuse"
+extern "C" fn c_g_type_module_unuse_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_type_module_unuse"
 
 ///|
-impl IsTypeModule with unuse(self) {
+impl IsTypeModule with fn unuse(self) {
   let self_h = self.as_gobject_type_module().0
   c_g_type_module_unuse_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7197,10 +8226,12 @@ impl IsTypeModule with unuse(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_type_module_use_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gobject_g_type_module_use"
+extern "C" fn c_g_type_module_use_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gobject_g_type_module_use"
 
 ///|
-impl IsTypeModule with use_(self) {
+impl IsTypeModule with fn use_(self) {
   let self_h = self.as_gobject_type_module().0
   let raw = c_g_type_module_use_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7208,32 +8239,45 @@ impl IsTypeModule with use_(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for TypeModule with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for TypeModule with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend TypeModule with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend TypeModule with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn TypeModule::tap(self : TypeModule, f : (TypeModule) -> Unit raise?) -> TypeModule raise? {
+pub fn TypeModule::tap(
+  self : TypeModule,
+  f : (TypeModule) -> Unit raise?,
+) -> TypeModule raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for TypeModule with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for TypeModule with fn from_gobject(h) {
   TypeModule(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for TypeModule with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for TypeModule with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TypeModule_get_type())
 }
 
 ///|
-pub extend TypeModule with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend TypeModule with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `TypeModule` or a subtype (implements it, for interfaces).
@@ -7242,7 +8286,7 @@ pub fn[S : @LinuxRuntime.IsGObject] TypeModule::cast(obj : S) -> TypeModule? {
 }
 
 ///|
-pub impl Eq for TypeModule with equal(self, other) {
+pub impl Eq for TypeModule with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7250,7 +8294,7 @@ pub impl Eq for TypeModule with equal(self, other) {
 pub extend TypeModule with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypeModule with hash_combine(self, hasher) {
+pub impl Hash for TypeModule with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7258,7 +8302,7 @@ pub impl Hash for TypeModule with hash_combine(self, hasher) {
 pub extend TypeModule with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypeModule with output(self, logger) {
+pub impl Show for TypeModule with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7266,7 +8310,7 @@ pub impl Show for TypeModule with output(self, logger) {
 pub extend TypeModule with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypeModule with to_repr(self) {
+pub impl @debug.Debug for TypeModule with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7274,15 +8318,20 @@ pub impl @debug.Debug for TypeModule with to_repr(self) {
 pub extend TypeModule with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsTypeModule for TypeModule with as_gobject_type_module(self) {
+pub impl IsTypeModule for TypeModule with fn as_gobject_type_module(self) {
   self
 }
 
 ///|
-pub extend TypeModule with IsTypeModule::{as_gobject_type_module, set_name, unuse, use_}
+pub extend TypeModule with IsTypeModule::{
+  as_gobject_type_module,
+  set_name,
+  unuse,
+  use_,
+}
 
 ///|
-pub impl IsObject for TypeModule with as_gobject_object(self) {
+pub impl IsObject for TypeModule with fn as_gobject_object(self) {
   Object::from_gobject(self.0)
 }
 
@@ -7291,15 +8340,44 @@ pub impl IsObject for TypeModule with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn TypeModule::connect_notify(self : TypeModule, f : (TypeModule, ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  IsObject::connect_notify(self, fn(s, a_0) { f(TypeModule::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn TypeModule::connect_notify(
+  self : TypeModule,
+  f : (TypeModule, ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(TypeModule::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend TypeModule with IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend TypeModule with IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl IsTypePlugin for TypeModule with as_gobject_type_plugin(self) {
+pub impl IsTypePlugin for TypeModule with fn as_gobject_type_plugin(self) {
   TypePlugin::from_gobject(self.0)
 }
 
@@ -7308,13 +8386,16 @@ pub extend TypeModule with IsTypePlugin::{as_gobject_type_plugin}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_enum_get_value_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_enum_get_value"
+extern "C" fn c_g_enum_get_value_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_enum_get_value"
 
 ///|
 /// Returns the #GEnumValue for a value.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.enum_get_value.html>
-pub fn enum_get_value(enum_class : EnumClass, value : Int) -> EnumValue? {
+pub fn enum_get_value(enum_class : EnumClass, value : Int32) -> EnumValue? {
   let arg_0 = enum_class.as_boxed()
   let raw = c_g_enum_get_value_function_(arg_0, value)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -7323,13 +8404,19 @@ pub fn enum_get_value(enum_class : EnumClass, value : Int) -> EnumValue? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_enum_get_value_by_name_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_enum_get_value_by_name"
+extern "C" fn c_g_enum_get_value_by_name_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_enum_get_value_by_name"
 
 ///|
 /// Looks up a #GEnumValue by name.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.enum_get_value_by_name.html>
-pub fn enum_get_value_by_name(enum_class : EnumClass, name : String) -> EnumValue? {
+pub fn enum_get_value_by_name(
+  enum_class : EnumClass,
+  name : String,
+) -> EnumValue? {
   let arg_0 = enum_class.as_boxed()
   let arg_1 = name
   let raw = c_g_enum_get_value_by_name_function_(arg_0, arg_1)
@@ -7340,13 +8427,19 @@ pub fn enum_get_value_by_name(enum_class : EnumClass, name : String) -> EnumValu
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_enum_get_value_by_nick_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_enum_get_value_by_nick"
+extern "C" fn c_g_enum_get_value_by_nick_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_enum_get_value_by_nick"
 
 ///|
 /// Looks up a #GEnumValue by nickname.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.enum_get_value_by_nick.html>
-pub fn enum_get_value_by_nick(enum_class : EnumClass, nick : String) -> EnumValue? {
+pub fn enum_get_value_by_nick(
+  enum_class : EnumClass,
+  nick : String,
+) -> EnumValue? {
   let arg_0 = enum_class.as_boxed()
   let arg_1 = nick
   let raw = c_g_enum_get_value_by_nick_function_(arg_0, arg_1)
@@ -7356,26 +8449,35 @@ pub fn enum_get_value_by_nick(enum_class : EnumClass, nick : String) -> EnumValu
 }
 
 ///|
-extern "C" fn c_g_enum_to_string_function_(p_0 : UInt64, p_1 : Int) -> String = "mbt_gobject_g_enum_to_string"
+extern "C" fn c_g_enum_to_string_function_(p_0 : UInt64, p_1 : Int32) -> String = "mbt_gobject_g_enum_to_string"
 
 ///|
 /// Pretty-prints @value in the form of the enum’s name.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.enum_to_string.html>
-pub fn enum_to_string(g_enum_type : @LinuxRuntime.GType, value : Int) -> String {
+pub fn enum_to_string(
+  g_enum_type : @LinuxRuntime.GType,
+  value : Int32,
+) -> String {
   let raw = c_g_enum_to_string_function_(g_enum_type.raw(), value)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_flags_get_first_value_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_flags_get_first_value"
+extern "C" fn c_g_flags_get_first_value_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_flags_get_first_value"
 
 ///|
 /// Returns the first #GFlagsValue which is set in @value.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.flags_get_first_value.html>
-pub fn flags_get_first_value(flags_class : FlagsClass, value : UInt) -> FlagsValue? {
+pub fn flags_get_first_value(
+  flags_class : FlagsClass,
+  value : UInt32,
+) -> FlagsValue? {
   let arg_0 = flags_class.as_boxed()
   let raw = c_g_flags_get_first_value_function_(arg_0, value)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -7384,13 +8486,19 @@ pub fn flags_get_first_value(flags_class : FlagsClass, value : UInt) -> FlagsVal
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_flags_get_value_by_name_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_flags_get_value_by_name"
+extern "C" fn c_g_flags_get_value_by_name_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_flags_get_value_by_name"
 
 ///|
 /// Looks up a #GFlagsValue by name.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.flags_get_value_by_name.html>
-pub fn flags_get_value_by_name(flags_class : FlagsClass, name : String) -> FlagsValue? {
+pub fn flags_get_value_by_name(
+  flags_class : FlagsClass,
+  name : String,
+) -> FlagsValue? {
   let arg_0 = flags_class.as_boxed()
   let arg_1 = name
   let raw = c_g_flags_get_value_by_name_function_(arg_0, arg_1)
@@ -7401,13 +8509,19 @@ pub fn flags_get_value_by_name(flags_class : FlagsClass, name : String) -> Flags
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_flags_get_value_by_nick_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_flags_get_value_by_nick"
+extern "C" fn c_g_flags_get_value_by_nick_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_flags_get_value_by_nick"
 
 ///|
 /// Looks up a #GFlagsValue by nickname.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.flags_get_value_by_nick.html>
-pub fn flags_get_value_by_nick(flags_class : FlagsClass, nick : String) -> FlagsValue? {
+pub fn flags_get_value_by_nick(
+  flags_class : FlagsClass,
+  nick : String,
+) -> FlagsValue? {
   let arg_0 = flags_class.as_boxed()
   let arg_1 = nick
   let raw = c_g_flags_get_value_by_nick_function_(arg_0, arg_1)
@@ -7417,14 +8531,20 @@ pub fn flags_get_value_by_nick(flags_class : FlagsClass, nick : String) -> Flags
 }
 
 ///|
-extern "C" fn c_g_flags_to_string_function_(p_0 : UInt64, p_1 : UInt) -> String = "mbt_gobject_g_flags_to_string"
+extern "C" fn c_g_flags_to_string_function_(
+  p_0 : UInt64,
+  p_1 : UInt32,
+) -> String = "mbt_gobject_g_flags_to_string"
 
 ///|
 /// Pretty-prints @value in the form of the flag names separated by ` | ` and
 /// sorted. Any extra bits will be shown at the end as a hexadecimal number.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.flags_to_string.html>
-pub fn flags_to_string(flags_type : @LinuxRuntime.GType, value : UInt) -> String {
+pub fn flags_to_string(
+  flags_type : @LinuxRuntime.GType,
+  value : UInt32,
+) -> String {
   let raw = c_g_flags_to_string_function_(flags_type.raw(), value)
   raw
 }
@@ -7441,7 +8561,13 @@ pub fn gtype_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_boolean_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : Bool, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_boolean"
+extern "C" fn c_g_param_spec_boolean_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Bool,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_boolean"
 
 ///|
 /// Creates a new #GParamSpecBoolean instance specifying a %G_TYPE_BOOLEAN
@@ -7449,11 +8575,23 @@ extern "C" fn c_g_param_spec_boolean_function_(p_0 : String, p_1 : String, p_2 :
 /// g_param_spec_enum(), both to improve code clarity by using explicitly named
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_boolean.html>
-pub fn param_spec_boolean(name : String, nick : String?, blurb : String?, default_value : Bool, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_boolean(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  default_value : Bool,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_boolean_function_(arg_0, arg_1, arg_2, default_value, flags.raw)
+  let raw = c_g_param_spec_boolean_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7465,18 +8603,36 @@ pub fn param_spec_boolean(name : String, nick : String?, blurb : String?, defaul
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_boxed_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_boxed"
+extern "C" fn c_g_param_spec_boxed_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_boxed"
 
 ///|
 /// Creates a new #GParamSpecBoxed instance specifying a %G_TYPE_BOXED
 /// derived property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_boxed.html>
-pub fn param_spec_boxed(name : String, nick : String?, blurb : String?, boxed_type : @LinuxRuntime.GType, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_boxed(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  boxed_type : @LinuxRuntime.GType,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_boxed_function_(arg_0, arg_1, arg_2, boxed_type.raw(), flags.raw)
+  let raw = c_g_param_spec_boxed_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    boxed_type.raw(),
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7488,17 +8644,41 @@ pub fn param_spec_boxed(name : String, nick : String?, blurb : String?, boxed_ty
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_char_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : Int, p_4 : Int, p_5 : Int, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_char"
+extern "C" fn c_g_param_spec_char_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Int32,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_char"
 
 ///|
 /// Creates a new #GParamSpecChar instance specifying a %G_TYPE_CHAR property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_char.html>
-pub fn param_spec_char(name : String, nick : String?, blurb : String?, minimum : Int, maximum : Int, default_value : Int, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_char(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : Int32,
+  maximum : Int32,
+  default_value : Int32,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_char_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_char_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7510,18 +8690,42 @@ pub fn param_spec_char(name : String, nick : String?, blurb : String?, minimum :
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_double_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : Double, p_4 : Double, p_5 : Double, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_double"
+extern "C" fn c_g_param_spec_double_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Double,
+  p_4 : Double,
+  p_5 : Double,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_double"
 
 ///|
 /// Creates a new #GParamSpecDouble instance specifying a %G_TYPE_DOUBLE
 /// property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_double.html>
-pub fn param_spec_double(name : String, nick : String?, blurb : String?, minimum : Double, maximum : Double, default_value : Double, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_double(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : Double,
+  maximum : Double,
+  default_value : Double,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_double_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_double_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7533,18 +8737,39 @@ pub fn param_spec_double(name : String, nick : String?, blurb : String?, minimum
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_enum_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64, p_4 : Int, p_5 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_enum"
+extern "C" fn c_g_param_spec_enum_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+  p_4 : Int32,
+  p_5 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_enum"
 
 ///|
 /// Creates a new #GParamSpecEnum instance specifying a %G_TYPE_ENUM
 /// property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_enum.html>
-pub fn param_spec_enum(name : String, nick : String?, blurb : String?, enum_type : @LinuxRuntime.GType, default_value : Int, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_enum(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  enum_type : @LinuxRuntime.GType,
+  default_value : Int32,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_enum_function_(arg_0, arg_1, arg_2, enum_type.raw(), default_value, flags.raw)
+  let raw = c_g_param_spec_enum_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    enum_type.raw(),
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7556,18 +8781,39 @@ pub fn param_spec_enum(name : String, nick : String?, blurb : String?, enum_type
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_flags_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64, p_4 : UInt, p_5 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_flags"
+extern "C" fn c_g_param_spec_flags_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+  p_4 : UInt32,
+  p_5 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_flags"
 
 ///|
 /// Creates a new #GParamSpecFlags instance specifying a %G_TYPE_FLAGS
 /// property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_flags.html>
-pub fn param_spec_flags(name : String, nick : String?, blurb : String?, flags_type : @LinuxRuntime.GType, default_value : UInt, flags : ParamFlags) -> ParamSpec {
+pub fn param_spec_flags(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  flags_type : @LinuxRuntime.GType,
+  default_value : UInt32,
+  flags : ParamFlags,
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_flags_function_(arg_0, arg_1, arg_2, flags_type.raw(), default_value, flags.raw)
+  let raw = c_g_param_spec_flags_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    flags_type.raw(),
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7579,17 +8825,41 @@ pub fn param_spec_flags(name : String, nick : String?, blurb : String?, flags_ty
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_float_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : Float, p_4 : Float, p_5 : Float, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_float"
+extern "C" fn c_g_param_spec_float_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_float"
 
 ///|
 /// Creates a new #GParamSpecFloat instance specifying a %G_TYPE_FLOAT property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_float.html>
-pub fn param_spec_float(name : String, nick : String?, blurb : String?, minimum : Float, maximum : Float, default_value : Float, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_float(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : Float,
+  maximum : Float,
+  default_value : Float,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_float_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_float_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7601,18 +8871,36 @@ pub fn param_spec_float(name : String, nick : String?, blurb : String?, minimum 
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_gtype_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_gtype"
+extern "C" fn c_g_param_spec_gtype_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_gtype"
 
 ///|
 /// Creates a new #GParamSpecGType instance specifying a
 /// %G_TYPE_GTYPE property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_gtype.html>
-pub fn param_spec_gtype(name : String, nick : String?, blurb : String?, is_a_type : @LinuxRuntime.GType, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_gtype(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  is_a_type : @LinuxRuntime.GType,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_gtype_function_(arg_0, arg_1, arg_2, is_a_type.raw(), flags.raw)
+  let raw = c_g_param_spec_gtype_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    is_a_type.raw(),
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7624,17 +8912,41 @@ pub fn param_spec_gtype(name : String, nick : String?, blurb : String?, is_a_typ
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_int_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : Int, p_4 : Int, p_5 : Int, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_int"
+extern "C" fn c_g_param_spec_int_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Int32,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_int"
 
 ///|
 /// Creates a new #GParamSpecInt instance specifying a %G_TYPE_INT property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_int.html>
-pub fn param_spec_int(name : String, nick : String?, blurb : String?, minimum : Int, maximum : Int, default_value : Int, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_int(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : Int32,
+  maximum : Int32,
+  default_value : Int32,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_int_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_int_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7646,17 +8958,41 @@ pub fn param_spec_int(name : String, nick : String?, blurb : String?, minimum : 
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_int64_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : Int64, p_4 : Int64, p_5 : Int64, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_int64"
+extern "C" fn c_g_param_spec_int64_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Int64,
+  p_4 : Int64,
+  p_5 : Int64,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_int64"
 
 ///|
 /// Creates a new #GParamSpecInt64 instance specifying a %G_TYPE_INT64 property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_int64.html>
-pub fn param_spec_int64(name : String, nick : String?, blurb : String?, minimum : Int64, maximum : Int64, default_value : Int64, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_int64(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : Int64,
+  maximum : Int64,
+  default_value : Int64,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_int64_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_int64_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7668,17 +9004,41 @@ pub fn param_spec_int64(name : String, nick : String?, blurb : String?, minimum 
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_long_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : Int64, p_4 : Int64, p_5 : Int64, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_long"
+extern "C" fn c_g_param_spec_long_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Int64,
+  p_4 : Int64,
+  p_5 : Int64,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_long"
 
 ///|
 /// Creates a new #GParamSpecLong instance specifying a %G_TYPE_LONG property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_long.html>
-pub fn param_spec_long(name : String, nick : String?, blurb : String?, minimum : Int64, maximum : Int64, default_value : Int64, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_long(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : Int64,
+  maximum : Int64,
+  default_value : Int64,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_long_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_long_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7690,18 +9050,36 @@ pub fn param_spec_long(name : String, nick : String?, blurb : String?, minimum :
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_object_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_object"
+extern "C" fn c_g_param_spec_object_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_object"
 
 ///|
 /// Creates a new #GParamSpecBoxed instance specifying a %G_TYPE_OBJECT
 /// derived property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_object.html>
-pub fn param_spec_object(name : String, nick : String?, blurb : String?, object_type : @LinuxRuntime.GType, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_object(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  object_type : @LinuxRuntime.GType,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_object_function_(arg_0, arg_1, arg_2, object_type.raw(), flags.raw)
+  let raw = c_g_param_spec_object_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    object_type.raw(),
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7713,18 +9091,36 @@ pub fn param_spec_object(name : String, nick : String?, blurb : String?, object_
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_param_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_param"
+extern "C" fn c_g_param_spec_param_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_param"
 
 ///|
 /// Creates a new #GParamSpecParam instance specifying a %G_TYPE_PARAM
 /// property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_param.html>
-pub fn param_spec_param(name : String, nick : String?, blurb : String?, param_type : @LinuxRuntime.GType, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_param(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  param_type : @LinuxRuntime.GType,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_param_function_(arg_0, arg_1, arg_2, param_type.raw(), flags.raw)
+  let raw = c_g_param_spec_param_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    param_type.raw(),
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7736,7 +9132,12 @@ pub fn param_spec_param(name : String, nick : String?, blurb : String?, param_ty
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_pointer_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_pointer"
+extern "C" fn c_g_param_spec_pointer_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_pointer"
 
 ///|
 /// Creates a new #GParamSpecPointer instance specifying a pointer property.
@@ -7744,7 +9145,12 @@ extern "C" fn c_g_param_spec_pointer_function_(p_0 : String, p_1 : String, p_2 :
 /// g_param_spec_boxed() to expose memory management information.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_pointer.html>
-pub fn param_spec_pointer(name : String, nick? : String, blurb? : String, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_pointer(
+  name : String,
+  nick? : String,
+  blurb? : String,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
@@ -7760,18 +9166,36 @@ pub fn param_spec_pointer(name : String, nick? : String, blurb? : String, flags?
 
 ///|
 #borrow(p_0, p_1, p_2, p_3)
-extern "C" fn c_g_param_spec_string_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : String, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_string"
+extern "C" fn c_g_param_spec_string_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : String,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_string"
 
 ///|
 /// Creates a new #GParamSpecString instance.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_string.html>
-pub fn param_spec_string(name : String, nick? : String, blurb? : String, default_value? : String, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_string(
+  name : String,
+  nick? : String,
+  blurb? : String,
+  default_value? : String,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
   let arg_3 = @LinuxRuntime.string_or_null(default_value)
-  let raw = c_g_param_spec_string_function_(arg_0, arg_1, arg_2, arg_3, flags.raw)
+  let raw = c_g_param_spec_string_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    arg_3,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7784,17 +9208,41 @@ pub fn param_spec_string(name : String, nick? : String, blurb? : String, default
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_uchar_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : Byte, p_4 : Byte, p_5 : Byte, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_uchar"
+extern "C" fn c_g_param_spec_uchar_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Byte,
+  p_4 : Byte,
+  p_5 : Byte,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_uchar"
 
 ///|
 /// Creates a new #GParamSpecUChar instance specifying a %G_TYPE_UCHAR property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_uchar.html>
-pub fn param_spec_uchar(name : String, nick : String?, blurb : String?, minimum : Byte, maximum : Byte, default_value : Byte, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_uchar(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : Byte,
+  maximum : Byte,
+  default_value : Byte,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_uchar_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_uchar_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7806,17 +9254,41 @@ pub fn param_spec_uchar(name : String, nick : String?, blurb : String?, minimum 
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_uint_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt, p_4 : UInt, p_5 : UInt, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_uint"
+extern "C" fn c_g_param_spec_uint_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt32,
+  p_4 : UInt32,
+  p_5 : UInt32,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_uint"
 
 ///|
 /// Creates a new #GParamSpecUInt instance specifying a %G_TYPE_UINT property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_uint.html>
-pub fn param_spec_uint(name : String, nick : String?, blurb : String?, minimum : UInt, maximum : UInt, default_value : UInt, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_uint(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : UInt32,
+  maximum : UInt32,
+  default_value : UInt32,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_uint_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_uint_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7828,18 +9300,42 @@ pub fn param_spec_uint(name : String, nick : String?, blurb : String?, minimum :
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_uint64_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64, p_4 : UInt64, p_5 : UInt64, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_uint64"
+extern "C" fn c_g_param_spec_uint64_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+  p_4 : UInt64,
+  p_5 : UInt64,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_uint64"
 
 ///|
 /// Creates a new #GParamSpecUInt64 instance specifying a %G_TYPE_UINT64
 /// property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_uint64.html>
-pub fn param_spec_uint64(name : String, nick : String?, blurb : String?, minimum : UInt64, maximum : UInt64, default_value : UInt64, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_uint64(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : UInt64,
+  maximum : UInt64,
+  default_value : UInt64,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_uint64_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_uint64_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7851,18 +9347,42 @@ pub fn param_spec_uint64(name : String, nick : String?, blurb : String?, minimum
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_ulong_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64, p_4 : UInt64, p_5 : UInt64, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_ulong"
+extern "C" fn c_g_param_spec_ulong_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+  p_4 : UInt64,
+  p_5 : UInt64,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_ulong"
 
 ///|
 /// Creates a new #GParamSpecULong instance specifying a %G_TYPE_ULONG
 /// property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_ulong.html>
-pub fn param_spec_ulong(name : String, nick : String?, blurb : String?, minimum : UInt64, maximum : UInt64, default_value : UInt64, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_ulong(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  minimum : UInt64,
+  maximum : UInt64,
+  default_value : UInt64,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_ulong_function_(arg_0, arg_1, arg_2, minimum, maximum, default_value, flags.raw)
+  let raw = c_g_param_spec_ulong_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    minimum,
+    maximum,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7874,7 +9394,13 @@ pub fn param_spec_ulong(name : String, nick : String?, blurb : String?, minimum 
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_spec_unichar_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_unichar"
+extern "C" fn c_g_param_spec_unichar_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt32,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_unichar"
 
 ///|
 /// Creates a new #GParamSpecUnichar instance specifying a %G_TYPE_UINT
@@ -7882,11 +9408,23 @@ extern "C" fn c_g_param_spec_unichar_function_(p_0 : String, p_1 : String, p_2 :
 /// g_value_set_uint() and g_value_get_uint().
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_unichar.html>
-pub fn param_spec_unichar(name : String, nick : String?, blurb : String?, default_value : UInt, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_unichar(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  default_value : UInt32,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
-  let raw = c_g_param_spec_unichar_function_(arg_0, arg_1, arg_2, default_value, flags.raw)
+  let raw = c_g_param_spec_unichar_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    default_value,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7898,20 +9436,43 @@ pub fn param_spec_unichar(name : String, nick : String?, blurb : String?, defaul
 
 ///|
 #borrow(p_0, p_1, p_2, p_3, p_4)
-extern "C" fn c_g_param_spec_variant_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : @LinuxRuntime.BoxedHandle, p_4 : @LinuxRuntime.BoxedHandle, p_5 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_variant"
+extern "C" fn c_g_param_spec_variant_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : @LinuxRuntime.BoxedHandle,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_param_spec_variant"
 
 ///|
 /// Creates a new #GParamSpecVariant instance specifying a #GVariant
 /// property.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_spec_variant.html>
-pub fn param_spec_variant(name : String, nick : String?, blurb : String?, type_ : @GLib.VariantType, default_value? : @GLib.Variant, flags? : ParamFlags = ParamFlags::empty()) -> ParamSpec {
+pub fn param_spec_variant(
+  name : String,
+  nick : String?,
+  blurb : String?,
+  type_ : @GLib.VariantType,
+  default_value? : @GLib.Variant,
+  flags~ : ParamFlags = ParamFlags::empty(),
+) -> ParamSpec {
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(nick)
   let arg_2 = @LinuxRuntime.string_or_null(blurb)
   let arg_3 = type_.as_boxed()
-  let arg_4 = @LinuxRuntime.boxed_or_none(default_value.map(fn(x) { x.as_boxed() }))
-  let raw = c_g_param_spec_variant_function_(arg_0, arg_1, arg_2, arg_3, arg_4, flags.raw)
+  let arg_4 = @LinuxRuntime.boxed_or_none(
+    default_value.map(fn(x) { x.as_boxed() }),
+  )
+  let raw = c_g_param_spec_variant_function_(
+    arg_0,
+    arg_1,
+    arg_2,
+    arg_3,
+    arg_4,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -7925,7 +9486,12 @@ pub fn param_spec_variant(name : String, nick : String?, blurb : String?, type_ 
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_value_convert_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : Bool) -> Bool = "mbt_gobject_g_param_value_convert"
+extern "C" fn c_g_param_value_convert_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : Bool,
+) -> Bool = "mbt_gobject_g_param_value_convert"
 
 ///|
 /// Transforms @src_value into @dest_value if possible, and then
@@ -7933,11 +9499,18 @@ extern "C" fn c_g_param_value_convert_function_(p_0 : @LinuxRuntime.BoxedHandle,
 /// @strict_validation is %TRUE this function will only succeed if the
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_value_convert.html>
-pub fn param_value_convert(pspec : ParamSpec, src_value : Value, dest_value : Value, strict_validation : Bool) -> Bool {
+pub fn param_value_convert(
+  pspec : ParamSpec,
+  src_value : Value,
+  dest_value : Value,
+  strict_validation : Bool,
+) -> Bool {
   let arg_0 = pspec.as_boxed()
   let arg_1 = src_value.as_boxed()
   let arg_2 = dest_value.as_boxed()
-  let raw = c_g_param_value_convert_function_(arg_0, arg_1, arg_2, strict_validation)
+  let raw = c_g_param_value_convert_function_(
+    arg_0, arg_1, arg_2, strict_validation,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
@@ -7946,7 +9519,10 @@ pub fn param_value_convert(pspec : ParamSpec, src_value : Value, dest_value : Va
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_param_value_defaults_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gobject_g_param_value_defaults"
+extern "C" fn c_g_param_value_defaults_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gobject_g_param_value_defaults"
 
 ///|
 /// Checks whether @value contains the default value as specified in @pspec.
@@ -7963,7 +9539,10 @@ pub fn param_value_defaults(pspec : ParamSpec, value : Value) -> Bool {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_param_value_is_valid_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gobject_g_param_value_is_valid"
+extern "C" fn c_g_param_value_is_valid_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gobject_g_param_value_is_valid"
 
 ///|
 /// Return whether the contents of @value comply with the specifications
@@ -7981,7 +9560,10 @@ pub fn param_value_is_valid(pspec : ParamSpec, value : Value) -> Bool {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_param_value_set_default_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_param_value_set_default"
+extern "C" fn c_g_param_value_set_default_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_param_value_set_default"
 
 ///|
 /// Sets @value to its default value as specified in @pspec.
@@ -7997,7 +9579,10 @@ pub fn param_value_set_default(pspec : ParamSpec, value : Value) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_param_value_validate_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gobject_g_param_value_validate"
+extern "C" fn c_g_param_value_validate_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gobject_g_param_value_validate"
 
 ///|
 /// Ensures that the contents of @value comply with the specifications
@@ -8016,7 +9601,11 @@ pub fn param_value_validate(pspec : ParamSpec, value : Value) -> Bool {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_param_values_cmp_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gobject_g_param_values_cmp"
+extern "C" fn c_g_param_values_cmp_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gobject_g_param_values_cmp"
 
 ///|
 /// Compares @value1 with @value2 according to @pspec, and return -1, 0 or +1,
@@ -8024,7 +9613,11 @@ extern "C" fn c_g_param_values_cmp_function_(p_0 : @LinuxRuntime.BoxedHandle, p_
 /// respectively.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.param_values_cmp.html>
-pub fn param_values_cmp(pspec : ParamSpec, value1 : Value, value2 : Value) -> Int {
+pub fn param_values_cmp(
+  pspec : ParamSpec,
+  value1 : Value,
+  value2 : Value,
+) -> Int32 {
   let arg_0 = pspec.as_boxed()
   let arg_1 = value1.as_boxed()
   let arg_2 = value2.as_boxed()
@@ -8037,7 +9630,9 @@ pub fn param_values_cmp(pspec : ParamSpec, value1 : Value, value2 : Value) -> In
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_pointer_type_register_static_function_(p_0 : String) -> UInt64 = "mbt_gobject_g_pointer_type_register_static"
+extern "C" fn c_g_pointer_type_register_static_function_(
+  p_0 : String,
+) -> UInt64 = "mbt_gobject_g_pointer_type_register_static"
 
 ///|
 /// Creates a new %G_TYPE_POINTER derived type id for a new
@@ -8053,13 +9648,23 @@ pub fn pointer_type_register_static(name : String) -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_signal_connect_closure_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : @LinuxRuntime.BoxedHandle, p_3 : Bool) -> UInt64 = "mbt_gobject_g_signal_connect_closure"
+extern "C" fn c_g_signal_connect_closure_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : Bool,
+) -> UInt64 = "mbt_gobject_g_signal_connect_closure"
 
 ///|
 /// Connects a closure to a signal for a particular object.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_connect_closure.html>
-pub fn signal_connect_closure(instance : &IsObject, detailed_signal : String, closure : Closure, after : Bool) -> @LinuxRuntime.SignalHandlerId {
+pub fn signal_connect_closure(
+  instance : &IsObject,
+  detailed_signal : String,
+  closure : Closure,
+  after : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   let arg_1 = detailed_signal
   let arg_2 = closure.as_boxed()
@@ -8072,16 +9677,30 @@ pub fn signal_connect_closure(instance : &IsObject, detailed_signal : String, cl
 
 ///|
 #borrow(p_0, p_3)
-extern "C" fn c_g_signal_connect_closure_by_id_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt, p_2 : UInt, p_3 : @LinuxRuntime.BoxedHandle, p_4 : Bool) -> UInt64 = "mbt_gobject_g_signal_connect_closure_by_id"
+extern "C" fn c_g_signal_connect_closure_by_id_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.BoxedHandle,
+  p_4 : Bool,
+) -> UInt64 = "mbt_gobject_g_signal_connect_closure_by_id"
 
 ///|
 /// Connects a closure to a signal for a particular object.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_connect_closure_by_id.html>
-pub fn signal_connect_closure_by_id(instance : &IsObject, signal_id : UInt, detail : UInt, closure : Closure, after : Bool) -> @LinuxRuntime.SignalHandlerId {
+pub fn signal_connect_closure_by_id(
+  instance : &IsObject,
+  signal_id : UInt32,
+  detail : UInt32,
+  closure : Closure,
+  after : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   let arg_3 = closure.as_boxed()
-  let raw = c_g_signal_connect_closure_by_id_function_(arg_0, signal_id, detail, arg_3, after)
+  let raw = c_g_signal_connect_closure_by_id_function_(
+    arg_0, signal_id, detail, arg_3, after,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_3)
   @LinuxRuntime.SignalHandlerId::from_raw(raw)
@@ -8089,13 +9708,17 @@ pub fn signal_connect_closure_by_id(instance : &IsObject, signal_id : UInt, deta
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_get_invocation_hint_function_(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_get_invocation_hint"
+extern "C" fn c_g_signal_get_invocation_hint_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_get_invocation_hint"
 
 ///|
 /// Returns the invocation hint of the innermost signal emission of instance.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_get_invocation_hint.html>
-pub fn signal_get_invocation_hint(instance : &IsObject) -> SignalInvocationHint? {
+pub fn signal_get_invocation_hint(
+  instance : &IsObject,
+) -> SignalInvocationHint? {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   let raw = c_g_signal_get_invocation_hint_function_(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -8104,7 +9727,10 @@ pub fn signal_get_invocation_hint(instance : &IsObject) -> SignalInvocationHint?
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_handler_block_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt64) -> Unit = "mbt_gobject_g_signal_handler_block"
+extern "C" fn c_g_signal_handler_block_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt64,
+) -> Unit = "mbt_gobject_g_signal_handler_block"
 
 ///|
 /// Blocks a handler of an instance so it will not be called during any
@@ -8112,7 +9738,10 @@ extern "C" fn c_g_signal_handler_block_function_(p_0 : @LinuxRuntime.GObjectHand
 /// signal handler means to temporarily deactivate it, a signal handler
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_handler_block.html>
-pub fn signal_handler_block(instance : &IsObject, handler_id : @LinuxRuntime.SignalHandlerId) -> Unit {
+pub fn signal_handler_block(
+  instance : &IsObject,
+  handler_id : @LinuxRuntime.SignalHandlerId,
+) -> Unit {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   c_g_signal_handler_block_function_(arg_0, handler_id.raw())
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -8120,7 +9749,10 @@ pub fn signal_handler_block(instance : &IsObject, handler_id : @LinuxRuntime.Sig
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_handler_disconnect_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt64) -> Unit = "mbt_gobject_g_signal_handler_disconnect"
+extern "C" fn c_g_signal_handler_disconnect_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt64,
+) -> Unit = "mbt_gobject_g_signal_handler_disconnect"
 
 ///|
 /// Disconnects a handler from an instance so it will not be called during
@@ -8128,7 +9760,10 @@ extern "C" fn c_g_signal_handler_disconnect_function_(p_0 : @LinuxRuntime.GObjec
 /// connected to. The @handler_id becomes invalid and may be reused.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_handler_disconnect.html>
-pub fn signal_handler_disconnect(instance : &IsObject, handler_id : @LinuxRuntime.SignalHandlerId) -> Unit {
+pub fn signal_handler_disconnect(
+  instance : &IsObject,
+  handler_id : @LinuxRuntime.SignalHandlerId,
+) -> Unit {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   c_g_signal_handler_disconnect_function_(arg_0, handler_id.raw())
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -8136,13 +9771,19 @@ pub fn signal_handler_disconnect(instance : &IsObject, handler_id : @LinuxRuntim
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_handler_is_connected_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt64) -> Bool = "mbt_gobject_g_signal_handler_is_connected"
+extern "C" fn c_g_signal_handler_is_connected_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt64,
+) -> Bool = "mbt_gobject_g_signal_handler_is_connected"
 
 ///|
 /// Returns whether @handler_id is the ID of a handler connected to @instance.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_handler_is_connected.html>
-pub fn signal_handler_is_connected(instance : &IsObject, handler_id : @LinuxRuntime.SignalHandlerId) -> Bool {
+pub fn signal_handler_is_connected(
+  instance : &IsObject,
+  handler_id : @LinuxRuntime.SignalHandlerId,
+) -> Bool {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   let raw = c_g_signal_handler_is_connected_function_(arg_0, handler_id.raw())
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -8151,7 +9792,10 @@ pub fn signal_handler_is_connected(instance : &IsObject, handler_id : @LinuxRunt
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_handler_unblock_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt64) -> Unit = "mbt_gobject_g_signal_handler_unblock"
+extern "C" fn c_g_signal_handler_unblock_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt64,
+) -> Unit = "mbt_gobject_g_signal_handler_unblock"
 
 ///|
 /// Undoes the effect of a previous g_signal_handler_block() call.  A
@@ -8159,7 +9803,10 @@ extern "C" fn c_g_signal_handler_unblock_function_(p_0 : @LinuxRuntime.GObjectHa
 /// invoked, unblocking it (for exactly the amount of times it has been
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_handler_unblock.html>
-pub fn signal_handler_unblock(instance : &IsObject, handler_id : @LinuxRuntime.SignalHandlerId) -> Unit {
+pub fn signal_handler_unblock(
+  instance : &IsObject,
+  handler_id : @LinuxRuntime.SignalHandlerId,
+) -> Unit {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   c_g_signal_handler_unblock_function_(arg_0, handler_id.raw())
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -8167,7 +9814,9 @@ pub fn signal_handler_unblock(instance : &IsObject, handler_id : @LinuxRuntime.S
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_handlers_destroy_function_(p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_signal_handlers_destroy"
+extern "C" fn c_g_signal_handlers_destroy_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_signal_handlers_destroy"
 
 ///|
 /// Destroy all signal handlers of a type instance. This function is
@@ -8183,16 +9832,28 @@ pub fn signal_handlers_destroy(instance : &IsObject) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_has_handler_pending_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt, p_2 : UInt, p_3 : Bool) -> Bool = "mbt_gobject_g_signal_has_handler_pending"
+extern "C" fn c_g_signal_has_handler_pending_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : Bool,
+) -> Bool = "mbt_gobject_g_signal_has_handler_pending"
 
 ///|
 /// Returns whether there are any handlers connected to @instance for the
 /// given signal id and detail.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_has_handler_pending.html>
-pub fn signal_has_handler_pending(instance : &IsObject, signal_id : UInt, detail : UInt, may_be_blocked : Bool) -> Bool {
+pub fn signal_has_handler_pending(
+  instance : &IsObject,
+  signal_id : UInt32,
+  detail : UInt32,
+  may_be_blocked : Bool,
+) -> Bool {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
-  let raw = c_g_signal_has_handler_pending_function_(arg_0, signal_id, detail, may_be_blocked)
+  let raw = c_g_signal_has_handler_pending_function_(
+    arg_0, signal_id, detail, may_be_blocked,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   raw
 }
@@ -8215,7 +9876,7 @@ pub fn signal_is_valid_name(name : String) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_lookup_function_(p_0 : String, p_1 : UInt64) -> UInt = "mbt_gobject_g_signal_lookup"
+extern "C" fn c_g_signal_lookup_function_(p_0 : String, p_1 : UInt64) -> UInt32 = "mbt_gobject_g_signal_lookup"
 
 ///|
 /// Given the name of the signal and the type of object it connects to, gets
@@ -8223,7 +9884,7 @@ extern "C" fn c_g_signal_lookup_function_(p_0 : String, p_1 : UInt64) -> UInt = 
 /// somewhat faster than using the name each time.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_lookup.html>
-pub fn signal_lookup(name : String, itype : @LinuxRuntime.GType) -> UInt {
+pub fn signal_lookup(name : String, itype : @LinuxRuntime.GType) -> UInt32 {
   let arg_0 = name
   let raw = c_g_signal_lookup_function_(arg_0, itype.raw())
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -8231,20 +9892,24 @@ pub fn signal_lookup(name : String, itype : @LinuxRuntime.GType) -> UInt {
 }
 
 ///|
-extern "C" fn c_g_signal_name_function_(p_0 : UInt) -> String = "mbt_gobject_g_signal_name"
+extern "C" fn c_g_signal_name_function_(p_0 : UInt32) -> String = "mbt_gobject_g_signal_name"
 
 ///|
 /// Given the signal's identifier, finds its name.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_name.html>
-pub fn signal_name(signal_id : UInt) -> String? {
+pub fn signal_name(signal_id : UInt32) -> String? {
   let raw = c_g_signal_name_function_(signal_id)
   @LinuxRuntime.string_or_none(raw)
 }
 
 ///|
 #borrow(p_2)
-extern "C" fn c_g_signal_override_class_closure_function_(p_0 : UInt, p_1 : UInt64, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_signal_override_class_closure"
+extern "C" fn c_g_signal_override_class_closure_function_(
+  p_0 : UInt32,
+  p_1 : UInt64,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_signal_override_class_closure"
 
 ///|
 /// Overrides the class closure (i.e. the default handler) for the given signal
@@ -8252,31 +9917,59 @@ extern "C" fn c_g_signal_override_class_closure_function_(p_0 : UInt, p_1 : UInt
 /// from the type to which the signal belongs.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_override_class_closure.html>
-pub fn signal_override_class_closure(signal_id : UInt, instance_type : @LinuxRuntime.GType, class_closure : Closure) -> Unit {
+pub fn signal_override_class_closure(
+  signal_id : UInt32,
+  instance_type : @LinuxRuntime.GType,
+  class_closure : Closure,
+) -> Unit {
   let arg_2 = class_closure.as_boxed()
-  c_g_signal_override_class_closure_function_(signal_id, instance_type.raw(), arg_2)
+  c_g_signal_override_class_closure_function_(
+    signal_id,
+    instance_type.raw(),
+    arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_2)
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_g_signal_parse_name_function_(p_0 : String, p_1 : UInt64, p_2 : Bool, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gobject_g_signal_parse_name"
+extern "C" fn c_g_signal_parse_name_function_(
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gobject_g_signal_parse_name"
 
 ///|
 /// Internal function to parse a signal name into its @signal_id
 /// and @detail quark.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_parse_name.html>
-pub fn signal_parse_name(detailed_signal : String, itype : @LinuxRuntime.GType, force_detail_quark : Bool) -> (UInt, UInt)? {
+pub fn signal_parse_name(
+  detailed_signal : String,
+  itype : @LinuxRuntime.GType,
+  force_detail_quark : Bool,
+) -> (UInt32, UInt32)? {
   let arg_0 = detailed_signal
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_g_signal_parse_name_function_(arg_0, itype.raw(), force_detail_quark, out_buf)
+  let raw = c_g_signal_parse_name_function_(
+    arg_0,
+    itype.raw(),
+    force_detail_quark,
+    out_buf,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some((out_buf[0].to_uint(), out_buf[1].to_uint())) } else { None }
+  if raw {
+    Some((out_buf[0].to_uint(), out_buf[1].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
-extern "C" fn c_g_signal_query_function_(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_query"
+extern "C" fn c_g_signal_query_function_(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_query"
 
 ///|
 /// Queries the signal system for in-depth information about a
@@ -8284,7 +9977,7 @@ extern "C" fn c_g_signal_query_function_(p_0 : UInt) -> @LinuxRuntime.NullableHa
 /// structure to hold signal-specific information. If an invalid
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_query.html>
-pub fn signal_query(signal_id : UInt) -> SignalQuery {
+pub fn signal_query(signal_id : UInt32) -> SignalQuery {
   let raw = c_g_signal_query_function_(signal_id)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => SignalQuery::from_boxed(h)
@@ -8293,25 +9986,39 @@ pub fn signal_query(signal_id : UInt) -> SignalQuery {
 }
 
 ///|
-extern "C" fn c_g_signal_remove_emission_hook_function_(p_0 : UInt, p_1 : UInt64) -> Unit = "mbt_gobject_g_signal_remove_emission_hook"
+extern "C" fn c_g_signal_remove_emission_hook_function_(
+  p_0 : UInt32,
+  p_1 : UInt64,
+) -> Unit = "mbt_gobject_g_signal_remove_emission_hook"
 
 ///|
 /// Deletes an emission hook.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_remove_emission_hook.html>
-pub fn signal_remove_emission_hook(signal_id : UInt, hook_id : UInt64) -> Unit {
+pub fn signal_remove_emission_hook(
+  signal_id : UInt32,
+  hook_id : UInt64,
+) -> Unit {
   c_g_signal_remove_emission_hook_function_(signal_id, hook_id)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_signal_stop_emission_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt, p_2 : UInt) -> Unit = "mbt_gobject_g_signal_stop_emission"
+extern "C" fn c_g_signal_stop_emission_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt32,
+  p_2 : UInt32,
+) -> Unit = "mbt_gobject_g_signal_stop_emission"
 
 ///|
 /// Stops a signal's current emission.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_stop_emission.html>
-pub fn signal_stop_emission(instance : &IsObject, signal_id : UInt, detail : UInt) -> Unit {
+pub fn signal_stop_emission(
+  instance : &IsObject,
+  signal_id : UInt32,
+  detail : UInt32,
+) -> Unit {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   c_g_signal_stop_emission_function_(arg_0, signal_id, detail)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -8319,13 +10026,19 @@ pub fn signal_stop_emission(instance : &IsObject, signal_id : UInt, detail : UIn
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_signal_stop_emission_by_name_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String) -> Unit = "mbt_gobject_g_signal_stop_emission_by_name"
+extern "C" fn c_g_signal_stop_emission_by_name_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+) -> Unit = "mbt_gobject_g_signal_stop_emission_by_name"
 
 ///|
 /// Stops a signal's current emission.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_stop_emission_by_name.html>
-pub fn signal_stop_emission_by_name(instance : &IsObject, detailed_signal : String) -> Unit {
+pub fn signal_stop_emission_by_name(
+  instance : &IsObject,
+  detailed_signal : String,
+) -> Unit {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(instance)
   let arg_1 = detailed_signal
   c_g_signal_stop_emission_by_name_function_(arg_0, arg_1)
@@ -8334,7 +10047,10 @@ pub fn signal_stop_emission_by_name(instance : &IsObject, detailed_signal : Stri
 }
 
 ///|
-extern "C" fn c_g_signal_type_cclosure_new_function_(p_0 : UInt64, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_type_cclosure_new"
+extern "C" fn c_g_signal_type_cclosure_new_function_(
+  p_0 : UInt64,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_signal_type_cclosure_new"
 
 ///|
 /// Creates a new closure which invokes the function found at the offset
@@ -8342,7 +10058,10 @@ extern "C" fn c_g_signal_type_cclosure_new_function_(p_0 : UInt64, p_1 : UInt) -
 /// identified by @itype.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.signal_type_cclosure_new.html>
-pub fn signal_type_cclosure_new(itype : @LinuxRuntime.GType, struct_offset : UInt) -> Closure {
+pub fn signal_type_cclosure_new(
+  itype : @LinuxRuntime.GType,
+  struct_offset : UInt32,
+) -> Closure {
   let raw = c_g_signal_type_cclosure_new_function_(itype.raw(), struct_offset)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Closure::from_boxed(h)
@@ -8352,7 +10071,9 @@ pub fn signal_type_cclosure_new(itype : @LinuxRuntime.GType, struct_offset : UIn
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_strdup_value_contents_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_strdup_value_contents"
+extern "C" fn c_g_strdup_value_contents_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_strdup_value_contents"
 
 ///|
 /// Return a newly allocated string, which describes the contents of a
@@ -8366,7 +10087,10 @@ pub fn strdup_value_contents(value : Value) -> String {
 }
 
 ///|
-extern "C" fn c_g_type_add_class_private_function_(p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gobject_g_type_add_class_private"
+extern "C" fn c_g_type_add_class_private_function_(
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gobject_g_type_add_class_private"
 
 ///|
 /// Registers a private class structure for a classed type;
@@ -8374,23 +10098,39 @@ extern "C" fn c_g_type_add_class_private_function_(p_0 : UInt64, p_1 : UInt64) -
 /// the class and all of its parent types are allocated
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_add_class_private.html>
-pub fn type_add_class_private(class_type : @LinuxRuntime.GType, private_size : UInt64) -> Unit {
+pub fn type_add_class_private(
+  class_type : @LinuxRuntime.GType,
+  private_size : UInt64,
+) -> Unit {
   c_g_type_add_class_private_function_(class_type.raw(), private_size)
 }
 
 ///|
-extern "C" fn c_g_type_add_instance_private_function_(p_0 : UInt64, p_1 : UInt64) -> Int = "mbt_gobject_g_type_add_instance_private"
+extern "C" fn c_g_type_add_instance_private_function_(
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Int32 = "mbt_gobject_g_type_add_instance_private"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_add_instance_private.html>
-pub fn type_add_instance_private(class_type : @LinuxRuntime.GType, private_size : UInt64) -> Int {
-  let raw = c_g_type_add_instance_private_function_(class_type.raw(), private_size)
+pub fn type_add_instance_private(
+  class_type : @LinuxRuntime.GType,
+  private_size : UInt64,
+) -> Int32 {
+  let raw = c_g_type_add_instance_private_function_(
+    class_type.raw(),
+    private_size,
+  )
   raw
 }
 
 ///|
 #borrow(p_2)
-extern "C" fn c_g_type_add_interface_dynamic_function_(p_0 : UInt64, p_1 : UInt64, p_2 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gobject_g_type_add_interface_dynamic"
+extern "C" fn c_g_type_add_interface_dynamic_function_(
+  p_0 : UInt64,
+  p_1 : UInt64,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gobject_g_type_add_interface_dynamic"
 
 ///|
 /// Adds @interface_type to the dynamic @instance_type. The information
@@ -8398,19 +10138,33 @@ extern "C" fn c_g_type_add_interface_dynamic_function_(p_0 : UInt64, p_1 : UInt6
 /// is used to manage the relationship.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_add_interface_dynamic.html>
-pub fn type_add_interface_dynamic(instance_type : @LinuxRuntime.GType, interface_type : @LinuxRuntime.GType, plugin : &IsTypePlugin) -> Unit {
+pub fn type_add_interface_dynamic(
+  instance_type : @LinuxRuntime.GType,
+  interface_type : @LinuxRuntime.GType,
+  plugin : &IsTypePlugin,
+) -> Unit {
   let arg_2 = @LinuxRuntime.IsGObject::as_gobject(plugin)
-  c_g_type_add_interface_dynamic_function_(instance_type.raw(), interface_type.raw(), arg_2)
+  c_g_type_add_interface_dynamic_function_(
+    instance_type.raw(),
+    interface_type.raw(),
+    arg_2,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_2)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_check_class_is_a_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64) -> Bool = "mbt_gobject_g_type_check_class_is_a"
+extern "C" fn c_g_type_check_class_is_a_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+) -> Bool = "mbt_gobject_g_type_check_class_is_a"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_check_class_is_a.html>
-pub fn type_check_class_is_a(g_class : TypeClass, is_a_type : @LinuxRuntime.GType) -> Bool {
+pub fn type_check_class_is_a(
+  g_class : TypeClass,
+  is_a_type : @LinuxRuntime.GType,
+) -> Bool {
   let arg_0 = g_class.as_boxed()
   let raw = c_g_type_check_class_is_a_function_(arg_0, is_a_type.raw())
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -8419,7 +10173,9 @@ pub fn type_check_class_is_a(g_class : TypeClass, is_a_type : @LinuxRuntime.GTyp
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_check_instance_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gobject_g_type_check_instance"
+extern "C" fn c_g_type_check_instance_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gobject_g_type_check_instance"
 
 ///|
 /// Private helper function to aid implementation of the
@@ -8435,11 +10191,17 @@ pub fn type_check_instance(instance : TypeInstance) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_check_instance_is_a_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64) -> Bool = "mbt_gobject_g_type_check_instance_is_a"
+extern "C" fn c_g_type_check_instance_is_a_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+) -> Bool = "mbt_gobject_g_type_check_instance_is_a"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_check_instance_is_a.html>
-pub fn type_check_instance_is_a(instance : TypeInstance, iface_type : @LinuxRuntime.GType) -> Bool {
+pub fn type_check_instance_is_a(
+  instance : TypeInstance,
+  iface_type : @LinuxRuntime.GType,
+) -> Bool {
   let arg_0 = instance.as_boxed()
   let raw = c_g_type_check_instance_is_a_function_(arg_0, iface_type.raw())
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -8448,13 +10210,22 @@ pub fn type_check_instance_is_a(instance : TypeInstance, iface_type : @LinuxRunt
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_check_instance_is_fundamentally_a_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64) -> Bool = "mbt_gobject_g_type_check_instance_is_fundamentally_a"
+extern "C" fn c_g_type_check_instance_is_fundamentally_a_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+) -> Bool = "mbt_gobject_g_type_check_instance_is_fundamentally_a"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_check_instance_is_fundamentally_a.html>
-pub fn type_check_instance_is_fundamentally_a(instance : TypeInstance, fundamental_type : @LinuxRuntime.GType) -> Bool {
+pub fn type_check_instance_is_fundamentally_a(
+  instance : TypeInstance,
+  fundamental_type : @LinuxRuntime.GType,
+) -> Bool {
   let arg_0 = instance.as_boxed()
-  let raw = c_g_type_check_instance_is_fundamentally_a_function_(arg_0, fundamental_type.raw())
+  let raw = c_g_type_check_instance_is_fundamentally_a_function_(
+    arg_0,
+    fundamental_type.raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
 }
@@ -8471,7 +10242,9 @@ pub fn type_check_is_value_type(type_ : @LinuxRuntime.GType) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_check_value_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gobject_g_type_check_value"
+extern "C" fn c_g_type_check_value_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gobject_g_type_check_value"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_check_value.html>
@@ -8484,11 +10257,17 @@ pub fn type_check_value(value : Value) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_check_value_holds_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64) -> Bool = "mbt_gobject_g_type_check_value_holds"
+extern "C" fn c_g_type_check_value_holds_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+) -> Bool = "mbt_gobject_g_type_check_value_holds"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_check_value_holds.html>
-pub fn type_check_value_holds(value : Value, type_ : @LinuxRuntime.GType) -> Bool {
+pub fn type_check_value_holds(
+  value : Value,
+  type_ : @LinuxRuntime.GType,
+) -> Bool {
   let arg_0 = value.as_boxed()
   let raw = c_g_type_check_value_holds_function_(arg_0, type_.raw())
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -8509,14 +10288,18 @@ pub fn type_children(type_ : @LinuxRuntime.GType) -> Array[@LinuxRuntime.GType] 
 }
 
 ///|
-extern "C" fn c_g_type_default_interface_peek_function_(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_default_interface_peek"
+extern "C" fn c_g_type_default_interface_peek_function_(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_default_interface_peek"
 
 ///|
 /// If the interface type @g_type is currently in use, returns its
 /// default interface vtable.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_default_interface_peek.html>
-pub fn type_default_interface_peek(g_type : @LinuxRuntime.GType) -> TypeInterface {
+pub fn type_default_interface_peek(
+  g_type : @LinuxRuntime.GType,
+) -> TypeInterface {
   let raw = c_g_type_default_interface_peek_function_(g_type.raw())
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => TypeInterface::from_boxed(h)
@@ -8525,14 +10308,18 @@ pub fn type_default_interface_peek(g_type : @LinuxRuntime.GType) -> TypeInterfac
 }
 
 ///|
-extern "C" fn c_g_type_default_interface_ref_function_(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_default_interface_ref"
+extern "C" fn c_g_type_default_interface_ref_function_(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_default_interface_ref"
 
 ///|
 /// Increments the reference count for the interface type @g_type,
 /// and returns the default interface vtable for the type.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_default_interface_ref.html>
-pub fn type_default_interface_ref(g_type : @LinuxRuntime.GType) -> TypeInterface {
+pub fn type_default_interface_ref(
+  g_type : @LinuxRuntime.GType,
+) -> TypeInterface {
   let raw = c_g_type_default_interface_ref_function_(g_type.raw())
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => TypeInterface::from_boxed(h)
@@ -8542,7 +10329,9 @@ pub fn type_default_interface_ref(g_type : @LinuxRuntime.GType) -> TypeInterface
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_default_interface_unref_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_type_default_interface_unref"
+extern "C" fn c_g_type_default_interface_unref_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_type_default_interface_unref"
 
 ///|
 /// Decrements the reference count for the type corresponding to the
@@ -8556,14 +10345,14 @@ pub fn type_default_interface_unref(g_iface : TypeInterface) -> Unit {
 }
 
 ///|
-extern "C" fn c_g_type_depth_function_(p_0 : UInt64) -> UInt = "mbt_gobject_g_type_depth"
+extern "C" fn c_g_type_depth_function_(p_0 : UInt64) -> UInt32 = "mbt_gobject_g_type_depth"
 
 ///|
 /// Returns the length of the ancestry of the passed in type. This
 /// includes the type itself, so that e.g. a fundamental type has depth 1.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_depth.html>
-pub fn type_depth(type_ : @LinuxRuntime.GType) -> UInt {
+pub fn type_depth(type_ : @LinuxRuntime.GType) -> UInt32 {
   let raw = c_g_type_depth_function_(type_.raw())
   raw
 }
@@ -8582,7 +10371,9 @@ pub fn type_ensure(type_ : @LinuxRuntime.GType) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_free_instance_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gobject_g_type_free_instance"
+extern "C" fn c_g_type_free_instance_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gobject_g_type_free_instance"
 
 ///|
 /// Frees an instance of a type, returning it to the instance pool for
@@ -8640,7 +10431,7 @@ pub fn type_fundamental_next() -> @LinuxRuntime.GType {
 }
 
 ///|
-extern "C" fn c_g_type_get_instance_count_function_(p_0 : UInt64) -> Int = "mbt_gobject_g_type_get_instance_count"
+extern "C" fn c_g_type_get_instance_count_function_(p_0 : UInt64) -> Int32 = "mbt_gobject_g_type_get_instance_count"
 
 ///|
 /// Returns the number of instances allocated of the particular type;
@@ -8648,13 +10439,15 @@ extern "C" fn c_g_type_get_instance_count_function_(p_0 : UInt64) -> Int = "mbt_
 /// the `instance-count` debug flag is set (by setting the `GOBJECT_DEBUG`
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_get_instance_count.html>
-pub fn type_get_instance_count(type_ : @LinuxRuntime.GType) -> Int {
+pub fn type_get_instance_count(type_ : @LinuxRuntime.GType) -> Int32 {
   let raw = c_g_type_get_instance_count_function_(type_.raw())
   raw
 }
 
 ///|
-extern "C" fn c_g_type_get_plugin_function_(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_get_plugin"
+extern "C" fn c_g_type_get_plugin_function_(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_get_plugin"
 
 ///|
 /// Returns the #GTypePlugin structure for @type.
@@ -8669,7 +10462,7 @@ pub fn type_get_plugin(type_ : @LinuxRuntime.GType) -> TypePlugin {
 }
 
 ///|
-extern "C" fn c_g_type_get_type_registration_serial_function_() -> UInt = "mbt_gobject_g_type_get_type_registration_serial"
+extern "C" fn c_g_type_get_type_registration_serial_function_() -> UInt32 = "mbt_gobject_g_type_get_type_registration_serial"
 
 ///|
 /// Returns an opaque serial number that represents the state of the set
@@ -8677,7 +10470,7 @@ extern "C" fn c_g_type_get_type_registration_serial_function_() -> UInt = "mbt_g
 /// which means you can cache information based on type lookups (such as
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_get_type_registration_serial.html>
-pub fn type_get_type_registration_serial() -> UInt {
+pub fn type_get_type_registration_serial() -> UInt32 {
   let raw = c_g_type_get_type_registration_serial_function_()
   raw
 }
@@ -8696,7 +10489,7 @@ pub fn type_init() -> Unit {
 }
 
 ///|
-extern "C" fn c_g_type_init_with_debug_flags_function_(p_0 : UInt) -> Unit = "mbt_gobject_g_type_init_with_debug_flags"
+extern "C" fn c_g_type_init_with_debug_flags_function_(p_0 : UInt32) -> Unit = "mbt_gobject_g_type_init_with_debug_flags"
 
 ///|
 /// This function used to initialise the type system with debugging
@@ -8716,7 +10509,9 @@ extern "C" fn c_g_type_interfaces_function_(p_0 : UInt64) -> FixedArray[UInt64] 
 /// the interface types that @type conforms to.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_interfaces.html>
-pub fn type_interfaces(type_ : @LinuxRuntime.GType) -> Array[@LinuxRuntime.GType] {
+pub fn type_interfaces(
+  type_ : @LinuxRuntime.GType,
+) -> Array[@LinuxRuntime.GType] {
   let raw = c_g_type_interfaces_function_(type_.raw())
   Array::from_fixed_array(raw).map(@LinuxRuntime.GType::from_raw)
 }
@@ -8730,7 +10525,10 @@ extern "C" fn c_g_type_is_a_function_(p_0 : UInt64, p_1 : UInt64) -> Bool = "mbt
 /// whether @type conforms to it.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_is_a.html>
-pub fn type_is_a(type_ : @LinuxRuntime.GType, is_a_type : @LinuxRuntime.GType) -> Bool {
+pub fn type_is_a(
+  type_ : @LinuxRuntime.GType,
+  is_a_type : @LinuxRuntime.GType,
+) -> Bool {
   let raw = c_g_type_is_a_function_(type_.raw(), is_a_type.raw())
   raw
 }
@@ -8749,7 +10547,9 @@ pub fn type_name(type_ : @LinuxRuntime.GType) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_name_from_class_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_type_name_from_class"
+extern "C" fn c_g_type_name_from_class_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_type_name_from_class"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_name_from_class.html>
@@ -8762,7 +10562,9 @@ pub fn type_name_from_class(g_class : TypeClass) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_type_name_from_instance_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_gobject_g_type_name_from_instance"
+extern "C" fn c_g_type_name_from_instance_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gobject_g_type_name_from_instance"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_name_from_instance.html>
@@ -8774,7 +10576,10 @@ pub fn type_name_from_instance(instance : TypeInstance) -> String {
 }
 
 ///|
-extern "C" fn c_g_type_next_base_function_(p_0 : UInt64, p_1 : UInt64) -> UInt64 = "mbt_gobject_g_type_next_base"
+extern "C" fn c_g_type_next_base_function_(
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> UInt64 = "mbt_gobject_g_type_next_base"
 
 ///|
 /// Given a @leaf_type and a @root_type which is contained in its
@@ -8782,7 +10587,10 @@ extern "C" fn c_g_type_next_base_function_(p_0 : UInt64, p_1 : UInt64) -> UInt64
 /// of. In other words, this function determines the type that is
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_next_base.html>
-pub fn type_next_base(leaf_type : @LinuxRuntime.GType, root_type : @LinuxRuntime.GType) -> @LinuxRuntime.GType {
+pub fn type_next_base(
+  leaf_type : @LinuxRuntime.GType,
+  root_type : @LinuxRuntime.GType,
+) -> @LinuxRuntime.GType {
   let raw = c_g_type_next_base_function_(leaf_type.raw(), root_type.raw())
   @LinuxRuntime.GType::from_raw(raw)
 }
@@ -8801,19 +10609,21 @@ pub fn type_parent(type_ : @LinuxRuntime.GType) -> @LinuxRuntime.GType {
 }
 
 ///|
-extern "C" fn c_g_type_qname_function_(p_0 : UInt64) -> UInt = "mbt_gobject_g_type_qname"
+extern "C" fn c_g_type_qname_function_(p_0 : UInt64) -> UInt32 = "mbt_gobject_g_type_qname"
 
 ///|
 /// Get the corresponding quark of the type IDs name.
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_qname.html>
-pub fn type_qname(type_ : @LinuxRuntime.GType) -> UInt {
+pub fn type_qname(type_ : @LinuxRuntime.GType) -> UInt32 {
   let raw = c_g_type_qname_function_(type_.raw())
   raw
 }
 
 ///|
-extern "C" fn c_g_type_query_function_(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_query"
+extern "C" fn c_g_type_query_function_(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gobject_g_type_query"
 
 ///|
 /// Queries the type system for information about a specific type.
@@ -8829,28 +10639,43 @@ pub fn type_query(type_ : @LinuxRuntime.GType) -> TypeQuery {
 
 ///|
 #borrow(p_1, p_2)
-extern "C" fn c_g_type_register_dynamic_function_(p_0 : UInt64, p_1 : String, p_2 : @LinuxRuntime.GObjectHandle, p_3 : UInt) -> UInt64 = "mbt_gobject_g_type_register_dynamic"
+extern "C" fn c_g_type_register_dynamic_function_(
+  p_0 : UInt64,
+  p_1 : String,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  p_3 : UInt32,
+) -> UInt64 = "mbt_gobject_g_type_register_dynamic"
 
 ///|
 /// Registers @type_name as the name of a new dynamic type derived from
 /// @parent_type.  The type system uses the information contained in the
 ///
 /// Docs: <https://docs.gtk.org/gobject/func.type_register_dynamic.html>
-pub fn type_register_dynamic(parent_type : @LinuxRuntime.GType, type_name : String, plugin : &IsTypePlugin, flags? : TypeFlags = TypeFlags::empty()) -> @LinuxRuntime.GType {
+pub fn type_register_dynamic(
+  parent_type : @LinuxRuntime.GType,
+  type_name : String,
+  plugin : &IsTypePlugin,
+  flags~ : TypeFlags = TypeFlags::empty(),
+) -> @LinuxRuntime.GType {
   let arg_1 = type_name
   let arg_2 = @LinuxRuntime.IsGObject::as_gobject(plugin)
-  let raw = c_g_type_register_dynamic_function_(parent_type.raw(), arg_1, arg_2, flags.raw)
+  let raw = c_g_type_register_dynamic_function_(
+    parent_type.raw(),
+    arg_1,
+    arg_2,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_2)
   @LinuxRuntime.GType::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_g_type_test_flags_function_(p_0 : UInt64, p_1 : UInt) -> Bool = "mbt_gobject_g_type_test_flags"
+extern "C" fn c_g_type_test_flags_function_(p_0 : UInt64, p_1 : UInt32) -> Bool = "mbt_gobject_g_type_test_flags"
 
 ///|
 /// Docs: <https://docs.gtk.org/gobject/func.type_test_flags.html>
-pub fn type_test_flags(type_ : @LinuxRuntime.GType, flags : UInt) -> Bool {
+pub fn type_test_flags(type_ : @LinuxRuntime.GType, flags : UInt32) -> Bool {
   let raw = c_g_type_test_flags_function_(type_.raw(), flags)
   raw
 }

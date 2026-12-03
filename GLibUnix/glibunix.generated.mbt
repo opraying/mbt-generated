@@ -7,12 +7,12 @@
 pub(all) enum PipeEnd {
   Read
   Write
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GUnixPipeEnd` value.
-pub fn PipeEnd::to_raw(self : PipeEnd) -> Int {
+pub fn PipeEnd::to_raw(self : PipeEnd) -> Int32 {
   match self {
     Read => 0
     Write => 1
@@ -22,7 +22,7 @@ pub fn PipeEnd::to_raw(self : PipeEnd) -> Int {
 
 ///|
 /// Map a C `GUnixPipeEnd` value; unknown values become `Unknown(raw)`.
-pub fn PipeEnd::from_raw(raw : Int) -> PipeEnd {
+pub fn PipeEnd::from_raw(raw : Int32) -> PipeEnd {
   match raw {
     0 => Read
     1 => Write
@@ -31,7 +31,7 @@ pub fn PipeEnd::from_raw(raw : Int) -> PipeEnd {
 }
 
 ///|
-pub impl Eq for PipeEnd with equal(self, other) {
+pub impl Eq for PipeEnd with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -39,7 +39,7 @@ pub impl Eq for PipeEnd with equal(self, other) {
 pub extend PipeEnd with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PipeEnd with hash_combine(self, hasher) {
+pub impl Hash for PipeEnd with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -47,7 +47,7 @@ pub impl Hash for PipeEnd with hash_combine(self, hasher) {
 pub extend PipeEnd with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PipeEnd with output(self, logger) {
+pub impl Show for PipeEnd with fn output(self, logger) {
   let name = match self {
     Read => "PipeEnd::Read"
     Write => "PipeEnd::Write"
@@ -60,7 +60,7 @@ pub impl Show for PipeEnd with output(self, logger) {
 pub extend PipeEnd with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PipeEnd with to_repr(self) {
+pub impl @debug.Debug for PipeEnd with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -88,12 +88,12 @@ pub fn Pipe::as_boxed(self : Pipe) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Pipe with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Pipe with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Pipe with equal(self, other) {
+pub impl Eq for Pipe with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -101,7 +101,7 @@ pub impl Eq for Pipe with equal(self, other) {
 pub extend Pipe with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Pipe with hash_combine(self, hasher) {
+pub impl Hash for Pipe with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -109,7 +109,7 @@ pub impl Hash for Pipe with hash_combine(self, hasher) {
 pub extend Pipe with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Pipe with output(self, logger) {
+pub impl Show for Pipe with fn output(self, logger) {
   logger.write_string("Pipe@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -117,7 +117,7 @@ pub impl Show for Pipe with output(self, logger) {
 pub extend Pipe with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Pipe with to_repr(self) {
+pub impl @debug.Debug for Pipe with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -134,51 +134,78 @@ pub fn Pipe::new() -> Pipe {
 }
 
 ///|
-extern "C" fn c_g_closefrom_function_(p_0 : Int) -> Int = "mbt_glibunix_g_closefrom"
+extern "C" fn c_g_closefrom_function_(p_0 : Int32) -> Int32 = "mbt_glibunix_g_closefrom"
 
 ///|
 /// Close every file descriptor equal to or greater than @lowfd.
 ///
 /// Docs: <https://docs.gtk.org/glib-unix/func.closefrom.html>
-pub fn closefrom(lowfd : Int) -> Int {
+pub fn closefrom(lowfd : Int32) -> Int32 {
   let raw = c_g_closefrom_function_(lowfd)
   raw
 }
 
 ///|
-extern "C" fn c_g_unix_error_quark_function_() -> UInt = "mbt_glibunix_g_unix_error_quark"
+extern "C" fn c_g_unix_error_quark_function_() -> UInt32 = "mbt_glibunix_g_unix_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib-unix/func.error_quark.html>
-pub fn error_quark() -> UInt {
+pub fn error_quark() -> UInt32 {
   let raw = c_g_unix_error_quark_function_()
   raw
 }
 
 ///|
 #borrow(cb_closure)
-extern "C" fn c_g_unix_fd_add_full_function_(p_0 : Int, p_1 : Int, p_2 : UInt, cb_has : Bool, cb_invoke : FuncRef[((Int, UInt) -> Bool, Int, UInt) -> Int], cb_closure : (Int, UInt) -> Bool) -> UInt = "mbt_glibunix_g_unix_fd_add_full"
+extern "C" fn c_g_unix_fd_add_full_function_(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : UInt32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[((Int32, UInt32) -> Bool, Int32, UInt32) -> Int32],
+  cb_closure : (Int32, UInt32) -> Bool,
+) -> UInt32 = "mbt_glibunix_g_unix_fd_add_full"
 
 ///|
 /// Sets a function to be called when the IO condition, as specified by
 /// @condition becomes true for @fd.
 ///
 /// Docs: <https://docs.gtk.org/glib-unix/func.fd_add_full.html>
-pub fn fd_add_full(priority : Int, fd : Int, condition : @GLib.IOCondition, function : (Int, @GLib.IOCondition) -> Bool) -> UInt {
-  let cb_wrapped : (Int, UInt) -> Bool = fn(w_0, w_1) { (function)(w_0, @GLib.IOCondition::from_raw(w_1)) }
-  let raw = c_g_unix_fd_add_full_function_(priority, fd, condition.raw, true, fn(g, x_0, x_1) { if g(x_0, x_1) { 1 } else { 0 } }, cb_wrapped)
+pub fn fd_add_full(
+  priority : Int32,
+  fd : Int32,
+  condition : @GLib.IOCondition,
+  function : (Int32, @GLib.IOCondition) -> Bool,
+) -> UInt32 {
+  let cb_wrapped : (Int32, UInt32) -> Bool = fn(w_0, w_1) {
+    function(w_0, @GLib.IOCondition::from_raw(w_1))
+  }
+  let raw = c_g_unix_fd_add_full_function_(
+    priority,
+    fd,
+    condition.raw,
+    true,
+    fn(g, x_0, x_1) { if g(x_0, x_1) { 1 } else { 0 } },
+    cb_wrapped,
+  )
   raw
 }
 
 ///|
-extern "C" fn c_g_unix_fd_source_new_function_(p_0 : Int, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glibunix_g_unix_fd_source_new"
+extern "C" fn c_g_unix_fd_source_new_function_(
+  p_0 : Int32,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glibunix_g_unix_fd_source_new"
 
 ///|
 /// Creates a #GSource to watch for a particular I/O condition on a file
 /// descriptor.
 ///
 /// Docs: <https://docs.gtk.org/glib-unix/func.fd_source_new.html>
-pub fn fd_source_new(fd : Int, condition? : @GLib.IOCondition = @GLib.IOCondition::empty()) -> @GLib.Source {
+pub fn fd_source_new(
+  fd : Int32,
+  condition~ : @GLib.IOCondition = @GLib.IOCondition::empty(),
+) -> @GLib.Source {
   let raw = c_g_unix_fd_source_new_function_(fd, condition.raw)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @GLib.Source::from_boxed(h)
@@ -187,21 +214,24 @@ pub fn fd_source_new(fd : Int, condition? : @GLib.IOCondition = @GLib.IOConditio
 }
 
 ///|
-extern "C" fn c_g_fdwalk_set_cloexec_function_(p_0 : Int) -> Int = "mbt_glibunix_g_fdwalk_set_cloexec"
+extern "C" fn c_g_fdwalk_set_cloexec_function_(p_0 : Int32) -> Int32 = "mbt_glibunix_g_fdwalk_set_cloexec"
 
 ///|
 /// Mark every file descriptor equal to or greater than @lowfd to be closed
 /// at the next `execve()` or similar, as if via the `FD_CLOEXEC` flag.
 ///
 /// Docs: <https://docs.gtk.org/glib-unix/func.fdwalk_set_cloexec.html>
-pub fn fdwalk_set_cloexec(lowfd : Int) -> Int {
+pub fn fdwalk_set_cloexec(lowfd : Int32) -> Int32 {
   let raw = c_g_fdwalk_set_cloexec_function_(lowfd)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_open_pipe_function_(p_0 : FixedArray[Int], p_1 : Int) -> Bool = "mbt_glibunix_g_unix_open_pipe"
+extern "C" fn c_g_unix_open_pipe_function_(
+  p_0 : FixedArray[Int32],
+  p_1 : Int32,
+) -> Bool = "mbt_glibunix_g_unix_open_pipe"
 
 ///|
 /// Similar to the UNIX pipe() call, but on modern systems like Linux
@@ -209,15 +239,21 @@ extern "C" fn c_g_unix_open_pipe_function_(p_0 : FixedArray[Int], p_1 : Int) -> 
 /// the configured flags.
 ///
 /// Docs: <https://docs.gtk.org/glib-unix/func.open_pipe.html>
-pub fn open_pipe(fds : ArrayView[Int], flags : Int) -> Bool raise @LinuxRuntime.GError {
-  let arg_0 = FixedArray::makei((fds).length(), fn(idx_) { (fds)[idx_] })
+pub fn open_pipe(
+  fds : ArrayView[Int32],
+  flags : Int32,
+) -> Bool raise @LinuxRuntime.GError {
+  let arg_0 = FixedArray::makei(fds.length(), fn(idx_) { fds[idx_] })
   let raw = c_g_unix_open_pipe_function_(arg_0, flags)
   @LinuxRuntime.check_gerror()
   raw
 }
 
 ///|
-extern "C" fn c_g_unix_set_fd_nonblocking_function_(p_0 : Int, p_1 : Bool) -> Bool = "mbt_glibunix_g_unix_set_fd_nonblocking"
+extern "C" fn c_g_unix_set_fd_nonblocking_function_(
+  p_0 : Int32,
+  p_1 : Bool,
+) -> Bool = "mbt_glibunix_g_unix_set_fd_nonblocking"
 
 ///|
 /// Control the non-blocking state of the given file descriptor,
@@ -225,7 +261,10 @@ extern "C" fn c_g_unix_set_fd_nonblocking_function_(p_0 : Int, p_1 : Bool) -> Bo
 /// on some older ones may use %O_NDELAY.
 ///
 /// Docs: <https://docs.gtk.org/glib-unix/func.set_fd_nonblocking.html>
-pub fn set_fd_nonblocking(fd : Int, nonblock : Bool) -> Bool raise @LinuxRuntime.GError {
+pub fn set_fd_nonblocking(
+  fd : Int32,
+  nonblock : Bool,
+) -> Bool raise @LinuxRuntime.GError {
   let raw = c_g_unix_set_fd_nonblocking_function_(fd, nonblock)
   @LinuxRuntime.check_gerror()
   raw
@@ -233,7 +272,13 @@ pub fn set_fd_nonblocking(fd : Int, nonblock : Bool) -> Bool raise @LinuxRuntime
 
 ///|
 #borrow(cb_closure)
-extern "C" fn c_g_unix_signal_add_full_function_(p_0 : Int, p_1 : Int, cb_has : Bool, cb_invoke : FuncRef[(() -> Bool) -> Int], cb_closure : () -> Bool) -> UInt = "mbt_glibunix_g_unix_signal_add_full"
+extern "C" fn c_g_unix_signal_add_full_function_(
+  p_0 : Int32,
+  p_1 : Int32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Bool) -> Int32],
+  cb_closure : () -> Bool,
+) -> UInt32 = "mbt_glibunix_g_unix_signal_add_full"
 
 ///|
 /// A convenience function for g_unix_signal_source_new(), which
@@ -241,14 +286,26 @@ extern "C" fn c_g_unix_signal_add_full_function_(p_0 : Int, p_1 : Int, cb_has : 
 /// using g_source_remove().
 ///
 /// Docs: <https://docs.gtk.org/glib-unix/func.signal_add_full.html>
-pub fn signal_add_full(priority : Int, signum : Int, handler : () -> Bool) -> UInt {
-  let cb_wrapped : () -> Bool = fn() { (handler)() }
-  let raw = c_g_unix_signal_add_full_function_(priority, signum, true, fn(g) { if g() { 1 } else { 0 } }, cb_wrapped)
+pub fn signal_add_full(
+  priority : Int32,
+  signum : Int32,
+  handler : () -> Bool,
+) -> UInt32 {
+  let cb_wrapped : () -> Bool = fn() { handler() }
+  let raw = c_g_unix_signal_add_full_function_(
+    priority,
+    signum,
+    true,
+    fn(g) { if g() { 1 } else { 0 } },
+    cb_wrapped,
+  )
   raw
 }
 
 ///|
-extern "C" fn c_g_unix_signal_source_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glibunix_g_unix_signal_source_new"
+extern "C" fn c_g_unix_signal_source_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glibunix_g_unix_signal_source_new"
 
 ///|
 /// Create a #GSource that will be dispatched upon delivery of the UNIX
@@ -256,7 +313,7 @@ extern "C" fn c_g_unix_signal_source_new_function_(p_0 : Int) -> @LinuxRuntime.N
 /// `SIGTERM` can be monitored.  In GLib 2.36, `SIGUSR1` and `SIGUSR2`
 ///
 /// Docs: <https://docs.gtk.org/glib-unix/func.signal_source_new.html>
-pub fn signal_source_new(signum : Int) -> @GLib.Source {
+pub fn signal_source_new(signum : Int32) -> @GLib.Source {
   let raw = c_g_unix_signal_source_new_function_(signum)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @GLib.Source::from_boxed(h)

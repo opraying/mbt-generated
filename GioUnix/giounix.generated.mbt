@@ -25,12 +25,12 @@ pub fn MountEntry::as_boxed(self : MountEntry) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MountEntry with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MountEntry with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MountEntry with equal(self, other) {
+pub impl Eq for MountEntry with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -38,7 +38,7 @@ pub impl Eq for MountEntry with equal(self, other) {
 pub extend MountEntry with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MountEntry with hash_combine(self, hasher) {
+pub impl Hash for MountEntry with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -46,7 +46,7 @@ pub impl Hash for MountEntry with hash_combine(self, hasher) {
 pub extend MountEntry with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MountEntry with output(self, logger) {
+pub impl Show for MountEntry with fn output(self, logger) {
   logger.write_string("MountEntry@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -54,7 +54,7 @@ pub impl Show for MountEntry with output(self, logger) {
 pub extend MountEntry with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MountEntry with to_repr(self) {
+pub impl @debug.Debug for MountEntry with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -71,12 +71,12 @@ pub fn MountEntry::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MountEntry with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MountEntry with fn from_boxed(h) {
   MountEntry(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MountEntry with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MountEntry with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MountEntry_get_type())
 }
 
@@ -100,12 +100,12 @@ pub fn MountPoint::as_boxed(self : MountPoint) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MountPoint with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MountPoint with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MountPoint with equal(self, other) {
+pub impl Eq for MountPoint with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -113,7 +113,7 @@ pub impl Eq for MountPoint with equal(self, other) {
 pub extend MountPoint with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MountPoint with hash_combine(self, hasher) {
+pub impl Hash for MountPoint with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -121,7 +121,7 @@ pub impl Hash for MountPoint with hash_combine(self, hasher) {
 pub extend MountPoint with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MountPoint with output(self, logger) {
+pub impl Show for MountPoint with fn output(self, logger) {
   logger.write_string("MountPoint@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -129,7 +129,7 @@ pub impl Show for MountPoint with output(self, logger) {
 pub extend MountPoint with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MountPoint with to_repr(self) {
+pub impl @debug.Debug for MountPoint with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -146,24 +146,27 @@ pub fn MountPoint::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MountPoint with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MountPoint with fn from_boxed(h) {
   MountPoint(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MountPoint with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MountPoint with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MountPoint_get_type())
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_unix_mount_point_compare_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_giounix_g_unix_mount_point_compare"
+extern "C" fn c_g_unix_mount_point_compare_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_giounix_g_unix_mount_point_compare"
 
 ///|
 /// Compares two Unix mount points.
 ///
 /// Docs: <https://docs.gtk.org/gio-unix/method.MountPoint.compare.html>
-pub fn MountPoint::compare(self : MountPoint, mount2 : MountPoint) -> Int {
+pub fn MountPoint::compare(self : MountPoint, mount2 : MountPoint) -> Int32 {
   let self_h = self.0
   let arg_0 = mount2.as_boxed()
   let raw = c_g_unix_mount_point_compare_method_MountPoint(self_h, arg_0)
@@ -174,7 +177,9 @@ pub fn MountPoint::compare(self : MountPoint, mount2 : MountPoint) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_copy_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_point_copy"
+extern "C" fn c_g_unix_mount_point_copy_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_point_copy"
 
 ///|
 /// Makes a copy of @mount_point.
@@ -192,7 +197,9 @@ pub fn MountPoint::copy(self : MountPoint) -> MountPoint {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_get_device_path_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_point_get_device_path"
+extern "C" fn c_g_unix_mount_point_get_device_path_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_point_get_device_path"
 
 ///|
 /// Gets the device path for a Unix mount point.
@@ -207,7 +214,9 @@ pub fn MountPoint::device_path(self : MountPoint) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_get_fs_type_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_point_get_fs_type"
+extern "C" fn c_g_unix_mount_point_get_fs_type_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_point_get_fs_type"
 
 ///|
 /// Gets the file system type for the mount point.
@@ -222,7 +231,9 @@ pub fn MountPoint::fs_type(self : MountPoint) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_get_mount_path_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_point_get_mount_path"
+extern "C" fn c_g_unix_mount_point_get_mount_path_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_point_get_mount_path"
 
 ///|
 /// Gets the mount path for a Unix mount point.
@@ -237,7 +248,9 @@ pub fn MountPoint::mount_path(self : MountPoint) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_get_options_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_point_get_options"
+extern "C" fn c_g_unix_mount_point_get_options_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_point_get_options"
 
 ///|
 /// Gets the options for the mount point.
@@ -252,7 +265,9 @@ pub fn MountPoint::options(self : MountPoint) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_guess_can_eject_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_giounix_g_unix_mount_point_guess_can_eject"
+extern "C" fn c_g_unix_mount_point_guess_can_eject_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_giounix_g_unix_mount_point_guess_can_eject"
 
 ///|
 /// Guesses whether a Unix mount point can be ejected.
@@ -267,7 +282,9 @@ pub fn MountPoint::guess_can_eject(self : MountPoint) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_guess_icon_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_point_guess_icon"
+extern "C" fn c_g_unix_mount_point_guess_icon_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_point_guess_icon"
 
 ///|
 /// Guesses the icon of a Unix mount point.
@@ -285,7 +302,9 @@ pub fn MountPoint::guess_icon(self : MountPoint) -> @Gio.Icon {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_guess_name_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_point_guess_name"
+extern "C" fn c_g_unix_mount_point_guess_name_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_point_guess_name"
 
 ///|
 /// Guesses the name of a Unix mount point.
@@ -300,7 +319,9 @@ pub fn MountPoint::guess_name(self : MountPoint) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_guess_symbolic_icon_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_point_guess_symbolic_icon"
+extern "C" fn c_g_unix_mount_point_guess_symbolic_icon_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_point_guess_symbolic_icon"
 
 ///|
 /// Guesses the symbolic icon of a Unix mount point.
@@ -318,7 +339,9 @@ pub fn MountPoint::guess_symbolic_icon(self : MountPoint) -> @Gio.Icon {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_is_loopback_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_giounix_g_unix_mount_point_is_loopback"
+extern "C" fn c_g_unix_mount_point_is_loopback_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_giounix_g_unix_mount_point_is_loopback"
 
 ///|
 /// Checks if a Unix mount point is a loopback device.
@@ -333,7 +356,9 @@ pub fn MountPoint::is_loopback(self : MountPoint) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_is_readonly_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_giounix_g_unix_mount_point_is_readonly"
+extern "C" fn c_g_unix_mount_point_is_readonly_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_giounix_g_unix_mount_point_is_readonly"
 
 ///|
 /// Checks if a Unix mount point is read only.
@@ -348,7 +373,9 @@ pub fn MountPoint::is_readonly(self : MountPoint) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_point_is_user_mountable_method_MountPoint(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_giounix_g_unix_mount_point_is_user_mountable"
+extern "C" fn c_g_unix_mount_point_is_user_mountable_method_MountPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_giounix_g_unix_mount_point_is_user_mountable"
 
 ///|
 /// Checks if a Unix mount point is mountable by the user.
@@ -363,7 +390,10 @@ pub fn MountPoint::is_user_mountable(self : MountPoint) -> Bool {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_g_unix_mount_point_at_function_MountPoint(p_0 : String, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_point_at"
+extern "C" fn c_g_unix_mount_point_at_function_MountPoint(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_point_at"
 
 ///|
 /// Gets a [struct@GioUnix.MountPoint] for a given mount path.
@@ -389,65 +419,92 @@ extern "C" fn c_DesktopAppInfoLookup_get_type() -> UInt64 = "mbt_giounix_g_deskt
 ///|
 /// Methods of `DesktopAppInfoLookup`, available on it and every subtype; `as_giounix_desktop_app_info_lookup` upcasts.
 pub(open) trait IsDesktopAppInfoLookup: @LinuxRuntime.IsGObject {
-  as_giounix_desktop_app_info_lookup(Self) -> DesktopAppInfoLookup
+  fn as_giounix_desktop_app_info_lookup(Self) -> DesktopAppInfoLookup
   /// Gets the default application for launching applications
   /// using this URI scheme for a particular [iface@GioUnix.DesktopAppInfoLookup]
   /// implementation.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfoLookup.get_default_for_uri_scheme.html>
-  get_default_for_uri_scheme(Self, String) -> @Gio.AppInfo? = _
+  fn get_default_for_uri_scheme(Self, String) -> @Gio.AppInfo? = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_desktop_app_info_lookup_get_default_for_uri_scheme_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_desktop_app_info_lookup_get_default_for_uri_scheme"
+extern "C" fn c_g_desktop_app_info_lookup_get_default_for_uri_scheme_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_desktop_app_info_lookup_get_default_for_uri_scheme"
 
 ///|
-impl IsDesktopAppInfoLookup with get_default_for_uri_scheme(self, uri_scheme : String) {
+impl IsDesktopAppInfoLookup with fn get_default_for_uri_scheme(
+  self,
+  uri_scheme : String,
+) {
   let self_h = self.as_giounix_desktop_app_info_lookup().0
   let arg_0 = uri_scheme
-  let raw = c_g_desktop_app_info_lookup_get_default_for_uri_scheme_method_(self_h, arg_0)
+  let raw = c_g_desktop_app_info_lookup_get_default_for_uri_scheme_method_(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.adopt_gobject(raw).map(@Gio.AppInfo::from_gobject)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for DesktopAppInfoLookup with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for DesktopAppInfoLookup with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend DesktopAppInfoLookup with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend DesktopAppInfoLookup with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn DesktopAppInfoLookup::tap(self : DesktopAppInfoLookup, f : (DesktopAppInfoLookup) -> Unit raise?) -> DesktopAppInfoLookup raise? {
+pub fn DesktopAppInfoLookup::tap(
+  self : DesktopAppInfoLookup,
+  f : (DesktopAppInfoLookup) -> Unit raise?,
+) -> DesktopAppInfoLookup raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for DesktopAppInfoLookup with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for DesktopAppInfoLookup with fn from_gobject(
+  h,
+) {
   DesktopAppInfoLookup(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for DesktopAppInfoLookup with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for DesktopAppInfoLookup with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_DesktopAppInfoLookup_get_type())
 }
 
 ///|
-pub extend DesktopAppInfoLookup with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend DesktopAppInfoLookup with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `DesktopAppInfoLookup` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] DesktopAppInfoLookup::cast(obj : S) -> DesktopAppInfoLookup? {
+pub fn[S : @LinuxRuntime.IsGObject] DesktopAppInfoLookup::cast(
+  obj : S,
+) -> DesktopAppInfoLookup? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for DesktopAppInfoLookup with equal(self, other) {
+pub impl Eq for DesktopAppInfoLookup with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -455,7 +512,7 @@ pub impl Eq for DesktopAppInfoLookup with equal(self, other) {
 pub extend DesktopAppInfoLookup with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DesktopAppInfoLookup with hash_combine(self, hasher) {
+pub impl Hash for DesktopAppInfoLookup with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -463,7 +520,7 @@ pub impl Hash for DesktopAppInfoLookup with hash_combine(self, hasher) {
 pub extend DesktopAppInfoLookup with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DesktopAppInfoLookup with output(self, logger) {
+pub impl Show for DesktopAppInfoLookup with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -471,7 +528,7 @@ pub impl Show for DesktopAppInfoLookup with output(self, logger) {
 pub extend DesktopAppInfoLookup with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DesktopAppInfoLookup with to_repr(self) {
+pub impl @debug.Debug for DesktopAppInfoLookup with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -479,12 +536,17 @@ pub impl @debug.Debug for DesktopAppInfoLookup with to_repr(self) {
 pub extend DesktopAppInfoLookup with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsDesktopAppInfoLookup for DesktopAppInfoLookup with as_giounix_desktop_app_info_lookup(self) {
+pub impl IsDesktopAppInfoLookup for DesktopAppInfoLookup with fn as_giounix_desktop_app_info_lookup(
+  self,
+) {
   self
 }
 
 ///|
-pub extend DesktopAppInfoLookup with IsDesktopAppInfoLookup::{as_giounix_desktop_app_info_lookup, get_default_for_uri_scheme}
+pub extend DesktopAppInfoLookup with IsDesktopAppInfoLookup::{
+  as_giounix_desktop_app_info_lookup,
+  get_default_for_uri_scheme,
+}
 
 ///|
 /// `GFileDescriptorBased` is an interface for file descriptor based IO.
@@ -498,19 +560,21 @@ extern "C" fn c_FileDescriptorBased_get_type() -> UInt64 = "mbt_giounix_g_file_d
 ///|
 /// Methods of `FileDescriptorBased`, available on it and every subtype; `as_giounix_file_descriptor_based` upcasts.
 pub(open) trait IsFileDescriptorBased: @LinuxRuntime.IsGObject {
-  as_giounix_file_descriptor_based(Self) -> FileDescriptorBased
+  fn as_giounix_file_descriptor_based(Self) -> FileDescriptorBased
   /// Gets the underlying file descriptor.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.FileDescriptorBased.get_fd.html>
-  fd(Self) -> Int = _
+  fn fd(Self) -> Int32 = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_file_descriptor_based_get_fd_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_giounix_g_file_descriptor_based_get_fd"
+extern "C" fn c_g_file_descriptor_based_get_fd_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_giounix_g_file_descriptor_based_get_fd"
 
 ///|
-impl IsFileDescriptorBased with fd(self) {
+impl IsFileDescriptorBased with fn fd(self) {
   let self_h = self.as_giounix_file_descriptor_based().0
   let raw = c_g_file_descriptor_based_get_fd_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -518,41 +582,60 @@ impl IsFileDescriptorBased with fd(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for FileDescriptorBased with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for FileDescriptorBased with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend FileDescriptorBased with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend FileDescriptorBased with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn FileDescriptorBased::tap(self : FileDescriptorBased, f : (FileDescriptorBased) -> Unit raise?) -> FileDescriptorBased raise? {
+pub fn FileDescriptorBased::tap(
+  self : FileDescriptorBased,
+  f : (FileDescriptorBased) -> Unit raise?,
+) -> FileDescriptorBased raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FileDescriptorBased with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for FileDescriptorBased with fn from_gobject(
+  h,
+) {
   FileDescriptorBased(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FileDescriptorBased with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for FileDescriptorBased with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FileDescriptorBased_get_type())
 }
 
 ///|
-pub extend FileDescriptorBased with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend FileDescriptorBased with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `FileDescriptorBased` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] FileDescriptorBased::cast(obj : S) -> FileDescriptorBased? {
+pub fn[S : @LinuxRuntime.IsGObject] FileDescriptorBased::cast(
+  obj : S,
+) -> FileDescriptorBased? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for FileDescriptorBased with equal(self, other) {
+pub impl Eq for FileDescriptorBased with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -560,7 +643,7 @@ pub impl Eq for FileDescriptorBased with equal(self, other) {
 pub extend FileDescriptorBased with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FileDescriptorBased with hash_combine(self, hasher) {
+pub impl Hash for FileDescriptorBased with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -568,7 +651,7 @@ pub impl Hash for FileDescriptorBased with hash_combine(self, hasher) {
 pub extend FileDescriptorBased with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FileDescriptorBased with output(self, logger) {
+pub impl Show for FileDescriptorBased with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -576,7 +659,7 @@ pub impl Show for FileDescriptorBased with output(self, logger) {
 pub extend FileDescriptorBased with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FileDescriptorBased with to_repr(self) {
+pub impl @debug.Debug for FileDescriptorBased with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -584,12 +667,17 @@ pub impl @debug.Debug for FileDescriptorBased with to_repr(self) {
 pub extend FileDescriptorBased with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFileDescriptorBased for FileDescriptorBased with as_giounix_file_descriptor_based(self) {
+pub impl IsFileDescriptorBased for FileDescriptorBased with fn as_giounix_file_descriptor_based(
+  self,
+) {
   self
 }
 
 ///|
-pub extend FileDescriptorBased with IsFileDescriptorBased::{as_giounix_file_descriptor_based, fd}
+pub extend FileDescriptorBased with IsFileDescriptorBased::{
+  as_giounix_file_descriptor_based,
+  fd,
+}
 
 ///|
 /// `GDesktopAppInfo` is an implementation of [iface@Gio.AppInfo] based on
@@ -604,93 +692,96 @@ extern "C" fn c_DesktopAppInfo_get_type() -> UInt64 = "mbt_giounix_g_desktop_app
 ///|
 /// Methods of `DesktopAppInfo`, available on it and every subtype; `as_giounix_desktop_app_info` upcasts.
 pub(open) trait IsDesktopAppInfo: @GObject.IsObject {
-  as_giounix_desktop_app_info(Self) -> DesktopAppInfo
+  fn as_giounix_desktop_app_info(Self) -> DesktopAppInfo
   /// Gets the user-visible display name of the
   /// [‘additional application actions’](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s11.html)
   /// specified by @action_name.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_action_name.html>
-  get_action_name(Self, String) -> String = _
+  fn get_action_name(Self, String) -> String = _
   /// Looks up a boolean value in the keyfile backing @info.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_boolean.html>
-  get_boolean(Self, String) -> Bool = _
+  fn get_boolean(Self, String) -> Bool = _
   /// Gets the categories from the desktop file.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_categories.html>
-  categories(Self) -> String? = _
+  fn categories(Self) -> String? = _
   /// When @info was created from a known filename, return it.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_filename.html>
-  filename(Self) -> String? = _
+  fn filename(Self) -> String? = _
   /// Gets the generic name from the desktop file.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_generic_name.html>
-  generic_name(Self) -> String? = _
+  fn generic_name(Self) -> String? = _
   /// A desktop file is hidden if the
   /// [`Hidden` key](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-hidden)
   /// in it is set to `True`.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_is_hidden.html>
-  is_hidden(Self) -> Bool = _
+  fn is_hidden(Self) -> Bool = _
   /// Gets the keywords from the desktop file.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_keywords.html>
-  keywords(Self) -> Array[String]? = _
+  fn keywords(Self) -> Array[String]? = _
   /// Looks up a localized string value in the keyfile backing @info
   /// translated to the current locale.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_locale_string.html>
-  get_locale_string(Self, String) -> String? = _
+  fn get_locale_string(Self, String) -> String? = _
   /// Gets the value of the
   /// [`NoDisplay` key](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-nodisplay)
   /// which helps determine if the application info should be shown in menus. See
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_nodisplay.html>
-  nodisplay(Self) -> Bool = _
+  fn nodisplay(Self) -> Bool = _
   /// Checks if the application info should be shown in menus that list available
   /// applications for a specific name of the desktop, based on the
   /// [`OnlyShowIn`](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s06.html#key-onlyshowin)
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_show_in.html>
-  get_show_in(Self, String?) -> Bool = _
+  fn get_show_in(Self, String?) -> Bool = _
   /// Retrieves the `StartupWMClass` field from @info. This represents the
   /// `WM_CLASS` property of the main window of the application, if launched
   /// through @info.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_startup_wm_class.html>
-  startup_wm_class(Self) -> String? = _
+  fn startup_wm_class(Self) -> String? = _
   /// Looks up a string value in the keyfile backing @info.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_string.html>
-  get_string(Self, String) -> String? = _
+  fn get_string(Self, String) -> String? = _
   /// Looks up a string list value in the keyfile backing @info.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.get_string_list.html>
-  get_string_list(Self, String) -> Array[String] = _
+  fn get_string_list(Self, String) -> Array[String] = _
   /// Returns whether @key exists in the `Desktop Entry` group
   /// of the keyfile backing @info.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.has_key.html>
-  has_key(Self, String) -> Bool = _
+  fn has_key(Self, String) -> Bool = _
   /// Activates the named application action.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.launch_action.html>
-  launch_action(Self, String, launch_context? : &@Gio.IsAppLaunchContext) -> Unit = _
+  fn launch_action(Self, String, launch_context? : &@Gio.IsAppLaunchContext) -> Unit = _
   /// Returns the list of
   /// [‘additional application actions’](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s11.html)
   /// supported on the desktop file, as per the desktop file specification.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.DesktopAppInfo.list_actions.html>
-  list_actions(Self) -> Array[String] = _
+  fn list_actions(Self) -> Array[String] = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_desktop_app_info_get_action_name_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> String = "mbt_giounix_g_desktop_app_info_get_action_name"
+extern "C" fn c_g_desktop_app_info_get_action_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> String = "mbt_giounix_g_desktop_app_info_get_action_name"
 
 ///|
-impl IsDesktopAppInfo with get_action_name(self, action_name : String) {
+impl IsDesktopAppInfo with fn get_action_name(self, action_name : String) {
   let self_h = self.as_giounix_desktop_app_info().0
   let arg_0 = action_name
   let raw = c_g_desktop_app_info_get_action_name_method_(self_h, arg_0)
@@ -701,10 +792,13 @@ impl IsDesktopAppInfo with get_action_name(self, action_name : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_desktop_app_info_get_boolean_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_giounix_g_desktop_app_info_get_boolean"
+extern "C" fn c_g_desktop_app_info_get_boolean_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_giounix_g_desktop_app_info_get_boolean"
 
 ///|
-impl IsDesktopAppInfo with get_boolean(self, key : String) {
+impl IsDesktopAppInfo with fn get_boolean(self, key : String) {
   let self_h = self.as_giounix_desktop_app_info().0
   let arg_0 = key
   let raw = c_g_desktop_app_info_get_boolean_method_(self_h, arg_0)
@@ -715,10 +809,12 @@ impl IsDesktopAppInfo with get_boolean(self, key : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_desktop_app_info_get_categories_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_giounix_g_desktop_app_info_get_categories"
+extern "C" fn c_g_desktop_app_info_get_categories_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_giounix_g_desktop_app_info_get_categories"
 
 ///|
-impl IsDesktopAppInfo with categories(self) {
+impl IsDesktopAppInfo with fn categories(self) {
   let self_h = self.as_giounix_desktop_app_info().0
   let raw = c_g_desktop_app_info_get_categories_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -727,10 +823,12 @@ impl IsDesktopAppInfo with categories(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_desktop_app_info_get_filename_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_giounix_g_desktop_app_info_get_filename"
+extern "C" fn c_g_desktop_app_info_get_filename_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_giounix_g_desktop_app_info_get_filename"
 
 ///|
-impl IsDesktopAppInfo with filename(self) {
+impl IsDesktopAppInfo with fn filename(self) {
   let self_h = self.as_giounix_desktop_app_info().0
   let raw = c_g_desktop_app_info_get_filename_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -739,10 +837,12 @@ impl IsDesktopAppInfo with filename(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_desktop_app_info_get_generic_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_giounix_g_desktop_app_info_get_generic_name"
+extern "C" fn c_g_desktop_app_info_get_generic_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_giounix_g_desktop_app_info_get_generic_name"
 
 ///|
-impl IsDesktopAppInfo with generic_name(self) {
+impl IsDesktopAppInfo with fn generic_name(self) {
   let self_h = self.as_giounix_desktop_app_info().0
   let raw = c_g_desktop_app_info_get_generic_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -751,10 +851,12 @@ impl IsDesktopAppInfo with generic_name(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_desktop_app_info_get_is_hidden_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_giounix_g_desktop_app_info_get_is_hidden"
+extern "C" fn c_g_desktop_app_info_get_is_hidden_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_giounix_g_desktop_app_info_get_is_hidden"
 
 ///|
-impl IsDesktopAppInfo with is_hidden(self) {
+impl IsDesktopAppInfo with fn is_hidden(self) {
   let self_h = self.as_giounix_desktop_app_info().0
   let raw = c_g_desktop_app_info_get_is_hidden_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -763,10 +865,12 @@ impl IsDesktopAppInfo with is_hidden(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_desktop_app_info_get_keywords_method_(self_h : @LinuxRuntime.GObjectHandle) -> FixedArray[String] = "mbt_giounix_g_desktop_app_info_get_keywords"
+extern "C" fn c_g_desktop_app_info_get_keywords_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[String] = "mbt_giounix_g_desktop_app_info_get_keywords"
 
 ///|
-impl IsDesktopAppInfo with keywords(self) {
+impl IsDesktopAppInfo with fn keywords(self) {
   let self_h = self.as_giounix_desktop_app_info().0
   let raw = c_g_desktop_app_info_get_keywords_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -775,10 +879,13 @@ impl IsDesktopAppInfo with keywords(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_desktop_app_info_get_locale_string_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> String = "mbt_giounix_g_desktop_app_info_get_locale_string"
+extern "C" fn c_g_desktop_app_info_get_locale_string_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> String = "mbt_giounix_g_desktop_app_info_get_locale_string"
 
 ///|
-impl IsDesktopAppInfo with get_locale_string(self, key : String) {
+impl IsDesktopAppInfo with fn get_locale_string(self, key : String) {
   let self_h = self.as_giounix_desktop_app_info().0
   let arg_0 = key
   let raw = c_g_desktop_app_info_get_locale_string_method_(self_h, arg_0)
@@ -789,10 +896,12 @@ impl IsDesktopAppInfo with get_locale_string(self, key : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_desktop_app_info_get_nodisplay_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_giounix_g_desktop_app_info_get_nodisplay"
+extern "C" fn c_g_desktop_app_info_get_nodisplay_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_giounix_g_desktop_app_info_get_nodisplay"
 
 ///|
-impl IsDesktopAppInfo with nodisplay(self) {
+impl IsDesktopAppInfo with fn nodisplay(self) {
   let self_h = self.as_giounix_desktop_app_info().0
   let raw = c_g_desktop_app_info_get_nodisplay_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -801,10 +910,13 @@ impl IsDesktopAppInfo with nodisplay(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_desktop_app_info_get_show_in_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_giounix_g_desktop_app_info_get_show_in"
+extern "C" fn c_g_desktop_app_info_get_show_in_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_giounix_g_desktop_app_info_get_show_in"
 
 ///|
-impl IsDesktopAppInfo with get_show_in(self, desktop_env : String?) {
+impl IsDesktopAppInfo with fn get_show_in(self, desktop_env : String?) {
   let self_h = self.as_giounix_desktop_app_info().0
   let arg_0 = @LinuxRuntime.string_or_null(desktop_env)
   let raw = c_g_desktop_app_info_get_show_in_method_(self_h, arg_0)
@@ -815,10 +927,12 @@ impl IsDesktopAppInfo with get_show_in(self, desktop_env : String?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_desktop_app_info_get_startup_wm_class_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_giounix_g_desktop_app_info_get_startup_wm_class"
+extern "C" fn c_g_desktop_app_info_get_startup_wm_class_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_giounix_g_desktop_app_info_get_startup_wm_class"
 
 ///|
-impl IsDesktopAppInfo with startup_wm_class(self) {
+impl IsDesktopAppInfo with fn startup_wm_class(self) {
   let self_h = self.as_giounix_desktop_app_info().0
   let raw = c_g_desktop_app_info_get_startup_wm_class_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -827,10 +941,13 @@ impl IsDesktopAppInfo with startup_wm_class(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_desktop_app_info_get_string_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> String = "mbt_giounix_g_desktop_app_info_get_string"
+extern "C" fn c_g_desktop_app_info_get_string_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> String = "mbt_giounix_g_desktop_app_info_get_string"
 
 ///|
-impl IsDesktopAppInfo with get_string(self, key : String) {
+impl IsDesktopAppInfo with fn get_string(self, key : String) {
   let self_h = self.as_giounix_desktop_app_info().0
   let arg_0 = key
   let raw = c_g_desktop_app_info_get_string_method_(self_h, arg_0)
@@ -841,10 +958,13 @@ impl IsDesktopAppInfo with get_string(self, key : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_desktop_app_info_get_string_list_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> FixedArray[String] = "mbt_giounix_g_desktop_app_info_get_string_list"
+extern "C" fn c_g_desktop_app_info_get_string_list_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> FixedArray[String] = "mbt_giounix_g_desktop_app_info_get_string_list"
 
 ///|
-impl IsDesktopAppInfo with get_string_list(self, key : String) {
+impl IsDesktopAppInfo with fn get_string_list(self, key : String) {
   let self_h = self.as_giounix_desktop_app_info().0
   let arg_0 = key
   let raw = c_g_desktop_app_info_get_string_list_method_(self_h, arg_0)
@@ -855,10 +975,13 @@ impl IsDesktopAppInfo with get_string_list(self, key : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_desktop_app_info_has_key_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_giounix_g_desktop_app_info_has_key"
+extern "C" fn c_g_desktop_app_info_has_key_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_giounix_g_desktop_app_info_has_key"
 
 ///|
-impl IsDesktopAppInfo with has_key(self, key : String) {
+impl IsDesktopAppInfo with fn has_key(self, key : String) {
   let self_h = self.as_giounix_desktop_app_info().0
   let arg_0 = key
   let raw = c_g_desktop_app_info_has_key_method_(self_h, arg_0)
@@ -869,13 +992,23 @@ impl IsDesktopAppInfo with has_key(self, key : String) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_desktop_app_info_launch_action_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_giounix_g_desktop_app_info_launch_action"
+extern "C" fn c_g_desktop_app_info_launch_action_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_giounix_g_desktop_app_info_launch_action"
 
 ///|
-impl IsDesktopAppInfo with launch_action(self, action_name : String, launch_context? : &@Gio.IsAppLaunchContext) {
+impl IsDesktopAppInfo with fn launch_action(
+  self,
+  action_name : String,
+  launch_context? : &@Gio.IsAppLaunchContext,
+) {
   let self_h = self.as_giounix_desktop_app_info().0
   let arg_0 = action_name
-  let arg_1 = @LinuxRuntime.gobject_or_none(launch_context.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    launch_context.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_g_desktop_app_info_launch_action_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -884,10 +1017,12 @@ impl IsDesktopAppInfo with launch_action(self, action_name : String, launch_cont
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_desktop_app_info_list_actions_method_(self_h : @LinuxRuntime.GObjectHandle) -> FixedArray[String] = "mbt_giounix_g_desktop_app_info_list_actions"
+extern "C" fn c_g_desktop_app_info_list_actions_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[String] = "mbt_giounix_g_desktop_app_info_list_actions"
 
 ///|
-impl IsDesktopAppInfo with list_actions(self) {
+impl IsDesktopAppInfo with fn list_actions(self) {
   let self_h = self.as_giounix_desktop_app_info().0
   let raw = c_g_desktop_app_info_list_actions_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -896,7 +1031,9 @@ impl IsDesktopAppInfo with list_actions(self) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_desktop_app_info_new_constructor_DesktopAppInfo(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_desktop_app_info_new"
+extern "C" fn c_g_desktop_app_info_new_constructor_DesktopAppInfo(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_desktop_app_info_new"
 
 ///|
 /// Creates a new [class@GioUnix.DesktopAppInfo] based on a desktop file ID.
@@ -911,7 +1048,9 @@ pub fn DesktopAppInfo::new(desktop_id : String) -> DesktopAppInfo? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_desktop_app_info_new_from_filename_constructor_DesktopAppInfo(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_desktop_app_info_new_from_filename"
+extern "C" fn c_g_desktop_app_info_new_from_filename_constructor_DesktopAppInfo(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_desktop_app_info_new_from_filename"
 
 ///|
 /// Creates a new [class@GioUnix.DesktopAppInfo].
@@ -919,44 +1058,60 @@ extern "C" fn c_g_desktop_app_info_new_from_filename_constructor_DesktopAppInfo(
 /// Docs: <https://docs.gtk.org/gio-unix/ctor.DesktopAppInfo.new_from_filename.html>
 pub fn DesktopAppInfo::new_from_filename(filename : String) -> DesktopAppInfo? {
   let arg_0 = filename
-  let raw = c_g_desktop_app_info_new_from_filename_constructor_DesktopAppInfo(arg_0)
+  let raw = c_g_desktop_app_info_new_from_filename_constructor_DesktopAppInfo(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.adopt_gobject(raw).map(DesktopAppInfo::from_gobject)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_desktop_app_info_new_from_keyfile_constructor_DesktopAppInfo(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_desktop_app_info_new_from_keyfile"
+extern "C" fn c_g_desktop_app_info_new_from_keyfile_constructor_DesktopAppInfo(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_desktop_app_info_new_from_keyfile"
 
 ///|
 /// Creates a new [class@GioUnix.DesktopAppInfo].
 ///
 /// Docs: <https://docs.gtk.org/gio-unix/ctor.DesktopAppInfo.new_from_keyfile.html>
-pub fn DesktopAppInfo::new_from_keyfile(key_file : @GLib.KeyFile) -> DesktopAppInfo? {
+pub fn DesktopAppInfo::new_from_keyfile(
+  key_file : @GLib.KeyFile,
+) -> DesktopAppInfo? {
   let arg_0 = key_file.as_boxed()
-  let raw = c_g_desktop_app_info_new_from_keyfile_constructor_DesktopAppInfo(arg_0)
+  let raw = c_g_desktop_app_info_new_from_keyfile_constructor_DesktopAppInfo(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_gobject(raw).map(DesktopAppInfo::from_gobject)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_desktop_app_info_get_implementations_function_DesktopAppInfo(p_0 : String) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_giounix_g_desktop_app_info_get_implementations"
+extern "C" fn c_g_desktop_app_info_get_implementations_function_DesktopAppInfo(
+  p_0 : String,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_giounix_g_desktop_app_info_get_implementations"
 
 ///|
 /// Gets all applications that implement @interface.
 ///
 /// Docs: <https://docs.gtk.org/gio-unix/type_func.DesktopAppInfo.get_implementations.html>
-pub fn DesktopAppInfo::get_implementations(interface : String) -> Array[DesktopAppInfo] {
+pub fn DesktopAppInfo::get_implementations(
+  interface : String,
+) -> Array[DesktopAppInfo] {
   let arg_0 = interface
-  let raw = c_g_desktop_app_info_get_implementations_function_DesktopAppInfo(arg_0)
+  let raw = c_g_desktop_app_info_get_implementations_function_DesktopAppInfo(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.glist_objects_to_array(raw, DesktopAppInfo::from_gobject)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_desktop_app_info_set_desktop_env_function_DesktopAppInfo(p_0 : String) -> Unit = "mbt_giounix_g_desktop_app_info_set_desktop_env"
+extern "C" fn c_g_desktop_app_info_set_desktop_env_function_DesktopAppInfo(
+  p_0 : String,
+) -> Unit = "mbt_giounix_g_desktop_app_info_set_desktop_env"
 
 ///|
 /// Sets the name of the desktop that the application is running in.
@@ -969,41 +1124,56 @@ pub fn DesktopAppInfo::set_desktop_env(desktop_env : String) -> Unit {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for DesktopAppInfo with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for DesktopAppInfo with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend DesktopAppInfo with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend DesktopAppInfo with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn DesktopAppInfo::tap(self : DesktopAppInfo, f : (DesktopAppInfo) -> Unit raise?) -> DesktopAppInfo raise? {
+pub fn DesktopAppInfo::tap(
+  self : DesktopAppInfo,
+  f : (DesktopAppInfo) -> Unit raise?,
+) -> DesktopAppInfo raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for DesktopAppInfo with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for DesktopAppInfo with fn from_gobject(h) {
   DesktopAppInfo(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for DesktopAppInfo with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for DesktopAppInfo with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_DesktopAppInfo_get_type())
 }
 
 ///|
-pub extend DesktopAppInfo with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend DesktopAppInfo with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `DesktopAppInfo` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] DesktopAppInfo::cast(obj : S) -> DesktopAppInfo? {
+pub fn[S : @LinuxRuntime.IsGObject] DesktopAppInfo::cast(
+  obj : S,
+) -> DesktopAppInfo? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for DesktopAppInfo with equal(self, other) {
+pub impl Eq for DesktopAppInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1011,7 +1181,7 @@ pub impl Eq for DesktopAppInfo with equal(self, other) {
 pub extend DesktopAppInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DesktopAppInfo with hash_combine(self, hasher) {
+pub impl Hash for DesktopAppInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1019,7 +1189,7 @@ pub impl Hash for DesktopAppInfo with hash_combine(self, hasher) {
 pub extend DesktopAppInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DesktopAppInfo with output(self, logger) {
+pub impl Show for DesktopAppInfo with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1027,7 +1197,7 @@ pub impl Show for DesktopAppInfo with output(self, logger) {
 pub extend DesktopAppInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DesktopAppInfo with to_repr(self) {
+pub impl @debug.Debug for DesktopAppInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1035,15 +1205,35 @@ pub impl @debug.Debug for DesktopAppInfo with to_repr(self) {
 pub extend DesktopAppInfo with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsDesktopAppInfo for DesktopAppInfo with as_giounix_desktop_app_info(self) {
+pub impl IsDesktopAppInfo for DesktopAppInfo with fn as_giounix_desktop_app_info(
+  self,
+) {
   self
 }
 
 ///|
-pub extend DesktopAppInfo with IsDesktopAppInfo::{as_giounix_desktop_app_info, get_action_name, get_boolean, categories, filename, generic_name, is_hidden, keywords, get_locale_string, nodisplay, get_show_in, startup_wm_class, get_string, get_string_list, has_key, launch_action, list_actions}
+pub extend DesktopAppInfo with IsDesktopAppInfo::{
+  as_giounix_desktop_app_info,
+  get_action_name,
+  get_boolean,
+  categories,
+  filename,
+  generic_name,
+  is_hidden,
+  keywords,
+  get_locale_string,
+  nodisplay,
+  get_show_in,
+  startup_wm_class,
+  get_string,
+  get_string_list,
+  has_key,
+  launch_action,
+  list_actions,
+}
 
 ///|
-pub impl @GObject.IsObject for DesktopAppInfo with as_gobject_object(self) {
+pub impl @GObject.IsObject for DesktopAppInfo with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1052,20 +1242,78 @@ pub impl @GObject.IsObject for DesktopAppInfo with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn DesktopAppInfo::connect_notify(self : DesktopAppInfo, f : (DesktopAppInfo, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(DesktopAppInfo::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn DesktopAppInfo::connect_notify(
+  self : DesktopAppInfo,
+  f : (DesktopAppInfo, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        DesktopAppInfo::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend DesktopAppInfo with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend DesktopAppInfo with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsAppInfo for DesktopAppInfo with as_gio_app_info(self) {
+pub impl @Gio.IsAppInfo for DesktopAppInfo with fn as_gio_app_info(self) {
   @Gio.AppInfo::from_gobject(self.0)
 }
 
 ///|
-pub extend DesktopAppInfo with @Gio.IsAppInfo::{as_gio_app_info, add_supports_type, can_delete, can_remove_supports_type, delete, dup, equals, commandline, description, display_name, executable, icon, id, name, supported_types, launch, launch_uris, remove_supports_type, set_as_default_for_extension, set_as_default_for_type, set_as_last_used_for_type, should_show, supports_files, supports_uris, launch_uris_async}
+pub extend DesktopAppInfo with @Gio.IsAppInfo::{
+  as_gio_app_info,
+  add_supports_type,
+  can_delete,
+  can_remove_supports_type,
+  delete,
+  dup,
+  equals,
+  commandline,
+  description,
+  display_name,
+  executable,
+  icon,
+  id,
+  name,
+  supported_types,
+  launch,
+  launch_uris,
+  remove_supports_type,
+  set_as_default_for_extension,
+  set_as_default_for_type,
+  set_as_last_used_for_type,
+  should_show,
+  supports_files,
+  supports_uris,
+  launch_uris_async,
+}
 
 ///|
 /// This [class@Gio.SocketControlMessage] contains a [class@Gio.UnixFDList].
@@ -1081,25 +1329,28 @@ extern "C" fn c_FDMessage_get_type() -> UInt64 = "mbt_giounix_g_unix_fd_message_
 ///|
 /// Methods of `FDMessage`, available on it and every subtype; `as_giounix_fd_message` upcasts.
 pub(open) trait IsFDMessage: @Gio.IsSocketControlMessage {
-  as_giounix_fd_message(Self) -> FDMessage
+  fn as_giounix_fd_message(Self) -> FDMessage
   /// Adds a file descriptor to @message.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.FDMessage.append_fd.html>
-  append_fd(Self, Int) -> Bool raise @LinuxRuntime.GError = _
+  fn append_fd(Self, Int32) -> Bool raise @LinuxRuntime.GError = _
   /// Gets the #GUnixFDList contained in @message.  This function does not
   /// return a reference to the caller, but the returned list is valid for
   /// the lifetime of @message.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.FDMessage.get_fd_list.html>
-  fd_list(Self) -> @Gio.UnixFDList = _
+  fn fd_list(Self) -> @Gio.UnixFDList = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_fd_message_append_fd_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Bool = "mbt_giounix_g_unix_fd_message_append_fd"
+extern "C" fn c_g_unix_fd_message_append_fd_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_giounix_g_unix_fd_message_append_fd"
 
 ///|
-impl IsFDMessage with append_fd(self, fd : Int) {
+impl IsFDMessage with fn append_fd(self, fd : Int32) {
   let self_h = self.as_giounix_fd_message().0
   let raw = c_g_unix_fd_message_append_fd_method_(self_h, fd)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1109,10 +1360,12 @@ impl IsFDMessage with append_fd(self, fd : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_fd_message_get_fd_list_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_fd_message_get_fd_list"
+extern "C" fn c_g_unix_fd_message_get_fd_list_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_fd_message_get_fd_list"
 
 ///|
-impl IsFDMessage with fd_list(self) {
+impl IsFDMessage with fn fd_list(self) {
   let self_h = self.as_giounix_fd_message().0
   let raw = c_g_unix_fd_message_get_fd_list_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1140,7 +1393,9 @@ pub fn FDMessage::new() -> FDMessage {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_fd_message_new_with_fd_list_constructor_FDMessage(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_fd_message_new_with_fd_list"
+extern "C" fn c_g_unix_fd_message_new_with_fd_list_constructor_FDMessage(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_fd_message_new_with_fd_list"
 
 ///|
 /// Creates a new #GUnixFDMessage containing @list.
@@ -1157,32 +1412,45 @@ pub fn FDMessage::new_with_fd_list(fd_list : &@Gio.IsUnixFDList) -> FDMessage {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for FDMessage with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for FDMessage with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend FDMessage with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend FDMessage with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn FDMessage::tap(self : FDMessage, f : (FDMessage) -> Unit raise?) -> FDMessage raise? {
+pub fn FDMessage::tap(
+  self : FDMessage,
+  f : (FDMessage) -> Unit raise?,
+) -> FDMessage raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FDMessage with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for FDMessage with fn from_gobject(h) {
   FDMessage(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FDMessage with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for FDMessage with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FDMessage_get_type())
 }
 
 ///|
-pub extend FDMessage with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend FDMessage with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `FDMessage` or a subtype (implements it, for interfaces).
@@ -1191,7 +1459,7 @@ pub fn[S : @LinuxRuntime.IsGObject] FDMessage::cast(obj : S) -> FDMessage? {
 }
 
 ///|
-pub impl Eq for FDMessage with equal(self, other) {
+pub impl Eq for FDMessage with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1199,7 +1467,7 @@ pub impl Eq for FDMessage with equal(self, other) {
 pub extend FDMessage with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FDMessage with hash_combine(self, hasher) {
+pub impl Hash for FDMessage with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1207,7 +1475,7 @@ pub impl Hash for FDMessage with hash_combine(self, hasher) {
 pub extend FDMessage with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FDMessage with output(self, logger) {
+pub impl Show for FDMessage with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1215,7 +1483,7 @@ pub impl Show for FDMessage with output(self, logger) {
 pub extend FDMessage with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FDMessage with to_repr(self) {
+pub impl @debug.Debug for FDMessage with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1223,23 +1491,34 @@ pub impl @debug.Debug for FDMessage with to_repr(self) {
 pub extend FDMessage with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFDMessage for FDMessage with as_giounix_fd_message(self) {
+pub impl IsFDMessage for FDMessage with fn as_giounix_fd_message(self) {
   self
 }
 
 ///|
-pub extend FDMessage with IsFDMessage::{as_giounix_fd_message, append_fd, fd_list}
+pub extend FDMessage with IsFDMessage::{
+  as_giounix_fd_message,
+  append_fd,
+  fd_list,
+}
 
 ///|
-pub impl @Gio.IsSocketControlMessage for FDMessage with as_gio_socket_control_message(self) {
+pub impl @Gio.IsSocketControlMessage for FDMessage with fn as_gio_socket_control_message(
+  self,
+) {
   @Gio.SocketControlMessage::from_gobject(self.0)
 }
 
 ///|
-pub extend FDMessage with @Gio.IsSocketControlMessage::{as_gio_socket_control_message, level, msg_type, size}
+pub extend FDMessage with @Gio.IsSocketControlMessage::{
+  as_gio_socket_control_message,
+  level,
+  msg_type,
+  size,
+}
 
 ///|
-pub impl @GObject.IsObject for FDMessage with as_gobject_object(self) {
+pub impl @GObject.IsObject for FDMessage with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1248,12 +1527,41 @@ pub impl @GObject.IsObject for FDMessage with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn FDMessage::connect_notify(self : FDMessage, f : (FDMessage, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(FDMessage::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn FDMessage::connect_notify(
+  self : FDMessage,
+  f : (FDMessage, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(FDMessage::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend FDMessage with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend FDMessage with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// `GUnixInputStream` implements [class@Gio.InputStream] for reading from a UNIX
@@ -1269,29 +1577,31 @@ extern "C" fn c_InputStream_get_type() -> UInt64 = "mbt_giounix_g_unix_input_str
 ///|
 /// Methods of `InputStream`, available on it and every subtype; `as_giounix_input_stream` upcasts.
 pub(open) trait IsInputStream: @Gio.IsInputStream {
-  as_giounix_input_stream(Self) -> InputStream
+  fn as_giounix_input_stream(Self) -> InputStream
   /// Returns whether the file descriptor of @stream will be
   /// closed when the stream is closed.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.InputStream.get_close_fd.html>
-  close_fd(Self) -> Bool = _
+  fn close_fd(Self) -> Bool = _
   /// Return the UNIX file descriptor that the stream reads from.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.InputStream.get_fd.html>
-  fd(Self) -> Int = _
+  fn fd(Self) -> Int32 = _
   /// Sets whether the file descriptor of @stream shall be closed
   /// when the stream is closed.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.InputStream.set_close_fd.html>
-  set_close_fd(Self, Bool) -> Unit = _
+  fn set_close_fd(Self, Bool) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_input_stream_get_close_fd_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_giounix_g_unix_input_stream_get_close_fd"
+extern "C" fn c_g_unix_input_stream_get_close_fd_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_giounix_g_unix_input_stream_get_close_fd"
 
 ///|
-impl IsInputStream with close_fd(self) {
+impl IsInputStream with fn close_fd(self) {
   let self_h = self.as_giounix_input_stream().0
   let raw = c_g_unix_input_stream_get_close_fd_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1300,10 +1610,12 @@ impl IsInputStream with close_fd(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_input_stream_get_fd_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_giounix_g_unix_input_stream_get_fd"
+extern "C" fn c_g_unix_input_stream_get_fd_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_giounix_g_unix_input_stream_get_fd"
 
 ///|
-impl IsInputStream with fd(self) {
+impl IsInputStream with fn fd(self) {
   let self_h = self.as_giounix_input_stream().0
   let raw = c_g_unix_input_stream_get_fd_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1312,23 +1624,29 @@ impl IsInputStream with fd(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_input_stream_set_close_fd_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_giounix_g_unix_input_stream_set_close_fd"
+extern "C" fn c_g_unix_input_stream_set_close_fd_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_giounix_g_unix_input_stream_set_close_fd"
 
 ///|
-impl IsInputStream with set_close_fd(self, close_fd : Bool) {
+impl IsInputStream with fn set_close_fd(self, close_fd : Bool) {
   let self_h = self.as_giounix_input_stream().0
   c_g_unix_input_stream_set_close_fd_method_(self_h, close_fd)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-extern "C" fn c_g_unix_input_stream_new_constructor_InputStream(p_0 : Int, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_input_stream_new"
+extern "C" fn c_g_unix_input_stream_new_constructor_InputStream(
+  p_0 : Int32,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_input_stream_new"
 
 ///|
 /// Creates a new #GUnixInputStream for the given @fd.
 ///
 /// Docs: <https://docs.gtk.org/gio-unix/ctor.InputStream.new.html>
-pub fn InputStream::new(fd : Int, close_fd : Bool) -> InputStream {
+pub fn InputStream::new(fd : Int32, close_fd : Bool) -> InputStream {
   let raw = c_g_unix_input_stream_new_constructor_InputStream(fd, close_fd)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => InputStream::from_gobject(h)
@@ -1337,32 +1655,45 @@ pub fn InputStream::new(fd : Int, close_fd : Bool) -> InputStream {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for InputStream with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for InputStream with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend InputStream with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend InputStream with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn InputStream::tap(self : InputStream, f : (InputStream) -> Unit raise?) -> InputStream raise? {
+pub fn InputStream::tap(
+  self : InputStream,
+  f : (InputStream) -> Unit raise?,
+) -> InputStream raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for InputStream with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for InputStream with fn from_gobject(h) {
   InputStream(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for InputStream with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for InputStream with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_InputStream_get_type())
 }
 
 ///|
-pub extend InputStream with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend InputStream with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `InputStream` or a subtype (implements it, for interfaces).
@@ -1371,7 +1702,7 @@ pub fn[S : @LinuxRuntime.IsGObject] InputStream::cast(obj : S) -> InputStream? {
 }
 
 ///|
-pub impl Eq for InputStream with equal(self, other) {
+pub impl Eq for InputStream with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1379,7 +1710,7 @@ pub impl Eq for InputStream with equal(self, other) {
 pub extend InputStream with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for InputStream with hash_combine(self, hasher) {
+pub impl Hash for InputStream with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1387,7 +1718,7 @@ pub impl Hash for InputStream with hash_combine(self, hasher) {
 pub extend InputStream with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for InputStream with output(self, logger) {
+pub impl Show for InputStream with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1395,7 +1726,7 @@ pub impl Show for InputStream with output(self, logger) {
 pub extend InputStream with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for InputStream with to_repr(self) {
+pub impl @debug.Debug for InputStream with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1403,23 +1734,41 @@ pub impl @debug.Debug for InputStream with to_repr(self) {
 pub extend InputStream with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsInputStream for InputStream with as_giounix_input_stream(self) {
+pub impl IsInputStream for InputStream with fn as_giounix_input_stream(self) {
   self
 }
 
 ///|
-pub extend InputStream with IsInputStream::{as_giounix_input_stream, close_fd, fd, set_close_fd}
+pub extend InputStream with IsInputStream::{
+  as_giounix_input_stream,
+  close_fd,
+  fd,
+  set_close_fd,
+}
 
 ///|
-pub impl @Gio.IsInputStream for InputStream with as_gio_input_stream(self) {
+pub impl @Gio.IsInputStream for InputStream with fn as_gio_input_stream(self) {
   @Gio.InputStream::from_gobject(self.0)
 }
 
 ///|
-pub extend InputStream with @Gio.IsInputStream::{as_gio_input_stream, clear_pending, close, has_pending, is_closed, read_bytes, read_finish, set_pending, skip, close_async, read_bytes_async, skip_async}
+pub extend InputStream with @Gio.IsInputStream::{
+  as_gio_input_stream,
+  clear_pending,
+  close,
+  has_pending,
+  is_closed,
+  read_bytes,
+  read_finish,
+  set_pending,
+  skip,
+  close_async,
+  read_bytes_async,
+  skip_async,
+}
 
 ///|
-pub impl @GObject.IsObject for InputStream with as_gobject_object(self) {
+pub impl @GObject.IsObject for InputStream with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1428,28 +1777,68 @@ pub impl @GObject.IsObject for InputStream with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn InputStream::connect_notify(self : InputStream, f : (InputStream, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(InputStream::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn InputStream::connect_notify(
+  self : InputStream,
+  f : (InputStream, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(InputStream::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend InputStream with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend InputStream with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsPollableInputStream for InputStream with as_gio_pollable_input_stream(self) {
+pub impl @Gio.IsPollableInputStream for InputStream with fn as_gio_pollable_input_stream(
+  self,
+) {
   @Gio.PollableInputStream::from_gobject(self.0)
 }
 
 ///|
-pub extend InputStream with @Gio.IsPollableInputStream::{as_gio_pollable_input_stream, can_poll, create_source, is_readable}
+pub extend InputStream with @Gio.IsPollableInputStream::{
+  as_gio_pollable_input_stream,
+  can_poll,
+  create_source,
+  is_readable,
+}
 
 ///|
-pub impl IsFileDescriptorBased for InputStream with as_giounix_file_descriptor_based(self) {
+pub impl IsFileDescriptorBased for InputStream with fn as_giounix_file_descriptor_based(
+  self,
+) {
   FileDescriptorBased::from_gobject(self.0)
 }
 
 ///|
-pub extend InputStream with IsFileDescriptorBased::{as_giounix_file_descriptor_based}
+pub extend InputStream with IsFileDescriptorBased::{
+  as_giounix_file_descriptor_based,
+}
 
 ///|
 /// Watches for changes to the set of mount entries and mount points in the
@@ -1464,27 +1853,30 @@ extern "C" fn c_MountMonitor_get_type() -> UInt64 = "mbt_giounix_g_unix_mount_mo
 ///|
 /// Methods of `MountMonitor`, available on it and every subtype; `as_giounix_mount_monitor` upcasts.
 pub(open) trait IsMountMonitor: @GObject.IsObject {
-  as_giounix_mount_monitor(Self) -> MountMonitor
+  fn as_giounix_mount_monitor(Self) -> MountMonitor
   /// This function does nothing.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.MountMonitor.set_rate_limit.html>
-  set_rate_limit(Self, Int) -> Unit = _
+  fn set_rate_limit(Self, Int32) -> Unit = _
   /// Emitted when the Unix mount points have changed.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/signal.MountMonitor.mountpoints-changed.html>
-  connect_mountpoints_changed(Self, (MountMonitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_mountpoints_changed(Self, (MountMonitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Emitted when the Unix mount entries have changed.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/signal.MountMonitor.mounts-changed.html>
-  connect_mounts_changed(Self, (MountMonitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_mounts_changed(Self, (MountMonitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_mount_monitor_set_rate_limit_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_giounix_g_unix_mount_monitor_set_rate_limit"
+extern "C" fn c_g_unix_mount_monitor_set_rate_limit_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_giounix_g_unix_mount_monitor_set_rate_limit"
 
 ///|
-impl IsMountMonitor with set_rate_limit(self, limit_msec : Int) {
+impl IsMountMonitor with fn set_rate_limit(self, limit_msec : Int32) {
   let self_h = self.as_giounix_mount_monitor().0
   c_g_unix_mount_monitor_set_rate_limit_method_(self_h, limit_msec)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1495,33 +1887,47 @@ impl IsMountMonitor with set_rate_limit(self, limit_msec : Int) {
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsMountMonitor with connect_mountpoints_changed(self, f, after?) {
+impl IsMountMonitor with fn connect_mountpoints_changed(self, f, after?) {
   let sig = "mountpoints-changed"
   let h = self.as_giounix_mount_monitor().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(MountMonitor::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(MountMonitor::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsMountMonitor with connect_mounts_changed(self, f, after?) {
+impl IsMountMonitor with fn connect_mounts_changed(self, f, after?) {
   let sig = "mounts-changed"
   let h = self.as_giounix_mount_monitor().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(MountMonitor::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(MountMonitor::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -1558,41 +1964,56 @@ pub fn MountMonitor::get() -> MountMonitor {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for MountMonitor with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for MountMonitor with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend MountMonitor with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend MountMonitor with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn MountMonitor::tap(self : MountMonitor, f : (MountMonitor) -> Unit raise?) -> MountMonitor raise? {
+pub fn MountMonitor::tap(
+  self : MountMonitor,
+  f : (MountMonitor) -> Unit raise?,
+) -> MountMonitor raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for MountMonitor with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for MountMonitor with fn from_gobject(h) {
   MountMonitor(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for MountMonitor with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for MountMonitor with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MountMonitor_get_type())
 }
 
 ///|
-pub extend MountMonitor with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend MountMonitor with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `MountMonitor` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] MountMonitor::cast(obj : S) -> MountMonitor? {
+pub fn[S : @LinuxRuntime.IsGObject] MountMonitor::cast(
+  obj : S,
+) -> MountMonitor? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for MountMonitor with equal(self, other) {
+pub impl Eq for MountMonitor with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1600,7 +2021,7 @@ pub impl Eq for MountMonitor with equal(self, other) {
 pub extend MountMonitor with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MountMonitor with hash_combine(self, hasher) {
+pub impl Hash for MountMonitor with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1608,7 +2029,7 @@ pub impl Hash for MountMonitor with hash_combine(self, hasher) {
 pub extend MountMonitor with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MountMonitor with output(self, logger) {
+pub impl Show for MountMonitor with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1616,7 +2037,7 @@ pub impl Show for MountMonitor with output(self, logger) {
 pub extend MountMonitor with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MountMonitor with to_repr(self) {
+pub impl @debug.Debug for MountMonitor with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1624,15 +2045,20 @@ pub impl @debug.Debug for MountMonitor with to_repr(self) {
 pub extend MountMonitor with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsMountMonitor for MountMonitor with as_giounix_mount_monitor(self) {
+pub impl IsMountMonitor for MountMonitor with fn as_giounix_mount_monitor(self) {
   self
 }
 
 ///|
-pub extend MountMonitor with IsMountMonitor::{as_giounix_mount_monitor, set_rate_limit, connect_mountpoints_changed, connect_mounts_changed}
+pub extend MountMonitor with IsMountMonitor::{
+  as_giounix_mount_monitor,
+  set_rate_limit,
+  connect_mountpoints_changed,
+  connect_mounts_changed,
+}
 
 ///|
-pub impl @GObject.IsObject for MountMonitor with as_gobject_object(self) {
+pub impl @GObject.IsObject for MountMonitor with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1641,12 +2067,41 @@ pub impl @GObject.IsObject for MountMonitor with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn MountMonitor::connect_notify(self : MountMonitor, f : (MountMonitor, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(MountMonitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn MountMonitor::connect_notify(
+  self : MountMonitor,
+  f : (MountMonitor, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(MountMonitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend MountMonitor with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend MountMonitor with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// `GUnixOutputStream` implements [class@Gio.OutputStream] for writing to a UNIX
@@ -1662,29 +2117,31 @@ extern "C" fn c_OutputStream_get_type() -> UInt64 = "mbt_giounix_g_unix_output_s
 ///|
 /// Methods of `OutputStream`, available on it and every subtype; `as_giounix_output_stream` upcasts.
 pub(open) trait IsOutputStream: @Gio.IsOutputStream {
-  as_giounix_output_stream(Self) -> OutputStream
+  fn as_giounix_output_stream(Self) -> OutputStream
   /// Returns whether the file descriptor of @stream will be
   /// closed when the stream is closed.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.OutputStream.get_close_fd.html>
-  close_fd(Self) -> Bool = _
+  fn close_fd(Self) -> Bool = _
   /// Return the UNIX file descriptor that the stream writes to.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.OutputStream.get_fd.html>
-  fd(Self) -> Int = _
+  fn fd(Self) -> Int32 = _
   /// Sets whether the file descriptor of @stream shall be closed
   /// when the stream is closed.
   ///
   /// Docs: <https://docs.gtk.org/gio-unix/method.OutputStream.set_close_fd.html>
-  set_close_fd(Self, Bool) -> Unit = _
+  fn set_close_fd(Self, Bool) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_output_stream_get_close_fd_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_giounix_g_unix_output_stream_get_close_fd"
+extern "C" fn c_g_unix_output_stream_get_close_fd_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_giounix_g_unix_output_stream_get_close_fd"
 
 ///|
-impl IsOutputStream with close_fd(self) {
+impl IsOutputStream with fn close_fd(self) {
   let self_h = self.as_giounix_output_stream().0
   let raw = c_g_unix_output_stream_get_close_fd_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1693,10 +2150,12 @@ impl IsOutputStream with close_fd(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_output_stream_get_fd_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_giounix_g_unix_output_stream_get_fd"
+extern "C" fn c_g_unix_output_stream_get_fd_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_giounix_g_unix_output_stream_get_fd"
 
 ///|
-impl IsOutputStream with fd(self) {
+impl IsOutputStream with fn fd(self) {
   let self_h = self.as_giounix_output_stream().0
   let raw = c_g_unix_output_stream_get_fd_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1705,23 +2164,29 @@ impl IsOutputStream with fd(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_unix_output_stream_set_close_fd_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_giounix_g_unix_output_stream_set_close_fd"
+extern "C" fn c_g_unix_output_stream_set_close_fd_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_giounix_g_unix_output_stream_set_close_fd"
 
 ///|
-impl IsOutputStream with set_close_fd(self, close_fd : Bool) {
+impl IsOutputStream with fn set_close_fd(self, close_fd : Bool) {
   let self_h = self.as_giounix_output_stream().0
   c_g_unix_output_stream_set_close_fd_method_(self_h, close_fd)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-extern "C" fn c_g_unix_output_stream_new_constructor_OutputStream(p_0 : Int, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_output_stream_new"
+extern "C" fn c_g_unix_output_stream_new_constructor_OutputStream(
+  p_0 : Int32,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_output_stream_new"
 
 ///|
 /// Creates a new #GUnixOutputStream for the given @fd.
 ///
 /// Docs: <https://docs.gtk.org/gio-unix/ctor.OutputStream.new.html>
-pub fn OutputStream::new(fd : Int, close_fd : Bool) -> OutputStream {
+pub fn OutputStream::new(fd : Int32, close_fd : Bool) -> OutputStream {
   let raw = c_g_unix_output_stream_new_constructor_OutputStream(fd, close_fd)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => OutputStream::from_gobject(h)
@@ -1730,41 +2195,56 @@ pub fn OutputStream::new(fd : Int, close_fd : Bool) -> OutputStream {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for OutputStream with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for OutputStream with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend OutputStream with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend OutputStream with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn OutputStream::tap(self : OutputStream, f : (OutputStream) -> Unit raise?) -> OutputStream raise? {
+pub fn OutputStream::tap(
+  self : OutputStream,
+  f : (OutputStream) -> Unit raise?,
+) -> OutputStream raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for OutputStream with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for OutputStream with fn from_gobject(h) {
   OutputStream(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for OutputStream with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for OutputStream with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_OutputStream_get_type())
 }
 
 ///|
-pub extend OutputStream with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend OutputStream with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `OutputStream` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] OutputStream::cast(obj : S) -> OutputStream? {
+pub fn[S : @LinuxRuntime.IsGObject] OutputStream::cast(
+  obj : S,
+) -> OutputStream? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for OutputStream with equal(self, other) {
+pub impl Eq for OutputStream with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1772,7 +2252,7 @@ pub impl Eq for OutputStream with equal(self, other) {
 pub extend OutputStream with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OutputStream with hash_combine(self, hasher) {
+pub impl Hash for OutputStream with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1780,7 +2260,7 @@ pub impl Hash for OutputStream with hash_combine(self, hasher) {
 pub extend OutputStream with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OutputStream with output(self, logger) {
+pub impl Show for OutputStream with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1788,7 +2268,7 @@ pub impl Show for OutputStream with output(self, logger) {
 pub extend OutputStream with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OutputStream with to_repr(self) {
+pub impl @debug.Debug for OutputStream with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1796,23 +2276,46 @@ pub impl @debug.Debug for OutputStream with to_repr(self) {
 pub extend OutputStream with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsOutputStream for OutputStream with as_giounix_output_stream(self) {
+pub impl IsOutputStream for OutputStream with fn as_giounix_output_stream(self) {
   self
 }
 
 ///|
-pub extend OutputStream with IsOutputStream::{as_giounix_output_stream, close_fd, fd, set_close_fd}
+pub extend OutputStream with IsOutputStream::{
+  as_giounix_output_stream,
+  close_fd,
+  fd,
+  set_close_fd,
+}
 
 ///|
-pub impl @Gio.IsOutputStream for OutputStream with as_gio_output_stream(self) {
+pub impl @Gio.IsOutputStream for OutputStream with fn as_gio_output_stream(self) {
   @Gio.OutputStream::from_gobject(self.0)
 }
 
 ///|
-pub extend OutputStream with @Gio.IsOutputStream::{as_gio_output_stream, clear_pending, close, flush, has_pending, is_closed, is_closing, set_pending, splice, write, write_bytes, close_async, flush_async, splice_async, write_all_async, write_async, write_bytes_async}
+pub extend OutputStream with @Gio.IsOutputStream::{
+  as_gio_output_stream,
+  clear_pending,
+  close,
+  flush,
+  has_pending,
+  is_closed,
+  is_closing,
+  set_pending,
+  splice,
+  write,
+  write_bytes,
+  close_async,
+  flush_async,
+  splice_async,
+  write_all_async,
+  write_async,
+  write_bytes_async,
+}
 
 ///|
-pub impl @GObject.IsObject for OutputStream with as_gobject_object(self) {
+pub impl @GObject.IsObject for OutputStream with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1821,32 +2324,75 @@ pub impl @GObject.IsObject for OutputStream with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn OutputStream::connect_notify(self : OutputStream, f : (OutputStream, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(OutputStream::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn OutputStream::connect_notify(
+  self : OutputStream,
+  f : (OutputStream, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(OutputStream::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend OutputStream with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend OutputStream with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsPollableOutputStream for OutputStream with as_gio_pollable_output_stream(self) {
+pub impl @Gio.IsPollableOutputStream for OutputStream with fn as_gio_pollable_output_stream(
+  self,
+) {
   @Gio.PollableOutputStream::from_gobject(self.0)
 }
 
 ///|
-pub extend OutputStream with @Gio.IsPollableOutputStream::{as_gio_pollable_output_stream, can_poll, create_source, is_writable, write_nonblocking}
+pub extend OutputStream with @Gio.IsPollableOutputStream::{
+  as_gio_pollable_output_stream,
+  can_poll,
+  create_source,
+  is_writable,
+  write_nonblocking,
+}
 
 ///|
-pub impl IsFileDescriptorBased for OutputStream with as_giounix_file_descriptor_based(self) {
+pub impl IsFileDescriptorBased for OutputStream with fn as_giounix_file_descriptor_based(
+  self,
+) {
   FileDescriptorBased::from_gobject(self.0)
 }
 
 ///|
-pub extend OutputStream with IsFileDescriptorBased::{as_giounix_file_descriptor_based}
+pub extend OutputStream with IsFileDescriptorBased::{
+  as_giounix_file_descriptor_based,
+}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_is_mount_path_system_internal_function_(p_0 : String) -> Bool = "mbt_giounix_g_unix_is_mount_path_system_internal"
+extern "C" fn c_g_unix_is_mount_path_system_internal_function_(
+  p_0 : String,
+) -> Bool = "mbt_giounix_g_unix_is_mount_path_system_internal"
 
 ///|
 /// Determines if @mount_path is considered an implementation of the
@@ -1894,7 +2440,10 @@ pub fn is_system_fs_type(fs_type : String) -> Bool {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_g_unix_mount_at_function_(p_0 : String, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_at"
+extern "C" fn c_g_unix_mount_at_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_at"
 
 ///|
 /// Gets a [struct@GioUnix.MountEntry] for a given mount path.
@@ -1910,13 +2459,16 @@ pub fn mount_at(mount_path : String) -> (MountEntry?, UInt64) {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_unix_mount_compare_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_giounix_g_unix_mount_compare"
+extern "C" fn c_g_unix_mount_compare_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_giounix_g_unix_mount_compare"
 
 ///|
 /// Compares two Unix mounts.
 ///
 /// Docs: <https://docs.gtk.org/gio-unix/func.mount_compare.html>
-pub fn mount_compare(mount1 : MountEntry, mount2 : MountEntry) -> Int {
+pub fn mount_compare(mount1 : MountEntry, mount2 : MountEntry) -> Int32 {
   let arg_0 = mount1.as_boxed()
   let arg_1 = mount2.as_boxed()
   let raw = c_g_unix_mount_compare_function_(arg_0, arg_1)
@@ -1927,7 +2479,9 @@ pub fn mount_compare(mount1 : MountEntry, mount2 : MountEntry) -> Int {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_copy_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_copy"
+extern "C" fn c_g_unix_mount_copy_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_copy"
 
 ///|
 /// Makes a copy of @mount_entry.
@@ -1945,7 +2499,10 @@ pub fn mount_copy(mount_entry : MountEntry) -> MountEntry {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_g_unix_mount_for_function_(p_0 : String, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_for"
+extern "C" fn c_g_unix_mount_for_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_for"
 
 ///|
 /// Gets a [struct@GioUnix.MountEntry] for a given file path.
@@ -1961,7 +2518,9 @@ pub fn mount_for(file_path : String) -> (MountEntry?, UInt64) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_free_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_giounix_g_unix_mount_free"
+extern "C" fn c_g_unix_mount_free_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_giounix_g_unix_mount_free"
 
 ///|
 /// Frees a Unix mount.
@@ -1975,7 +2534,9 @@ pub fn mount_free(mount_entry : MountEntry) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_get_device_path_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_get_device_path"
+extern "C" fn c_g_unix_mount_get_device_path_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_get_device_path"
 
 ///|
 /// Gets the device path for a Unix mount.
@@ -1990,7 +2551,9 @@ pub fn mount_get_device_path(mount_entry : MountEntry) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_get_fs_type_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_get_fs_type"
+extern "C" fn c_g_unix_mount_get_fs_type_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_get_fs_type"
 
 ///|
 /// Gets the filesystem type for the Unix mount.
@@ -2005,7 +2568,9 @@ pub fn mount_get_fs_type(mount_entry : MountEntry) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_get_mount_path_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_get_mount_path"
+extern "C" fn c_g_unix_mount_get_mount_path_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_get_mount_path"
 
 ///|
 /// Gets the mount path for a Unix mount.
@@ -2020,7 +2585,9 @@ pub fn mount_get_mount_path(mount_entry : MountEntry) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_get_options_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_get_options"
+extern "C" fn c_g_unix_mount_get_options_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_get_options"
 
 ///|
 /// Gets a comma separated list of mount options for the Unix mount.
@@ -2035,7 +2602,9 @@ pub fn mount_get_options(mount_entry : MountEntry) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_get_root_path_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_get_root_path"
+extern "C" fn c_g_unix_mount_get_root_path_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_get_root_path"
 
 ///|
 /// Gets the root of the mount within the filesystem.
@@ -2050,7 +2619,9 @@ pub fn mount_get_root_path(mount_entry : MountEntry) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_guess_can_eject_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_giounix_g_unix_mount_guess_can_eject"
+extern "C" fn c_g_unix_mount_guess_can_eject_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_giounix_g_unix_mount_guess_can_eject"
 
 ///|
 /// Guesses whether a Unix mount entry can be ejected.
@@ -2065,7 +2636,9 @@ pub fn mount_guess_can_eject(mount_entry : MountEntry) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_guess_icon_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_guess_icon"
+extern "C" fn c_g_unix_mount_guess_icon_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_guess_icon"
 
 ///|
 /// Guesses the icon of a Unix mount entry.
@@ -2083,7 +2656,9 @@ pub fn mount_guess_icon(mount_entry : MountEntry) -> @Gio.Icon {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_guess_name_function_(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_giounix_g_unix_mount_guess_name"
+extern "C" fn c_g_unix_mount_guess_name_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_giounix_g_unix_mount_guess_name"
 
 ///|
 /// Guesses the name of a Unix mount entry.
@@ -2098,7 +2673,9 @@ pub fn mount_guess_name(mount_entry : MountEntry) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_guess_should_display_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_giounix_g_unix_mount_guess_should_display"
+extern "C" fn c_g_unix_mount_guess_should_display_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_giounix_g_unix_mount_guess_should_display"
 
 ///|
 /// Guesses whether a Unix mount entry should be displayed in the UI.
@@ -2113,7 +2690,9 @@ pub fn mount_guess_should_display(mount_entry : MountEntry) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_guess_symbolic_icon_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_guess_symbolic_icon"
+extern "C" fn c_g_unix_mount_guess_symbolic_icon_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_giounix_g_unix_mount_guess_symbolic_icon"
 
 ///|
 /// Guesses the symbolic icon of a Unix mount entry.
@@ -2131,7 +2710,9 @@ pub fn mount_guess_symbolic_icon(mount_entry : MountEntry) -> @Gio.Icon {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_is_readonly_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_giounix_g_unix_mount_is_readonly"
+extern "C" fn c_g_unix_mount_is_readonly_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_giounix_g_unix_mount_is_readonly"
 
 ///|
 /// Checks if a Unix mount is mounted read only.
@@ -2146,7 +2727,9 @@ pub fn mount_is_readonly(mount_entry : MountEntry) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unix_mount_is_system_internal_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_giounix_g_unix_mount_is_system_internal"
+extern "C" fn c_g_unix_mount_is_system_internal_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_giounix_g_unix_mount_is_system_internal"
 
 ///|
 /// Checks if a Unix mount is a system mount.
@@ -2160,7 +2743,9 @@ pub fn mount_is_system_internal(mount_entry : MountEntry) -> Bool {
 }
 
 ///|
-extern "C" fn c_g_unix_mount_points_changed_since_function_(p_0 : UInt64) -> Bool = "mbt_giounix_g_unix_mount_points_changed_since"
+extern "C" fn c_g_unix_mount_points_changed_since_function_(
+  p_0 : UInt64,
+) -> Bool = "mbt_giounix_g_unix_mount_points_changed_since"
 
 ///|
 /// Checks if the Unix mount points have changed since a given Unix time.

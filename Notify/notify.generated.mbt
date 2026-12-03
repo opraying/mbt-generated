@@ -2,23 +2,23 @@
 
 ///|
 /// The default expiration time on a notification.
-pub const EXPIRES_DEFAULT : Int = -1
+pub const EXPIRES_DEFAULT : Int32 = -1
 
 ///|
 /// The notification never expires.
-pub const EXPIRES_NEVER : Int = 0
+pub const EXPIRES_NEVER : Int32 = 0
 
 ///|
 /// Adwaita major version component (e.g. 1 if the version is 1.2.3).
-pub const VERSION_MAJOR : Int = 0
+pub const VERSION_MAJOR : Int32 = 0
 
 ///|
 /// Adwaita micro version component (e.g. 3 if the version is 1.2.3).
-pub const VERSION_MICRO : Int = 3
+pub const VERSION_MICRO : Int32 = 3
 
 ///|
 /// Adwaita minor version component (e.g. 2 if the version is 1.2.3).
-pub const VERSION_MINOR : Int = 8
+pub const VERSION_MINOR : Int32 = 8
 
 ///|
 /// The reason for which the notification has been closed.
@@ -30,12 +30,12 @@ pub(all) enum ClosedReason {
   Dismissed
   ApiRequest
   Undefiend
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `NotifyClosedReason` value.
-pub fn ClosedReason::to_raw(self : ClosedReason) -> Int {
+pub fn ClosedReason::to_raw(self : ClosedReason) -> Int32 {
   match self {
     Unset => -1
     Expired => 1
@@ -48,7 +48,7 @@ pub fn ClosedReason::to_raw(self : ClosedReason) -> Int {
 
 ///|
 /// Map a C `NotifyClosedReason` value; unknown values become `Unknown(raw)`.
-pub fn ClosedReason::from_raw(raw : Int) -> ClosedReason {
+pub fn ClosedReason::from_raw(raw : Int32) -> ClosedReason {
   match raw {
     -1 => Unset
     1 => Expired
@@ -60,7 +60,7 @@ pub fn ClosedReason::from_raw(raw : Int) -> ClosedReason {
 }
 
 ///|
-pub impl Eq for ClosedReason with equal(self, other) {
+pub impl Eq for ClosedReason with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -68,7 +68,7 @@ pub impl Eq for ClosedReason with equal(self, other) {
 pub extend ClosedReason with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ClosedReason with hash_combine(self, hasher) {
+pub impl Hash for ClosedReason with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -76,7 +76,7 @@ pub impl Hash for ClosedReason with hash_combine(self, hasher) {
 pub extend ClosedReason with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ClosedReason with output(self, logger) {
+pub impl Show for ClosedReason with fn output(self, logger) {
   let name = match self {
     Unset => "ClosedReason::Unset"
     Expired => "ClosedReason::Expired"
@@ -92,7 +92,7 @@ pub impl Show for ClosedReason with output(self, logger) {
 pub extend ClosedReason with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ClosedReason with to_repr(self) {
+pub impl @debug.Debug for ClosedReason with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -107,12 +107,12 @@ pub(all) enum Urgency {
   Low
   Normal
   Critical
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `NotifyUrgency` value.
-pub fn Urgency::to_raw(self : Urgency) -> Int {
+pub fn Urgency::to_raw(self : Urgency) -> Int32 {
   match self {
     Low => 0
     Normal => 1
@@ -123,7 +123,7 @@ pub fn Urgency::to_raw(self : Urgency) -> Int {
 
 ///|
 /// Map a C `NotifyUrgency` value; unknown values become `Unknown(raw)`.
-pub fn Urgency::from_raw(raw : Int) -> Urgency {
+pub fn Urgency::from_raw(raw : Int32) -> Urgency {
   match raw {
     0 => Low
     1 => Normal
@@ -133,7 +133,7 @@ pub fn Urgency::from_raw(raw : Int) -> Urgency {
 }
 
 ///|
-pub impl Eq for Urgency with equal(self, other) {
+pub impl Eq for Urgency with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -141,7 +141,7 @@ pub impl Eq for Urgency with equal(self, other) {
 pub extend Urgency with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Urgency with hash_combine(self, hasher) {
+pub impl Hash for Urgency with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -149,7 +149,7 @@ pub impl Hash for Urgency with hash_combine(self, hasher) {
 pub extend Urgency with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Urgency with output(self, logger) {
+pub impl Show for Urgency with fn output(self, logger) {
   let name = match self {
     Low => "Urgency::Low"
     Normal => "Urgency::Normal"
@@ -163,7 +163,7 @@ pub impl Show for Urgency with output(self, logger) {
 pub extend Urgency with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Urgency with to_repr(self) {
+pub impl @debug.Debug for Urgency with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -182,108 +182,138 @@ extern "C" fn c_Notification_get_type() -> UInt64 = "mbt_notify_notification_get
 ///|
 /// Methods of `Notification`, available on it and every subtype; `as_notify_notification` upcasts.
 pub(open) trait IsNotification: @GObject.IsObject {
-  as_notify_notification(Self) -> Notification
+  fn as_notify_notification(Self) -> Notification
   /// Adds an action to a notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.add_action.html>
-  add_action(Self, String, String, (Notification, String) -> Unit) -> Unit = _
+  fn add_action(Self, String, String, (Notification, String) -> Unit) -> Unit = _
   /// Clears all actions from the notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.clear_actions.html>
-  clear_actions(Self) -> Unit = _
+  fn clear_actions(Self) -> Unit = _
   /// Clears all hints from the notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.clear_hints.html>
-  clear_hints(Self) -> Unit = _
+  fn clear_hints(Self) -> Unit = _
   /// Synchronously tells the notification server to hide the notification on the screen.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.close.html>
-  close(Self) -> Bool raise @LinuxRuntime.GError = _
+  fn close(Self) -> Bool raise @LinuxRuntime.GError = _
   /// Gets the activation token of the notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.get_activation_token.html>
-  activation_token(Self) -> String? = _
+  fn activation_token(Self) -> String? = _
   /// Returns the closed reason code for the notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.get_closed_reason.html>
-  closed_reason(Self) -> Int = _
+  fn closed_reason(Self) -> Int32 = _
   /// Sets the application name for the notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_app_name.html>
-  set_app_name(Self, String?) -> Unit = _
+  fn set_app_name(Self, String?) -> Unit = _
   /// Sets the category of this notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_category.html>
-  set_category(Self, String) -> Unit = _
+  fn set_category(Self, String) -> Unit = _
   /// Sets a hint for @key with value @value.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_hint.html>
-  set_hint(Self, String, value? : @GLib.Variant) -> Unit = _
+  fn set_hint(Self, String, value? : @GLib.Variant) -> Unit = _
   /// Sets a hint with a byte value.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_hint_byte.html>
-  set_hint_byte(Self, String, Byte) -> Unit = _
+  fn set_hint_byte(Self, String, Byte) -> Unit = _
   /// Sets a hint with a byte array value.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_hint_byte_array.html>
-  set_hint_byte_array(Self, String, Bytes) -> Unit = _
+  fn set_hint_byte_array(Self, String, Bytes) -> Unit = _
   /// Sets a hint with a double value.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_hint_double.html>
-  set_hint_double(Self, String, Double) -> Unit = _
+  fn set_hint_double(Self, String, Double) -> Unit = _
   /// Sets a hint with a 32-bit integer value.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_hint_int32.html>
-  set_hint_int32(Self, String, Int) -> Unit = _
+  fn set_hint_int32(Self, String, Int32) -> Unit = _
   /// Sets a hint with a string value.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_hint_string.html>
-  set_hint_string(Self, String, String) -> Unit = _
+  fn set_hint_string(Self, String, String) -> Unit = _
   /// Sets a hint with an unsigned 32-bit integer value.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_hint_uint32.html>
-  set_hint_uint32(Self, String, UInt) -> Unit = _
+  fn set_hint_uint32(Self, String, UInt32) -> Unit = _
   /// Sets the icon in the notification from a #GdkPixbuf.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_icon_from_pixbuf.html>
-  set_icon_from_pixbuf(Self, &@GdkPixbuf.IsPixbuf) -> Unit = _
+  fn set_icon_from_pixbuf(Self, &@GdkPixbuf.IsPixbuf) -> Unit = _
   /// Sets the image in the notification from a [class@GdkPixbuf.Pixbuf].
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_image_from_pixbuf.html>
-  set_image_from_pixbuf(Self, &@GdkPixbuf.IsPixbuf) -> Unit = _
+  fn set_image_from_pixbuf(Self, &@GdkPixbuf.IsPixbuf) -> Unit = _
   /// Sets the timeout of the notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_timeout.html>
-  set_timeout(Self, Int) -> Unit = _
+  fn set_timeout(Self, Int32) -> Unit = _
   /// Sets the urgency level of this notification.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.set_urgency.html>
-  set_urgency(Self, Urgency) -> Unit = _
+  fn set_urgency(Self, Urgency) -> Unit = _
   /// Tells the notification server to display the notification on the screen.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.show.html>
-  show(Self) -> Bool raise @LinuxRuntime.GError = _
+  fn show(Self) -> Bool raise @LinuxRuntime.GError = _
   /// Updates the notification text and icon.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/method.Notification.update.html>
-  update(Self, String, body? : String, icon? : String) -> Bool = _
+  fn update(Self, String, body? : String, icon? : String) -> Bool = _
   /// Emitted when the notification is closed.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/signal.Notification.closed.html>
-  connect_closed(Self, (Notification) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_closed(Self, (Notification) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h, p_0, p_1, cb_closure)
-extern "C" fn c_notify_notification_add_action_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, String) -> Unit, @LinuxRuntime.NullableHandle, String) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle, String) -> Unit) -> Unit = "mbt_notify_notification_add_action"
+extern "C" fn c_notify_notification_add_action_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, String) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      String,
+    ) -> Unit,
+  ],
+  cb_closure : (@LinuxRuntime.GObjectHandle, String) -> Unit,
+) -> Unit = "mbt_notify_notification_add_action"
 
 ///|
-impl IsNotification with add_action(self, action : String, label : String, callback) {
+impl IsNotification with fn add_action(
+  self,
+  action : String,
+  label : String,
+  callback,
+) {
   let self_h = self.as_notify_notification().0
   let arg_0 = action
   let arg_1 = label
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, String) -> Unit = fn(w_0, w_1) { (callback)(Notification::from_gobject(w_0), w_1) }
-  c_notify_notification_add_action_method_(self_h, arg_0, arg_1, true, fn(g, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1) }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.GObjectHandle, String) -> Unit = fn(
+    w_0,
+    w_1,
+  ) {
+    callback(Notification::from_gobject(w_0), w_1)
+  }
+  c_notify_notification_add_action_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    true,
+    fn(g, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1) },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -291,10 +321,12 @@ impl IsNotification with add_action(self, action : String, label : String, callb
 
 ///|
 #borrow(self_h)
-extern "C" fn c_notify_notification_clear_actions_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_notify_notification_clear_actions"
+extern "C" fn c_notify_notification_clear_actions_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_notify_notification_clear_actions"
 
 ///|
-impl IsNotification with clear_actions(self) {
+impl IsNotification with fn clear_actions(self) {
   let self_h = self.as_notify_notification().0
   c_notify_notification_clear_actions_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -302,10 +334,12 @@ impl IsNotification with clear_actions(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_notify_notification_clear_hints_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_notify_notification_clear_hints"
+extern "C" fn c_notify_notification_clear_hints_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_notify_notification_clear_hints"
 
 ///|
-impl IsNotification with clear_hints(self) {
+impl IsNotification with fn clear_hints(self) {
   let self_h = self.as_notify_notification().0
   c_notify_notification_clear_hints_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -313,10 +347,12 @@ impl IsNotification with clear_hints(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_notify_notification_close_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_notify_notification_close"
+extern "C" fn c_notify_notification_close_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_notify_notification_close"
 
 ///|
-impl IsNotification with close(self) {
+impl IsNotification with fn close(self) {
   let self_h = self.as_notify_notification().0
   let raw = c_notify_notification_close_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -326,10 +362,12 @@ impl IsNotification with close(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_notify_notification_get_activation_token_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_notify_notification_get_activation_token"
+extern "C" fn c_notify_notification_get_activation_token_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_notify_notification_get_activation_token"
 
 ///|
-impl IsNotification with activation_token(self) {
+impl IsNotification with fn activation_token(self) {
   let self_h = self.as_notify_notification().0
   let raw = c_notify_notification_get_activation_token_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -338,10 +376,12 @@ impl IsNotification with activation_token(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_notify_notification_get_closed_reason_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_notify_notification_get_closed_reason"
+extern "C" fn c_notify_notification_get_closed_reason_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_notify_notification_get_closed_reason"
 
 ///|
-impl IsNotification with closed_reason(self) {
+impl IsNotification with fn closed_reason(self) {
   let self_h = self.as_notify_notification().0
   let raw = c_notify_notification_get_closed_reason_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -350,10 +390,13 @@ impl IsNotification with closed_reason(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_notify_notification_set_app_name_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_notify_notification_set_app_name"
+extern "C" fn c_notify_notification_set_app_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_notify_notification_set_app_name"
 
 ///|
-impl IsNotification with set_app_name(self, app_name : String?) {
+impl IsNotification with fn set_app_name(self, app_name : String?) {
   let self_h = self.as_notify_notification().0
   let arg_0 = @LinuxRuntime.string_or_null(app_name)
   c_notify_notification_set_app_name_method_(self_h, arg_0)
@@ -363,10 +406,13 @@ impl IsNotification with set_app_name(self, app_name : String?) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_notify_notification_set_category_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_notify_notification_set_category"
+extern "C" fn c_notify_notification_set_category_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_notify_notification_set_category"
 
 ///|
-impl IsNotification with set_category(self, category : String) {
+impl IsNotification with fn set_category(self, category : String) {
   let self_h = self.as_notify_notification().0
   let arg_0 = category
   c_notify_notification_set_category_method_(self_h, arg_0)
@@ -376,10 +422,14 @@ impl IsNotification with set_category(self, category : String) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_notify_notification_set_hint_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_notify_notification_set_hint"
+extern "C" fn c_notify_notification_set_hint_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_notify_notification_set_hint"
 
 ///|
-impl IsNotification with set_hint(self, key : String, value? : @GLib.Variant) {
+impl IsNotification with fn set_hint(self, key : String, value? : @GLib.Variant) {
   let self_h = self.as_notify_notification().0
   let arg_0 = key
   let arg_1 = @LinuxRuntime.boxed_or_none(value.map(fn(x) { x.as_boxed() }))
@@ -391,10 +441,14 @@ impl IsNotification with set_hint(self, key : String, value? : @GLib.Variant) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_notify_notification_set_hint_byte_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Byte) -> Unit = "mbt_notify_notification_set_hint_byte"
+extern "C" fn c_notify_notification_set_hint_byte_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Byte,
+) -> Unit = "mbt_notify_notification_set_hint_byte"
 
 ///|
-impl IsNotification with set_hint_byte(self, key : String, value : Byte) {
+impl IsNotification with fn set_hint_byte(self, key : String, value : Byte) {
   let self_h = self.as_notify_notification().0
   let arg_0 = key
   c_notify_notification_set_hint_byte_method_(self_h, arg_0, value)
@@ -404,10 +458,18 @@ impl IsNotification with set_hint_byte(self, key : String, value : Byte) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_notify_notification_set_hint_byte_array_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Bytes) -> Unit = "mbt_notify_notification_set_hint_byte_array"
+extern "C" fn c_notify_notification_set_hint_byte_array_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Bytes,
+) -> Unit = "mbt_notify_notification_set_hint_byte_array"
 
 ///|
-impl IsNotification with set_hint_byte_array(self, key : String, value : Bytes) {
+impl IsNotification with fn set_hint_byte_array(
+  self,
+  key : String,
+  value : Bytes,
+) {
   let self_h = self.as_notify_notification().0
   let arg_0 = key
   let arg_1 = value
@@ -419,10 +481,14 @@ impl IsNotification with set_hint_byte_array(self, key : String, value : Bytes) 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_notify_notification_set_hint_double_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Double) -> Unit = "mbt_notify_notification_set_hint_double"
+extern "C" fn c_notify_notification_set_hint_double_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Double,
+) -> Unit = "mbt_notify_notification_set_hint_double"
 
 ///|
-impl IsNotification with set_hint_double(self, key : String, value : Double) {
+impl IsNotification with fn set_hint_double(self, key : String, value : Double) {
   let self_h = self.as_notify_notification().0
   let arg_0 = key
   c_notify_notification_set_hint_double_method_(self_h, arg_0, value)
@@ -432,10 +498,14 @@ impl IsNotification with set_hint_double(self, key : String, value : Double) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_notify_notification_set_hint_int32_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int) -> Unit = "mbt_notify_notification_set_hint_int32"
+extern "C" fn c_notify_notification_set_hint_int32_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int32,
+) -> Unit = "mbt_notify_notification_set_hint_int32"
 
 ///|
-impl IsNotification with set_hint_int32(self, key : String, value : Int) {
+impl IsNotification with fn set_hint_int32(self, key : String, value : Int32) {
   let self_h = self.as_notify_notification().0
   let arg_0 = key
   c_notify_notification_set_hint_int32_method_(self_h, arg_0, value)
@@ -445,10 +515,14 @@ impl IsNotification with set_hint_int32(self, key : String, value : Int) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_notify_notification_set_hint_string_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String) -> Unit = "mbt_notify_notification_set_hint_string"
+extern "C" fn c_notify_notification_set_hint_string_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_notify_notification_set_hint_string"
 
 ///|
-impl IsNotification with set_hint_string(self, key : String, value : String) {
+impl IsNotification with fn set_hint_string(self, key : String, value : String) {
   let self_h = self.as_notify_notification().0
   let arg_0 = key
   let arg_1 = value
@@ -460,10 +534,14 @@ impl IsNotification with set_hint_string(self, key : String, value : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_notify_notification_set_hint_uint32_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : UInt) -> Unit = "mbt_notify_notification_set_hint_uint32"
+extern "C" fn c_notify_notification_set_hint_uint32_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : UInt32,
+) -> Unit = "mbt_notify_notification_set_hint_uint32"
 
 ///|
-impl IsNotification with set_hint_uint32(self, key : String, value : UInt) {
+impl IsNotification with fn set_hint_uint32(self, key : String, value : UInt32) {
   let self_h = self.as_notify_notification().0
   let arg_0 = key
   c_notify_notification_set_hint_uint32_method_(self_h, arg_0, value)
@@ -473,10 +551,16 @@ impl IsNotification with set_hint_uint32(self, key : String, value : UInt) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_notify_notification_set_icon_from_pixbuf_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_notify_notification_set_icon_from_pixbuf"
+extern "C" fn c_notify_notification_set_icon_from_pixbuf_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_notify_notification_set_icon_from_pixbuf"
 
 ///|
-impl IsNotification with set_icon_from_pixbuf(self, icon : &@GdkPixbuf.IsPixbuf) {
+impl IsNotification with fn set_icon_from_pixbuf(
+  self,
+  icon : &@GdkPixbuf.IsPixbuf,
+) {
   let self_h = self.as_notify_notification().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(icon)
   c_notify_notification_set_icon_from_pixbuf_method_(self_h, arg_0)
@@ -486,10 +570,16 @@ impl IsNotification with set_icon_from_pixbuf(self, icon : &@GdkPixbuf.IsPixbuf)
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_notify_notification_set_image_from_pixbuf_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_notify_notification_set_image_from_pixbuf"
+extern "C" fn c_notify_notification_set_image_from_pixbuf_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_notify_notification_set_image_from_pixbuf"
 
 ///|
-impl IsNotification with set_image_from_pixbuf(self, pixbuf : &@GdkPixbuf.IsPixbuf) {
+impl IsNotification with fn set_image_from_pixbuf(
+  self,
+  pixbuf : &@GdkPixbuf.IsPixbuf,
+) {
   let self_h = self.as_notify_notification().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(pixbuf)
   c_notify_notification_set_image_from_pixbuf_method_(self_h, arg_0)
@@ -499,10 +589,13 @@ impl IsNotification with set_image_from_pixbuf(self, pixbuf : &@GdkPixbuf.IsPixb
 
 ///|
 #borrow(self_h)
-extern "C" fn c_notify_notification_set_timeout_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_notify_notification_set_timeout"
+extern "C" fn c_notify_notification_set_timeout_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_notify_notification_set_timeout"
 
 ///|
-impl IsNotification with set_timeout(self, timeout : Int) {
+impl IsNotification with fn set_timeout(self, timeout : Int32) {
   let self_h = self.as_notify_notification().0
   c_notify_notification_set_timeout_method_(self_h, timeout)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -510,10 +603,13 @@ impl IsNotification with set_timeout(self, timeout : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_notify_notification_set_urgency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_notify_notification_set_urgency"
+extern "C" fn c_notify_notification_set_urgency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_notify_notification_set_urgency"
 
 ///|
-impl IsNotification with set_urgency(self, urgency : Urgency) {
+impl IsNotification with fn set_urgency(self, urgency : Urgency) {
   let self_h = self.as_notify_notification().0
   c_notify_notification_set_urgency_method_(self_h, urgency.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -521,10 +617,12 @@ impl IsNotification with set_urgency(self, urgency : Urgency) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_notify_notification_show_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_notify_notification_show"
+extern "C" fn c_notify_notification_show_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_notify_notification_show"
 
 ///|
-impl IsNotification with show(self) {
+impl IsNotification with fn show(self) {
   let self_h = self.as_notify_notification().0
   let raw = c_notify_notification_show_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -534,10 +632,20 @@ impl IsNotification with show(self) {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_notify_notification_update_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String, p_2 : String) -> Bool = "mbt_notify_notification_update"
+extern "C" fn c_notify_notification_update_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> Bool = "mbt_notify_notification_update"
 
 ///|
-impl IsNotification with update(self, summary : String, body? : String, icon? : String) {
+impl IsNotification with fn update(
+  self,
+  summary : String,
+  body? : String,
+  icon? : String,
+) {
   let self_h = self.as_notify_notification().0
   let arg_0 = summary
   let arg_1 = @LinuxRuntime.string_or_null(body)
@@ -555,37 +663,55 @@ impl IsNotification with update(self, summary : String, body? : String, icon? : 
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsNotification with connect_closed(self, f, after?) {
+impl IsNotification with fn connect_closed(self, f, after?) {
   let sig = "closed"
   let h = self.as_notify_notification().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(Notification::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(Notification::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_notify_notification_new_constructor_Notification(p_0 : String, p_1 : String, p_2 : String) -> @LinuxRuntime.NullableHandle = "mbt_notify_notification_new"
+extern "C" fn c_notify_notification_new_constructor_Notification(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_notify_notification_new"
 
 ///|
 /// Creates a new #NotifyNotification.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libnotify/ctor.Notification.new.html>
-pub fn Notification::new(summary : String, body? : String, icon? : String) -> Notification {
+pub fn Notification::new(
+  summary : String,
+  body? : String,
+  icon? : String,
+) -> Notification {
   let arg_0 = summary
   let arg_1 = @LinuxRuntime.string_or_null(body)
   let arg_2 = @LinuxRuntime.string_or_null(icon)
-  let raw = c_notify_notification_new_constructor_Notification(arg_0, arg_1, arg_2)
+  let raw = c_notify_notification_new_constructor_Notification(
+    arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -596,41 +722,56 @@ pub fn Notification::new(summary : String, body? : String, icon? : String) -> No
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Notification with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Notification with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Notification with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Notification with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Notification::tap(self : Notification, f : (Notification) -> Unit raise?) -> Notification raise? {
+pub fn Notification::tap(
+  self : Notification,
+  f : (Notification) -> Unit raise?,
+) -> Notification raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Notification with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Notification with fn from_gobject(h) {
   Notification(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Notification with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Notification with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Notification_get_type())
 }
 
 ///|
-pub extend Notification with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Notification with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Notification` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] Notification::cast(obj : S) -> Notification? {
+pub fn[S : @LinuxRuntime.IsGObject] Notification::cast(
+  obj : S,
+) -> Notification? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for Notification with equal(self, other) {
+pub impl Eq for Notification with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -638,7 +779,7 @@ pub impl Eq for Notification with equal(self, other) {
 pub extend Notification with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Notification with hash_combine(self, hasher) {
+pub impl Hash for Notification with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -646,7 +787,7 @@ pub impl Hash for Notification with hash_combine(self, hasher) {
 pub extend Notification with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Notification with output(self, logger) {
+pub impl Show for Notification with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -654,7 +795,7 @@ pub impl Show for Notification with output(self, logger) {
 pub extend Notification with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Notification with to_repr(self) {
+pub impl @debug.Debug for Notification with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -662,15 +803,39 @@ pub impl @debug.Debug for Notification with to_repr(self) {
 pub extend Notification with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsNotification for Notification with as_notify_notification(self) {
+pub impl IsNotification for Notification with fn as_notify_notification(self) {
   self
 }
 
 ///|
-pub extend Notification with IsNotification::{as_notify_notification, add_action, clear_actions, clear_hints, close, activation_token, closed_reason, set_app_name, set_category, set_hint, set_hint_byte, set_hint_byte_array, set_hint_double, set_hint_int32, set_hint_string, set_hint_uint32, set_icon_from_pixbuf, set_image_from_pixbuf, set_timeout, set_urgency, show, update, connect_closed}
+pub extend Notification with IsNotification::{
+  as_notify_notification,
+  add_action,
+  clear_actions,
+  clear_hints,
+  close,
+  activation_token,
+  closed_reason,
+  set_app_name,
+  set_category,
+  set_hint,
+  set_hint_byte,
+  set_hint_byte_array,
+  set_hint_double,
+  set_hint_int32,
+  set_hint_string,
+  set_hint_uint32,
+  set_icon_from_pixbuf,
+  set_image_from_pixbuf,
+  set_timeout,
+  set_urgency,
+  show,
+  update,
+  connect_closed,
+}
 
 ///|
-pub impl @GObject.IsObject for Notification with as_gobject_object(self) {
+pub impl @GObject.IsObject for Notification with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -679,12 +844,41 @@ pub impl @GObject.IsObject for Notification with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Notification::connect_notify(self : Notification, f : (Notification, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Notification::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Notification::connect_notify(
+  self : Notification,
+  f : (Notification, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Notification::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Notification with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Notification with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 extern "C" fn c_notify_get_app_name_function_() -> String = "mbt_notify_get_app_name"
@@ -712,7 +906,9 @@ pub fn get_server_caps() -> Array[String] {
 
 ///|
 #borrow(out_ptrs)
-extern "C" fn c_notify_get_server_info_function_(out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_notify_get_server_info"
+extern "C" fn c_notify_get_server_info_function_(
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_notify_get_server_info"
 
 ///|
 /// Queries the server for information.
@@ -721,7 +917,18 @@ extern "C" fn c_notify_get_server_info_function_(out_ptrs : FixedArray[UInt64]) 
 pub fn get_server_info() -> (String, String, String, String)? {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL]
   let raw = c_notify_get_server_info_function_(out_ptrs)
-  if raw { Some((@LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""), @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=true).unwrap_or(""), @LinuxRuntime.take_utf8_raw(out_ptrs[2], free_after=true).unwrap_or(""), @LinuxRuntime.take_utf8_raw(out_ptrs[3], free_after=true).unwrap_or(""))) } else { None }
+  if raw {
+    Some(
+      (
+        @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""),
+        @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=true).unwrap_or(""),
+        @LinuxRuntime.take_utf8_raw(out_ptrs[2], free_after=true).unwrap_or(""),
+        @LinuxRuntime.take_utf8_raw(out_ptrs[3], free_after=true).unwrap_or(""),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
@@ -775,4 +982,3 @@ extern "C" fn c_notify_uninit_function_() -> Unit = "mbt_notify_uninit"
 pub fn uninit() -> Unit {
   c_notify_uninit_function_()
 }
-

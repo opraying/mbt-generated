@@ -4,19 +4,19 @@
 /// Like jsc_get_major_version(), but from the headers used at
 /// application compile time, rather than from the library linked
 /// against at application run time.
-pub const MAJOR_VERSION : Int = 2
+pub const MAJOR_VERSION : Int32 = 2
 
 ///|
 /// Like jsc_get_micro_version(), but from the headers used at
 /// application compile time, rather than from the library linked
 /// against at application run time.
-pub const MICRO_VERSION : Int = 6
+pub const MICRO_VERSION : Int32 = 6
 
 ///|
 /// Like jsc_get_minor_version(), but from the headers used at
 /// application compile time, rather than from the library linked
 /// against at application run time.
-pub const MINOR_VERSION : Int = 52
+pub const MINOR_VERSION : Int32 = 52
 
 ///|
 /// Allows the DFG JIT to be used if %TRUE.
@@ -49,12 +49,12 @@ pub const OPTIONS_USE_LLINT : String = "useLLInt"
 pub(all) enum CheckSyntaxMode {
   Script
   Module
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `JSCCheckSyntaxMode` value.
-pub fn CheckSyntaxMode::to_raw(self : CheckSyntaxMode) -> Int {
+pub fn CheckSyntaxMode::to_raw(self : CheckSyntaxMode) -> Int32 {
   match self {
     Script => 0
     Module => 1
@@ -64,7 +64,7 @@ pub fn CheckSyntaxMode::to_raw(self : CheckSyntaxMode) -> Int {
 
 ///|
 /// Map a C `JSCCheckSyntaxMode` value; unknown values become `Unknown(raw)`.
-pub fn CheckSyntaxMode::from_raw(raw : Int) -> CheckSyntaxMode {
+pub fn CheckSyntaxMode::from_raw(raw : Int32) -> CheckSyntaxMode {
   match raw {
     0 => Script
     1 => Module
@@ -73,7 +73,7 @@ pub fn CheckSyntaxMode::from_raw(raw : Int) -> CheckSyntaxMode {
 }
 
 ///|
-pub impl Eq for CheckSyntaxMode with equal(self, other) {
+pub impl Eq for CheckSyntaxMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -81,7 +81,7 @@ pub impl Eq for CheckSyntaxMode with equal(self, other) {
 pub extend CheckSyntaxMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CheckSyntaxMode with hash_combine(self, hasher) {
+pub impl Hash for CheckSyntaxMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -89,7 +89,7 @@ pub impl Hash for CheckSyntaxMode with hash_combine(self, hasher) {
 pub extend CheckSyntaxMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CheckSyntaxMode with output(self, logger) {
+pub impl Show for CheckSyntaxMode with fn output(self, logger) {
   let name = match self {
     Script => "CheckSyntaxMode::Script"
     Module => "CheckSyntaxMode::Module"
@@ -102,7 +102,7 @@ pub impl Show for CheckSyntaxMode with output(self, logger) {
 pub extend CheckSyntaxMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CheckSyntaxMode with to_repr(self) {
+pub impl @debug.Debug for CheckSyntaxMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -120,12 +120,12 @@ pub(all) enum CheckSyntaxResult {
   UnterminatedLiteralError
   OutOfMemoryError
   StackOverflowError
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `JSCCheckSyntaxResult` value.
-pub fn CheckSyntaxResult::to_raw(self : CheckSyntaxResult) -> Int {
+pub fn CheckSyntaxResult::to_raw(self : CheckSyntaxResult) -> Int32 {
   match self {
     Success => 0
     RecoverableError => 1
@@ -139,7 +139,7 @@ pub fn CheckSyntaxResult::to_raw(self : CheckSyntaxResult) -> Int {
 
 ///|
 /// Map a C `JSCCheckSyntaxResult` value; unknown values become `Unknown(raw)`.
-pub fn CheckSyntaxResult::from_raw(raw : Int) -> CheckSyntaxResult {
+pub fn CheckSyntaxResult::from_raw(raw : Int32) -> CheckSyntaxResult {
   match raw {
     0 => Success
     1 => RecoverableError
@@ -152,7 +152,7 @@ pub fn CheckSyntaxResult::from_raw(raw : Int) -> CheckSyntaxResult {
 }
 
 ///|
-pub impl Eq for CheckSyntaxResult with equal(self, other) {
+pub impl Eq for CheckSyntaxResult with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -160,7 +160,7 @@ pub impl Eq for CheckSyntaxResult with equal(self, other) {
 pub extend CheckSyntaxResult with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CheckSyntaxResult with hash_combine(self, hasher) {
+pub impl Hash for CheckSyntaxResult with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -168,7 +168,7 @@ pub impl Hash for CheckSyntaxResult with hash_combine(self, hasher) {
 pub extend CheckSyntaxResult with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CheckSyntaxResult with output(self, logger) {
+pub impl Show for CheckSyntaxResult with fn output(self, logger) {
   let name = match self {
     Success => "CheckSyntaxResult::Success"
     RecoverableError => "CheckSyntaxResult::RecoverableError"
@@ -185,7 +185,7 @@ pub impl Show for CheckSyntaxResult with output(self, logger) {
 pub extend CheckSyntaxResult with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CheckSyntaxResult with to_repr(self) {
+pub impl @debug.Debug for CheckSyntaxResult with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -204,12 +204,12 @@ pub(all) enum OptionType {
   GDouble
   GString
   RangeString
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `JSCOptionType` value.
-pub fn OptionType::to_raw(self : OptionType) -> Int {
+pub fn OptionType::to_raw(self : OptionType) -> Int32 {
   match self {
     Boolean => 0
     GInt => 1
@@ -224,7 +224,7 @@ pub fn OptionType::to_raw(self : OptionType) -> Int {
 
 ///|
 /// Map a C `JSCOptionType` value; unknown values become `Unknown(raw)`.
-pub fn OptionType::from_raw(raw : Int) -> OptionType {
+pub fn OptionType::from_raw(raw : Int32) -> OptionType {
   match raw {
     0 => Boolean
     1 => GInt
@@ -238,7 +238,7 @@ pub fn OptionType::from_raw(raw : Int) -> OptionType {
 }
 
 ///|
-pub impl Eq for OptionType with equal(self, other) {
+pub impl Eq for OptionType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -246,7 +246,7 @@ pub impl Eq for OptionType with equal(self, other) {
 pub extend OptionType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OptionType with hash_combine(self, hasher) {
+pub impl Hash for OptionType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -254,7 +254,7 @@ pub impl Hash for OptionType with hash_combine(self, hasher) {
 pub extend OptionType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OptionType with output(self, logger) {
+pub impl Show for OptionType with fn output(self, logger) {
   let name = match self {
     Boolean => "OptionType::Boolean"
     GInt => "OptionType::GInt"
@@ -272,7 +272,7 @@ pub impl Show for OptionType with output(self, logger) {
 pub extend OptionType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OptionType with to_repr(self) {
+pub impl @debug.Debug for OptionType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -296,12 +296,12 @@ pub(all) enum TypedArrayType {
   Uint64
   Float32
   Float64
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `JSCTypedArrayType` value.
-pub fn TypedArrayType::to_raw(self : TypedArrayType) -> Int {
+pub fn TypedArrayType::to_raw(self : TypedArrayType) -> Int32 {
   match self {
     None => 0
     Int8 => 1
@@ -321,7 +321,7 @@ pub fn TypedArrayType::to_raw(self : TypedArrayType) -> Int {
 
 ///|
 /// Map a C `JSCTypedArrayType` value; unknown values become `Unknown(raw)`.
-pub fn TypedArrayType::from_raw(raw : Int) -> TypedArrayType {
+pub fn TypedArrayType::from_raw(raw : Int32) -> TypedArrayType {
   match raw {
     0 => None
     1 => Int8
@@ -340,7 +340,7 @@ pub fn TypedArrayType::from_raw(raw : Int) -> TypedArrayType {
 }
 
 ///|
-pub impl Eq for TypedArrayType with equal(self, other) {
+pub impl Eq for TypedArrayType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -348,7 +348,7 @@ pub impl Eq for TypedArrayType with equal(self, other) {
 pub extend TypedArrayType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TypedArrayType with hash_combine(self, hasher) {
+pub impl Hash for TypedArrayType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -356,7 +356,7 @@ pub impl Hash for TypedArrayType with hash_combine(self, hasher) {
 pub extend TypedArrayType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TypedArrayType with output(self, logger) {
+pub impl Show for TypedArrayType with fn output(self, logger) {
   let name = match self {
     None => "TypedArrayType::None"
     Int8 => "TypedArrayType::Int8"
@@ -379,7 +379,7 @@ pub impl Show for TypedArrayType with output(self, logger) {
 pub extend TypedArrayType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TypedArrayType with to_repr(self) {
+pub impl @debug.Debug for TypedArrayType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -392,30 +392,36 @@ pub extend TypedArrayType with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/flags.ValuePropertyFlags.html>
 pub(all) struct ValuePropertyFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `JSCValuePropertyFlags` bits.
-pub fn ValuePropertyFlags::from_raw(raw : UInt) -> ValuePropertyFlags {
+pub fn ValuePropertyFlags::from_raw(raw : UInt32) -> ValuePropertyFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ValuePropertyFlags::empty() -> ValuePropertyFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn ValuePropertyFlags::contains(self : ValuePropertyFlags, flag : ValuePropertyFlags) -> Bool {
+pub fn ValuePropertyFlags::contains(
+  self : ValuePropertyFlags,
+  flag : ValuePropertyFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn ValuePropertyFlags::intersects(self : ValuePropertyFlags, flag : ValuePropertyFlags) -> Bool {
+pub fn ValuePropertyFlags::intersects(
+  self : ValuePropertyFlags,
+  flag : ValuePropertyFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -427,29 +433,32 @@ pub fn ValuePropertyFlags::is_empty(self : ValuePropertyFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn ValuePropertyFlags::without(self : ValuePropertyFlags, flag : ValuePropertyFlags) -> ValuePropertyFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn ValuePropertyFlags::without(
+  self : ValuePropertyFlags,
+  flag : ValuePropertyFlags,
+) -> ValuePropertyFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ValuePropertyFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ValuePropertyFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ValuePropertyFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ValuePropertyFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ValuePropertyFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ValuePropertyFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ValuePropertyFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ValuePropertyFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -459,40 +468,40 @@ pub extend ValuePropertyFlags with BitXOr::{lxor}
 /// the type of the property descriptor may be changed and the
 /// property may be deleted from the corresponding object.
 pub fn ValuePropertyFlags::configurable() -> ValuePropertyFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the type of the property descriptor may be changed and the
 /// property may be deleted from the corresponding object.
-pub const VALUEPROPERTYFLAGS_CONFIGURABLE : UInt = 1U
+pub const VALUEPROPERTYFLAGS_CONFIGURABLE : UInt32 = 1U
 
 ///|
 /// the property shows up during enumeration of the properties on
 /// the corresponding object.
 pub fn ValuePropertyFlags::enumerable() -> ValuePropertyFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// the property shows up during enumeration of the properties on
 /// the corresponding object.
-pub const VALUEPROPERTYFLAGS_ENUMERABLE : UInt = 2U
+pub const VALUEPROPERTYFLAGS_ENUMERABLE : UInt32 = 2U
 
 ///|
 /// the value associated with the property may be changed with an
 /// assignment operator. This doesn't have any effect when passed to jsc_value_object_define_property_accessor().
 pub fn ValuePropertyFlags::writable() -> ValuePropertyFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// the value associated with the property may be changed with an
 /// assignment operator. This doesn't have any effect when passed to jsc_value_object_define_property_accessor().
-pub const VALUEPROPERTYFLAGS_WRITABLE : UInt = 4U
+pub const VALUEPROPERTYFLAGS_WRITABLE : UInt32 = 4U
 
 ///|
-pub impl Eq for ValuePropertyFlags with equal(self, other) {
+pub impl Eq for ValuePropertyFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -500,7 +509,7 @@ pub impl Eq for ValuePropertyFlags with equal(self, other) {
 pub extend ValuePropertyFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ValuePropertyFlags with hash_combine(self, hasher) {
+pub impl Hash for ValuePropertyFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -508,7 +517,7 @@ pub impl Hash for ValuePropertyFlags with hash_combine(self, hasher) {
 pub extend ValuePropertyFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ValuePropertyFlags with output(self, logger) {
+pub impl Show for ValuePropertyFlags with fn output(self, logger) {
   logger.write_string("ValuePropertyFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -516,7 +525,7 @@ pub impl Show for ValuePropertyFlags with output(self, logger) {
 pub extend ValuePropertyFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ValuePropertyFlags with to_repr(self) {
+pub impl @debug.Debug for ValuePropertyFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -537,49 +546,80 @@ extern "C" fn c_Class_get_type() -> UInt64 = "mbt_javascriptcore_jsc_class_get_t
 ///|
 /// Methods of `Class`, available on it and every subtype; `as_javascriptcore_class` upcasts.
 pub(open) trait IsClass: @GObject.IsObject {
-  as_javascriptcore_class(Self) -> Class
+  fn as_javascriptcore_class(Self) -> Class
   /// Add a constructor to @jsc_class. If @name is %NULL, the class name will be used. When <function>new</function>
   /// is used with the constructor or jsc_value_constructor_call() is called, @callback is invoked receiving
   /// a #GPtrArray of #JSCValue<!-- -->s as arguments and @user_data as the last parameter. When the constructor object
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Class.add_constructor_variadic.html>
-  add_constructor_variadic(Self, String?, @LinuxRuntime.GType, () -> Unit) -> Value = _
+  fn add_constructor_variadic(Self, String?, @LinuxRuntime.GType, () -> Unit) -> Value = _
   /// Add a constructor to @jsc_class. If @name is %NULL, the class name will be used. When <function>new</function>
   /// is used with the constructor or jsc_value_constructor_call() is called, @callback is invoked receiving the
   /// parameters and @user_data as the last parameter. When the constructor object is cleared in the #JSCClass context,
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Class.add_constructorv.html>
-  add_constructorv(Self, String?, @LinuxRuntime.GType, ArrayView[@LinuxRuntime.GType]?, () -> Unit) -> Value = _
+  fn add_constructorv(
+    Self,
+    String?,
+    @LinuxRuntime.GType,
+    ArrayView[@LinuxRuntime.GType]?,
+    () -> Unit,
+  ) -> Value = _
   /// Add method with @name to @jsc_class. When the method is called by JavaScript or jsc_value_object_invoke_method(),
   /// @callback is called receiving the class instance as first parameter, followed by a #GPtrArray of #JSCValue<!-- -->s
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Class.add_method_variadic.html>
-  add_method_variadic(Self, String, @LinuxRuntime.GType, () -> Unit) -> Unit = _
+  fn add_method_variadic(Self, String, @LinuxRuntime.GType, () -> Unit) -> Unit = _
   /// Add method with @name to @jsc_class. When the method is called by JavaScript or jsc_value_object_invoke_method(),
   /// @callback is called receiving the class instance as first parameter, followed by the method parameters and then
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Class.add_methodv.html>
-  add_methodv(Self, String, @LinuxRuntime.GType, ArrayView[@LinuxRuntime.GType]?, () -> Unit) -> Unit = _
+  fn add_methodv(
+    Self,
+    String,
+    @LinuxRuntime.GType,
+    ArrayView[@LinuxRuntime.GType]?,
+    () -> Unit,
+  ) -> Unit = _
   /// Get the class name of @jsc_class
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Class.get_name.html>
-  name(Self) -> String = _
+  fn name(Self) -> String = _
   /// Get the parent class of @jsc_class
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Class.get_parent.html>
-  parent(Self) -> Class = _
+  fn parent(Self) -> Class = _
 }
 
 ///|
 #borrow(self_h, p_0, cb_closure)
-extern "C" fn c_jsc_class_add_constructor_variadic_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : UInt64, cb_has : Bool, cb_invoke : FuncRef[(() -> Unit) -> Unit], cb_closure : () -> Unit) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_class_add_constructor_variadic"
+extern "C" fn c_jsc_class_add_constructor_variadic_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : UInt64,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Unit) -> Unit],
+  cb_closure : () -> Unit,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_class_add_constructor_variadic"
 
 ///|
-impl IsClass with add_constructor_variadic(self, name : String?, return_type : @LinuxRuntime.GType, callback) {
+impl IsClass with fn add_constructor_variadic(
+  self,
+  name : String?,
+  return_type : @LinuxRuntime.GType,
+  callback,
+) {
   let self_h = self.as_javascriptcore_class().0
   let arg_0 = @LinuxRuntime.string_or_null(name)
-  let cb_wrapped : () -> Unit = fn() { (callback)() }
-  let raw = c_jsc_class_add_constructor_variadic_method_(self_h, arg_0, return_type.raw(), true, fn(g) { g() }, cb_wrapped)
+  let cb_wrapped : () -> Unit = fn() { callback() }
+  let raw = c_jsc_class_add_constructor_variadic_method_(
+    self_h,
+    arg_0,
+    return_type.raw(),
+    true,
+    fn(g) { g() },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -590,18 +630,40 @@ impl IsClass with add_constructor_variadic(self, name : String?, return_type : @
 
 ///|
 #borrow(self_h, p_0, p_2, cb_closure)
-extern "C" fn c_jsc_class_add_constructorv_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : UInt64, p_2 : FixedArray[UInt64], cb_has : Bool, cb_invoke : FuncRef[(() -> Unit) -> Unit], cb_closure : () -> Unit) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_class_add_constructorv"
+extern "C" fn c_jsc_class_add_constructorv_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : FixedArray[UInt64],
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Unit) -> Unit],
+  cb_closure : () -> Unit,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_class_add_constructorv"
 
 ///|
-impl IsClass with add_constructorv(self, name : String?, return_type : @LinuxRuntime.GType, parameter_types : ArrayView[@LinuxRuntime.GType]?, callback) {
+impl IsClass with fn add_constructorv(
+  self,
+  name : String?,
+  return_type : @LinuxRuntime.GType,
+  parameter_types : ArrayView[@LinuxRuntime.GType]?,
+  callback,
+) {
   let self_h = self.as_javascriptcore_class().0
   let arg_0 = @LinuxRuntime.string_or_null(name)
   let arg_2 = match parameter_types {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_].raw() })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_].raw() })
     None => []
   }
-  let cb_wrapped : () -> Unit = fn() { (callback)() }
-  let raw = c_jsc_class_add_constructorv_method_(self_h, arg_0, return_type.raw(), arg_2, true, fn(g) { g() }, cb_wrapped)
+  let cb_wrapped : () -> Unit = fn() { callback() }
+  let raw = c_jsc_class_add_constructorv_method_(
+    self_h,
+    arg_0,
+    return_type.raw(),
+    arg_2,
+    true,
+    fn(g) { g() },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -612,42 +674,85 @@ impl IsClass with add_constructorv(self, name : String?, return_type : @LinuxRun
 
 ///|
 #borrow(self_h, p_0, cb_closure)
-extern "C" fn c_jsc_class_add_method_variadic_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : UInt64, cb_has : Bool, cb_invoke : FuncRef[(() -> Unit) -> Unit], cb_closure : () -> Unit) -> Unit = "mbt_javascriptcore_jsc_class_add_method_variadic"
+extern "C" fn c_jsc_class_add_method_variadic_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : UInt64,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Unit) -> Unit],
+  cb_closure : () -> Unit,
+) -> Unit = "mbt_javascriptcore_jsc_class_add_method_variadic"
 
 ///|
-impl IsClass with add_method_variadic(self, name : String, return_type : @LinuxRuntime.GType, callback) {
+impl IsClass with fn add_method_variadic(
+  self,
+  name : String,
+  return_type : @LinuxRuntime.GType,
+  callback,
+) {
   let self_h = self.as_javascriptcore_class().0
   let arg_0 = name
-  let cb_wrapped : () -> Unit = fn() { (callback)() }
-  c_jsc_class_add_method_variadic_method_(self_h, arg_0, return_type.raw(), true, fn(g) { g() }, cb_wrapped)
+  let cb_wrapped : () -> Unit = fn() { callback() }
+  c_jsc_class_add_method_variadic_method_(
+    self_h,
+    arg_0,
+    return_type.raw(),
+    true,
+    fn(g) { g() },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
 #borrow(self_h, p_0, p_2, cb_closure)
-extern "C" fn c_jsc_class_add_methodv_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : UInt64, p_2 : FixedArray[UInt64], cb_has : Bool, cb_invoke : FuncRef[(() -> Unit) -> Unit], cb_closure : () -> Unit) -> Unit = "mbt_javascriptcore_jsc_class_add_methodv"
+extern "C" fn c_jsc_class_add_methodv_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : FixedArray[UInt64],
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Unit) -> Unit],
+  cb_closure : () -> Unit,
+) -> Unit = "mbt_javascriptcore_jsc_class_add_methodv"
 
 ///|
-impl IsClass with add_methodv(self, name : String, return_type : @LinuxRuntime.GType, parameter_types : ArrayView[@LinuxRuntime.GType]?, callback) {
+impl IsClass with fn add_methodv(
+  self,
+  name : String,
+  return_type : @LinuxRuntime.GType,
+  parameter_types : ArrayView[@LinuxRuntime.GType]?,
+  callback,
+) {
   let self_h = self.as_javascriptcore_class().0
   let arg_0 = name
   let arg_2 = match parameter_types {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_].raw() })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_].raw() })
     None => []
   }
-  let cb_wrapped : () -> Unit = fn() { (callback)() }
-  c_jsc_class_add_methodv_method_(self_h, arg_0, return_type.raw(), arg_2, true, fn(g) { g() }, cb_wrapped)
+  let cb_wrapped : () -> Unit = fn() { callback() }
+  c_jsc_class_add_methodv_method_(
+    self_h,
+    arg_0,
+    return_type.raw(),
+    arg_2,
+    true,
+    fn(g) { g() },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_class_get_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_javascriptcore_jsc_class_get_name"
+extern "C" fn c_jsc_class_get_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_javascriptcore_jsc_class_get_name"
 
 ///|
-impl IsClass with name(self) {
+impl IsClass with fn name(self) {
   let self_h = self.as_javascriptcore_class().0
   let raw = c_jsc_class_get_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -656,10 +761,12 @@ impl IsClass with name(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_class_get_parent_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_class_get_parent"
+extern "C" fn c_jsc_class_get_parent_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_class_get_parent"
 
 ///|
-impl IsClass with parent(self) {
+impl IsClass with fn parent(self) {
   let self_h = self.as_javascriptcore_class().0
   let raw = c_jsc_class_get_parent_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -670,12 +777,19 @@ impl IsClass with parent(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Class with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Class with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Class with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Class with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -685,12 +799,12 @@ pub fn Class::tap(self : Class, f : (Class) -> Unit raise?) -> Class raise? {
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Class with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Class with fn from_gobject(h) {
   Class(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Class with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Class with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Class_get_type())
 }
 
@@ -704,7 +818,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Class::cast(obj : S) -> Class? {
 }
 
 ///|
-pub impl Eq for Class with equal(self, other) {
+pub impl Eq for Class with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -712,7 +826,7 @@ pub impl Eq for Class with equal(self, other) {
 pub extend Class with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Class with hash_combine(self, hasher) {
+pub impl Hash for Class with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -720,7 +834,7 @@ pub impl Hash for Class with hash_combine(self, hasher) {
 pub extend Class with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Class with output(self, logger) {
+pub impl Show for Class with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -728,7 +842,7 @@ pub impl Show for Class with output(self, logger) {
 pub extend Class with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Class with to_repr(self) {
+pub impl @debug.Debug for Class with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -736,15 +850,23 @@ pub impl @debug.Debug for Class with to_repr(self) {
 pub extend Class with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsClass for Class with as_javascriptcore_class(self) {
+pub impl IsClass for Class with fn as_javascriptcore_class(self) {
   self
 }
 
 ///|
-pub extend Class with IsClass::{as_javascriptcore_class, add_constructor_variadic, add_constructorv, add_method_variadic, add_methodv, name, parent}
+pub extend Class with IsClass::{
+  as_javascriptcore_class,
+  add_constructor_variadic,
+  add_constructorv,
+  add_method_variadic,
+  add_methodv,
+  name,
+  parent,
+}
 
 ///|
-pub impl @GObject.IsObject for Class with as_gobject_object(self) {
+pub impl @GObject.IsObject for Class with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -753,12 +875,41 @@ pub impl @GObject.IsObject for Class with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Class::connect_notify(self : Class, f : (Class, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Class::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Class::connect_notify(
+  self : Class,
+  f : (Class, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Class::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Class with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Class with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// JSCContext represents a JavaScript execution context, where all operations
@@ -773,97 +924,130 @@ extern "C" fn c_Context_get_type() -> UInt64 = "mbt_javascriptcore_jsc_context_g
 ///|
 /// Methods of `Context`, available on it and every subtype; `as_javascriptcore_context` upcasts.
 pub(open) trait IsContext: @GObject.IsObject {
-  as_javascriptcore_context(Self) -> Context
+  fn as_javascriptcore_context(Self) -> Context
   /// Check the given @code in @context for syntax errors. The @line_number is the starting line number in @uri;
   /// the value is one-based so the first line is 1. @uri and @line_number are only used to fill the @exception.
   /// In case of errors @exception will be set to a new #JSCException with the details. You can pass %NULL to
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.check_syntax.html>
-  check_syntax(Self, String, Int64, CheckSyntaxMode, String, UInt) -> (CheckSyntaxResult, Exception) = _
+  fn check_syntax(Self, String, Int64, CheckSyntaxMode, String, UInt32) -> (
+    CheckSyntaxResult,
+    Exception,
+  ) = _
   /// Clear the uncaught exception in @context if any.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.clear_exception.html>
-  clear_exception(Self) -> Unit = _
+  fn clear_exception(Self) -> Unit = _
   /// Evaluate @code in @context.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.evaluate.html>
-  evaluate(Self, String, Int64) -> Value = _
+  fn evaluate(Self, String, Int64) -> Value = _
   /// Evaluate @code in @context using @uri as the source URI. The @line_number is the starting line number
   /// in @uri; the value is one-based so the first line is 1. @uri and @line_number will be shown in exceptions and
   /// they don't affect the behavior of the script.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.evaluate_with_source_uri.html>
-  evaluate_with_source_uri(Self, String, Int64, String, UInt) -> Value = _
+  fn evaluate_with_source_uri(Self, String, Int64, String, UInt32) -> Value = _
   /// Get the last unhandled exception thrown in @context by API functions calls.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.get_exception.html>
-  exception(Self) -> Exception? = _
+  fn exception(Self) -> Exception? = _
   /// Get a #JSCValue referencing the @context global object
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.get_global_object.html>
-  global_object(Self) -> Value = _
+  fn global_object(Self) -> Value = _
   /// Get a property of @context global object with @name.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.get_value.html>
-  get_value(Self, String) -> Value = _
+  fn get_value(Self, String) -> Value = _
   /// Get the #JSCVirtualMachine where @context was created.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.get_virtual_machine.html>
-  virtual_machine(Self) -> VirtualMachine = _
+  fn virtual_machine(Self) -> VirtualMachine = _
   /// Remove the last #JSCExceptionHandler previously pushed to @context with
   /// jsc_context_push_exception_handler().
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.pop_exception_handler.html>
-  pop_exception_handler(Self) -> Unit = _
+  fn pop_exception_handler(Self) -> Unit = _
   /// Push an exception handler in @context. Whenever a JavaScript exception happens in
   /// the #JSCContext, the given @handler will be called. The default #JSCExceptionHandler
   /// simply calls jsc_context_throw_exception() to throw the exception to the #JSCContext.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.push_exception_handler.html>
-  push_exception_handler(Self, (Context, Exception) -> Unit) -> Unit = _
+  fn push_exception_handler(Self, (Context, Exception) -> Unit) -> Unit = _
   /// Set a property of @context global object with @name and @value.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.set_value.html>
-  set_value(Self, String, &IsValue) -> Unit = _
+  fn set_value(Self, String, &IsValue) -> Unit = _
   /// Throw an exception to @context using the given error message. The created #JSCException
   /// can be retrieved with jsc_context_get_exception().
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.throw.html>
-  throw_(Self, String) -> Unit = _
+  fn throw_(Self, String) -> Unit = _
   /// Throw @exception to @context.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.throw_exception.html>
-  throw_exception(Self, &IsException) -> Unit = _
+  fn throw_exception(Self, &IsException) -> Unit = _
   /// Throw an exception to @context using the given error name and message. The created #JSCException
   /// can be retrieved with jsc_context_get_exception().
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Context.throw_with_name.html>
-  throw_with_name(Self, String, String) -> Unit = _
+  fn throw_with_name(Self, String, String) -> Unit = _
 }
 
 ///|
 #borrow(self_h, p_0, p_3, out_ptrs)
-extern "C" fn c_jsc_context_check_syntax_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int64, p_2 : Int, p_3 : String, p_4 : UInt, out_ptrs : FixedArray[UInt64]) -> Int = "mbt_javascriptcore_jsc_context_check_syntax"
+extern "C" fn c_jsc_context_check_syntax_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : UInt32,
+  out_ptrs : FixedArray[UInt64],
+) -> Int32 = "mbt_javascriptcore_jsc_context_check_syntax"
 
 ///|
-impl IsContext with check_syntax(self, code : String, length : Int64, mode : CheckSyntaxMode, uri : String, line_number : UInt) {
+impl IsContext with fn check_syntax(
+  self,
+  code : String,
+  length : Int64,
+  mode : CheckSyntaxMode,
+  uri : String,
+  line_number : UInt32,
+) {
   let self_h = self.as_javascriptcore_context().0
   let arg_0 = code
   let arg_3 = uri
   let out_ptrs : FixedArray[UInt64] = [0UL]
-  let raw = c_jsc_context_check_syntax_method_(self_h, arg_0, length, mode.to_raw(), arg_3, line_number, out_ptrs)
+  let raw = c_jsc_context_check_syntax_method_(
+    self_h,
+    arg_0,
+    length,
+    mode.to_raw(),
+    arg_3,
+    line_number,
+    out_ptrs,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_3)
-  (CheckSyntaxResult::from_raw(raw), @LinuxRuntime.wrap_raw_full(out_ptrs[0]).map(Exception::from_gobject).unwrap())
+  (
+    CheckSyntaxResult::from_raw(raw),
+    @LinuxRuntime.wrap_raw_full(out_ptrs[0])
+    .map(Exception::from_gobject)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_context_clear_exception_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_javascriptcore_jsc_context_clear_exception"
+extern "C" fn c_jsc_context_clear_exception_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_javascriptcore_jsc_context_clear_exception"
 
 ///|
-impl IsContext with clear_exception(self) {
+impl IsContext with fn clear_exception(self) {
   let self_h = self.as_javascriptcore_context().0
   c_jsc_context_clear_exception_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -871,10 +1055,14 @@ impl IsContext with clear_exception(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_context_evaluate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_evaluate"
+extern "C" fn c_jsc_context_evaluate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_evaluate"
 
 ///|
-impl IsContext with evaluate(self, code : String, length : Int64) {
+impl IsContext with fn evaluate(self, code : String, length : Int64) {
   let self_h = self.as_javascriptcore_context().0
   let arg_0 = code
   let raw = c_jsc_context_evaluate_method_(self_h, arg_0, length)
@@ -888,14 +1076,28 @@ impl IsContext with evaluate(self, code : String, length : Int64) {
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_jsc_context_evaluate_with_source_uri_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int64, p_2 : String, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_evaluate_with_source_uri"
+extern "C" fn c_jsc_context_evaluate_with_source_uri_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : String,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_evaluate_with_source_uri"
 
 ///|
-impl IsContext with evaluate_with_source_uri(self, code : String, length : Int64, uri : String, line_number : UInt) {
+impl IsContext with fn evaluate_with_source_uri(
+  self,
+  code : String,
+  length : Int64,
+  uri : String,
+  line_number : UInt32,
+) {
   let self_h = self.as_javascriptcore_context().0
   let arg_0 = code
   let arg_2 = uri
-  let raw = c_jsc_context_evaluate_with_source_uri_method_(self_h, arg_0, length, arg_2, line_number)
+  let raw = c_jsc_context_evaluate_with_source_uri_method_(
+    self_h, arg_0, length, arg_2, line_number,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -907,10 +1109,12 @@ impl IsContext with evaluate_with_source_uri(self, code : String, length : Int64
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_context_get_exception_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_get_exception"
+extern "C" fn c_jsc_context_get_exception_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_get_exception"
 
 ///|
-impl IsContext with exception(self) {
+impl IsContext with fn exception(self) {
   let self_h = self.as_javascriptcore_context().0
   let raw = c_jsc_context_get_exception_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -919,10 +1123,12 @@ impl IsContext with exception(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_context_get_global_object_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_get_global_object"
+extern "C" fn c_jsc_context_get_global_object_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_get_global_object"
 
 ///|
-impl IsContext with global_object(self) {
+impl IsContext with fn global_object(self) {
   let self_h = self.as_javascriptcore_context().0
   let raw = c_jsc_context_get_global_object_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -934,10 +1140,13 @@ impl IsContext with global_object(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_context_get_value_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_get_value"
+extern "C" fn c_jsc_context_get_value_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_get_value"
 
 ///|
-impl IsContext with get_value(self, name : String) {
+impl IsContext with fn get_value(self, name : String) {
   let self_h = self.as_javascriptcore_context().0
   let arg_0 = name
   let raw = c_jsc_context_get_value_method_(self_h, arg_0)
@@ -951,10 +1160,12 @@ impl IsContext with get_value(self, name : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_context_get_virtual_machine_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_get_virtual_machine"
+extern "C" fn c_jsc_context_get_virtual_machine_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_get_virtual_machine"
 
 ///|
-impl IsContext with virtual_machine(self) {
+impl IsContext with fn virtual_machine(self) {
   let self_h = self.as_javascriptcore_context().0
   let raw = c_jsc_context_get_virtual_machine_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -966,10 +1177,12 @@ impl IsContext with virtual_machine(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_context_pop_exception_handler_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_javascriptcore_jsc_context_pop_exception_handler"
+extern "C" fn c_jsc_context_pop_exception_handler_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_javascriptcore_jsc_context_pop_exception_handler"
 
 ///|
-impl IsContext with pop_exception_handler(self) {
+impl IsContext with fn pop_exception_handler(self) {
   let self_h = self.as_javascriptcore_context().0
   c_jsc_context_pop_exception_handler_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -977,22 +1190,52 @@ impl IsContext with pop_exception_handler(self) {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_jsc_context_push_exception_handler_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit) -> Unit = "mbt_javascriptcore_jsc_context_push_exception_handler"
+extern "C" fn c_jsc_context_push_exception_handler_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit,
+) -> Unit = "mbt_javascriptcore_jsc_context_push_exception_handler"
 
 ///|
-impl IsContext with push_exception_handler(self, handler) {
+impl IsContext with fn push_exception_handler(self, handler) {
   let self_h = self.as_javascriptcore_context().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit = fn(w_0, w_1) { (handler)(Context::from_gobject(w_0), Exception::from_gobject(w_1)) }
-  c_jsc_context_push_exception_handler_method_(self_h, true, fn(g, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap()) }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit = fn(
+    w_0,
+    w_1,
+  ) {
+    handler(Context::from_gobject(w_0), Exception::from_gobject(w_1))
+  }
+  c_jsc_context_push_exception_handler_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+      )
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_jsc_context_set_value_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_javascriptcore_jsc_context_set_value"
+extern "C" fn c_jsc_context_set_value_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_javascriptcore_jsc_context_set_value"
 
 ///|
-impl IsContext with set_value(self, name : String, value : &IsValue) {
+impl IsContext with fn set_value(self, name : String, value : &IsValue) {
   let self_h = self.as_javascriptcore_context().0
   let arg_0 = name
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(value)
@@ -1004,10 +1247,13 @@ impl IsContext with set_value(self, name : String, value : &IsValue) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_context_throw_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_javascriptcore_jsc_context_throw"
+extern "C" fn c_jsc_context_throw_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_javascriptcore_jsc_context_throw"
 
 ///|
-impl IsContext with throw_(self, error_message : String) {
+impl IsContext with fn throw_(self, error_message : String) {
   let self_h = self.as_javascriptcore_context().0
   let arg_0 = error_message
   c_jsc_context_throw_method_(self_h, arg_0)
@@ -1017,10 +1263,13 @@ impl IsContext with throw_(self, error_message : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_context_throw_exception_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_javascriptcore_jsc_context_throw_exception"
+extern "C" fn c_jsc_context_throw_exception_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_javascriptcore_jsc_context_throw_exception"
 
 ///|
-impl IsContext with throw_exception(self, exception : &IsException) {
+impl IsContext with fn throw_exception(self, exception : &IsException) {
   let self_h = self.as_javascriptcore_context().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(exception)
   c_jsc_context_throw_exception_method_(self_h, arg_0)
@@ -1030,10 +1279,18 @@ impl IsContext with throw_exception(self, exception : &IsException) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_jsc_context_throw_with_name_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String) -> Unit = "mbt_javascriptcore_jsc_context_throw_with_name"
+extern "C" fn c_jsc_context_throw_with_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_javascriptcore_jsc_context_throw_with_name"
 
 ///|
-impl IsContext with throw_with_name(self, error_name : String, error_message : String) {
+impl IsContext with fn throw_with_name(
+  self,
+  error_name : String,
+  error_message : String,
+) {
   let self_h = self.as_javascriptcore_context().0
   let arg_0 = error_name
   let arg_1 = error_message
@@ -1062,7 +1319,9 @@ pub fn Context::new() -> Context {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_context_new_with_virtual_machine_constructor_Context(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_new_with_virtual_machine"
+extern "C" fn c_jsc_context_new_with_virtual_machine_constructor_Context(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_context_new_with_virtual_machine"
 
 ///|
 /// Create a new #JSCContext in @virtual_machine.
@@ -1092,27 +1351,37 @@ pub fn Context::get_current() -> Context? {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Context with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Context with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Context with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Context with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Context::tap(self : Context, f : (Context) -> Unit raise?) -> Context raise? {
+pub fn Context::tap(
+  self : Context,
+  f : (Context) -> Unit raise?,
+) -> Context raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Context with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Context with fn from_gobject(h) {
   Context(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Context with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Context with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Context_get_type())
 }
 
@@ -1126,7 +1395,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Context::cast(obj : S) -> Context? {
 }
 
 ///|
-pub impl Eq for Context with equal(self, other) {
+pub impl Eq for Context with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1134,7 +1403,7 @@ pub impl Eq for Context with equal(self, other) {
 pub extend Context with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Context with hash_combine(self, hasher) {
+pub impl Hash for Context with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1142,7 +1411,7 @@ pub impl Hash for Context with hash_combine(self, hasher) {
 pub extend Context with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Context with output(self, logger) {
+pub impl Show for Context with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1150,7 +1419,7 @@ pub impl Show for Context with output(self, logger) {
 pub extend Context with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Context with to_repr(self) {
+pub impl @debug.Debug for Context with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1158,15 +1427,31 @@ pub impl @debug.Debug for Context with to_repr(self) {
 pub extend Context with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsContext for Context with as_javascriptcore_context(self) {
+pub impl IsContext for Context with fn as_javascriptcore_context(self) {
   self
 }
 
 ///|
-pub extend Context with IsContext::{as_javascriptcore_context, check_syntax, clear_exception, evaluate, evaluate_with_source_uri, exception, global_object, get_value, virtual_machine, pop_exception_handler, push_exception_handler, set_value, throw_, throw_exception, throw_with_name}
+pub extend Context with IsContext::{
+  as_javascriptcore_context,
+  check_syntax,
+  clear_exception,
+  evaluate,
+  evaluate_with_source_uri,
+  exception,
+  global_object,
+  get_value,
+  virtual_machine,
+  pop_exception_handler,
+  push_exception_handler,
+  set_value,
+  throw_,
+  throw_exception,
+  throw_with_name,
+}
 
 ///|
-pub impl @GObject.IsObject for Context with as_gobject_object(self) {
+pub impl @GObject.IsObject for Context with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1175,12 +1460,41 @@ pub impl @GObject.IsObject for Context with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Context::connect_notify(self : Context, f : (Context, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Context::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Context::connect_notify(
+  self : Context,
+  f : (Context, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Context::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Context with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Context with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// JSCException represents a JavaScript exception.
@@ -1194,48 +1508,50 @@ extern "C" fn c_Exception_get_type() -> UInt64 = "mbt_javascriptcore_jsc_excepti
 ///|
 /// Methods of `Exception`, available on it and every subtype; `as_javascriptcore_exception` upcasts.
 pub(open) trait IsException: @GObject.IsObject {
-  as_javascriptcore_exception(Self) -> Exception
+  fn as_javascriptcore_exception(Self) -> Exception
   /// Get a string with the exception backtrace.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Exception.get_backtrace_string.html>
-  backtrace_string(Self) -> String? = _
+  fn backtrace_string(Self) -> String? = _
   /// Get the column number at which @exception happened.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Exception.get_column_number.html>
-  column_number(Self) -> UInt = _
+  fn column_number(Self) -> UInt32 = _
   /// Get the line number at which @exception happened.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Exception.get_line_number.html>
-  line_number(Self) -> UInt = _
+  fn line_number(Self) -> UInt32 = _
   /// Get the error message of @exception.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Exception.get_message.html>
-  message(Self) -> String = _
+  fn message(Self) -> String = _
   /// Get the error name of @exception
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Exception.get_name.html>
-  name(Self) -> String = _
+  fn name(Self) -> String = _
   /// Get the source URI of @exception.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Exception.get_source_uri.html>
-  source_uri(Self) -> String? = _
+  fn source_uri(Self) -> String? = _
   /// Return a report message of @exception, containing all the possible details such us
   /// source URI, line, column and backtrace, and formatted to be printed.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Exception.report.html>
-  report(Self) -> String = _
+  fn report(Self) -> String = _
   /// Get the string representation of @exception error.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Exception.to_string.html>
-  to_str(Self) -> String = _
+  fn to_str(Self) -> String = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_exception_get_backtrace_string_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_javascriptcore_jsc_exception_get_backtrace_string"
+extern "C" fn c_jsc_exception_get_backtrace_string_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_javascriptcore_jsc_exception_get_backtrace_string"
 
 ///|
-impl IsException with backtrace_string(self) {
+impl IsException with fn backtrace_string(self) {
   let self_h = self.as_javascriptcore_exception().0
   let raw = c_jsc_exception_get_backtrace_string_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1244,10 +1560,12 @@ impl IsException with backtrace_string(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_exception_get_column_number_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_javascriptcore_jsc_exception_get_column_number"
+extern "C" fn c_jsc_exception_get_column_number_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_javascriptcore_jsc_exception_get_column_number"
 
 ///|
-impl IsException with column_number(self) {
+impl IsException with fn column_number(self) {
   let self_h = self.as_javascriptcore_exception().0
   let raw = c_jsc_exception_get_column_number_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1256,10 +1574,12 @@ impl IsException with column_number(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_exception_get_line_number_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_javascriptcore_jsc_exception_get_line_number"
+extern "C" fn c_jsc_exception_get_line_number_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_javascriptcore_jsc_exception_get_line_number"
 
 ///|
-impl IsException with line_number(self) {
+impl IsException with fn line_number(self) {
   let self_h = self.as_javascriptcore_exception().0
   let raw = c_jsc_exception_get_line_number_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1268,10 +1588,12 @@ impl IsException with line_number(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_exception_get_message_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_javascriptcore_jsc_exception_get_message"
+extern "C" fn c_jsc_exception_get_message_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_javascriptcore_jsc_exception_get_message"
 
 ///|
-impl IsException with message(self) {
+impl IsException with fn message(self) {
   let self_h = self.as_javascriptcore_exception().0
   let raw = c_jsc_exception_get_message_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1280,10 +1602,12 @@ impl IsException with message(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_exception_get_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_javascriptcore_jsc_exception_get_name"
+extern "C" fn c_jsc_exception_get_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_javascriptcore_jsc_exception_get_name"
 
 ///|
-impl IsException with name(self) {
+impl IsException with fn name(self) {
   let self_h = self.as_javascriptcore_exception().0
   let raw = c_jsc_exception_get_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1292,10 +1616,12 @@ impl IsException with name(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_exception_get_source_uri_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_javascriptcore_jsc_exception_get_source_uri"
+extern "C" fn c_jsc_exception_get_source_uri_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_javascriptcore_jsc_exception_get_source_uri"
 
 ///|
-impl IsException with source_uri(self) {
+impl IsException with fn source_uri(self) {
   let self_h = self.as_javascriptcore_exception().0
   let raw = c_jsc_exception_get_source_uri_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1304,10 +1630,12 @@ impl IsException with source_uri(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_exception_report_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_javascriptcore_jsc_exception_report"
+extern "C" fn c_jsc_exception_report_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_javascriptcore_jsc_exception_report"
 
 ///|
-impl IsException with report(self) {
+impl IsException with fn report(self) {
   let self_h = self.as_javascriptcore_exception().0
   let raw = c_jsc_exception_report_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1316,10 +1644,12 @@ impl IsException with report(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_exception_to_string_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_javascriptcore_jsc_exception_to_string"
+extern "C" fn c_jsc_exception_to_string_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_javascriptcore_jsc_exception_to_string"
 
 ///|
-impl IsException with to_str(self) {
+impl IsException with fn to_str(self) {
   let self_h = self.as_javascriptcore_exception().0
   let raw = c_jsc_exception_to_string_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1328,7 +1658,10 @@ impl IsException with to_str(self) {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_jsc_exception_new_constructor_Exception(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_exception_new"
+extern "C" fn c_jsc_exception_new_constructor_Exception(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_exception_new"
 
 ///|
 /// Create a new #JSCException in @context with @message.
@@ -1348,17 +1681,27 @@ pub fn Exception::new(context : &IsContext, message : String) -> Exception {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_jsc_exception_new_with_name_constructor_Exception(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : String) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_exception_new_with_name"
+extern "C" fn c_jsc_exception_new_with_name_constructor_Exception(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_exception_new_with_name"
 
 ///|
 /// Create a new #JSCException in @context with @name and @message.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/ctor.Exception.new_with_name.html>
-pub fn Exception::new_with_name(context : &IsContext, name : String, message : String) -> Exception {
+pub fn Exception::new_with_name(
+  context : &IsContext,
+  name : String,
+  message : String,
+) -> Exception {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = name
   let arg_2 = message
-  let raw = c_jsc_exception_new_with_name_constructor_Exception(arg_0, arg_1, arg_2)
+  let raw = c_jsc_exception_new_with_name_constructor_Exception(
+    arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -1369,32 +1712,45 @@ pub fn Exception::new_with_name(context : &IsContext, name : String, message : S
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Exception with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Exception with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Exception with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Exception with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Exception::tap(self : Exception, f : (Exception) -> Unit raise?) -> Exception raise? {
+pub fn Exception::tap(
+  self : Exception,
+  f : (Exception) -> Unit raise?,
+) -> Exception raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Exception with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Exception with fn from_gobject(h) {
   Exception(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Exception with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Exception with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Exception_get_type())
 }
 
 ///|
-pub extend Exception with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Exception with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Exception` or a subtype (implements it, for interfaces).
@@ -1403,7 +1759,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Exception::cast(obj : S) -> Exception? {
 }
 
 ///|
-pub impl Eq for Exception with equal(self, other) {
+pub impl Eq for Exception with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1411,7 +1767,7 @@ pub impl Eq for Exception with equal(self, other) {
 pub extend Exception with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Exception with hash_combine(self, hasher) {
+pub impl Hash for Exception with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1419,7 +1775,7 @@ pub impl Hash for Exception with hash_combine(self, hasher) {
 pub extend Exception with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Exception with output(self, logger) {
+pub impl Show for Exception with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1427,7 +1783,7 @@ pub impl Show for Exception with output(self, logger) {
 pub extend Exception with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Exception with to_repr(self) {
+pub impl @debug.Debug for Exception with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1435,15 +1791,25 @@ pub impl @debug.Debug for Exception with to_repr(self) {
 pub extend Exception with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsException for Exception with as_javascriptcore_exception(self) {
+pub impl IsException for Exception with fn as_javascriptcore_exception(self) {
   self
 }
 
 ///|
-pub extend Exception with IsException::{as_javascriptcore_exception, backtrace_string, column_number, line_number, message, name, source_uri, report, to_str}
+pub extend Exception with IsException::{
+  as_javascriptcore_exception,
+  backtrace_string,
+  column_number,
+  line_number,
+  message,
+  name,
+  source_uri,
+  report,
+  to_str,
+}
 
 ///|
-pub impl @GObject.IsObject for Exception with as_gobject_object(self) {
+pub impl @GObject.IsObject for Exception with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1452,12 +1818,41 @@ pub impl @GObject.IsObject for Exception with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Exception::connect_notify(self : Exception, f : (Exception, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Exception::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Exception::connect_notify(
+  self : Exception,
+  f : (Exception, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Exception::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Exception with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Exception with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// JSCValue represents a reference to a value in a #JSCContext. The JSCValue
@@ -1472,173 +1867,180 @@ extern "C" fn c_Value_get_type() -> UInt64 = "mbt_javascriptcore_jsc_value_get_t
 ///|
 /// Methods of `Value`, available on it and every subtype; `as_javascriptcore_value` upcasts.
 pub(open) trait IsValue: @GObject.IsObject {
-  as_javascriptcore_value(Self) -> Value
+  fn as_javascriptcore_value(Self) -> Value
   /// Gets the size in bytes of the array buffer.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.array_buffer_get_size.html>
-  array_buffer_get_size(Self) -> UInt64 = _
+  fn array_buffer_get_size(Self) -> UInt64 = _
   /// Invoke <function>new</function> with constructor referenced by @value. If @n_parameters
   /// is 0 no parameters will be passed to the constructor.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.constructor_callv.html>
-  constructor_callv(Self, ArrayView[Value]?) -> Value = _
+  fn constructor_callv(Self, ArrayView[Value]?) -> Value = _
   /// Call function referenced by @value, passing the given @parameters. If @n_parameters
   /// is 0 no parameters will be passed to the function.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.function_callv.html>
-  function_callv(Self, ArrayView[Value]?) -> Value = _
+  fn function_callv(Self, ArrayView[Value]?) -> Value = _
   /// Get the #JSCContext in which @value was created.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.get_context.html>
-  context(Self) -> Context = _
+  fn context(Self) -> Context = _
   /// Get whether the value referenced by @value is an array.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_array.html>
-  is_array(Self) -> Bool = _
+  fn is_array(Self) -> Bool = _
   /// Check whether the @value is an %ArrayBuffer.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_array_buffer.html>
-  is_array_buffer(Self) -> Bool = _
+  fn is_array_buffer(Self) -> Bool = _
   /// Get whether the value referenced by @value is a boolean.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_boolean.html>
-  is_boolean(Self) -> Bool = _
+  fn is_boolean(Self) -> Bool = _
   /// Get whether the value referenced by @value is a constructor.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_constructor.html>
-  is_constructor(Self) -> Bool = _
+  fn is_constructor(Self) -> Bool = _
   /// Get whether the value referenced by @value is a function
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_function.html>
-  is_function(Self) -> Bool = _
+  fn is_function(Self) -> Bool = _
   /// Get whether the value referenced by @value is <function>null</function>.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_null.html>
-  is_null(Self) -> Bool = _
+  fn is_null(Self) -> Bool = _
   /// Get whether the value referenced by @value is a number.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_number.html>
-  is_number(Self) -> Bool = _
+  fn is_number(Self) -> Bool = _
   /// Get whether the value referenced by @value is an object.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_object.html>
-  is_object(Self) -> Bool = _
+  fn is_object(Self) -> Bool = _
   /// Get whether the value referenced by @value is a string
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_string.html>
-  is_string(Self) -> Bool = _
+  fn is_string(Self) -> Bool = _
   /// Determines whether a value is a typed array.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_typed_array.html>
-  is_typed_array(Self) -> Bool = _
+  fn is_typed_array(Self) -> Bool = _
   /// Get whether the value referenced by @value is <function>undefined</function>.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.is_undefined.html>
-  is_undefined(Self) -> Bool = _
+  fn is_undefined(Self) -> Bool = _
   /// Create a new typed array value with elements from an array buffer.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.new_typed_array_with_buffer.html>
-  new_typed_array_with_buffer(Self, TypedArrayType, UInt64, Int64) -> Value = _
+  fn new_typed_array_with_buffer(Self, TypedArrayType, UInt64, Int64) -> Value = _
   /// Define or modify a property with @property_name in object referenced by @value. This is equivalent to
   /// JavaScript <function>Object.defineProperty()</function> when used with a data descriptor.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_define_property_data.html>
-  object_define_property_data(Self, String, flags? : ValuePropertyFlags, property_value? : &IsValue) -> Unit = _
+  fn object_define_property_data(
+    Self,
+    String,
+    flags? : ValuePropertyFlags,
+    property_value? : &IsValue,
+  ) -> Unit = _
   /// Try to delete property with @name from @value. This function will return %FALSE if
   /// the property was defined without %JSC_VALUE_PROPERTY_CONFIGURABLE flag.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_delete_property.html>
-  object_delete_property(Self, String) -> Bool = _
+  fn object_delete_property(Self, String) -> Bool = _
   /// Get the list of property names of @value. Only properties defined with %JSC_VALUE_PROPERTY_ENUMERABLE
   /// flag will be collected.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_enumerate_properties.html>
-  object_enumerate_properties(Self) -> Array[String]? = _
+  fn object_enumerate_properties(Self) -> Array[String]? = _
   /// Get property with @name from @value.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_get_property.html>
-  object_get_property(Self, String) -> Value = _
+  fn object_get_property(Self, String) -> Value = _
   /// Get property at @index from @value.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_get_property_at_index.html>
-  object_get_property_at_index(Self, UInt) -> Value = _
+  fn object_get_property_at_index(Self, UInt32) -> Value = _
   /// Get whether @value has property with @name.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_has_property.html>
-  object_has_property(Self, String) -> Bool = _
+  fn object_has_property(Self, String) -> Bool = _
   /// Invoke method with @name on object referenced by @value, passing the given @parameters. If
   /// @n_parameters is 0 no parameters will be passed to the method.
   /// The object instance will be handled automatically even when the method is a custom one
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_invoke_methodv.html>
-  object_invoke_methodv(Self, String, parameters? : ArrayView[Value]) -> Value = _
+  fn object_invoke_methodv(Self, String, parameters? : ArrayView[Value]) -> Value = _
   /// Get whether the value referenced by @value is an instance of class @name.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_is_instance_of.html>
-  object_is_instance_of(Self, String) -> Bool = _
+  fn object_is_instance_of(Self, String) -> Bool = _
   /// Set @property with @name on @value.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_set_property.html>
-  object_set_property(Self, String, &IsValue) -> Unit = _
+  fn object_set_property(Self, String, &IsValue) -> Unit = _
   /// Set @property at @index on @value.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.object_set_property_at_index.html>
-  object_set_property_at_index(Self, UInt, &IsValue) -> Unit = _
+  fn object_set_property_at_index(Self, UInt32, &IsValue) -> Unit = _
   /// Convert @value to a boolean.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.to_boolean.html>
-  to_boolean(Self) -> Bool = _
+  fn to_boolean(Self) -> Bool = _
   /// Convert @value to a double.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.to_double.html>
-  to_double(Self) -> Double = _
+  fn to_double(Self) -> Double = _
   /// Convert @value to a #gint32.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.to_int32.html>
-  to_int32(Self) -> Int = _
+  fn to_int32(Self) -> Int32 = _
   /// Create a JSON string of @value serialization. If @indent is 0, the resulting JSON will
   /// not contain newlines. The size of the indent is clamped to 10 spaces.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.to_json.html>
-  to_json(Self, UInt) -> String = _
+  fn to_json(Self, UInt32) -> String = _
   /// Convert @value to a string. Use jsc_value_to_string_as_bytes() instead, if you need to
   /// handle strings containing null characters.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.to_string.html>
-  to_str(Self) -> String = _
+  fn to_str(Self) -> String = _
   /// Convert @value to a string and return the results as #GBytes. This is needed
   /// to handle strings with null characters.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.to_string_as_bytes.html>
-  to_string_as_bytes(Self) -> Bytes = _
+  fn to_string_as_bytes(Self) -> Bytes = _
   /// Obtain the %ArrayBuffer for the memory region of the typed array elements.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.typed_array_get_buffer.html>
-  typed_array_get_buffer(Self) -> Value = _
+  fn typed_array_get_buffer(Self) -> Value = _
   /// Gets the number of elements in a typed array.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.typed_array_get_length.html>
-  typed_array_get_length(Self) -> UInt64 = _
+  fn typed_array_get_length(Self) -> UInt64 = _
   /// Gets the offset over the underlying array buffer data.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.typed_array_get_offset.html>
-  typed_array_get_offset(Self) -> UInt64 = _
+  fn typed_array_get_offset(Self) -> UInt64 = _
   /// Gets the size of a typed array.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.typed_array_get_size.html>
-  typed_array_get_size(Self) -> UInt64 = _
+  fn typed_array_get_size(Self) -> UInt64 = _
   /// Gets the type of elements contained in a typed array.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.Value.typed_array_get_type.html>
-  typed_array_get_type(Self) -> TypedArrayType = _
+  fn typed_array_get_type(Self) -> TypedArrayType = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_array_buffer_get_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_javascriptcore_jsc_value_array_buffer_get_size"
+extern "C" fn c_jsc_value_array_buffer_get_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_javascriptcore_jsc_value_array_buffer_get_size"
 
 ///|
-impl IsValue with array_buffer_get_size(self) {
+impl IsValue with fn array_buffer_get_size(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_array_buffer_get_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1647,18 +2049,26 @@ impl IsValue with array_buffer_get_size(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_value_constructor_callv_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : FixedArray[@LinuxRuntime.GObjectHandle]) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_constructor_callv"
+extern "C" fn c_jsc_value_constructor_callv_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : FixedArray[@LinuxRuntime.GObjectHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_constructor_callv"
 
 ///|
-impl IsValue with constructor_callv(self, parameters : ArrayView[Value]?) {
+impl IsValue with fn constructor_callv(self, parameters : ArrayView[Value]?) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = match parameters {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { @LinuxRuntime.IsGObject::as_gobject((xs)[idx_]) })
+    Some(xs) =>
+      FixedArray::makei(xs.length(), fn(idx_) {
+        @LinuxRuntime.IsGObject::as_gobject(xs[idx_])
+      })
     None => []
   }
   let raw = c_jsc_value_constructor_callv_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  for x_ in arg_0 { @LinuxRuntime.keep_alive_gobject(x_) }
+  for x_ in arg_0 {
+    @LinuxRuntime.keep_alive_gobject(x_)
+  }
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => Value::from_gobject(h)
     None => abort("unexpected NULL from jsc_value_constructor_callv")
@@ -1667,18 +2077,26 @@ impl IsValue with constructor_callv(self, parameters : ArrayView[Value]?) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_value_function_callv_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : FixedArray[@LinuxRuntime.GObjectHandle]) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_function_callv"
+extern "C" fn c_jsc_value_function_callv_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : FixedArray[@LinuxRuntime.GObjectHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_function_callv"
 
 ///|
-impl IsValue with function_callv(self, parameters : ArrayView[Value]?) {
+impl IsValue with fn function_callv(self, parameters : ArrayView[Value]?) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = match parameters {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { @LinuxRuntime.IsGObject::as_gobject((xs)[idx_]) })
+    Some(xs) =>
+      FixedArray::makei(xs.length(), fn(idx_) {
+        @LinuxRuntime.IsGObject::as_gobject(xs[idx_])
+      })
     None => []
   }
   let raw = c_jsc_value_function_callv_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  for x_ in arg_0 { @LinuxRuntime.keep_alive_gobject(x_) }
+  for x_ in arg_0 {
+    @LinuxRuntime.keep_alive_gobject(x_)
+  }
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => Value::from_gobject(h)
     None => abort("unexpected NULL from jsc_value_function_callv")
@@ -1687,10 +2105,12 @@ impl IsValue with function_callv(self, parameters : ArrayView[Value]?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_get_context_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_get_context"
+extern "C" fn c_jsc_value_get_context_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_get_context"
 
 ///|
-impl IsValue with context(self) {
+impl IsValue with fn context(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_get_context_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1702,10 +2122,12 @@ impl IsValue with context(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_array_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_array"
+extern "C" fn c_jsc_value_is_array_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_array"
 
 ///|
-impl IsValue with is_array(self) {
+impl IsValue with fn is_array(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_array_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1714,10 +2136,12 @@ impl IsValue with is_array(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_array_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_array_buffer"
+extern "C" fn c_jsc_value_is_array_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_array_buffer"
 
 ///|
-impl IsValue with is_array_buffer(self) {
+impl IsValue with fn is_array_buffer(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_array_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1726,10 +2150,12 @@ impl IsValue with is_array_buffer(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_boolean_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_boolean"
+extern "C" fn c_jsc_value_is_boolean_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_boolean"
 
 ///|
-impl IsValue with is_boolean(self) {
+impl IsValue with fn is_boolean(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_boolean_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1738,10 +2164,12 @@ impl IsValue with is_boolean(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_constructor_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_constructor"
+extern "C" fn c_jsc_value_is_constructor_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_constructor"
 
 ///|
-impl IsValue with is_constructor(self) {
+impl IsValue with fn is_constructor(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_constructor_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1750,10 +2178,12 @@ impl IsValue with is_constructor(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_function_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_function"
+extern "C" fn c_jsc_value_is_function_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_function"
 
 ///|
-impl IsValue with is_function(self) {
+impl IsValue with fn is_function(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_function_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1762,10 +2192,12 @@ impl IsValue with is_function(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_null_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_null"
+extern "C" fn c_jsc_value_is_null_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_null"
 
 ///|
-impl IsValue with is_null(self) {
+impl IsValue with fn is_null(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_null_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1774,10 +2206,12 @@ impl IsValue with is_null(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_number_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_number"
+extern "C" fn c_jsc_value_is_number_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_number"
 
 ///|
-impl IsValue with is_number(self) {
+impl IsValue with fn is_number(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_number_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1786,10 +2220,12 @@ impl IsValue with is_number(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_object_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_object"
+extern "C" fn c_jsc_value_is_object_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_object"
 
 ///|
-impl IsValue with is_object(self) {
+impl IsValue with fn is_object(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_object_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1798,10 +2234,12 @@ impl IsValue with is_object(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_string_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_string"
+extern "C" fn c_jsc_value_is_string_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_string"
 
 ///|
-impl IsValue with is_string(self) {
+impl IsValue with fn is_string(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_string_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1810,10 +2248,12 @@ impl IsValue with is_string(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_typed_array_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_typed_array"
+extern "C" fn c_jsc_value_is_typed_array_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_typed_array"
 
 ///|
-impl IsValue with is_typed_array(self) {
+impl IsValue with fn is_typed_array(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_typed_array_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1822,10 +2262,12 @@ impl IsValue with is_typed_array(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_is_undefined_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_is_undefined"
+extern "C" fn c_jsc_value_is_undefined_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_is_undefined"
 
 ///|
-impl IsValue with is_undefined(self) {
+impl IsValue with fn is_undefined(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_is_undefined_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1834,12 +2276,27 @@ impl IsValue with is_undefined(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_new_typed_array_with_buffer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : UInt64, p_2 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_typed_array_with_buffer"
+extern "C" fn c_jsc_value_new_typed_array_with_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : UInt64,
+  p_2 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_typed_array_with_buffer"
 
 ///|
-impl IsValue with new_typed_array_with_buffer(self, type_ : TypedArrayType, offset : UInt64, length : Int64) {
+impl IsValue with fn new_typed_array_with_buffer(
+  self,
+  type_ : TypedArrayType,
+  offset : UInt64,
+  length : Int64,
+) {
   let self_h = self.as_javascriptcore_value().0
-  let raw = c_jsc_value_new_typed_array_with_buffer_method_(self_h, type_.to_raw(), offset, length)
+  let raw = c_jsc_value_new_typed_array_with_buffer_method_(
+    self_h,
+    type_.to_raw(),
+    offset,
+    length,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => Value::from_gobject(h)
@@ -1849,14 +2306,34 @@ impl IsValue with new_typed_array_with_buffer(self, type_ : TypedArrayType, offs
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_jsc_value_object_define_property_data_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : UInt, p_2 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_javascriptcore_jsc_value_object_define_property_data"
+extern "C" fn c_jsc_value_object_define_property_data_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_javascriptcore_jsc_value_object_define_property_data"
 
 ///|
-impl IsValue with object_define_property_data(self, property_name : String, flags? : ValuePropertyFlags, property_value? : &IsValue) {
+impl IsValue with fn object_define_property_data(
+  self,
+  property_name : String,
+  flags? : ValuePropertyFlags,
+  property_value? : &IsValue,
+) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = property_name
-  let arg_2 = @LinuxRuntime.gobject_or_none(property_value.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  c_jsc_value_object_define_property_data_method_(self_h, arg_0, match flags { Some(f) => f.raw; None => 0U }, arg_2)
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    property_value.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  c_jsc_value_object_define_property_data_method_(
+    self_h,
+    arg_0,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    arg_2,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_2)
@@ -1864,10 +2341,13 @@ impl IsValue with object_define_property_data(self, property_name : String, flag
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_value_object_delete_property_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_javascriptcore_jsc_value_object_delete_property"
+extern "C" fn c_jsc_value_object_delete_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_javascriptcore_jsc_value_object_delete_property"
 
 ///|
-impl IsValue with object_delete_property(self, name : String) {
+impl IsValue with fn object_delete_property(self, name : String) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = name
   let raw = c_jsc_value_object_delete_property_method_(self_h, arg_0)
@@ -1878,10 +2358,12 @@ impl IsValue with object_delete_property(self, name : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_object_enumerate_properties_method_(self_h : @LinuxRuntime.GObjectHandle) -> FixedArray[String] = "mbt_javascriptcore_jsc_value_object_enumerate_properties"
+extern "C" fn c_jsc_value_object_enumerate_properties_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[String] = "mbt_javascriptcore_jsc_value_object_enumerate_properties"
 
 ///|
-impl IsValue with object_enumerate_properties(self) {
+impl IsValue with fn object_enumerate_properties(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_object_enumerate_properties_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1890,10 +2372,13 @@ impl IsValue with object_enumerate_properties(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_value_object_get_property_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_object_get_property"
+extern "C" fn c_jsc_value_object_get_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_object_get_property"
 
 ///|
-impl IsValue with object_get_property(self, name : String) {
+impl IsValue with fn object_get_property(self, name : String) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = name
   let raw = c_jsc_value_object_get_property_method_(self_h, arg_0)
@@ -1907,10 +2392,13 @@ impl IsValue with object_get_property(self, name : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_object_get_property_at_index_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_object_get_property_at_index"
+extern "C" fn c_jsc_value_object_get_property_at_index_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_object_get_property_at_index"
 
 ///|
-impl IsValue with object_get_property_at_index(self, index : UInt) {
+impl IsValue with fn object_get_property_at_index(self, index : UInt32) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_object_get_property_at_index_method_(self_h, index)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1922,10 +2410,13 @@ impl IsValue with object_get_property_at_index(self, index : UInt) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_value_object_has_property_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_javascriptcore_jsc_value_object_has_property"
+extern "C" fn c_jsc_value_object_has_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_javascriptcore_jsc_value_object_has_property"
 
 ///|
-impl IsValue with object_has_property(self, name : String) {
+impl IsValue with fn object_has_property(self, name : String) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = name
   let raw = c_jsc_value_object_has_property_method_(self_h, arg_0)
@@ -1936,20 +2427,33 @@ impl IsValue with object_has_property(self, name : String) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_jsc_value_object_invoke_methodv_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : FixedArray[@LinuxRuntime.GObjectHandle]) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_object_invoke_methodv"
+extern "C" fn c_jsc_value_object_invoke_methodv_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : FixedArray[@LinuxRuntime.GObjectHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_object_invoke_methodv"
 
 ///|
-impl IsValue with object_invoke_methodv(self, name : String, parameters? : ArrayView[Value]) {
+impl IsValue with fn object_invoke_methodv(
+  self,
+  name : String,
+  parameters? : ArrayView[Value],
+) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = name
   let arg_1 = match parameters {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { @LinuxRuntime.IsGObject::as_gobject((xs)[idx_]) })
+    Some(xs) =>
+      FixedArray::makei(xs.length(), fn(idx_) {
+        @LinuxRuntime.IsGObject::as_gobject(xs[idx_])
+      })
     None => []
   }
   let raw = c_jsc_value_object_invoke_methodv_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
-  for x_ in arg_1 { @LinuxRuntime.keep_alive_gobject(x_) }
+  for x_ in arg_1 {
+    @LinuxRuntime.keep_alive_gobject(x_)
+  }
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => Value::from_gobject(h)
     None => abort("unexpected NULL from jsc_value_object_invoke_methodv")
@@ -1958,10 +2462,13 @@ impl IsValue with object_invoke_methodv(self, name : String, parameters? : Array
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_jsc_value_object_is_instance_of_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_javascriptcore_jsc_value_object_is_instance_of"
+extern "C" fn c_jsc_value_object_is_instance_of_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_javascriptcore_jsc_value_object_is_instance_of"
 
 ///|
-impl IsValue with object_is_instance_of(self, name : String) {
+impl IsValue with fn object_is_instance_of(self, name : String) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = name
   let raw = c_jsc_value_object_is_instance_of_method_(self_h, arg_0)
@@ -1972,10 +2479,18 @@ impl IsValue with object_is_instance_of(self, name : String) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_jsc_value_object_set_property_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_javascriptcore_jsc_value_object_set_property"
+extern "C" fn c_jsc_value_object_set_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_javascriptcore_jsc_value_object_set_property"
 
 ///|
-impl IsValue with object_set_property(self, name : String, property : &IsValue) {
+impl IsValue with fn object_set_property(
+  self,
+  name : String,
+  property : &IsValue,
+) {
   let self_h = self.as_javascriptcore_value().0
   let arg_0 = name
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(property)
@@ -1987,10 +2502,18 @@ impl IsValue with object_set_property(self, name : String, property : &IsValue) 
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_jsc_value_object_set_property_at_index_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_javascriptcore_jsc_value_object_set_property_at_index"
+extern "C" fn c_jsc_value_object_set_property_at_index_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_javascriptcore_jsc_value_object_set_property_at_index"
 
 ///|
-impl IsValue with object_set_property_at_index(self, index : UInt, property : &IsValue) {
+impl IsValue with fn object_set_property_at_index(
+  self,
+  index : UInt32,
+  property : &IsValue,
+) {
   let self_h = self.as_javascriptcore_value().0
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(property)
   c_jsc_value_object_set_property_at_index_method_(self_h, index, arg_1)
@@ -2000,10 +2523,12 @@ impl IsValue with object_set_property_at_index(self, index : UInt, property : &I
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_to_boolean_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_javascriptcore_jsc_value_to_boolean"
+extern "C" fn c_jsc_value_to_boolean_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_javascriptcore_jsc_value_to_boolean"
 
 ///|
-impl IsValue with to_boolean(self) {
+impl IsValue with fn to_boolean(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_to_boolean_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2012,10 +2537,12 @@ impl IsValue with to_boolean(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_to_double_method_(self_h : @LinuxRuntime.GObjectHandle) -> Double = "mbt_javascriptcore_jsc_value_to_double"
+extern "C" fn c_jsc_value_to_double_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Double = "mbt_javascriptcore_jsc_value_to_double"
 
 ///|
-impl IsValue with to_double(self) {
+impl IsValue with fn to_double(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_to_double_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2024,10 +2551,12 @@ impl IsValue with to_double(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_to_int32_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_javascriptcore_jsc_value_to_int32"
+extern "C" fn c_jsc_value_to_int32_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_javascriptcore_jsc_value_to_int32"
 
 ///|
-impl IsValue with to_int32(self) {
+impl IsValue with fn to_int32(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_to_int32_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2036,10 +2565,13 @@ impl IsValue with to_int32(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_to_json_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> String = "mbt_javascriptcore_jsc_value_to_json"
+extern "C" fn c_jsc_value_to_json_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> String = "mbt_javascriptcore_jsc_value_to_json"
 
 ///|
-impl IsValue with to_json(self, indent : UInt) {
+impl IsValue with fn to_json(self, indent : UInt32) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_to_json_method_(self_h, indent)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2048,10 +2580,12 @@ impl IsValue with to_json(self, indent : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_to_string_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_javascriptcore_jsc_value_to_string"
+extern "C" fn c_jsc_value_to_string_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_javascriptcore_jsc_value_to_string"
 
 ///|
-impl IsValue with to_str(self) {
+impl IsValue with fn to_str(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_to_string_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2060,10 +2594,12 @@ impl IsValue with to_str(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_to_string_as_bytes_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_to_string_as_bytes"
+extern "C" fn c_jsc_value_to_string_as_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_to_string_as_bytes"
 
 ///|
-impl IsValue with to_string_as_bytes(self) {
+impl IsValue with fn to_string_as_bytes(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_to_string_as_bytes_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2075,10 +2611,12 @@ impl IsValue with to_string_as_bytes(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_typed_array_get_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_typed_array_get_buffer"
+extern "C" fn c_jsc_value_typed_array_get_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_typed_array_get_buffer"
 
 ///|
-impl IsValue with typed_array_get_buffer(self) {
+impl IsValue with fn typed_array_get_buffer(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_typed_array_get_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2090,10 +2628,12 @@ impl IsValue with typed_array_get_buffer(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_typed_array_get_length_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_javascriptcore_jsc_value_typed_array_get_length"
+extern "C" fn c_jsc_value_typed_array_get_length_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_javascriptcore_jsc_value_typed_array_get_length"
 
 ///|
-impl IsValue with typed_array_get_length(self) {
+impl IsValue with fn typed_array_get_length(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_typed_array_get_length_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2102,10 +2642,12 @@ impl IsValue with typed_array_get_length(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_typed_array_get_offset_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_javascriptcore_jsc_value_typed_array_get_offset"
+extern "C" fn c_jsc_value_typed_array_get_offset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_javascriptcore_jsc_value_typed_array_get_offset"
 
 ///|
-impl IsValue with typed_array_get_offset(self) {
+impl IsValue with fn typed_array_get_offset(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_typed_array_get_offset_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2114,10 +2656,12 @@ impl IsValue with typed_array_get_offset(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_typed_array_get_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_javascriptcore_jsc_value_typed_array_get_size"
+extern "C" fn c_jsc_value_typed_array_get_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_javascriptcore_jsc_value_typed_array_get_size"
 
 ///|
-impl IsValue with typed_array_get_size(self) {
+impl IsValue with fn typed_array_get_size(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_typed_array_get_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2126,10 +2670,12 @@ impl IsValue with typed_array_get_size(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_value_typed_array_get_type_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_javascriptcore_jsc_value_typed_array_get_type"
+extern "C" fn c_jsc_value_typed_array_get_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_javascriptcore_jsc_value_typed_array_get_type"
 
 ///|
-impl IsValue with typed_array_get_type(self) {
+impl IsValue with fn typed_array_get_type(self) {
   let self_h = self.as_javascriptcore_value().0
   let raw = c_jsc_value_typed_array_get_type_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2138,14 +2684,20 @@ impl IsValue with typed_array_get_type(self) {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_jsc_value_new_array_from_strv_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : FixedArray[String]) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_array_from_strv"
+extern "C" fn c_jsc_value_new_array_from_strv_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : FixedArray[String],
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_array_from_strv"
 
 ///|
 /// Create a new #JSCValue referencing an array of strings with the items from @strv. If @array
 /// is %NULL or empty a new empty array will be created.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/ctor.Value.new_array_from_strv.html>
-pub fn Value::new_array_from_strv(context : &IsContext, strv : ArrayView[String]) -> Value {
+pub fn Value::new_array_from_strv(
+  context : &IsContext,
+  strv : ArrayView[String],
+) -> Value {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = @LinuxRuntime.strv_from_array(strv)
   let raw = c_jsc_value_new_array_from_strv_constructor_Value(arg_0, arg_1)
@@ -2159,7 +2711,10 @@ pub fn Value::new_array_from_strv(context : &IsContext, strv : ArrayView[String]
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_value_new_boolean_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_boolean"
+extern "C" fn c_jsc_value_new_boolean_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_boolean"
 
 ///|
 /// Create a new #JSCValue from @value
@@ -2177,7 +2732,10 @@ pub fn Value::new_boolean(context : &IsContext, value : Bool) -> Value {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_jsc_value_new_from_json_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_from_json"
+extern "C" fn c_jsc_value_new_from_json_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_from_json"
 
 ///|
 /// Create a new #JSCValue referencing a new value created by parsing @json.
@@ -2197,7 +2755,14 @@ pub fn Value::new_from_json(context : &IsContext, json : String) -> Value {
 
 ///|
 #borrow(p_0, p_1, cb_closure)
-extern "C" fn c_jsc_value_new_function_variadic_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : UInt64, cb_has : Bool, cb_invoke : FuncRef[(() -> Unit) -> Unit], cb_closure : () -> Unit) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_function_variadic"
+extern "C" fn c_jsc_value_new_function_variadic_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : UInt64,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Unit) -> Unit],
+  cb_closure : () -> Unit,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_function_variadic"
 
 ///|
 /// Create a function in @context. If @name is %NULL an anonymous function will be created.
@@ -2205,11 +2770,23 @@ extern "C" fn c_jsc_value_new_function_variadic_constructor_Value(p_0 : @LinuxRu
 /// receiving an #GPtrArray of #JSCValue<!-- -->s with the arguments and then @user_data as last parameter.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/ctor.Value.new_function_variadic.html>
-pub fn Value::new_function_variadic(context : &IsContext, name : String?, return_type : @LinuxRuntime.GType, callback : () -> Unit) -> Value {
+pub fn Value::new_function_variadic(
+  context : &IsContext,
+  name : String?,
+  return_type : @LinuxRuntime.GType,
+  callback : () -> Unit,
+) -> Value {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = @LinuxRuntime.string_or_null(name)
-  let cb_wrapped : () -> Unit = fn() { (callback)() }
-  let raw = c_jsc_value_new_function_variadic_constructor_Value(arg_0, arg_1, return_type.raw(), true, fn(g) { g() }, cb_wrapped)
+  let cb_wrapped : () -> Unit = fn() { callback() }
+  let raw = c_jsc_value_new_function_variadic_constructor_Value(
+    arg_0,
+    arg_1,
+    return_type.raw(),
+    true,
+    fn(g) { g() },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -2220,7 +2797,15 @@ pub fn Value::new_function_variadic(context : &IsContext, name : String?, return
 
 ///|
 #borrow(p_0, p_1, p_3, cb_closure)
-extern "C" fn c_jsc_value_new_functionv_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : UInt64, p_3 : FixedArray[UInt64], cb_has : Bool, cb_invoke : FuncRef[(() -> Unit) -> Unit], cb_closure : () -> Unit) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_functionv"
+extern "C" fn c_jsc_value_new_functionv_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : UInt64,
+  p_3 : FixedArray[UInt64],
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Unit) -> Unit],
+  cb_closure : () -> Unit,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_functionv"
 
 ///|
 /// Create a function in @context. If @name is %NULL an anonymous function will be created.
@@ -2228,15 +2813,29 @@ extern "C" fn c_jsc_value_new_functionv_constructor_Value(p_0 : @LinuxRuntime.GO
 /// receiving the function parameters and then @user_data as last parameter. When the function is
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/ctor.Value.new_functionv.html>
-pub fn Value::new_functionv(context : &IsContext, name : String?, return_type : @LinuxRuntime.GType, parameter_types : ArrayView[@LinuxRuntime.GType]?, callback : () -> Unit) -> Value {
+pub fn Value::new_functionv(
+  context : &IsContext,
+  name : String?,
+  return_type : @LinuxRuntime.GType,
+  parameter_types : ArrayView[@LinuxRuntime.GType]?,
+  callback : () -> Unit,
+) -> Value {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = @LinuxRuntime.string_or_null(name)
   let arg_3 = match parameter_types {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_].raw() })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_].raw() })
     None => []
   }
-  let cb_wrapped : () -> Unit = fn() { (callback)() }
-  let raw = c_jsc_value_new_functionv_constructor_Value(arg_0, arg_1, return_type.raw(), arg_3, true, fn(g) { g() }, cb_wrapped)
+  let cb_wrapped : () -> Unit = fn() { callback() }
+  let raw = c_jsc_value_new_functionv_constructor_Value(
+    arg_0,
+    arg_1,
+    return_type.raw(),
+    arg_3,
+    true,
+    fn(g) { g() },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -2247,7 +2846,9 @@ pub fn Value::new_functionv(context : &IsContext, name : String?, return_type : 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_value_new_null_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_null"
+extern "C" fn c_jsc_value_new_null_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_null"
 
 ///|
 /// Create a new #JSCValue referencing <function>null</function> in @context.
@@ -2265,7 +2866,10 @@ pub fn Value::new_null(context : &IsContext) -> Value {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_value_new_number_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_number"
+extern "C" fn c_jsc_value_new_number_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_number"
 
 ///|
 /// Create a new #JSCValue from @number.
@@ -2283,7 +2887,18 @@ pub fn Value::new_number(context : &IsContext, number : Double) -> Value {
 
 ///|
 #borrow(p_0, cb_closure)
-extern "C" fn c_jsc_value_new_promise_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_promise"
+extern "C" fn c_jsc_value_new_promise_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_promise"
 
 ///|
 /// Creates a new Promise. @executor will be invoked during promise initialization
@@ -2291,10 +2906,28 @@ extern "C" fn c_jsc_value_new_promise_constructor_Value(p_0 : @LinuxRuntime.GObj
 /// or reject the promise. It is called like a JavaScript function, so exceptions raised
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/ctor.Value.new_promise.html>
-pub fn Value::new_promise(context : &IsContext, executor : (Value, Value) -> Unit) -> Value {
+pub fn Value::new_promise(
+  context : &IsContext,
+  executor : (Value, Value) -> Unit,
+) -> Value {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit = fn(w_0, w_1) { (executor)(Value::from_gobject(w_0), Value::from_gobject(w_1)) }
-  let raw = c_jsc_value_new_promise_constructor_Value(arg_0, true, fn(g, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap()) }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Unit = fn(
+    w_0,
+    w_1,
+  ) {
+    executor(Value::from_gobject(w_0), Value::from_gobject(w_1))
+  }
+  let raw = c_jsc_value_new_promise_constructor_Value(
+    arg_0,
+    true,
+    fn(g, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+      )
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => Value::from_gobject(h)
@@ -2304,7 +2937,10 @@ pub fn Value::new_promise(context : &IsContext, executor : (Value, Value) -> Uni
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_jsc_value_new_string_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_string"
+extern "C" fn c_jsc_value_new_string_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_string"
 
 ///|
 /// Create a new #JSCValue from @string. If you need to create a #JSCValue from a
@@ -2325,15 +2961,23 @@ pub fn Value::new_string(context : &IsContext, string? : String) -> Value {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_jsc_value_new_string_from_bytes_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_string_from_bytes"
+extern "C" fn c_jsc_value_new_string_from_bytes_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_string_from_bytes"
 
 ///|
 /// Create a new #JSCValue from @bytes.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/ctor.Value.new_string_from_bytes.html>
-pub fn Value::new_string_from_bytes(context : &IsContext, bytes? : Bytes) -> Value {
+pub fn Value::new_string_from_bytes(
+  context : &IsContext,
+  bytes? : Bytes,
+) -> Value {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
-  let arg_1 = @LinuxRuntime.boxed_or_none(bytes.map(@LinuxRuntime.gbytes_from_bytes))
+  let arg_1 = @LinuxRuntime.boxed_or_none(
+    bytes.map(@LinuxRuntime.gbytes_from_bytes),
+  )
   let raw = c_jsc_value_new_string_from_bytes_constructor_Value(arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -2345,15 +2989,27 @@ pub fn Value::new_string_from_bytes(context : &IsContext, bytes? : Bytes) -> Val
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_value_new_typed_array_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_typed_array"
+extern "C" fn c_jsc_value_new_typed_array_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_typed_array"
 
 ///|
 /// Create a new typed array containing a given amount of elements.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/ctor.Value.new_typed_array.html>
-pub fn Value::new_typed_array(context : &IsContext, type_ : TypedArrayType, length : UInt64) -> Value {
+pub fn Value::new_typed_array(
+  context : &IsContext,
+  type_ : TypedArrayType,
+  length : UInt64,
+) -> Value {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
-  let raw = c_jsc_value_new_typed_array_constructor_Value(arg_0, type_.to_raw(), length)
+  let raw = c_jsc_value_new_typed_array_constructor_Value(
+    arg_0,
+    type_.to_raw(),
+    length,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => Value::from_gobject(h)
@@ -2363,7 +3019,9 @@ pub fn Value::new_typed_array(context : &IsContext, type_ : TypedArrayType, leng
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_value_new_undefined_constructor_Value(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_undefined"
+extern "C" fn c_jsc_value_new_undefined_constructor_Value(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_value_new_undefined"
 
 ///|
 /// Create a new #JSCValue referencing <function>undefined</function> in @context.
@@ -2380,12 +3038,19 @@ pub fn Value::new_undefined(context : &IsContext) -> Value {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Value with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Value with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Value with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Value with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -2395,12 +3060,12 @@ pub fn Value::tap(self : Value, f : (Value) -> Unit raise?) -> Value raise? {
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Value with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Value with fn from_gobject(h) {
   Value(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Value with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Value with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Value_get_type())
 }
 
@@ -2414,7 +3079,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Value::cast(obj : S) -> Value? {
 }
 
 ///|
-pub impl Eq for Value with equal(self, other) {
+pub impl Eq for Value with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2422,7 +3087,7 @@ pub impl Eq for Value with equal(self, other) {
 pub extend Value with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Value with hash_combine(self, hasher) {
+pub impl Hash for Value with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2430,7 +3095,7 @@ pub impl Hash for Value with hash_combine(self, hasher) {
 pub extend Value with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Value with output(self, logger) {
+pub impl Show for Value with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2438,7 +3103,7 @@ pub impl Show for Value with output(self, logger) {
 pub extend Value with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Value with to_repr(self) {
+pub impl @debug.Debug for Value with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2446,15 +3111,54 @@ pub impl @debug.Debug for Value with to_repr(self) {
 pub extend Value with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsValue for Value with as_javascriptcore_value(self) {
+pub impl IsValue for Value with fn as_javascriptcore_value(self) {
   self
 }
 
 ///|
-pub extend Value with IsValue::{as_javascriptcore_value, array_buffer_get_size, constructor_callv, function_callv, context, is_array, is_array_buffer, is_boolean, is_constructor, is_function, is_null, is_number, is_object, is_string, is_typed_array, is_undefined, new_typed_array_with_buffer, object_define_property_data, object_delete_property, object_enumerate_properties, object_get_property, object_get_property_at_index, object_has_property, object_invoke_methodv, object_is_instance_of, object_set_property, object_set_property_at_index, to_boolean, to_double, to_int32, to_json, to_str, to_string_as_bytes, typed_array_get_buffer, typed_array_get_length, typed_array_get_offset, typed_array_get_size, typed_array_get_type}
+pub extend Value with IsValue::{
+  as_javascriptcore_value,
+  array_buffer_get_size,
+  constructor_callv,
+  function_callv,
+  context,
+  is_array,
+  is_array_buffer,
+  is_boolean,
+  is_constructor,
+  is_function,
+  is_null,
+  is_number,
+  is_object,
+  is_string,
+  is_typed_array,
+  is_undefined,
+  new_typed_array_with_buffer,
+  object_define_property_data,
+  object_delete_property,
+  object_enumerate_properties,
+  object_get_property,
+  object_get_property_at_index,
+  object_has_property,
+  object_invoke_methodv,
+  object_is_instance_of,
+  object_set_property,
+  object_set_property_at_index,
+  to_boolean,
+  to_double,
+  to_int32,
+  to_json,
+  to_str,
+  to_string_as_bytes,
+  typed_array_get_buffer,
+  typed_array_get_length,
+  typed_array_get_offset,
+  typed_array_get_size,
+  typed_array_get_type,
+}
 
 ///|
-pub impl @GObject.IsObject for Value with as_gobject_object(self) {
+pub impl @GObject.IsObject for Value with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2463,12 +3167,41 @@ pub impl @GObject.IsObject for Value with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Value::connect_notify(self : Value, f : (Value, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Value::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Value::connect_notify(
+  self : Value,
+  f : (Value, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Value::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Value with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Value with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// JSCVirtualMachine represents a group of JSCContext<!-- -->s. It allows
@@ -2484,7 +3217,7 @@ extern "C" fn c_VirtualMachine_get_type() -> UInt64 = "mbt_javascriptcore_jsc_vi
 ///|
 /// Methods of `VirtualMachine`, available on it and every subtype; `as_javascriptcore_virtual_machine` upcasts.
 pub(open) trait IsVirtualMachine: @GObject.IsObject {
-  as_javascriptcore_virtual_machine(Self) -> VirtualMachine
+  fn as_javascriptcore_virtual_machine(Self) -> VirtualMachine
 }
 
 ///|
@@ -2503,41 +3236,56 @@ pub fn VirtualMachine::new() -> VirtualMachine {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VirtualMachine with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VirtualMachine with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VirtualMachine with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VirtualMachine with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VirtualMachine::tap(self : VirtualMachine, f : (VirtualMachine) -> Unit raise?) -> VirtualMachine raise? {
+pub fn VirtualMachine::tap(
+  self : VirtualMachine,
+  f : (VirtualMachine) -> Unit raise?,
+) -> VirtualMachine raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VirtualMachine with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VirtualMachine with fn from_gobject(h) {
   VirtualMachine(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VirtualMachine with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VirtualMachine with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VirtualMachine_get_type())
 }
 
 ///|
-pub extend VirtualMachine with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VirtualMachine with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VirtualMachine` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VirtualMachine::cast(obj : S) -> VirtualMachine? {
+pub fn[S : @LinuxRuntime.IsGObject] VirtualMachine::cast(
+  obj : S,
+) -> VirtualMachine? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VirtualMachine with equal(self, other) {
+pub impl Eq for VirtualMachine with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2545,7 +3293,7 @@ pub impl Eq for VirtualMachine with equal(self, other) {
 pub extend VirtualMachine with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VirtualMachine with hash_combine(self, hasher) {
+pub impl Hash for VirtualMachine with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2553,7 +3301,7 @@ pub impl Hash for VirtualMachine with hash_combine(self, hasher) {
 pub extend VirtualMachine with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VirtualMachine with output(self, logger) {
+pub impl Show for VirtualMachine with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2561,7 +3309,7 @@ pub impl Show for VirtualMachine with output(self, logger) {
 pub extend VirtualMachine with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VirtualMachine with to_repr(self) {
+pub impl @debug.Debug for VirtualMachine with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2569,15 +3317,19 @@ pub impl @debug.Debug for VirtualMachine with to_repr(self) {
 pub extend VirtualMachine with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVirtualMachine for VirtualMachine with as_javascriptcore_virtual_machine(self) {
+pub impl IsVirtualMachine for VirtualMachine with fn as_javascriptcore_virtual_machine(
+  self,
+) {
   self
 }
 
 ///|
-pub extend VirtualMachine with IsVirtualMachine::{as_javascriptcore_virtual_machine}
+pub extend VirtualMachine with IsVirtualMachine::{
+  as_javascriptcore_virtual_machine,
+}
 
 ///|
-pub impl @GObject.IsObject for VirtualMachine with as_gobject_object(self) {
+pub impl @GObject.IsObject for VirtualMachine with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2586,12 +3338,44 @@ pub impl @GObject.IsObject for VirtualMachine with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VirtualMachine::connect_notify(self : VirtualMachine, f : (VirtualMachine, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VirtualMachine::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VirtualMachine::connect_notify(
+  self : VirtualMachine,
+  f : (VirtualMachine, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        VirtualMachine::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VirtualMachine with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend VirtualMachine with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// JSCWeakValue represents a weak reference to a value in a #JSCContext. It can be used
@@ -2607,23 +3391,25 @@ extern "C" fn c_WeakValue_get_type() -> UInt64 = "mbt_javascriptcore_jsc_weak_va
 ///|
 /// Methods of `WeakValue`, available on it and every subtype; `as_javascriptcore_weak_value` upcasts.
 pub(open) trait IsWeakValue: @GObject.IsObject {
-  as_javascriptcore_weak_value(Self) -> WeakValue
+  fn as_javascriptcore_weak_value(Self) -> WeakValue
   /// Get a #JSCValue referencing the JavaScript value of @weak_value.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/method.WeakValue.get_value.html>
-  value(Self) -> Value = _
+  fn value(Self) -> Value = _
   /// This signal is emitted when the JavaScript value is destroyed.
   ///
   /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/signal.WeakValue.cleared.html>
-  connect_cleared(Self, (WeakValue) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_cleared(Self, (WeakValue) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_jsc_weak_value_get_value_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_weak_value_get_value"
+extern "C" fn c_jsc_weak_value_get_value_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_weak_value_get_value"
 
 ///|
-impl IsWeakValue with value(self) {
+impl IsWeakValue with fn value(self) {
   let self_h = self.as_javascriptcore_weak_value().0
   let raw = c_jsc_weak_value_get_value_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2638,27 +3424,37 @@ impl IsWeakValue with value(self) {
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsWeakValue with connect_cleared(self, f, after?) {
+impl IsWeakValue with fn connect_cleared(self, f, after?) {
   let sig = "cleared"
   let h = self.as_javascriptcore_weak_value().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(WeakValue::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(WeakValue::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_weak_value_new_constructor_WeakValue(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_weak_value_new"
+extern "C" fn c_jsc_weak_value_new_constructor_WeakValue(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_javascriptcore_jsc_weak_value_new"
 
 ///|
 /// Create a new #JSCWeakValue for the JavaScript value referenced by @value.
@@ -2675,32 +3471,45 @@ pub fn WeakValue::new(value : &IsValue) -> WeakValue {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WeakValue with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WeakValue with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WeakValue with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WeakValue with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WeakValue::tap(self : WeakValue, f : (WeakValue) -> Unit raise?) -> WeakValue raise? {
+pub fn WeakValue::tap(
+  self : WeakValue,
+  f : (WeakValue) -> Unit raise?,
+) -> WeakValue raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WeakValue with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WeakValue with fn from_gobject(h) {
   WeakValue(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WeakValue with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WeakValue with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WeakValue_get_type())
 }
 
 ///|
-pub extend WeakValue with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WeakValue with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WeakValue` or a subtype (implements it, for interfaces).
@@ -2709,7 +3518,7 @@ pub fn[S : @LinuxRuntime.IsGObject] WeakValue::cast(obj : S) -> WeakValue? {
 }
 
 ///|
-pub impl Eq for WeakValue with equal(self, other) {
+pub impl Eq for WeakValue with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2717,7 +3526,7 @@ pub impl Eq for WeakValue with equal(self, other) {
 pub extend WeakValue with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WeakValue with hash_combine(self, hasher) {
+pub impl Hash for WeakValue with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2725,7 +3534,7 @@ pub impl Hash for WeakValue with hash_combine(self, hasher) {
 pub extend WeakValue with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WeakValue with output(self, logger) {
+pub impl Show for WeakValue with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2733,7 +3542,7 @@ pub impl Show for WeakValue with output(self, logger) {
 pub extend WeakValue with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WeakValue with to_repr(self) {
+pub impl @debug.Debug for WeakValue with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2741,15 +3550,19 @@ pub impl @debug.Debug for WeakValue with to_repr(self) {
 pub extend WeakValue with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWeakValue for WeakValue with as_javascriptcore_weak_value(self) {
+pub impl IsWeakValue for WeakValue with fn as_javascriptcore_weak_value(self) {
   self
 }
 
 ///|
-pub extend WeakValue with IsWeakValue::{as_javascriptcore_weak_value, value, connect_cleared}
+pub extend WeakValue with IsWeakValue::{
+  as_javascriptcore_weak_value,
+  value,
+  connect_cleared,
+}
 
 ///|
-pub impl @GObject.IsObject for WeakValue with as_gobject_object(self) {
+pub impl @GObject.IsObject for WeakValue with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2758,69 +3571,121 @@ pub impl @GObject.IsObject for WeakValue with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WeakValue::connect_notify(self : WeakValue, f : (WeakValue, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WeakValue::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WeakValue::connect_notify(
+  self : WeakValue,
+  f : (WeakValue, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(WeakValue::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WeakValue with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WeakValue with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-extern "C" fn c_jsc_get_major_version_function_() -> UInt = "mbt_javascriptcore_jsc_get_major_version"
+extern "C" fn c_jsc_get_major_version_function_() -> UInt32 = "mbt_javascriptcore_jsc_get_major_version"
 
 ///|
 /// Returns the major version number of the JavaScriptCore library.
 /// (e.g. in JavaScriptCore version 1.8.3 this is 1.)
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/func.get_major_version.html>
-pub fn get_major_version() -> UInt {
+pub fn get_major_version() -> UInt32 {
   let raw = c_jsc_get_major_version_function_()
   raw
 }
 
 ///|
-extern "C" fn c_jsc_get_micro_version_function_() -> UInt = "mbt_javascriptcore_jsc_get_micro_version"
+extern "C" fn c_jsc_get_micro_version_function_() -> UInt32 = "mbt_javascriptcore_jsc_get_micro_version"
 
 ///|
 /// Returns the micro version number of the JavaScriptCore library.
 /// (e.g. in JavaScriptCore version 1.8.3 this is 3.)
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/func.get_micro_version.html>
-pub fn get_micro_version() -> UInt {
+pub fn get_micro_version() -> UInt32 {
   let raw = c_jsc_get_micro_version_function_()
   raw
 }
 
 ///|
-extern "C" fn c_jsc_get_minor_version_function_() -> UInt = "mbt_javascriptcore_jsc_get_minor_version"
+extern "C" fn c_jsc_get_minor_version_function_() -> UInt32 = "mbt_javascriptcore_jsc_get_minor_version"
 
 ///|
 /// Returns the minor version number of the JavaScriptCore library.
 /// (e.g. in JavaScriptCore version 1.8.3 this is 8.)
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/func.get_minor_version.html>
-pub fn get_minor_version() -> UInt {
+pub fn get_minor_version() -> UInt32 {
   let raw = c_jsc_get_minor_version_function_()
   raw
 }
 
 ///|
 #borrow(cb_closure)
-extern "C" fn c_jsc_options_foreach_function_(cb_has : Bool, cb_invoke : FuncRef[((String, Int, String?) -> Bool, String, Int, String) -> Int], cb_closure : (String, Int, String?) -> Bool) -> Unit = "mbt_javascriptcore_jsc_options_foreach"
+extern "C" fn c_jsc_options_foreach_function_(
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    ((String, Int32, String?) -> Bool, String, Int32, String) -> Int32,
+  ],
+  cb_closure : (String, Int32, String?) -> Bool,
+) -> Unit = "mbt_javascriptcore_jsc_options_foreach"
 
 ///|
 /// Iterates all available options calling @function for each one. Iteration can
 /// stop early if @function returns %FALSE.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/func.options_foreach.html>
-pub fn options_foreach(function : (String, OptionType, String?) -> Bool) -> Unit {
-  let cb_wrapped : (String, Int, String?) -> Bool = fn(w_0, w_1, w_2) { (function)(w_0, OptionType::from_raw(w_1), w_2) }
-  c_jsc_options_foreach_function_(true, fn(g, x_0, x_1, x_2) { if g(x_0, x_1, @LinuxRuntime.string_or_none(x_2)) { 1 } else { 0 } }, cb_wrapped)
+pub fn options_foreach(
+  function : (String, OptionType, String?) -> Bool,
+) -> Unit {
+  let cb_wrapped : (String, Int32, String?) -> Bool = fn(w_0, w_1, w_2) {
+    function(w_0, OptionType::from_raw(w_1), w_2)
+  }
+  c_jsc_options_foreach_function_(
+    true,
+    fn(g, x_0, x_1, x_2) {
+      if g(x_0, x_1, @LinuxRuntime.string_or_none(x_2)) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_jsc_options_get_boolean_function_(p_0 : String, out_buf : FixedArray[UInt64]) -> Bool = "mbt_javascriptcore_jsc_options_get_boolean"
+extern "C" fn c_jsc_options_get_boolean_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_javascriptcore_jsc_options_get_boolean"
 
 ///|
 /// Get @option as a #gboolean value.
@@ -2831,12 +3696,19 @@ pub fn options_get_boolean(option : String) -> Bool? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_jsc_options_get_boolean_function_(arg_0, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(out_buf[0] != 0UL) } else { None }
+  if raw {
+    Some(out_buf[0] != 0UL)
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_jsc_options_get_double_function_(p_0 : String, out_buf : FixedArray[UInt64]) -> Bool = "mbt_javascriptcore_jsc_options_get_double"
+extern "C" fn c_jsc_options_get_double_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_javascriptcore_jsc_options_get_double"
 
 ///|
 /// Get @option as a #gdouble value.
@@ -2847,23 +3719,34 @@ pub fn options_get_double(option : String) -> Double? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_jsc_options_get_double_function_(arg_0, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(out_buf[0].reinterpret_as_double()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_double())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_jsc_options_get_int_function_(p_0 : String, out_buf : FixedArray[UInt64]) -> Bool = "mbt_javascriptcore_jsc_options_get_int"
+extern "C" fn c_jsc_options_get_int_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_javascriptcore_jsc_options_get_int"
 
 ///|
 /// Get @option as a #gint value.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/func.options_get_int.html>
-pub fn options_get_int(option : String) -> Int? {
+pub fn options_get_int(option : String) -> Int32? {
   let arg_0 = option
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_jsc_options_get_int_function_(arg_0, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
@@ -2901,7 +3784,10 @@ pub fn options_get_range_string(option : String) -> String? {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_jsc_options_get_size_function_(p_0 : String, out_buf : FixedArray[UInt64]) -> Bool = "mbt_javascriptcore_jsc_options_get_size"
+extern "C" fn c_jsc_options_get_size_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_javascriptcore_jsc_options_get_size"
 
 ///|
 /// Get @option as a #gsize value.
@@ -2912,7 +3798,11 @@ pub fn options_get_size(option : String) -> UInt64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_jsc_options_get_size_function_(arg_0, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(out_buf[0]) } else { None }
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
@@ -2932,23 +3822,33 @@ pub fn options_get_string(option : String) -> String? {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_jsc_options_get_uint_function_(p_0 : String, out_buf : FixedArray[UInt64]) -> Bool = "mbt_javascriptcore_jsc_options_get_uint"
+extern "C" fn c_jsc_options_get_uint_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_javascriptcore_jsc_options_get_uint"
 
 ///|
 /// Get @option as a #guint value.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/func.options_get_uint.html>
-pub fn options_get_uint(option : String) -> UInt? {
+pub fn options_get_uint(option : String) -> UInt32? {
   let arg_0 = option
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_jsc_options_get_uint_function_(arg_0, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_options_set_boolean_function_(p_0 : String, p_1 : Bool) -> Bool = "mbt_javascriptcore_jsc_options_set_boolean"
+extern "C" fn c_jsc_options_set_boolean_function_(
+  p_0 : String,
+  p_1 : Bool,
+) -> Bool = "mbt_javascriptcore_jsc_options_set_boolean"
 
 ///|
 /// Set @option as a #gboolean value.
@@ -2963,7 +3863,10 @@ pub fn options_set_boolean(option : String, value : Bool) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_options_set_double_function_(p_0 : String, p_1 : Double) -> Bool = "mbt_javascriptcore_jsc_options_set_double"
+extern "C" fn c_jsc_options_set_double_function_(
+  p_0 : String,
+  p_1 : Double,
+) -> Bool = "mbt_javascriptcore_jsc_options_set_double"
 
 ///|
 /// Set @option as a #gdouble value.
@@ -2978,13 +3881,16 @@ pub fn options_set_double(option : String, value : Double) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_options_set_int_function_(p_0 : String, p_1 : Int) -> Bool = "mbt_javascriptcore_jsc_options_set_int"
+extern "C" fn c_jsc_options_set_int_function_(
+  p_0 : String,
+  p_1 : Int32,
+) -> Bool = "mbt_javascriptcore_jsc_options_set_int"
 
 ///|
 /// Set @option as a #gint value.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/func.options_set_int.html>
-pub fn options_set_int(option : String, value : Int) -> Bool {
+pub fn options_set_int(option : String, value : Int32) -> Bool {
   let arg_0 = option
   let raw = c_jsc_options_set_int_function_(arg_0, value)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -2993,7 +3899,10 @@ pub fn options_set_int(option : String, value : Int) -> Bool {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_jsc_options_set_range_string_function_(p_0 : String, p_1 : String) -> Bool = "mbt_javascriptcore_jsc_options_set_range_string"
+extern "C" fn c_jsc_options_set_range_string_function_(
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_javascriptcore_jsc_options_set_range_string"
 
 ///|
 /// Set @option as a range string. The string must be in the
@@ -3012,7 +3921,10 @@ pub fn options_set_range_string(option : String, value : String) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_options_set_size_function_(p_0 : String, p_1 : UInt64) -> Bool = "mbt_javascriptcore_jsc_options_set_size"
+extern "C" fn c_jsc_options_set_size_function_(
+  p_0 : String,
+  p_1 : UInt64,
+) -> Bool = "mbt_javascriptcore_jsc_options_set_size"
 
 ///|
 /// Set @option as a #gsize value.
@@ -3027,7 +3939,10 @@ pub fn options_set_size(option : String, value : UInt64) -> Bool {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_jsc_options_set_string_function_(p_0 : String, p_1 : String) -> Bool = "mbt_javascriptcore_jsc_options_set_string"
+extern "C" fn c_jsc_options_set_string_function_(
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_javascriptcore_jsc_options_set_string"
 
 ///|
 /// Set @option as a string.
@@ -3044,13 +3959,16 @@ pub fn options_set_string(option : String, value : String) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_jsc_options_set_uint_function_(p_0 : String, p_1 : UInt) -> Bool = "mbt_javascriptcore_jsc_options_set_uint"
+extern "C" fn c_jsc_options_set_uint_function_(
+  p_0 : String,
+  p_1 : UInt32,
+) -> Bool = "mbt_javascriptcore_jsc_options_set_uint"
 
 ///|
 /// Set @option as a #guint value.
 ///
 /// Docs: <https://webkitgtk.org/reference/jsc-glib/latest/func.options_set_uint.html>
-pub fn options_set_uint(option : String, value : UInt) -> Bool {
+pub fn options_set_uint(option : String, value : UInt32) -> Bool {
   let arg_0 = option
   let raw = c_jsc_options_set_uint_function_(arg_0, value)
   @LinuxRuntime.keep_alive_string(arg_0)

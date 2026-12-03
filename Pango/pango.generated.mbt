@@ -2,58 +2,58 @@
 
 ///|
 /// Whether the segment should be shifted to center around the baseline.
-pub const ANALYSIS_FLAG_CENTERED_BASELINE : Int = 1
+pub const ANALYSIS_FLAG_CENTERED_BASELINE : Int32 = 1
 
 ///|
 /// Whether this run holds ellipsized text.
-pub const ANALYSIS_FLAG_IS_ELLIPSIS : Int = 2
+pub const ANALYSIS_FLAG_IS_ELLIPSIS : Int32 = 2
 
 ///|
 /// Whether to add a hyphen at the end of the run during shaping.
-pub const ANALYSIS_FLAG_NEED_HYPHEN : Int = 4
+pub const ANALYSIS_FLAG_NEED_HYPHEN : Int32 = 4
 
 ///|
 /// Value for @start_index in `PangoAttribute` that indicates
 /// the beginning of the text.
-pub const ATTR_INDEX_FROM_TEXT_BEGINNING : UInt = 0U
+pub const ATTR_INDEX_FROM_TEXT_BEGINNING : UInt32 = 0U
 
 ///|
 /// Value for @end_index in `PangoAttribute` that indicates
 /// the end of the text.
-pub const ATTR_INDEX_TO_TEXT_END : UInt = 4294967295U
+pub const ATTR_INDEX_TO_TEXT_END : UInt32 = 4294967295U
 
 ///|
 /// A `PangoGlyph` value that indicates a zero-width empty glpyh.
-pub const GLYPH_EMPTY : UInt = 268435455U
+pub const GLYPH_EMPTY : UInt32 = 268435455U
 
 ///|
 /// A `PangoGlyph` value for invalid input.
-pub const GLYPH_INVALID_INPUT : UInt = 4294967295U
+pub const GLYPH_INVALID_INPUT : UInt32 = 4294967295U
 
 ///|
 /// Flag used in `PangoGlyph` to turn a `gunichar` value of a valid Unicode
 /// character into an unknown-character glyph for that `gunichar`.
-pub const GLYPH_UNKNOWN_FLAG : UInt = 268435456U
+pub const GLYPH_UNKNOWN_FLAG : UInt32 = 268435456U
 
 ///|
 /// `RENDER_COMPONENT_ALL` (GIR constant).
-pub const RENDER_COMPONENT_ALL : Int = 63
+pub const RENDER_COMPONENT_ALL : Int32 = 63
 
 ///|
 /// The scale between dimensions used for Pango distances and device units.
-pub const SCALE : Int = 1024
+pub const SCALE : Int32 = 1024
 
 ///|
 /// The major component of the version of Pango available at compile-time.
-pub const VERSION_MAJOR : Int = 1
+pub const VERSION_MAJOR : Int32 = 1
 
 ///|
 /// The micro component of the version of Pango available at compile-time.
-pub const VERSION_MICRO : Int = 0
+pub const VERSION_MICRO : Int32 = 0
 
 ///|
 /// The minor component of the version of Pango available at compile-time.
-pub const VERSION_MINOR : Int = 59
+pub const VERSION_MINOR : Int32 = 59
 
 ///|
 /// A string literal containing the version of Pango available at compile-time.
@@ -68,12 +68,12 @@ pub(all) enum Alignment {
   Left
   Center
   Right
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoAlignment` value.
-pub fn Alignment::to_raw(self : Alignment) -> Int {
+pub fn Alignment::to_raw(self : Alignment) -> Int32 {
   match self {
     Left => 0
     Center => 1
@@ -84,7 +84,7 @@ pub fn Alignment::to_raw(self : Alignment) -> Int {
 
 ///|
 /// Map a C `PangoAlignment` value; unknown values become `Unknown(raw)`.
-pub fn Alignment::from_raw(raw : Int) -> Alignment {
+pub fn Alignment::from_raw(raw : Int32) -> Alignment {
   match raw {
     0 => Left
     1 => Center
@@ -94,7 +94,7 @@ pub fn Alignment::from_raw(raw : Int) -> Alignment {
 }
 
 ///|
-pub impl Eq for Alignment with equal(self, other) {
+pub impl Eq for Alignment with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -102,7 +102,7 @@ pub impl Eq for Alignment with equal(self, other) {
 pub extend Alignment with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Alignment with hash_combine(self, hasher) {
+pub impl Hash for Alignment with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -110,7 +110,7 @@ pub impl Hash for Alignment with hash_combine(self, hasher) {
 pub extend Alignment with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Alignment with output(self, logger) {
+pub impl Show for Alignment with fn output(self, logger) {
   let name = match self {
     Left => "Alignment::Left"
     Center => "Alignment::Center"
@@ -124,7 +124,7 @@ pub impl Show for Alignment with output(self, logger) {
 pub extend Alignment with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Alignment with to_repr(self) {
+pub impl @debug.Debug for Alignment with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -175,12 +175,12 @@ pub(all) enum AttrType {
   BaselineShift
   FontScale
   Width
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoAttrType` value.
-pub fn AttrType::to_raw(self : AttrType) -> Int {
+pub fn AttrType::to_raw(self : AttrType) -> Int32 {
   match self {
     Invalid => 0
     Language => 1
@@ -227,7 +227,7 @@ pub fn AttrType::to_raw(self : AttrType) -> Int {
 
 ///|
 /// Map a C `PangoAttrType` value; unknown values become `Unknown(raw)`.
-pub fn AttrType::from_raw(raw : Int) -> AttrType {
+pub fn AttrType::from_raw(raw : Int32) -> AttrType {
   match raw {
     0 => Invalid
     1 => Language
@@ -273,7 +273,7 @@ pub fn AttrType::from_raw(raw : Int) -> AttrType {
 }
 
 ///|
-pub impl Eq for AttrType with equal(self, other) {
+pub impl Eq for AttrType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -281,7 +281,7 @@ pub impl Eq for AttrType with equal(self, other) {
 pub extend AttrType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrType with hash_combine(self, hasher) {
+pub impl Hash for AttrType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -289,7 +289,7 @@ pub impl Hash for AttrType with hash_combine(self, hasher) {
 pub extend AttrType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrType with output(self, logger) {
+pub impl Show for AttrType with fn output(self, logger) {
   let name = match self {
     Invalid => "AttrType::Invalid"
     Language => "AttrType::Language"
@@ -339,7 +339,7 @@ pub impl Show for AttrType with output(self, logger) {
 pub extend AttrType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrType with to_repr(self) {
+pub impl @debug.Debug for AttrType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -347,7 +347,9 @@ pub impl @debug.Debug for AttrType with to_repr(self) {
 pub extend AttrType with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_pango_attr_type_get_name_function_AttrType(p_0 : Int) -> String = "mbt_pango_attr_type_get_name"
+extern "C" fn c_pango_attr_type_get_name_function_AttrType(
+  p_0 : Int32,
+) -> String = "mbt_pango_attr_type_get_name"
 
 ///|
 /// Fetches the attribute type name.
@@ -360,7 +362,9 @@ pub fn AttrType::get_name(type_ : AttrType) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_attr_type_register_function_AttrType(p_0 : String) -> Int = "mbt_pango_attr_type_register"
+extern "C" fn c_pango_attr_type_register_function_AttrType(
+  p_0 : String,
+) -> Int32 = "mbt_pango_attr_type_register"
 
 ///|
 /// Allocate a new attribute type ID.
@@ -381,12 +385,12 @@ pub(all) enum BaselineShift {
   None
   Superscript
   Subscript
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoBaselineShift` value.
-pub fn BaselineShift::to_raw(self : BaselineShift) -> Int {
+pub fn BaselineShift::to_raw(self : BaselineShift) -> Int32 {
   match self {
     None => 0
     Superscript => 1
@@ -397,7 +401,7 @@ pub fn BaselineShift::to_raw(self : BaselineShift) -> Int {
 
 ///|
 /// Map a C `PangoBaselineShift` value; unknown values become `Unknown(raw)`.
-pub fn BaselineShift::from_raw(raw : Int) -> BaselineShift {
+pub fn BaselineShift::from_raw(raw : Int32) -> BaselineShift {
   match raw {
     0 => None
     1 => Superscript
@@ -407,7 +411,7 @@ pub fn BaselineShift::from_raw(raw : Int) -> BaselineShift {
 }
 
 ///|
-pub impl Eq for BaselineShift with equal(self, other) {
+pub impl Eq for BaselineShift with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -415,7 +419,7 @@ pub impl Eq for BaselineShift with equal(self, other) {
 pub extend BaselineShift with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BaselineShift with hash_combine(self, hasher) {
+pub impl Hash for BaselineShift with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -423,7 +427,7 @@ pub impl Hash for BaselineShift with hash_combine(self, hasher) {
 pub extend BaselineShift with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BaselineShift with output(self, logger) {
+pub impl Show for BaselineShift with fn output(self, logger) {
   let name = match self {
     None => "BaselineShift::None"
     Superscript => "BaselineShift::Superscript"
@@ -437,7 +441,7 @@ pub impl Show for BaselineShift with output(self, logger) {
 pub extend BaselineShift with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BaselineShift with to_repr(self) {
+pub impl @debug.Debug for BaselineShift with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -473,12 +477,12 @@ pub(all) enum BidiType {
   Rli
   Fsi
   Pdi
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoBidiType` value.
-pub fn BidiType::to_raw(self : BidiType) -> Int {
+pub fn BidiType::to_raw(self : BidiType) -> Int32 {
   match self {
     L => 0
     Lre => 1
@@ -509,7 +513,7 @@ pub fn BidiType::to_raw(self : BidiType) -> Int {
 
 ///|
 /// Map a C `PangoBidiType` value; unknown values become `Unknown(raw)`.
-pub fn BidiType::from_raw(raw : Int) -> BidiType {
+pub fn BidiType::from_raw(raw : Int32) -> BidiType {
   match raw {
     0 => L
     1 => Lre
@@ -539,7 +543,7 @@ pub fn BidiType::from_raw(raw : Int) -> BidiType {
 }
 
 ///|
-pub impl Eq for BidiType with equal(self, other) {
+pub impl Eq for BidiType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -547,7 +551,7 @@ pub impl Eq for BidiType with equal(self, other) {
 pub extend BidiType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BidiType with hash_combine(self, hasher) {
+pub impl Hash for BidiType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -555,7 +559,7 @@ pub impl Hash for BidiType with hash_combine(self, hasher) {
 pub extend BidiType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BidiType with output(self, logger) {
+pub impl Show for BidiType with fn output(self, logger) {
   let name = match self {
     L => "BidiType::L"
     Lre => "BidiType::Lre"
@@ -589,7 +593,7 @@ pub impl Show for BidiType with output(self, logger) {
 pub extend BidiType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BidiType with to_repr(self) {
+pub impl @debug.Debug for BidiType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -597,13 +601,15 @@ pub impl @debug.Debug for BidiType with to_repr(self) {
 pub extend BidiType with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_pango_bidi_type_for_unichar_function_BidiType(p_0 : UInt) -> Int = "mbt_pango_bidi_type_for_unichar"
+extern "C" fn c_pango_bidi_type_for_unichar_function_BidiType(
+  p_0 : UInt32,
+) -> Int32 = "mbt_pango_bidi_type_for_unichar"
 
 ///|
 /// Determines the bidirectional type of a character.
 ///
 /// Docs: <https://docs.gtk.org/Pango/type_func.BidiType.for_unichar.html>
-pub fn BidiType::for_unichar(ch : UInt) -> BidiType {
+pub fn BidiType::for_unichar(ch : UInt32) -> BidiType {
   let raw = c_pango_bidi_type_for_unichar_function_BidiType(ch)
   BidiType::from_raw(raw)
 }
@@ -618,12 +624,12 @@ pub(all) enum CoverageLevel {
   Fallback
   Approximate
   Exact
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoCoverageLevel` value.
-pub fn CoverageLevel::to_raw(self : CoverageLevel) -> Int {
+pub fn CoverageLevel::to_raw(self : CoverageLevel) -> Int32 {
   match self {
     None => 0
     Fallback => 1
@@ -635,7 +641,7 @@ pub fn CoverageLevel::to_raw(self : CoverageLevel) -> Int {
 
 ///|
 /// Map a C `PangoCoverageLevel` value; unknown values become `Unknown(raw)`.
-pub fn CoverageLevel::from_raw(raw : Int) -> CoverageLevel {
+pub fn CoverageLevel::from_raw(raw : Int32) -> CoverageLevel {
   match raw {
     0 => None
     1 => Fallback
@@ -646,7 +652,7 @@ pub fn CoverageLevel::from_raw(raw : Int) -> CoverageLevel {
 }
 
 ///|
-pub impl Eq for CoverageLevel with equal(self, other) {
+pub impl Eq for CoverageLevel with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -654,7 +660,7 @@ pub impl Eq for CoverageLevel with equal(self, other) {
 pub extend CoverageLevel with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CoverageLevel with hash_combine(self, hasher) {
+pub impl Hash for CoverageLevel with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -662,7 +668,7 @@ pub impl Hash for CoverageLevel with hash_combine(self, hasher) {
 pub extend CoverageLevel with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CoverageLevel with output(self, logger) {
+pub impl Show for CoverageLevel with fn output(self, logger) {
   let name = match self {
     None => "CoverageLevel::None"
     Fallback => "CoverageLevel::Fallback"
@@ -677,7 +683,7 @@ pub impl Show for CoverageLevel with output(self, logger) {
 pub extend CoverageLevel with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CoverageLevel with to_repr(self) {
+pub impl @debug.Debug for CoverageLevel with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -697,12 +703,12 @@ pub(all) enum Direction {
   WeakLtr
   WeakRtl
   Neutral
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoDirection` value.
-pub fn Direction::to_raw(self : Direction) -> Int {
+pub fn Direction::to_raw(self : Direction) -> Int32 {
   match self {
     Ltr => 0
     Rtl => 1
@@ -717,7 +723,7 @@ pub fn Direction::to_raw(self : Direction) -> Int {
 
 ///|
 /// Map a C `PangoDirection` value; unknown values become `Unknown(raw)`.
-pub fn Direction::from_raw(raw : Int) -> Direction {
+pub fn Direction::from_raw(raw : Int32) -> Direction {
   match raw {
     0 => Ltr
     1 => Rtl
@@ -731,7 +737,7 @@ pub fn Direction::from_raw(raw : Int) -> Direction {
 }
 
 ///|
-pub impl Eq for Direction with equal(self, other) {
+pub impl Eq for Direction with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -739,7 +745,7 @@ pub impl Eq for Direction with equal(self, other) {
 pub extend Direction with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Direction with hash_combine(self, hasher) {
+pub impl Hash for Direction with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -747,7 +753,7 @@ pub impl Hash for Direction with hash_combine(self, hasher) {
 pub extend Direction with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Direction with output(self, logger) {
+pub impl Show for Direction with fn output(self, logger) {
   let name = match self {
     Ltr => "Direction::Ltr"
     Rtl => "Direction::Rtl"
@@ -765,7 +771,7 @@ pub impl Show for Direction with output(self, logger) {
 pub extend Direction with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Direction with to_repr(self) {
+pub impl @debug.Debug for Direction with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -782,12 +788,12 @@ pub(all) enum EllipsizeMode {
   Start
   Middle
   End
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoEllipsizeMode` value.
-pub fn EllipsizeMode::to_raw(self : EllipsizeMode) -> Int {
+pub fn EllipsizeMode::to_raw(self : EllipsizeMode) -> Int32 {
   match self {
     None => 0
     Start => 1
@@ -799,7 +805,7 @@ pub fn EllipsizeMode::to_raw(self : EllipsizeMode) -> Int {
 
 ///|
 /// Map a C `PangoEllipsizeMode` value; unknown values become `Unknown(raw)`.
-pub fn EllipsizeMode::from_raw(raw : Int) -> EllipsizeMode {
+pub fn EllipsizeMode::from_raw(raw : Int32) -> EllipsizeMode {
   match raw {
     0 => None
     1 => Start
@@ -810,7 +816,7 @@ pub fn EllipsizeMode::from_raw(raw : Int) -> EllipsizeMode {
 }
 
 ///|
-pub impl Eq for EllipsizeMode with equal(self, other) {
+pub impl Eq for EllipsizeMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -818,7 +824,7 @@ pub impl Eq for EllipsizeMode with equal(self, other) {
 pub extend EllipsizeMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for EllipsizeMode with hash_combine(self, hasher) {
+pub impl Hash for EllipsizeMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -826,7 +832,7 @@ pub impl Hash for EllipsizeMode with hash_combine(self, hasher) {
 pub extend EllipsizeMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for EllipsizeMode with output(self, logger) {
+pub impl Show for EllipsizeMode with fn output(self, logger) {
   let name = match self {
     None => "EllipsizeMode::None"
     Start => "EllipsizeMode::Start"
@@ -841,7 +847,7 @@ pub impl Show for EllipsizeMode with output(self, logger) {
 pub extend EllipsizeMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for EllipsizeMode with to_repr(self) {
+pub impl @debug.Debug for EllipsizeMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -854,19 +860,19 @@ pub extend EllipsizeMode with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/Pango/flags.FontMask.html>
 pub(all) struct FontMask {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `PangoFontMask` bits.
-pub fn FontMask::from_raw(raw : UInt) -> FontMask {
+pub fn FontMask::from_raw(raw : UInt32) -> FontMask {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn FontMask::empty() -> FontMask {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -890,28 +896,28 @@ pub fn FontMask::is_empty(self : FontMask) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn FontMask::without(self : FontMask, flag : FontMask) -> FontMask {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for FontMask with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for FontMask with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend FontMask with BitOr::{lor}
 
 ///|
-pub impl BitAnd for FontMask with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for FontMask with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend FontMask with BitAnd::{land}
 
 ///|
-pub impl BitXOr for FontMask with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for FontMask with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -920,95 +926,95 @@ pub extend FontMask with BitXOr::{lxor}
 ///|
 /// the font family is specified.
 pub fn FontMask::family() -> FontMask {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the font family is specified.
-pub const FONTMASK_FAMILY : UInt = 1U
+pub const FONTMASK_FAMILY : UInt32 = 1U
 
 ///|
 /// the font style is specified.
 pub fn FontMask::style() -> FontMask {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// the font style is specified.
-pub const FONTMASK_STYLE : UInt = 2U
+pub const FONTMASK_STYLE : UInt32 = 2U
 
 ///|
 /// the font variant is specified.
 pub fn FontMask::variant() -> FontMask {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// the font variant is specified.
-pub const FONTMASK_VARIANT : UInt = 4U
+pub const FONTMASK_VARIANT : UInt32 = 4U
 
 ///|
 /// the font weight is specified.
 pub fn FontMask::weight() -> FontMask {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// the font weight is specified.
-pub const FONTMASK_WEIGHT : UInt = 8U
+pub const FONTMASK_WEIGHT : UInt32 = 8U
 
 ///|
 /// Font width is specified.
 pub fn FontMask::width() -> FontMask {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Font width is specified.
-pub const FONTMASK_WIDTH : UInt = 16U
+pub const FONTMASK_WIDTH : UInt32 = 16U
 
 ///|
 /// the font stretch/width is specified.
 pub fn FontMask::stretch() -> FontMask {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// the font stretch/width is specified.
-pub const FONTMASK_STRETCH : UInt = 16U
+pub const FONTMASK_STRETCH : UInt32 = 16U
 
 ///|
 /// the font size is specified.
 pub fn FontMask::size() -> FontMask {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// the font size is specified.
-pub const FONTMASK_SIZE : UInt = 32U
+pub const FONTMASK_SIZE : UInt32 = 32U
 
 ///|
 /// The font gravity is specified.
 pub fn FontMask::gravity() -> FontMask {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// The font gravity is specified.
-pub const FONTMASK_GRAVITY : UInt = 64U
+pub const FONTMASK_GRAVITY : UInt32 = 64U
 
 ///|
 /// OpenType font variations are specified.
 pub fn FontMask::variations() -> FontMask {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// OpenType font variations are specified.
-pub const FONTMASK_VARIATIONS : UInt = 128U
+pub const FONTMASK_VARIATIONS : UInt32 = 128U
 
 ///|
-pub impl Eq for FontMask with equal(self, other) {
+pub impl Eq for FontMask with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1016,7 +1022,7 @@ pub impl Eq for FontMask with equal(self, other) {
 pub extend FontMask with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontMask with hash_combine(self, hasher) {
+pub impl Hash for FontMask with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1024,7 +1030,7 @@ pub impl Hash for FontMask with hash_combine(self, hasher) {
 pub extend FontMask with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontMask with output(self, logger) {
+pub impl Show for FontMask with fn output(self, logger) {
   logger.write_string("FontMask(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1032,7 +1038,7 @@ pub impl Show for FontMask with output(self, logger) {
 pub extend FontMask with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontMask with to_repr(self) {
+pub impl @debug.Debug for FontMask with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1049,12 +1055,12 @@ pub(all) enum FontScale {
   Superscript
   Subscript
   SmallCaps
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoFontScale` value.
-pub fn FontScale::to_raw(self : FontScale) -> Int {
+pub fn FontScale::to_raw(self : FontScale) -> Int32 {
   match self {
     None => 0
     Superscript => 1
@@ -1066,7 +1072,7 @@ pub fn FontScale::to_raw(self : FontScale) -> Int {
 
 ///|
 /// Map a C `PangoFontScale` value; unknown values become `Unknown(raw)`.
-pub fn FontScale::from_raw(raw : Int) -> FontScale {
+pub fn FontScale::from_raw(raw : Int32) -> FontScale {
   match raw {
     0 => None
     1 => Superscript
@@ -1077,7 +1083,7 @@ pub fn FontScale::from_raw(raw : Int) -> FontScale {
 }
 
 ///|
-pub impl Eq for FontScale with equal(self, other) {
+pub impl Eq for FontScale with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1085,7 +1091,7 @@ pub impl Eq for FontScale with equal(self, other) {
 pub extend FontScale with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontScale with hash_combine(self, hasher) {
+pub impl Hash for FontScale with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1093,7 +1099,7 @@ pub impl Hash for FontScale with hash_combine(self, hasher) {
 pub extend FontScale with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontScale with output(self, logger) {
+pub impl Show for FontScale with fn output(self, logger) {
   let name = match self {
     None => "FontScale::None"
     Superscript => "FontScale::Superscript"
@@ -1108,7 +1114,7 @@ pub impl Show for FontScale with output(self, logger) {
 pub extend FontScale with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontScale with to_repr(self) {
+pub impl @debug.Debug for FontScale with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1126,12 +1132,12 @@ pub(all) enum Gravity {
   North
   West
   Auto
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoGravity` value.
-pub fn Gravity::to_raw(self : Gravity) -> Int {
+pub fn Gravity::to_raw(self : Gravity) -> Int32 {
   match self {
     South => 0
     East => 1
@@ -1144,7 +1150,7 @@ pub fn Gravity::to_raw(self : Gravity) -> Int {
 
 ///|
 /// Map a C `PangoGravity` value; unknown values become `Unknown(raw)`.
-pub fn Gravity::from_raw(raw : Int) -> Gravity {
+pub fn Gravity::from_raw(raw : Int32) -> Gravity {
   match raw {
     0 => South
     1 => East
@@ -1156,7 +1162,7 @@ pub fn Gravity::from_raw(raw : Int) -> Gravity {
 }
 
 ///|
-pub impl Eq for Gravity with equal(self, other) {
+pub impl Eq for Gravity with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1164,7 +1170,7 @@ pub impl Eq for Gravity with equal(self, other) {
 pub extend Gravity with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Gravity with hash_combine(self, hasher) {
+pub impl Hash for Gravity with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1172,7 +1178,7 @@ pub impl Hash for Gravity with hash_combine(self, hasher) {
 pub extend Gravity with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Gravity with output(self, logger) {
+pub impl Show for Gravity with fn output(self, logger) {
   let name = match self {
     South => "Gravity::South"
     East => "Gravity::East"
@@ -1188,7 +1194,7 @@ pub impl Show for Gravity with output(self, logger) {
 pub extend Gravity with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Gravity with to_repr(self) {
+pub impl @debug.Debug for Gravity with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1197,7 +1203,9 @@ pub extend Gravity with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_gravity_get_for_matrix_function_Gravity(p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_gravity_get_for_matrix"
+extern "C" fn c_pango_gravity_get_for_matrix_function_Gravity(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_gravity_get_for_matrix"
 
 ///|
 /// Finds the gravity that best matches the rotation component
@@ -1212,32 +1220,61 @@ pub fn Gravity::get_for_matrix(matrix : Matrix?) -> Gravity {
 }
 
 ///|
-extern "C" fn c_pango_gravity_get_for_script_function_Gravity(p_0 : Int, p_1 : Int, p_2 : Int) -> Int = "mbt_pango_gravity_get_for_script"
+extern "C" fn c_pango_gravity_get_for_script_function_Gravity(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> Int32 = "mbt_pango_gravity_get_for_script"
 
 ///|
 /// Returns the gravity to use in laying out a `PangoItem`.
 ///
 /// Docs: <https://docs.gtk.org/Pango/type_func.Gravity.get_for_script.html>
-pub fn Gravity::get_for_script(script : Script, base_gravity : Gravity, hint : GravityHint) -> Gravity {
-  let raw = c_pango_gravity_get_for_script_function_Gravity(script.to_raw(), base_gravity.to_raw(), hint.to_raw())
+pub fn Gravity::get_for_script(
+  script : Script,
+  base_gravity : Gravity,
+  hint : GravityHint,
+) -> Gravity {
+  let raw = c_pango_gravity_get_for_script_function_Gravity(
+    script.to_raw(),
+    base_gravity.to_raw(),
+    hint.to_raw(),
+  )
   Gravity::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_pango_gravity_get_for_script_and_width_function_Gravity(p_0 : Int, p_1 : Bool, p_2 : Int, p_3 : Int) -> Int = "mbt_pango_gravity_get_for_script_and_width"
+extern "C" fn c_pango_gravity_get_for_script_and_width_function_Gravity(
+  p_0 : Int32,
+  p_1 : Bool,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> Int32 = "mbt_pango_gravity_get_for_script_and_width"
 
 ///|
 /// Returns the gravity to use in laying out a single character
 /// or `PangoItem`.
 ///
 /// Docs: <https://docs.gtk.org/Pango/type_func.Gravity.get_for_script_and_width.html>
-pub fn Gravity::get_for_script_and_width(script : Script, wide : Bool, base_gravity : Gravity, hint : GravityHint) -> Gravity {
-  let raw = c_pango_gravity_get_for_script_and_width_function_Gravity(script.to_raw(), wide, base_gravity.to_raw(), hint.to_raw())
+pub fn Gravity::get_for_script_and_width(
+  script : Script,
+  wide : Bool,
+  base_gravity : Gravity,
+  hint : GravityHint,
+) -> Gravity {
+  let raw = c_pango_gravity_get_for_script_and_width_function_Gravity(
+    script.to_raw(),
+    wide,
+    base_gravity.to_raw(),
+    hint.to_raw(),
+  )
   Gravity::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_pango_gravity_to_rotation_function_Gravity(p_0 : Int) -> Double = "mbt_pango_gravity_to_rotation"
+extern "C" fn c_pango_gravity_to_rotation_function_Gravity(
+  p_0 : Int32,
+) -> Double = "mbt_pango_gravity_to_rotation"
 
 ///|
 /// Converts a `PangoGravity` value to its natural rotation in radians.
@@ -1257,12 +1294,12 @@ pub(all) enum GravityHint {
   Natural
   Strong
   Line
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoGravityHint` value.
-pub fn GravityHint::to_raw(self : GravityHint) -> Int {
+pub fn GravityHint::to_raw(self : GravityHint) -> Int32 {
   match self {
     Natural => 0
     Strong => 1
@@ -1273,7 +1310,7 @@ pub fn GravityHint::to_raw(self : GravityHint) -> Int {
 
 ///|
 /// Map a C `PangoGravityHint` value; unknown values become `Unknown(raw)`.
-pub fn GravityHint::from_raw(raw : Int) -> GravityHint {
+pub fn GravityHint::from_raw(raw : Int32) -> GravityHint {
   match raw {
     0 => Natural
     1 => Strong
@@ -1283,7 +1320,7 @@ pub fn GravityHint::from_raw(raw : Int) -> GravityHint {
 }
 
 ///|
-pub impl Eq for GravityHint with equal(self, other) {
+pub impl Eq for GravityHint with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1291,7 +1328,7 @@ pub impl Eq for GravityHint with equal(self, other) {
 pub extend GravityHint with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GravityHint with hash_combine(self, hasher) {
+pub impl Hash for GravityHint with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1299,7 +1336,7 @@ pub impl Hash for GravityHint with hash_combine(self, hasher) {
 pub extend GravityHint with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GravityHint with output(self, logger) {
+pub impl Show for GravityHint with fn output(self, logger) {
   let name = match self {
     Natural => "GravityHint::Natural"
     Strong => "GravityHint::Strong"
@@ -1313,7 +1350,7 @@ pub impl Show for GravityHint with output(self, logger) {
 pub extend GravityHint with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GravityHint with to_repr(self) {
+pub impl @debug.Debug for GravityHint with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1328,12 +1365,12 @@ pub(all) enum LayoutDeserializeError {
   Invalid
   InvalidValue
   MissingValue
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoLayoutDeserializeError` value.
-pub fn LayoutDeserializeError::to_raw(self : LayoutDeserializeError) -> Int {
+pub fn LayoutDeserializeError::to_raw(self : LayoutDeserializeError) -> Int32 {
   match self {
     Invalid => 0
     InvalidValue => 1
@@ -1344,7 +1381,7 @@ pub fn LayoutDeserializeError::to_raw(self : LayoutDeserializeError) -> Int {
 
 ///|
 /// Map a C `PangoLayoutDeserializeError` value; unknown values become `Unknown(raw)`.
-pub fn LayoutDeserializeError::from_raw(raw : Int) -> LayoutDeserializeError {
+pub fn LayoutDeserializeError::from_raw(raw : Int32) -> LayoutDeserializeError {
   match raw {
     0 => Invalid
     1 => InvalidValue
@@ -1354,7 +1391,7 @@ pub fn LayoutDeserializeError::from_raw(raw : Int) -> LayoutDeserializeError {
 }
 
 ///|
-pub impl Eq for LayoutDeserializeError with equal(self, other) {
+pub impl Eq for LayoutDeserializeError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1362,7 +1399,7 @@ pub impl Eq for LayoutDeserializeError with equal(self, other) {
 pub extend LayoutDeserializeError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LayoutDeserializeError with hash_combine(self, hasher) {
+pub impl Hash for LayoutDeserializeError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1370,7 +1407,7 @@ pub impl Hash for LayoutDeserializeError with hash_combine(self, hasher) {
 pub extend LayoutDeserializeError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LayoutDeserializeError with output(self, logger) {
+pub impl Show for LayoutDeserializeError with fn output(self, logger) {
   let name = match self {
     Invalid => "LayoutDeserializeError::Invalid"
     InvalidValue => "LayoutDeserializeError::InvalidValue"
@@ -1384,7 +1421,7 @@ pub impl Show for LayoutDeserializeError with output(self, logger) {
 pub extend LayoutDeserializeError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LayoutDeserializeError with to_repr(self) {
+pub impl @debug.Debug for LayoutDeserializeError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1392,11 +1429,11 @@ pub impl @debug.Debug for LayoutDeserializeError with to_repr(self) {
 pub extend LayoutDeserializeError with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_pango_layout_deserialize_error_quark_function_LayoutDeserializeError() -> UInt = "mbt_pango_layout_deserialize_error_quark"
+extern "C" fn c_pango_layout_deserialize_error_quark_function_LayoutDeserializeError() -> UInt32 = "mbt_pango_layout_deserialize_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/Pango/type_func.LayoutDeserializeError.quark.html>
-pub fn LayoutDeserializeError::quark() -> UInt {
+pub fn LayoutDeserializeError::quark() -> UInt32 {
   let raw = c_pango_layout_deserialize_error_quark_function_LayoutDeserializeError()
   raw
 }
@@ -1406,30 +1443,36 @@ pub fn LayoutDeserializeError::quark() -> UInt {
 ///
 /// Docs: <https://docs.gtk.org/Pango/flags.LayoutDeserializeFlags.html>
 pub(all) struct LayoutDeserializeFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `PangoLayoutDeserializeFlags` bits.
-pub fn LayoutDeserializeFlags::from_raw(raw : UInt) -> LayoutDeserializeFlags {
+pub fn LayoutDeserializeFlags::from_raw(raw : UInt32) -> LayoutDeserializeFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn LayoutDeserializeFlags::empty() -> LayoutDeserializeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn LayoutDeserializeFlags::contains(self : LayoutDeserializeFlags, flag : LayoutDeserializeFlags) -> Bool {
+pub fn LayoutDeserializeFlags::contains(
+  self : LayoutDeserializeFlags,
+  flag : LayoutDeserializeFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn LayoutDeserializeFlags::intersects(self : LayoutDeserializeFlags, flag : LayoutDeserializeFlags) -> Bool {
+pub fn LayoutDeserializeFlags::intersects(
+  self : LayoutDeserializeFlags,
+  flag : LayoutDeserializeFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1441,29 +1484,32 @@ pub fn LayoutDeserializeFlags::is_empty(self : LayoutDeserializeFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn LayoutDeserializeFlags::without(self : LayoutDeserializeFlags, flag : LayoutDeserializeFlags) -> LayoutDeserializeFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn LayoutDeserializeFlags::without(
+  self : LayoutDeserializeFlags,
+  flag : LayoutDeserializeFlags,
+) -> LayoutDeserializeFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for LayoutDeserializeFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for LayoutDeserializeFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend LayoutDeserializeFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for LayoutDeserializeFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for LayoutDeserializeFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend LayoutDeserializeFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for LayoutDeserializeFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for LayoutDeserializeFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1472,27 +1518,27 @@ pub extend LayoutDeserializeFlags with BitXOr::{lxor}
 ///|
 /// Default behavior
 pub fn LayoutDeserializeFlags::default() -> LayoutDeserializeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Default behavior
-pub const LAYOUTDESERIALIZEFLAGS_DEFAULT : UInt = 0U
+pub const LAYOUTDESERIALIZEFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// Apply context information
 /// from the serialization to the `PangoContext`
 pub fn LayoutDeserializeFlags::context() -> LayoutDeserializeFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Apply context information
 /// from the serialization to the `PangoContext`
-pub const LAYOUTDESERIALIZEFLAGS_CONTEXT : UInt = 1U
+pub const LAYOUTDESERIALIZEFLAGS_CONTEXT : UInt32 = 1U
 
 ///|
-pub impl Eq for LayoutDeserializeFlags with equal(self, other) {
+pub impl Eq for LayoutDeserializeFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1500,7 +1546,7 @@ pub impl Eq for LayoutDeserializeFlags with equal(self, other) {
 pub extend LayoutDeserializeFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LayoutDeserializeFlags with hash_combine(self, hasher) {
+pub impl Hash for LayoutDeserializeFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1508,15 +1554,17 @@ pub impl Hash for LayoutDeserializeFlags with hash_combine(self, hasher) {
 pub extend LayoutDeserializeFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LayoutDeserializeFlags with output(self, logger) {
-  logger.write_string("LayoutDeserializeFlags(0x\{self.raw.to_string(radix=16)})")
+pub impl Show for LayoutDeserializeFlags with fn output(self, logger) {
+  logger.write_string(
+    "LayoutDeserializeFlags(0x\{self.raw.to_string(radix=16)})",
+  )
 }
 
 ///|
 pub extend LayoutDeserializeFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LayoutDeserializeFlags with to_repr(self) {
+pub impl @debug.Debug for LayoutDeserializeFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1528,30 +1576,36 @@ pub extend LayoutDeserializeFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/Pango/flags.LayoutSerializeFlags.html>
 pub(all) struct LayoutSerializeFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `PangoLayoutSerializeFlags` bits.
-pub fn LayoutSerializeFlags::from_raw(raw : UInt) -> LayoutSerializeFlags {
+pub fn LayoutSerializeFlags::from_raw(raw : UInt32) -> LayoutSerializeFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn LayoutSerializeFlags::empty() -> LayoutSerializeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn LayoutSerializeFlags::contains(self : LayoutSerializeFlags, flag : LayoutSerializeFlags) -> Bool {
+pub fn LayoutSerializeFlags::contains(
+  self : LayoutSerializeFlags,
+  flag : LayoutSerializeFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn LayoutSerializeFlags::intersects(self : LayoutSerializeFlags, flag : LayoutSerializeFlags) -> Bool {
+pub fn LayoutSerializeFlags::intersects(
+  self : LayoutSerializeFlags,
+  flag : LayoutSerializeFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1563,29 +1617,32 @@ pub fn LayoutSerializeFlags::is_empty(self : LayoutSerializeFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn LayoutSerializeFlags::without(self : LayoutSerializeFlags, flag : LayoutSerializeFlags) -> LayoutSerializeFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn LayoutSerializeFlags::without(
+  self : LayoutSerializeFlags,
+  flag : LayoutSerializeFlags,
+) -> LayoutSerializeFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for LayoutSerializeFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for LayoutSerializeFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend LayoutSerializeFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for LayoutSerializeFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for LayoutSerializeFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend LayoutSerializeFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for LayoutSerializeFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for LayoutSerializeFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1594,29 +1651,29 @@ pub extend LayoutSerializeFlags with BitXOr::{lxor}
 ///|
 /// Default behavior
 pub fn LayoutSerializeFlags::default() -> LayoutSerializeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Default behavior
-pub const LAYOUTSERIALIZEFLAGS_DEFAULT : UInt = 0U
+pub const LAYOUTSERIALIZEFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// Include context information
 pub fn LayoutSerializeFlags::context() -> LayoutSerializeFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Include context information
-pub const LAYOUTSERIALIZEFLAGS_CONTEXT : UInt = 1U
+pub const LAYOUTSERIALIZEFLAGS_CONTEXT : UInt32 = 1U
 
 ///|
 /// Include information about the formatted output
-pub const LAYOUTSERIALIZEFLAGS_OUTPUT : UInt = 2U
+pub const LAYOUTSERIALIZEFLAGS_OUTPUT : UInt32 = 2U
 
 ///|
-pub impl Eq for LayoutSerializeFlags with equal(self, other) {
+pub impl Eq for LayoutSerializeFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1624,7 +1681,7 @@ pub impl Eq for LayoutSerializeFlags with equal(self, other) {
 pub extend LayoutSerializeFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LayoutSerializeFlags with hash_combine(self, hasher) {
+pub impl Hash for LayoutSerializeFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1632,7 +1689,7 @@ pub impl Hash for LayoutSerializeFlags with hash_combine(self, hasher) {
 pub extend LayoutSerializeFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LayoutSerializeFlags with output(self, logger) {
+pub impl Show for LayoutSerializeFlags with fn output(self, logger) {
   logger.write_string("LayoutSerializeFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1640,7 +1697,7 @@ pub impl Show for LayoutSerializeFlags with output(self, logger) {
 pub extend LayoutSerializeFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LayoutSerializeFlags with to_repr(self) {
+pub impl @debug.Debug for LayoutSerializeFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1655,12 +1712,12 @@ pub extend LayoutSerializeFlags with @debug.Debug::{to_repr}
 pub(all) enum Overline {
   None
   Single
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoOverline` value.
-pub fn Overline::to_raw(self : Overline) -> Int {
+pub fn Overline::to_raw(self : Overline) -> Int32 {
   match self {
     None => 0
     Single => 1
@@ -1670,7 +1727,7 @@ pub fn Overline::to_raw(self : Overline) -> Int {
 
 ///|
 /// Map a C `PangoOverline` value; unknown values become `Unknown(raw)`.
-pub fn Overline::from_raw(raw : Int) -> Overline {
+pub fn Overline::from_raw(raw : Int32) -> Overline {
   match raw {
     0 => None
     1 => Single
@@ -1679,7 +1736,7 @@ pub fn Overline::from_raw(raw : Int) -> Overline {
 }
 
 ///|
-pub impl Eq for Overline with equal(self, other) {
+pub impl Eq for Overline with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1687,7 +1744,7 @@ pub impl Eq for Overline with equal(self, other) {
 pub extend Overline with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Overline with hash_combine(self, hasher) {
+pub impl Hash for Overline with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1695,7 +1752,7 @@ pub impl Hash for Overline with hash_combine(self, hasher) {
 pub extend Overline with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Overline with output(self, logger) {
+pub impl Show for Overline with fn output(self, logger) {
   let name = match self {
     None => "Overline::None"
     Single => "Overline::Single"
@@ -1708,7 +1765,7 @@ pub impl Show for Overline with output(self, logger) {
 pub extend Overline with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Overline with to_repr(self) {
+pub impl @debug.Debug for Overline with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1726,12 +1783,12 @@ pub(all) enum RenderPart {
   Underline
   Strikethrough
   Overline
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoRenderPart` value.
-pub fn RenderPart::to_raw(self : RenderPart) -> Int {
+pub fn RenderPart::to_raw(self : RenderPart) -> Int32 {
   match self {
     Foreground => 0
     Background => 1
@@ -1744,7 +1801,7 @@ pub fn RenderPart::to_raw(self : RenderPart) -> Int {
 
 ///|
 /// Map a C `PangoRenderPart` value; unknown values become `Unknown(raw)`.
-pub fn RenderPart::from_raw(raw : Int) -> RenderPart {
+pub fn RenderPart::from_raw(raw : Int32) -> RenderPart {
   match raw {
     0 => Foreground
     1 => Background
@@ -1756,7 +1813,7 @@ pub fn RenderPart::from_raw(raw : Int) -> RenderPart {
 }
 
 ///|
-pub impl Eq for RenderPart with equal(self, other) {
+pub impl Eq for RenderPart with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1764,7 +1821,7 @@ pub impl Eq for RenderPart with equal(self, other) {
 pub extend RenderPart with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RenderPart with hash_combine(self, hasher) {
+pub impl Hash for RenderPart with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1772,7 +1829,7 @@ pub impl Hash for RenderPart with hash_combine(self, hasher) {
 pub extend RenderPart with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RenderPart with output(self, logger) {
+pub impl Show for RenderPart with fn output(self, logger) {
   let name = match self {
     Foreground => "RenderPart::Foreground"
     Background => "RenderPart::Background"
@@ -1788,7 +1845,7 @@ pub impl Show for RenderPart with output(self, logger) {
 pub extend RenderPart with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RenderPart with to_repr(self) {
+pub impl @debug.Debug for RenderPart with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1919,12 +1976,12 @@ pub(all) enum Script {
   Multani
   OldHungarian
   Signwriting
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoScript` value.
-pub fn Script::to_raw(self : Script) -> Int {
+pub fn Script::to_raw(self : Script) -> Int32 {
   match self {
     InvalidCode => -1
     Common => 0
@@ -2050,7 +2107,7 @@ pub fn Script::to_raw(self : Script) -> Int {
 
 ///|
 /// Map a C `PangoScript` value; unknown values become `Unknown(raw)`.
-pub fn Script::from_raw(raw : Int) -> Script {
+pub fn Script::from_raw(raw : Int32) -> Script {
   match raw {
     -1 => InvalidCode
     0 => Common
@@ -2175,7 +2232,7 @@ pub fn Script::from_raw(raw : Int) -> Script {
 }
 
 ///|
-pub impl Eq for Script with equal(self, other) {
+pub impl Eq for Script with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2183,7 +2240,7 @@ pub impl Eq for Script with equal(self, other) {
 pub extend Script with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Script with hash_combine(self, hasher) {
+pub impl Hash for Script with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2191,7 +2248,7 @@ pub impl Hash for Script with hash_combine(self, hasher) {
 pub extend Script with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Script with output(self, logger) {
+pub impl Show for Script with fn output(self, logger) {
   let name = match self {
     InvalidCode => "Script::InvalidCode"
     Common => "Script::Common"
@@ -2320,7 +2377,7 @@ pub impl Show for Script with output(self, logger) {
 pub extend Script with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Script with to_repr(self) {
+pub impl @debug.Debug for Script with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2328,19 +2385,21 @@ pub impl @debug.Debug for Script with to_repr(self) {
 pub extend Script with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_pango_script_for_unichar_function_Script(p_0 : UInt) -> Int = "mbt_pango_script_for_unichar"
+extern "C" fn c_pango_script_for_unichar_function_Script(p_0 : UInt32) -> Int32 = "mbt_pango_script_for_unichar"
 
 ///|
 /// Looks up the script for a particular character.
 ///
 /// Docs: <https://docs.gtk.org/Pango/type_func.Script.for_unichar.html>
-pub fn Script::for_unichar(ch : UInt) -> Script {
+pub fn Script::for_unichar(ch : UInt32) -> Script {
   let raw = c_pango_script_for_unichar_function_Script(ch)
   Script::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_pango_script_get_sample_language_function_Script(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_script_get_sample_language"
+extern "C" fn c_pango_script_get_sample_language_function_Script(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_script_get_sample_language"
 
 ///|
 /// Finds a language tag that is reasonably representative of @script.
@@ -2356,19 +2415,19 @@ pub fn Script::get_sample_language(script : Script) -> Language? {
 ///
 /// Docs: <https://docs.gtk.org/Pango/flags.ShapeFlags.html>
 pub(all) struct ShapeFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `PangoShapeFlags` bits.
-pub fn ShapeFlags::from_raw(raw : UInt) -> ShapeFlags {
+pub fn ShapeFlags::from_raw(raw : UInt32) -> ShapeFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ShapeFlags::empty() -> ShapeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -2392,28 +2451,28 @@ pub fn ShapeFlags::is_empty(self : ShapeFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn ShapeFlags::without(self : ShapeFlags, flag : ShapeFlags) -> ShapeFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ShapeFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ShapeFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ShapeFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ShapeFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ShapeFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ShapeFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ShapeFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ShapeFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2422,51 +2481,51 @@ pub extend ShapeFlags with BitXOr::{lxor}
 ///|
 /// Default value
 pub fn ShapeFlags::none() -> ShapeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Default value
-pub const SHAPEFLAGS_NONE : UInt = 0U
+pub const SHAPEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Round glyph positions and widths to whole device units
 /// This option should be set if the target renderer can't do subpixel positioning of glyphs
 pub fn ShapeFlags::round_positions() -> ShapeFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Round glyph positions and widths to whole device units
 /// This option should be set if the target renderer can't do subpixel positioning of glyphs
-pub const SHAPEFLAGS_ROUND_POSITIONS : UInt = 1U
+pub const SHAPEFLAGS_ROUND_POSITIONS : UInt32 = 1U
 
 ///|
 /// The shaped text is not at the start of
 /// the paragraph. Since 1.60
 pub fn ShapeFlags::not_start_of_paragraph() -> ShapeFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// The shaped text is not at the start of
 /// the paragraph. Since 1.60
-pub const SHAPEFLAGS_NOT_START_OF_PARAGRAPH : UInt = 4U
+pub const SHAPEFLAGS_NOT_START_OF_PARAGRAPH : UInt32 = 4U
 
 ///|
 /// The shaped text is not at the end of the
 /// paragraph. Since 1.60
 pub fn ShapeFlags::not_end_of_paragraph() -> ShapeFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// The shaped text is not at the end of the
 /// paragraph. Since 1.60
-pub const SHAPEFLAGS_NOT_END_OF_PARAGRAPH : UInt = 8U
+pub const SHAPEFLAGS_NOT_END_OF_PARAGRAPH : UInt32 = 8U
 
 ///|
-pub impl Eq for ShapeFlags with equal(self, other) {
+pub impl Eq for ShapeFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2474,7 +2533,7 @@ pub impl Eq for ShapeFlags with equal(self, other) {
 pub extend ShapeFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ShapeFlags with hash_combine(self, hasher) {
+pub impl Hash for ShapeFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2482,7 +2541,7 @@ pub impl Hash for ShapeFlags with hash_combine(self, hasher) {
 pub extend ShapeFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ShapeFlags with output(self, logger) {
+pub impl Show for ShapeFlags with fn output(self, logger) {
   logger.write_string("ShapeFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2490,7 +2549,7 @@ pub impl Show for ShapeFlags with output(self, logger) {
 pub extend ShapeFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ShapeFlags with to_repr(self) {
+pub impl @debug.Debug for ShapeFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2503,19 +2562,19 @@ pub extend ShapeFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/Pango/flags.ShowFlags.html>
 pub(all) struct ShowFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `PangoShowFlags` bits.
-pub fn ShowFlags::from_raw(raw : UInt) -> ShowFlags {
+pub fn ShowFlags::from_raw(raw : UInt32) -> ShowFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ShowFlags::empty() -> ShowFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -2539,28 +2598,28 @@ pub fn ShowFlags::is_empty(self : ShowFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn ShowFlags::without(self : ShowFlags, flag : ShowFlags) -> ShowFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ShowFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ShowFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ShowFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ShowFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ShowFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ShowFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ShowFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ShowFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2569,47 +2628,47 @@ pub extend ShowFlags with BitXOr::{lxor}
 ///|
 /// No special treatment for invisible characters
 pub fn ShowFlags::none() -> ShowFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No special treatment for invisible characters
-pub const SHOWFLAGS_NONE : UInt = 0U
+pub const SHOWFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Render spaces, tabs and newlines visibly
 pub fn ShowFlags::spaces() -> ShowFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Render spaces, tabs and newlines visibly
-pub const SHOWFLAGS_SPACES : UInt = 1U
+pub const SHOWFLAGS_SPACES : UInt32 = 1U
 
 ///|
 /// Render line breaks visibly
 pub fn ShowFlags::line_breaks() -> ShowFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Render line breaks visibly
-pub const SHOWFLAGS_LINE_BREAKS : UInt = 2U
+pub const SHOWFLAGS_LINE_BREAKS : UInt32 = 2U
 
 ///|
 /// Render default-ignorable Unicode
 /// characters visibly
 pub fn ShowFlags::ignorables() -> ShowFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Render default-ignorable Unicode
 /// characters visibly
-pub const SHOWFLAGS_IGNORABLES : UInt = 4U
+pub const SHOWFLAGS_IGNORABLES : UInt32 = 4U
 
 ///|
-pub impl Eq for ShowFlags with equal(self, other) {
+pub impl Eq for ShowFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2617,7 +2676,7 @@ pub impl Eq for ShowFlags with equal(self, other) {
 pub extend ShowFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ShowFlags with hash_combine(self, hasher) {
+pub impl Hash for ShowFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2625,7 +2684,7 @@ pub impl Hash for ShowFlags with hash_combine(self, hasher) {
 pub extend ShowFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ShowFlags with output(self, logger) {
+pub impl Show for ShowFlags with fn output(self, logger) {
   logger.write_string("ShowFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2633,7 +2692,7 @@ pub impl Show for ShowFlags with output(self, logger) {
 pub extend ShowFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ShowFlags with to_repr(self) {
+pub impl @debug.Debug for ShowFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2655,12 +2714,12 @@ pub(all) enum Stretch {
   Expanded
   ExtraExpanded
   UltraExpanded
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoStretch` value.
-pub fn Stretch::to_raw(self : Stretch) -> Int {
+pub fn Stretch::to_raw(self : Stretch) -> Int32 {
   match self {
     UltraCondensed => 0
     ExtraCondensed => 1
@@ -2677,7 +2736,7 @@ pub fn Stretch::to_raw(self : Stretch) -> Int {
 
 ///|
 /// Map a C `PangoStretch` value; unknown values become `Unknown(raw)`.
-pub fn Stretch::from_raw(raw : Int) -> Stretch {
+pub fn Stretch::from_raw(raw : Int32) -> Stretch {
   match raw {
     0 => UltraCondensed
     1 => ExtraCondensed
@@ -2693,7 +2752,7 @@ pub fn Stretch::from_raw(raw : Int) -> Stretch {
 }
 
 ///|
-pub impl Eq for Stretch with equal(self, other) {
+pub impl Eq for Stretch with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2701,7 +2760,7 @@ pub impl Eq for Stretch with equal(self, other) {
 pub extend Stretch with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Stretch with hash_combine(self, hasher) {
+pub impl Hash for Stretch with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2709,7 +2768,7 @@ pub impl Hash for Stretch with hash_combine(self, hasher) {
 pub extend Stretch with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Stretch with output(self, logger) {
+pub impl Show for Stretch with fn output(self, logger) {
   let name = match self {
     UltraCondensed => "Stretch::UltraCondensed"
     ExtraCondensed => "Stretch::ExtraCondensed"
@@ -2729,7 +2788,7 @@ pub impl Show for Stretch with output(self, logger) {
 pub extend Stretch with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Stretch with to_repr(self) {
+pub impl @debug.Debug for Stretch with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2744,12 +2803,12 @@ pub(all) enum Style {
   Normal
   Oblique
   Italic
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoStyle` value.
-pub fn Style::to_raw(self : Style) -> Int {
+pub fn Style::to_raw(self : Style) -> Int32 {
   match self {
     Normal => 0
     Oblique => 1
@@ -2760,7 +2819,7 @@ pub fn Style::to_raw(self : Style) -> Int {
 
 ///|
 /// Map a C `PangoStyle` value; unknown values become `Unknown(raw)`.
-pub fn Style::from_raw(raw : Int) -> Style {
+pub fn Style::from_raw(raw : Int32) -> Style {
   match raw {
     0 => Normal
     1 => Oblique
@@ -2770,7 +2829,7 @@ pub fn Style::from_raw(raw : Int) -> Style {
 }
 
 ///|
-pub impl Eq for Style with equal(self, other) {
+pub impl Eq for Style with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2778,7 +2837,7 @@ pub impl Eq for Style with equal(self, other) {
 pub extend Style with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Style with hash_combine(self, hasher) {
+pub impl Hash for Style with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2786,7 +2845,7 @@ pub impl Hash for Style with hash_combine(self, hasher) {
 pub extend Style with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Style with output(self, logger) {
+pub impl Show for Style with fn output(self, logger) {
   let name = match self {
     Normal => "Style::Normal"
     Oblique => "Style::Oblique"
@@ -2800,7 +2859,7 @@ pub impl Show for Style with output(self, logger) {
 pub extend Style with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Style with to_repr(self) {
+pub impl @debug.Debug for Style with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2817,12 +2876,12 @@ pub(all) enum TabAlign {
   Right
   Center
   Decimal
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoTabAlign` value.
-pub fn TabAlign::to_raw(self : TabAlign) -> Int {
+pub fn TabAlign::to_raw(self : TabAlign) -> Int32 {
   match self {
     Left => 0
     Right => 1
@@ -2834,7 +2893,7 @@ pub fn TabAlign::to_raw(self : TabAlign) -> Int {
 
 ///|
 /// Map a C `PangoTabAlign` value; unknown values become `Unknown(raw)`.
-pub fn TabAlign::from_raw(raw : Int) -> TabAlign {
+pub fn TabAlign::from_raw(raw : Int32) -> TabAlign {
   match raw {
     0 => Left
     1 => Right
@@ -2845,7 +2904,7 @@ pub fn TabAlign::from_raw(raw : Int) -> TabAlign {
 }
 
 ///|
-pub impl Eq for TabAlign with equal(self, other) {
+pub impl Eq for TabAlign with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2853,7 +2912,7 @@ pub impl Eq for TabAlign with equal(self, other) {
 pub extend TabAlign with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TabAlign with hash_combine(self, hasher) {
+pub impl Hash for TabAlign with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2861,7 +2920,7 @@ pub impl Hash for TabAlign with hash_combine(self, hasher) {
 pub extend TabAlign with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TabAlign with output(self, logger) {
+pub impl Show for TabAlign with fn output(self, logger) {
   let name = match self {
     Left => "TabAlign::Left"
     Right => "TabAlign::Right"
@@ -2876,7 +2935,7 @@ pub impl Show for TabAlign with output(self, logger) {
 pub extend TabAlign with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TabAlign with to_repr(self) {
+pub impl @debug.Debug for TabAlign with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2892,12 +2951,12 @@ pub(all) enum TextTransform {
   Lowercase
   Uppercase
   Capitalize
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoTextTransform` value.
-pub fn TextTransform::to_raw(self : TextTransform) -> Int {
+pub fn TextTransform::to_raw(self : TextTransform) -> Int32 {
   match self {
     None => 0
     Lowercase => 1
@@ -2909,7 +2968,7 @@ pub fn TextTransform::to_raw(self : TextTransform) -> Int {
 
 ///|
 /// Map a C `PangoTextTransform` value; unknown values become `Unknown(raw)`.
-pub fn TextTransform::from_raw(raw : Int) -> TextTransform {
+pub fn TextTransform::from_raw(raw : Int32) -> TextTransform {
   match raw {
     0 => None
     1 => Lowercase
@@ -2920,7 +2979,7 @@ pub fn TextTransform::from_raw(raw : Int) -> TextTransform {
 }
 
 ///|
-pub impl Eq for TextTransform with equal(self, other) {
+pub impl Eq for TextTransform with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2928,7 +2987,7 @@ pub impl Eq for TextTransform with equal(self, other) {
 pub extend TextTransform with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TextTransform with hash_combine(self, hasher) {
+pub impl Hash for TextTransform with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2936,7 +2995,7 @@ pub impl Hash for TextTransform with hash_combine(self, hasher) {
 pub extend TextTransform with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TextTransform with output(self, logger) {
+pub impl Show for TextTransform with fn output(self, logger) {
   let name = match self {
     None => "TextTransform::None"
     Lowercase => "TextTransform::Lowercase"
@@ -2951,7 +3010,7 @@ pub impl Show for TextTransform with output(self, logger) {
 pub extend TextTransform with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TextTransform with to_repr(self) {
+pub impl @debug.Debug for TextTransform with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2972,12 +3031,12 @@ pub(all) enum Underline {
   SingleLine
   DoubleLine
   ErrorLine
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoUnderline` value.
-pub fn Underline::to_raw(self : Underline) -> Int {
+pub fn Underline::to_raw(self : Underline) -> Int32 {
   match self {
     None => 0
     Single => 1
@@ -2993,7 +3052,7 @@ pub fn Underline::to_raw(self : Underline) -> Int {
 
 ///|
 /// Map a C `PangoUnderline` value; unknown values become `Unknown(raw)`.
-pub fn Underline::from_raw(raw : Int) -> Underline {
+pub fn Underline::from_raw(raw : Int32) -> Underline {
   match raw {
     0 => None
     1 => Single
@@ -3008,7 +3067,7 @@ pub fn Underline::from_raw(raw : Int) -> Underline {
 }
 
 ///|
-pub impl Eq for Underline with equal(self, other) {
+pub impl Eq for Underline with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3016,7 +3075,7 @@ pub impl Eq for Underline with equal(self, other) {
 pub extend Underline with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Underline with hash_combine(self, hasher) {
+pub impl Hash for Underline with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3024,7 +3083,7 @@ pub impl Hash for Underline with hash_combine(self, hasher) {
 pub extend Underline with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Underline with output(self, logger) {
+pub impl Show for Underline with fn output(self, logger) {
   let name = match self {
     None => "Underline::None"
     Single => "Underline::Single"
@@ -3043,7 +3102,7 @@ pub impl Show for Underline with output(self, logger) {
 pub extend Underline with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Underline with to_repr(self) {
+pub impl @debug.Debug for Underline with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3062,12 +3121,12 @@ pub(all) enum Variant {
   AllPetiteCaps
   Unicase
   TitleCaps
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoVariant` value.
-pub fn Variant::to_raw(self : Variant) -> Int {
+pub fn Variant::to_raw(self : Variant) -> Int32 {
   match self {
     Normal => 0
     SmallCaps => 1
@@ -3082,7 +3141,7 @@ pub fn Variant::to_raw(self : Variant) -> Int {
 
 ///|
 /// Map a C `PangoVariant` value; unknown values become `Unknown(raw)`.
-pub fn Variant::from_raw(raw : Int) -> Variant {
+pub fn Variant::from_raw(raw : Int32) -> Variant {
   match raw {
     0 => Normal
     1 => SmallCaps
@@ -3096,7 +3155,7 @@ pub fn Variant::from_raw(raw : Int) -> Variant {
 }
 
 ///|
-pub impl Eq for Variant with equal(self, other) {
+pub impl Eq for Variant with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3104,7 +3163,7 @@ pub impl Eq for Variant with equal(self, other) {
 pub extend Variant with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Variant with hash_combine(self, hasher) {
+pub impl Hash for Variant with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3112,7 +3171,7 @@ pub impl Hash for Variant with hash_combine(self, hasher) {
 pub extend Variant with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Variant with output(self, logger) {
+pub impl Show for Variant with fn output(self, logger) {
   let name = match self {
     Normal => "Variant::Normal"
     SmallCaps => "Variant::SmallCaps"
@@ -3130,7 +3189,7 @@ pub impl Show for Variant with output(self, logger) {
 pub extend Variant with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Variant with to_repr(self) {
+pub impl @debug.Debug for Variant with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3154,12 +3213,12 @@ pub(all) enum Weight {
   Ultrabold
   Heavy
   Ultraheavy
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoWeight` value.
-pub fn Weight::to_raw(self : Weight) -> Int {
+pub fn Weight::to_raw(self : Weight) -> Int32 {
   match self {
     Thin => 100
     Ultralight => 200
@@ -3179,7 +3238,7 @@ pub fn Weight::to_raw(self : Weight) -> Int {
 
 ///|
 /// Map a C `PangoWeight` value; unknown values become `Unknown(raw)`.
-pub fn Weight::from_raw(raw : Int) -> Weight {
+pub fn Weight::from_raw(raw : Int32) -> Weight {
   match raw {
     100 => Thin
     200 => Ultralight
@@ -3198,7 +3257,7 @@ pub fn Weight::from_raw(raw : Int) -> Weight {
 }
 
 ///|
-pub impl Eq for Weight with equal(self, other) {
+pub impl Eq for Weight with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3206,7 +3265,7 @@ pub impl Eq for Weight with equal(self, other) {
 pub extend Weight with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Weight with hash_combine(self, hasher) {
+pub impl Hash for Weight with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3214,7 +3273,7 @@ pub impl Hash for Weight with hash_combine(self, hasher) {
 pub extend Weight with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Weight with output(self, logger) {
+pub impl Show for Weight with fn output(self, logger) {
   let name = match self {
     Thin => "Weight::Thin"
     Ultralight => "Weight::Ultralight"
@@ -3237,7 +3296,7 @@ pub impl Show for Weight with output(self, logger) {
 pub extend Weight with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Weight with to_repr(self) {
+pub impl @debug.Debug for Weight with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3253,12 +3312,12 @@ pub(all) enum WrapMode {
   Word
   GChar
   WordChar
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `PangoWrapMode` value.
-pub fn WrapMode::to_raw(self : WrapMode) -> Int {
+pub fn WrapMode::to_raw(self : WrapMode) -> Int32 {
   match self {
     Word => 0
     GChar => 1
@@ -3269,7 +3328,7 @@ pub fn WrapMode::to_raw(self : WrapMode) -> Int {
 
 ///|
 /// Map a C `PangoWrapMode` value; unknown values become `Unknown(raw)`.
-pub fn WrapMode::from_raw(raw : Int) -> WrapMode {
+pub fn WrapMode::from_raw(raw : Int32) -> WrapMode {
   match raw {
     0 => Word
     1 => GChar
@@ -3279,7 +3338,7 @@ pub fn WrapMode::from_raw(raw : Int) -> WrapMode {
 }
 
 ///|
-pub impl Eq for WrapMode with equal(self, other) {
+pub impl Eq for WrapMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3287,7 +3346,7 @@ pub impl Eq for WrapMode with equal(self, other) {
 pub extend WrapMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WrapMode with hash_combine(self, hasher) {
+pub impl Hash for WrapMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3295,7 +3354,7 @@ pub impl Hash for WrapMode with hash_combine(self, hasher) {
 pub extend WrapMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WrapMode with output(self, logger) {
+pub impl Show for WrapMode with fn output(self, logger) {
   let name = match self {
     Word => "WrapMode::Word"
     GChar => "WrapMode::GChar"
@@ -3309,7 +3368,7 @@ pub impl Show for WrapMode with output(self, logger) {
 pub extend WrapMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WrapMode with to_repr(self) {
+pub impl @debug.Debug for WrapMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3336,12 +3395,12 @@ pub fn Analysis::as_boxed(self : Analysis) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Analysis with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Analysis with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Analysis with equal(self, other) {
+pub impl Eq for Analysis with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3349,7 +3408,7 @@ pub impl Eq for Analysis with equal(self, other) {
 pub extend Analysis with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Analysis with hash_combine(self, hasher) {
+pub impl Hash for Analysis with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3357,7 +3416,7 @@ pub impl Hash for Analysis with hash_combine(self, hasher) {
 pub extend Analysis with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Analysis with output(self, logger) {
+pub impl Show for Analysis with fn output(self, logger) {
   logger.write_string("Analysis@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3365,7 +3424,7 @@ pub impl Show for Analysis with output(self, logger) {
 pub extend Analysis with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Analysis with to_repr(self) {
+pub impl @debug.Debug for Analysis with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3401,12 +3460,12 @@ pub fn AttrColor::as_boxed(self : AttrColor) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrColor with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrColor with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrColor with equal(self, other) {
+pub impl Eq for AttrColor with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3414,7 +3473,7 @@ pub impl Eq for AttrColor with equal(self, other) {
 pub extend AttrColor with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrColor with hash_combine(self, hasher) {
+pub impl Hash for AttrColor with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3422,7 +3481,7 @@ pub impl Hash for AttrColor with hash_combine(self, hasher) {
 pub extend AttrColor with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrColor with output(self, logger) {
+pub impl Show for AttrColor with fn output(self, logger) {
   logger.write_string("AttrColor@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3430,7 +3489,7 @@ pub impl Show for AttrColor with output(self, logger) {
 pub extend AttrColor with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrColor with to_repr(self) {
+pub impl @debug.Debug for AttrColor with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3466,12 +3525,12 @@ pub fn AttrFloat::as_boxed(self : AttrFloat) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrFloat with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrFloat with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrFloat with equal(self, other) {
+pub impl Eq for AttrFloat with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3479,7 +3538,7 @@ pub impl Eq for AttrFloat with equal(self, other) {
 pub extend AttrFloat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrFloat with hash_combine(self, hasher) {
+pub impl Hash for AttrFloat with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3487,7 +3546,7 @@ pub impl Hash for AttrFloat with hash_combine(self, hasher) {
 pub extend AttrFloat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrFloat with output(self, logger) {
+pub impl Show for AttrFloat with fn output(self, logger) {
   logger.write_string("AttrFloat@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3495,7 +3554,7 @@ pub impl Show for AttrFloat with output(self, logger) {
 pub extend AttrFloat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrFloat with to_repr(self) {
+pub impl @debug.Debug for AttrFloat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3520,7 +3579,9 @@ pub struct AttrFontDesc(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoAttrFontDesc` handle.
-pub fn AttrFontDesc::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AttrFontDesc {
+pub fn AttrFontDesc::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AttrFontDesc {
   AttrFontDesc(handle)
 }
 
@@ -3531,12 +3592,12 @@ pub fn AttrFontDesc::as_boxed(self : AttrFontDesc) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrFontDesc with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrFontDesc with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrFontDesc with equal(self, other) {
+pub impl Eq for AttrFontDesc with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3544,7 +3605,7 @@ pub impl Eq for AttrFontDesc with equal(self, other) {
 pub extend AttrFontDesc with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrFontDesc with hash_combine(self, hasher) {
+pub impl Hash for AttrFontDesc with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3552,7 +3613,7 @@ pub impl Hash for AttrFontDesc with hash_combine(self, hasher) {
 pub extend AttrFontDesc with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrFontDesc with output(self, logger) {
+pub impl Show for AttrFontDesc with fn output(self, logger) {
   logger.write_string("AttrFontDesc@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3560,7 +3621,7 @@ pub impl Show for AttrFontDesc with output(self, logger) {
 pub extend AttrFontDesc with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrFontDesc with to_repr(self) {
+pub impl @debug.Debug for AttrFontDesc with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3569,7 +3630,9 @@ pub extend AttrFontDesc with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_attr_font_desc_new_function_AttrFontDesc(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_font_desc_new"
+extern "C" fn c_pango_attr_font_desc_new_function_AttrFontDesc(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_font_desc_new"
 
 ///|
 /// Create a new font description attribute.
@@ -3594,23 +3657,27 @@ pub struct AttrFontFeatures(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoAttrFontFeatures` handle.
-pub fn AttrFontFeatures::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AttrFontFeatures {
+pub fn AttrFontFeatures::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AttrFontFeatures {
   AttrFontFeatures(handle)
 }
 
 ///|
 /// The underlying `PangoAttrFontFeatures` handle.
-pub fn AttrFontFeatures::as_boxed(self : AttrFontFeatures) -> @LinuxRuntime.BoxedHandle {
+pub fn AttrFontFeatures::as_boxed(
+  self : AttrFontFeatures,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrFontFeatures with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrFontFeatures with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrFontFeatures with equal(self, other) {
+pub impl Eq for AttrFontFeatures with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3618,7 +3685,7 @@ pub impl Eq for AttrFontFeatures with equal(self, other) {
 pub extend AttrFontFeatures with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrFontFeatures with hash_combine(self, hasher) {
+pub impl Hash for AttrFontFeatures with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3626,7 +3693,7 @@ pub impl Hash for AttrFontFeatures with hash_combine(self, hasher) {
 pub extend AttrFontFeatures with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrFontFeatures with output(self, logger) {
+pub impl Show for AttrFontFeatures with fn output(self, logger) {
   logger.write_string("AttrFontFeatures@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3634,7 +3701,7 @@ pub impl Show for AttrFontFeatures with output(self, logger) {
 pub extend AttrFontFeatures with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrFontFeatures with to_repr(self) {
+pub impl @debug.Debug for AttrFontFeatures with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3643,7 +3710,9 @@ pub extend AttrFontFeatures with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_attr_font_features_new_function_AttrFontFeatures(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_font_features_new"
+extern "C" fn c_pango_attr_font_features_new_function_AttrFontFeatures(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_font_features_new"
 
 ///|
 /// Create a new font features tag attribute.
@@ -3679,12 +3748,12 @@ pub fn AttrInt::as_boxed(self : AttrInt) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrInt with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrInt with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrInt with equal(self, other) {
+pub impl Eq for AttrInt with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3692,7 +3761,7 @@ pub impl Eq for AttrInt with equal(self, other) {
 pub extend AttrInt with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrInt with hash_combine(self, hasher) {
+pub impl Hash for AttrInt with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3700,7 +3769,7 @@ pub impl Hash for AttrInt with hash_combine(self, hasher) {
 pub extend AttrInt with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrInt with output(self, logger) {
+pub impl Show for AttrInt with fn output(self, logger) {
   logger.write_string("AttrInt@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3708,7 +3777,7 @@ pub impl Show for AttrInt with output(self, logger) {
 pub extend AttrInt with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrInt with to_repr(self) {
+pub impl @debug.Debug for AttrInt with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3732,7 +3801,9 @@ pub struct AttrIterator(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoAttrIterator` handle.
-pub fn AttrIterator::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AttrIterator {
+pub fn AttrIterator::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AttrIterator {
   AttrIterator(handle)
 }
 
@@ -3743,12 +3814,12 @@ pub fn AttrIterator::as_boxed(self : AttrIterator) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrIterator with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrIterator with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrIterator with equal(self, other) {
+pub impl Eq for AttrIterator with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3756,7 +3827,7 @@ pub impl Eq for AttrIterator with equal(self, other) {
 pub extend AttrIterator with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrIterator with hash_combine(self, hasher) {
+pub impl Hash for AttrIterator with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3764,7 +3835,7 @@ pub impl Hash for AttrIterator with hash_combine(self, hasher) {
 pub extend AttrIterator with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrIterator with output(self, logger) {
+pub impl Show for AttrIterator with fn output(self, logger) {
   logger.write_string("AttrIterator@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3772,7 +3843,7 @@ pub impl Show for AttrIterator with output(self, logger) {
 pub extend AttrIterator with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrIterator with to_repr(self) {
+pub impl @debug.Debug for AttrIterator with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3789,18 +3860,20 @@ pub fn AttrIterator::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AttrIterator with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for AttrIterator with fn from_boxed(h) {
   AttrIterator(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AttrIterator with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for AttrIterator with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AttrIterator_get_type())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attr_iterator_copy_method_AttrIterator(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_iterator_copy"
+extern "C" fn c_pango_attr_iterator_copy_method_AttrIterator(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_iterator_copy"
 
 ///|
 /// Copy a `PangoAttrIterator`.
@@ -3818,7 +3891,9 @@ pub fn AttrIterator::copy(self : AttrIterator) -> AttrIterator {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attr_iterator_destroy_method_AttrIterator(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_attr_iterator_destroy"
+extern "C" fn c_pango_attr_iterator_destroy_method_AttrIterator(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_attr_iterator_destroy"
 
 ///|
 /// Destroy a `PangoAttrIterator` and free all associated memory.
@@ -3832,7 +3907,10 @@ pub fn AttrIterator::destroy(self : AttrIterator) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attr_iterator_get_method_AttrIterator(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_iterator_get"
+extern "C" fn c_pango_attr_iterator_get_method_AttrIterator(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_iterator_get"
 
 ///|
 /// Find the current attribute of a particular type
@@ -3841,39 +3919,74 @@ extern "C" fn c_pango_attr_iterator_get_method_AttrIterator(self_h : @LinuxRunti
 /// Docs: <https://docs.gtk.org/Pango/method.AttrIterator.get.html>
 pub fn AttrIterator::get(self : AttrIterator, type_ : AttrType) -> Attribute? {
   let self_h = self.0
-  let raw = c_pango_attr_iterator_get_method_AttrIterator(self_h, type_.to_raw())
+  let raw = c_pango_attr_iterator_get_method_AttrIterator(
+    self_h,
+    type_.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.adopt_boxed(raw).map(Attribute::from_boxed)
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Language_pango_attr_iterator_get_font_method_AttrIterator_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_language"
+extern "C" fn c_wrap_box_Pango_Language_pango_attr_iterator_get_font_method_AttrIterator_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_language"
 
 ///|
-extern "C" fn c_wrap_box_GLib_SList_pango_attr_iterator_get_font_method_AttrIterator_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_glib_s_list"
+extern "C" fn c_wrap_box_GLib_SList_pango_attr_iterator_get_font_method_AttrIterator_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_glib_s_list"
 
 ///|
 #borrow(self_h, p_0, out_ptrs)
-extern "C" fn c_pango_attr_iterator_get_font_method_AttrIterator(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_attr_iterator_get_font"
+extern "C" fn c_pango_attr_iterator_get_font_method_AttrIterator(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_attr_iterator_get_font"
 
 ///|
 /// Get the font and other attributes at the current
 /// iterator position.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.AttrIterator.get_font.html>
-pub fn AttrIterator::get_font(self : AttrIterator, desc : FontDescription) -> (Language, @GLib.SList) {
+pub fn AttrIterator::get_font(
+  self : AttrIterator,
+  desc : FontDescription,
+) -> (Language, @GLib.SList) {
   let self_h = self.0
   let arg_0 = desc.as_boxed()
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_attr_iterator_get_font_method_AttrIterator(self_h, arg_0, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Language_pango_attr_iterator_get_font_method_AttrIterator_0(out_ptrs[0], 1)).map(Language::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_GLib_SList_pango_attr_iterator_get_font_method_AttrIterator_1(out_ptrs[1], 1)).map(@GLib.SList::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Language_pango_attr_iterator_get_font_method_AttrIterator_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Language::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_GLib_SList_pango_attr_iterator_get_font_method_AttrIterator_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@GLib.SList::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attr_iterator_next_method_AttrIterator(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_attr_iterator_next"
+extern "C" fn c_pango_attr_iterator_next_method_AttrIterator(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_attr_iterator_next"
 
 ///|
 /// Advance the iterator until the next change of style.
@@ -3888,13 +4001,16 @@ pub fn AttrIterator::next(self : AttrIterator) -> Bool {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_attr_iterator_range_method_AttrIterator(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_attr_iterator_range"
+extern "C" fn c_pango_attr_iterator_range_method_AttrIterator(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_attr_iterator_range"
 
 ///|
 /// Get the range of the current segment.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.AttrIterator.range.html>
-pub fn AttrIterator::range(self : AttrIterator) -> (Int, Int) {
+pub fn AttrIterator::range(self : AttrIterator) -> (Int32, Int32) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_attr_iterator_range_method_AttrIterator(self_h, out_buf)
@@ -3911,7 +4027,9 @@ pub struct AttrLanguage(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoAttrLanguage` handle.
-pub fn AttrLanguage::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AttrLanguage {
+pub fn AttrLanguage::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AttrLanguage {
   AttrLanguage(handle)
 }
 
@@ -3922,12 +4040,12 @@ pub fn AttrLanguage::as_boxed(self : AttrLanguage) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrLanguage with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrLanguage with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrLanguage with equal(self, other) {
+pub impl Eq for AttrLanguage with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3935,7 +4053,7 @@ pub impl Eq for AttrLanguage with equal(self, other) {
 pub extend AttrLanguage with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrLanguage with hash_combine(self, hasher) {
+pub impl Hash for AttrLanguage with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3943,7 +4061,7 @@ pub impl Hash for AttrLanguage with hash_combine(self, hasher) {
 pub extend AttrLanguage with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrLanguage with output(self, logger) {
+pub impl Show for AttrLanguage with fn output(self, logger) {
   logger.write_string("AttrLanguage@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3951,7 +4069,7 @@ pub impl Show for AttrLanguage with output(self, logger) {
 pub extend AttrLanguage with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrLanguage with to_repr(self) {
+pub impl @debug.Debug for AttrLanguage with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3960,7 +4078,9 @@ pub extend AttrLanguage with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_attr_language_new_function_AttrLanguage(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_language_new"
+extern "C" fn c_pango_attr_language_new_function_AttrLanguage(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_language_new"
 
 ///|
 /// Create a new language tag attribute.
@@ -3996,12 +4116,12 @@ pub fn AttrList::as_boxed(self : AttrList) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrList with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrList with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrList with equal(self, other) {
+pub impl Eq for AttrList with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4009,7 +4129,7 @@ pub impl Eq for AttrList with equal(self, other) {
 pub extend AttrList with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrList with hash_combine(self, hasher) {
+pub impl Hash for AttrList with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4017,7 +4137,7 @@ pub impl Hash for AttrList with hash_combine(self, hasher) {
 pub extend AttrList with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrList with output(self, logger) {
+pub impl Show for AttrList with fn output(self, logger) {
   logger.write_string("AttrList@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4025,7 +4145,7 @@ pub impl Show for AttrList with output(self, logger) {
 pub extend AttrList with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrList with to_repr(self) {
+pub impl @debug.Debug for AttrList with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4042,12 +4162,12 @@ pub fn AttrList::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AttrList with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for AttrList with fn from_boxed(h) {
   AttrList(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AttrList with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for AttrList with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AttrList_get_type())
 }
 
@@ -4069,7 +4189,10 @@ pub fn AttrList::new() -> AttrList {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_attr_list_change_method_AttrList(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_attr_list_change"
+extern "C" fn c_pango_attr_list_change_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_attr_list_change"
 
 ///|
 /// Insert the given attribute into the `PangoAttrList`.
@@ -4085,7 +4208,9 @@ pub fn AttrList::change(self : AttrList, attr : Attribute) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attr_list_copy_method_AttrList(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_list_copy"
+extern "C" fn c_pango_attr_list_copy_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_list_copy"
 
 ///|
 /// Copy @list and return an identical new list.
@@ -4100,7 +4225,10 @@ pub fn AttrList::copy(self : AttrList) -> AttrList? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_attr_list_equal_method_AttrList(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_attr_list_equal"
+extern "C" fn c_pango_attr_list_equal_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_attr_list_equal"
 
 ///|
 /// Checks whether @list and @other_list contain the same
@@ -4119,7 +4247,14 @@ pub fn AttrList::equals(self : AttrList, other_list : AttrList) -> Bool {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_pango_attr_list_filter_method_AttrList(self_h : @LinuxRuntime.BoxedHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.BoxedHandle) -> Bool, @LinuxRuntime.NullableHandle) -> Int], cb_closure : (@LinuxRuntime.BoxedHandle) -> Bool) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_list_filter"
+extern "C" fn c_pango_attr_list_filter_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    ((@LinuxRuntime.BoxedHandle) -> Bool, @LinuxRuntime.NullableHandle) -> Int32,
+  ],
+  cb_closure : (@LinuxRuntime.BoxedHandle) -> Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_list_filter"
 
 ///|
 /// Given a `PangoAttrList` and callback function, removes
@@ -4127,17 +4262,35 @@ extern "C" fn c_pango_attr_list_filter_method_AttrList(self_h : @LinuxRuntime.Bo
 /// inserts them into a new list.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.AttrList.filter.html>
-pub fn AttrList::filter(self : AttrList, func : (Attribute) -> Bool) -> AttrList? {
+pub fn AttrList::filter(
+  self : AttrList,
+  func : (Attribute) -> Bool,
+) -> AttrList? {
   let self_h = self.0
-  let cb_wrapped : (@LinuxRuntime.BoxedHandle) -> Bool = fn(w_0) { (func)(Attribute::from_boxed(w_0)) }
-  let raw = c_pango_attr_list_filter_method_AttrList(self_h, true, fn(g, x_0) { if g(@LinuxRuntime.adopt_boxed(x_0).unwrap()) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.BoxedHandle) -> Bool = fn(w_0) {
+    func(Attribute::from_boxed(w_0))
+  }
+  let raw = c_pango_attr_list_filter_method_AttrList(
+    self_h,
+    true,
+    fn(g, x_0) {
+      if g(@LinuxRuntime.adopt_boxed(x_0).unwrap()) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.adopt_boxed(raw).map(AttrList::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attr_list_get_iterator_method_AttrList(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_list_get_iterator"
+extern "C" fn c_pango_attr_list_get_iterator_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_list_get_iterator"
 
 ///|
 /// Create a iterator initialized to the beginning of the list.
@@ -4155,7 +4308,10 @@ pub fn AttrList::iterator(self : AttrList) -> AttrIterator {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_attr_list_insert_method_AttrList(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_attr_list_insert"
+extern "C" fn c_pango_attr_list_insert_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_attr_list_insert"
 
 ///|
 /// Insert the given attribute into the `PangoAttrList`.
@@ -4171,7 +4327,10 @@ pub fn AttrList::insert(self : AttrList, attr : Attribute) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_attr_list_insert_before_method_AttrList(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_attr_list_insert_before"
+extern "C" fn c_pango_attr_list_insert_before_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_attr_list_insert_before"
 
 ///|
 /// Insert the given attribute into the `PangoAttrList`.
@@ -4187,7 +4346,12 @@ pub fn AttrList::insert_before(self : AttrList, attr : Attribute) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_attr_list_splice_method_AttrList(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : Int) -> Unit = "mbt_pango_attr_list_splice"
+extern "C" fn c_pango_attr_list_splice_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> Unit = "mbt_pango_attr_list_splice"
 
 ///|
 /// This function opens up a hole in @list, fills it
@@ -4195,7 +4359,12 @@ extern "C" fn c_pango_attr_list_splice_method_AttrList(self_h : @LinuxRuntime.Bo
 /// @other on top of the hole.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.AttrList.splice.html>
-pub fn AttrList::splice(self : AttrList, other : AttrList, pos : Int, len : Int) -> Unit {
+pub fn AttrList::splice(
+  self : AttrList,
+  other : AttrList,
+  pos : Int32,
+  len : Int32,
+) -> Unit {
   let self_h = self.0
   let arg_0 = other.as_boxed()
   c_pango_attr_list_splice_method_AttrList(self_h, arg_0, pos, len)
@@ -4205,7 +4374,9 @@ pub fn AttrList::splice(self : AttrList, other : AttrList, pos : Int, len : Int)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attr_list_to_string_method_AttrList(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_attr_list_to_string"
+extern "C" fn c_pango_attr_list_to_string_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_attr_list_to_string"
 
 ///|
 /// Serializes a `PangoAttrList` to a string.
@@ -4220,14 +4391,24 @@ pub fn AttrList::to_str(self : AttrList) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attr_list_update_method_AttrList(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : Int) -> Unit = "mbt_pango_attr_list_update"
+extern "C" fn c_pango_attr_list_update_method_AttrList(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> Unit = "mbt_pango_attr_list_update"
 
 ///|
 /// Update indices of attributes in @list for a change in the
 /// text they refer to.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.AttrList.update.html>
-pub fn AttrList::update(self : AttrList, pos : Int, remove : Int, add : Int) -> Unit {
+pub fn AttrList::update(
+  self : AttrList,
+  pos : Int32,
+  remove : Int32,
+  add : Int32,
+) -> Unit {
   let self_h = self.0
   c_pango_attr_list_update_method_AttrList(self_h, pos, remove, add)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4235,7 +4416,9 @@ pub fn AttrList::update(self : AttrList, pos : Int, remove : Int, add : Int) -> 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_attr_list_from_string_function_AttrList(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_list_from_string"
+extern "C" fn c_pango_attr_list_from_string_function_AttrList(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_list_from_string"
 
 ///|
 /// Deserializes a `PangoAttrList` from a string.
@@ -4268,12 +4451,12 @@ pub fn AttrString::as_boxed(self : AttrString) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AttrString with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AttrString with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AttrString with equal(self, other) {
+pub impl Eq for AttrString with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4281,7 +4464,7 @@ pub impl Eq for AttrString with equal(self, other) {
 pub extend AttrString with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AttrString with hash_combine(self, hasher) {
+pub impl Hash for AttrString with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4289,7 +4472,7 @@ pub impl Hash for AttrString with hash_combine(self, hasher) {
 pub extend AttrString with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AttrString with output(self, logger) {
+pub impl Show for AttrString with fn output(self, logger) {
   logger.write_string("AttrString@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4297,7 +4480,7 @@ pub impl Show for AttrString with output(self, logger) {
 pub extend AttrString with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AttrString with to_repr(self) {
+pub impl @debug.Debug for AttrString with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4333,12 +4516,12 @@ pub fn Attribute::as_boxed(self : Attribute) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Attribute with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Attribute with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Attribute with equal(self, other) {
+pub impl Eq for Attribute with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4346,7 +4529,7 @@ pub impl Eq for Attribute with equal(self, other) {
 pub extend Attribute with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Attribute with hash_combine(self, hasher) {
+pub impl Hash for Attribute with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4354,7 +4537,7 @@ pub impl Hash for Attribute with hash_combine(self, hasher) {
 pub extend Attribute with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Attribute with output(self, logger) {
+pub impl Show for Attribute with fn output(self, logger) {
   logger.write_string("Attribute@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4362,7 +4545,7 @@ pub impl Show for Attribute with output(self, logger) {
 pub extend Attribute with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Attribute with to_repr(self) {
+pub impl @debug.Debug for Attribute with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4379,12 +4562,12 @@ pub fn Attribute::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Attribute with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Attribute with fn from_boxed(h) {
   Attribute(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Attribute with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Attribute with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Attribute_get_type())
 }
 
@@ -4399,7 +4582,9 @@ pub fn Attribute::new() -> Attribute {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_as_color_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_color"
+extern "C" fn c_pango_attribute_as_color_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_color"
 
 ///|
 /// Returns the attribute cast to `PangoAttrColor`.
@@ -4414,7 +4599,9 @@ pub fn Attribute::as_color(self : Attribute) -> AttrColor? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_as_float_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_float"
+extern "C" fn c_pango_attribute_as_float_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_float"
 
 ///|
 /// Returns the attribute cast to `PangoAttrFloat`.
@@ -4429,7 +4616,9 @@ pub fn Attribute::as_float(self : Attribute) -> AttrFloat? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_as_font_desc_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_font_desc"
+extern "C" fn c_pango_attribute_as_font_desc_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_font_desc"
 
 ///|
 /// Returns the attribute cast to `PangoAttrFontDesc`.
@@ -4444,7 +4633,9 @@ pub fn Attribute::as_font_desc(self : Attribute) -> AttrFontDesc? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_as_font_features_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_font_features"
+extern "C" fn c_pango_attribute_as_font_features_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_font_features"
 
 ///|
 /// Returns the attribute cast to `PangoAttrFontFeatures`.
@@ -4459,7 +4650,9 @@ pub fn Attribute::as_font_features(self : Attribute) -> AttrFontFeatures? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_as_int_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_int"
+extern "C" fn c_pango_attribute_as_int_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_int"
 
 ///|
 /// Returns the attribute cast to `PangoAttrInt`.
@@ -4474,7 +4667,9 @@ pub fn Attribute::as_int(self : Attribute) -> AttrInt? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_as_language_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_language"
+extern "C" fn c_pango_attribute_as_language_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_language"
 
 ///|
 /// Returns the attribute cast to `PangoAttrLanguage`.
@@ -4489,7 +4684,9 @@ pub fn Attribute::as_language(self : Attribute) -> AttrLanguage? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_as_string_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_string"
+extern "C" fn c_pango_attribute_as_string_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_as_string"
 
 ///|
 /// Returns the attribute cast to `PangoAttrString`.
@@ -4504,7 +4701,9 @@ pub fn Attribute::as_string(self : Attribute) -> AttrString? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_copy_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_copy"
+extern "C" fn c_pango_attribute_copy_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attribute_copy"
 
 ///|
 /// Make a copy of an attribute.
@@ -4522,7 +4721,9 @@ pub fn Attribute::copy(self : Attribute) -> Attribute {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_attribute_destroy_method_Attribute(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_attribute_destroy"
+extern "C" fn c_pango_attribute_destroy_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_attribute_destroy"
 
 ///|
 /// Destroy a `PangoAttribute` and free all associated memory.
@@ -4536,7 +4737,10 @@ pub fn Attribute::destroy(self : Attribute) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_attribute_equal_method_Attribute(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_attribute_equal"
+extern "C" fn c_pango_attribute_equal_method_Attribute(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_attribute_equal"
 
 ///|
 /// Compare two attributes for equality.
@@ -4571,12 +4775,12 @@ pub fn Color::as_boxed(self : Color) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Color with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Color with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Color with equal(self, other) {
+pub impl Eq for Color with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4584,7 +4788,7 @@ pub impl Eq for Color with equal(self, other) {
 pub extend Color with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Color with hash_combine(self, hasher) {
+pub impl Hash for Color with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4592,7 +4796,7 @@ pub impl Hash for Color with hash_combine(self, hasher) {
 pub extend Color with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Color with output(self, logger) {
+pub impl Show for Color with fn output(self, logger) {
   logger.write_string("Color@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4600,7 +4804,7 @@ pub impl Show for Color with output(self, logger) {
 pub extend Color with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Color with to_repr(self) {
+pub impl @debug.Debug for Color with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4617,21 +4821,29 @@ pub fn Color::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Color with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Color with fn from_boxed(h) {
   Color(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Color with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Color with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Color_get_type())
 }
 
 ///|
-extern "C" fn c_Color_new_fields(f_red : UInt16, f_green : UInt16, f_blue : UInt16) -> @LinuxRuntime.BoxedHandle = "mbt_pango_color_new_fields"
+extern "C" fn c_Color_new_fields(
+  f_red : UInt16,
+  f_green : UInt16,
+  f_blue : UInt16,
+) -> @LinuxRuntime.BoxedHandle = "mbt_pango_color_new_fields"
 
 ///|
 /// A new `mbt_pango_rec_Color` from its fields (copied into a boxed value).
-pub fn Color::new(red? : UInt16 = 0, green? : UInt16 = 0, blue? : UInt16 = 0) -> Color {
+pub fn Color::new(
+  red~ : UInt16 = 0,
+  green~ : UInt16 = 0,
+  blue~ : UInt16 = 0,
+) -> Color {
   Color(c_Color_new_fields(red, green, blue))
 }
 
@@ -4649,7 +4861,10 @@ pub fn Color::red(self : Color) -> UInt16 {
 
 ///|
 #borrow(h)
-extern "C" fn c_Color_set_red(h : @LinuxRuntime.BoxedHandle, val : UInt16) -> Unit = "mbt_pango_color_set_red"
+extern "C" fn c_Color_set_red(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt16,
+) -> Unit = "mbt_pango_color_set_red"
 
 ///|
 /// Set the `red` field of `mbt_pango_rec_Color`.
@@ -4672,7 +4887,10 @@ pub fn Color::green(self : Color) -> UInt16 {
 
 ///|
 #borrow(h)
-extern "C" fn c_Color_set_green(h : @LinuxRuntime.BoxedHandle, val : UInt16) -> Unit = "mbt_pango_color_set_green"
+extern "C" fn c_Color_set_green(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt16,
+) -> Unit = "mbt_pango_color_set_green"
 
 ///|
 /// Set the `green` field of `mbt_pango_rec_Color`.
@@ -4695,7 +4913,10 @@ pub fn Color::blue(self : Color) -> UInt16 {
 
 ///|
 #borrow(h)
-extern "C" fn c_Color_set_blue(h : @LinuxRuntime.BoxedHandle, val : UInt16) -> Unit = "mbt_pango_color_set_blue"
+extern "C" fn c_Color_set_blue(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt16,
+) -> Unit = "mbt_pango_color_set_blue"
 
 ///|
 /// Set the `blue` field of `mbt_pango_rec_Color`.
@@ -4706,7 +4927,9 @@ pub fn Color::set_blue(self : Color, val : UInt16) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_color_copy_method_Color(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_color_copy"
+extern "C" fn c_pango_color_copy_method_Color(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_color_copy"
 
 ///|
 /// Creates a copy of @src.
@@ -4721,7 +4944,10 @@ pub fn Color::copy(self : Color) -> Color? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_color_parse_method_Color(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_pango_color_parse"
+extern "C" fn c_pango_color_parse_method_Color(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_pango_color_parse"
 
 ///|
 /// Fill in the fields of a color from a string specification.
@@ -4738,7 +4964,11 @@ pub fn Color::parse(self : Color, spec : String) -> Bool {
 
 ///|
 #borrow(self_h, p_0, out_buf)
-extern "C" fn c_pango_color_parse_with_alpha_method_Color(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, out_buf : FixedArray[UInt64]) -> Bool = "mbt_pango_color_parse_with_alpha"
+extern "C" fn c_pango_color_parse_with_alpha_method_Color(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_pango_color_parse_with_alpha"
 
 ///|
 /// Fill in the fields of a color from a string specification.
@@ -4751,12 +4981,18 @@ pub fn Color::parse_with_alpha(self : Color, spec : String) -> UInt16? {
   let raw = c_pango_color_parse_with_alpha_method_Color(self_h, arg_0, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(out_buf[0].to_uint16()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint16())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_color_to_string_method_Color(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_color_to_string"
+extern "C" fn c_pango_color_to_string_method_Color(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_color_to_string"
 
 ///|
 /// Returns a textual specification of @color.
@@ -4778,23 +5014,27 @@ pub struct FontDescription(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoFontDescription` handle.
-pub fn FontDescription::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> FontDescription {
+pub fn FontDescription::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> FontDescription {
   FontDescription(handle)
 }
 
 ///|
 /// The underlying `PangoFontDescription` handle.
-pub fn FontDescription::as_boxed(self : FontDescription) -> @LinuxRuntime.BoxedHandle {
+pub fn FontDescription::as_boxed(
+  self : FontDescription,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for FontDescription with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for FontDescription with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for FontDescription with equal(self, other) {
+pub impl Eq for FontDescription with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4802,7 +5042,7 @@ pub impl Eq for FontDescription with equal(self, other) {
 pub extend FontDescription with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontDescription with hash_combine(self, hasher) {
+pub impl Hash for FontDescription with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4810,7 +5050,7 @@ pub impl Hash for FontDescription with hash_combine(self, hasher) {
 pub extend FontDescription with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontDescription with output(self, logger) {
+pub impl Show for FontDescription with fn output(self, logger) {
   logger.write_string("FontDescription@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4818,7 +5058,7 @@ pub impl Show for FontDescription with output(self, logger) {
 pub extend FontDescription with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontDescription with to_repr(self) {
+pub impl @debug.Debug for FontDescription with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4835,12 +5075,12 @@ pub fn FontDescription::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FontDescription with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for FontDescription with fn from_boxed(h) {
   FontDescription(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FontDescription with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for FontDescription with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontDescription_get_type())
 }
 
@@ -4861,7 +5101,11 @@ pub fn FontDescription::new() -> FontDescription {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_pango_font_description_better_match_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_font_description_better_match"
+extern "C" fn c_pango_font_description_better_match_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_font_description_better_match"
 
 ///|
 /// Determines if the style attributes of @new_match are a closer match
@@ -4869,11 +5113,17 @@ extern "C" fn c_pango_font_description_better_match_method_FontDescription(self_
 /// determines if @new_match is a match at all.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.better_match.html>
-pub fn FontDescription::better_match(self : FontDescription, old_match : FontDescription?, new_match : FontDescription) -> Bool {
+pub fn FontDescription::better_match(
+  self : FontDescription,
+  old_match : FontDescription?,
+  new_match : FontDescription,
+) -> Bool {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(old_match.map(fn(x) { x.as_boxed() }))
   let arg_1 = new_match.as_boxed()
-  let raw = c_pango_font_description_better_match_method_FontDescription(self_h, arg_0, arg_1)
+  let raw = c_pango_font_description_better_match_method_FontDescription(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -4882,7 +5132,9 @@ pub fn FontDescription::better_match(self : FontDescription, old_match : FontDes
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_copy_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_description_copy"
+extern "C" fn c_pango_font_description_copy_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_description_copy"
 
 ///|
 /// Make a copy of a `PangoFontDescription`.
@@ -4897,7 +5149,9 @@ pub fn FontDescription::copy(self : FontDescription) -> FontDescription? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_copy_static_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_description_copy_static"
+extern "C" fn c_pango_font_description_copy_static_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_description_copy_static"
 
 ///|
 /// Make a copy of a `PangoFontDescription`, but don't duplicate
@@ -4913,13 +5167,19 @@ pub fn FontDescription::copy_static(self : FontDescription) -> FontDescription? 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_description_equal_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_font_description_equal"
+extern "C" fn c_pango_font_description_equal_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_font_description_equal"
 
 ///|
 /// Compares two font descriptions for equality.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.equal.html>
-pub fn FontDescription::equals(self : FontDescription, desc2 : FontDescription) -> Bool {
+pub fn FontDescription::equals(
+  self : FontDescription,
+  desc2 : FontDescription,
+) -> Bool {
   let self_h = self.0
   let arg_0 = desc2.as_boxed()
   let raw = c_pango_font_description_equal_method_FontDescription(self_h, arg_0)
@@ -4930,7 +5190,9 @@ pub fn FontDescription::equals(self : FontDescription, desc2 : FontDescription) 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_family_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_font_description_get_family"
+extern "C" fn c_pango_font_description_get_family_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_font_description_get_family"
 
 ///|
 /// Gets the family name field of a font description.
@@ -4945,7 +5207,9 @@ pub fn FontDescription::family(self : FontDescription) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_gravity_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_description_get_gravity"
+extern "C" fn c_pango_font_description_get_gravity_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_description_get_gravity"
 
 ///|
 /// Gets the gravity field of a font description.
@@ -4960,7 +5224,9 @@ pub fn FontDescription::gravity(self : FontDescription) -> Gravity {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_set_fields_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_pango_font_description_get_set_fields"
+extern "C" fn c_pango_font_description_get_set_fields_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_pango_font_description_get_set_fields"
 
 ///|
 /// Determines which fields in a font description have been set.
@@ -4968,20 +5234,24 @@ extern "C" fn c_pango_font_description_get_set_fields_method_FontDescription(sel
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.get_set_fields.html>
 pub fn FontDescription::get_set_fields(self : FontDescription) -> FontMask {
   let self_h = self.0
-  let raw = c_pango_font_description_get_set_fields_method_FontDescription(self_h)
+  let raw = c_pango_font_description_get_set_fields_method_FontDescription(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   FontMask::from_raw(raw)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_size_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_description_get_size"
+extern "C" fn c_pango_font_description_get_size_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_description_get_size"
 
 ///|
 /// Gets the size field of a font description.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.get_size.html>
-pub fn FontDescription::size(self : FontDescription) -> Int {
+pub fn FontDescription::size(self : FontDescription) -> Int32 {
   let self_h = self.0
   let raw = c_pango_font_description_get_size_method_FontDescription(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4990,7 +5260,9 @@ pub fn FontDescription::size(self : FontDescription) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_size_is_absolute_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_font_description_get_size_is_absolute"
+extern "C" fn c_pango_font_description_get_size_is_absolute_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_font_description_get_size_is_absolute"
 
 ///|
 /// Determines whether the size of the font is in points (not absolute)
@@ -4999,14 +5271,18 @@ extern "C" fn c_pango_font_description_get_size_is_absolute_method_FontDescripti
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.get_size_is_absolute.html>
 pub fn FontDescription::size_is_absolute(self : FontDescription) -> Bool {
   let self_h = self.0
-  let raw = c_pango_font_description_get_size_is_absolute_method_FontDescription(self_h)
+  let raw = c_pango_font_description_get_size_is_absolute_method_FontDescription(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_stretch_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_description_get_stretch"
+extern "C" fn c_pango_font_description_get_stretch_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_description_get_stretch"
 
 ///|
 /// Gets the stretch field of a font description.
@@ -5021,7 +5297,9 @@ pub fn FontDescription::stretch(self : FontDescription) -> Stretch {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_style_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_description_get_style"
+extern "C" fn c_pango_font_description_get_style_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_description_get_style"
 
 ///|
 /// Gets the style field of a `PangoFontDescription`.
@@ -5036,7 +5314,9 @@ pub fn FontDescription::style(self : FontDescription) -> Style {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_variant_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_description_get_variant"
+extern "C" fn c_pango_font_description_get_variant_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_description_get_variant"
 
 ///|
 /// Gets the variant field of a `PangoFontDescription`.
@@ -5051,7 +5331,9 @@ pub fn FontDescription::variant(self : FontDescription) -> Variant {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_variations_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_font_description_get_variations"
+extern "C" fn c_pango_font_description_get_variations_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_font_description_get_variations"
 
 ///|
 /// Gets the variations field of a font description.
@@ -5059,14 +5341,18 @@ extern "C" fn c_pango_font_description_get_variations_method_FontDescription(sel
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.get_variations.html>
 pub fn FontDescription::variations(self : FontDescription) -> String? {
   let self_h = self.0
-  let raw = c_pango_font_description_get_variations_method_FontDescription(self_h)
+  let raw = c_pango_font_description_get_variations_method_FontDescription(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.string_or_none(raw)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_get_weight_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_description_get_weight"
+extern "C" fn c_pango_font_description_get_weight_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_description_get_weight"
 
 ///|
 /// Gets the weight field of a font description.
@@ -5081,13 +5367,15 @@ pub fn FontDescription::weight(self : FontDescription) -> Weight {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_hash_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_pango_font_description_hash"
+extern "C" fn c_pango_font_description_hash_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_pango_font_description_hash"
 
 ///|
 /// Computes a hash of a `PangoFontDescription` structure.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.hash.html>
-pub fn FontDescription::hash_code(self : FontDescription) -> UInt {
+pub fn FontDescription::hash_code(self : FontDescription) -> UInt32 {
   let self_h = self.0
   let raw = c_pango_font_description_hash_method_FontDescription(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5096,61 +5384,97 @@ pub fn FontDescription::hash_code(self : FontDescription) -> UInt {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_description_merge_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Bool) -> Unit = "mbt_pango_font_description_merge"
+extern "C" fn c_pango_font_description_merge_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Bool,
+) -> Unit = "mbt_pango_font_description_merge"
 
 ///|
 /// Merges the fields that are set in @desc_to_merge into the fields in
 /// @desc.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.merge.html>
-pub fn FontDescription::merge(self : FontDescription, desc_to_merge : FontDescription?, replace_existing : Bool) -> Unit {
+pub fn FontDescription::merge(
+  self : FontDescription,
+  desc_to_merge : FontDescription?,
+  replace_existing : Bool,
+) -> Unit {
   let self_h = self.0
-  let arg_0 = @LinuxRuntime.boxed_or_none(desc_to_merge.map(fn(x) { x.as_boxed() }))
-  c_pango_font_description_merge_method_FontDescription(self_h, arg_0, replace_existing)
+  let arg_0 = @LinuxRuntime.boxed_or_none(
+    desc_to_merge.map(fn(x) { x.as_boxed() }),
+  )
+  c_pango_font_description_merge_method_FontDescription(
+    self_h, arg_0, replace_existing,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_description_merge_static_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Bool) -> Unit = "mbt_pango_font_description_merge_static"
+extern "C" fn c_pango_font_description_merge_static_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Bool,
+) -> Unit = "mbt_pango_font_description_merge_static"
 
 ///|
 /// Merges the fields that are set in @desc_to_merge into the fields in
 /// @desc, without copying allocated fields.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.merge_static.html>
-pub fn FontDescription::merge_static(self : FontDescription, desc_to_merge : FontDescription, replace_existing : Bool) -> Unit {
+pub fn FontDescription::merge_static(
+  self : FontDescription,
+  desc_to_merge : FontDescription,
+  replace_existing : Bool,
+) -> Unit {
   let self_h = self.0
   let arg_0 = desc_to_merge.as_boxed()
-  c_pango_font_description_merge_static_method_FontDescription(self_h, arg_0, replace_existing)
+  c_pango_font_description_merge_static_method_FontDescription(
+    self_h, arg_0, replace_existing,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_set_absolute_size_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double) -> Unit = "mbt_pango_font_description_set_absolute_size"
+extern "C" fn c_pango_font_description_set_absolute_size_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+) -> Unit = "mbt_pango_font_description_set_absolute_size"
 
 ///|
 /// Sets the size field of a font description, in device units.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_absolute_size.html>
-pub fn FontDescription::set_absolute_size(self : FontDescription, size : Double) -> Unit {
+pub fn FontDescription::set_absolute_size(
+  self : FontDescription,
+  size : Double,
+) -> Unit {
   let self_h = self.0
-  c_pango_font_description_set_absolute_size_method_FontDescription(self_h, size)
+  c_pango_font_description_set_absolute_size_method_FontDescription(
+    self_h, size,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_description_set_family_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_pango_font_description_set_family"
+extern "C" fn c_pango_font_description_set_family_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_pango_font_description_set_family"
 
 ///|
 /// Sets the family name field of a font description.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_family.html>
-pub fn FontDescription::set_family(self : FontDescription, family : String) -> Unit {
+pub fn FontDescription::set_family(
+  self : FontDescription,
+  family : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = family
   c_pango_font_description_set_family_method_FontDescription(self_h, arg_0)
@@ -5160,43 +5484,63 @@ pub fn FontDescription::set_family(self : FontDescription, family : String) -> U
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_description_set_family_static_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_pango_font_description_set_family_static"
+extern "C" fn c_pango_font_description_set_family_static_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_pango_font_description_set_family_static"
 
 ///|
 /// Sets the family name field of a font description, without copying the string.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_family_static.html>
-pub fn FontDescription::set_family_static(self : FontDescription, family : String) -> Unit {
+pub fn FontDescription::set_family_static(
+  self : FontDescription,
+  family : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = family
-  c_pango_font_description_set_family_static_method_FontDescription(self_h, arg_0)
+  c_pango_font_description_set_family_static_method_FontDescription(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_set_gravity_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_pango_font_description_set_gravity"
+extern "C" fn c_pango_font_description_set_gravity_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_font_description_set_gravity"
 
 ///|
 /// Sets the gravity field of a font description.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_gravity.html>
-pub fn FontDescription::set_gravity(self : FontDescription, gravity : Gravity) -> Unit {
+pub fn FontDescription::set_gravity(
+  self : FontDescription,
+  gravity : Gravity,
+) -> Unit {
   let self_h = self.0
-  c_pango_font_description_set_gravity_method_FontDescription(self_h, gravity.to_raw())
+  c_pango_font_description_set_gravity_method_FontDescription(
+    self_h,
+    gravity.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_set_size_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_pango_font_description_set_size"
+extern "C" fn c_pango_font_description_set_size_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_font_description_set_size"
 
 ///|
 /// Sets the size field of a font description in fractional points.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_size.html>
-pub fn FontDescription::set_size(self : FontDescription, size : Int) -> Unit {
+pub fn FontDescription::set_size(self : FontDescription, size : Int32) -> Unit {
   let self_h = self.0
   c_pango_font_description_set_size_method_FontDescription(self_h, size)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5204,55 +5548,88 @@ pub fn FontDescription::set_size(self : FontDescription, size : Int) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_set_stretch_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_pango_font_description_set_stretch"
+extern "C" fn c_pango_font_description_set_stretch_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_font_description_set_stretch"
 
 ///|
 /// Sets the stretch field of a font description.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_stretch.html>
-pub fn FontDescription::set_stretch(self : FontDescription, stretch : Stretch) -> Unit {
+pub fn FontDescription::set_stretch(
+  self : FontDescription,
+  stretch : Stretch,
+) -> Unit {
   let self_h = self.0
-  c_pango_font_description_set_stretch_method_FontDescription(self_h, stretch.to_raw())
+  c_pango_font_description_set_stretch_method_FontDescription(
+    self_h,
+    stretch.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_set_style_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_pango_font_description_set_style"
+extern "C" fn c_pango_font_description_set_style_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_font_description_set_style"
 
 ///|
 /// Sets the style field of a `PangoFontDescription`.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_style.html>
-pub fn FontDescription::set_style(self : FontDescription, style : Style) -> Unit {
+pub fn FontDescription::set_style(
+  self : FontDescription,
+  style : Style,
+) -> Unit {
   let self_h = self.0
-  c_pango_font_description_set_style_method_FontDescription(self_h, style.to_raw())
+  c_pango_font_description_set_style_method_FontDescription(
+    self_h,
+    style.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_set_variant_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_pango_font_description_set_variant"
+extern "C" fn c_pango_font_description_set_variant_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_font_description_set_variant"
 
 ///|
 /// Sets the variant field of a font description.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_variant.html>
-pub fn FontDescription::set_variant(self : FontDescription, variant : Variant) -> Unit {
+pub fn FontDescription::set_variant(
+  self : FontDescription,
+  variant : Variant,
+) -> Unit {
   let self_h = self.0
-  c_pango_font_description_set_variant_method_FontDescription(self_h, variant.to_raw())
+  c_pango_font_description_set_variant_method_FontDescription(
+    self_h,
+    variant.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_description_set_variations_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_pango_font_description_set_variations"
+extern "C" fn c_pango_font_description_set_variations_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_pango_font_description_set_variations"
 
 ///|
 /// Sets the variations field of a font description.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_variations.html>
-pub fn FontDescription::set_variations(self : FontDescription, variations : String?) -> Unit {
+pub fn FontDescription::set_variations(
+  self : FontDescription,
+  variations : String?,
+) -> Unit {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(variations)
   c_pango_font_description_set_variations_method_FontDescription(self_h, arg_0)
@@ -5262,37 +5639,56 @@ pub fn FontDescription::set_variations(self : FontDescription, variations : Stri
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_description_set_variations_static_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_pango_font_description_set_variations_static"
+extern "C" fn c_pango_font_description_set_variations_static_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_pango_font_description_set_variations_static"
 
 ///|
 /// Sets the variations field of a font description.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_variations_static.html>
-pub fn FontDescription::set_variations_static(self : FontDescription, variations : String) -> Unit {
+pub fn FontDescription::set_variations_static(
+  self : FontDescription,
+  variations : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = variations
-  c_pango_font_description_set_variations_static_method_FontDescription(self_h, arg_0)
+  c_pango_font_description_set_variations_static_method_FontDescription(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_set_weight_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_pango_font_description_set_weight"
+extern "C" fn c_pango_font_description_set_weight_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_font_description_set_weight"
 
 ///|
 /// Sets the weight field of a font description.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.set_weight.html>
-pub fn FontDescription::set_weight(self : FontDescription, weight : Weight) -> Unit {
+pub fn FontDescription::set_weight(
+  self : FontDescription,
+  weight : Weight,
+) -> Unit {
   let self_h = self.0
-  c_pango_font_description_set_weight_method_FontDescription(self_h, weight.to_raw())
+  c_pango_font_description_set_weight_method_FontDescription(
+    self_h,
+    weight.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_to_filename_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_font_description_to_filename"
+extern "C" fn c_pango_font_description_to_filename_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_font_description_to_filename"
 
 ///|
 /// Creates a filename representation of a font description.
@@ -5307,7 +5703,9 @@ pub fn FontDescription::to_filename(self : FontDescription) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_to_string_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_font_description_to_string"
+extern "C" fn c_pango_font_description_to_string_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_font_description_to_string"
 
 ///|
 /// Creates a string representation of a font description.
@@ -5322,21 +5720,32 @@ pub fn FontDescription::to_str(self : FontDescription) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_description_unset_fields_method_FontDescription(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_pango_font_description_unset_fields"
+extern "C" fn c_pango_font_description_unset_fields_method_FontDescription(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_pango_font_description_unset_fields"
 
 ///|
 /// Unsets some of the fields in a `PangoFontDescription`.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontDescription.unset_fields.html>
-pub fn FontDescription::unset_fields(self : FontDescription, to_unset : FontMask) -> Unit {
+pub fn FontDescription::unset_fields(
+  self : FontDescription,
+  to_unset : FontMask,
+) -> Unit {
   let self_h = self.0
-  c_pango_font_description_unset_fields_method_FontDescription(self_h, to_unset.raw)
+  c_pango_font_description_unset_fields_method_FontDescription(
+    self_h,
+    to_unset.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_font_description_from_string_function_FontDescription(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_description_from_string"
+extern "C" fn c_pango_font_description_from_string_function_FontDescription(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_description_from_string"
 
 ///|
 /// Creates a new font description from a string representation.
@@ -5361,7 +5770,9 @@ pub struct FontMetrics(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoFontMetrics` handle.
-pub fn FontMetrics::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> FontMetrics {
+pub fn FontMetrics::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> FontMetrics {
   FontMetrics(handle)
 }
 
@@ -5372,12 +5783,12 @@ pub fn FontMetrics::as_boxed(self : FontMetrics) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for FontMetrics with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for FontMetrics with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for FontMetrics with equal(self, other) {
+pub impl Eq for FontMetrics with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5385,7 +5796,7 @@ pub impl Eq for FontMetrics with equal(self, other) {
 pub extend FontMetrics with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontMetrics with hash_combine(self, hasher) {
+pub impl Hash for FontMetrics with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5393,7 +5804,7 @@ pub impl Hash for FontMetrics with hash_combine(self, hasher) {
 pub extend FontMetrics with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontMetrics with output(self, logger) {
+pub impl Show for FontMetrics with fn output(self, logger) {
   logger.write_string("FontMetrics@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5401,7 +5812,7 @@ pub impl Show for FontMetrics with output(self, logger) {
 pub extend FontMetrics with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontMetrics with to_repr(self) {
+pub impl @debug.Debug for FontMetrics with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5418,12 +5829,12 @@ pub fn FontMetrics::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FontMetrics with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for FontMetrics with fn from_boxed(h) {
   FontMetrics(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FontMetrics with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for FontMetrics with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontMetrics_get_type())
 }
 
@@ -5438,43 +5849,53 @@ pub fn FontMetrics::new() -> FontMetrics {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_approximate_char_width_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_approximate_char_width"
+extern "C" fn c_pango_font_metrics_get_approximate_char_width_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_approximate_char_width"
 
 ///|
 /// Gets the approximate character width for a font metrics structure.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_approximate_char_width.html>
-pub fn FontMetrics::approximate_char_width(self : FontMetrics) -> Int {
+pub fn FontMetrics::approximate_char_width(self : FontMetrics) -> Int32 {
   let self_h = self.0
-  let raw = c_pango_font_metrics_get_approximate_char_width_method_FontMetrics(self_h)
+  let raw = c_pango_font_metrics_get_approximate_char_width_method_FontMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_approximate_digit_width_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_approximate_digit_width"
+extern "C" fn c_pango_font_metrics_get_approximate_digit_width_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_approximate_digit_width"
 
 ///|
 /// Gets the approximate digit width for a font metrics structure.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_approximate_digit_width.html>
-pub fn FontMetrics::approximate_digit_width(self : FontMetrics) -> Int {
+pub fn FontMetrics::approximate_digit_width(self : FontMetrics) -> Int32 {
   let self_h = self.0
-  let raw = c_pango_font_metrics_get_approximate_digit_width_method_FontMetrics(self_h)
+  let raw = c_pango_font_metrics_get_approximate_digit_width_method_FontMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_ascent_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_ascent"
+extern "C" fn c_pango_font_metrics_get_ascent_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_ascent"
 
 ///|
 /// Gets the ascent from a font metrics structure.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_ascent.html>
-pub fn FontMetrics::ascent(self : FontMetrics) -> Int {
+pub fn FontMetrics::ascent(self : FontMetrics) -> Int32 {
   let self_h = self.0
   let raw = c_pango_font_metrics_get_ascent_method_FontMetrics(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5483,13 +5904,15 @@ pub fn FontMetrics::ascent(self : FontMetrics) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_descent_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_descent"
+extern "C" fn c_pango_font_metrics_get_descent_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_descent"
 
 ///|
 /// Gets the descent from a font metrics structure.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_descent.html>
-pub fn FontMetrics::descent(self : FontMetrics) -> Int {
+pub fn FontMetrics::descent(self : FontMetrics) -> Int32 {
   let self_h = self.0
   let raw = c_pango_font_metrics_get_descent_method_FontMetrics(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5498,13 +5921,15 @@ pub fn FontMetrics::descent(self : FontMetrics) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_height_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_height"
+extern "C" fn c_pango_font_metrics_get_height_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_height"
 
 ///|
 /// Gets the line height from a font metrics structure.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_height.html>
-pub fn FontMetrics::height(self : FontMetrics) -> Int {
+pub fn FontMetrics::height(self : FontMetrics) -> Int32 {
   let self_h = self.0
   let raw = c_pango_font_metrics_get_height_method_FontMetrics(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5513,60 +5938,76 @@ pub fn FontMetrics::height(self : FontMetrics) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_strikethrough_position_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_strikethrough_position"
+extern "C" fn c_pango_font_metrics_get_strikethrough_position_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_strikethrough_position"
 
 ///|
 /// Gets the suggested position to draw the strikethrough.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_strikethrough_position.html>
-pub fn FontMetrics::strikethrough_position(self : FontMetrics) -> Int {
+pub fn FontMetrics::strikethrough_position(self : FontMetrics) -> Int32 {
   let self_h = self.0
-  let raw = c_pango_font_metrics_get_strikethrough_position_method_FontMetrics(self_h)
+  let raw = c_pango_font_metrics_get_strikethrough_position_method_FontMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_strikethrough_thickness_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_strikethrough_thickness"
+extern "C" fn c_pango_font_metrics_get_strikethrough_thickness_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_strikethrough_thickness"
 
 ///|
 /// Gets the suggested thickness to draw for the strikethrough.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_strikethrough_thickness.html>
-pub fn FontMetrics::strikethrough_thickness(self : FontMetrics) -> Int {
+pub fn FontMetrics::strikethrough_thickness(self : FontMetrics) -> Int32 {
   let self_h = self.0
-  let raw = c_pango_font_metrics_get_strikethrough_thickness_method_FontMetrics(self_h)
+  let raw = c_pango_font_metrics_get_strikethrough_thickness_method_FontMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_underline_position_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_underline_position"
+extern "C" fn c_pango_font_metrics_get_underline_position_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_underline_position"
 
 ///|
 /// Gets the suggested position to draw the underline.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_underline_position.html>
-pub fn FontMetrics::underline_position(self : FontMetrics) -> Int {
+pub fn FontMetrics::underline_position(self : FontMetrics) -> Int32 {
   let self_h = self.0
-  let raw = c_pango_font_metrics_get_underline_position_method_FontMetrics(self_h)
+  let raw = c_pango_font_metrics_get_underline_position_method_FontMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_metrics_get_underline_thickness_method_FontMetrics(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_font_metrics_get_underline_thickness"
+extern "C" fn c_pango_font_metrics_get_underline_thickness_method_FontMetrics(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_font_metrics_get_underline_thickness"
 
 ///|
 /// Gets the suggested thickness to draw for the underline.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.FontMetrics.get_underline_thickness.html>
-pub fn FontMetrics::underline_thickness(self : FontMetrics) -> Int {
+pub fn FontMetrics::underline_thickness(self : FontMetrics) -> Int32 {
   let self_h = self.0
-  let raw = c_pango_font_metrics_get_underline_thickness_method_FontMetrics(self_h)
+  let raw = c_pango_font_metrics_get_underline_thickness_method_FontMetrics(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
@@ -5580,23 +6021,27 @@ pub struct GlyphGeometry(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoGlyphGeometry` handle.
-pub fn GlyphGeometry::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> GlyphGeometry {
+pub fn GlyphGeometry::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> GlyphGeometry {
   GlyphGeometry(handle)
 }
 
 ///|
 /// The underlying `PangoGlyphGeometry` handle.
-pub fn GlyphGeometry::as_boxed(self : GlyphGeometry) -> @LinuxRuntime.BoxedHandle {
+pub fn GlyphGeometry::as_boxed(
+  self : GlyphGeometry,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GlyphGeometry with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GlyphGeometry with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GlyphGeometry with equal(self, other) {
+pub impl Eq for GlyphGeometry with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5604,7 +6049,7 @@ pub impl Eq for GlyphGeometry with equal(self, other) {
 pub extend GlyphGeometry with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GlyphGeometry with hash_combine(self, hasher) {
+pub impl Hash for GlyphGeometry with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5612,7 +6057,7 @@ pub impl Hash for GlyphGeometry with hash_combine(self, hasher) {
 pub extend GlyphGeometry with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GlyphGeometry with output(self, logger) {
+pub impl Show for GlyphGeometry with fn output(self, logger) {
   logger.write_string("GlyphGeometry@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5620,7 +6065,7 @@ pub impl Show for GlyphGeometry with output(self, logger) {
 pub extend GlyphGeometry with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GlyphGeometry with to_repr(self) {
+pub impl @debug.Debug for GlyphGeometry with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5628,21 +6073,29 @@ pub impl @debug.Debug for GlyphGeometry with to_repr(self) {
 pub extend GlyphGeometry with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_GlyphGeometry_new_fields(f_width : Int, f_x_offset : Int, f_y_offset : Int) -> @LinuxRuntime.BoxedHandle = "mbt_pango_glyph_geometry_new_fields"
+extern "C" fn c_GlyphGeometry_new_fields(
+  f_width : Int32,
+  f_x_offset : Int32,
+  f_y_offset : Int32,
+) -> @LinuxRuntime.BoxedHandle = "mbt_pango_glyph_geometry_new_fields"
 
 ///|
 /// A new `mbt_pango_rec_GlyphGeometry` from its fields (copied into a boxed value).
-pub fn GlyphGeometry::new(width? : Int = 0, x_offset? : Int = 0, y_offset? : Int = 0) -> GlyphGeometry {
+pub fn GlyphGeometry::new(
+  width~ : Int32 = 0,
+  x_offset~ : Int32 = 0,
+  y_offset~ : Int32 = 0,
+) -> GlyphGeometry {
   GlyphGeometry(c_GlyphGeometry_new_fields(width, x_offset, y_offset))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphGeometry_get_width(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_glyph_geometry_get_width"
+extern "C" fn c_GlyphGeometry_get_width(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_pango_glyph_geometry_get_width"
 
 ///|
 /// The `width` field of `mbt_pango_rec_GlyphGeometry`.
-pub fn GlyphGeometry::width(self : GlyphGeometry) -> Int {
+pub fn GlyphGeometry::width(self : GlyphGeometry) -> Int32 {
   let v = c_GlyphGeometry_get_width(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -5650,22 +6103,27 @@ pub fn GlyphGeometry::width(self : GlyphGeometry) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphGeometry_set_width(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_pango_glyph_geometry_set_width"
+extern "C" fn c_GlyphGeometry_set_width(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_pango_glyph_geometry_set_width"
 
 ///|
 /// Set the `width` field of `mbt_pango_rec_GlyphGeometry`.
-pub fn GlyphGeometry::set_width(self : GlyphGeometry, val : Int) -> Unit {
+pub fn GlyphGeometry::set_width(self : GlyphGeometry, val : Int32) -> Unit {
   c_GlyphGeometry_set_width(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphGeometry_get_x_offset(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_glyph_geometry_get_x_offset"
+extern "C" fn c_GlyphGeometry_get_x_offset(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_glyph_geometry_get_x_offset"
 
 ///|
 /// The `x_offset` field of `mbt_pango_rec_GlyphGeometry`.
-pub fn GlyphGeometry::x_offset(self : GlyphGeometry) -> Int {
+pub fn GlyphGeometry::x_offset(self : GlyphGeometry) -> Int32 {
   let v = c_GlyphGeometry_get_x_offset(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -5673,22 +6131,27 @@ pub fn GlyphGeometry::x_offset(self : GlyphGeometry) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphGeometry_set_x_offset(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_pango_glyph_geometry_set_x_offset"
+extern "C" fn c_GlyphGeometry_set_x_offset(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_pango_glyph_geometry_set_x_offset"
 
 ///|
 /// Set the `x_offset` field of `mbt_pango_rec_GlyphGeometry`.
-pub fn GlyphGeometry::set_x_offset(self : GlyphGeometry, val : Int) -> Unit {
+pub fn GlyphGeometry::set_x_offset(self : GlyphGeometry, val : Int32) -> Unit {
   c_GlyphGeometry_set_x_offset(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphGeometry_get_y_offset(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_glyph_geometry_get_y_offset"
+extern "C" fn c_GlyphGeometry_get_y_offset(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_glyph_geometry_get_y_offset"
 
 ///|
 /// The `y_offset` field of `mbt_pango_rec_GlyphGeometry`.
-pub fn GlyphGeometry::y_offset(self : GlyphGeometry) -> Int {
+pub fn GlyphGeometry::y_offset(self : GlyphGeometry) -> Int32 {
   let v = c_GlyphGeometry_get_y_offset(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -5696,11 +6159,14 @@ pub fn GlyphGeometry::y_offset(self : GlyphGeometry) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphGeometry_set_y_offset(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_pango_glyph_geometry_set_y_offset"
+extern "C" fn c_GlyphGeometry_set_y_offset(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_pango_glyph_geometry_set_y_offset"
 
 ///|
 /// Set the `y_offset` field of `mbt_pango_rec_GlyphGeometry`.
-pub fn GlyphGeometry::set_y_offset(self : GlyphGeometry, val : Int) -> Unit {
+pub fn GlyphGeometry::set_y_offset(self : GlyphGeometry, val : Int32) -> Unit {
   c_GlyphGeometry_set_y_offset(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -5725,12 +6191,12 @@ pub fn GlyphInfo::as_boxed(self : GlyphInfo) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GlyphInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GlyphInfo with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GlyphInfo with equal(self, other) {
+pub impl Eq for GlyphInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5738,7 +6204,7 @@ pub impl Eq for GlyphInfo with equal(self, other) {
 pub extend GlyphInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GlyphInfo with hash_combine(self, hasher) {
+pub impl Hash for GlyphInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5746,7 +6212,7 @@ pub impl Hash for GlyphInfo with hash_combine(self, hasher) {
 pub extend GlyphInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GlyphInfo with output(self, logger) {
+pub impl Show for GlyphInfo with fn output(self, logger) {
   logger.write_string("GlyphInfo@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5754,7 +6220,7 @@ pub impl Show for GlyphInfo with output(self, logger) {
 pub extend GlyphInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GlyphInfo with to_repr(self) {
+pub impl @debug.Debug for GlyphInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5790,12 +6256,12 @@ pub fn GlyphItem::as_boxed(self : GlyphItem) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GlyphItem with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GlyphItem with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GlyphItem with equal(self, other) {
+pub impl Eq for GlyphItem with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5803,7 +6269,7 @@ pub impl Eq for GlyphItem with equal(self, other) {
 pub extend GlyphItem with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GlyphItem with hash_combine(self, hasher) {
+pub impl Hash for GlyphItem with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5811,7 +6277,7 @@ pub impl Hash for GlyphItem with hash_combine(self, hasher) {
 pub extend GlyphItem with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GlyphItem with output(self, logger) {
+pub impl Show for GlyphItem with fn output(self, logger) {
   logger.write_string("GlyphItem@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5819,7 +6285,7 @@ pub impl Show for GlyphItem with output(self, logger) {
 pub extend GlyphItem with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GlyphItem with to_repr(self) {
+pub impl @debug.Debug for GlyphItem with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5836,12 +6302,12 @@ pub fn GlyphItem::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GlyphItem with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for GlyphItem with fn from_boxed(h) {
   GlyphItem(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GlyphItem with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for GlyphItem with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GlyphItem_get_type())
 }
 
@@ -5856,7 +6322,9 @@ pub fn GlyphItem::new() -> GlyphItem {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_glyph_item_copy_method_GlyphItem(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_glyph_item_copy"
+extern "C" fn c_pango_glyph_item_copy_method_GlyphItem(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_glyph_item_copy"
 
 ///|
 /// Make a deep copy of an existing `PangoGlyphItem` structure.
@@ -5871,7 +6339,11 @@ pub fn GlyphItem::copy(self : GlyphItem) -> GlyphItem? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_glyph_item_split_method_GlyphItem(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_glyph_item_split"
+extern "C" fn c_pango_glyph_item_split_method_GlyphItem(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_glyph_item_split"
 
 ///|
 /// Modifies @orig to cover only the text after @split_index, and
@@ -5879,10 +6351,16 @@ extern "C" fn c_pango_glyph_item_split_method_GlyphItem(self_h : @LinuxRuntime.B
 /// used to be in @orig.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphItem.split.html>
-pub fn GlyphItem::split(self : GlyphItem, text : String, split_index : Int) -> GlyphItem? {
+pub fn GlyphItem::split(
+  self : GlyphItem,
+  text : String,
+  split_index : Int32,
+) -> GlyphItem? {
   let self_h = self.0
   let arg_0 = text
-  let raw = c_pango_glyph_item_split_method_GlyphItem(self_h, arg_0, split_index)
+  let raw = c_pango_glyph_item_split_method_GlyphItem(
+    self_h, arg_0, split_index,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(GlyphItem::from_boxed)
@@ -5897,23 +6375,27 @@ pub struct GlyphItemIter(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoGlyphItemIter` handle.
-pub fn GlyphItemIter::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> GlyphItemIter {
+pub fn GlyphItemIter::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> GlyphItemIter {
   GlyphItemIter(handle)
 }
 
 ///|
 /// The underlying `PangoGlyphItemIter` handle.
-pub fn GlyphItemIter::as_boxed(self : GlyphItemIter) -> @LinuxRuntime.BoxedHandle {
+pub fn GlyphItemIter::as_boxed(
+  self : GlyphItemIter,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GlyphItemIter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GlyphItemIter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GlyphItemIter with equal(self, other) {
+pub impl Eq for GlyphItemIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5921,7 +6403,7 @@ pub impl Eq for GlyphItemIter with equal(self, other) {
 pub extend GlyphItemIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GlyphItemIter with hash_combine(self, hasher) {
+pub impl Hash for GlyphItemIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5929,7 +6411,7 @@ pub impl Hash for GlyphItemIter with hash_combine(self, hasher) {
 pub extend GlyphItemIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GlyphItemIter with output(self, logger) {
+pub impl Show for GlyphItemIter with fn output(self, logger) {
   logger.write_string("GlyphItemIter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5937,7 +6419,7 @@ pub impl Show for GlyphItemIter with output(self, logger) {
 pub extend GlyphItemIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GlyphItemIter with to_repr(self) {
+pub impl @debug.Debug for GlyphItemIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5954,12 +6436,12 @@ pub fn GlyphItemIter::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GlyphItemIter with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for GlyphItemIter with fn from_boxed(h) {
   GlyphItemIter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GlyphItemIter with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for GlyphItemIter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GlyphItemIter_get_type())
 }
 
@@ -5974,7 +6456,9 @@ pub fn GlyphItemIter::new() -> GlyphItemIter {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_glyph_item_iter_copy_method_GlyphItemIter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_glyph_item_iter_copy"
+extern "C" fn c_pango_glyph_item_iter_copy_method_GlyphItemIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_glyph_item_iter_copy"
 
 ///|
 /// Make a shallow copy of an existing `PangoGlyphItemIter` structure.
@@ -5989,18 +6473,28 @@ pub fn GlyphItemIter::copy(self : GlyphItemIter) -> GlyphItemIter? {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_pango_glyph_item_iter_init_end_method_GlyphItemIter(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> Bool = "mbt_pango_glyph_item_iter_init_end"
+extern "C" fn c_pango_glyph_item_iter_init_end_method_GlyphItemIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> Bool = "mbt_pango_glyph_item_iter_init_end"
 
 ///|
 /// Initializes a `PangoGlyphItemIter` structure to point to the
 /// last cluster in a glyph item.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphItemIter.init_end.html>
-pub fn GlyphItemIter::init_end(self : GlyphItemIter, glyph_item : GlyphItem, text : String) -> Bool {
+pub fn GlyphItemIter::init_end(
+  self : GlyphItemIter,
+  glyph_item : GlyphItem,
+  text : String,
+) -> Bool {
   let self_h = self.0
   let arg_0 = glyph_item.as_boxed()
   let arg_1 = text
-  let raw = c_pango_glyph_item_iter_init_end_method_GlyphItemIter(self_h, arg_0, arg_1)
+  let raw = c_pango_glyph_item_iter_init_end_method_GlyphItemIter(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -6009,18 +6503,28 @@ pub fn GlyphItemIter::init_end(self : GlyphItemIter, glyph_item : GlyphItem, tex
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_pango_glyph_item_iter_init_start_method_GlyphItemIter(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> Bool = "mbt_pango_glyph_item_iter_init_start"
+extern "C" fn c_pango_glyph_item_iter_init_start_method_GlyphItemIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> Bool = "mbt_pango_glyph_item_iter_init_start"
 
 ///|
 /// Initializes a `PangoGlyphItemIter` structure to point to the
 /// first cluster in a glyph item.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphItemIter.init_start.html>
-pub fn GlyphItemIter::init_start(self : GlyphItemIter, glyph_item : GlyphItem, text : String) -> Bool {
+pub fn GlyphItemIter::init_start(
+  self : GlyphItemIter,
+  glyph_item : GlyphItem,
+  text : String,
+) -> Bool {
   let self_h = self.0
   let arg_0 = glyph_item.as_boxed()
   let arg_1 = text
-  let raw = c_pango_glyph_item_iter_init_start_method_GlyphItemIter(self_h, arg_0, arg_1)
+  let raw = c_pango_glyph_item_iter_init_start_method_GlyphItemIter(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -6029,7 +6533,9 @@ pub fn GlyphItemIter::init_start(self : GlyphItemIter, glyph_item : GlyphItem, t
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_glyph_item_iter_next_cluster_method_GlyphItemIter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_glyph_item_iter_next_cluster"
+extern "C" fn c_pango_glyph_item_iter_next_cluster_method_GlyphItemIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_glyph_item_iter_next_cluster"
 
 ///|
 /// Advances the iterator to the next cluster in the glyph item.
@@ -6044,7 +6550,9 @@ pub fn GlyphItemIter::next_cluster(self : GlyphItemIter) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_glyph_item_iter_prev_cluster_method_GlyphItemIter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_glyph_item_iter_prev_cluster"
+extern "C" fn c_pango_glyph_item_iter_prev_cluster_method_GlyphItemIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_glyph_item_iter_prev_cluster"
 
 ///|
 /// Moves the iterator to the preceding cluster in the glyph item.
@@ -6067,7 +6575,9 @@ pub struct GlyphString(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoGlyphString` handle.
-pub fn GlyphString::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> GlyphString {
+pub fn GlyphString::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> GlyphString {
   GlyphString(handle)
 }
 
@@ -6078,12 +6588,12 @@ pub fn GlyphString::as_boxed(self : GlyphString) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GlyphString with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GlyphString with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GlyphString with equal(self, other) {
+pub impl Eq for GlyphString with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6091,7 +6601,7 @@ pub impl Eq for GlyphString with equal(self, other) {
 pub extend GlyphString with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GlyphString with hash_combine(self, hasher) {
+pub impl Hash for GlyphString with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6099,7 +6609,7 @@ pub impl Hash for GlyphString with hash_combine(self, hasher) {
 pub extend GlyphString with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GlyphString with output(self, logger) {
+pub impl Show for GlyphString with fn output(self, logger) {
   logger.write_string("GlyphString@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6107,7 +6617,7 @@ pub impl Show for GlyphString with output(self, logger) {
 pub extend GlyphString with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GlyphString with to_repr(self) {
+pub impl @debug.Debug for GlyphString with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6124,12 +6634,12 @@ pub fn GlyphString::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GlyphString with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for GlyphString with fn from_boxed(h) {
   GlyphString(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GlyphString with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for GlyphString with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GlyphString_get_type())
 }
 
@@ -6150,7 +6660,9 @@ pub fn GlyphString::new() -> GlyphString {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_glyph_string_copy_method_GlyphString(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_glyph_string_copy"
+extern "C" fn c_pango_glyph_string_copy_method_GlyphString(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_glyph_string_copy"
 
 ///|
 /// Copy a glyph string and associated storage.
@@ -6164,62 +6676,130 @@ pub fn GlyphString::copy(self : GlyphString) -> GlyphString? {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_method_GlyphString_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_method_GlyphString_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_method_GlyphString_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_method_GlyphString_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, p_0, out_ptrs)
-extern "C" fn c_pango_glyph_string_extents_method_GlyphString(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_glyph_string_extents"
+extern "C" fn c_pango_glyph_string_extents_method_GlyphString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_glyph_string_extents"
 
 ///|
 /// Compute the logical and ink extents of a glyph string.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphString.extents.html>
-pub fn GlyphString::extents(self : GlyphString, font : &IsFont) -> (Rectangle, Rectangle) {
+pub fn GlyphString::extents(
+  self : GlyphString,
+  font : &IsFont,
+) -> (Rectangle, Rectangle) {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(font)
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_glyph_string_extents_method_GlyphString(self_h, arg_0, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_method_GlyphString_0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_method_GlyphString_1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_method_GlyphString_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_method_GlyphString_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_range_method_GlyphString_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_range_method_GlyphString_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_range_method_GlyphString_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_range_method_GlyphString_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, p_2, out_ptrs)
-extern "C" fn c_pango_glyph_string_extents_range_method_GlyphString(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_glyph_string_extents_range"
+extern "C" fn c_pango_glyph_string_extents_range_method_GlyphString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_glyph_string_extents_range"
 
 ///|
 /// Computes the extents of a sub-portion of a glyph string.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphString.extents_range.html>
-pub fn GlyphString::extents_range(self : GlyphString, start : Int, end : Int, font : &IsFont) -> (Rectangle, Rectangle) {
+pub fn GlyphString::extents_range(
+  self : GlyphString,
+  start : Int32,
+  end : Int32,
+  font : &IsFont,
+) -> (Rectangle, Rectangle) {
   let self_h = self.0
   let arg_2 = @LinuxRuntime.IsGObject::as_gobject(font)
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
-  c_pango_glyph_string_extents_range_method_GlyphString(self_h, start, end, arg_2, out_ptrs)
+  c_pango_glyph_string_extents_range_method_GlyphString(
+    self_h, start, end, arg_2, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_2)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_range_method_GlyphString_0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_range_method_GlyphString_1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_range_method_GlyphString_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_glyph_string_extents_range_method_GlyphString_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_glyph_string_get_width_method_GlyphString(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_glyph_string_get_width"
+extern "C" fn c_pango_glyph_string_get_width_method_GlyphString(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_glyph_string_get_width"
 
 ///|
 /// Computes the logical width of the glyph string.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphString.get_width.html>
-pub fn GlyphString::width(self : GlyphString) -> Int {
+pub fn GlyphString::width(self : GlyphString) -> Int32 {
   let self_h = self.0
   let raw = c_pango_glyph_string_get_width_method_GlyphString(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -6228,18 +6808,35 @@ pub fn GlyphString::width(self : GlyphString) -> Int {
 
 ///|
 #borrow(self_h, p_0, p_2, out_buf)
-extern "C" fn c_pango_glyph_string_index_to_x_method_GlyphString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle, p_3 : Int, p_4 : Bool, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_glyph_string_index_to_x"
+extern "C" fn c_pango_glyph_string_index_to_x_method_GlyphString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : Int32,
+  p_4 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_glyph_string_index_to_x"
 
 ///|
 /// Converts from character position to x position.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphString.index_to_x.html>
-pub fn GlyphString::index_to_x(self : GlyphString, text : String, length : Int, analysis : Analysis, index : Int, trailing : Bool) -> Int {
+pub fn GlyphString::index_to_x(
+  self : GlyphString,
+  text : String,
+  length : Int32,
+  analysis : Analysis,
+  index : Int32,
+  trailing : Bool,
+) -> Int32 {
   let self_h = self.0
   let arg_0 = text
   let arg_2 = analysis.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
-  c_pango_glyph_string_index_to_x_method_GlyphString(self_h, arg_0, length, arg_2, index, trailing, out_buf)
+  c_pango_glyph_string_index_to_x_method_GlyphString(
+    self_h, arg_0, length, arg_2, index, trailing, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_2)
@@ -6248,13 +6845,16 @@ pub fn GlyphString::index_to_x(self : GlyphString, text : String, length : Int, 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_glyph_string_set_size_method_GlyphString(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_pango_glyph_string_set_size"
+extern "C" fn c_pango_glyph_string_set_size_method_GlyphString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_glyph_string_set_size"
 
 ///|
 /// Resize a glyph string to the given length.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphString.set_size.html>
-pub fn GlyphString::set_size(self : GlyphString, new_len : Int) -> Unit {
+pub fn GlyphString::set_size(self : GlyphString, new_len : Int32) -> Unit {
   let self_h = self.0
   c_pango_glyph_string_set_size_method_GlyphString(self_h, new_len)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -6262,18 +6862,33 @@ pub fn GlyphString::set_size(self : GlyphString, new_len : Int) -> Unit {
 
 ///|
 #borrow(self_h, p_0, p_2, out_buf)
-extern "C" fn c_pango_glyph_string_x_to_index_method_GlyphString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle, p_3 : Int, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_glyph_string_x_to_index"
+extern "C" fn c_pango_glyph_string_x_to_index_method_GlyphString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_glyph_string_x_to_index"
 
 ///|
 /// Convert from x offset to character position.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.GlyphString.x_to_index.html>
-pub fn GlyphString::x_to_index(self : GlyphString, text : String, length : Int, analysis : Analysis, x_pos : Int) -> (Int, Int) {
+pub fn GlyphString::x_to_index(
+  self : GlyphString,
+  text : String,
+  length : Int32,
+  analysis : Analysis,
+  x_pos : Int32,
+) -> (Int32, Int32) {
   let self_h = self.0
   let arg_0 = text
   let arg_2 = analysis.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  c_pango_glyph_string_x_to_index_method_GlyphString(self_h, arg_0, length, arg_2, x_pos, out_buf)
+  c_pango_glyph_string_x_to_index_method_GlyphString(
+    self_h, arg_0, length, arg_2, x_pos, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_2)
@@ -6289,7 +6904,9 @@ pub struct GlyphVisAttr(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `PangoGlyphVisAttr` handle.
-pub fn GlyphVisAttr::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> GlyphVisAttr {
+pub fn GlyphVisAttr::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> GlyphVisAttr {
   GlyphVisAttr(handle)
 }
 
@@ -6300,12 +6917,12 @@ pub fn GlyphVisAttr::as_boxed(self : GlyphVisAttr) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GlyphVisAttr with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GlyphVisAttr with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GlyphVisAttr with equal(self, other) {
+pub impl Eq for GlyphVisAttr with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6313,7 +6930,7 @@ pub impl Eq for GlyphVisAttr with equal(self, other) {
 pub extend GlyphVisAttr with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GlyphVisAttr with hash_combine(self, hasher) {
+pub impl Hash for GlyphVisAttr with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6321,7 +6938,7 @@ pub impl Hash for GlyphVisAttr with hash_combine(self, hasher) {
 pub extend GlyphVisAttr with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GlyphVisAttr with output(self, logger) {
+pub impl Show for GlyphVisAttr with fn output(self, logger) {
   logger.write_string("GlyphVisAttr@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6329,7 +6946,7 @@ pub impl Show for GlyphVisAttr with output(self, logger) {
 pub extend GlyphVisAttr with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GlyphVisAttr with to_repr(self) {
+pub impl @debug.Debug for GlyphVisAttr with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6337,21 +6954,35 @@ pub impl @debug.Debug for GlyphVisAttr with to_repr(self) {
 pub extend GlyphVisAttr with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_GlyphVisAttr_new_fields(f_is_cluster_start : UInt, f_unsafe_to_break : UInt, f_unsafe_to_concat : UInt) -> @LinuxRuntime.BoxedHandle = "mbt_pango_glyph_vis_attr_new_fields"
+extern "C" fn c_GlyphVisAttr_new_fields(
+  f_is_cluster_start : UInt32,
+  f_unsafe_to_break : UInt32,
+  f_unsafe_to_concat : UInt32,
+) -> @LinuxRuntime.BoxedHandle = "mbt_pango_glyph_vis_attr_new_fields"
 
 ///|
 /// A new `mbt_pango_rec_GlyphVisAttr` from its fields (copied into a boxed value).
-pub fn GlyphVisAttr::new(is_cluster_start? : UInt = 0, unsafe_to_break? : UInt = 0, unsafe_to_concat? : UInt = 0) -> GlyphVisAttr {
-  GlyphVisAttr(c_GlyphVisAttr_new_fields(is_cluster_start, unsafe_to_break, unsafe_to_concat))
+pub fn GlyphVisAttr::new(
+  is_cluster_start~ : UInt32 = 0,
+  unsafe_to_break~ : UInt32 = 0,
+  unsafe_to_concat~ : UInt32 = 0,
+) -> GlyphVisAttr {
+  GlyphVisAttr(
+    c_GlyphVisAttr_new_fields(
+      is_cluster_start, unsafe_to_break, unsafe_to_concat,
+    ),
+  )
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphVisAttr_get_is_cluster_start(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_pango_glyph_vis_attr_get_is_cluster_start"
+extern "C" fn c_GlyphVisAttr_get_is_cluster_start(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_pango_glyph_vis_attr_get_is_cluster_start"
 
 ///|
 /// The `is_cluster_start` field of `mbt_pango_rec_GlyphVisAttr`.
-pub fn GlyphVisAttr::is_cluster_start(self : GlyphVisAttr) -> UInt {
+pub fn GlyphVisAttr::is_cluster_start(self : GlyphVisAttr) -> UInt32 {
   let v = c_GlyphVisAttr_get_is_cluster_start(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -6359,22 +6990,30 @@ pub fn GlyphVisAttr::is_cluster_start(self : GlyphVisAttr) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphVisAttr_set_is_cluster_start(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_pango_glyph_vis_attr_set_is_cluster_start"
+extern "C" fn c_GlyphVisAttr_set_is_cluster_start(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_pango_glyph_vis_attr_set_is_cluster_start"
 
 ///|
 /// Set the `is_cluster_start` field of `mbt_pango_rec_GlyphVisAttr`.
-pub fn GlyphVisAttr::set_is_cluster_start(self : GlyphVisAttr, val : UInt) -> Unit {
+pub fn GlyphVisAttr::set_is_cluster_start(
+  self : GlyphVisAttr,
+  val : UInt32,
+) -> Unit {
   c_GlyphVisAttr_set_is_cluster_start(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphVisAttr_get_unsafe_to_break(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_pango_glyph_vis_attr_get_unsafe_to_break"
+extern "C" fn c_GlyphVisAttr_get_unsafe_to_break(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_pango_glyph_vis_attr_get_unsafe_to_break"
 
 ///|
 /// The `unsafe_to_break` field of `mbt_pango_rec_GlyphVisAttr`.
-pub fn GlyphVisAttr::unsafe_to_break(self : GlyphVisAttr) -> UInt {
+pub fn GlyphVisAttr::unsafe_to_break(self : GlyphVisAttr) -> UInt32 {
   let v = c_GlyphVisAttr_get_unsafe_to_break(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -6382,22 +7021,30 @@ pub fn GlyphVisAttr::unsafe_to_break(self : GlyphVisAttr) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphVisAttr_set_unsafe_to_break(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_pango_glyph_vis_attr_set_unsafe_to_break"
+extern "C" fn c_GlyphVisAttr_set_unsafe_to_break(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_pango_glyph_vis_attr_set_unsafe_to_break"
 
 ///|
 /// Set the `unsafe_to_break` field of `mbt_pango_rec_GlyphVisAttr`.
-pub fn GlyphVisAttr::set_unsafe_to_break(self : GlyphVisAttr, val : UInt) -> Unit {
+pub fn GlyphVisAttr::set_unsafe_to_break(
+  self : GlyphVisAttr,
+  val : UInt32,
+) -> Unit {
   c_GlyphVisAttr_set_unsafe_to_break(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphVisAttr_get_unsafe_to_concat(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_pango_glyph_vis_attr_get_unsafe_to_concat"
+extern "C" fn c_GlyphVisAttr_get_unsafe_to_concat(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_pango_glyph_vis_attr_get_unsafe_to_concat"
 
 ///|
 /// The `unsafe_to_concat` field of `mbt_pango_rec_GlyphVisAttr`.
-pub fn GlyphVisAttr::unsafe_to_concat(self : GlyphVisAttr) -> UInt {
+pub fn GlyphVisAttr::unsafe_to_concat(self : GlyphVisAttr) -> UInt32 {
   let v = c_GlyphVisAttr_get_unsafe_to_concat(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -6405,11 +7052,17 @@ pub fn GlyphVisAttr::unsafe_to_concat(self : GlyphVisAttr) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_GlyphVisAttr_set_unsafe_to_concat(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_pango_glyph_vis_attr_set_unsafe_to_concat"
+extern "C" fn c_GlyphVisAttr_set_unsafe_to_concat(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_pango_glyph_vis_attr_set_unsafe_to_concat"
 
 ///|
 /// Set the `unsafe_to_concat` field of `mbt_pango_rec_GlyphVisAttr`.
-pub fn GlyphVisAttr::set_unsafe_to_concat(self : GlyphVisAttr, val : UInt) -> Unit {
+pub fn GlyphVisAttr::set_unsafe_to_concat(
+  self : GlyphVisAttr,
+  val : UInt32,
+) -> Unit {
   c_GlyphVisAttr_set_unsafe_to_concat(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -6433,12 +7086,12 @@ pub fn Item::as_boxed(self : Item) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Item with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Item with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Item with equal(self, other) {
+pub impl Eq for Item with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6446,7 +7099,7 @@ pub impl Eq for Item with equal(self, other) {
 pub extend Item with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Item with hash_combine(self, hasher) {
+pub impl Hash for Item with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6454,7 +7107,7 @@ pub impl Hash for Item with hash_combine(self, hasher) {
 pub extend Item with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Item with output(self, logger) {
+pub impl Show for Item with fn output(self, logger) {
   logger.write_string("Item@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6462,7 +7115,7 @@ pub impl Show for Item with output(self, logger) {
 pub extend Item with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Item with to_repr(self) {
+pub impl @debug.Debug for Item with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6479,12 +7132,12 @@ pub fn Item::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Item with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Item with fn from_boxed(h) {
   Item(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Item with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Item with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Item_get_type())
 }
 
@@ -6505,7 +7158,10 @@ pub fn Item::new() -> Item {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_item_apply_attrs_method_Item(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_item_apply_attrs"
+extern "C" fn c_pango_item_apply_attrs_method_Item(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_item_apply_attrs"
 
 ///|
 /// Add attributes to a `PangoItem`.
@@ -6521,7 +7177,9 @@ pub fn Item::apply_attrs(self : Item, iter : AttrIterator) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_item_copy_method_Item(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_item_copy"
+extern "C" fn c_pango_item_copy_method_Item(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_item_copy"
 
 ///|
 /// Copy an existing `PangoItem` structure.
@@ -6536,7 +7194,11 @@ pub fn Item::copy(self : Item) -> Item? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_item_split_method_Item(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_item_split"
+extern "C" fn c_pango_item_split_method_Item(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_item_split"
 
 ///|
 /// Modifies @orig to cover only the text after @split_index, and
@@ -6544,7 +7206,11 @@ extern "C" fn c_pango_item_split_method_Item(self_h : @LinuxRuntime.BoxedHandle,
 /// used to be in @orig.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.Item.split.html>
-pub fn Item::split(self : Item, split_index : Int, split_offset : Int) -> Item {
+pub fn Item::split(
+  self : Item,
+  split_index : Int32,
+  split_offset : Int32,
+) -> Item {
   let self_h = self.0
   let raw = c_pango_item_split_method_Item(self_h, split_index, split_offset)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -6574,12 +7240,12 @@ pub fn Language::as_boxed(self : Language) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Language with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Language with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Language with equal(self, other) {
+pub impl Eq for Language with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6587,7 +7253,7 @@ pub impl Eq for Language with equal(self, other) {
 pub extend Language with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Language with hash_combine(self, hasher) {
+pub impl Hash for Language with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6595,7 +7261,7 @@ pub impl Hash for Language with hash_combine(self, hasher) {
 pub extend Language with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Language with output(self, logger) {
+pub impl Show for Language with fn output(self, logger) {
   logger.write_string("Language@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6603,7 +7269,7 @@ pub impl Show for Language with output(self, logger) {
 pub extend Language with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Language with to_repr(self) {
+pub impl @debug.Debug for Language with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6620,18 +7286,20 @@ pub fn Language::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Language with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Language with fn from_boxed(h) {
   Language(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Language with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Language with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Language_get_type())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_language_get_sample_string_method_Language(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_language_get_sample_string"
+extern "C" fn c_pango_language_get_sample_string_method_Language(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_language_get_sample_string"
 
 ///|
 /// Get a string that is representative of the characters needed to
@@ -6647,7 +7315,10 @@ pub fn Language::sample_string(self : Language) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_language_includes_script_method_Language(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Bool = "mbt_pango_language_includes_script"
+extern "C" fn c_pango_language_includes_script_method_Language(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_pango_language_includes_script"
 
 ///|
 /// Determines if @script is one of the scripts used to
@@ -6656,14 +7327,20 @@ extern "C" fn c_pango_language_includes_script_method_Language(self_h : @LinuxRu
 /// Docs: <https://docs.gtk.org/Pango/method.Language.includes_script.html>
 pub fn Language::includes_script(self : Language, script : Script) -> Bool {
   let self_h = self.0
-  let raw = c_pango_language_includes_script_method_Language(self_h, script.to_raw())
+  let raw = c_pango_language_includes_script_method_Language(
+    self_h,
+    script.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_language_matches_method_Language(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_pango_language_matches"
+extern "C" fn c_pango_language_matches_method_Language(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_pango_language_matches"
 
 ///|
 /// Checks if a language tag matches one of the elements in a list of
@@ -6681,7 +7358,9 @@ pub fn Language::matches(self : Language, range_list : String) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_language_to_string_method_Language(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_language_to_string"
+extern "C" fn c_pango_language_to_string_method_Language(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_language_to_string"
 
 ///|
 /// Gets the RFC-3066 format string representing the given language tag.
@@ -6696,7 +7375,9 @@ pub fn Language::to_str(self : Language) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_language_from_string_function_Language(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_language_from_string"
+extern "C" fn c_pango_language_from_string_function_Language(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_language_from_string"
 
 ///|
 /// Convert a language tag to a `PangoLanguage`.
@@ -6744,12 +7425,12 @@ pub fn LayoutIter::as_boxed(self : LayoutIter) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for LayoutIter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for LayoutIter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for LayoutIter with equal(self, other) {
+pub impl Eq for LayoutIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6757,7 +7438,7 @@ pub impl Eq for LayoutIter with equal(self, other) {
 pub extend LayoutIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LayoutIter with hash_combine(self, hasher) {
+pub impl Hash for LayoutIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6765,7 +7446,7 @@ pub impl Hash for LayoutIter with hash_combine(self, hasher) {
 pub extend LayoutIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LayoutIter with output(self, logger) {
+pub impl Show for LayoutIter with fn output(self, logger) {
   logger.write_string("LayoutIter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6773,7 +7454,7 @@ pub impl Show for LayoutIter with output(self, logger) {
 pub extend LayoutIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LayoutIter with to_repr(self) {
+pub impl @debug.Debug for LayoutIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6790,18 +7471,20 @@ pub fn LayoutIter::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for LayoutIter with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for LayoutIter with fn from_boxed(h) {
   LayoutIter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for LayoutIter with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for LayoutIter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_LayoutIter_get_type())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_at_last_line_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_layout_iter_at_last_line"
+extern "C" fn c_pango_layout_iter_at_last_line_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_layout_iter_at_last_line"
 
 ///|
 /// Determines whether @iter is on the last line of the layout.
@@ -6816,7 +7499,9 @@ pub fn LayoutIter::at_last_line(self : LayoutIter) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_copy_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_copy"
+extern "C" fn c_pango_layout_iter_copy_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_copy"
 
 ///|
 /// Copies a `PangoLayoutIter`.
@@ -6831,14 +7516,16 @@ pub fn LayoutIter::copy(self : LayoutIter) -> LayoutIter? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_get_baseline_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_layout_iter_get_baseline"
+extern "C" fn c_pango_layout_iter_get_baseline_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_layout_iter_get_baseline"
 
 ///|
 /// Gets the Y position of the current line's baseline, in layout
 /// coordinates.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutIter.get_baseline.html>
-pub fn LayoutIter::baseline(self : LayoutIter) -> Int {
+pub fn LayoutIter::baseline(self : LayoutIter) -> Int32 {
   let self_h = self.0
   let raw = c_pango_layout_iter_get_baseline_method_LayoutIter(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -6847,7 +7534,9 @@ pub fn LayoutIter::baseline(self : LayoutIter) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_get_char_extents_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_get_char_extents"
+extern "C" fn c_pango_layout_iter_get_char_extents_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_get_char_extents"
 
 ///|
 /// Gets the extents of the current character, in layout coordinates.
@@ -6864,14 +7553,23 @@ pub fn LayoutIter::char_extents(self : LayoutIter) -> Rectangle {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_cluster_extents_method_LayoutIter_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_cluster_extents_method_LayoutIter_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_cluster_extents_method_LayoutIter_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_cluster_extents_method_LayoutIter_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_iter_get_cluster_extents_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_iter_get_cluster_extents"
+extern "C" fn c_pango_layout_iter_get_cluster_extents_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_iter_get_cluster_extents"
 
 ///|
 /// Gets the extents of the current cluster, in layout coordinates.
@@ -6882,18 +7580,37 @@ pub fn LayoutIter::cluster_extents(self : LayoutIter) -> (Rectangle, Rectangle) 
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_iter_get_cluster_extents_method_LayoutIter(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_iter_get_cluster_extents_method_LayoutIter_0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_iter_get_cluster_extents_method_LayoutIter_1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_iter_get_cluster_extents_method_LayoutIter_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_iter_get_cluster_extents_method_LayoutIter_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_get_index_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_layout_iter_get_index"
+extern "C" fn c_pango_layout_iter_get_index_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_layout_iter_get_index"
 
 ///|
 /// Gets the current byte index.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutIter.get_index.html>
-pub fn LayoutIter::index(self : LayoutIter) -> Int {
+pub fn LayoutIter::index(self : LayoutIter) -> Int32 {
   let self_h = self.0
   let raw = c_pango_layout_iter_get_index_method_LayoutIter(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -6902,7 +7619,9 @@ pub fn LayoutIter::index(self : LayoutIter) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_get_layout_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_get_layout"
+extern "C" fn c_pango_layout_iter_get_layout_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_get_layout"
 
 ///|
 /// Gets the layout associated with a `PangoLayoutIter`.
@@ -6916,14 +7635,23 @@ pub fn LayoutIter::layout(self : LayoutIter) -> Layout? {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_layout_extents_method_LayoutIter_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_layout_extents_method_LayoutIter_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_layout_extents_method_LayoutIter_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_layout_extents_method_LayoutIter_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_iter_get_layout_extents_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_iter_get_layout_extents"
+extern "C" fn c_pango_layout_iter_get_layout_extents_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_iter_get_layout_extents"
 
 ///|
 /// Obtains the extents of the `PangoLayout` being iterated over.
@@ -6934,12 +7662,31 @@ pub fn LayoutIter::layout_extents(self : LayoutIter) -> (Rectangle, Rectangle) {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_iter_get_layout_extents_method_LayoutIter(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_iter_get_layout_extents_method_LayoutIter_0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_iter_get_layout_extents_method_LayoutIter_1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_iter_get_layout_extents_method_LayoutIter_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_iter_get_layout_extents_method_LayoutIter_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_get_line_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_get_line"
+extern "C" fn c_pango_layout_iter_get_line_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_get_line"
 
 ///|
 /// Gets the current line.
@@ -6953,14 +7700,23 @@ pub fn LayoutIter::line(self : LayoutIter) -> LayoutLine? {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_line_extents_method_LayoutIter_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_line_extents_method_LayoutIter_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_line_extents_method_LayoutIter_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_line_extents_method_LayoutIter_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_iter_get_line_extents_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_iter_get_line_extents"
+extern "C" fn c_pango_layout_iter_get_line_extents_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_iter_get_line_extents"
 
 ///|
 /// Obtains the extents of the current line.
@@ -6971,12 +7727,31 @@ pub fn LayoutIter::line_extents(self : LayoutIter) -> (Rectangle, Rectangle) {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_iter_get_line_extents_method_LayoutIter(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_iter_get_line_extents_method_LayoutIter_0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_iter_get_line_extents_method_LayoutIter_1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_iter_get_line_extents_method_LayoutIter_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_iter_get_line_extents_method_LayoutIter_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_get_line_readonly_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_get_line_readonly"
+extern "C" fn c_pango_layout_iter_get_line_readonly_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_iter_get_line_readonly"
 
 ///|
 /// Gets the current line for read-only access.
@@ -6991,7 +7766,10 @@ pub fn LayoutIter::line_readonly(self : LayoutIter) -> LayoutLine? {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_iter_get_line_yrange_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_iter_get_line_yrange"
+extern "C" fn c_pango_layout_iter_get_line_yrange_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_iter_get_line_yrange"
 
 ///|
 /// Divides the vertical space in the `PangoLayout` being iterated over
@@ -6999,7 +7777,7 @@ extern "C" fn c_pango_layout_iter_get_line_yrange_method_LayoutIter(self_h : @Li
 /// the current line.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutIter.get_line_yrange.html>
-pub fn LayoutIter::line_yrange(self : LayoutIter) -> (Int, Int) {
+pub fn LayoutIter::line_yrange(self : LayoutIter) -> (Int32, Int32) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_iter_get_line_yrange_method_LayoutIter(self_h, out_buf)
@@ -7009,14 +7787,16 @@ pub fn LayoutIter::line_yrange(self : LayoutIter) -> (Int, Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_get_run_baseline_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_layout_iter_get_run_baseline"
+extern "C" fn c_pango_layout_iter_get_run_baseline_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_layout_iter_get_run_baseline"
 
 ///|
 /// Gets the Y position of the current run's baseline, in layout
 /// coordinates.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutIter.get_run_baseline.html>
-pub fn LayoutIter::run_baseline(self : LayoutIter) -> Int {
+pub fn LayoutIter::run_baseline(self : LayoutIter) -> Int32 {
   let self_h = self.0
   let raw = c_pango_layout_iter_get_run_baseline_method_LayoutIter(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7024,14 +7804,23 @@ pub fn LayoutIter::run_baseline(self : LayoutIter) -> Int {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_run_extents_method_LayoutIter_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_run_extents_method_LayoutIter_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_run_extents_method_LayoutIter_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_iter_get_run_extents_method_LayoutIter_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_iter_get_run_extents_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_iter_get_run_extents"
+extern "C" fn c_pango_layout_iter_get_run_extents_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_iter_get_run_extents"
 
 ///|
 /// Gets the extents of the current run in layout coordinates.
@@ -7042,12 +7831,31 @@ pub fn LayoutIter::run_extents(self : LayoutIter) -> (Rectangle, Rectangle) {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_iter_get_run_extents_method_LayoutIter(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_iter_get_run_extents_method_LayoutIter_0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_iter_get_run_extents_method_LayoutIter_1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_iter_get_run_extents_method_LayoutIter_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_iter_get_run_extents_method_LayoutIter_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_next_char_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_layout_iter_next_char"
+extern "C" fn c_pango_layout_iter_next_char_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_layout_iter_next_char"
 
 ///|
 /// Moves @iter forward to the next character in visual order.
@@ -7062,7 +7870,9 @@ pub fn LayoutIter::next_char(self : LayoutIter) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_next_cluster_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_layout_iter_next_cluster"
+extern "C" fn c_pango_layout_iter_next_cluster_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_layout_iter_next_cluster"
 
 ///|
 /// Moves @iter forward to the next cluster in visual order.
@@ -7077,7 +7887,9 @@ pub fn LayoutIter::next_cluster(self : LayoutIter) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_next_line_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_layout_iter_next_line"
+extern "C" fn c_pango_layout_iter_next_line_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_layout_iter_next_line"
 
 ///|
 /// Moves @iter forward to the start of the next line.
@@ -7092,7 +7904,9 @@ pub fn LayoutIter::next_line(self : LayoutIter) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_iter_next_run_method_LayoutIter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_layout_iter_next_run"
+extern "C" fn c_pango_layout_iter_next_run_method_LayoutIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_layout_iter_next_run"
 
 ///|
 /// Moves @iter forward to the next run in visual order.
@@ -7125,12 +7939,12 @@ pub fn LayoutLine::as_boxed(self : LayoutLine) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for LayoutLine with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for LayoutLine with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for LayoutLine with equal(self, other) {
+pub impl Eq for LayoutLine with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7138,7 +7952,7 @@ pub impl Eq for LayoutLine with equal(self, other) {
 pub extend LayoutLine with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LayoutLine with hash_combine(self, hasher) {
+pub impl Hash for LayoutLine with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7146,7 +7960,7 @@ pub impl Hash for LayoutLine with hash_combine(self, hasher) {
 pub extend LayoutLine with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LayoutLine with output(self, logger) {
+pub impl Show for LayoutLine with fn output(self, logger) {
   logger.write_string("LayoutLine@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7154,7 +7968,7 @@ pub impl Show for LayoutLine with output(self, logger) {
 pub extend LayoutLine with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LayoutLine with to_repr(self) {
+pub impl @debug.Debug for LayoutLine with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7171,24 +7985,33 @@ pub fn LayoutLine::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for LayoutLine with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for LayoutLine with fn from_boxed(h) {
   LayoutLine(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for LayoutLine with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for LayoutLine with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_LayoutLine_get_type())
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_line_get_extents_method_LayoutLine_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_line_get_extents_method_LayoutLine_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_line_get_extents_method_LayoutLine_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_line_get_extents_method_LayoutLine_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_line_get_extents_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_line_get_extents"
+extern "C" fn c_pango_layout_line_get_extents_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_line_get_extents"
 
 ///|
 /// Computes the logical and ink extents of a layout line.
@@ -7199,19 +8022,39 @@ pub fn LayoutLine::extents(self : LayoutLine) -> (Rectangle, Rectangle) {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_line_get_extents_method_LayoutLine(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_line_get_extents_method_LayoutLine_0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_line_get_extents_method_LayoutLine_1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_line_get_extents_method_LayoutLine_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_line_get_extents_method_LayoutLine_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_line_get_height_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_line_get_height"
+extern "C" fn c_pango_layout_line_get_height_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_line_get_height"
 
 ///|
 /// Computes the height of the line, as the maximum of the heights
 /// of fonts used in this line.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutLine.get_height.html>
-pub fn LayoutLine::height(self : LayoutLine) -> Int {
+pub fn LayoutLine::height(self : LayoutLine) -> Int32 {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   c_pango_layout_line_get_height_method_LayoutLine(self_h, out_buf)
@@ -7221,13 +8064,15 @@ pub fn LayoutLine::height(self : LayoutLine) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_line_get_length_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_layout_line_get_length"
+extern "C" fn c_pango_layout_line_get_length_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_layout_line_get_length"
 
 ///|
 /// Returns the length of the line, in bytes.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutLine.get_length.html>
-pub fn LayoutLine::length(self : LayoutLine) -> Int {
+pub fn LayoutLine::length(self : LayoutLine) -> Int32 {
   let self_h = self.0
   let raw = c_pango_layout_line_get_length_method_LayoutLine(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7235,14 +8080,23 @@ pub fn LayoutLine::length(self : LayoutLine) -> Int {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_line_get_pixel_extents_method_LayoutLine_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_line_get_pixel_extents_method_LayoutLine_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_line_get_pixel_extents_method_LayoutLine_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_line_get_pixel_extents_method_LayoutLine_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_line_get_pixel_extents_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_line_get_pixel_extents"
+extern "C" fn c_pango_layout_line_get_pixel_extents_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_line_get_pixel_extents"
 
 ///|
 /// Computes the logical and ink extents of @layout_line in device units.
@@ -7253,12 +8107,31 @@ pub fn LayoutLine::pixel_extents(self : LayoutLine) -> (Rectangle, Rectangle) {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_line_get_pixel_extents_method_LayoutLine(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_line_get_pixel_extents_method_LayoutLine_0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_line_get_pixel_extents_method_LayoutLine_1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_line_get_pixel_extents_method_LayoutLine_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_line_get_pixel_extents_method_LayoutLine_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_line_get_resolved_direction_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_layout_line_get_resolved_direction"
+extern "C" fn c_pango_layout_line_get_resolved_direction_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_layout_line_get_resolved_direction"
 
 ///|
 /// Returns the resolved direction of the line.
@@ -7273,14 +8146,16 @@ pub fn LayoutLine::resolved_direction(self : LayoutLine) -> Direction {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_line_get_start_index_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_layout_line_get_start_index"
+extern "C" fn c_pango_layout_line_get_start_index_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_layout_line_get_start_index"
 
 ///|
 /// Returns the start index of the line, as byte index
 /// into the text of the layout.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutLine.get_start_index.html>
-pub fn LayoutLine::start_index(self : LayoutLine) -> Int {
+pub fn LayoutLine::start_index(self : LayoutLine) -> Int32 {
   let self_h = self.0
   let raw = c_pango_layout_line_get_start_index_method_LayoutLine(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7289,23 +8164,36 @@ pub fn LayoutLine::start_index(self : LayoutLine) -> Int {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_line_index_to_x_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Bool, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_line_index_to_x"
+extern "C" fn c_pango_layout_line_index_to_x_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_line_index_to_x"
 
 ///|
 /// Converts an index within a line to a X position.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutLine.index_to_x.html>
-pub fn LayoutLine::index_to_x(self : LayoutLine, index : Int, trailing : Bool) -> Int {
+pub fn LayoutLine::index_to_x(
+  self : LayoutLine,
+  index : Int32,
+  trailing : Bool,
+) -> Int32 {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  c_pango_layout_line_index_to_x_method_LayoutLine(self_h, index, trailing, out_buf)
+  c_pango_layout_line_index_to_x_method_LayoutLine(
+    self_h, index, trailing, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   out_buf[0].to_int()
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_line_is_paragraph_start_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_layout_line_is_paragraph_start"
+extern "C" fn c_pango_layout_line_is_paragraph_start_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_layout_line_is_paragraph_start"
 
 ///|
 /// Returns whether this is the first line of the paragraph.
@@ -7320,19 +8208,32 @@ pub fn LayoutLine::is_paragraph_start(self : LayoutLine) -> Bool {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_line_x_to_index_method_LayoutLine(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, out_buf : FixedArray[UInt64]) -> Bool = "mbt_pango_layout_line_x_to_index"
+extern "C" fn c_pango_layout_line_x_to_index_method_LayoutLine(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_pango_layout_line_x_to_index"
 
 ///|
 /// Converts from x offset to the byte index of the corresponding character
 /// within the text of the layout.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.LayoutLine.x_to_index.html>
-pub fn LayoutLine::x_to_index(self : LayoutLine, x_pos : Int) -> (Int, Int)? {
+pub fn LayoutLine::x_to_index(
+  self : LayoutLine,
+  x_pos : Int32,
+) -> (Int32, Int32)? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_pango_layout_line_x_to_index_method_LayoutLine(self_h, x_pos, out_buf)
+  let raw = c_pango_layout_line_x_to_index_method_LayoutLine(
+    self_h, x_pos, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].to_int())) } else { None }
+  if raw {
+    Some((out_buf[0].to_int(), out_buf[1].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
@@ -7355,12 +8256,12 @@ pub fn Matrix::as_boxed(self : Matrix) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Matrix with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Matrix with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Matrix with equal(self, other) {
+pub impl Eq for Matrix with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7368,7 +8269,7 @@ pub impl Eq for Matrix with equal(self, other) {
 pub extend Matrix with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Matrix with hash_combine(self, hasher) {
+pub impl Hash for Matrix with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7376,7 +8277,7 @@ pub impl Hash for Matrix with hash_combine(self, hasher) {
 pub extend Matrix with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Matrix with output(self, logger) {
+pub impl Show for Matrix with fn output(self, logger) {
   logger.write_string("Matrix@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7384,7 +8285,7 @@ pub impl Show for Matrix with output(self, logger) {
 pub extend Matrix with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Matrix with to_repr(self) {
+pub impl @debug.Debug for Matrix with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7401,21 +8302,35 @@ pub fn Matrix::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Matrix with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Matrix with fn from_boxed(h) {
   Matrix(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Matrix with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Matrix with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Matrix_get_type())
 }
 
 ///|
-extern "C" fn c_Matrix_new_fields(f_xx : Double, f_xy : Double, f_yx : Double, f_yy : Double, f_x0 : Double, f_y0 : Double) -> @LinuxRuntime.BoxedHandle = "mbt_pango_matrix_new_fields"
+extern "C" fn c_Matrix_new_fields(
+  f_xx : Double,
+  f_xy : Double,
+  f_yx : Double,
+  f_yy : Double,
+  f_x0 : Double,
+  f_y0 : Double,
+) -> @LinuxRuntime.BoxedHandle = "mbt_pango_matrix_new_fields"
 
 ///|
 /// A new `mbt_pango_rec_Matrix` from its fields (copied into a boxed value).
-pub fn Matrix::new(xx? : Double = 0.0, xy? : Double = 0.0, yx? : Double = 0.0, yy? : Double = 0.0, x0? : Double = 0.0, y0? : Double = 0.0) -> Matrix {
+pub fn Matrix::new(
+  xx~ : Double = 0.0,
+  xy~ : Double = 0.0,
+  yx~ : Double = 0.0,
+  yy~ : Double = 0.0,
+  x0~ : Double = 0.0,
+  y0~ : Double = 0.0,
+) -> Matrix {
   Matrix(c_Matrix_new_fields(xx, xy, yx, yy, x0, y0))
 }
 
@@ -7433,7 +8348,10 @@ pub fn Matrix::xx(self : Matrix) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Matrix_set_xx(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_pango_matrix_set_xx"
+extern "C" fn c_Matrix_set_xx(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_pango_matrix_set_xx"
 
 ///|
 /// Set the `xx` field of `mbt_pango_rec_Matrix`.
@@ -7456,7 +8374,10 @@ pub fn Matrix::xy(self : Matrix) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Matrix_set_xy(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_pango_matrix_set_xy"
+extern "C" fn c_Matrix_set_xy(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_pango_matrix_set_xy"
 
 ///|
 /// Set the `xy` field of `mbt_pango_rec_Matrix`.
@@ -7479,7 +8400,10 @@ pub fn Matrix::yx(self : Matrix) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Matrix_set_yx(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_pango_matrix_set_yx"
+extern "C" fn c_Matrix_set_yx(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_pango_matrix_set_yx"
 
 ///|
 /// Set the `yx` field of `mbt_pango_rec_Matrix`.
@@ -7502,7 +8426,10 @@ pub fn Matrix::yy(self : Matrix) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Matrix_set_yy(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_pango_matrix_set_yy"
+extern "C" fn c_Matrix_set_yy(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_pango_matrix_set_yy"
 
 ///|
 /// Set the `yy` field of `mbt_pango_rec_Matrix`.
@@ -7525,7 +8452,10 @@ pub fn Matrix::x0(self : Matrix) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Matrix_set_x0(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_pango_matrix_set_x0"
+extern "C" fn c_Matrix_set_x0(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_pango_matrix_set_x0"
 
 ///|
 /// Set the `x0` field of `mbt_pango_rec_Matrix`.
@@ -7548,7 +8478,10 @@ pub fn Matrix::y0(self : Matrix) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Matrix_set_y0(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_pango_matrix_set_y0"
+extern "C" fn c_Matrix_set_y0(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_pango_matrix_set_y0"
 
 ///|
 /// Set the `y0` field of `mbt_pango_rec_Matrix`.
@@ -7559,7 +8492,10 @@ pub fn Matrix::set_y0(self : Matrix, val : Double) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_matrix_concat_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_matrix_concat"
+extern "C" fn c_pango_matrix_concat_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_matrix_concat"
 
 ///|
 /// Changes the transformation represented by @matrix to be the
@@ -7577,7 +8513,9 @@ pub fn Matrix::concat(self : Matrix, new_matrix : Matrix) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_matrix_copy_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_matrix_copy"
+extern "C" fn c_pango_matrix_copy_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_matrix_copy"
 
 ///|
 /// Copies a `PangoMatrix`.
@@ -7592,7 +8530,9 @@ pub fn Matrix::copy(self : Matrix) -> Matrix? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_matrix_get_font_scale_factor_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Double = "mbt_pango_matrix_get_font_scale_factor"
+extern "C" fn c_pango_matrix_get_font_scale_factor_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Double = "mbt_pango_matrix_get_font_scale_factor"
 
 ///|
 /// Returns the scale factor of a matrix on the height of the font.
@@ -7607,7 +8547,10 @@ pub fn Matrix::font_scale_factor(self : Matrix) -> Double {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_matrix_get_font_scale_factors_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_matrix_get_font_scale_factors"
+extern "C" fn c_pango_matrix_get_font_scale_factors_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_matrix_get_font_scale_factors"
 
 ///|
 /// Calculates the scale factor of a matrix on the width and height of the font.
@@ -7623,7 +8566,9 @@ pub fn Matrix::font_scale_factors(self : Matrix) -> (Double, Double) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_matrix_get_slant_ratio_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Double = "mbt_pango_matrix_get_slant_ratio"
+extern "C" fn c_pango_matrix_get_slant_ratio_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Double = "mbt_pango_matrix_get_slant_ratio"
 
 ///|
 /// Gets the slant ratio of a matrix.
@@ -7638,7 +8583,10 @@ pub fn Matrix::slant_ratio(self : Matrix) -> Double {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_matrix_rotate_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double) -> Unit = "mbt_pango_matrix_rotate"
+extern "C" fn c_pango_matrix_rotate_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+) -> Unit = "mbt_pango_matrix_rotate"
 
 ///|
 /// Changes the transformation represented by @matrix to be the
@@ -7654,7 +8602,11 @@ pub fn Matrix::rotate(self : Matrix, degrees : Double) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_matrix_scale_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double, p_1 : Double) -> Unit = "mbt_pango_matrix_scale"
+extern "C" fn c_pango_matrix_scale_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+  p_1 : Double,
+) -> Unit = "mbt_pango_matrix_scale"
 
 ///|
 /// Changes the transformation represented by @matrix to be the
@@ -7670,7 +8622,11 @@ pub fn Matrix::scale(self : Matrix, scale_x : Double, scale_y : Double) -> Unit 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_matrix_translate_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double, p_1 : Double) -> Unit = "mbt_pango_matrix_translate"
+extern "C" fn c_pango_matrix_translate_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+  p_1 : Double,
+) -> Unit = "mbt_pango_matrix_translate"
 
 ///|
 /// Changes the transformation represented by @matrix to be the
@@ -7703,12 +8659,12 @@ pub fn Rectangle::as_boxed(self : Rectangle) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Rectangle with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Rectangle with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Rectangle with equal(self, other) {
+pub impl Eq for Rectangle with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7716,7 +8672,7 @@ pub impl Eq for Rectangle with equal(self, other) {
 pub extend Rectangle with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Rectangle with hash_combine(self, hasher) {
+pub impl Hash for Rectangle with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7724,7 +8680,7 @@ pub impl Hash for Rectangle with hash_combine(self, hasher) {
 pub extend Rectangle with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Rectangle with output(self, logger) {
+pub impl Show for Rectangle with fn output(self, logger) {
   logger.write_string("Rectangle@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7732,7 +8688,7 @@ pub impl Show for Rectangle with output(self, logger) {
 pub extend Rectangle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Rectangle with to_repr(self) {
+pub impl @debug.Debug for Rectangle with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7740,21 +8696,31 @@ pub impl @debug.Debug for Rectangle with to_repr(self) {
 pub extend Rectangle with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_Rectangle_new_fields(f_x : Int, f_y : Int, f_width : Int, f_height : Int) -> @LinuxRuntime.BoxedHandle = "mbt_pango_rectangle_new_fields"
+extern "C" fn c_Rectangle_new_fields(
+  f_x : Int32,
+  f_y : Int32,
+  f_width : Int32,
+  f_height : Int32,
+) -> @LinuxRuntime.BoxedHandle = "mbt_pango_rectangle_new_fields"
 
 ///|
 /// A new `mbt_pango_rec_Rectangle` from its fields (copied into a boxed value).
-pub fn Rectangle::new(x? : Int = 0, y? : Int = 0, width? : Int = 0, height? : Int = 0) -> Rectangle {
+pub fn Rectangle::new(
+  x~ : Int32 = 0,
+  y~ : Int32 = 0,
+  width~ : Int32 = 0,
+  height~ : Int32 = 0,
+) -> Rectangle {
   Rectangle(c_Rectangle_new_fields(x, y, width, height))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_get_x(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_rectangle_get_x"
+extern "C" fn c_Rectangle_get_x(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_pango_rectangle_get_x"
 
 ///|
 /// The `x` field of `mbt_pango_rec_Rectangle`.
-pub fn Rectangle::x(self : Rectangle) -> Int {
+pub fn Rectangle::x(self : Rectangle) -> Int32 {
   let v = c_Rectangle_get_x(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -7762,22 +8728,25 @@ pub fn Rectangle::x(self : Rectangle) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_x(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_pango_rectangle_set_x"
+extern "C" fn c_Rectangle_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_pango_rectangle_set_x"
 
 ///|
 /// Set the `x` field of `mbt_pango_rec_Rectangle`.
-pub fn Rectangle::set_x(self : Rectangle, val : Int) -> Unit {
+pub fn Rectangle::set_x(self : Rectangle, val : Int32) -> Unit {
   c_Rectangle_set_x(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_get_y(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_rectangle_get_y"
+extern "C" fn c_Rectangle_get_y(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_pango_rectangle_get_y"
 
 ///|
 /// The `y` field of `mbt_pango_rec_Rectangle`.
-pub fn Rectangle::y(self : Rectangle) -> Int {
+pub fn Rectangle::y(self : Rectangle) -> Int32 {
   let v = c_Rectangle_get_y(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -7785,22 +8754,25 @@ pub fn Rectangle::y(self : Rectangle) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_y(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_pango_rectangle_set_y"
+extern "C" fn c_Rectangle_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_pango_rectangle_set_y"
 
 ///|
 /// Set the `y` field of `mbt_pango_rec_Rectangle`.
-pub fn Rectangle::set_y(self : Rectangle, val : Int) -> Unit {
+pub fn Rectangle::set_y(self : Rectangle, val : Int32) -> Unit {
   c_Rectangle_set_y(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_get_width(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_rectangle_get_width"
+extern "C" fn c_Rectangle_get_width(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_pango_rectangle_get_width"
 
 ///|
 /// The `width` field of `mbt_pango_rec_Rectangle`.
-pub fn Rectangle::width(self : Rectangle) -> Int {
+pub fn Rectangle::width(self : Rectangle) -> Int32 {
   let v = c_Rectangle_get_width(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -7808,22 +8780,25 @@ pub fn Rectangle::width(self : Rectangle) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_width(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_pango_rectangle_set_width"
+extern "C" fn c_Rectangle_set_width(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_pango_rectangle_set_width"
 
 ///|
 /// Set the `width` field of `mbt_pango_rec_Rectangle`.
-pub fn Rectangle::set_width(self : Rectangle, val : Int) -> Unit {
+pub fn Rectangle::set_width(self : Rectangle, val : Int32) -> Unit {
   c_Rectangle_set_width(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_get_height(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_rectangle_get_height"
+extern "C" fn c_Rectangle_get_height(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_pango_rectangle_get_height"
 
 ///|
 /// The `height` field of `mbt_pango_rec_Rectangle`.
-pub fn Rectangle::height(self : Rectangle) -> Int {
+pub fn Rectangle::height(self : Rectangle) -> Int32 {
   let v = c_Rectangle_get_height(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -7831,11 +8806,14 @@ pub fn Rectangle::height(self : Rectangle) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_height(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_pango_rectangle_set_height"
+extern "C" fn c_Rectangle_set_height(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_pango_rectangle_set_height"
 
 ///|
 /// Set the `height` field of `mbt_pango_rec_Rectangle`.
-pub fn Rectangle::set_height(self : Rectangle, val : Int) -> Unit {
+pub fn Rectangle::set_height(self : Rectangle, val : Int32) -> Unit {
   c_Rectangle_set_height(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -7860,12 +8838,12 @@ pub fn ScriptIter::as_boxed(self : ScriptIter) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ScriptIter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ScriptIter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ScriptIter with equal(self, other) {
+pub impl Eq for ScriptIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7873,7 +8851,7 @@ pub impl Eq for ScriptIter with equal(self, other) {
 pub extend ScriptIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ScriptIter with hash_combine(self, hasher) {
+pub impl Hash for ScriptIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7881,7 +8859,7 @@ pub impl Hash for ScriptIter with hash_combine(self, hasher) {
 pub extend ScriptIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ScriptIter with output(self, logger) {
+pub impl Show for ScriptIter with fn output(self, logger) {
   logger.write_string("ScriptIter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7889,7 +8867,7 @@ pub impl Show for ScriptIter with output(self, logger) {
 pub extend ScriptIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ScriptIter with to_repr(self) {
+pub impl @debug.Debug for ScriptIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7906,25 +8884,28 @@ pub fn ScriptIter::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ScriptIter with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ScriptIter with fn from_boxed(h) {
   ScriptIter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ScriptIter with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ScriptIter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ScriptIter_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_script_iter_new_constructor_ScriptIter(p_0 : String, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_script_iter_new"
+extern "C" fn c_pango_script_iter_new_constructor_ScriptIter(
+  p_0 : String,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_script_iter_new"
 
 ///|
 /// Create a new `PangoScriptIter`, used to break a string of
 /// Unicode text into runs by Unicode script.
 ///
 /// Docs: <https://docs.gtk.org/Pango/ctor.ScriptIter.new.html>
-pub fn ScriptIter::new(text : String, length : Int) -> ScriptIter {
+pub fn ScriptIter::new(text : String, length : Int32) -> ScriptIter {
   let arg_0 = text
   let raw = c_pango_script_iter_new_constructor_ScriptIter(arg_0, length)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -7936,7 +8917,11 @@ pub fn ScriptIter::new(text : String, length : Int) -> ScriptIter {
 
 ///|
 #borrow(self_h, out_buf, out_ptrs)
-extern "C" fn c_pango_script_iter_get_range_method_ScriptIter(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64], out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_script_iter_get_range"
+extern "C" fn c_pango_script_iter_get_range_method_ScriptIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_script_iter_get_range"
 
 ///|
 /// Gets information about the range to which @iter currently points.
@@ -7948,12 +8933,18 @@ pub fn ScriptIter::range(self : ScriptIter) -> (String, String, Script) {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_script_iter_get_range_method_ScriptIter(self_h, out_buf, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""), @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=false).unwrap_or(""), Script::from_raw(out_buf[0].to_int()))
+  (
+    @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""),
+    @LinuxRuntime.take_utf8_raw(out_ptrs[1], free_after=false).unwrap_or(""),
+    Script::from_raw(out_buf[0].to_int()),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_script_iter_next_method_ScriptIter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_script_iter_next"
+extern "C" fn c_pango_script_iter_next_method_ScriptIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_script_iter_next"
 
 ///|
 /// Advances a `PangoScriptIter` to the next range.
@@ -7985,12 +8976,12 @@ pub fn TabArray::as_boxed(self : TabArray) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TabArray with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TabArray with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TabArray with equal(self, other) {
+pub impl Eq for TabArray with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7998,7 +8989,7 @@ pub impl Eq for TabArray with equal(self, other) {
 pub extend TabArray with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TabArray with hash_combine(self, hasher) {
+pub impl Hash for TabArray with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8006,7 +8997,7 @@ pub impl Hash for TabArray with hash_combine(self, hasher) {
 pub extend TabArray with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TabArray with output(self, logger) {
+pub impl Show for TabArray with fn output(self, logger) {
   logger.write_string("TabArray@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -8014,7 +9005,7 @@ pub impl Show for TabArray with output(self, logger) {
 pub extend TabArray with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TabArray with to_repr(self) {
+pub impl @debug.Debug for TabArray with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8031,24 +9022,32 @@ pub fn TabArray::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TabArray with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for TabArray with fn from_boxed(h) {
   TabArray(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TabArray with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for TabArray with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TabArray_get_type())
 }
 
 ///|
-extern "C" fn c_pango_tab_array_new_constructor_TabArray(p_0 : Int, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_pango_tab_array_new"
+extern "C" fn c_pango_tab_array_new_constructor_TabArray(
+  p_0 : Int32,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_tab_array_new"
 
 ///|
 /// Creates an array of @initial_size tab stops.
 ///
 /// Docs: <https://docs.gtk.org/Pango/ctor.TabArray.new.html>
-pub fn TabArray::new(initial_size : Int, positions_in_pixels : Bool) -> TabArray {
-  let raw = c_pango_tab_array_new_constructor_TabArray(initial_size, positions_in_pixels)
+pub fn TabArray::new(
+  initial_size : Int32,
+  positions_in_pixels : Bool,
+) -> TabArray {
+  let raw = c_pango_tab_array_new_constructor_TabArray(
+    initial_size, positions_in_pixels,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => TabArray::from_boxed(h)
     None => abort("unexpected NULL from pango_tab_array_new")
@@ -8057,7 +9056,9 @@ pub fn TabArray::new(initial_size : Int, positions_in_pixels : Bool) -> TabArray
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_copy_method_TabArray(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_tab_array_copy"
+extern "C" fn c_pango_tab_array_copy_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_tab_array_copy"
 
 ///|
 /// Copies a `PangoTabArray`.
@@ -8075,22 +9076,32 @@ pub fn TabArray::copy(self : TabArray) -> TabArray {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_get_decimal_point_method_TabArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> UInt = "mbt_pango_tab_array_get_decimal_point"
+extern "C" fn c_pango_tab_array_get_decimal_point_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> UInt32 = "mbt_pango_tab_array_get_decimal_point"
 
 ///|
 /// Gets the Unicode character to use as decimal point.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.TabArray.get_decimal_point.html>
-pub fn TabArray::get_decimal_point(self : TabArray, tab_index : Int) -> UInt {
+pub fn TabArray::get_decimal_point(
+  self : TabArray,
+  tab_index : Int32,
+) -> UInt32 {
   let self_h = self.0
-  let raw = c_pango_tab_array_get_decimal_point_method_TabArray(self_h, tab_index)
+  let raw = c_pango_tab_array_get_decimal_point_method_TabArray(
+    self_h, tab_index,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_get_positions_in_pixels_method_TabArray(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_pango_tab_array_get_positions_in_pixels"
+extern "C" fn c_pango_tab_array_get_positions_in_pixels_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_pango_tab_array_get_positions_in_pixels"
 
 ///|
 /// Returns %TRUE if the tab positions are in pixels,
@@ -8106,13 +9117,15 @@ pub fn TabArray::positions_in_pixels(self : TabArray) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_get_size_method_TabArray(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_pango_tab_array_get_size"
+extern "C" fn c_pango_tab_array_get_size_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_pango_tab_array_get_size"
 
 ///|
 /// Gets the number of tab stops in @tab_array.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.TabArray.get_size.html>
-pub fn TabArray::size(self : TabArray) -> Int {
+pub fn TabArray::size(self : TabArray) -> Int32 {
   let self_h = self.0
   let raw = c_pango_tab_array_get_size_method_TabArray(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -8121,13 +9134,20 @@ pub fn TabArray::size(self : TabArray) -> Int {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_tab_array_get_tab_method_TabArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_tab_array_get_tab"
+extern "C" fn c_pango_tab_array_get_tab_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_tab_array_get_tab"
 
 ///|
 /// Gets the alignment and position of a tab stop.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.TabArray.get_tab.html>
-pub fn TabArray::get_tab(self : TabArray, tab_index : Int) -> (TabAlign, Int) {
+pub fn TabArray::get_tab(
+  self : TabArray,
+  tab_index : Int32,
+) -> (TabAlign, Int32) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_tab_array_get_tab_method_TabArray(self_h, tab_index, out_buf)
@@ -8137,13 +9157,16 @@ pub fn TabArray::get_tab(self : TabArray, tab_index : Int) -> (TabAlign, Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_resize_method_TabArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_pango_tab_array_resize"
+extern "C" fn c_pango_tab_array_resize_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_tab_array_resize"
 
 ///|
 /// Resizes a tab array.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.TabArray.resize.html>
-pub fn TabArray::resize(self : TabArray, new_size : Int) -> Unit {
+pub fn TabArray::resize(self : TabArray, new_size : Int32) -> Unit {
   let self_h = self.0
   c_pango_tab_array_resize_method_TabArray(self_h, new_size)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -8151,50 +9174,85 @@ pub fn TabArray::resize(self : TabArray, new_size : Int) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_set_decimal_point_method_TabArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : UInt) -> Unit = "mbt_pango_tab_array_set_decimal_point"
+extern "C" fn c_pango_tab_array_set_decimal_point_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : UInt32,
+) -> Unit = "mbt_pango_tab_array_set_decimal_point"
 
 ///|
 /// Sets the Unicode character to use as decimal point.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.TabArray.set_decimal_point.html>
-pub fn TabArray::set_decimal_point(self : TabArray, tab_index : Int, decimal_point : UInt) -> Unit {
+pub fn TabArray::set_decimal_point(
+  self : TabArray,
+  tab_index : Int32,
+  decimal_point : UInt32,
+) -> Unit {
   let self_h = self.0
-  c_pango_tab_array_set_decimal_point_method_TabArray(self_h, tab_index, decimal_point)
+  c_pango_tab_array_set_decimal_point_method_TabArray(
+    self_h, tab_index, decimal_point,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_set_positions_in_pixels_method_TabArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_pango_tab_array_set_positions_in_pixels"
+extern "C" fn c_pango_tab_array_set_positions_in_pixels_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_pango_tab_array_set_positions_in_pixels"
 
 ///|
 /// Sets whether positions in this array are specified in
 /// pixels.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.TabArray.set_positions_in_pixels.html>
-pub fn TabArray::set_positions_in_pixels(self : TabArray, positions_in_pixels : Bool) -> Unit {
+pub fn TabArray::set_positions_in_pixels(
+  self : TabArray,
+  positions_in_pixels : Bool,
+) -> Unit {
   let self_h = self.0
-  c_pango_tab_array_set_positions_in_pixels_method_TabArray(self_h, positions_in_pixels)
+  c_pango_tab_array_set_positions_in_pixels_method_TabArray(
+    self_h, positions_in_pixels,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_set_tab_method_TabArray(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : Int) -> Unit = "mbt_pango_tab_array_set_tab"
+extern "C" fn c_pango_tab_array_set_tab_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> Unit = "mbt_pango_tab_array_set_tab"
 
 ///|
 /// Sets the alignment and location of a tab stop.
 ///
 /// Docs: <https://docs.gtk.org/Pango/method.TabArray.set_tab.html>
-pub fn TabArray::set_tab(self : TabArray, tab_index : Int, alignment : TabAlign, location : Int) -> Unit {
+pub fn TabArray::set_tab(
+  self : TabArray,
+  tab_index : Int32,
+  alignment : TabAlign,
+  location : Int32,
+) -> Unit {
   let self_h = self.0
-  c_pango_tab_array_set_tab_method_TabArray(self_h, tab_index, alignment.to_raw(), location)
+  c_pango_tab_array_set_tab_method_TabArray(
+    self_h,
+    tab_index,
+    alignment.to_raw(),
+    location,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_sort_method_TabArray(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_tab_array_sort"
+extern "C" fn c_pango_tab_array_sort_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_tab_array_sort"
 
 ///|
 /// Utility function to ensure that the tab stops are in increasing order.
@@ -8208,7 +9266,9 @@ pub fn TabArray::sort(self : TabArray) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_tab_array_to_string_method_TabArray(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_pango_tab_array_to_string"
+extern "C" fn c_pango_tab_array_to_string_method_TabArray(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_pango_tab_array_to_string"
 
 ///|
 /// Serializes a `PangoTabArray` to a string.
@@ -8223,7 +9283,9 @@ pub fn TabArray::to_str(self : TabArray) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_tab_array_from_string_function_TabArray(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_tab_array_from_string"
+extern "C" fn c_pango_tab_array_from_string_function_TabArray(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_tab_array_from_string"
 
 ///|
 /// Deserializes a `PangoTabArray` from a string.
@@ -8249,112 +9311,114 @@ extern "C" fn c_Context_get_type() -> UInt64 = "mbt_pango_context_get_type"
 ///|
 /// Methods of `Context`, available on it and every subtype; `as_pango_context` upcasts.
 pub(open) trait IsContext: @GObject.IsObject {
-  as_pango_context(Self) -> Context
+  fn as_pango_context(Self) -> Context
   /// Forces a change in the context, which will cause any `PangoLayout`
   /// using this context to re-layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.changed.html>
-  changed(Self) -> Unit = _
+  fn changed(Self) -> Unit = _
   /// Retrieves the base direction for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_base_dir.html>
-  base_dir(Self) -> Direction = _
+  fn base_dir(Self) -> Direction = _
   /// Retrieves the base gravity for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_base_gravity.html>
-  base_gravity(Self) -> Gravity = _
+  fn base_gravity(Self) -> Gravity = _
   /// Retrieve the default font description for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_font_description.html>
-  font_description(Self) -> FontDescription? = _
+  fn font_description(Self) -> FontDescription? = _
   /// Gets the `PangoFontMap` used to look up fonts for this context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_font_map.html>
-  font_map(Self) -> FontMap? = _
+  fn font_map(Self) -> FontMap? = _
   /// Retrieves the gravity for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_gravity.html>
-  gravity(Self) -> Gravity = _
+  fn gravity(Self) -> Gravity = _
   /// Retrieves the gravity hint for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_gravity_hint.html>
-  gravity_hint(Self) -> GravityHint = _
+  fn gravity_hint(Self) -> GravityHint = _
   /// Retrieves the global language tag for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_language.html>
-  language(Self) -> Language = _
+  fn language(Self) -> Language = _
   /// Gets the transformation matrix that will be applied when
   /// rendering with this context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_matrix.html>
-  matrix(Self) -> Matrix? = _
+  fn matrix(Self) -> Matrix? = _
   /// Get overall metric information for a particular font description.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_metrics.html>
-  get_metrics(Self, FontDescription?, language? : Language) -> FontMetrics = _
+  fn get_metrics(Self, FontDescription?, language? : Language) -> FontMetrics = _
   /// Returns whether font rendering with this context should
   /// round glyph positions and widths.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_round_glyph_positions.html>
-  round_glyph_positions(Self) -> Bool = _
+  fn round_glyph_positions(Self) -> Bool = _
   /// Returns the current serial number of @context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.get_serial.html>
-  serial(Self) -> UInt = _
+  fn serial(Self) -> UInt32 = _
   /// Loads the font in one of the fontmaps in the context
   /// that is the closest match for @desc.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.load_font.html>
-  load_font(Self, FontDescription) -> Font? = _
+  fn load_font(Self, FontDescription) -> Font? = _
   /// Load a set of fonts in the context that can be used to render
   /// a font matching @desc.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.load_fontset.html>
-  load_fontset(Self, FontDescription, Language) -> Fontset? = _
+  fn load_fontset(Self, FontDescription, Language) -> Fontset? = _
   /// Sets the base direction for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.set_base_dir.html>
-  set_base_dir(Self, Direction) -> Unit = _
+  fn set_base_dir(Self, Direction) -> Unit = _
   /// Sets the base gravity for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.set_base_gravity.html>
-  set_base_gravity(Self, Gravity) -> Unit = _
+  fn set_base_gravity(Self, Gravity) -> Unit = _
   /// Set the default font description for the context
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.set_font_description.html>
-  set_font_description(Self, FontDescription) -> Unit = _
+  fn set_font_description(Self, FontDescription) -> Unit = _
   /// Sets the font map to be searched when fonts are looked-up
   /// in this context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.set_font_map.html>
-  set_font_map(Self, &IsFontMap?) -> Unit = _
+  fn set_font_map(Self, &IsFontMap?) -> Unit = _
   /// Sets the gravity hint for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.set_gravity_hint.html>
-  set_gravity_hint(Self, GravityHint) -> Unit = _
+  fn set_gravity_hint(Self, GravityHint) -> Unit = _
   /// Sets the global language tag for the context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.set_language.html>
-  set_language(Self, Language?) -> Unit = _
+  fn set_language(Self, Language?) -> Unit = _
   /// Sets the transformation matrix that will be applied when rendering
   /// with this context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.set_matrix.html>
-  set_matrix(Self, Matrix?) -> Unit = _
+  fn set_matrix(Self, Matrix?) -> Unit = _
   /// Sets whether font rendering with this context should
   /// round glyph positions and widths to integral positions,
   /// in device units.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Context.set_round_glyph_positions.html>
-  set_round_glyph_positions(Self, Bool) -> Unit = _
+  fn set_round_glyph_positions(Self, Bool) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_changed_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_context_changed"
+extern "C" fn c_pango_context_changed_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_context_changed"
 
 ///|
-impl IsContext with changed(self) {
+impl IsContext with fn changed(self) {
   let self_h = self.as_pango_context().0
   c_pango_context_changed_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8362,10 +9426,12 @@ impl IsContext with changed(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_base_dir_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_context_get_base_dir"
+extern "C" fn c_pango_context_get_base_dir_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_context_get_base_dir"
 
 ///|
-impl IsContext with base_dir(self) {
+impl IsContext with fn base_dir(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_base_dir_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8374,10 +9440,12 @@ impl IsContext with base_dir(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_base_gravity_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_context_get_base_gravity"
+extern "C" fn c_pango_context_get_base_gravity_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_context_get_base_gravity"
 
 ///|
-impl IsContext with base_gravity(self) {
+impl IsContext with fn base_gravity(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_base_gravity_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8386,10 +9454,12 @@ impl IsContext with base_gravity(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_font_description_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_font_description"
+extern "C" fn c_pango_context_get_font_description_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_font_description"
 
 ///|
-impl IsContext with font_description(self) {
+impl IsContext with fn font_description(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_font_description_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8398,10 +9468,12 @@ impl IsContext with font_description(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_font_map_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_font_map"
+extern "C" fn c_pango_context_get_font_map_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_font_map"
 
 ///|
-impl IsContext with font_map(self) {
+impl IsContext with fn font_map(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_font_map_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8410,10 +9482,12 @@ impl IsContext with font_map(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_gravity_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_context_get_gravity"
+extern "C" fn c_pango_context_get_gravity_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_context_get_gravity"
 
 ///|
-impl IsContext with gravity(self) {
+impl IsContext with fn gravity(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_gravity_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8422,10 +9496,12 @@ impl IsContext with gravity(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_gravity_hint_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_context_get_gravity_hint"
+extern "C" fn c_pango_context_get_gravity_hint_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_context_get_gravity_hint"
 
 ///|
-impl IsContext with gravity_hint(self) {
+impl IsContext with fn gravity_hint(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_gravity_hint_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8434,10 +9510,12 @@ impl IsContext with gravity_hint(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_language_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_language"
+extern "C" fn c_pango_context_get_language_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_language"
 
 ///|
-impl IsContext with language(self) {
+impl IsContext with fn language(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_language_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8449,10 +9527,12 @@ impl IsContext with language(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_matrix_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_matrix"
+extern "C" fn c_pango_context_get_matrix_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_matrix"
 
 ///|
-impl IsContext with matrix(self) {
+impl IsContext with fn matrix(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_matrix_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8461,10 +9541,18 @@ impl IsContext with matrix(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_pango_context_get_metrics_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_metrics"
+extern "C" fn c_pango_context_get_metrics_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_get_metrics"
 
 ///|
-impl IsContext with get_metrics(self, desc : FontDescription?, language? : Language) {
+impl IsContext with fn get_metrics(
+  self,
+  desc : FontDescription?,
+  language? : Language,
+) {
   let self_h = self.as_pango_context().0
   let arg_0 = @LinuxRuntime.boxed_or_none(desc.map(fn(x) { x.as_boxed() }))
   let arg_1 = @LinuxRuntime.boxed_or_none(language.map(fn(x) { x.as_boxed() }))
@@ -8480,10 +9568,12 @@ impl IsContext with get_metrics(self, desc : FontDescription?, language? : Langu
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_round_glyph_positions_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_context_get_round_glyph_positions"
+extern "C" fn c_pango_context_get_round_glyph_positions_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_context_get_round_glyph_positions"
 
 ///|
-impl IsContext with round_glyph_positions(self) {
+impl IsContext with fn round_glyph_positions(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_round_glyph_positions_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8492,10 +9582,12 @@ impl IsContext with round_glyph_positions(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_get_serial_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_pango_context_get_serial"
+extern "C" fn c_pango_context_get_serial_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_pango_context_get_serial"
 
 ///|
-impl IsContext with serial(self) {
+impl IsContext with fn serial(self) {
   let self_h = self.as_pango_context().0
   let raw = c_pango_context_get_serial_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8504,10 +9596,13 @@ impl IsContext with serial(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_context_load_font_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_load_font"
+extern "C" fn c_pango_context_load_font_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_load_font"
 
 ///|
-impl IsContext with load_font(self, desc : FontDescription) {
+impl IsContext with fn load_font(self, desc : FontDescription) {
   let self_h = self.as_pango_context().0
   let arg_0 = desc.as_boxed()
   let raw = c_pango_context_load_font_method_(self_h, arg_0)
@@ -8518,10 +9613,18 @@ impl IsContext with load_font(self, desc : FontDescription) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_pango_context_load_fontset_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_load_fontset"
+extern "C" fn c_pango_context_load_fontset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_context_load_fontset"
 
 ///|
-impl IsContext with load_fontset(self, desc : FontDescription, language : Language) {
+impl IsContext with fn load_fontset(
+  self,
+  desc : FontDescription,
+  language : Language,
+) {
   let self_h = self.as_pango_context().0
   let arg_0 = desc.as_boxed()
   let arg_1 = language.as_boxed()
@@ -8534,10 +9637,13 @@ impl IsContext with load_fontset(self, desc : FontDescription, language : Langua
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_set_base_dir_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_context_set_base_dir"
+extern "C" fn c_pango_context_set_base_dir_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_context_set_base_dir"
 
 ///|
-impl IsContext with set_base_dir(self, direction : Direction) {
+impl IsContext with fn set_base_dir(self, direction : Direction) {
   let self_h = self.as_pango_context().0
   c_pango_context_set_base_dir_method_(self_h, direction.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8545,10 +9651,13 @@ impl IsContext with set_base_dir(self, direction : Direction) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_set_base_gravity_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_context_set_base_gravity"
+extern "C" fn c_pango_context_set_base_gravity_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_context_set_base_gravity"
 
 ///|
-impl IsContext with set_base_gravity(self, gravity : Gravity) {
+impl IsContext with fn set_base_gravity(self, gravity : Gravity) {
   let self_h = self.as_pango_context().0
   c_pango_context_set_base_gravity_method_(self_h, gravity.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8556,10 +9665,13 @@ impl IsContext with set_base_gravity(self, gravity : Gravity) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_context_set_font_description_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_context_set_font_description"
+extern "C" fn c_pango_context_set_font_description_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_context_set_font_description"
 
 ///|
-impl IsContext with set_font_description(self, desc : FontDescription) {
+impl IsContext with fn set_font_description(self, desc : FontDescription) {
   let self_h = self.as_pango_context().0
   let arg_0 = desc.as_boxed()
   c_pango_context_set_font_description_method_(self_h, arg_0)
@@ -8569,12 +9681,17 @@ impl IsContext with set_font_description(self, desc : FontDescription) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_context_set_font_map_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_context_set_font_map"
+extern "C" fn c_pango_context_set_font_map_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_context_set_font_map"
 
 ///|
-impl IsContext with set_font_map(self, font_map : &IsFontMap?) {
+impl IsContext with fn set_font_map(self, font_map : &IsFontMap?) {
   let self_h = self.as_pango_context().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(font_map.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    font_map.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   c_pango_context_set_font_map_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -8582,10 +9699,13 @@ impl IsContext with set_font_map(self, font_map : &IsFontMap?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_set_gravity_hint_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_context_set_gravity_hint"
+extern "C" fn c_pango_context_set_gravity_hint_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_context_set_gravity_hint"
 
 ///|
-impl IsContext with set_gravity_hint(self, hint : GravityHint) {
+impl IsContext with fn set_gravity_hint(self, hint : GravityHint) {
   let self_h = self.as_pango_context().0
   c_pango_context_set_gravity_hint_method_(self_h, hint.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8593,10 +9713,13 @@ impl IsContext with set_gravity_hint(self, hint : GravityHint) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_context_set_language_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_context_set_language"
+extern "C" fn c_pango_context_set_language_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_context_set_language"
 
 ///|
-impl IsContext with set_language(self, language : Language?) {
+impl IsContext with fn set_language(self, language : Language?) {
   let self_h = self.as_pango_context().0
   let arg_0 = @LinuxRuntime.boxed_or_none(language.map(fn(x) { x.as_boxed() }))
   c_pango_context_set_language_method_(self_h, arg_0)
@@ -8606,10 +9729,13 @@ impl IsContext with set_language(self, language : Language?) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_context_set_matrix_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_context_set_matrix"
+extern "C" fn c_pango_context_set_matrix_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_context_set_matrix"
 
 ///|
-impl IsContext with set_matrix(self, matrix : Matrix?) {
+impl IsContext with fn set_matrix(self, matrix : Matrix?) {
   let self_h = self.as_pango_context().0
   let arg_0 = @LinuxRuntime.boxed_or_none(matrix.map(fn(x) { x.as_boxed() }))
   c_pango_context_set_matrix_method_(self_h, arg_0)
@@ -8619,10 +9745,13 @@ impl IsContext with set_matrix(self, matrix : Matrix?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_context_set_round_glyph_positions_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_pango_context_set_round_glyph_positions"
+extern "C" fn c_pango_context_set_round_glyph_positions_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_pango_context_set_round_glyph_positions"
 
 ///|
-impl IsContext with set_round_glyph_positions(self, round_positions : Bool) {
+impl IsContext with fn set_round_glyph_positions(self, round_positions : Bool) {
   let self_h = self.as_pango_context().0
   c_pango_context_set_round_glyph_positions_method_(self_h, round_positions)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8644,27 +9773,37 @@ pub fn Context::new() -> Context {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Context with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Context with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Context with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Context with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Context::tap(self : Context, f : (Context) -> Unit raise?) -> Context raise? {
+pub fn Context::tap(
+  self : Context,
+  f : (Context) -> Unit raise?,
+) -> Context raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Context with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Context with fn from_gobject(h) {
   Context(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Context with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Context with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Context_get_type())
 }
 
@@ -8678,7 +9817,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Context::cast(obj : S) -> Context? {
 }
 
 ///|
-pub impl Eq for Context with equal(self, other) {
+pub impl Eq for Context with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8686,7 +9825,7 @@ pub impl Eq for Context with equal(self, other) {
 pub extend Context with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Context with hash_combine(self, hasher) {
+pub impl Hash for Context with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8694,7 +9833,7 @@ pub impl Hash for Context with hash_combine(self, hasher) {
 pub extend Context with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Context with output(self, logger) {
+pub impl Show for Context with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -8702,7 +9841,7 @@ pub impl Show for Context with output(self, logger) {
 pub extend Context with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Context with to_repr(self) {
+pub impl @debug.Debug for Context with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8710,15 +9849,39 @@ pub impl @debug.Debug for Context with to_repr(self) {
 pub extend Context with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsContext for Context with as_pango_context(self) {
+pub impl IsContext for Context with fn as_pango_context(self) {
   self
 }
 
 ///|
-pub extend Context with IsContext::{as_pango_context, changed, base_dir, base_gravity, font_description, font_map, gravity, gravity_hint, language, matrix, get_metrics, round_glyph_positions, serial, load_font, load_fontset, set_base_dir, set_base_gravity, set_font_description, set_font_map, set_gravity_hint, set_language, set_matrix, set_round_glyph_positions}
+pub extend Context with IsContext::{
+  as_pango_context,
+  changed,
+  base_dir,
+  base_gravity,
+  font_description,
+  font_map,
+  gravity,
+  gravity_hint,
+  language,
+  matrix,
+  get_metrics,
+  round_glyph_positions,
+  serial,
+  load_font,
+  load_fontset,
+  set_base_dir,
+  set_base_gravity,
+  set_font_description,
+  set_font_map,
+  set_gravity_hint,
+  set_language,
+  set_matrix,
+  set_round_glyph_positions,
+}
 
 ///|
-pub impl @GObject.IsObject for Context with as_gobject_object(self) {
+pub impl @GObject.IsObject for Context with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -8727,12 +9890,41 @@ pub impl @GObject.IsObject for Context with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Context::connect_notify(self : Context, f : (Context, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Context::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Context::connect_notify(
+  self : Context,
+  f : (Context, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Context::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Context with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Context with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// A `PangoCoverage` structure is a map from Unicode characters
@@ -8747,41 +9939,43 @@ extern "C" fn c_Coverage_get_type() -> UInt64 = "mbt_pango_coverage_get_type"
 ///|
 /// Methods of `Coverage`, available on it and every subtype; `as_pango_coverage` upcasts.
 pub(open) trait IsCoverage: @GObject.IsObject {
-  as_pango_coverage(Self) -> Coverage
+  fn as_pango_coverage(Self) -> Coverage
   /// Copy an existing `PangoCoverage`.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Coverage.copy.html>
-  copy(Self) -> Coverage = _
+  fn copy(Self) -> Coverage = _
   /// Determine whether a particular index is covered by @coverage.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Coverage.get.html>
-  get(Self, Int) -> CoverageLevel = _
+  fn get(Self, Int32) -> CoverageLevel = _
   /// Set the coverage for each index in @coverage to be the max (better)
   /// value of the current coverage for the index and the coverage for
   /// the corresponding index in @other.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Coverage.max.html>
-  max(Self, &IsCoverage) -> Unit = _
+  fn max(Self, &IsCoverage) -> Unit = _
   /// Increase the reference count on the `PangoCoverage` by one.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Coverage.ref.html>
-  ref_(Self) -> Coverage = _
+  fn ref_(Self) -> Coverage = _
   /// Modify a particular index within @coverage
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Coverage.set.html>
-  set(Self, Int, CoverageLevel) -> Unit = _
+  fn set(Self, Int32, CoverageLevel) -> Unit = _
   /// Decrease the reference count on the `PangoCoverage` by one.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Coverage.unref.html>
-  unref(Self) -> Unit = _
+  fn unref(Self) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_coverage_copy_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_coverage_copy"
+extern "C" fn c_pango_coverage_copy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_coverage_copy"
 
 ///|
-impl IsCoverage with copy(self) {
+impl IsCoverage with fn copy(self) {
   let self_h = self.as_pango_coverage().0
   let raw = c_pango_coverage_copy_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8793,10 +9987,13 @@ impl IsCoverage with copy(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_coverage_get_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Int = "mbt_pango_coverage_get"
+extern "C" fn c_pango_coverage_get_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Int32 = "mbt_pango_coverage_get"
 
 ///|
-impl IsCoverage with get(self, index : Int) {
+impl IsCoverage with fn get(self, index : Int32) {
   let self_h = self.as_pango_coverage().0
   let raw = c_pango_coverage_get_method_(self_h, index)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8805,10 +10002,13 @@ impl IsCoverage with get(self, index : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_coverage_max_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_coverage_max"
+extern "C" fn c_pango_coverage_max_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_coverage_max"
 
 ///|
-impl IsCoverage with max(self, other : &IsCoverage) {
+impl IsCoverage with fn max(self, other : &IsCoverage) {
   let self_h = self.as_pango_coverage().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(other)
   c_pango_coverage_max_method_(self_h, arg_0)
@@ -8818,10 +10018,12 @@ impl IsCoverage with max(self, other : &IsCoverage) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_coverage_ref_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_coverage_ref"
+extern "C" fn c_pango_coverage_ref_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_coverage_ref"
 
 ///|
-impl IsCoverage with ref_(self) {
+impl IsCoverage with fn ref_(self) {
   let self_h = self.as_pango_coverage().0
   let raw = c_pango_coverage_ref_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8833,10 +10035,14 @@ impl IsCoverage with ref_(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_coverage_set_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int) -> Unit = "mbt_pango_coverage_set"
+extern "C" fn c_pango_coverage_set_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+) -> Unit = "mbt_pango_coverage_set"
 
 ///|
-impl IsCoverage with set(self, index : Int, level : CoverageLevel) {
+impl IsCoverage with fn set(self, index : Int32, level : CoverageLevel) {
   let self_h = self.as_pango_coverage().0
   c_pango_coverage_set_method_(self_h, index, level.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8844,10 +10050,12 @@ impl IsCoverage with set(self, index : Int, level : CoverageLevel) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_coverage_unref_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_coverage_unref"
+extern "C" fn c_pango_coverage_unref_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_coverage_unref"
 
 ///|
-impl IsCoverage with unref(self) {
+impl IsCoverage with fn unref(self) {
   let self_h = self.as_pango_coverage().0
   c_pango_coverage_unref_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -8870,7 +10078,9 @@ pub fn Coverage::new() -> Coverage {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_coverage_from_bytes_function_Coverage(p_0 : Bytes) -> @LinuxRuntime.NullableHandle = "mbt_pango_coverage_from_bytes"
+extern "C" fn c_pango_coverage_from_bytes_function_Coverage(
+  p_0 : Bytes,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_coverage_from_bytes"
 
 ///|
 /// Convert data generated from [method@Pango.Coverage.to_bytes]
@@ -8885,32 +10095,45 @@ pub fn Coverage::from_bytes(bytes : Bytes) -> Coverage? {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Coverage with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Coverage with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Coverage with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Coverage with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Coverage::tap(self : Coverage, f : (Coverage) -> Unit raise?) -> Coverage raise? {
+pub fn Coverage::tap(
+  self : Coverage,
+  f : (Coverage) -> Unit raise?,
+) -> Coverage raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Coverage with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Coverage with fn from_gobject(h) {
   Coverage(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Coverage with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Coverage with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Coverage_get_type())
 }
 
 ///|
-pub extend Coverage with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Coverage with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Coverage` or a subtype (implements it, for interfaces).
@@ -8919,7 +10142,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Coverage::cast(obj : S) -> Coverage? {
 }
 
 ///|
-pub impl Eq for Coverage with equal(self, other) {
+pub impl Eq for Coverage with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8927,7 +10150,7 @@ pub impl Eq for Coverage with equal(self, other) {
 pub extend Coverage with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Coverage with hash_combine(self, hasher) {
+pub impl Hash for Coverage with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8935,7 +10158,7 @@ pub impl Hash for Coverage with hash_combine(self, hasher) {
 pub extend Coverage with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Coverage with output(self, logger) {
+pub impl Show for Coverage with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -8943,7 +10166,7 @@ pub impl Show for Coverage with output(self, logger) {
 pub extend Coverage with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Coverage with to_repr(self) {
+pub impl @debug.Debug for Coverage with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8951,15 +10174,23 @@ pub impl @debug.Debug for Coverage with to_repr(self) {
 pub extend Coverage with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsCoverage for Coverage with as_pango_coverage(self) {
+pub impl IsCoverage for Coverage with fn as_pango_coverage(self) {
   self
 }
 
 ///|
-pub extend Coverage with IsCoverage::{as_pango_coverage, copy, get, max, ref_, set, unref}
+pub extend Coverage with IsCoverage::{
+  as_pango_coverage,
+  copy,
+  get,
+  max,
+  ref_,
+  set,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsObject for Coverage with as_gobject_object(self) {
+pub impl @GObject.IsObject for Coverage with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -8968,12 +10199,39 @@ pub impl @GObject.IsObject for Coverage with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Coverage::connect_notify(self : Coverage, f : (Coverage, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Coverage::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Coverage::connect_notify(
+  self : Coverage,
+  f : (Coverage, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Coverage::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Coverage with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend Coverage with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// A `PangoFont` is used to represent a font in a
@@ -8988,52 +10246,54 @@ extern "C" fn c_Font_get_type() -> UInt64 = "mbt_pango_font_get_type"
 ///|
 /// Methods of `Font`, available on it and every subtype; `as_pango_font` upcasts.
 pub(open) trait IsFont: @GObject.IsObject {
-  as_pango_font(Self) -> Font
+  fn as_pango_font(Self) -> Font
   /// Returns a description of the font, with font size set in points.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.describe.html>
-  describe(Self) -> FontDescription = _
+  fn describe(Self) -> FontDescription = _
   /// Returns a description of the font, with absolute font size set
   /// in device units.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.describe_with_absolute_size.html>
-  describe_with_absolute_size(Self) -> FontDescription = _
+  fn describe_with_absolute_size(Self) -> FontDescription = _
   /// Computes the coverage map for a given font and language tag.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.get_coverage.html>
-  get_coverage(Self, Language) -> Coverage = _
+  fn get_coverage(Self, Language) -> Coverage = _
   /// Gets the `PangoFontFace` to which @font belongs.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.get_face.html>
-  face(Self) -> FontFace? = _
+  fn face(Self) -> FontFace? = _
   /// Gets the font map for which the font was created.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.get_font_map.html>
-  font_map(Self) -> FontMap? = _
+  fn font_map(Self) -> FontMap? = _
   /// Gets the logical and ink extents of a glyph within a font.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.get_glyph_extents.html>
-  get_glyph_extents(Self, UInt) -> (Rectangle, Rectangle) = _
+  fn get_glyph_extents(Self, UInt32) -> (Rectangle, Rectangle) = _
   /// Gets overall metric information for a font.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.get_metrics.html>
-  get_metrics(Self, Language?) -> FontMetrics = _
+  fn get_metrics(Self, Language?) -> FontMetrics = _
   /// Returns whether the font provides a glyph for this character.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.has_char.html>
-  has_char(Self, UInt) -> Bool = _
+  fn has_char(Self, UInt32) -> Bool = _
   /// Serializes the @font in a way that can be uniquely identified.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Font.serialize.html>
-  serialize(Self) -> Bytes = _
+  fn serialize(Self) -> Bytes = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_describe_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_describe"
+extern "C" fn c_pango_font_describe_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_describe"
 
 ///|
-impl IsFont with describe(self) {
+impl IsFont with fn describe(self) {
   let self_h = self.as_pango_font().0
   let raw = c_pango_font_describe_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9045,10 +10305,12 @@ impl IsFont with describe(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_describe_with_absolute_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_describe_with_absolute_size"
+extern "C" fn c_pango_font_describe_with_absolute_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_describe_with_absolute_size"
 
 ///|
-impl IsFont with describe_with_absolute_size(self) {
+impl IsFont with fn describe_with_absolute_size(self) {
   let self_h = self.as_pango_font().0
   let raw = c_pango_font_describe_with_absolute_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9060,10 +10322,13 @@ impl IsFont with describe_with_absolute_size(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_get_coverage_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_get_coverage"
+extern "C" fn c_pango_font_get_coverage_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_get_coverage"
 
 ///|
-impl IsFont with get_coverage(self, language : Language) {
+impl IsFont with fn get_coverage(self, language : Language) {
   let self_h = self.as_pango_font().0
   let arg_0 = language.as_boxed()
   let raw = c_pango_font_get_coverage_method_(self_h, arg_0)
@@ -9077,10 +10342,12 @@ impl IsFont with get_coverage(self, language : Language) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_get_face_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_get_face"
+extern "C" fn c_pango_font_get_face_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_get_face"
 
 ///|
-impl IsFont with face(self) {
+impl IsFont with fn face(self) {
   let self_h = self.as_pango_font().0
   let raw = c_pango_font_get_face_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9089,10 +10356,12 @@ impl IsFont with face(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_get_font_map_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_get_font_map"
+extern "C" fn c_pango_font_get_font_map_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_get_font_map"
 
 ///|
-impl IsFont with font_map(self) {
+impl IsFont with fn font_map(self) {
   let self_h = self.as_pango_font().0
   let raw = c_pango_font_get_font_map_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9100,30 +10369,60 @@ impl IsFont with font_map(self) {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_font_get_glyph_extents_method__0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_font_get_glyph_extents_method__0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_font_get_glyph_extents_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_font_get_glyph_extents_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_font_get_glyph_extents_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_font_get_glyph_extents"
+extern "C" fn c_pango_font_get_glyph_extents_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_font_get_glyph_extents"
 
 ///|
-impl IsFont with get_glyph_extents(self, glyph : UInt) {
+impl IsFont with fn get_glyph_extents(self, glyph : UInt32) {
   let self_h = self.as_pango_font().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_font_get_glyph_extents_method_(self_h, glyph, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_font_get_glyph_extents_method__0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_font_get_glyph_extents_method__1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_font_get_glyph_extents_method__0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_font_get_glyph_extents_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_get_metrics_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_get_metrics"
+extern "C" fn c_pango_font_get_metrics_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_get_metrics"
 
 ///|
-impl IsFont with get_metrics(self, language : Language?) {
+impl IsFont with fn get_metrics(self, language : Language?) {
   let self_h = self.as_pango_font().0
   let arg_0 = @LinuxRuntime.boxed_or_none(language.map(fn(x) { x.as_boxed() }))
   let raw = c_pango_font_get_metrics_method_(self_h, arg_0)
@@ -9137,10 +10436,13 @@ impl IsFont with get_metrics(self, language : Language?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_has_char_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Bool = "mbt_pango_font_has_char"
+extern "C" fn c_pango_font_has_char_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_pango_font_has_char"
 
 ///|
-impl IsFont with has_char(self, wc : UInt) {
+impl IsFont with fn has_char(self, wc : UInt32) {
   let self_h = self.as_pango_font().0
   let raw = c_pango_font_has_char_method_(self_h, wc)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9149,10 +10451,12 @@ impl IsFont with has_char(self, wc : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_serialize_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_serialize"
+extern "C" fn c_pango_font_serialize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_serialize"
 
 ///|
-impl IsFont with serialize(self) {
+impl IsFont with fn serialize(self) {
   let self_h = self.as_pango_font().0
   let raw = c_pango_font_serialize_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9164,13 +10468,19 @@ impl IsFont with serialize(self) {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_font_deserialize_function_Font(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_deserialize"
+extern "C" fn c_pango_font_deserialize_function_Font(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_deserialize"
 
 ///|
 /// Loads data previously created via [method@Pango.Font.serialize].
 ///
 /// Docs: <https://docs.gtk.org/Pango/type_func.Font.deserialize.html>
-pub fn Font::deserialize(context : &IsContext, bytes : Bytes) -> Font raise @LinuxRuntime.GError {
+pub fn Font::deserialize(
+  context : &IsContext,
+  bytes : Bytes,
+) -> Font raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(bytes)
   let raw = c_pango_font_deserialize_function_Font(arg_0, arg_1)
@@ -9184,12 +10494,19 @@ pub fn Font::deserialize(context : &IsContext, bytes : Bytes) -> Font raise @Lin
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Font with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Font with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Font with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Font with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -9199,12 +10516,12 @@ pub fn Font::tap(self : Font, f : (Font) -> Unit raise?) -> Font raise? {
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Font with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Font with fn from_gobject(h) {
   Font(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Font with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Font with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Font_get_type())
 }
 
@@ -9218,7 +10535,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Font::cast(obj : S) -> Font? {
 }
 
 ///|
-pub impl Eq for Font with equal(self, other) {
+pub impl Eq for Font with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9226,7 +10543,7 @@ pub impl Eq for Font with equal(self, other) {
 pub extend Font with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Font with hash_combine(self, hasher) {
+pub impl Hash for Font with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9234,7 +10551,7 @@ pub impl Hash for Font with hash_combine(self, hasher) {
 pub extend Font with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Font with output(self, logger) {
+pub impl Show for Font with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9242,7 +10559,7 @@ pub impl Show for Font with output(self, logger) {
 pub extend Font with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Font with to_repr(self) {
+pub impl @debug.Debug for Font with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9250,15 +10567,26 @@ pub impl @debug.Debug for Font with to_repr(self) {
 pub extend Font with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFont for Font with as_pango_font(self) {
+pub impl IsFont for Font with fn as_pango_font(self) {
   self
 }
 
 ///|
-pub extend Font with IsFont::{as_pango_font, describe, describe_with_absolute_size, get_coverage, face, font_map, get_glyph_extents, get_metrics, has_char, serialize}
+pub extend Font with IsFont::{
+  as_pango_font,
+  describe,
+  describe_with_absolute_size,
+  get_coverage,
+  face,
+  font_map,
+  get_glyph_extents,
+  get_metrics,
+  has_char,
+  serialize,
+}
 
 ///|
-pub impl @GObject.IsObject for Font with as_gobject_object(self) {
+pub impl @GObject.IsObject for Font with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9267,12 +10595,41 @@ pub impl @GObject.IsObject for Font with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Font::connect_notify(self : Font, f : (Font, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Font::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Font::connect_notify(
+  self : Font,
+  f : (Font, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Font::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Font with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Font with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// A `PangoFontFace` is used to represent a group of fonts with
@@ -9287,31 +10644,33 @@ extern "C" fn c_FontFace_get_type() -> UInt64 = "mbt_pango_font_face_get_type"
 ///|
 /// Methods of `FontFace`, available on it and every subtype; `as_pango_font_face` upcasts.
 pub(open) trait IsFontFace: @GObject.IsObject {
-  as_pango_font_face(Self) -> FontFace
+  fn as_pango_font_face(Self) -> FontFace
   /// Returns a font description that matches the face.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontFace.describe.html>
-  describe(Self) -> FontDescription = _
+  fn describe(Self) -> FontDescription = _
   /// Gets a name representing the style of this face.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontFace.get_face_name.html>
-  face_name(Self) -> String = _
+  fn face_name(Self) -> String = _
   /// Gets the `PangoFontFamily` that @face belongs to.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontFace.get_family.html>
-  family(Self) -> FontFamily = _
+  fn family(Self) -> FontFamily = _
   /// Returns whether a `PangoFontFace` is synthesized.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontFace.is_synthesized.html>
-  is_synthesized(Self) -> Bool = _
+  fn is_synthesized(Self) -> Bool = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_face_describe_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_face_describe"
+extern "C" fn c_pango_font_face_describe_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_face_describe"
 
 ///|
-impl IsFontFace with describe(self) {
+impl IsFontFace with fn describe(self) {
   let self_h = self.as_pango_font_face().0
   let raw = c_pango_font_face_describe_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9323,10 +10682,12 @@ impl IsFontFace with describe(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_face_get_face_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_pango_font_face_get_face_name"
+extern "C" fn c_pango_font_face_get_face_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_pango_font_face_get_face_name"
 
 ///|
-impl IsFontFace with face_name(self) {
+impl IsFontFace with fn face_name(self) {
   let self_h = self.as_pango_font_face().0
   let raw = c_pango_font_face_get_face_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9335,10 +10696,12 @@ impl IsFontFace with face_name(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_face_get_family_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_face_get_family"
+extern "C" fn c_pango_font_face_get_family_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_face_get_family"
 
 ///|
-impl IsFontFace with family(self) {
+impl IsFontFace with fn family(self) {
   let self_h = self.as_pango_font_face().0
   let raw = c_pango_font_face_get_family_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9350,10 +10713,12 @@ impl IsFontFace with family(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_face_is_synthesized_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_font_face_is_synthesized"
+extern "C" fn c_pango_font_face_is_synthesized_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_font_face_is_synthesized"
 
 ///|
-impl IsFontFace with is_synthesized(self) {
+impl IsFontFace with fn is_synthesized(self) {
   let self_h = self.as_pango_font_face().0
   let raw = c_pango_font_face_is_synthesized_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9361,32 +10726,45 @@ impl IsFontFace with is_synthesized(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for FontFace with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for FontFace with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend FontFace with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend FontFace with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn FontFace::tap(self : FontFace, f : (FontFace) -> Unit raise?) -> FontFace raise? {
+pub fn FontFace::tap(
+  self : FontFace,
+  f : (FontFace) -> Unit raise?,
+) -> FontFace raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontFace with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for FontFace with fn from_gobject(h) {
   FontFace(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontFace with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for FontFace with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontFace_get_type())
 }
 
 ///|
-pub extend FontFace with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend FontFace with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `FontFace` or a subtype (implements it, for interfaces).
@@ -9395,7 +10773,7 @@ pub fn[S : @LinuxRuntime.IsGObject] FontFace::cast(obj : S) -> FontFace? {
 }
 
 ///|
-pub impl Eq for FontFace with equal(self, other) {
+pub impl Eq for FontFace with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9403,7 +10781,7 @@ pub impl Eq for FontFace with equal(self, other) {
 pub extend FontFace with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontFace with hash_combine(self, hasher) {
+pub impl Hash for FontFace with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9411,7 +10789,7 @@ pub impl Hash for FontFace with hash_combine(self, hasher) {
 pub extend FontFace with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontFace with output(self, logger) {
+pub impl Show for FontFace with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9419,7 +10797,7 @@ pub impl Show for FontFace with output(self, logger) {
 pub extend FontFace with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontFace with to_repr(self) {
+pub impl @debug.Debug for FontFace with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9427,15 +10805,21 @@ pub impl @debug.Debug for FontFace with to_repr(self) {
 pub extend FontFace with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFontFace for FontFace with as_pango_font_face(self) {
+pub impl IsFontFace for FontFace with fn as_pango_font_face(self) {
   self
 }
 
 ///|
-pub extend FontFace with IsFontFace::{as_pango_font_face, describe, face_name, family, is_synthesized}
+pub extend FontFace with IsFontFace::{
+  as_pango_font_face,
+  describe,
+  face_name,
+  family,
+  is_synthesized,
+}
 
 ///|
-pub impl @GObject.IsObject for FontFace with as_gobject_object(self) {
+pub impl @GObject.IsObject for FontFace with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9444,12 +10828,41 @@ pub impl @GObject.IsObject for FontFace with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn FontFace::connect_notify(self : FontFace, f : (FontFace, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(FontFace::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn FontFace::connect_notify(
+  self : FontFace,
+  f : (FontFace, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(FontFace::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend FontFace with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend FontFace with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// A `PangoFontFamily` is used to represent a family of related
@@ -9464,33 +10877,36 @@ extern "C" fn c_FontFamily_get_type() -> UInt64 = "mbt_pango_font_family_get_typ
 ///|
 /// Methods of `FontFamily`, available on it and every subtype; `as_pango_font_family` upcasts.
 pub(open) trait IsFontFamily: @GObject.IsObject {
-  as_pango_font_family(Self) -> FontFamily
+  fn as_pango_font_family(Self) -> FontFamily
   /// Gets the `PangoFontFace` of @family with the given name.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontFamily.get_face.html>
-  get_face(Self, String?) -> FontFace? = _
+  fn get_face(Self, String?) -> FontFace? = _
   /// Gets the name of the family.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontFamily.get_name.html>
-  name(Self) -> String = _
+  fn name(Self) -> String = _
   /// A monospace font is a font designed for text display where the the
   /// characters form a regular grid.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontFamily.is_monospace.html>
-  is_monospace(Self) -> Bool = _
+  fn is_monospace(Self) -> Bool = _
   /// A variable font is a font which has axes that can be modified to
   /// produce different faces.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontFamily.is_variable.html>
-  is_variable(Self) -> Bool = _
+  fn is_variable(Self) -> Bool = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_family_get_face_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_family_get_face"
+extern "C" fn c_pango_font_family_get_face_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_family_get_face"
 
 ///|
-impl IsFontFamily with get_face(self, name : String?) {
+impl IsFontFamily with fn get_face(self, name : String?) {
   let self_h = self.as_pango_font_family().0
   let arg_0 = @LinuxRuntime.string_or_null(name)
   let raw = c_pango_font_family_get_face_method_(self_h, arg_0)
@@ -9501,10 +10917,12 @@ impl IsFontFamily with get_face(self, name : String?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_family_get_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_pango_font_family_get_name"
+extern "C" fn c_pango_font_family_get_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_pango_font_family_get_name"
 
 ///|
-impl IsFontFamily with name(self) {
+impl IsFontFamily with fn name(self) {
   let self_h = self.as_pango_font_family().0
   let raw = c_pango_font_family_get_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9513,10 +10931,12 @@ impl IsFontFamily with name(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_family_is_monospace_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_font_family_is_monospace"
+extern "C" fn c_pango_font_family_is_monospace_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_font_family_is_monospace"
 
 ///|
-impl IsFontFamily with is_monospace(self) {
+impl IsFontFamily with fn is_monospace(self) {
   let self_h = self.as_pango_font_family().0
   let raw = c_pango_font_family_is_monospace_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9525,10 +10945,12 @@ impl IsFontFamily with is_monospace(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_family_is_variable_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_font_family_is_variable"
+extern "C" fn c_pango_font_family_is_variable_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_font_family_is_variable"
 
 ///|
-impl IsFontFamily with is_variable(self) {
+impl IsFontFamily with fn is_variable(self) {
   let self_h = self.as_pango_font_family().0
   let raw = c_pango_font_family_is_variable_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9536,32 +10958,45 @@ impl IsFontFamily with is_variable(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for FontFamily with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for FontFamily with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend FontFamily with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend FontFamily with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn FontFamily::tap(self : FontFamily, f : (FontFamily) -> Unit raise?) -> FontFamily raise? {
+pub fn FontFamily::tap(
+  self : FontFamily,
+  f : (FontFamily) -> Unit raise?,
+) -> FontFamily raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontFamily with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for FontFamily with fn from_gobject(h) {
   FontFamily(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontFamily with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for FontFamily with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontFamily_get_type())
 }
 
 ///|
-pub extend FontFamily with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend FontFamily with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `FontFamily` or a subtype (implements it, for interfaces).
@@ -9570,7 +11005,7 @@ pub fn[S : @LinuxRuntime.IsGObject] FontFamily::cast(obj : S) -> FontFamily? {
 }
 
 ///|
-pub impl Eq for FontFamily with equal(self, other) {
+pub impl Eq for FontFamily with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9578,7 +11013,7 @@ pub impl Eq for FontFamily with equal(self, other) {
 pub extend FontFamily with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontFamily with hash_combine(self, hasher) {
+pub impl Hash for FontFamily with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9586,7 +11021,7 @@ pub impl Hash for FontFamily with hash_combine(self, hasher) {
 pub extend FontFamily with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontFamily with output(self, logger) {
+pub impl Show for FontFamily with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9594,7 +11029,7 @@ pub impl Show for FontFamily with output(self, logger) {
 pub extend FontFamily with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontFamily with to_repr(self) {
+pub impl @debug.Debug for FontFamily with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9602,15 +11037,21 @@ pub impl @debug.Debug for FontFamily with to_repr(self) {
 pub extend FontFamily with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFontFamily for FontFamily with as_pango_font_family(self) {
+pub impl IsFontFamily for FontFamily with fn as_pango_font_family(self) {
   self
 }
 
 ///|
-pub extend FontFamily with IsFontFamily::{as_pango_font_family, get_face, name, is_monospace, is_variable}
+pub extend FontFamily with IsFontFamily::{
+  as_pango_font_family,
+  get_face,
+  name,
+  is_monospace,
+  is_variable,
+}
 
 ///|
-pub impl @GObject.IsObject for FontFamily with as_gobject_object(self) {
+pub impl @GObject.IsObject for FontFamily with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9619,15 +11060,44 @@ pub impl @GObject.IsObject for FontFamily with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn FontFamily::connect_notify(self : FontFamily, f : (FontFamily, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(FontFamily::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn FontFamily::connect_notify(
+  self : FontFamily,
+  f : (FontFamily, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(FontFamily::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend FontFamily with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend FontFamily with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsListModel for FontFamily with as_gio_list_model(self) {
+pub impl @Gio.IsListModel for FontFamily with fn as_gio_list_model(self) {
   @Gio.ListModel::from_gobject(self.0)
 }
 
@@ -9637,12 +11107,33 @@ pub impl @Gio.IsListModel for FontFamily with as_gio_list_model(self) {
 /// items were added in their place.
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.ListModel.items-changed.html>
-pub fn FontFamily::connect_items_changed(self : FontFamily, f : (FontFamily, UInt, UInt, UInt) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsListModel::connect_items_changed(self, fn(s, a_0, a_1, a_2) { f(FontFamily::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1, a_2) }, after?)
+pub fn FontFamily::connect_items_changed(
+  self : FontFamily,
+  f : (FontFamily, UInt32, UInt32, UInt32) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsListModel::connect_items_changed(
+    self,
+    fn(s, a_0, a_1, a_2) {
+      f(
+        FontFamily::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+        a_2,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend FontFamily with @Gio.IsListModel::{as_gio_list_model, item_type, n_items, get_object, items_changed}
+pub extend FontFamily with @Gio.IsListModel::{
+  as_gio_list_model,
+  item_type,
+  n_items,
+  get_object,
+  items_changed,
+}
 
 ///|
 /// A `PangoFontMap` represents the set of fonts available for a
@@ -9657,47 +11148,55 @@ extern "C" fn c_FontMap_get_type() -> UInt64 = "mbt_pango_font_map_get_type"
 ///|
 /// Methods of `FontMap`, available on it and every subtype; `as_pango_font_map` upcasts.
 pub(open) trait IsFontMap: @GObject.IsObject {
-  as_pango_font_map(Self) -> FontMap
+  fn as_pango_font_map(Self) -> FontMap
   /// Forces a change in the fontmap, which will cause any `PangoContext`
   /// using this fontmap to change.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontMap.changed.html>
-  changed(Self) -> Unit = _
+  fn changed(Self) -> Unit = _
   /// Creates a `PangoContext` connected to @fontmap.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontMap.create_context.html>
-  create_context(Self) -> Context = _
+  fn create_context(Self) -> Context = _
   /// Gets a font family by name.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontMap.get_family.html>
-  get_family(Self, String) -> FontFamily? = _
+  fn get_family(Self, String) -> FontFamily? = _
   /// Returns the current serial number of @fontmap.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontMap.get_serial.html>
-  serial(Self) -> UInt = _
+  fn serial(Self) -> UInt32 = _
   /// Load the font in the fontmap that is the closest match for @desc.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontMap.load_font.html>
-  load_font(Self, &IsContext, FontDescription) -> Font? = _
+  fn load_font(Self, &IsContext, FontDescription) -> Font? = _
   /// Load a set of fonts in the fontmap that can be used to render
   /// a font matching @desc.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontMap.load_fontset.html>
-  load_fontset(Self, &IsContext, FontDescription, Language) -> Fontset? = _
+  fn load_fontset(Self, &IsContext, FontDescription, Language) -> Fontset? = _
   /// Returns a new font that is like @font, except that it is scaled
   /// by @scale, its backend-dependent configuration (e.g. cairo font options)
   /// is replaced by the one in @context, and its variations are replaced
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontMap.reload_font.html>
-  reload_font(Self, &IsFont, Double, context? : &IsContext, variations? : String) -> Font = _
+  fn reload_font(
+    Self,
+    &IsFont,
+    Double,
+    context? : &IsContext,
+    variations? : String,
+  ) -> Font = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_map_changed_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_font_map_changed"
+extern "C" fn c_pango_font_map_changed_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_font_map_changed"
 
 ///|
-impl IsFontMap with changed(self) {
+impl IsFontMap with fn changed(self) {
   let self_h = self.as_pango_font_map().0
   c_pango_font_map_changed_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9705,10 +11204,12 @@ impl IsFontMap with changed(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_map_create_context_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_create_context"
+extern "C" fn c_pango_font_map_create_context_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_create_context"
 
 ///|
-impl IsFontMap with create_context(self) {
+impl IsFontMap with fn create_context(self) {
   let self_h = self.as_pango_font_map().0
   let raw = c_pango_font_map_create_context_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9720,10 +11221,13 @@ impl IsFontMap with create_context(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_font_map_get_family_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_get_family"
+extern "C" fn c_pango_font_map_get_family_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_get_family"
 
 ///|
-impl IsFontMap with get_family(self, name : String) {
+impl IsFontMap with fn get_family(self, name : String) {
   let self_h = self.as_pango_font_map().0
   let arg_0 = name
   let raw = c_pango_font_map_get_family_method_(self_h, arg_0)
@@ -9734,10 +11238,12 @@ impl IsFontMap with get_family(self, name : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_font_map_get_serial_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_pango_font_map_get_serial"
+extern "C" fn c_pango_font_map_get_serial_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_pango_font_map_get_serial"
 
 ///|
-impl IsFontMap with serial(self) {
+impl IsFontMap with fn serial(self) {
   let self_h = self.as_pango_font_map().0
   let raw = c_pango_font_map_get_serial_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9746,10 +11252,18 @@ impl IsFontMap with serial(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_pango_font_map_load_font_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_load_font"
+extern "C" fn c_pango_font_map_load_font_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_load_font"
 
 ///|
-impl IsFontMap with load_font(self, context : &IsContext, desc : FontDescription) {
+impl IsFontMap with fn load_font(
+  self,
+  context : &IsContext,
+  desc : FontDescription,
+) {
   let self_h = self.as_pango_font_map().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = desc.as_boxed()
@@ -9762,10 +11276,20 @@ impl IsFontMap with load_font(self, context : &IsContext, desc : FontDescription
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_pango_font_map_load_fontset_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_load_fontset"
+extern "C" fn c_pango_font_map_load_fontset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_load_fontset"
 
 ///|
-impl IsFontMap with load_fontset(self, context : &IsContext, desc : FontDescription, language : Language) {
+impl IsFontMap with fn load_fontset(
+  self,
+  context : &IsContext,
+  desc : FontDescription,
+  language : Language,
+) {
   let self_h = self.as_pango_font_map().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = desc.as_boxed()
@@ -9780,15 +11304,31 @@ impl IsFontMap with load_fontset(self, context : &IsContext, desc : FontDescript
 
 ///|
 #borrow(self_h, p_0, p_2, p_3)
-extern "C" fn c_pango_font_map_reload_font_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Double, p_2 : @LinuxRuntime.GObjectHandle, p_3 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_reload_font"
+extern "C" fn c_pango_font_map_reload_font_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Double,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  p_3 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_font_map_reload_font"
 
 ///|
-impl IsFontMap with reload_font(self, font : &IsFont, scale : Double, context? : &IsContext, variations? : String) {
+impl IsFontMap with fn reload_font(
+  self,
+  font : &IsFont,
+  scale : Double,
+  context? : &IsContext,
+  variations? : String,
+) {
   let self_h = self.as_pango_font_map().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(font)
-  let arg_2 = @LinuxRuntime.gobject_or_none(context.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    context.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_3 = @LinuxRuntime.string_or_null(variations)
-  let raw = c_pango_font_map_reload_font_method_(self_h, arg_0, scale, arg_2, arg_3)
+  let raw = c_pango_font_map_reload_font_method_(
+    self_h, arg_0, scale, arg_2, arg_3,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_2)
@@ -9800,27 +11340,37 @@ impl IsFontMap with reload_font(self, font : &IsFont, scale : Double, context? :
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for FontMap with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for FontMap with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend FontMap with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend FontMap with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn FontMap::tap(self : FontMap, f : (FontMap) -> Unit raise?) -> FontMap raise? {
+pub fn FontMap::tap(
+  self : FontMap,
+  f : (FontMap) -> Unit raise?,
+) -> FontMap raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontMap with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for FontMap with fn from_gobject(h) {
   FontMap(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontMap with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for FontMap with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontMap_get_type())
 }
 
@@ -9834,7 +11384,7 @@ pub fn[S : @LinuxRuntime.IsGObject] FontMap::cast(obj : S) -> FontMap? {
 }
 
 ///|
-pub impl Eq for FontMap with equal(self, other) {
+pub impl Eq for FontMap with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9842,7 +11392,7 @@ pub impl Eq for FontMap with equal(self, other) {
 pub extend FontMap with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontMap with hash_combine(self, hasher) {
+pub impl Hash for FontMap with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9850,7 +11400,7 @@ pub impl Hash for FontMap with hash_combine(self, hasher) {
 pub extend FontMap with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontMap with output(self, logger) {
+pub impl Show for FontMap with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9858,7 +11408,7 @@ pub impl Show for FontMap with output(self, logger) {
 pub extend FontMap with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontMap with to_repr(self) {
+pub impl @debug.Debug for FontMap with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9866,15 +11416,24 @@ pub impl @debug.Debug for FontMap with to_repr(self) {
 pub extend FontMap with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFontMap for FontMap with as_pango_font_map(self) {
+pub impl IsFontMap for FontMap with fn as_pango_font_map(self) {
   self
 }
 
 ///|
-pub extend FontMap with IsFontMap::{as_pango_font_map, changed, create_context, get_family, serial, load_font, load_fontset, reload_font}
+pub extend FontMap with IsFontMap::{
+  as_pango_font_map,
+  changed,
+  create_context,
+  get_family,
+  serial,
+  load_font,
+  load_fontset,
+  reload_font,
+}
 
 ///|
-pub impl @GObject.IsObject for FontMap with as_gobject_object(self) {
+pub impl @GObject.IsObject for FontMap with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9883,15 +11442,44 @@ pub impl @GObject.IsObject for FontMap with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn FontMap::connect_notify(self : FontMap, f : (FontMap, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(FontMap::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn FontMap::connect_notify(
+  self : FontMap,
+  f : (FontMap, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(FontMap::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend FontMap with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend FontMap with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsListModel for FontMap with as_gio_list_model(self) {
+pub impl @Gio.IsListModel for FontMap with fn as_gio_list_model(self) {
   @Gio.ListModel::from_gobject(self.0)
 }
 
@@ -9901,12 +11489,33 @@ pub impl @Gio.IsListModel for FontMap with as_gio_list_model(self) {
 /// items were added in their place.
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.ListModel.items-changed.html>
-pub fn FontMap::connect_items_changed(self : FontMap, f : (FontMap, UInt, UInt, UInt) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsListModel::connect_items_changed(self, fn(s, a_0, a_1, a_2) { f(FontMap::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1, a_2) }, after?)
+pub fn FontMap::connect_items_changed(
+  self : FontMap,
+  f : (FontMap, UInt32, UInt32, UInt32) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsListModel::connect_items_changed(
+    self,
+    fn(s, a_0, a_1, a_2) {
+      f(
+        FontMap::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+        a_2,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend FontMap with @Gio.IsListModel::{as_gio_list_model, item_type, n_items, get_object, items_changed}
+pub extend FontMap with @Gio.IsListModel::{
+  as_gio_list_model,
+  item_type,
+  n_items,
+  get_object,
+  items_changed,
+}
 
 ///|
 /// A `PangoFontset` represents a set of `PangoFont` to use when rendering text.
@@ -9920,41 +11529,74 @@ extern "C" fn c_Fontset_get_type() -> UInt64 = "mbt_pango_fontset_get_type"
 ///|
 /// Methods of `Fontset`, available on it and every subtype; `as_pango_fontset` upcasts.
 pub(open) trait IsFontset: @GObject.IsObject {
-  as_pango_fontset(Self) -> Fontset
+  fn as_pango_fontset(Self) -> Fontset
   /// Iterates through all the fonts in a fontset, calling @func for
   /// each one.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Fontset.foreach.html>
-  foreach(Self, (Fontset, Font) -> Bool) -> Unit = _
+  fn foreach(Self, (Fontset, Font) -> Bool) -> Unit = _
   /// Returns the font in the fontset that contains the best
   /// glyph for a Unicode character.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Fontset.get_font.html>
-  get_font(Self, UInt) -> Font = _
+  fn get_font(Self, UInt32) -> Font = _
   /// Get overall metric information for the fonts in the fontset.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Fontset.get_metrics.html>
-  metrics(Self) -> FontMetrics = _
+  fn metrics(Self) -> FontMetrics = _
 }
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_pango_fontset_foreach_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool) -> Unit = "mbt_pango_fontset_foreach"
+extern "C" fn c_pango_fontset_foreach_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
+  cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool,
+) -> Unit = "mbt_pango_fontset_foreach"
 
 ///|
-impl IsFontset with foreach(self, func) {
+impl IsFontset with fn foreach(self, func) {
   let self_h = self.as_pango_fontset().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool = fn(w_0, w_1) { (func)(Fontset::from_gobject(w_0), Font::from_gobject(w_1)) }
-  c_pango_fontset_foreach_method_(self_h, true, fn(g, x_0, x_1) { if g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_gobject(x_1).unwrap()) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle) -> Bool = fn(
+    w_0,
+    w_1,
+  ) {
+    func(Fontset::from_gobject(w_0), Font::from_gobject(w_1))
+  }
+  c_pango_fontset_foreach_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          @LinuxRuntime.adopt_gobject(x_1).unwrap(),
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_fontset_get_font_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_pango_fontset_get_font"
+extern "C" fn c_pango_fontset_get_font_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_fontset_get_font"
 
 ///|
-impl IsFontset with get_font(self, wc : UInt) {
+impl IsFontset with fn get_font(self, wc : UInt32) {
   let self_h = self.as_pango_fontset().0
   let raw = c_pango_fontset_get_font_method_(self_h, wc)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9966,10 +11608,12 @@ impl IsFontset with get_font(self, wc : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_fontset_get_metrics_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_fontset_get_metrics"
+extern "C" fn c_pango_fontset_get_metrics_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_fontset_get_metrics"
 
 ///|
-impl IsFontset with metrics(self) {
+impl IsFontset with fn metrics(self) {
   let self_h = self.as_pango_fontset().0
   let raw = c_pango_fontset_get_metrics_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9980,27 +11624,37 @@ impl IsFontset with metrics(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Fontset with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Fontset with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Fontset with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Fontset with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Fontset::tap(self : Fontset, f : (Fontset) -> Unit raise?) -> Fontset raise? {
+pub fn Fontset::tap(
+  self : Fontset,
+  f : (Fontset) -> Unit raise?,
+) -> Fontset raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Fontset with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Fontset with fn from_gobject(h) {
   Fontset(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Fontset with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Fontset with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Fontset_get_type())
 }
 
@@ -10014,7 +11668,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Fontset::cast(obj : S) -> Fontset? {
 }
 
 ///|
-pub impl Eq for Fontset with equal(self, other) {
+pub impl Eq for Fontset with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10022,7 +11676,7 @@ pub impl Eq for Fontset with equal(self, other) {
 pub extend Fontset with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Fontset with hash_combine(self, hasher) {
+pub impl Hash for Fontset with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10030,7 +11684,7 @@ pub impl Hash for Fontset with hash_combine(self, hasher) {
 pub extend Fontset with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Fontset with output(self, logger) {
+pub impl Show for Fontset with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -10038,7 +11692,7 @@ pub impl Show for Fontset with output(self, logger) {
 pub extend Fontset with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Fontset with to_repr(self) {
+pub impl @debug.Debug for Fontset with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10046,15 +11700,20 @@ pub impl @debug.Debug for Fontset with to_repr(self) {
 pub extend Fontset with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFontset for Fontset with as_pango_fontset(self) {
+pub impl IsFontset for Fontset with fn as_pango_fontset(self) {
   self
 }
 
 ///|
-pub extend Fontset with IsFontset::{as_pango_fontset, foreach, get_font, metrics}
+pub extend Fontset with IsFontset::{
+  as_pango_fontset,
+  foreach,
+  get_font,
+  metrics,
+}
 
 ///|
-pub impl @GObject.IsObject for Fontset with as_gobject_object(self) {
+pub impl @GObject.IsObject for Fontset with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -10063,12 +11722,41 @@ pub impl @GObject.IsObject for Fontset with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Fontset::connect_notify(self : Fontset, f : (Fontset, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Fontset::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Fontset::connect_notify(
+  self : Fontset,
+  f : (Fontset, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Fontset::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Fontset with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Fontset with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// `PangoFontsetSimple` is a implementation of the abstract
@@ -10083,23 +11771,26 @@ extern "C" fn c_FontsetSimple_get_type() -> UInt64 = "mbt_pango_fontset_simple_g
 ///|
 /// Methods of `FontsetSimple`, available on it and every subtype; `as_pango_fontset_simple` upcasts.
 pub(open) trait IsFontsetSimple: IsFontset {
-  as_pango_fontset_simple(Self) -> FontsetSimple
+  fn as_pango_fontset_simple(Self) -> FontsetSimple
   /// Adds a font to the fontset.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontsetSimple.append.html>
-  append(Self, &IsFont) -> Unit = _
+  fn append(Self, &IsFont) -> Unit = _
   /// Returns the number of fonts in the fontset.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.FontsetSimple.size.html>
-  size(Self) -> Int = _
+  fn size(Self) -> Int32 = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_fontset_simple_append_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_fontset_simple_append"
+extern "C" fn c_pango_fontset_simple_append_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_fontset_simple_append"
 
 ///|
-impl IsFontsetSimple with append(self, font : &IsFont) {
+impl IsFontsetSimple with fn append(self, font : &IsFont) {
   let self_h = self.as_pango_fontset_simple().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(font)
   c_pango_fontset_simple_append_method_(self_h, arg_0)
@@ -10109,10 +11800,12 @@ impl IsFontsetSimple with append(self, font : &IsFont) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_fontset_simple_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_fontset_simple_size"
+extern "C" fn c_pango_fontset_simple_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_fontset_simple_size"
 
 ///|
-impl IsFontsetSimple with size(self) {
+impl IsFontsetSimple with fn size(self) {
   let self_h = self.as_pango_fontset_simple().0
   let raw = c_pango_fontset_simple_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10121,7 +11814,9 @@ impl IsFontsetSimple with size(self) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_fontset_simple_new_constructor_FontsetSimple(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_fontset_simple_new"
+extern "C" fn c_pango_fontset_simple_new_constructor_FontsetSimple(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_fontset_simple_new"
 
 ///|
 /// Creates a new `PangoFontsetSimple` for the given language.
@@ -10138,41 +11833,56 @@ pub fn FontsetSimple::new(language : Language) -> FontsetSimple {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for FontsetSimple with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for FontsetSimple with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend FontsetSimple with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend FontsetSimple with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn FontsetSimple::tap(self : FontsetSimple, f : (FontsetSimple) -> Unit raise?) -> FontsetSimple raise? {
+pub fn FontsetSimple::tap(
+  self : FontsetSimple,
+  f : (FontsetSimple) -> Unit raise?,
+) -> FontsetSimple raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontsetSimple with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for FontsetSimple with fn from_gobject(h) {
   FontsetSimple(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontsetSimple with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for FontsetSimple with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontsetSimple_get_type())
 }
 
 ///|
-pub extend FontsetSimple with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend FontsetSimple with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `FontsetSimple` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] FontsetSimple::cast(obj : S) -> FontsetSimple? {
+pub fn[S : @LinuxRuntime.IsGObject] FontsetSimple::cast(
+  obj : S,
+) -> FontsetSimple? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for FontsetSimple with equal(self, other) {
+pub impl Eq for FontsetSimple with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10180,7 +11890,7 @@ pub impl Eq for FontsetSimple with equal(self, other) {
 pub extend FontsetSimple with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontsetSimple with hash_combine(self, hasher) {
+pub impl Hash for FontsetSimple with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10188,7 +11898,7 @@ pub impl Hash for FontsetSimple with hash_combine(self, hasher) {
 pub extend FontsetSimple with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontsetSimple with output(self, logger) {
+pub impl Show for FontsetSimple with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -10196,7 +11906,7 @@ pub impl Show for FontsetSimple with output(self, logger) {
 pub extend FontsetSimple with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontsetSimple with to_repr(self) {
+pub impl @debug.Debug for FontsetSimple with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10204,23 +11914,32 @@ pub impl @debug.Debug for FontsetSimple with to_repr(self) {
 pub extend FontsetSimple with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFontsetSimple for FontsetSimple with as_pango_fontset_simple(self) {
+pub impl IsFontsetSimple for FontsetSimple with fn as_pango_fontset_simple(self) {
   self
 }
 
 ///|
-pub extend FontsetSimple with IsFontsetSimple::{as_pango_fontset_simple, append, size}
+pub extend FontsetSimple with IsFontsetSimple::{
+  as_pango_fontset_simple,
+  append,
+  size,
+}
 
 ///|
-pub impl IsFontset for FontsetSimple with as_pango_fontset(self) {
+pub impl IsFontset for FontsetSimple with fn as_pango_fontset(self) {
   Fontset::from_gobject(self.0)
 }
 
 ///|
-pub extend FontsetSimple with IsFontset::{as_pango_fontset, foreach, get_font, metrics}
+pub extend FontsetSimple with IsFontset::{
+  as_pango_fontset,
+  foreach,
+  get_font,
+  metrics,
+}
 
 ///|
-pub impl @GObject.IsObject for FontsetSimple with as_gobject_object(self) {
+pub impl @GObject.IsObject for FontsetSimple with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -10229,12 +11948,44 @@ pub impl @GObject.IsObject for FontsetSimple with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn FontsetSimple::connect_notify(self : FontsetSimple, f : (FontsetSimple, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(FontsetSimple::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn FontsetSimple::connect_notify(
+  self : FontsetSimple,
+  f : (FontsetSimple, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        FontsetSimple::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend FontsetSimple with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend FontsetSimple with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// A `PangoLayout` structure represents an entire paragraph of text.
@@ -10248,273 +11999,275 @@ extern "C" fn c_Layout_get_type() -> UInt64 = "mbt_pango_layout_get_type"
 ///|
 /// Methods of `Layout`, available on it and every subtype; `as_pango_layout` upcasts.
 pub(open) trait IsLayout: @GObject.IsObject {
-  as_pango_layout(Self) -> Layout
+  fn as_pango_layout(Self) -> Layout
   /// Forces recomputation of any state in the `PangoLayout` that
   /// might depend on the layout's context.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.context_changed.html>
-  context_changed(Self) -> Unit = _
+  fn context_changed(Self) -> Unit = _
   /// Creates a deep copy-by-value of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.copy.html>
-  copy(Self) -> Layout = _
+  fn copy(Self) -> Layout = _
   /// Gets the alignment for the layout: how partial lines are
   /// positioned within the horizontal space available.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_alignment.html>
-  alignment(Self) -> Alignment = _
+  fn alignment(Self) -> Alignment = _
   /// Gets the attribute list for the layout, if any.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_attributes.html>
-  attributes(Self) -> AttrList? = _
+  fn attributes(Self) -> AttrList? = _
   /// Gets whether to calculate the base direction for the layout
   /// according to its contents.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_auto_dir.html>
-  auto_dir(Self) -> Bool = _
+  fn auto_dir(Self) -> Bool = _
   /// Gets the Y position of baseline of the first line in @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_baseline.html>
-  baseline(Self) -> Int = _
+  fn baseline(Self) -> Int32 = _
   /// Given an index within a layout, determines the positions that of the
   /// strong and weak cursors if the insertion point is at that index.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_caret_pos.html>
-  get_caret_pos(Self, Int) -> (Rectangle, Rectangle) = _
+  fn get_caret_pos(Self, Int32) -> (Rectangle, Rectangle) = _
   /// Returns the number of Unicode characters in the
   /// the text of @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_character_count.html>
-  character_count(Self) -> Int = _
+  fn character_count(Self) -> Int32 = _
   /// Retrieves the `PangoContext` used for this layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_context.html>
-  context(Self) -> Context = _
+  fn context(Self) -> Context = _
   /// Given an index within a layout, determines the positions that of the
   /// strong and weak cursors if the insertion point is at that index.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_cursor_pos.html>
-  get_cursor_pos(Self, Int) -> (Rectangle, Rectangle) = _
+  fn get_cursor_pos(Self, Int32) -> (Rectangle, Rectangle) = _
   /// Gets the text direction at the given character position in @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_direction.html>
-  get_direction(Self, Int) -> Direction = _
+  fn get_direction(Self, Int32) -> Direction = _
   /// Gets the type of ellipsization being performed for @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_ellipsize.html>
-  ellipsize(Self) -> EllipsizeMode = _
+  fn ellipsize(Self) -> EllipsizeMode = _
   /// Computes the logical and ink extents of @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_extents.html>
-  extents(Self) -> (Rectangle, Rectangle) = _
+  fn extents(Self) -> (Rectangle, Rectangle) = _
   /// Gets the font description for the layout, if any.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_font_description.html>
-  font_description(Self) -> FontDescription? = _
+  fn font_description(Self) -> FontDescription? = _
   /// Gets the height of layout used for ellipsization.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_height.html>
-  height(Self) -> Int = _
+  fn height(Self) -> Int32 = _
   /// Gets the paragraph indent width in Pango units.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_indent.html>
-  indent(Self) -> Int = _
+  fn indent(Self) -> Int32 = _
   /// Returns an iterator to iterate over the visual extents of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_iter.html>
-  iter(Self) -> LayoutIter = _
+  fn iter(Self) -> LayoutIter = _
   /// Gets whether each complete line should be stretched to fill the entire
   /// width of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_justify.html>
-  justify(Self) -> Bool = _
+  fn justify(Self) -> Bool = _
   /// Gets whether the last line should be stretched
   /// to fill the entire width of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_justify_last_line.html>
-  justify_last_line(Self) -> Bool = _
+  fn justify_last_line(Self) -> Bool = _
   /// Retrieves a particular line from a `PangoLayout`.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_line.html>
-  get_line(Self, Int) -> LayoutLine? = _
+  fn get_line(Self, Int32) -> LayoutLine? = _
   /// Retrieves the count of lines for the @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_line_count.html>
-  line_count(Self) -> Int = _
+  fn line_count(Self) -> Int32 = _
   /// Retrieves a particular line from a `PangoLayout`.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_line_readonly.html>
-  get_line_readonly(Self, Int) -> LayoutLine? = _
+  fn get_line_readonly(Self, Int32) -> LayoutLine? = _
   /// Gets the line spacing factor of @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_line_spacing.html>
-  line_spacing(Self) -> Float = _
+  fn line_spacing(Self) -> Float = _
   /// Computes the logical and ink extents of @layout in device units.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_pixel_extents.html>
-  pixel_extents(Self) -> (Rectangle, Rectangle) = _
+  fn pixel_extents(Self) -> (Rectangle, Rectangle) = _
   /// Determines the logical width and height of a `PangoLayout` in device
   /// units.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_pixel_size.html>
-  pixel_size(Self) -> (Int, Int) = _
+  fn pixel_size(Self) -> (Int32, Int32) = _
   /// Returns the current serial number of @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_serial.html>
-  serial(Self) -> UInt = _
+  fn serial(Self) -> UInt32 = _
   /// Obtains whether @layout is in single paragraph mode.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_single_paragraph_mode.html>
-  single_paragraph_mode(Self) -> Bool = _
+  fn single_paragraph_mode(Self) -> Bool = _
   /// Determines the logical width and height of a `PangoLayout` in Pango
   /// units.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_size.html>
-  size(Self) -> (Int, Int) = _
+  fn size(Self) -> (Int32, Int32) = _
   /// Gets the amount of spacing between the lines of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_spacing.html>
-  spacing(Self) -> Int = _
+  fn spacing(Self) -> Int32 = _
   /// Gets the current `PangoTabArray` used by this layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_tabs.html>
-  tabs(Self) -> TabArray? = _
+  fn tabs(Self) -> TabArray? = _
   /// Gets the text in the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_text.html>
-  text(Self) -> String = _
+  fn text(Self) -> String = _
   /// Counts the number of unknown glyphs in @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_unknown_glyphs_count.html>
-  unknown_glyphs_count(Self) -> Int = _
+  fn unknown_glyphs_count(Self) -> Int32 = _
   /// Gets the width to which the lines of the `PangoLayout` should wrap.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_width.html>
-  width(Self) -> Int = _
+  fn width(Self) -> Int32 = _
   /// Gets the wrap mode for the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.get_wrap.html>
-  wrap(Self) -> WrapMode = _
+  fn wrap(Self) -> WrapMode = _
   /// Converts from byte @index_ within the @layout to line and X position.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.index_to_line_x.html>
-  index_to_line_x(Self, Int, Bool) -> (Int, Int) = _
+  fn index_to_line_x(Self, Int32, Bool) -> (Int32, Int32) = _
   /// Converts from an index within a `PangoLayout` to the onscreen position
   /// corresponding to the grapheme at that index.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.index_to_pos.html>
-  index_to_pos(Self, Int) -> Rectangle = _
+  fn index_to_pos(Self, Int32) -> Rectangle = _
   /// Queries whether the layout had to ellipsize any paragraphs.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.is_ellipsized.html>
-  is_ellipsized(Self) -> Bool = _
+  fn is_ellipsized(Self) -> Bool = _
   /// Queries whether the layout had to wrap any paragraphs.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.is_wrapped.html>
-  is_wrapped(Self) -> Bool = _
+  fn is_wrapped(Self) -> Bool = _
   /// Computes a new cursor position from an old position and a direction.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.move_cursor_visually.html>
-  move_cursor_visually(Self, Bool, Int, Int, Int) -> (Int, Int) = _
+  fn move_cursor_visually(Self, Bool, Int32, Int32, Int32) -> (Int32, Int32) = _
   /// Serializes the @layout for later deserialization via [func@Pango.Layout.deserialize].
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.serialize.html>
-  serialize(Self, LayoutSerializeFlags) -> Bytes = _
+  fn serialize(Self, LayoutSerializeFlags) -> Bytes = _
   /// Sets the alignment for the layout: how partial lines are
   /// positioned within the horizontal space available.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_alignment.html>
-  set_alignment(Self, Alignment) -> Unit = _
+  fn set_alignment(Self, Alignment) -> Unit = _
   /// Sets the text attributes for a layout object.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_attributes.html>
-  set_attributes(Self, AttrList?) -> Unit = _
+  fn set_attributes(Self, AttrList?) -> Unit = _
   /// Sets whether to calculate the base direction
   /// for the layout according to its contents.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_auto_dir.html>
-  set_auto_dir(Self, Bool) -> Unit = _
+  fn set_auto_dir(Self, Bool) -> Unit = _
   /// Sets the type of ellipsization being performed for @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_ellipsize.html>
-  set_ellipsize(Self, EllipsizeMode) -> Unit = _
+  fn set_ellipsize(Self, EllipsizeMode) -> Unit = _
   /// Sets the default font description for the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_font_description.html>
-  set_font_description(Self, FontDescription?) -> Unit = _
+  fn set_font_description(Self, FontDescription?) -> Unit = _
   /// Sets the height to which the `PangoLayout` should be ellipsized at.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_height.html>
-  set_height(Self, Int) -> Unit = _
+  fn set_height(Self, Int32) -> Unit = _
   /// Sets the width in Pango units to indent each paragraph.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_indent.html>
-  set_indent(Self, Int) -> Unit = _
+  fn set_indent(Self, Int32) -> Unit = _
   /// Sets whether each complete line should be stretched to fill the
   /// entire width of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_justify.html>
-  set_justify(Self, Bool) -> Unit = _
+  fn set_justify(Self, Bool) -> Unit = _
   /// Sets whether the last line should be stretched to fill the
   /// entire width of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_justify_last_line.html>
-  set_justify_last_line(Self, Bool) -> Unit = _
+  fn set_justify_last_line(Self, Bool) -> Unit = _
   /// Sets a factor for line spacing.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_line_spacing.html>
-  set_line_spacing(Self, Float) -> Unit = _
+  fn set_line_spacing(Self, Float) -> Unit = _
   /// Sets the layout text and attribute list from marked-up text.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_markup.html>
-  set_markup(Self, String, Int) -> Unit = _
+  fn set_markup(Self, String, Int32) -> Unit = _
   /// Sets the layout text and attribute list from marked-up text.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_markup_with_accel.html>
-  set_markup_with_accel(Self, String, Int, UInt) -> UInt = _
+  fn set_markup_with_accel(Self, String, Int32, UInt32) -> UInt32 = _
   /// Sets the single paragraph mode of @layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_single_paragraph_mode.html>
-  set_single_paragraph_mode(Self, Bool) -> Unit = _
+  fn set_single_paragraph_mode(Self, Bool) -> Unit = _
   /// Sets the amount of spacing in Pango units between
   /// the lines of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_spacing.html>
-  set_spacing(Self, Int) -> Unit = _
+  fn set_spacing(Self, Int32) -> Unit = _
   /// Sets the tabs to use for @layout, overriding the default tabs.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_tabs.html>
-  set_tabs(Self, TabArray?) -> Unit = _
+  fn set_tabs(Self, TabArray?) -> Unit = _
   /// Sets the text of the layout.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_text.html>
-  set_text(Self, String, Int) -> Unit = _
+  fn set_text(Self, String, Int32) -> Unit = _
   /// Sets the width to which the lines of the `PangoLayout` should wrap or
   /// get ellipsized.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_width.html>
-  set_width(Self, Int) -> Unit = _
+  fn set_width(Self, Int32) -> Unit = _
   /// Sets the wrap mode.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.set_wrap.html>
-  set_wrap(Self, WrapMode) -> Unit = _
+  fn set_wrap(Self, WrapMode) -> Unit = _
   /// A convenience method to serialize a layout to a file.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.write_to_file.html>
-  write_to_file(Self, LayoutSerializeFlags, String) -> Bool raise @LinuxRuntime.GError = _
+  fn write_to_file(Self, LayoutSerializeFlags, String) -> Bool raise @LinuxRuntime.GError = _
   /// Converts from X and Y position within a layout to the byte index to the
   /// character at that logical position.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Layout.xy_to_index.html>
-  xy_to_index(Self, Int, Int) -> (Int, Int)? = _
+  fn xy_to_index(Self, Int32, Int32) -> (Int32, Int32)? = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_context_changed_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_layout_context_changed"
+extern "C" fn c_pango_layout_context_changed_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_layout_context_changed"
 
 ///|
-impl IsLayout with context_changed(self) {
+impl IsLayout with fn context_changed(self) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_context_changed_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10522,10 +12275,12 @@ impl IsLayout with context_changed(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_copy_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_copy"
+extern "C" fn c_pango_layout_copy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_copy"
 
 ///|
-impl IsLayout with copy(self) {
+impl IsLayout with fn copy(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_copy_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10537,10 +12292,12 @@ impl IsLayout with copy(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_alignment_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_alignment"
+extern "C" fn c_pango_layout_get_alignment_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_alignment"
 
 ///|
-impl IsLayout with alignment(self) {
+impl IsLayout with fn alignment(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_alignment_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10549,10 +12306,12 @@ impl IsLayout with alignment(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_attributes_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_attributes"
+extern "C" fn c_pango_layout_get_attributes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_attributes"
 
 ///|
-impl IsLayout with attributes(self) {
+impl IsLayout with fn attributes(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_attributes_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10561,10 +12320,12 @@ impl IsLayout with attributes(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_auto_dir_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_layout_get_auto_dir"
+extern "C" fn c_pango_layout_get_auto_dir_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_layout_get_auto_dir"
 
 ///|
-impl IsLayout with auto_dir(self) {
+impl IsLayout with fn auto_dir(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_auto_dir_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10573,10 +12334,12 @@ impl IsLayout with auto_dir(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_baseline_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_baseline"
+extern "C" fn c_pango_layout_get_baseline_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_baseline"
 
 ///|
-impl IsLayout with baseline(self) {
+impl IsLayout with fn baseline(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_baseline_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10584,30 +12347,59 @@ impl IsLayout with baseline(self) {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_caret_pos_method__0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_caret_pos_method__0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_caret_pos_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_caret_pos_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_get_caret_pos_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_get_caret_pos"
+extern "C" fn c_pango_layout_get_caret_pos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_get_caret_pos"
 
 ///|
-impl IsLayout with get_caret_pos(self, index : Int) {
+impl IsLayout with fn get_caret_pos(self, index : Int32) {
   let self_h = self.as_pango_layout().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_get_caret_pos_method_(self_h, index, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_get_caret_pos_method__0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_get_caret_pos_method__1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_get_caret_pos_method__0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_get_caret_pos_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_character_count_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_character_count"
+extern "C" fn c_pango_layout_get_character_count_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_character_count"
 
 ///|
-impl IsLayout with character_count(self) {
+impl IsLayout with fn character_count(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_character_count_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10616,10 +12408,12 @@ impl IsLayout with character_count(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_context_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_context"
+extern "C" fn c_pango_layout_get_context_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_context"
 
 ///|
-impl IsLayout with context(self) {
+impl IsLayout with fn context(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_context_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10630,30 +12424,60 @@ impl IsLayout with context(self) {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_cursor_pos_method__0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_cursor_pos_method__0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_cursor_pos_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_cursor_pos_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_get_cursor_pos_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_get_cursor_pos"
+extern "C" fn c_pango_layout_get_cursor_pos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_get_cursor_pos"
 
 ///|
-impl IsLayout with get_cursor_pos(self, index : Int) {
+impl IsLayout with fn get_cursor_pos(self, index : Int32) {
   let self_h = self.as_pango_layout().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_get_cursor_pos_method_(self_h, index, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_get_cursor_pos_method__0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_get_cursor_pos_method__1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_get_cursor_pos_method__0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_get_cursor_pos_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_direction_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Int = "mbt_pango_layout_get_direction"
+extern "C" fn c_pango_layout_get_direction_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Int32 = "mbt_pango_layout_get_direction"
 
 ///|
-impl IsLayout with get_direction(self, index : Int) {
+impl IsLayout with fn get_direction(self, index : Int32) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_direction_method_(self_h, index)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10662,10 +12486,12 @@ impl IsLayout with get_direction(self, index : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_ellipsize_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_ellipsize"
+extern "C" fn c_pango_layout_get_ellipsize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_ellipsize"
 
 ///|
-impl IsLayout with ellipsize(self) {
+impl IsLayout with fn ellipsize(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_ellipsize_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10673,30 +12499,58 @@ impl IsLayout with ellipsize(self) {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_extents_method__0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_extents_method__0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_extents_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_extents_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_get_extents_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_get_extents"
+extern "C" fn c_pango_layout_get_extents_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_get_extents"
 
 ///|
-impl IsLayout with extents(self) {
+impl IsLayout with fn extents(self) {
   let self_h = self.as_pango_layout().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_get_extents_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_get_extents_method__0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_get_extents_method__1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_get_extents_method__0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_get_extents_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_font_description_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_font_description"
+extern "C" fn c_pango_layout_get_font_description_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_font_description"
 
 ///|
-impl IsLayout with font_description(self) {
+impl IsLayout with fn font_description(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_font_description_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10705,10 +12559,12 @@ impl IsLayout with font_description(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_height_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_height"
+extern "C" fn c_pango_layout_get_height_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_height"
 
 ///|
-impl IsLayout with height(self) {
+impl IsLayout with fn height(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_height_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10717,10 +12573,12 @@ impl IsLayout with height(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_indent_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_indent"
+extern "C" fn c_pango_layout_get_indent_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_indent"
 
 ///|
-impl IsLayout with indent(self) {
+impl IsLayout with fn indent(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_indent_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10729,10 +12587,12 @@ impl IsLayout with indent(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_iter_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_iter"
+extern "C" fn c_pango_layout_get_iter_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_iter"
 
 ///|
-impl IsLayout with iter(self) {
+impl IsLayout with fn iter(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_iter_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10744,10 +12604,12 @@ impl IsLayout with iter(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_justify_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_layout_get_justify"
+extern "C" fn c_pango_layout_get_justify_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_layout_get_justify"
 
 ///|
-impl IsLayout with justify(self) {
+impl IsLayout with fn justify(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_justify_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10756,10 +12618,12 @@ impl IsLayout with justify(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_justify_last_line_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_layout_get_justify_last_line"
+extern "C" fn c_pango_layout_get_justify_last_line_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_layout_get_justify_last_line"
 
 ///|
-impl IsLayout with justify_last_line(self) {
+impl IsLayout with fn justify_last_line(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_justify_last_line_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10768,10 +12632,13 @@ impl IsLayout with justify_last_line(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_line_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_line"
+extern "C" fn c_pango_layout_get_line_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_line"
 
 ///|
-impl IsLayout with get_line(self, line : Int) {
+impl IsLayout with fn get_line(self, line : Int32) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_line_method_(self_h, line)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10780,10 +12647,12 @@ impl IsLayout with get_line(self, line : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_line_count_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_line_count"
+extern "C" fn c_pango_layout_get_line_count_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_line_count"
 
 ///|
-impl IsLayout with line_count(self) {
+impl IsLayout with fn line_count(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_line_count_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10792,10 +12661,13 @@ impl IsLayout with line_count(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_line_readonly_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_line_readonly"
+extern "C" fn c_pango_layout_get_line_readonly_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_line_readonly"
 
 ///|
-impl IsLayout with get_line_readonly(self, line : Int) {
+impl IsLayout with fn get_line_readonly(self, line : Int32) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_line_readonly_method_(self_h, line)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10804,10 +12676,12 @@ impl IsLayout with get_line_readonly(self, line : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_line_spacing_method_(self_h : @LinuxRuntime.GObjectHandle) -> Float = "mbt_pango_layout_get_line_spacing"
+extern "C" fn c_pango_layout_get_line_spacing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Float = "mbt_pango_layout_get_line_spacing"
 
 ///|
-impl IsLayout with line_spacing(self) {
+impl IsLayout with fn line_spacing(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_line_spacing_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10815,30 +12689,59 @@ impl IsLayout with line_spacing(self) {
 }
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_pixel_extents_method__0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_pixel_extents_method__0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
-extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_pixel_extents_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
+extern "C" fn c_wrap_box_Pango_Rectangle_pango_layout_get_pixel_extents_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_wrap_box_pango_rectangle"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_pango_layout_get_pixel_extents_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_get_pixel_extents"
+extern "C" fn c_pango_layout_get_pixel_extents_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_get_pixel_extents"
 
 ///|
-impl IsLayout with pixel_extents(self) {
+impl IsLayout with fn pixel_extents(self) {
   let self_h = self.as_pango_layout().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_get_pixel_extents_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_get_pixel_extents_method__0(out_ptrs[0], 1)).map(Rectangle::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Pango_Rectangle_pango_layout_get_pixel_extents_method__1(out_ptrs[1], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_get_pixel_extents_method__0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Pango_Rectangle_pango_layout_get_pixel_extents_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_get_pixel_size_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_get_pixel_size"
+extern "C" fn c_pango_layout_get_pixel_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_get_pixel_size"
 
 ///|
-impl IsLayout with pixel_size(self) {
+impl IsLayout with fn pixel_size(self) {
   let self_h = self.as_pango_layout().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_get_pixel_size_method_(self_h, out_buf)
@@ -10848,10 +12751,12 @@ impl IsLayout with pixel_size(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_serial_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_pango_layout_get_serial"
+extern "C" fn c_pango_layout_get_serial_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_pango_layout_get_serial"
 
 ///|
-impl IsLayout with serial(self) {
+impl IsLayout with fn serial(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_serial_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10860,10 +12765,12 @@ impl IsLayout with serial(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_single_paragraph_mode_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_layout_get_single_paragraph_mode"
+extern "C" fn c_pango_layout_get_single_paragraph_mode_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_layout_get_single_paragraph_mode"
 
 ///|
-impl IsLayout with single_paragraph_mode(self) {
+impl IsLayout with fn single_paragraph_mode(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_single_paragraph_mode_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10872,10 +12779,13 @@ impl IsLayout with single_paragraph_mode(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_get_size_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_get_size"
+extern "C" fn c_pango_layout_get_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_get_size"
 
 ///|
-impl IsLayout with size(self) {
+impl IsLayout with fn size(self) {
   let self_h = self.as_pango_layout().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_get_size_method_(self_h, out_buf)
@@ -10885,10 +12795,12 @@ impl IsLayout with size(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_spacing_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_spacing"
+extern "C" fn c_pango_layout_get_spacing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_spacing"
 
 ///|
-impl IsLayout with spacing(self) {
+impl IsLayout with fn spacing(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_spacing_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10897,10 +12809,12 @@ impl IsLayout with spacing(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_tabs_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_tabs"
+extern "C" fn c_pango_layout_get_tabs_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_get_tabs"
 
 ///|
-impl IsLayout with tabs(self) {
+impl IsLayout with fn tabs(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_tabs_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10909,10 +12823,12 @@ impl IsLayout with tabs(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_text_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_pango_layout_get_text"
+extern "C" fn c_pango_layout_get_text_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_pango_layout_get_text"
 
 ///|
-impl IsLayout with text(self) {
+impl IsLayout with fn text(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_text_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10921,10 +12837,12 @@ impl IsLayout with text(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_unknown_glyphs_count_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_unknown_glyphs_count"
+extern "C" fn c_pango_layout_get_unknown_glyphs_count_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_unknown_glyphs_count"
 
 ///|
-impl IsLayout with unknown_glyphs_count(self) {
+impl IsLayout with fn unknown_glyphs_count(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_unknown_glyphs_count_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10933,10 +12851,12 @@ impl IsLayout with unknown_glyphs_count(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_width_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_width"
+extern "C" fn c_pango_layout_get_width_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_width"
 
 ///|
-impl IsLayout with width(self) {
+impl IsLayout with fn width(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_width_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10945,10 +12865,12 @@ impl IsLayout with width(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_get_wrap_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pango_layout_get_wrap"
+extern "C" fn c_pango_layout_get_wrap_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pango_layout_get_wrap"
 
 ///|
-impl IsLayout with wrap(self) {
+impl IsLayout with fn wrap(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_get_wrap_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10957,10 +12879,15 @@ impl IsLayout with wrap(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_index_to_line_x_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Bool, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_index_to_line_x"
+extern "C" fn c_pango_layout_index_to_line_x_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_index_to_line_x"
 
 ///|
-impl IsLayout with index_to_line_x(self, index : Int, trailing : Bool) {
+impl IsLayout with fn index_to_line_x(self, index : Int32, trailing : Bool) {
   let self_h = self.as_pango_layout().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_layout_index_to_line_x_method_(self_h, index, trailing, out_buf)
@@ -10970,10 +12897,13 @@ impl IsLayout with index_to_line_x(self, index : Int, trailing : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_index_to_pos_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_index_to_pos"
+extern "C" fn c_pango_layout_index_to_pos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_index_to_pos"
 
 ///|
-impl IsLayout with index_to_pos(self, index : Int) {
+impl IsLayout with fn index_to_pos(self, index : Int32) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_index_to_pos_method_(self_h, index)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10985,10 +12915,12 @@ impl IsLayout with index_to_pos(self, index : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_is_ellipsized_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_layout_is_ellipsized"
+extern "C" fn c_pango_layout_is_ellipsized_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_layout_is_ellipsized"
 
 ///|
-impl IsLayout with is_ellipsized(self) {
+impl IsLayout with fn is_ellipsized(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_is_ellipsized_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10997,10 +12929,12 @@ impl IsLayout with is_ellipsized(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_is_wrapped_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_pango_layout_is_wrapped"
+extern "C" fn c_pango_layout_is_wrapped_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_pango_layout_is_wrapped"
 
 ///|
-impl IsLayout with is_wrapped(self) {
+impl IsLayout with fn is_wrapped(self) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_is_wrapped_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11009,23 +12943,41 @@ impl IsLayout with is_wrapped(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_move_cursor_visually_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool, p_1 : Int, p_2 : Int, p_3 : Int, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_move_cursor_visually"
+extern "C" fn c_pango_layout_move_cursor_visually_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_move_cursor_visually"
 
 ///|
-impl IsLayout with move_cursor_visually(self, strong : Bool, old_index : Int, old_trailing : Int, direction : Int) {
+impl IsLayout with fn move_cursor_visually(
+  self,
+  strong : Bool,
+  old_index : Int32,
+  old_trailing : Int32,
+  direction : Int32,
+) {
   let self_h = self.as_pango_layout().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  c_pango_layout_move_cursor_visually_method_(self_h, strong, old_index, old_trailing, direction, out_buf)
+  c_pango_layout_move_cursor_visually_method_(
+    self_h, strong, old_index, old_trailing, direction, out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   (out_buf[0].to_int(), out_buf[1].to_int())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_serialize_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_serialize"
+extern "C" fn c_pango_layout_serialize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_serialize"
 
 ///|
-impl IsLayout with serialize(self, flags : LayoutSerializeFlags) {
+impl IsLayout with fn serialize(self, flags : LayoutSerializeFlags) {
   let self_h = self.as_pango_layout().0
   let raw = c_pango_layout_serialize_method_(self_h, flags.raw)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11037,10 +12989,13 @@ impl IsLayout with serialize(self, flags : LayoutSerializeFlags) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_alignment_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_layout_set_alignment"
+extern "C" fn c_pango_layout_set_alignment_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_layout_set_alignment"
 
 ///|
-impl IsLayout with set_alignment(self, alignment : Alignment) {
+impl IsLayout with fn set_alignment(self, alignment : Alignment) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_alignment_method_(self_h, alignment.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11048,10 +13003,13 @@ impl IsLayout with set_alignment(self, alignment : Alignment) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_layout_set_attributes_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_layout_set_attributes"
+extern "C" fn c_pango_layout_set_attributes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_layout_set_attributes"
 
 ///|
-impl IsLayout with set_attributes(self, attrs : AttrList?) {
+impl IsLayout with fn set_attributes(self, attrs : AttrList?) {
   let self_h = self.as_pango_layout().0
   let arg_0 = @LinuxRuntime.boxed_or_none(attrs.map(fn(x) { x.as_boxed() }))
   c_pango_layout_set_attributes_method_(self_h, arg_0)
@@ -11061,10 +13019,13 @@ impl IsLayout with set_attributes(self, attrs : AttrList?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_auto_dir_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_pango_layout_set_auto_dir"
+extern "C" fn c_pango_layout_set_auto_dir_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_pango_layout_set_auto_dir"
 
 ///|
-impl IsLayout with set_auto_dir(self, auto_dir : Bool) {
+impl IsLayout with fn set_auto_dir(self, auto_dir : Bool) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_auto_dir_method_(self_h, auto_dir)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11072,10 +13033,13 @@ impl IsLayout with set_auto_dir(self, auto_dir : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_ellipsize_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_layout_set_ellipsize"
+extern "C" fn c_pango_layout_set_ellipsize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_layout_set_ellipsize"
 
 ///|
-impl IsLayout with set_ellipsize(self, ellipsize : EllipsizeMode) {
+impl IsLayout with fn set_ellipsize(self, ellipsize : EllipsizeMode) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_ellipsize_method_(self_h, ellipsize.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11083,10 +13047,13 @@ impl IsLayout with set_ellipsize(self, ellipsize : EllipsizeMode) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_layout_set_font_description_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_layout_set_font_description"
+extern "C" fn c_pango_layout_set_font_description_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_layout_set_font_description"
 
 ///|
-impl IsLayout with set_font_description(self, desc : FontDescription?) {
+impl IsLayout with fn set_font_description(self, desc : FontDescription?) {
   let self_h = self.as_pango_layout().0
   let arg_0 = @LinuxRuntime.boxed_or_none(desc.map(fn(x) { x.as_boxed() }))
   c_pango_layout_set_font_description_method_(self_h, arg_0)
@@ -11096,10 +13063,13 @@ impl IsLayout with set_font_description(self, desc : FontDescription?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_height_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_layout_set_height"
+extern "C" fn c_pango_layout_set_height_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_layout_set_height"
 
 ///|
-impl IsLayout with set_height(self, height : Int) {
+impl IsLayout with fn set_height(self, height : Int32) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_height_method_(self_h, height)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11107,10 +13077,13 @@ impl IsLayout with set_height(self, height : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_indent_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_layout_set_indent"
+extern "C" fn c_pango_layout_set_indent_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_layout_set_indent"
 
 ///|
-impl IsLayout with set_indent(self, indent : Int) {
+impl IsLayout with fn set_indent(self, indent : Int32) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_indent_method_(self_h, indent)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11118,10 +13091,13 @@ impl IsLayout with set_indent(self, indent : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_justify_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_pango_layout_set_justify"
+extern "C" fn c_pango_layout_set_justify_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_pango_layout_set_justify"
 
 ///|
-impl IsLayout with set_justify(self, justify : Bool) {
+impl IsLayout with fn set_justify(self, justify : Bool) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_justify_method_(self_h, justify)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11129,10 +13105,13 @@ impl IsLayout with set_justify(self, justify : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_justify_last_line_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_pango_layout_set_justify_last_line"
+extern "C" fn c_pango_layout_set_justify_last_line_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_pango_layout_set_justify_last_line"
 
 ///|
-impl IsLayout with set_justify_last_line(self, justify : Bool) {
+impl IsLayout with fn set_justify_last_line(self, justify : Bool) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_justify_last_line_method_(self_h, justify)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11140,10 +13119,13 @@ impl IsLayout with set_justify_last_line(self, justify : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_line_spacing_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Float) -> Unit = "mbt_pango_layout_set_line_spacing"
+extern "C" fn c_pango_layout_set_line_spacing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Float,
+) -> Unit = "mbt_pango_layout_set_line_spacing"
 
 ///|
-impl IsLayout with set_line_spacing(self, factor : Float) {
+impl IsLayout with fn set_line_spacing(self, factor : Float) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_line_spacing_method_(self_h, factor)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11151,10 +13133,14 @@ impl IsLayout with set_line_spacing(self, factor : Float) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_layout_set_markup_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int) -> Unit = "mbt_pango_layout_set_markup"
+extern "C" fn c_pango_layout_set_markup_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int32,
+) -> Unit = "mbt_pango_layout_set_markup"
 
 ///|
-impl IsLayout with set_markup(self, markup : String, length : Int) {
+impl IsLayout with fn set_markup(self, markup : String, length : Int32) {
   let self_h = self.as_pango_layout().0
   let arg_0 = markup
   c_pango_layout_set_markup_method_(self_h, arg_0, length)
@@ -11164,14 +13150,27 @@ impl IsLayout with set_markup(self, markup : String, length : Int) {
 
 ///|
 #borrow(self_h, p_0, out_buf)
-extern "C" fn c_pango_layout_set_markup_with_accel_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int, p_2 : UInt, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_layout_set_markup_with_accel"
+extern "C" fn c_pango_layout_set_markup_with_accel_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_layout_set_markup_with_accel"
 
 ///|
-impl IsLayout with set_markup_with_accel(self, markup : String, length : Int, accel_marker : UInt) {
+impl IsLayout with fn set_markup_with_accel(
+  self,
+  markup : String,
+  length : Int32,
+  accel_marker : UInt32,
+) {
   let self_h = self.as_pango_layout().0
   let arg_0 = markup
   let out_buf : FixedArray[UInt64] = [0UL]
-  c_pango_layout_set_markup_with_accel_method_(self_h, arg_0, length, accel_marker, out_buf)
+  c_pango_layout_set_markup_with_accel_method_(
+    self_h, arg_0, length, accel_marker, out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   out_buf[0].to_uint()
@@ -11179,10 +13178,13 @@ impl IsLayout with set_markup_with_accel(self, markup : String, length : Int, ac
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_single_paragraph_mode_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_pango_layout_set_single_paragraph_mode"
+extern "C" fn c_pango_layout_set_single_paragraph_mode_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_pango_layout_set_single_paragraph_mode"
 
 ///|
-impl IsLayout with set_single_paragraph_mode(self, setting : Bool) {
+impl IsLayout with fn set_single_paragraph_mode(self, setting : Bool) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_single_paragraph_mode_method_(self_h, setting)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11190,10 +13192,13 @@ impl IsLayout with set_single_paragraph_mode(self, setting : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_spacing_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_layout_set_spacing"
+extern "C" fn c_pango_layout_set_spacing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_layout_set_spacing"
 
 ///|
-impl IsLayout with set_spacing(self, spacing : Int) {
+impl IsLayout with fn set_spacing(self, spacing : Int32) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_spacing_method_(self_h, spacing)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11201,10 +13206,13 @@ impl IsLayout with set_spacing(self, spacing : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_layout_set_tabs_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_layout_set_tabs"
+extern "C" fn c_pango_layout_set_tabs_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_layout_set_tabs"
 
 ///|
-impl IsLayout with set_tabs(self, tabs : TabArray?) {
+impl IsLayout with fn set_tabs(self, tabs : TabArray?) {
   let self_h = self.as_pango_layout().0
   let arg_0 = @LinuxRuntime.boxed_or_none(tabs.map(fn(x) { x.as_boxed() }))
   c_pango_layout_set_tabs_method_(self_h, arg_0)
@@ -11214,10 +13222,14 @@ impl IsLayout with set_tabs(self, tabs : TabArray?) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_layout_set_text_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int) -> Unit = "mbt_pango_layout_set_text"
+extern "C" fn c_pango_layout_set_text_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int32,
+) -> Unit = "mbt_pango_layout_set_text"
 
 ///|
-impl IsLayout with set_text(self, text : String, length : Int) {
+impl IsLayout with fn set_text(self, text : String, length : Int32) {
   let self_h = self.as_pango_layout().0
   let arg_0 = text
   c_pango_layout_set_text_method_(self_h, arg_0, length)
@@ -11227,10 +13239,13 @@ impl IsLayout with set_text(self, text : String, length : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_width_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_layout_set_width"
+extern "C" fn c_pango_layout_set_width_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_layout_set_width"
 
 ///|
-impl IsLayout with set_width(self, width : Int) {
+impl IsLayout with fn set_width(self, width : Int32) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_width_method_(self_h, width)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11238,10 +13253,13 @@ impl IsLayout with set_width(self, width : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_layout_set_wrap_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_layout_set_wrap"
+extern "C" fn c_pango_layout_set_wrap_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_layout_set_wrap"
 
 ///|
-impl IsLayout with set_wrap(self, wrap : WrapMode) {
+impl IsLayout with fn set_wrap(self, wrap : WrapMode) {
   let self_h = self.as_pango_layout().0
   c_pango_layout_set_wrap_method_(self_h, wrap.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11249,10 +13267,18 @@ impl IsLayout with set_wrap(self, wrap : WrapMode) {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_pango_layout_write_to_file_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : String) -> Bool = "mbt_pango_layout_write_to_file"
+extern "C" fn c_pango_layout_write_to_file_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : String,
+) -> Bool = "mbt_pango_layout_write_to_file"
 
 ///|
-impl IsLayout with write_to_file(self, flags : LayoutSerializeFlags, filename : String) {
+impl IsLayout with fn write_to_file(
+  self,
+  flags : LayoutSerializeFlags,
+  filename : String,
+) {
   let self_h = self.as_pango_layout().0
   let arg_1 = filename
   let raw = c_pango_layout_write_to_file_method_(self_h, flags.raw, arg_1)
@@ -11264,20 +13290,31 @@ impl IsLayout with write_to_file(self, flags : LayoutSerializeFlags, filename : 
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_pango_layout_xy_to_index_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, out_buf : FixedArray[UInt64]) -> Bool = "mbt_pango_layout_xy_to_index"
+extern "C" fn c_pango_layout_xy_to_index_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_pango_layout_xy_to_index"
 
 ///|
-impl IsLayout with xy_to_index(self, x : Int, y : Int) {
+impl IsLayout with fn xy_to_index(self, x : Int32, y : Int32) {
   let self_h = self.as_pango_layout().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let raw = c_pango_layout_xy_to_index_method_(self_h, x, y, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].to_int())) } else { None }
+  if raw {
+    Some((out_buf[0].to_int(), out_buf[1].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_layout_new_constructor_Layout(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_new"
+extern "C" fn c_pango_layout_new_constructor_Layout(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_new"
 
 ///|
 /// Create a new `PangoLayout` object with attributes initialized to
@@ -11296,13 +13333,21 @@ pub fn Layout::new(context : &IsContext) -> Layout {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_layout_deserialize_function_Layout(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_deserialize"
+extern "C" fn c_pango_layout_deserialize_function_Layout(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_layout_deserialize"
 
 ///|
 /// Loads data previously created via [method@Pango.Layout.serialize].
 ///
 /// Docs: <https://docs.gtk.org/Pango/type_func.Layout.deserialize.html>
-pub fn Layout::deserialize(context : &IsContext, bytes : Bytes, flags? : LayoutDeserializeFlags = LayoutDeserializeFlags::empty()) -> Layout raise @LinuxRuntime.GError {
+pub fn Layout::deserialize(
+  context : &IsContext,
+  bytes : Bytes,
+  flags~ : LayoutDeserializeFlags = LayoutDeserializeFlags::empty(),
+) -> Layout raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(bytes)
   let raw = c_pango_layout_deserialize_function_Layout(arg_0, arg_1, flags.raw)
@@ -11316,12 +13361,19 @@ pub fn Layout::deserialize(context : &IsContext, bytes : Bytes, flags? : LayoutD
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Layout with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Layout with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Layout with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Layout with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -11331,12 +13383,12 @@ pub fn Layout::tap(self : Layout, f : (Layout) -> Unit raise?) -> Layout raise? 
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Layout with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Layout with fn from_gobject(h) {
   Layout(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Layout with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Layout with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Layout_get_type())
 }
 
@@ -11350,7 +13402,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Layout::cast(obj : S) -> Layout? {
 }
 
 ///|
-pub impl Eq for Layout with equal(self, other) {
+pub impl Eq for Layout with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -11358,7 +13410,7 @@ pub impl Eq for Layout with equal(self, other) {
 pub extend Layout with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Layout with hash_combine(self, hasher) {
+pub impl Hash for Layout with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -11366,7 +13418,7 @@ pub impl Hash for Layout with hash_combine(self, hasher) {
 pub extend Layout with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Layout with output(self, logger) {
+pub impl Show for Layout with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -11374,7 +13426,7 @@ pub impl Show for Layout with output(self, logger) {
 pub extend Layout with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Layout with to_repr(self) {
+pub impl @debug.Debug for Layout with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -11382,15 +13434,77 @@ pub impl @debug.Debug for Layout with to_repr(self) {
 pub extend Layout with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsLayout for Layout with as_pango_layout(self) {
+pub impl IsLayout for Layout with fn as_pango_layout(self) {
   self
 }
 
 ///|
-pub extend Layout with IsLayout::{as_pango_layout, context_changed, copy, alignment, attributes, auto_dir, baseline, get_caret_pos, character_count, context, get_cursor_pos, get_direction, ellipsize, extents, font_description, height, indent, iter, justify, justify_last_line, get_line, line_count, get_line_readonly, line_spacing, pixel_extents, pixel_size, serial, single_paragraph_mode, size, spacing, tabs, text, unknown_glyphs_count, width, wrap, index_to_line_x, index_to_pos, is_ellipsized, is_wrapped, move_cursor_visually, serialize, set_alignment, set_attributes, set_auto_dir, set_ellipsize, set_font_description, set_height, set_indent, set_justify, set_justify_last_line, set_line_spacing, set_markup, set_markup_with_accel, set_single_paragraph_mode, set_spacing, set_tabs, set_text, set_width, set_wrap, write_to_file, xy_to_index}
+pub extend Layout with IsLayout::{
+  as_pango_layout,
+  context_changed,
+  copy,
+  alignment,
+  attributes,
+  auto_dir,
+  baseline,
+  get_caret_pos,
+  character_count,
+  context,
+  get_cursor_pos,
+  get_direction,
+  ellipsize,
+  extents,
+  font_description,
+  height,
+  indent,
+  iter,
+  justify,
+  justify_last_line,
+  get_line,
+  line_count,
+  get_line_readonly,
+  line_spacing,
+  pixel_extents,
+  pixel_size,
+  serial,
+  single_paragraph_mode,
+  size,
+  spacing,
+  tabs,
+  text,
+  unknown_glyphs_count,
+  width,
+  wrap,
+  index_to_line_x,
+  index_to_pos,
+  is_ellipsized,
+  is_wrapped,
+  move_cursor_visually,
+  serialize,
+  set_alignment,
+  set_attributes,
+  set_auto_dir,
+  set_ellipsize,
+  set_font_description,
+  set_height,
+  set_indent,
+  set_justify,
+  set_justify_last_line,
+  set_line_spacing,
+  set_markup,
+  set_markup_with_accel,
+  set_single_paragraph_mode,
+  set_spacing,
+  set_tabs,
+  set_text,
+  set_width,
+  set_wrap,
+  write_to_file,
+  xy_to_index,
+}
 
 ///|
-pub impl @GObject.IsObject for Layout with as_gobject_object(self) {
+pub impl @GObject.IsObject for Layout with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -11399,12 +13513,41 @@ pub impl @GObject.IsObject for Layout with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Layout::connect_notify(self : Layout, f : (Layout, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Layout::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Layout::connect_notify(
+  self : Layout,
+  f : (Layout, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Layout::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Layout with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Layout with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// `PangoRenderer` is a base class for objects that can render text
@@ -11419,98 +13562,109 @@ extern "C" fn c_Renderer_get_type() -> UInt64 = "mbt_pango_renderer_get_type"
 ///|
 /// Methods of `Renderer`, available on it and every subtype; `as_pango_renderer` upcasts.
 pub(open) trait IsRenderer: @GObject.IsObject {
-  as_pango_renderer(Self) -> Renderer
+  fn as_pango_renderer(Self) -> Renderer
   /// Does initial setup before rendering operations on @renderer.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.activate.html>
-  activate(Self) -> Unit = _
+  fn activate(Self) -> Unit = _
   /// Cleans up after rendering operations on @renderer.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.deactivate.html>
-  deactivate(Self) -> Unit = _
+  fn deactivate(Self) -> Unit = _
   /// Draw a squiggly line that approximately covers the given rectangle
   /// in the style of an underline used to indicate a spelling error.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.draw_error_underline.html>
-  draw_error_underline(Self, Int, Int, Int, Int) -> Unit = _
+  fn draw_error_underline(Self, Int32, Int32, Int32, Int32) -> Unit = _
   /// Draws a single glyph with coordinates in device space.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.draw_glyph.html>
-  draw_glyph(Self, &IsFont, UInt, Double, Double) -> Unit = _
+  fn draw_glyph(Self, &IsFont, UInt32, Double, Double) -> Unit = _
   /// Draws the glyphs in @glyph_item with the specified `PangoRenderer`,
   /// embedding the text associated with the glyphs in the output if the
   /// output format supports it.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.draw_glyph_item.html>
-  draw_glyph_item(Self, String?, GlyphItem, Int, Int) -> Unit = _
+  fn draw_glyph_item(Self, String?, GlyphItem, Int32, Int32) -> Unit = _
   /// Draws the glyphs in @glyphs with the specified `PangoRenderer`.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.draw_glyphs.html>
-  draw_glyphs(Self, &IsFont, GlyphString, Int, Int) -> Unit = _
+  fn draw_glyphs(Self, &IsFont, GlyphString, Int32, Int32) -> Unit = _
   /// Draws @layout with the specified `PangoRenderer`.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.draw_layout.html>
-  draw_layout(Self, &IsLayout, Int, Int) -> Unit = _
+  fn draw_layout(Self, &IsLayout, Int32, Int32) -> Unit = _
   /// Draws @line with the specified `PangoRenderer`.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.draw_layout_line.html>
-  draw_layout_line(Self, LayoutLine, Int, Int) -> Unit = _
+  fn draw_layout_line(Self, LayoutLine, Int32, Int32) -> Unit = _
   /// Draws an axis-aligned rectangle in user space coordinates with the
   /// specified `PangoRenderer`.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.draw_rectangle.html>
-  draw_rectangle(Self, RenderPart, Int, Int, Int, Int) -> Unit = _
+  fn draw_rectangle(Self, RenderPart, Int32, Int32, Int32, Int32) -> Unit = _
   /// Draws a trapezoid with the parallel sides aligned with the X axis
   /// using the given `PangoRenderer`; coordinates are in device space.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.draw_trapezoid.html>
-  draw_trapezoid(Self, RenderPart, Double, Double, Double, Double, Double, Double) -> Unit = _
+  fn draw_trapezoid(
+    Self,
+    RenderPart,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+    Double,
+  ) -> Unit = _
   /// Gets the current alpha for the specified part.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.get_alpha.html>
-  get_alpha(Self, RenderPart) -> UInt16 = _
+  fn get_alpha(Self, RenderPart) -> UInt16 = _
   /// Gets the current rendering color for the specified part.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.get_color.html>
-  get_color(Self, RenderPart) -> Color? = _
+  fn get_color(Self, RenderPart) -> Color? = _
   /// Gets the layout currently being rendered using @renderer.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.get_layout.html>
-  layout(Self) -> Layout? = _
+  fn layout(Self) -> Layout? = _
   /// Gets the layout line currently being rendered using @renderer.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.get_layout_line.html>
-  layout_line(Self) -> LayoutLine? = _
+  fn layout_line(Self) -> LayoutLine? = _
   /// Gets the transformation matrix that will be applied when
   /// rendering.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.get_matrix.html>
-  matrix(Self) -> Matrix? = _
+  fn matrix(Self) -> Matrix? = _
   /// Informs Pango that the way that the rendering is done
   /// for @part has changed.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.part_changed.html>
-  part_changed(Self, RenderPart) -> Unit = _
+  fn part_changed(Self, RenderPart) -> Unit = _
   /// Sets the alpha for part of the rendering.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.set_alpha.html>
-  set_alpha(Self, RenderPart, UInt16) -> Unit = _
+  fn set_alpha(Self, RenderPart, UInt16) -> Unit = _
   /// Sets the color for part of the rendering.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.set_color.html>
-  set_color(Self, RenderPart, color? : Color) -> Unit = _
+  fn set_color(Self, RenderPart, color? : Color) -> Unit = _
   /// Sets the transformation matrix that will be applied when rendering.
   ///
   /// Docs: <https://docs.gtk.org/Pango/method.Renderer.set_matrix.html>
-  set_matrix(Self, Matrix?) -> Unit = _
+  fn set_matrix(Self, Matrix?) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_activate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_renderer_activate"
+extern "C" fn c_pango_renderer_activate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_renderer_activate"
 
 ///|
-impl IsRenderer with activate(self) {
+impl IsRenderer with fn activate(self) {
   let self_h = self.as_pango_renderer().0
   c_pango_renderer_activate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11518,10 +13672,12 @@ impl IsRenderer with activate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_deactivate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pango_renderer_deactivate"
+extern "C" fn c_pango_renderer_deactivate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pango_renderer_deactivate"
 
 ///|
-impl IsRenderer with deactivate(self) {
+impl IsRenderer with fn deactivate(self) {
   let self_h = self.as_pango_renderer().0
   c_pango_renderer_deactivate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11529,10 +13685,22 @@ impl IsRenderer with deactivate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_draw_error_underline_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int) -> Unit = "mbt_pango_renderer_draw_error_underline"
+extern "C" fn c_pango_renderer_draw_error_underline_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> Unit = "mbt_pango_renderer_draw_error_underline"
 
 ///|
-impl IsRenderer with draw_error_underline(self, x : Int, y : Int, width : Int, height : Int) {
+impl IsRenderer with fn draw_error_underline(
+  self,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
+) {
   let self_h = self.as_pango_renderer().0
   c_pango_renderer_draw_error_underline_method_(self_h, x, y, width, height)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11540,10 +13708,22 @@ impl IsRenderer with draw_error_underline(self, x : Int, y : Int, width : Int, h
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_renderer_draw_glyph_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt, p_2 : Double, p_3 : Double) -> Unit = "mbt_pango_renderer_draw_glyph"
+extern "C" fn c_pango_renderer_draw_glyph_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt32,
+  p_2 : Double,
+  p_3 : Double,
+) -> Unit = "mbt_pango_renderer_draw_glyph"
 
 ///|
-impl IsRenderer with draw_glyph(self, font : &IsFont, glyph : UInt, x : Double, y : Double) {
+impl IsRenderer with fn draw_glyph(
+  self,
+  font : &IsFont,
+  glyph : UInt32,
+  x : Double,
+  y : Double,
+) {
   let self_h = self.as_pango_renderer().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(font)
   c_pango_renderer_draw_glyph_method_(self_h, arg_0, glyph, x, y)
@@ -11553,10 +13733,22 @@ impl IsRenderer with draw_glyph(self, font : &IsFont, glyph : UInt, x : Double, 
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_pango_renderer_draw_glyph_item_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int, p_3 : Int) -> Unit = "mbt_pango_renderer_draw_glyph_item"
+extern "C" fn c_pango_renderer_draw_glyph_item_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> Unit = "mbt_pango_renderer_draw_glyph_item"
 
 ///|
-impl IsRenderer with draw_glyph_item(self, text : String?, glyph_item : GlyphItem, x : Int, y : Int) {
+impl IsRenderer with fn draw_glyph_item(
+  self,
+  text : String?,
+  glyph_item : GlyphItem,
+  x : Int32,
+  y : Int32,
+) {
   let self_h = self.as_pango_renderer().0
   let arg_0 = @LinuxRuntime.string_or_null(text)
   let arg_1 = glyph_item.as_boxed()
@@ -11568,10 +13760,22 @@ impl IsRenderer with draw_glyph_item(self, text : String?, glyph_item : GlyphIte
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_pango_renderer_draw_glyphs_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int, p_3 : Int) -> Unit = "mbt_pango_renderer_draw_glyphs"
+extern "C" fn c_pango_renderer_draw_glyphs_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> Unit = "mbt_pango_renderer_draw_glyphs"
 
 ///|
-impl IsRenderer with draw_glyphs(self, font : &IsFont, glyphs : GlyphString, x : Int, y : Int) {
+impl IsRenderer with fn draw_glyphs(
+  self,
+  font : &IsFont,
+  glyphs : GlyphString,
+  x : Int32,
+  y : Int32,
+) {
   let self_h = self.as_pango_renderer().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(font)
   let arg_1 = glyphs.as_boxed()
@@ -11583,10 +13787,20 @@ impl IsRenderer with draw_glyphs(self, font : &IsFont, glyphs : GlyphString, x :
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_renderer_draw_layout_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : Int) -> Unit = "mbt_pango_renderer_draw_layout"
+extern "C" fn c_pango_renderer_draw_layout_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> Unit = "mbt_pango_renderer_draw_layout"
 
 ///|
-impl IsRenderer with draw_layout(self, layout : &IsLayout, x : Int, y : Int) {
+impl IsRenderer with fn draw_layout(
+  self,
+  layout : &IsLayout,
+  x : Int32,
+  y : Int32,
+) {
   let self_h = self.as_pango_renderer().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(layout)
   c_pango_renderer_draw_layout_method_(self_h, arg_0, x, y)
@@ -11596,10 +13810,20 @@ impl IsRenderer with draw_layout(self, layout : &IsLayout, x : Int, y : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_renderer_draw_layout_line_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : Int) -> Unit = "mbt_pango_renderer_draw_layout_line"
+extern "C" fn c_pango_renderer_draw_layout_line_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> Unit = "mbt_pango_renderer_draw_layout_line"
 
 ///|
-impl IsRenderer with draw_layout_line(self, line : LayoutLine, x : Int, y : Int) {
+impl IsRenderer with fn draw_layout_line(
+  self,
+  line : LayoutLine,
+  x : Int32,
+  y : Int32,
+) {
   let self_h = self.as_pango_renderer().0
   let arg_0 = line.as_boxed()
   c_pango_renderer_draw_layout_line_method_(self_h, arg_0, x, y)
@@ -11609,32 +13833,83 @@ impl IsRenderer with draw_layout_line(self, line : LayoutLine, x : Int, y : Int)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_draw_rectangle_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int) -> Unit = "mbt_pango_renderer_draw_rectangle"
+extern "C" fn c_pango_renderer_draw_rectangle_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+) -> Unit = "mbt_pango_renderer_draw_rectangle"
 
 ///|
-impl IsRenderer with draw_rectangle(self, part : RenderPart, x : Int, y : Int, width : Int, height : Int) {
+impl IsRenderer with fn draw_rectangle(
+  self,
+  part : RenderPart,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
+) {
   let self_h = self.as_pango_renderer().0
-  c_pango_renderer_draw_rectangle_method_(self_h, part.to_raw(), x, y, width, height)
+  c_pango_renderer_draw_rectangle_method_(
+    self_h,
+    part.to_raw(),
+    x,
+    y,
+    width,
+    height,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_draw_trapezoid_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Double, p_2 : Double, p_3 : Double, p_4 : Double, p_5 : Double, p_6 : Double) -> Unit = "mbt_pango_renderer_draw_trapezoid"
+extern "C" fn c_pango_renderer_draw_trapezoid_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Double,
+  p_4 : Double,
+  p_5 : Double,
+  p_6 : Double,
+) -> Unit = "mbt_pango_renderer_draw_trapezoid"
 
 ///|
-impl IsRenderer with draw_trapezoid(self, part : RenderPart, y1 : Double, x11 : Double, x21 : Double, y2 : Double, x12 : Double, x22 : Double) {
+impl IsRenderer with fn draw_trapezoid(
+  self,
+  part : RenderPart,
+  y1 : Double,
+  x11 : Double,
+  x21 : Double,
+  y2 : Double,
+  x12 : Double,
+  x22 : Double,
+) {
   let self_h = self.as_pango_renderer().0
-  c_pango_renderer_draw_trapezoid_method_(self_h, part.to_raw(), y1, x11, x21, y2, x12, x22)
+  c_pango_renderer_draw_trapezoid_method_(
+    self_h,
+    part.to_raw(),
+    y1,
+    x11,
+    x21,
+    y2,
+    x12,
+    x22,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_get_alpha_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> UInt16 = "mbt_pango_renderer_get_alpha"
+extern "C" fn c_pango_renderer_get_alpha_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> UInt16 = "mbt_pango_renderer_get_alpha"
 
 ///|
-impl IsRenderer with get_alpha(self, part : RenderPart) {
+impl IsRenderer with fn get_alpha(self, part : RenderPart) {
   let self_h = self.as_pango_renderer().0
   let raw = c_pango_renderer_get_alpha_method_(self_h, part.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11643,10 +13918,13 @@ impl IsRenderer with get_alpha(self, part : RenderPart) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_get_color_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_renderer_get_color"
+extern "C" fn c_pango_renderer_get_color_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_renderer_get_color"
 
 ///|
-impl IsRenderer with get_color(self, part : RenderPart) {
+impl IsRenderer with fn get_color(self, part : RenderPart) {
   let self_h = self.as_pango_renderer().0
   let raw = c_pango_renderer_get_color_method_(self_h, part.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11655,10 +13933,12 @@ impl IsRenderer with get_color(self, part : RenderPart) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_get_layout_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_renderer_get_layout"
+extern "C" fn c_pango_renderer_get_layout_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_renderer_get_layout"
 
 ///|
-impl IsRenderer with layout(self) {
+impl IsRenderer with fn layout(self) {
   let self_h = self.as_pango_renderer().0
   let raw = c_pango_renderer_get_layout_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11667,10 +13947,12 @@ impl IsRenderer with layout(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_get_layout_line_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_renderer_get_layout_line"
+extern "C" fn c_pango_renderer_get_layout_line_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_renderer_get_layout_line"
 
 ///|
-impl IsRenderer with layout_line(self) {
+impl IsRenderer with fn layout_line(self) {
   let self_h = self.as_pango_renderer().0
   let raw = c_pango_renderer_get_layout_line_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11679,10 +13961,12 @@ impl IsRenderer with layout_line(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_get_matrix_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_renderer_get_matrix"
+extern "C" fn c_pango_renderer_get_matrix_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_renderer_get_matrix"
 
 ///|
-impl IsRenderer with matrix(self) {
+impl IsRenderer with fn matrix(self) {
   let self_h = self.as_pango_renderer().0
   let raw = c_pango_renderer_get_matrix_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11691,10 +13975,13 @@ impl IsRenderer with matrix(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_part_changed_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_pango_renderer_part_changed"
+extern "C" fn c_pango_renderer_part_changed_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_pango_renderer_part_changed"
 
 ///|
-impl IsRenderer with part_changed(self, part : RenderPart) {
+impl IsRenderer with fn part_changed(self, part : RenderPart) {
   let self_h = self.as_pango_renderer().0
   c_pango_renderer_part_changed_method_(self_h, part.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11702,10 +13989,14 @@ impl IsRenderer with part_changed(self, part : RenderPart) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_renderer_set_alpha_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : UInt16) -> Unit = "mbt_pango_renderer_set_alpha"
+extern "C" fn c_pango_renderer_set_alpha_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : UInt16,
+) -> Unit = "mbt_pango_renderer_set_alpha"
 
 ///|
-impl IsRenderer with set_alpha(self, part : RenderPart, alpha : UInt16) {
+impl IsRenderer with fn set_alpha(self, part : RenderPart, alpha : UInt16) {
   let self_h = self.as_pango_renderer().0
   c_pango_renderer_set_alpha_method_(self_h, part.to_raw(), alpha)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11713,10 +14004,14 @@ impl IsRenderer with set_alpha(self, part : RenderPart, alpha : UInt16) {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_pango_renderer_set_color_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_renderer_set_color"
+extern "C" fn c_pango_renderer_set_color_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_renderer_set_color"
 
 ///|
-impl IsRenderer with set_color(self, part : RenderPart, color? : Color) {
+impl IsRenderer with fn set_color(self, part : RenderPart, color? : Color) {
   let self_h = self.as_pango_renderer().0
   let arg_1 = @LinuxRuntime.boxed_or_none(color.map(fn(x) { x.as_boxed() }))
   c_pango_renderer_set_color_method_(self_h, part.to_raw(), arg_1)
@@ -11726,10 +14021,13 @@ impl IsRenderer with set_color(self, part : RenderPart, color? : Color) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_pango_renderer_set_matrix_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pango_renderer_set_matrix"
+extern "C" fn c_pango_renderer_set_matrix_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pango_renderer_set_matrix"
 
 ///|
-impl IsRenderer with set_matrix(self, matrix : Matrix?) {
+impl IsRenderer with fn set_matrix(self, matrix : Matrix?) {
   let self_h = self.as_pango_renderer().0
   let arg_0 = @LinuxRuntime.boxed_or_none(matrix.map(fn(x) { x.as_boxed() }))
   c_pango_renderer_set_matrix_method_(self_h, arg_0)
@@ -11738,32 +14036,45 @@ impl IsRenderer with set_matrix(self, matrix : Matrix?) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Renderer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Renderer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Renderer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Renderer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Renderer::tap(self : Renderer, f : (Renderer) -> Unit raise?) -> Renderer raise? {
+pub fn Renderer::tap(
+  self : Renderer,
+  f : (Renderer) -> Unit raise?,
+) -> Renderer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Renderer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Renderer with fn from_gobject(h) {
   Renderer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Renderer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Renderer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Renderer_get_type())
 }
 
 ///|
-pub extend Renderer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Renderer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Renderer` or a subtype (implements it, for interfaces).
@@ -11772,7 +14083,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Renderer::cast(obj : S) -> Renderer? {
 }
 
 ///|
-pub impl Eq for Renderer with equal(self, other) {
+pub impl Eq for Renderer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -11780,7 +14091,7 @@ pub impl Eq for Renderer with equal(self, other) {
 pub extend Renderer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Renderer with hash_combine(self, hasher) {
+pub impl Hash for Renderer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -11788,7 +14099,7 @@ pub impl Hash for Renderer with hash_combine(self, hasher) {
 pub extend Renderer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Renderer with output(self, logger) {
+pub impl Show for Renderer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -11796,7 +14107,7 @@ pub impl Show for Renderer with output(self, logger) {
 pub extend Renderer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Renderer with to_repr(self) {
+pub impl @debug.Debug for Renderer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -11804,15 +14115,36 @@ pub impl @debug.Debug for Renderer with to_repr(self) {
 pub extend Renderer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsRenderer for Renderer with as_pango_renderer(self) {
+pub impl IsRenderer for Renderer with fn as_pango_renderer(self) {
   self
 }
 
 ///|
-pub extend Renderer with IsRenderer::{as_pango_renderer, activate, deactivate, draw_error_underline, draw_glyph, draw_glyph_item, draw_glyphs, draw_layout, draw_layout_line, draw_rectangle, draw_trapezoid, get_alpha, get_color, layout, layout_line, matrix, part_changed, set_alpha, set_color, set_matrix}
+pub extend Renderer with IsRenderer::{
+  as_pango_renderer,
+  activate,
+  deactivate,
+  draw_error_underline,
+  draw_glyph,
+  draw_glyph_item,
+  draw_glyphs,
+  draw_layout,
+  draw_layout_line,
+  draw_rectangle,
+  draw_trapezoid,
+  get_alpha,
+  get_color,
+  layout,
+  layout_line,
+  matrix,
+  part_changed,
+  set_alpha,
+  set_color,
+  set_matrix,
+}
 
 ///|
-pub impl @GObject.IsObject for Renderer with as_gobject_object(self) {
+pub impl @GObject.IsObject for Renderer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -11821,15 +14153,46 @@ pub impl @GObject.IsObject for Renderer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Renderer::connect_notify(self : Renderer, f : (Renderer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Renderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Renderer::connect_notify(
+  self : Renderer,
+  f : (Renderer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Renderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Renderer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Renderer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-extern "C" fn c_pango_attr_allow_breaks_new_function_(p_0 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_allow_breaks_new"
+extern "C" fn c_pango_attr_allow_breaks_new_function_(
+  p_0 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_allow_breaks_new"
 
 ///|
 /// Create a new allow-breaks attribute.
@@ -11844,7 +14207,9 @@ pub fn attr_allow_breaks_new(allow_breaks : Bool) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_background_alpha_new_function_(p_0 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_background_alpha_new"
+extern "C" fn c_pango_attr_background_alpha_new_function_(
+  p_0 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_background_alpha_new"
 
 ///|
 /// Create a new background alpha attribute.
@@ -11859,13 +14224,21 @@ pub fn attr_background_alpha_new(alpha : UInt16) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_background_new_function_(p_0 : UInt16, p_1 : UInt16, p_2 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_background_new"
+extern "C" fn c_pango_attr_background_new_function_(
+  p_0 : UInt16,
+  p_1 : UInt16,
+  p_2 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_background_new"
 
 ///|
 /// Create a new background color attribute.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_background_new.html>
-pub fn attr_background_new(red : UInt16, green : UInt16, blue : UInt16) -> Attribute {
+pub fn attr_background_new(
+  red : UInt16,
+  green : UInt16,
+  blue : UInt16,
+) -> Attribute {
   let raw = c_pango_attr_background_new_function_(red, green, blue)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -11874,13 +14247,15 @@ pub fn attr_background_new(red : UInt16, green : UInt16, blue : UInt16) -> Attri
 }
 
 ///|
-extern "C" fn c_pango_attr_baseline_shift_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_baseline_shift_new"
+extern "C" fn c_pango_attr_baseline_shift_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_baseline_shift_new"
 
 ///|
 /// Create a new baseline displacement attribute.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_baseline_shift_new.html>
-pub fn attr_baseline_shift_new(shift : Int) -> Attribute {
+pub fn attr_baseline_shift_new(shift : Int32) -> Attribute {
   let raw = c_pango_attr_baseline_shift_new_function_(shift)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -11889,7 +14264,9 @@ pub fn attr_baseline_shift_new(shift : Int) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_fallback_new_function_(p_0 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_fallback_new"
+extern "C" fn c_pango_attr_fallback_new_function_(
+  p_0 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_fallback_new"
 
 ///|
 /// Create a new font fallback attribute.
@@ -11905,7 +14282,9 @@ pub fn attr_fallback_new(enable_fallback : Bool) -> Attribute {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_attr_family_new_function_(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_family_new"
+extern "C" fn c_pango_attr_family_new_function_(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_family_new"
 
 ///|
 /// Create a new font family attribute.
@@ -11922,7 +14301,9 @@ pub fn attr_family_new(family : String) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_font_scale_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_font_scale_new"
+extern "C" fn c_pango_attr_font_scale_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_font_scale_new"
 
 ///|
 /// Create a new font scale attribute.
@@ -11937,7 +14318,9 @@ pub fn attr_font_scale_new(scale : FontScale) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_foreground_alpha_new_function_(p_0 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_foreground_alpha_new"
+extern "C" fn c_pango_attr_foreground_alpha_new_function_(
+  p_0 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_foreground_alpha_new"
 
 ///|
 /// Create a new foreground alpha attribute.
@@ -11952,13 +14335,21 @@ pub fn attr_foreground_alpha_new(alpha : UInt16) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_foreground_new_function_(p_0 : UInt16, p_1 : UInt16, p_2 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_foreground_new"
+extern "C" fn c_pango_attr_foreground_new_function_(
+  p_0 : UInt16,
+  p_1 : UInt16,
+  p_2 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_foreground_new"
 
 ///|
 /// Create a new foreground color attribute.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_foreground_new.html>
-pub fn attr_foreground_new(red : UInt16, green : UInt16, blue : UInt16) -> Attribute {
+pub fn attr_foreground_new(
+  red : UInt16,
+  green : UInt16,
+  blue : UInt16,
+) -> Attribute {
   let raw = c_pango_attr_foreground_new_function_(red, green, blue)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -11967,7 +14358,9 @@ pub fn attr_foreground_new(red : UInt16, green : UInt16, blue : UInt16) -> Attri
 }
 
 ///|
-extern "C" fn c_pango_attr_gravity_hint_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_gravity_hint_new"
+extern "C" fn c_pango_attr_gravity_hint_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_gravity_hint_new"
 
 ///|
 /// Create a new gravity hint attribute.
@@ -11982,7 +14375,9 @@ pub fn attr_gravity_hint_new(hint : GravityHint) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_gravity_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_gravity_new"
+extern "C" fn c_pango_attr_gravity_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_gravity_new"
 
 ///|
 /// Create a new gravity attribute.
@@ -11997,7 +14392,9 @@ pub fn attr_gravity_new(gravity : Gravity) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_insert_hyphens_new_function_(p_0 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_insert_hyphens_new"
+extern "C" fn c_pango_attr_insert_hyphens_new_function_(
+  p_0 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_insert_hyphens_new"
 
 ///|
 /// Create a new insert-hyphens attribute.
@@ -12012,13 +14409,15 @@ pub fn attr_insert_hyphens_new(insert_hyphens : Bool) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_letter_spacing_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_letter_spacing_new"
+extern "C" fn c_pango_attr_letter_spacing_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_letter_spacing_new"
 
 ///|
 /// Create a new letter-spacing attribute.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_letter_spacing_new.html>
-pub fn attr_letter_spacing_new(letter_spacing : Int) -> Attribute {
+pub fn attr_letter_spacing_new(letter_spacing : Int32) -> Attribute {
   let raw = c_pango_attr_letter_spacing_new_function_(letter_spacing)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -12027,7 +14426,9 @@ pub fn attr_letter_spacing_new(letter_spacing : Int) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_line_height_new_function_(p_0 : Double) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_line_height_new"
+extern "C" fn c_pango_attr_line_height_new_function_(
+  p_0 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_line_height_new"
 
 ///|
 /// Modify the height of logical line extents by a factor.
@@ -12042,13 +14443,15 @@ pub fn attr_line_height_new(factor : Double) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_line_height_new_absolute_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_line_height_new_absolute"
+extern "C" fn c_pango_attr_line_height_new_absolute_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_line_height_new_absolute"
 
 ///|
 /// Override the height of logical line extents to be @height.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_line_height_new_absolute.html>
-pub fn attr_line_height_new_absolute(height : Int) -> Attribute {
+pub fn attr_line_height_new_absolute(height : Int32) -> Attribute {
   let raw = c_pango_attr_line_height_new_absolute_function_(height)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -12057,13 +14460,21 @@ pub fn attr_line_height_new_absolute(height : Int) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_overline_color_new_function_(p_0 : UInt16, p_1 : UInt16, p_2 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_overline_color_new"
+extern "C" fn c_pango_attr_overline_color_new_function_(
+  p_0 : UInt16,
+  p_1 : UInt16,
+  p_2 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_overline_color_new"
 
 ///|
 /// Create a new overline color attribute.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_overline_color_new.html>
-pub fn attr_overline_color_new(red : UInt16, green : UInt16, blue : UInt16) -> Attribute {
+pub fn attr_overline_color_new(
+  red : UInt16,
+  green : UInt16,
+  blue : UInt16,
+) -> Attribute {
   let raw = c_pango_attr_overline_color_new_function_(red, green, blue)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -12072,7 +14483,9 @@ pub fn attr_overline_color_new(red : UInt16, green : UInt16, blue : UInt16) -> A
 }
 
 ///|
-extern "C" fn c_pango_attr_overline_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_overline_new"
+extern "C" fn c_pango_attr_overline_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_overline_new"
 
 ///|
 /// Create a new overline-style attribute.
@@ -12087,13 +14500,15 @@ pub fn attr_overline_new(overline : Overline) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_rise_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_rise_new"
+extern "C" fn c_pango_attr_rise_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_rise_new"
 
 ///|
 /// Create a new baseline displacement attribute.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_rise_new.html>
-pub fn attr_rise_new(rise : Int) -> Attribute {
+pub fn attr_rise_new(rise : Int32) -> Attribute {
   let raw = c_pango_attr_rise_new_function_(rise)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -12102,7 +14517,9 @@ pub fn attr_rise_new(rise : Int) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_scale_new_function_(p_0 : Double) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_scale_new"
+extern "C" fn c_pango_attr_scale_new_function_(
+  p_0 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_scale_new"
 
 ///|
 /// Create a new font size scale attribute.
@@ -12132,7 +14549,9 @@ pub fn attr_sentence_new() -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_show_new_function_(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_show_new"
+extern "C" fn c_pango_attr_show_new_function_(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_show_new"
 
 ///|
 /// Create a new attribute that influences how invisible
@@ -12148,7 +14567,9 @@ pub fn attr_show_new(flags : ShowFlags) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_stretch_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_stretch_new"
+extern "C" fn c_pango_attr_stretch_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_stretch_new"
 
 ///|
 /// Create a new font stretch attribute.
@@ -12163,13 +14584,21 @@ pub fn attr_stretch_new(stretch : Stretch) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_strikethrough_color_new_function_(p_0 : UInt16, p_1 : UInt16, p_2 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_strikethrough_color_new"
+extern "C" fn c_pango_attr_strikethrough_color_new_function_(
+  p_0 : UInt16,
+  p_1 : UInt16,
+  p_2 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_strikethrough_color_new"
 
 ///|
 /// Create a new strikethrough color attribute.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_strikethrough_color_new.html>
-pub fn attr_strikethrough_color_new(red : UInt16, green : UInt16, blue : UInt16) -> Attribute {
+pub fn attr_strikethrough_color_new(
+  red : UInt16,
+  green : UInt16,
+  blue : UInt16,
+) -> Attribute {
   let raw = c_pango_attr_strikethrough_color_new_function_(red, green, blue)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -12178,7 +14607,9 @@ pub fn attr_strikethrough_color_new(red : UInt16, green : UInt16, blue : UInt16)
 }
 
 ///|
-extern "C" fn c_pango_attr_strikethrough_new_function_(p_0 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_strikethrough_new"
+extern "C" fn c_pango_attr_strikethrough_new_function_(
+  p_0 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_strikethrough_new"
 
 ///|
 /// Create a new strike-through attribute.
@@ -12193,7 +14624,9 @@ pub fn attr_strikethrough_new(strikethrough : Bool) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_style_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_style_new"
+extern "C" fn c_pango_attr_style_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_style_new"
 
 ///|
 /// Create a new font slant style attribute.
@@ -12208,7 +14641,9 @@ pub fn attr_style_new(style : Style) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_text_transform_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_text_transform_new"
+extern "C" fn c_pango_attr_text_transform_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_text_transform_new"
 
 ///|
 /// Create a new attribute that influences how characters
@@ -12224,13 +14659,21 @@ pub fn attr_text_transform_new(transform : TextTransform) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_underline_color_new_function_(p_0 : UInt16, p_1 : UInt16, p_2 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_underline_color_new"
+extern "C" fn c_pango_attr_underline_color_new_function_(
+  p_0 : UInt16,
+  p_1 : UInt16,
+  p_2 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_underline_color_new"
 
 ///|
 /// Create a new underline color attribute.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.attr_underline_color_new.html>
-pub fn attr_underline_color_new(red : UInt16, green : UInt16, blue : UInt16) -> Attribute {
+pub fn attr_underline_color_new(
+  red : UInt16,
+  green : UInt16,
+  blue : UInt16,
+) -> Attribute {
   let raw = c_pango_attr_underline_color_new_function_(red, green, blue)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Attribute::from_boxed(h)
@@ -12239,7 +14682,9 @@ pub fn attr_underline_color_new(red : UInt16, green : UInt16, blue : UInt16) -> 
 }
 
 ///|
-extern "C" fn c_pango_attr_underline_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_underline_new"
+extern "C" fn c_pango_attr_underline_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_underline_new"
 
 ///|
 /// Create a new underline-style attribute.
@@ -12254,7 +14699,9 @@ pub fn attr_underline_new(underline : Underline) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_variant_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_variant_new"
+extern "C" fn c_pango_attr_variant_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_variant_new"
 
 ///|
 /// Create a new font variant attribute (normal or small caps).
@@ -12269,7 +14716,9 @@ pub fn attr_variant_new(variant : Variant) -> Attribute {
 }
 
 ///|
-extern "C" fn c_pango_attr_weight_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_weight_new"
+extern "C" fn c_pango_attr_weight_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_attr_weight_new"
 
 ///|
 /// Create a new font weight attribute.
@@ -12300,14 +14749,17 @@ pub fn attr_word_new() -> Attribute {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_find_base_dir_function_(p_0 : String, p_1 : Int) -> Int = "mbt_pango_find_base_dir"
+extern "C" fn c_pango_find_base_dir_function_(
+  p_0 : String,
+  p_1 : Int32,
+) -> Int32 = "mbt_pango_find_base_dir"
 
 ///|
 /// Searches a string the first character that has a strong
 /// direction, according to the Unicode bidirectional algorithm.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.find_base_dir.html>
-pub fn find_base_dir(text : String, length : Int) -> Direction {
+pub fn find_base_dir(text : String, length : Int32) -> Direction {
   let arg_0 = text
   let raw = c_pango_find_base_dir_function_(arg_0, length)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -12316,13 +14768,17 @@ pub fn find_base_dir(text : String, length : Int) -> Direction {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_pango_find_paragraph_boundary_function_(p_0 : String, p_1 : Int, out_buf : FixedArray[UInt64]) -> Unit = "mbt_pango_find_paragraph_boundary"
+extern "C" fn c_pango_find_paragraph_boundary_function_(
+  p_0 : String,
+  p_1 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_pango_find_paragraph_boundary"
 
 ///|
 /// Locates a paragraph boundary in @text.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.find_paragraph_boundary.html>
-pub fn find_paragraph_boundary(text : String, length : Int) -> (Int, Int) {
+pub fn find_paragraph_boundary(text : String, length : Int32) -> (Int32, Int32) {
   let arg_0 = text
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_pango_find_paragraph_boundary_function_(arg_0, length, out_buf)
@@ -12332,39 +14788,48 @@ pub fn find_paragraph_boundary(text : String, length : Int) -> (Int, Int) {
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_pango_get_mirror_char_function_(p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_pango_get_mirror_char"
+extern "C" fn c_pango_get_mirror_char_function_(
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_pango_get_mirror_char"
 
 ///|
 /// Returns the mirrored character of a Unicode character.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.get_mirror_char.html>
-pub fn get_mirror_char(ch : UInt) -> UInt? {
+pub fn get_mirror_char(ch : UInt32) -> UInt32? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_pango_get_mirror_char_function_(ch, out_buf)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
-extern "C" fn c_pango_is_zero_width_function_(p_0 : UInt) -> Bool = "mbt_pango_is_zero_width"
+extern "C" fn c_pango_is_zero_width_function_(p_0 : UInt32) -> Bool = "mbt_pango_is_zero_width"
 
 ///|
 /// Checks if a character that should not be normally rendered.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.is_zero_width.html>
-pub fn is_zero_width(ch : UInt) -> Bool {
+pub fn is_zero_width(ch : UInt32) -> Bool {
   let raw = c_pango_is_zero_width_function_(ch)
   raw
 }
 
 ///|
-extern "C" fn c_pango_markup_parser_new_function_(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_pango_markup_parser_new"
+extern "C" fn c_pango_markup_parser_new_function_(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_markup_parser_new"
 
 ///|
 /// Incrementally parses marked-up text to create a plain-text string
 /// and an attribute list.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.markup_parser_new.html>
-pub fn markup_parser_new(accel_marker : UInt) -> @GLib.MarkupParseContext {
+pub fn markup_parser_new(accel_marker : UInt32) -> @GLib.MarkupParseContext {
   let raw = c_pango_markup_parser_new_function_(accel_marker)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @GLib.MarkupParseContext::from_boxed(h)
@@ -12374,24 +14839,53 @@ pub fn markup_parser_new(accel_marker : UInt) -> @GLib.MarkupParseContext {
 
 ///|
 #borrow(p_1, out_buf, out_ptrs)
-extern "C" fn c_pango_parse_enum_function_(p_0 : UInt64, p_1 : String, p_2 : Bool, out_buf : FixedArray[UInt64], out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_pango_parse_enum"
+extern "C" fn c_pango_parse_enum_function_(
+  p_0 : UInt64,
+  p_1 : String,
+  p_2 : Bool,
+  out_buf : FixedArray[UInt64],
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_pango_parse_enum"
 
 ///|
 /// Parses an enum type and stores the result in @value.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.parse_enum.html>
-pub fn parse_enum(type_ : @LinuxRuntime.GType, str : String?, warn : Bool) -> (Int, String)? {
+pub fn parse_enum(
+  type_ : @LinuxRuntime.GType,
+  str : String?,
+  warn : Bool,
+) -> (Int32, String)? {
   let arg_1 = @LinuxRuntime.string_or_null(str)
   let out_buf : FixedArray[UInt64] = [0UL]
   let out_ptrs : FixedArray[UInt64] = [0UL]
-  let raw = c_pango_parse_enum_function_(type_.raw(), arg_1, warn, out_buf, out_ptrs)
+  let raw = c_pango_parse_enum_function_(
+    type_.raw(),
+    arg_1,
+    warn,
+    out_buf,
+    out_ptrs,
+  )
   @LinuxRuntime.keep_alive_string(arg_1)
-  if raw { Some((out_buf[0].to_int(), @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""))) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0].to_int(),
+        @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=true).unwrap_or(""),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_pango_parse_stretch_function_(p_0 : String, p_1 : Bool, out_buf : FixedArray[UInt64]) -> Bool = "mbt_pango_parse_stretch"
+extern "C" fn c_pango_parse_stretch_function_(
+  p_0 : String,
+  p_1 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_pango_parse_stretch"
 
 ///|
 /// Parses a font stretch.
@@ -12402,12 +14896,20 @@ pub fn parse_stretch(str : String, warn : Bool) -> Stretch? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_pango_parse_stretch_function_(arg_0, warn, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(Stretch::from_raw(out_buf[0].to_int())) } else { None }
+  if raw {
+    Some(Stretch::from_raw(out_buf[0].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_pango_parse_style_function_(p_0 : String, p_1 : Bool, out_buf : FixedArray[UInt64]) -> Bool = "mbt_pango_parse_style"
+extern "C" fn c_pango_parse_style_function_(
+  p_0 : String,
+  p_1 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_pango_parse_style"
 
 ///|
 /// Parses a font style.
@@ -12418,12 +14920,20 @@ pub fn parse_style(str : String, warn : Bool) -> Style? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_pango_parse_style_function_(arg_0, warn, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(Style::from_raw(out_buf[0].to_int())) } else { None }
+  if raw {
+    Some(Style::from_raw(out_buf[0].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_pango_parse_variant_function_(p_0 : String, p_1 : Bool, out_buf : FixedArray[UInt64]) -> Bool = "mbt_pango_parse_variant"
+extern "C" fn c_pango_parse_variant_function_(
+  p_0 : String,
+  p_1 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_pango_parse_variant"
 
 ///|
 /// Parses a font variant.
@@ -12434,12 +14944,20 @@ pub fn parse_variant(str : String, warn : Bool) -> Variant? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_pango_parse_variant_function_(arg_0, warn, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(Variant::from_raw(out_buf[0].to_int())) } else { None }
+  if raw {
+    Some(Variant::from_raw(out_buf[0].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_pango_parse_weight_function_(p_0 : String, p_1 : Bool, out_buf : FixedArray[UInt64]) -> Bool = "mbt_pango_parse_weight"
+extern "C" fn c_pango_parse_weight_function_(
+  p_0 : String,
+  p_1 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_pango_parse_weight"
 
 ///|
 /// Parses a font weight.
@@ -12450,18 +14968,26 @@ pub fn parse_weight(str : String, warn : Bool) -> Weight? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_pango_parse_weight_function_(arg_0, warn, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some(Weight::from_raw(out_buf[0].to_int())) } else { None }
+  if raw {
+    Some(Weight::from_raw(out_buf[0].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_pango_shape_function_(p_0 : String, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_shape"
+extern "C" fn c_pango_shape_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_shape"
 
 ///|
 /// Convert the characters in @text into glyphs.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.shape.html>
-pub fn shape(text : String, length : Int, analysis : Analysis) -> GlyphString {
+pub fn shape(text : String, length : Int32, analysis : Analysis) -> GlyphString {
   let arg_0 = text
   let arg_2 = analysis.as_boxed()
   let raw = c_pango_shape_function_(arg_0, length, arg_2)
@@ -12475,17 +15001,31 @@ pub fn shape(text : String, length : Int, analysis : Analysis) -> GlyphString {
 
 ///|
 #borrow(p_0, p_2, p_4)
-extern "C" fn c_pango_shape_full_function_(p_0 : String, p_1 : Int, p_2 : String, p_3 : Int, p_4 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pango_shape_full"
+extern "C" fn c_pango_shape_full_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : String,
+  p_3 : Int32,
+  p_4 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_shape_full"
 
 ///|
 /// Convert the characters in @text into glyphs.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.shape_full.html>
-pub fn shape_full(item_text : String, item_length : Int, paragraph_text : String?, paragraph_length : Int, analysis : Analysis) -> GlyphString {
+pub fn shape_full(
+  item_text : String,
+  item_length : Int32,
+  paragraph_text : String?,
+  paragraph_length : Int32,
+  analysis : Analysis,
+) -> GlyphString {
   let arg_0 = item_text
   let arg_2 = @LinuxRuntime.string_or_null(paragraph_text)
   let arg_4 = analysis.as_boxed()
-  let raw = c_pango_shape_full_function_(arg_0, item_length, arg_2, paragraph_length, arg_4)
+  let raw = c_pango_shape_full_function_(
+    arg_0, item_length, arg_2, paragraph_length, arg_4,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_2)
   @LinuxRuntime.keep_alive_boxed(arg_4)
@@ -12497,17 +15037,38 @@ pub fn shape_full(item_text : String, item_length : Int, paragraph_text : String
 
 ///|
 #borrow(p_0, p_2, p_4)
-extern "C" fn c_pango_shape_with_flags_function_(p_0 : String, p_1 : Int, p_2 : String, p_3 : Int, p_4 : @LinuxRuntime.BoxedHandle, p_5 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_pango_shape_with_flags"
+extern "C" fn c_pango_shape_with_flags_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : String,
+  p_3 : Int32,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pango_shape_with_flags"
 
 ///|
 /// Convert the characters in @text into glyphs.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.shape_with_flags.html>
-pub fn shape_with_flags(item_text : String, item_length : Int, paragraph_text : String?, paragraph_length : Int, analysis : Analysis, flags : ShapeFlags) -> GlyphString {
+pub fn shape_with_flags(
+  item_text : String,
+  item_length : Int32,
+  paragraph_text : String?,
+  paragraph_length : Int32,
+  analysis : Analysis,
+  flags : ShapeFlags,
+) -> GlyphString {
   let arg_0 = item_text
   let arg_2 = @LinuxRuntime.string_or_null(paragraph_text)
   let arg_4 = analysis.as_boxed()
-  let raw = c_pango_shape_with_flags_function_(arg_0, item_length, arg_2, paragraph_length, arg_4, flags.raw)
+  let raw = c_pango_shape_with_flags_function_(
+    arg_0,
+    item_length,
+    arg_2,
+    paragraph_length,
+    arg_4,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_2)
   @LinuxRuntime.keep_alive_boxed(arg_4)
@@ -12519,7 +15080,9 @@ pub fn shape_with_flags(item_text : String, item_length : Int, paragraph_text : 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_split_file_list_function_(p_0 : String) -> FixedArray[String] = "mbt_pango_split_file_list"
+extern "C" fn c_pango_split_file_list_function_(
+  p_0 : String,
+) -> FixedArray[String] = "mbt_pango_split_file_list"
 
 ///|
 /// Splits a %G_SEARCHPATH_SEPARATOR-separated list of files, stripping
@@ -12549,63 +15112,73 @@ pub fn trim_string(str : String) -> String {
 }
 
 ///|
-extern "C" fn c_pango_unichar_direction_function_(p_0 : UInt) -> Int = "mbt_pango_unichar_direction"
+extern "C" fn c_pango_unichar_direction_function_(p_0 : UInt32) -> Int32 = "mbt_pango_unichar_direction"
 
 ///|
 /// Determines the inherent direction of a character.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.unichar_direction.html>
-pub fn unichar_direction(ch : UInt) -> Direction {
+pub fn unichar_direction(ch : UInt32) -> Direction {
   let raw = c_pango_unichar_direction_function_(ch)
   Direction::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_pango_units_from_double_function_(p_0 : Double) -> Int = "mbt_pango_units_from_double"
+extern "C" fn c_pango_units_from_double_function_(p_0 : Double) -> Int32 = "mbt_pango_units_from_double"
 
 ///|
 /// Converts a floating-point number to Pango units.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.units_from_double.html>
-pub fn units_from_double(d : Double) -> Int {
+pub fn units_from_double(d : Double) -> Int32 {
   let raw = c_pango_units_from_double_function_(d)
   raw
 }
 
 ///|
-extern "C" fn c_pango_units_to_double_function_(p_0 : Int) -> Double = "mbt_pango_units_to_double"
+extern "C" fn c_pango_units_to_double_function_(p_0 : Int32) -> Double = "mbt_pango_units_to_double"
 
 ///|
 /// Converts a number in Pango units to floating-point.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.units_to_double.html>
-pub fn units_to_double(i : Int) -> Double {
+pub fn units_to_double(i : Int32) -> Double {
   let raw = c_pango_units_to_double_function_(i)
   raw
 }
 
 ///|
-extern "C" fn c_pango_version_function_() -> Int = "mbt_pango_version"
+extern "C" fn c_pango_version_function_() -> Int32 = "mbt_pango_version"
 
 ///|
 /// Returns the encoded version of Pango available at run-time.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.version.html>
-pub fn version() -> Int {
+pub fn version() -> Int32 {
   let raw = c_pango_version_function_()
   raw
 }
 
 ///|
-extern "C" fn c_pango_version_check_function_(p_0 : Int, p_1 : Int, p_2 : Int) -> String = "mbt_pango_version_check"
+extern "C" fn c_pango_version_check_function_(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> String = "mbt_pango_version_check"
 
 ///|
 /// Checks that the Pango library in use is compatible with the
 /// given version.
 ///
 /// Docs: <https://docs.gtk.org/Pango/func.version_check.html>
-pub fn version_check(required_major : Int, required_minor : Int, required_micro : Int) -> String? {
-  let raw = c_pango_version_check_function_(required_major, required_minor, required_micro)
+pub fn version_check(
+  required_major : Int32,
+  required_minor : Int32,
+  required_micro : Int32,
+) -> String? {
+  let raw = c_pango_version_check_function_(
+    required_major, required_minor, required_micro,
+  )
   @LinuxRuntime.string_or_none(raw)
 }
 

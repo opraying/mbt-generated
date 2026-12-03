@@ -3,17 +3,17 @@
 ///|
 /// Major version of gdk-pixbuf library, that is the "0" in
 /// "0.8.2" for example.
-pub const PIXBUF_MAJOR : Int = 2
+pub const PIXBUF_MAJOR : Int32 = 2
 
 ///|
 /// Micro version of gdk-pixbuf library, that is the "2" in
 /// "0.8.2" for example.
-pub const PIXBUF_MICRO : Int = 8
+pub const PIXBUF_MICRO : Int32 = 8
 
 ///|
 /// Minor version of gdk-pixbuf library, that is the "8" in
 /// "0.8.2" for example.
-pub const PIXBUF_MINOR : Int = 44
+pub const PIXBUF_MINOR : Int32 = 44
 
 ///|
 /// Contains the full version of GdkPixbuf as a string.
@@ -26,12 +26,12 @@ pub const PIXBUF_VERSION : String = "2.44.8"
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/enum.Colorspace.html>
 pub(all) enum Colorspace {
   Rgb
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GdkColorspace` value.
-pub fn Colorspace::to_raw(self : Colorspace) -> Int {
+pub fn Colorspace::to_raw(self : Colorspace) -> Int32 {
   match self {
     Rgb => 0
     Unknown(v) => v
@@ -40,7 +40,7 @@ pub fn Colorspace::to_raw(self : Colorspace) -> Int {
 
 ///|
 /// Map a C `GdkColorspace` value; unknown values become `Unknown(raw)`.
-pub fn Colorspace::from_raw(raw : Int) -> Colorspace {
+pub fn Colorspace::from_raw(raw : Int32) -> Colorspace {
   match raw {
     0 => Rgb
     v => Unknown(v)
@@ -48,7 +48,7 @@ pub fn Colorspace::from_raw(raw : Int) -> Colorspace {
 }
 
 ///|
-pub impl Eq for Colorspace with equal(self, other) {
+pub impl Eq for Colorspace with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -56,7 +56,7 @@ pub impl Eq for Colorspace with equal(self, other) {
 pub extend Colorspace with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Colorspace with hash_combine(self, hasher) {
+pub impl Hash for Colorspace with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -64,7 +64,7 @@ pub impl Hash for Colorspace with hash_combine(self, hasher) {
 pub extend Colorspace with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Colorspace with output(self, logger) {
+pub impl Show for Colorspace with fn output(self, logger) {
   let name = match self {
     Rgb => "Colorspace::Rgb"
     Unknown(v) => "Colorspace::Unknown(\{v})"
@@ -76,7 +76,7 @@ pub impl Show for Colorspace with output(self, logger) {
 pub extend Colorspace with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Colorspace with to_repr(self) {
+pub impl @debug.Debug for Colorspace with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -92,12 +92,12 @@ pub(all) enum InterpType {
   Tiles
   Bilinear
   Hyper
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GdkInterpType` value.
-pub fn InterpType::to_raw(self : InterpType) -> Int {
+pub fn InterpType::to_raw(self : InterpType) -> Int32 {
   match self {
     Nearest => 0
     Tiles => 1
@@ -109,7 +109,7 @@ pub fn InterpType::to_raw(self : InterpType) -> Int {
 
 ///|
 /// Map a C `GdkInterpType` value; unknown values become `Unknown(raw)`.
-pub fn InterpType::from_raw(raw : Int) -> InterpType {
+pub fn InterpType::from_raw(raw : Int32) -> InterpType {
   match raw {
     0 => Nearest
     1 => Tiles
@@ -120,7 +120,7 @@ pub fn InterpType::from_raw(raw : Int) -> InterpType {
 }
 
 ///|
-pub impl Eq for InterpType with equal(self, other) {
+pub impl Eq for InterpType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -128,7 +128,7 @@ pub impl Eq for InterpType with equal(self, other) {
 pub extend InterpType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for InterpType with hash_combine(self, hasher) {
+pub impl Hash for InterpType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -136,7 +136,7 @@ pub impl Hash for InterpType with hash_combine(self, hasher) {
 pub extend InterpType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for InterpType with output(self, logger) {
+pub impl Show for InterpType with fn output(self, logger) {
   let name = match self {
     Nearest => "InterpType::Nearest"
     Tiles => "InterpType::Tiles"
@@ -151,7 +151,7 @@ pub impl Show for InterpType with output(self, logger) {
 pub extend InterpType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for InterpType with to_repr(self) {
+pub impl @debug.Debug for InterpType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -165,12 +165,12 @@ pub extend InterpType with @debug.Debug::{to_repr}
 pub(all) enum PixbufAlphaMode {
   Bilevel
   Full
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GdkPixbufAlphaMode` value.
-pub fn PixbufAlphaMode::to_raw(self : PixbufAlphaMode) -> Int {
+pub fn PixbufAlphaMode::to_raw(self : PixbufAlphaMode) -> Int32 {
   match self {
     Bilevel => 0
     Full => 1
@@ -180,7 +180,7 @@ pub fn PixbufAlphaMode::to_raw(self : PixbufAlphaMode) -> Int {
 
 ///|
 /// Map a C `GdkPixbufAlphaMode` value; unknown values become `Unknown(raw)`.
-pub fn PixbufAlphaMode::from_raw(raw : Int) -> PixbufAlphaMode {
+pub fn PixbufAlphaMode::from_raw(raw : Int32) -> PixbufAlphaMode {
   match raw {
     0 => Bilevel
     1 => Full
@@ -189,7 +189,7 @@ pub fn PixbufAlphaMode::from_raw(raw : Int) -> PixbufAlphaMode {
 }
 
 ///|
-pub impl Eq for PixbufAlphaMode with equal(self, other) {
+pub impl Eq for PixbufAlphaMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -197,7 +197,7 @@ pub impl Eq for PixbufAlphaMode with equal(self, other) {
 pub extend PixbufAlphaMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufAlphaMode with hash_combine(self, hasher) {
+pub impl Hash for PixbufAlphaMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -205,7 +205,7 @@ pub impl Hash for PixbufAlphaMode with hash_combine(self, hasher) {
 pub extend PixbufAlphaMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufAlphaMode with output(self, logger) {
+pub impl Show for PixbufAlphaMode with fn output(self, logger) {
   let name = match self {
     Bilevel => "PixbufAlphaMode::Bilevel"
     Full => "PixbufAlphaMode::Full"
@@ -218,7 +218,7 @@ pub impl Show for PixbufAlphaMode with output(self, logger) {
 pub extend PixbufAlphaMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufAlphaMode with to_repr(self) {
+pub impl @debug.Debug for PixbufAlphaMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -237,12 +237,12 @@ pub(all) enum PixbufError {
   UnsupportedOperation
   Failed
   IncompleteAnimation
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GdkPixbufError` value.
-pub fn PixbufError::to_raw(self : PixbufError) -> Int {
+pub fn PixbufError::to_raw(self : PixbufError) -> Int32 {
   match self {
     CorruptImage => 0
     InsufficientMemory => 1
@@ -257,7 +257,7 @@ pub fn PixbufError::to_raw(self : PixbufError) -> Int {
 
 ///|
 /// Map a C `GdkPixbufError` value; unknown values become `Unknown(raw)`.
-pub fn PixbufError::from_raw(raw : Int) -> PixbufError {
+pub fn PixbufError::from_raw(raw : Int32) -> PixbufError {
   match raw {
     0 => CorruptImage
     1 => InsufficientMemory
@@ -271,7 +271,7 @@ pub fn PixbufError::from_raw(raw : Int) -> PixbufError {
 }
 
 ///|
-pub impl Eq for PixbufError with equal(self, other) {
+pub impl Eq for PixbufError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -279,7 +279,7 @@ pub impl Eq for PixbufError with equal(self, other) {
 pub extend PixbufError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufError with hash_combine(self, hasher) {
+pub impl Hash for PixbufError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -287,7 +287,7 @@ pub impl Hash for PixbufError with hash_combine(self, hasher) {
 pub extend PixbufError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufError with output(self, logger) {
+pub impl Show for PixbufError with fn output(self, logger) {
   let name = match self {
     CorruptImage => "PixbufError::CorruptImage"
     InsufficientMemory => "PixbufError::InsufficientMemory"
@@ -305,7 +305,7 @@ pub impl Show for PixbufError with output(self, logger) {
 pub extend PixbufError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufError with to_repr(self) {
+pub impl @debug.Debug for PixbufError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -313,11 +313,11 @@ pub impl @debug.Debug for PixbufError with to_repr(self) {
 pub extend PixbufError with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_gdk_pixbuf_error_quark_function_PixbufError() -> UInt = "mbt_gdkpixbuf_gdk_pixbuf_error_quark"
+extern "C" fn c_gdk_pixbuf_error_quark_function_PixbufError() -> UInt32 = "mbt_gdkpixbuf_gdk_pixbuf_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/type_func.PixbufError.quark.html>
-pub fn PixbufError::quark() -> UInt {
+pub fn PixbufError::quark() -> UInt32 {
   let raw = c_gdk_pixbuf_error_quark_function_PixbufError()
   raw
 }
@@ -328,30 +328,36 @@ pub fn PixbufError::quark() -> UInt {
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/flags.PixbufFormatFlags.html>
 pub(all) struct PixbufFormatFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GdkPixbufFormatFlags` bits.
-pub fn PixbufFormatFlags::from_raw(raw : UInt) -> PixbufFormatFlags {
+pub fn PixbufFormatFlags::from_raw(raw : UInt32) -> PixbufFormatFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn PixbufFormatFlags::empty() -> PixbufFormatFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn PixbufFormatFlags::contains(self : PixbufFormatFlags, flag : PixbufFormatFlags) -> Bool {
+pub fn PixbufFormatFlags::contains(
+  self : PixbufFormatFlags,
+  flag : PixbufFormatFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn PixbufFormatFlags::intersects(self : PixbufFormatFlags, flag : PixbufFormatFlags) -> Bool {
+pub fn PixbufFormatFlags::intersects(
+  self : PixbufFormatFlags,
+  flag : PixbufFormatFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -363,29 +369,32 @@ pub fn PixbufFormatFlags::is_empty(self : PixbufFormatFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn PixbufFormatFlags::without(self : PixbufFormatFlags, flag : PixbufFormatFlags) -> PixbufFormatFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn PixbufFormatFlags::without(
+  self : PixbufFormatFlags,
+  flag : PixbufFormatFlags,
+) -> PixbufFormatFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for PixbufFormatFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for PixbufFormatFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend PixbufFormatFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for PixbufFormatFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for PixbufFormatFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend PixbufFormatFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for PixbufFormatFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for PixbufFormatFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -394,37 +403,37 @@ pub extend PixbufFormatFlags with BitXOr::{lxor}
 ///|
 /// the module can write out images in the format.
 pub fn PixbufFormatFlags::writable() -> PixbufFormatFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the module can write out images in the format.
-pub const PIXBUFFORMATFLAGS_WRITABLE : UInt = 1U
+pub const PIXBUFFORMATFLAGS_WRITABLE : UInt32 = 1U
 
 ///|
 /// the image format is scalable
 pub fn PixbufFormatFlags::scalable() -> PixbufFormatFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// the image format is scalable
-pub const PIXBUFFORMATFLAGS_SCALABLE : UInt = 2U
+pub const PIXBUFFORMATFLAGS_SCALABLE : UInt32 = 2U
 
 ///|
 /// the module is threadsafe. gdk-pixbuf
 /// ignores modules that are not marked as threadsafe. (Since 2.28).
 pub fn PixbufFormatFlags::threadsafe() -> PixbufFormatFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// the module is threadsafe. gdk-pixbuf
 /// ignores modules that are not marked as threadsafe. (Since 2.28).
-pub const PIXBUFFORMATFLAGS_THREADSAFE : UInt = 4U
+pub const PIXBUFFORMATFLAGS_THREADSAFE : UInt32 = 4U
 
 ///|
-pub impl Eq for PixbufFormatFlags with equal(self, other) {
+pub impl Eq for PixbufFormatFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -432,7 +441,7 @@ pub impl Eq for PixbufFormatFlags with equal(self, other) {
 pub extend PixbufFormatFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufFormatFlags with hash_combine(self, hasher) {
+pub impl Hash for PixbufFormatFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -440,7 +449,7 @@ pub impl Hash for PixbufFormatFlags with hash_combine(self, hasher) {
 pub extend PixbufFormatFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufFormatFlags with output(self, logger) {
+pub impl Show for PixbufFormatFlags with fn output(self, logger) {
   logger.write_string("PixbufFormatFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -448,7 +457,7 @@ pub impl Show for PixbufFormatFlags with output(self, logger) {
 pub extend PixbufFormatFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufFormatFlags with to_repr(self) {
+pub impl @debug.Debug for PixbufFormatFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -464,12 +473,12 @@ pub(all) enum PixbufRotation {
   Counterclockwise
   Upsidedown
   Clockwise
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GdkPixbufRotation` value.
-pub fn PixbufRotation::to_raw(self : PixbufRotation) -> Int {
+pub fn PixbufRotation::to_raw(self : PixbufRotation) -> Int32 {
   match self {
     None => 0
     Counterclockwise => 90
@@ -481,7 +490,7 @@ pub fn PixbufRotation::to_raw(self : PixbufRotation) -> Int {
 
 ///|
 /// Map a C `GdkPixbufRotation` value; unknown values become `Unknown(raw)`.
-pub fn PixbufRotation::from_raw(raw : Int) -> PixbufRotation {
+pub fn PixbufRotation::from_raw(raw : Int32) -> PixbufRotation {
   match raw {
     0 => None
     90 => Counterclockwise
@@ -492,7 +501,7 @@ pub fn PixbufRotation::from_raw(raw : Int) -> PixbufRotation {
 }
 
 ///|
-pub impl Eq for PixbufRotation with equal(self, other) {
+pub impl Eq for PixbufRotation with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -500,7 +509,7 @@ pub impl Eq for PixbufRotation with equal(self, other) {
 pub extend PixbufRotation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufRotation with hash_combine(self, hasher) {
+pub impl Hash for PixbufRotation with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -508,7 +517,7 @@ pub impl Hash for PixbufRotation with hash_combine(self, hasher) {
 pub extend PixbufRotation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufRotation with output(self, logger) {
+pub impl Show for PixbufRotation with fn output(self, logger) {
   let name = match self {
     None => "PixbufRotation::None"
     Counterclockwise => "PixbufRotation::Counterclockwise"
@@ -523,7 +532,7 @@ pub impl Show for PixbufRotation with output(self, logger) {
 pub extend PixbufRotation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufRotation with to_repr(self) {
+pub impl @debug.Debug for PixbufRotation with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -539,7 +548,9 @@ pub struct PixbufFormat(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GdkPixbufFormat` handle.
-pub fn PixbufFormat::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> PixbufFormat {
+pub fn PixbufFormat::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> PixbufFormat {
   PixbufFormat(handle)
 }
 
@@ -550,12 +561,12 @@ pub fn PixbufFormat::as_boxed(self : PixbufFormat) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PixbufFormat with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PixbufFormat with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PixbufFormat with equal(self, other) {
+pub impl Eq for PixbufFormat with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -563,7 +574,7 @@ pub impl Eq for PixbufFormat with equal(self, other) {
 pub extend PixbufFormat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufFormat with hash_combine(self, hasher) {
+pub impl Hash for PixbufFormat with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -571,7 +582,7 @@ pub impl Hash for PixbufFormat with hash_combine(self, hasher) {
 pub extend PixbufFormat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufFormat with output(self, logger) {
+pub impl Show for PixbufFormat with fn output(self, logger) {
   logger.write_string("PixbufFormat@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -579,7 +590,7 @@ pub impl Show for PixbufFormat with output(self, logger) {
 pub extend PixbufFormat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufFormat with to_repr(self) {
+pub impl @debug.Debug for PixbufFormat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -596,12 +607,12 @@ pub fn PixbufFormat::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PixbufFormat with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for PixbufFormat with fn from_boxed(h) {
   PixbufFormat(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PixbufFormat with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for PixbufFormat with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PixbufFormat_get_type())
 }
 
@@ -616,7 +627,9 @@ pub fn PixbufFormat::new() -> PixbufFormat {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_copy_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_format_copy"
+extern "C" fn c_gdk_pixbuf_format_copy_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_format_copy"
 
 ///|
 /// Creates a copy of `format`.
@@ -631,7 +644,9 @@ pub fn PixbufFormat::copy(self : PixbufFormat) -> PixbufFormat? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_get_description_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gdkpixbuf_gdk_pixbuf_format_get_description"
+extern "C" fn c_gdk_pixbuf_format_get_description_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gdkpixbuf_gdk_pixbuf_format_get_description"
 
 ///|
 /// Returns a description of the format.
@@ -646,7 +661,9 @@ pub fn PixbufFormat::description(self : PixbufFormat) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_get_extensions_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_gdkpixbuf_gdk_pixbuf_format_get_extensions"
+extern "C" fn c_gdk_pixbuf_format_get_extensions_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_gdkpixbuf_gdk_pixbuf_format_get_extensions"
 
 ///|
 /// Returns the filename extensions typically used for files in the
@@ -662,7 +679,9 @@ pub fn PixbufFormat::extensions(self : PixbufFormat) -> Array[String]? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_get_license_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gdkpixbuf_gdk_pixbuf_format_get_license"
+extern "C" fn c_gdk_pixbuf_format_get_license_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gdkpixbuf_gdk_pixbuf_format_get_license"
 
 ///|
 /// Returns information about the license of the image loader for the format.
@@ -677,7 +696,9 @@ pub fn PixbufFormat::license(self : PixbufFormat) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_get_mime_types_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_gdkpixbuf_gdk_pixbuf_format_get_mime_types"
+extern "C" fn c_gdk_pixbuf_format_get_mime_types_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_gdkpixbuf_gdk_pixbuf_format_get_mime_types"
 
 ///|
 /// Returns the mime types supported by the format.
@@ -692,7 +713,9 @@ pub fn PixbufFormat::mime_types(self : PixbufFormat) -> Array[String]? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_get_name_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gdkpixbuf_gdk_pixbuf_format_get_name"
+extern "C" fn c_gdk_pixbuf_format_get_name_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gdkpixbuf_gdk_pixbuf_format_get_name"
 
 ///|
 /// Returns the name of the format.
@@ -707,7 +730,9 @@ pub fn PixbufFormat::name(self : PixbufFormat) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_is_disabled_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_format_is_disabled"
+extern "C" fn c_gdk_pixbuf_format_is_disabled_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_format_is_disabled"
 
 ///|
 /// Returns whether this image format is disabled.
@@ -722,17 +747,25 @@ pub fn PixbufFormat::is_disabled(self : PixbufFormat) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_format_is_save_option_supported_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_format_is_save_option_supported"
+extern "C" fn c_gdk_pixbuf_format_is_save_option_supported_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_format_is_save_option_supported"
 
 ///|
 /// Returns `TRUE` if the save option specified by @option_key is supported when
 /// saving a pixbuf using the module implementing @format.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufFormat.is_save_option_supported.html>
-pub fn PixbufFormat::is_save_option_supported(self : PixbufFormat, option_key : String) -> Bool {
+pub fn PixbufFormat::is_save_option_supported(
+  self : PixbufFormat,
+  option_key : String,
+) -> Bool {
   let self_h = self.0
   let arg_0 = option_key
-  let raw = c_gdk_pixbuf_format_is_save_option_supported_method_PixbufFormat(self_h, arg_0)
+  let raw = c_gdk_pixbuf_format_is_save_option_supported_method_PixbufFormat(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   raw
@@ -740,7 +773,9 @@ pub fn PixbufFormat::is_save_option_supported(self : PixbufFormat, option_key : 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_is_scalable_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_format_is_scalable"
+extern "C" fn c_gdk_pixbuf_format_is_scalable_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_format_is_scalable"
 
 ///|
 /// Returns whether this image format is scalable.
@@ -755,7 +790,9 @@ pub fn PixbufFormat::is_scalable(self : PixbufFormat) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_is_writable_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_format_is_writable"
+extern "C" fn c_gdk_pixbuf_format_is_writable_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_format_is_writable"
 
 ///|
 /// Returns whether pixbufs can be saved in the given format.
@@ -770,7 +807,10 @@ pub fn PixbufFormat::is_writable(self : PixbufFormat) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_format_set_disabled_method_PixbufFormat(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_format_set_disabled"
+extern "C" fn c_gdk_pixbuf_format_set_disabled_method_PixbufFormat(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_format_set_disabled"
 
 ///|
 /// Disables or enables an image format.
@@ -790,23 +830,27 @@ pub struct PixbufModulePattern(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GdkPixbufModulePattern` handle.
-pub fn PixbufModulePattern::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> PixbufModulePattern {
+pub fn PixbufModulePattern::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> PixbufModulePattern {
   PixbufModulePattern(handle)
 }
 
 ///|
 /// The underlying `GdkPixbufModulePattern` handle.
-pub fn PixbufModulePattern::as_boxed(self : PixbufModulePattern) -> @LinuxRuntime.BoxedHandle {
+pub fn PixbufModulePattern::as_boxed(
+  self : PixbufModulePattern,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PixbufModulePattern with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PixbufModulePattern with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PixbufModulePattern with equal(self, other) {
+pub impl Eq for PixbufModulePattern with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -814,7 +858,7 @@ pub impl Eq for PixbufModulePattern with equal(self, other) {
 pub extend PixbufModulePattern with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufModulePattern with hash_combine(self, hasher) {
+pub impl Hash for PixbufModulePattern with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -822,15 +866,17 @@ pub impl Hash for PixbufModulePattern with hash_combine(self, hasher) {
 pub extend PixbufModulePattern with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufModulePattern with output(self, logger) {
-  logger.write_string("PixbufModulePattern@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for PixbufModulePattern with fn output(self, logger) {
+  logger.write_string(
+    "PixbufModulePattern@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend PixbufModulePattern with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufModulePattern with to_repr(self) {
+pub impl @debug.Debug for PixbufModulePattern with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -858,160 +904,237 @@ extern "C" fn c_Pixbuf_get_type() -> UInt64 = "mbt_gdkpixbuf_gdk_pixbuf_get_type
 ///|
 /// Methods of `Pixbuf`, available on it and every subtype; `as_gdkpixbuf_pixbuf` upcasts.
 pub(open) trait IsPixbuf: @GObject.IsObject {
-  as_gdkpixbuf_pixbuf(Self) -> Pixbuf
+  fn as_gdkpixbuf_pixbuf(Self) -> Pixbuf
   /// Takes an existing pixbuf and adds an alpha channel to it.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.add_alpha.html>
-  add_alpha(Self, Bool, Byte, Byte, Byte) -> Pixbuf? = _
+  fn add_alpha(Self, Bool, Byte, Byte, Byte) -> Pixbuf? = _
   /// Takes an existing pixbuf and checks for the presence of an
   /// associated "orientation" option.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.apply_embedded_orientation.html>
-  apply_embedded_orientation(Self) -> Pixbuf? = _
+  fn apply_embedded_orientation(Self) -> Pixbuf? = _
   /// Creates a transformation of the source image @src by scaling by
   /// @scale_x and @scale_y then translating by @offset_x and @offset_y.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.composite.html>
-  composite(Self, &IsPixbuf, Int, Int, Int, Int, Double, Double, Double, Double, InterpType, Int) -> Unit = _
+  fn composite(
+    Self,
+    &IsPixbuf,
+    Int32,
+    Int32,
+    Int32,
+    Int32,
+    Double,
+    Double,
+    Double,
+    Double,
+    InterpType,
+    Int32,
+  ) -> Unit = _
   /// Creates a transformation of the source image @src by scaling by
   /// @scale_x and @scale_y then translating by @offset_x and @offset_y,
   /// then alpha blends the rectangle (@dest_x ,@dest_y, @dest_width,
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.composite_color.html>
-  composite_color(Self, &IsPixbuf, Int, Int, Int, Int, Double, Double, Double, Double, InterpType, Int, Int, Int, Int, UInt, UInt) -> Unit = _
+  fn composite_color(
+    Self,
+    &IsPixbuf,
+    Int32,
+    Int32,
+    Int32,
+    Int32,
+    Double,
+    Double,
+    Double,
+    Double,
+    InterpType,
+    Int32,
+    Int32,
+    Int32,
+    Int32,
+    UInt32,
+    UInt32,
+  ) -> Unit = _
   /// Creates a new pixbuf by scaling `src` to `dest_width` x `dest_height`
   /// and alpha blending the result with a checkboard of colors `color1`
   /// and `color2`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.composite_color_simple.html>
-  composite_color_simple(Self, Int, Int, InterpType, Int, Int, UInt, UInt) -> Pixbuf? = _
+  fn composite_color_simple(
+    Self,
+    Int32,
+    Int32,
+    InterpType,
+    Int32,
+    Int32,
+    UInt32,
+    UInt32,
+  ) -> Pixbuf? = _
   /// Creates a new `GdkPixbuf` with a copy of the information in the specified
   /// `pixbuf`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.copy.html>
-  copy(Self) -> Pixbuf? = _
+  fn copy(Self) -> Pixbuf? = _
   /// Copies a rectangular area from `src_pixbuf` to `dest_pixbuf`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.copy_area.html>
-  copy_area(Self, Int, Int, Int, Int, &IsPixbuf, Int, Int) -> Unit = _
+  fn copy_area(Self, Int32, Int32, Int32, Int32, &IsPixbuf, Int32, Int32) -> Unit = _
   /// Copies the key/value pair options attached to a `GdkPixbuf` to another
   /// `GdkPixbuf`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.copy_options.html>
-  copy_options(Self, &IsPixbuf) -> Bool = _
+  fn copy_options(Self, &IsPixbuf) -> Bool = _
   /// Clears a pixbuf to the given RGBA value, converting the RGBA value into
   /// the pixbuf's pixel format.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.fill.html>
-  fill(Self, UInt) -> Unit = _
+  fn fill(Self, UInt32) -> Unit = _
   /// Flips a pixbuf horizontally or vertically and returns the
   /// result in a new pixbuf.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.flip.html>
-  flip(Self, Bool) -> Pixbuf? = _
+  fn flip(Self, Bool) -> Pixbuf? = _
   /// Queries the number of bits per color sample in a pixbuf.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_bits_per_sample.html>
-  bits_per_sample(Self) -> Int = _
+  fn bits_per_sample(Self) -> Int32 = _
   /// Returns the length of the pixel data, in bytes.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_byte_length.html>
-  byte_length(Self) -> UInt64 = _
+  fn byte_length(Self) -> UInt64 = _
   /// Queries the color space of a pixbuf.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_colorspace.html>
-  colorspace(Self) -> Colorspace = _
+  fn colorspace(Self) -> Colorspace = _
   /// Queries whether a pixbuf has an alpha channel (opacity information).
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_has_alpha.html>
-  has_alpha(Self) -> Bool = _
+  fn has_alpha(Self) -> Bool = _
   /// Queries the height of a pixbuf.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_height.html>
-  height(Self) -> Int = _
+  fn height(Self) -> Int32 = _
   /// Queries the number of channels of a pixbuf.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_n_channels.html>
-  n_channels(Self) -> Int = _
+  fn n_channels(Self) -> Int32 = _
   /// Looks up @key in the list of options that may have been attached to the
   /// @pixbuf when it was loaded, or that may have been attached by another
   /// function using gdk_pixbuf_set_option().
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_option.html>
-  get_option(Self, String) -> String? = _
+  fn get_option(Self, String) -> String? = _
   /// Returns a `GHashTable` with a list of all the options that may have been
   /// attached to the `pixbuf` when it was loaded, or that may have been
   /// attached by another function using [method@GdkPixbuf.Pixbuf.set_option].
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_options.html>
-  options(Self) -> @GLib.HashTable = _
+  fn options(Self) -> @GLib.HashTable = _
   /// Queries the rowstride of a pixbuf, which is the number of bytes between
   /// the start of a row and the start of the next row.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_rowstride.html>
-  rowstride(Self) -> Int = _
+  fn rowstride(Self) -> Int32 = _
   /// Queries the width of a pixbuf.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.get_width.html>
-  width(Self) -> Int = _
+  fn width(Self) -> Int32 = _
   /// Creates a new pixbuf which represents a sub-region of `src_pixbuf`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.new_subpixbuf.html>
-  new_subpixbuf(Self, Int, Int, Int, Int) -> Pixbuf = _
+  fn new_subpixbuf(Self, Int32, Int32, Int32, Int32) -> Pixbuf = _
   /// Provides a #GBytes buffer containing the raw pixel data; the data
   /// must not be modified.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.read_pixel_bytes.html>
-  read_pixel_bytes(Self) -> Bytes = _
+  fn read_pixel_bytes(Self) -> Bytes = _
   /// Provides a read-only pointer to the raw pixel data.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.read_pixels.html>
-  read_pixels(Self) -> Byte = _
+  fn read_pixels(Self) -> Byte = _
   /// Removes the key/value pair option attached to a `GdkPixbuf`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.remove_option.html>
-  remove_option(Self, String) -> Bool = _
+  fn remove_option(Self, String) -> Bool = _
   /// Rotates a pixbuf by a multiple of 90 degrees, and returns the
   /// result in a new pixbuf.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.rotate_simple.html>
-  rotate_simple(Self, PixbufRotation) -> Pixbuf? = _
+  fn rotate_simple(Self, PixbufRotation) -> Pixbuf? = _
   /// Modifies saturation and optionally pixelates `src`, placing the result in
   /// `dest`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.saturate_and_pixelate.html>
-  saturate_and_pixelate(Self, &IsPixbuf, Float, Bool) -> Unit = _
+  fn saturate_and_pixelate(Self, &IsPixbuf, Float, Bool) -> Unit = _
   /// Saves `pixbuf` to an output stream.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.save_to_streamv.html>
-  save_to_streamv(Self, &@Gio.IsOutputStream, String, option_keys? : ArrayView[String], option_values? : ArrayView[String], cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn save_to_streamv(
+    Self,
+    &@Gio.IsOutputStream,
+    String,
+    option_keys? : ArrayView[String],
+    option_values? : ArrayView[String],
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Vector version of `gdk_pixbuf_save()`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.savev.html>
-  savev(Self, String, String, option_keys? : ArrayView[String], option_values? : ArrayView[String]) -> Bool raise @LinuxRuntime.GError = _
+  fn savev(
+    Self,
+    String,
+    String,
+    option_keys? : ArrayView[String],
+    option_values? : ArrayView[String],
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Creates a transformation of the source image @src by scaling by
   /// @scale_x and @scale_y then translating by @offset_x and @offset_y,
   /// then renders the rectangle (@dest_x, @dest_y, @dest_width,
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.scale.html>
-  scale(Self, &IsPixbuf, Int, Int, Int, Int, Double, Double, Double, Double, InterpType) -> Unit = _
+  fn scale(
+    Self,
+    &IsPixbuf,
+    Int32,
+    Int32,
+    Int32,
+    Int32,
+    Double,
+    Double,
+    Double,
+    Double,
+    InterpType,
+  ) -> Unit = _
   /// Create a new pixbuf containing a copy of `src` scaled to
   /// `dest_width` x `dest_height`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.scale_simple.html>
-  scale_simple(Self, Int, Int, InterpType) -> Pixbuf? = _
+  fn scale_simple(Self, Int32, Int32, InterpType) -> Pixbuf? = _
   /// Attaches a key/value pair as an option to a `GdkPixbuf`.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.Pixbuf.set_option.html>
-  set_option(Self, String, String) -> Bool = _
+  fn set_option(Self, String, String) -> Bool = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_add_alpha_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool, p_1 : Byte, p_2 : Byte, p_3 : Byte) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_add_alpha"
+extern "C" fn c_gdk_pixbuf_add_alpha_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+  p_1 : Byte,
+  p_2 : Byte,
+  p_3 : Byte,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_add_alpha"
 
 ///|
-impl IsPixbuf with add_alpha(self, substitute_color : Bool, r : Byte, g : Byte, b : Byte) {
+impl IsPixbuf with fn add_alpha(
+  self,
+  substitute_color : Bool,
+  r : Byte,
+  g : Byte,
+  b : Byte,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_add_alpha_method_(self_h, substitute_color, r, g, b)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1020,10 +1143,12 @@ impl IsPixbuf with add_alpha(self, substitute_color : Bool, r : Byte, g : Byte, 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_apply_embedded_orientation_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_apply_embedded_orientation"
+extern "C" fn c_gdk_pixbuf_apply_embedded_orientation_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_apply_embedded_orientation"
 
 ///|
-impl IsPixbuf with apply_embedded_orientation(self) {
+impl IsPixbuf with fn apply_embedded_orientation(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_apply_embedded_orientation_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1032,48 +1157,170 @@ impl IsPixbuf with apply_embedded_orientation(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_composite_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : Double, p_6 : Double, p_7 : Double, p_8 : Double, p_9 : Int, p_10 : Int) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_composite"
+extern "C" fn c_gdk_pixbuf_composite_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Double,
+  p_6 : Double,
+  p_7 : Double,
+  p_8 : Double,
+  p_9 : Int32,
+  p_10 : Int32,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_composite"
 
 ///|
-impl IsPixbuf with composite(self, dest : &IsPixbuf, dest_x : Int, dest_y : Int, dest_width : Int, dest_height : Int, offset_x : Double, offset_y : Double, scale_x : Double, scale_y : Double, interp_type : InterpType, overall_alpha : Int) {
+impl IsPixbuf with fn composite(
+  self,
+  dest : &IsPixbuf,
+  dest_x : Int32,
+  dest_y : Int32,
+  dest_width : Int32,
+  dest_height : Int32,
+  offset_x : Double,
+  offset_y : Double,
+  scale_x : Double,
+  scale_y : Double,
+  interp_type : InterpType,
+  overall_alpha : Int32,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(dest)
-  c_gdk_pixbuf_composite_method_(self_h, arg_0, dest_x, dest_y, dest_width, dest_height, offset_x, offset_y, scale_x, scale_y, interp_type.to_raw(), overall_alpha)
+  c_gdk_pixbuf_composite_method_(
+    self_h,
+    arg_0,
+    dest_x,
+    dest_y,
+    dest_width,
+    dest_height,
+    offset_x,
+    offset_y,
+    scale_x,
+    scale_y,
+    interp_type.to_raw(),
+    overall_alpha,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_composite_color_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : Double, p_6 : Double, p_7 : Double, p_8 : Double, p_9 : Int, p_10 : Int, p_11 : Int, p_12 : Int, p_13 : Int, p_14 : UInt, p_15 : UInt) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_composite_color"
+extern "C" fn c_gdk_pixbuf_composite_color_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Double,
+  p_6 : Double,
+  p_7 : Double,
+  p_8 : Double,
+  p_9 : Int32,
+  p_10 : Int32,
+  p_11 : Int32,
+  p_12 : Int32,
+  p_13 : Int32,
+  p_14 : UInt32,
+  p_15 : UInt32,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_composite_color"
 
 ///|
-impl IsPixbuf with composite_color(self, dest : &IsPixbuf, dest_x : Int, dest_y : Int, dest_width : Int, dest_height : Int, offset_x : Double, offset_y : Double, scale_x : Double, scale_y : Double, interp_type : InterpType, overall_alpha : Int, check_x : Int, check_y : Int, check_size : Int, color1 : UInt, color2 : UInt) {
+impl IsPixbuf with fn composite_color(
+  self,
+  dest : &IsPixbuf,
+  dest_x : Int32,
+  dest_y : Int32,
+  dest_width : Int32,
+  dest_height : Int32,
+  offset_x : Double,
+  offset_y : Double,
+  scale_x : Double,
+  scale_y : Double,
+  interp_type : InterpType,
+  overall_alpha : Int32,
+  check_x : Int32,
+  check_y : Int32,
+  check_size : Int32,
+  color1 : UInt32,
+  color2 : UInt32,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(dest)
-  c_gdk_pixbuf_composite_color_method_(self_h, arg_0, dest_x, dest_y, dest_width, dest_height, offset_x, offset_y, scale_x, scale_y, interp_type.to_raw(), overall_alpha, check_x, check_y, check_size, color1, color2)
+  c_gdk_pixbuf_composite_color_method_(
+    self_h,
+    arg_0,
+    dest_x,
+    dest_y,
+    dest_width,
+    dest_height,
+    offset_x,
+    offset_y,
+    scale_x,
+    scale_y,
+    interp_type.to_raw(),
+    overall_alpha,
+    check_x,
+    check_y,
+    check_size,
+    color1,
+    color2,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_composite_color_simple_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : UInt, p_6 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_composite_color_simple"
+extern "C" fn c_gdk_pixbuf_composite_color_simple_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : UInt32,
+  p_6 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_composite_color_simple"
 
 ///|
-impl IsPixbuf with composite_color_simple(self, dest_width : Int, dest_height : Int, interp_type : InterpType, overall_alpha : Int, check_size : Int, color1 : UInt, color2 : UInt) {
+impl IsPixbuf with fn composite_color_simple(
+  self,
+  dest_width : Int32,
+  dest_height : Int32,
+  interp_type : InterpType,
+  overall_alpha : Int32,
+  check_size : Int32,
+  color1 : UInt32,
+  color2 : UInt32,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
-  let raw = c_gdk_pixbuf_composite_color_simple_method_(self_h, dest_width, dest_height, interp_type.to_raw(), overall_alpha, check_size, color1, color2)
+  let raw = c_gdk_pixbuf_composite_color_simple_method_(
+    self_h,
+    dest_width,
+    dest_height,
+    interp_type.to_raw(),
+    overall_alpha,
+    check_size,
+    color1,
+    color2,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.adopt_gobject(raw).map(Pixbuf::from_gobject)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_copy_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_copy"
+extern "C" fn c_gdk_pixbuf_copy_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_copy"
 
 ///|
-impl IsPixbuf with copy(self) {
+impl IsPixbuf with fn copy(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_copy_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1082,23 +1329,46 @@ impl IsPixbuf with copy(self) {
 
 ///|
 #borrow(self_h, p_4)
-extern "C" fn c_gdk_pixbuf_copy_area_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : @LinuxRuntime.GObjectHandle, p_5 : Int, p_6 : Int) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_copy_area"
+extern "C" fn c_gdk_pixbuf_copy_area_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : @LinuxRuntime.GObjectHandle,
+  p_5 : Int32,
+  p_6 : Int32,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_copy_area"
 
 ///|
-impl IsPixbuf with copy_area(self, src_x : Int, src_y : Int, width : Int, height : Int, dest_pixbuf : &IsPixbuf, dest_x : Int, dest_y : Int) {
+impl IsPixbuf with fn copy_area(
+  self,
+  src_x : Int32,
+  src_y : Int32,
+  width : Int32,
+  height : Int32,
+  dest_pixbuf : &IsPixbuf,
+  dest_x : Int32,
+  dest_y : Int32,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_4 = @LinuxRuntime.IsGObject::as_gobject(dest_pixbuf)
-  c_gdk_pixbuf_copy_area_method_(self_h, src_x, src_y, width, height, arg_4, dest_x, dest_y)
+  c_gdk_pixbuf_copy_area_method_(
+    self_h, src_x, src_y, width, height, arg_4, dest_x, dest_y,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_4)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_copy_options_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_copy_options"
+extern "C" fn c_gdk_pixbuf_copy_options_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_copy_options"
 
 ///|
-impl IsPixbuf with copy_options(self, dest_pixbuf : &IsPixbuf) {
+impl IsPixbuf with fn copy_options(self, dest_pixbuf : &IsPixbuf) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(dest_pixbuf)
   let raw = c_gdk_pixbuf_copy_options_method_(self_h, arg_0)
@@ -1109,10 +1379,13 @@ impl IsPixbuf with copy_options(self, dest_pixbuf : &IsPixbuf) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_fill_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_fill"
+extern "C" fn c_gdk_pixbuf_fill_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_fill"
 
 ///|
-impl IsPixbuf with fill(self, pixel : UInt) {
+impl IsPixbuf with fn fill(self, pixel : UInt32) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   c_gdk_pixbuf_fill_method_(self_h, pixel)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1120,10 +1393,13 @@ impl IsPixbuf with fill(self, pixel : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_flip_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_flip"
+extern "C" fn c_gdk_pixbuf_flip_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_flip"
 
 ///|
-impl IsPixbuf with flip(self, horizontal : Bool) {
+impl IsPixbuf with fn flip(self, horizontal : Bool) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_flip_method_(self_h, horizontal)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1132,10 +1408,12 @@ impl IsPixbuf with flip(self, horizontal : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_bits_per_sample_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_get_bits_per_sample"
+extern "C" fn c_gdk_pixbuf_get_bits_per_sample_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_get_bits_per_sample"
 
 ///|
-impl IsPixbuf with bits_per_sample(self) {
+impl IsPixbuf with fn bits_per_sample(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_bits_per_sample_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1144,10 +1422,12 @@ impl IsPixbuf with bits_per_sample(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_byte_length_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gdkpixbuf_gdk_pixbuf_get_byte_length"
+extern "C" fn c_gdk_pixbuf_get_byte_length_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gdkpixbuf_gdk_pixbuf_get_byte_length"
 
 ///|
-impl IsPixbuf with byte_length(self) {
+impl IsPixbuf with fn byte_length(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_byte_length_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1156,10 +1436,12 @@ impl IsPixbuf with byte_length(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_colorspace_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_get_colorspace"
+extern "C" fn c_gdk_pixbuf_get_colorspace_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_get_colorspace"
 
 ///|
-impl IsPixbuf with colorspace(self) {
+impl IsPixbuf with fn colorspace(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_colorspace_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1168,10 +1450,12 @@ impl IsPixbuf with colorspace(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_has_alpha_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_get_has_alpha"
+extern "C" fn c_gdk_pixbuf_get_has_alpha_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_get_has_alpha"
 
 ///|
-impl IsPixbuf with has_alpha(self) {
+impl IsPixbuf with fn has_alpha(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_has_alpha_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1180,10 +1464,12 @@ impl IsPixbuf with has_alpha(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_height_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_get_height"
+extern "C" fn c_gdk_pixbuf_get_height_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_get_height"
 
 ///|
-impl IsPixbuf with height(self) {
+impl IsPixbuf with fn height(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_height_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1192,10 +1478,12 @@ impl IsPixbuf with height(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_n_channels_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_get_n_channels"
+extern "C" fn c_gdk_pixbuf_get_n_channels_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_get_n_channels"
 
 ///|
-impl IsPixbuf with n_channels(self) {
+impl IsPixbuf with fn n_channels(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_n_channels_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1204,10 +1492,13 @@ impl IsPixbuf with n_channels(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_get_option_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> String = "mbt_gdkpixbuf_gdk_pixbuf_get_option"
+extern "C" fn c_gdk_pixbuf_get_option_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> String = "mbt_gdkpixbuf_gdk_pixbuf_get_option"
 
 ///|
-impl IsPixbuf with get_option(self, key : String) {
+impl IsPixbuf with fn get_option(self, key : String) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = key
   let raw = c_gdk_pixbuf_get_option_method_(self_h, arg_0)
@@ -1218,10 +1509,12 @@ impl IsPixbuf with get_option(self, key : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_options_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_get_options"
+extern "C" fn c_gdk_pixbuf_get_options_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_get_options"
 
 ///|
-impl IsPixbuf with options(self) {
+impl IsPixbuf with fn options(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_options_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1233,10 +1526,12 @@ impl IsPixbuf with options(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_rowstride_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_get_rowstride"
+extern "C" fn c_gdk_pixbuf_get_rowstride_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_get_rowstride"
 
 ///|
-impl IsPixbuf with rowstride(self) {
+impl IsPixbuf with fn rowstride(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_rowstride_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1245,10 +1540,12 @@ impl IsPixbuf with rowstride(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_get_width_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_get_width"
+extern "C" fn c_gdk_pixbuf_get_width_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_get_width"
 
 ///|
-impl IsPixbuf with width(self) {
+impl IsPixbuf with fn width(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_get_width_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1257,12 +1554,26 @@ impl IsPixbuf with width(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_new_subpixbuf_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_subpixbuf"
+extern "C" fn c_gdk_pixbuf_new_subpixbuf_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_subpixbuf"
 
 ///|
-impl IsPixbuf with new_subpixbuf(self, src_x : Int, src_y : Int, width : Int, height : Int) {
+impl IsPixbuf with fn new_subpixbuf(
+  self,
+  src_x : Int32,
+  src_y : Int32,
+  width : Int32,
+  height : Int32,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
-  let raw = c_gdk_pixbuf_new_subpixbuf_method_(self_h, src_x, src_y, width, height)
+  let raw = c_gdk_pixbuf_new_subpixbuf_method_(
+    self_h, src_x, src_y, width, height,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => Pixbuf::from_gobject(h)
@@ -1272,10 +1583,12 @@ impl IsPixbuf with new_subpixbuf(self, src_x : Int, src_y : Int, width : Int, he
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_read_pixel_bytes_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_read_pixel_bytes"
+extern "C" fn c_gdk_pixbuf_read_pixel_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_read_pixel_bytes"
 
 ///|
-impl IsPixbuf with read_pixel_bytes(self) {
+impl IsPixbuf with fn read_pixel_bytes(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_read_pixel_bytes_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1287,10 +1600,12 @@ impl IsPixbuf with read_pixel_bytes(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_read_pixels_method_(self_h : @LinuxRuntime.GObjectHandle) -> Byte = "mbt_gdkpixbuf_gdk_pixbuf_read_pixels"
+extern "C" fn c_gdk_pixbuf_read_pixels_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Byte = "mbt_gdkpixbuf_gdk_pixbuf_read_pixels"
 
 ///|
-impl IsPixbuf with read_pixels(self) {
+impl IsPixbuf with fn read_pixels(self) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_read_pixels_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1299,10 +1614,13 @@ impl IsPixbuf with read_pixels(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_remove_option_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_remove_option"
+extern "C" fn c_gdk_pixbuf_remove_option_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_remove_option"
 
 ///|
-impl IsPixbuf with remove_option(self, key : String) {
+impl IsPixbuf with fn remove_option(self, key : String) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = key
   let raw = c_gdk_pixbuf_remove_option_method_(self_h, arg_0)
@@ -1313,10 +1631,13 @@ impl IsPixbuf with remove_option(self, key : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_rotate_simple_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_rotate_simple"
+extern "C" fn c_gdk_pixbuf_rotate_simple_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_rotate_simple"
 
 ///|
-impl IsPixbuf with rotate_simple(self, angle : PixbufRotation) {
+impl IsPixbuf with fn rotate_simple(self, angle : PixbufRotation) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let raw = c_gdk_pixbuf_rotate_simple_method_(self_h, angle.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1325,30 +1646,60 @@ impl IsPixbuf with rotate_simple(self, angle : PixbufRotation) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_saturate_and_pixelate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Float, p_2 : Bool) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_saturate_and_pixelate"
+extern "C" fn c_gdk_pixbuf_saturate_and_pixelate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Float,
+  p_2 : Bool,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_saturate_and_pixelate"
 
 ///|
-impl IsPixbuf with saturate_and_pixelate(self, dest : &IsPixbuf, saturation : Float, pixelate : Bool) {
+impl IsPixbuf with fn saturate_and_pixelate(
+  self,
+  dest : &IsPixbuf,
+  saturation : Float,
+  pixelate : Bool,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(dest)
-  c_gdk_pixbuf_saturate_and_pixelate_method_(self_h, arg_0, saturation, pixelate)
+  c_gdk_pixbuf_saturate_and_pixelate_method_(
+    self_h, arg_0, saturation, pixelate,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
 }
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3, p_4)
-extern "C" fn c_gdk_pixbuf_save_to_streamv_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : FixedArray[String], p_3 : FixedArray[String], p_4 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_save_to_streamv"
+extern "C" fn c_gdk_pixbuf_save_to_streamv_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : FixedArray[String],
+  p_3 : FixedArray[String],
+  p_4 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_save_to_streamv"
 
 ///|
-impl IsPixbuf with save_to_streamv(self, stream : &@Gio.IsOutputStream, type_ : String, option_keys? : ArrayView[String], option_values? : ArrayView[String], cancellable? : &@Gio.IsCancellable) {
+impl IsPixbuf with fn save_to_streamv(
+  self,
+  stream : &@Gio.IsOutputStream,
+  type_ : String,
+  option_keys? : ArrayView[String],
+  option_values? : ArrayView[String],
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(stream)
   let arg_1 = type_
   let arg_2 = @LinuxRuntime.strv_or_null(option_keys)
   let arg_3 = @LinuxRuntime.strv_or_null(option_values)
-  let arg_4 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_gdk_pixbuf_save_to_streamv_method_(self_h, arg_0, arg_1, arg_2, arg_3, arg_4)
+  let arg_4 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_gdk_pixbuf_save_to_streamv_method_(
+    self_h, arg_0, arg_1, arg_2, arg_3, arg_4,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -1361,10 +1712,22 @@ impl IsPixbuf with save_to_streamv(self, stream : &@Gio.IsOutputStream, type_ : 
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3)
-extern "C" fn c_gdk_pixbuf_savev_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String, p_2 : FixedArray[String], p_3 : FixedArray[String]) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_savev"
+extern "C" fn c_gdk_pixbuf_savev_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : FixedArray[String],
+  p_3 : FixedArray[String],
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_savev"
 
 ///|
-impl IsPixbuf with savev(self, filename : String, type_ : String, option_keys? : ArrayView[String], option_values? : ArrayView[String]) {
+impl IsPixbuf with fn savev(
+  self,
+  filename : String,
+  type_ : String,
+  option_keys? : ArrayView[String],
+  option_values? : ArrayView[String],
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = filename
   let arg_1 = type_
@@ -1382,35 +1745,90 @@ impl IsPixbuf with savev(self, filename : String, type_ : String, option_keys? :
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_scale_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : Double, p_6 : Double, p_7 : Double, p_8 : Double, p_9 : Int) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_scale"
+extern "C" fn c_gdk_pixbuf_scale_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Double,
+  p_6 : Double,
+  p_7 : Double,
+  p_8 : Double,
+  p_9 : Int32,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_scale"
 
 ///|
-impl IsPixbuf with scale(self, dest : &IsPixbuf, dest_x : Int, dest_y : Int, dest_width : Int, dest_height : Int, offset_x : Double, offset_y : Double, scale_x : Double, scale_y : Double, interp_type : InterpType) {
+impl IsPixbuf with fn scale(
+  self,
+  dest : &IsPixbuf,
+  dest_x : Int32,
+  dest_y : Int32,
+  dest_width : Int32,
+  dest_height : Int32,
+  offset_x : Double,
+  offset_y : Double,
+  scale_x : Double,
+  scale_y : Double,
+  interp_type : InterpType,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(dest)
-  c_gdk_pixbuf_scale_method_(self_h, arg_0, dest_x, dest_y, dest_width, dest_height, offset_x, offset_y, scale_x, scale_y, interp_type.to_raw())
+  c_gdk_pixbuf_scale_method_(
+    self_h,
+    arg_0,
+    dest_x,
+    dest_y,
+    dest_width,
+    dest_height,
+    offset_x,
+    offset_y,
+    scale_x,
+    scale_y,
+    interp_type.to_raw(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_scale_simple_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_scale_simple"
+extern "C" fn c_gdk_pixbuf_scale_simple_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_scale_simple"
 
 ///|
-impl IsPixbuf with scale_simple(self, dest_width : Int, dest_height : Int, interp_type : InterpType) {
+impl IsPixbuf with fn scale_simple(
+  self,
+  dest_width : Int32,
+  dest_height : Int32,
+  interp_type : InterpType,
+) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
-  let raw = c_gdk_pixbuf_scale_simple_method_(self_h, dest_width, dest_height, interp_type.to_raw())
+  let raw = c_gdk_pixbuf_scale_simple_method_(
+    self_h,
+    dest_width,
+    dest_height,
+    interp_type.to_raw(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.adopt_gobject(raw).map(Pixbuf::from_gobject)
 }
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gdk_pixbuf_set_option_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_set_option"
+extern "C" fn c_gdk_pixbuf_set_option_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_set_option"
 
 ///|
-impl IsPixbuf with set_option(self, key : String, value : String) {
+impl IsPixbuf with fn set_option(self, key : String, value : String) {
   let self_h = self.as_gdkpixbuf_pixbuf().0
   let arg_0 = key
   let arg_1 = value
@@ -1422,28 +1840,70 @@ impl IsPixbuf with set_option(self, key : String, value : String) {
 }
 
 ///|
-extern "C" fn c_gdk_pixbuf_new_constructor_Pixbuf(p_0 : Int, p_1 : Bool, p_2 : Int, p_3 : Int, p_4 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new"
+extern "C" fn c_gdk_pixbuf_new_constructor_Pixbuf(
+  p_0 : Int32,
+  p_1 : Bool,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new"
 
 ///|
 /// Creates a new `GdkPixbuf` structure and allocates a buffer for it.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new.html>
-pub fn Pixbuf::new(colorspace : Colorspace, has_alpha : Bool, bits_per_sample : Int, width : Int, height : Int) -> Pixbuf? {
-  let raw = c_gdk_pixbuf_new_constructor_Pixbuf(colorspace.to_raw(), has_alpha, bits_per_sample, width, height)
+pub fn Pixbuf::new(
+  colorspace : Colorspace,
+  has_alpha : Bool,
+  bits_per_sample : Int32,
+  width : Int32,
+  height : Int32,
+) -> Pixbuf? {
+  let raw = c_gdk_pixbuf_new_constructor_Pixbuf(
+    colorspace.to_raw(),
+    has_alpha,
+    bits_per_sample,
+    width,
+    height,
+  )
   @LinuxRuntime.adopt_gobject(raw).map(Pixbuf::from_gobject)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_bytes_constructor_Pixbuf(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : Bool, p_3 : Int, p_4 : Int, p_5 : Int, p_6 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_bytes"
+extern "C" fn c_gdk_pixbuf_new_from_bytes_constructor_Pixbuf(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : Bool,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Int32,
+  p_6 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_bytes"
 
 ///|
 /// Creates a new #GdkPixbuf out of in-memory readonly image data.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_bytes.html>
-pub fn Pixbuf::new_from_bytes(data : Bytes, colorspace : Colorspace, has_alpha : Bool, bits_per_sample : Int, width : Int, height : Int, rowstride : Int) -> Pixbuf {
+pub fn Pixbuf::new_from_bytes(
+  data : Bytes,
+  colorspace : Colorspace,
+  has_alpha : Bool,
+  bits_per_sample : Int32,
+  width : Int32,
+  height : Int32,
+  rowstride : Int32,
+) -> Pixbuf {
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(data)
-  let raw = c_gdk_pixbuf_new_from_bytes_constructor_Pixbuf(arg_0, colorspace.to_raw(), has_alpha, bits_per_sample, width, height, rowstride)
+  let raw = c_gdk_pixbuf_new_from_bytes_constructor_Pixbuf(
+    arg_0,
+    colorspace.to_raw(),
+    has_alpha,
+    bits_per_sample,
+    width,
+    height,
+    rowstride,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => Pixbuf::from_gobject(h)
@@ -1453,13 +1913,17 @@ pub fn Pixbuf::new_from_bytes(data : Bytes, colorspace : Colorspace, has_alpha :
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_file_constructor_Pixbuf(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_file"
+extern "C" fn c_gdk_pixbuf_new_from_file_constructor_Pixbuf(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_file"
 
 ///|
 /// Creates a new pixbuf by loading an image from a file.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_file.html>
-pub fn Pixbuf::new_from_file(filename : String) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_file(
+  filename : String,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = filename
   let raw = c_gdk_pixbuf_new_from_file_constructor_Pixbuf(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -1472,15 +1936,27 @@ pub fn Pixbuf::new_from_file(filename : String) -> Pixbuf raise @LinuxRuntime.GE
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_file_at_scale_constructor_Pixbuf(p_0 : String, p_1 : Int, p_2 : Int, p_3 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_file_at_scale"
+extern "C" fn c_gdk_pixbuf_new_from_file_at_scale_constructor_Pixbuf(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_file_at_scale"
 
 ///|
 /// Creates a new pixbuf by loading an image from a file.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_file_at_scale.html>
-pub fn Pixbuf::new_from_file_at_scale(filename : String, width : Int, height : Int, preserve_aspect_ratio : Bool) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_file_at_scale(
+  filename : String,
+  width : Int32,
+  height : Int32,
+  preserve_aspect_ratio : Bool,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = filename
-  let raw = c_gdk_pixbuf_new_from_file_at_scale_constructor_Pixbuf(arg_0, width, height, preserve_aspect_ratio)
+  let raw = c_gdk_pixbuf_new_from_file_at_scale_constructor_Pixbuf(
+    arg_0, width, height, preserve_aspect_ratio,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -1491,15 +1967,25 @@ pub fn Pixbuf::new_from_file_at_scale(filename : String, width : Int, height : I
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_file_at_size_constructor_Pixbuf(p_0 : String, p_1 : Int, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_file_at_size"
+extern "C" fn c_gdk_pixbuf_new_from_file_at_size_constructor_Pixbuf(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_file_at_size"
 
 ///|
 /// Creates a new pixbuf by loading an image from a file.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_file_at_size.html>
-pub fn Pixbuf::new_from_file_at_size(filename : String, width : Int, height : Int) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_file_at_size(
+  filename : String,
+  width : Int32,
+  height : Int32,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = filename
-  let raw = c_gdk_pixbuf_new_from_file_at_size_constructor_Pixbuf(arg_0, width, height)
+  let raw = c_gdk_pixbuf_new_from_file_at_size_constructor_Pixbuf(
+    arg_0, width, height,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -1510,14 +1996,20 @@ pub fn Pixbuf::new_from_file_at_size(filename : String, width : Int, height : In
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_inline_constructor_Pixbuf(p_0 : Bytes, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_inline"
+extern "C" fn c_gdk_pixbuf_new_from_inline_constructor_Pixbuf(
+  p_0 : Bytes,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_inline"
 
 ///|
 /// Creates a `GdkPixbuf` from a flat representation that is suitable for
 /// storing as inline data in a program.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_inline.html>
-pub fn Pixbuf::new_from_inline(data : Bytes, copy_pixels : Bool) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_inline(
+  data : Bytes,
+  copy_pixels : Bool,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = data
   let raw = c_gdk_pixbuf_new_from_inline_constructor_Pixbuf(arg_0, copy_pixels)
   @LinuxRuntime.keep_alive_bytes(arg_0)
@@ -1530,13 +2022,17 @@ pub fn Pixbuf::new_from_inline(data : Bytes, copy_pixels : Bool) -> Pixbuf raise
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_resource_constructor_Pixbuf(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_resource"
+extern "C" fn c_gdk_pixbuf_new_from_resource_constructor_Pixbuf(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_resource"
 
 ///|
 /// Creates a new pixbuf by loading an image from an resource.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_resource.html>
-pub fn Pixbuf::new_from_resource(resource_path : String) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_resource(
+  resource_path : String,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = resource_path
   let raw = c_gdk_pixbuf_new_from_resource_constructor_Pixbuf(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -1549,15 +2045,27 @@ pub fn Pixbuf::new_from_resource(resource_path : String) -> Pixbuf raise @LinuxR
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_resource_at_scale_constructor_Pixbuf(p_0 : String, p_1 : Int, p_2 : Int, p_3 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_resource_at_scale"
+extern "C" fn c_gdk_pixbuf_new_from_resource_at_scale_constructor_Pixbuf(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_resource_at_scale"
 
 ///|
 /// Creates a new pixbuf by loading an image from an resource.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_resource_at_scale.html>
-pub fn Pixbuf::new_from_resource_at_scale(resource_path : String, width : Int, height : Int, preserve_aspect_ratio : Bool) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_resource_at_scale(
+  resource_path : String,
+  width : Int32,
+  height : Int32,
+  preserve_aspect_ratio : Bool,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = resource_path
-  let raw = c_gdk_pixbuf_new_from_resource_at_scale_constructor_Pixbuf(arg_0, width, height, preserve_aspect_ratio)
+  let raw = c_gdk_pixbuf_new_from_resource_at_scale_constructor_Pixbuf(
+    arg_0, width, height, preserve_aspect_ratio,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -1568,15 +2076,23 @@ pub fn Pixbuf::new_from_resource_at_scale(resource_path : String, width : Int, h
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gdk_pixbuf_new_from_stream_constructor_Pixbuf(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_stream"
+extern "C" fn c_gdk_pixbuf_new_from_stream_constructor_Pixbuf(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_stream"
 
 ///|
 /// Creates a new pixbuf by loading an image from an input stream.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_stream.html>
-pub fn Pixbuf::new_from_stream(stream : &@Gio.IsInputStream, cancellable? : &@Gio.IsCancellable) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_stream(
+  stream : &@Gio.IsInputStream,
+  cancellable? : &@Gio.IsCancellable,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(stream)
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_gdk_pixbuf_new_from_stream_constructor_Pixbuf(arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -1589,16 +2105,32 @@ pub fn Pixbuf::new_from_stream(stream : &@Gio.IsInputStream, cancellable? : &@Gi
 
 ///|
 #borrow(p_0, p_4)
-extern "C" fn c_gdk_pixbuf_new_from_stream_at_scale_constructor_Pixbuf(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : Int, p_3 : Bool, p_4 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_stream_at_scale"
+extern "C" fn c_gdk_pixbuf_new_from_stream_at_scale_constructor_Pixbuf(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Bool,
+  p_4 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_stream_at_scale"
 
 ///|
 /// Creates a new pixbuf by loading an image from an input stream.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_stream_at_scale.html>
-pub fn Pixbuf::new_from_stream_at_scale(stream : &@Gio.IsInputStream, width : Int, height : Int, preserve_aspect_ratio : Bool, cancellable? : &@Gio.IsCancellable) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_stream_at_scale(
+  stream : &@Gio.IsInputStream,
+  width : Int32,
+  height : Int32,
+  preserve_aspect_ratio : Bool,
+  cancellable? : &@Gio.IsCancellable,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(stream)
-  let arg_4 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_gdk_pixbuf_new_from_stream_at_scale_constructor_Pixbuf(arg_0, width, height, preserve_aspect_ratio, arg_4)
+  let arg_4 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_gdk_pixbuf_new_from_stream_at_scale_constructor_Pixbuf(
+    arg_0, width, height, preserve_aspect_ratio, arg_4,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_4)
   @LinuxRuntime.check_gerror()
@@ -1610,14 +2142,18 @@ pub fn Pixbuf::new_from_stream_at_scale(stream : &@Gio.IsInputStream, width : In
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_stream_finish_constructor_Pixbuf(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_stream_finish"
+extern "C" fn c_gdk_pixbuf_new_from_stream_finish_constructor_Pixbuf(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_stream_finish"
 
 ///|
 /// Finishes an asynchronous pixbuf creation operation started with
 /// gdk_pixbuf_new_from_stream_async().
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.Pixbuf.new_from_stream_finish.html>
-pub fn Pixbuf::new_from_stream_finish(async_result : &@Gio.IsAsyncResult) -> Pixbuf raise @LinuxRuntime.GError {
+pub fn Pixbuf::new_from_stream_finish(
+  async_result : &@Gio.IsAsyncResult,
+) -> Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(async_result)
   let raw = c_gdk_pixbuf_new_from_stream_finish_constructor_Pixbuf(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -1630,7 +2166,9 @@ pub fn Pixbuf::new_from_stream_finish(async_result : &@Gio.IsAsyncResult) -> Pix
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_new_from_xpm_data_constructor_Pixbuf(p_0 : FixedArray[String]) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_xpm_data"
+extern "C" fn c_gdk_pixbuf_new_from_xpm_data_constructor_Pixbuf(
+  p_0 : FixedArray[String],
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_new_from_xpm_data"
 
 ///|
 /// Creates a new pixbuf by parsing XPM data in memory.
@@ -1644,32 +2182,59 @@ pub fn Pixbuf::new_from_xpm_data(data : ArrayView[String]) -> Pixbuf? {
 }
 
 ///|
-extern "C" fn c_gdk_pixbuf_calculate_rowstride_function_Pixbuf(p_0 : Int, p_1 : Bool, p_2 : Int, p_3 : Int, p_4 : Int) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_calculate_rowstride"
+extern "C" fn c_gdk_pixbuf_calculate_rowstride_function_Pixbuf(
+  p_0 : Int32,
+  p_1 : Bool,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_calculate_rowstride"
 
 ///|
 /// Calculates the rowstride that an image created with those values would
 /// have.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/type_func.Pixbuf.calculate_rowstride.html>
-pub fn Pixbuf::calculate_rowstride(colorspace : Colorspace, has_alpha : Bool, bits_per_sample : Int, width : Int, height : Int) -> Int {
-  let raw = c_gdk_pixbuf_calculate_rowstride_function_Pixbuf(colorspace.to_raw(), has_alpha, bits_per_sample, width, height)
+pub fn Pixbuf::calculate_rowstride(
+  colorspace : Colorspace,
+  has_alpha : Bool,
+  bits_per_sample : Int32,
+  width : Int32,
+  height : Int32,
+) -> Int32 {
+  let raw = c_gdk_pixbuf_calculate_rowstride_function_Pixbuf(
+    colorspace.to_raw(),
+    has_alpha,
+    bits_per_sample,
+    width,
+    height,
+  )
   raw
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gdk_pixbuf_get_file_info_function_Pixbuf(p_0 : String, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_get_file_info"
+extern "C" fn c_gdk_pixbuf_get_file_info_function_Pixbuf(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_get_file_info"
 
 ///|
 /// Parses an image file far enough to determine its format and size.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/type_func.Pixbuf.get_file_info.html>
-pub fn Pixbuf::get_file_info(filename : String) -> (PixbufFormat?, Int, Int) {
+pub fn Pixbuf::get_file_info(
+  filename : String,
+) -> (PixbufFormat?, Int32, Int32) {
   let arg_0 = filename
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let raw = c_gdk_pixbuf_get_file_info_function_Pixbuf(arg_0, out_buf)
   @LinuxRuntime.keep_alive_string(arg_0)
-  (@LinuxRuntime.adopt_boxed(raw).map(PixbufFormat::from_boxed), out_buf[0].to_int(), out_buf[1].to_int())
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(PixbufFormat::from_boxed),
+    out_buf[0].to_int(),
+    out_buf[1].to_int(),
+  )
 }
 
 ///|
@@ -1691,14 +2256,18 @@ pub fn Pixbuf::init_modules(path : String) -> Bool raise @LinuxRuntime.GError {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_save_to_stream_finish_function_Pixbuf(p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_save_to_stream_finish"
+extern "C" fn c_gdk_pixbuf_save_to_stream_finish_function_Pixbuf(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_save_to_stream_finish"
 
 ///|
 /// Finishes an asynchronous pixbuf save operation started with
 /// gdk_pixbuf_save_to_stream_async().
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/type_func.Pixbuf.save_to_stream_finish.html>
-pub fn Pixbuf::save_to_stream_finish(async_result : &@Gio.IsAsyncResult) -> Bool raise @LinuxRuntime.GError {
+pub fn Pixbuf::save_to_stream_finish(
+  async_result : &@Gio.IsAsyncResult,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(async_result)
   let raw = c_gdk_pixbuf_save_to_stream_finish_function_Pixbuf(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -1707,12 +2276,19 @@ pub fn Pixbuf::save_to_stream_finish(async_result : &@Gio.IsAsyncResult) -> Bool
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Pixbuf with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Pixbuf with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Pixbuf with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Pixbuf with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -1722,12 +2298,12 @@ pub fn Pixbuf::tap(self : Pixbuf, f : (Pixbuf) -> Unit raise?) -> Pixbuf raise? 
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Pixbuf with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Pixbuf with fn from_gobject(h) {
   Pixbuf(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Pixbuf with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Pixbuf with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Pixbuf_get_type())
 }
 
@@ -1741,7 +2317,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Pixbuf::cast(obj : S) -> Pixbuf? {
 }
 
 ///|
-pub impl Eq for Pixbuf with equal(self, other) {
+pub impl Eq for Pixbuf with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1749,7 +2325,7 @@ pub impl Eq for Pixbuf with equal(self, other) {
 pub extend Pixbuf with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Pixbuf with hash_combine(self, hasher) {
+pub impl Hash for Pixbuf with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1757,7 +2333,7 @@ pub impl Hash for Pixbuf with hash_combine(self, hasher) {
 pub extend Pixbuf with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Pixbuf with output(self, logger) {
+pub impl Show for Pixbuf with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1765,7 +2341,7 @@ pub impl Show for Pixbuf with output(self, logger) {
 pub extend Pixbuf with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Pixbuf with to_repr(self) {
+pub impl @debug.Debug for Pixbuf with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1773,15 +2349,48 @@ pub impl @debug.Debug for Pixbuf with to_repr(self) {
 pub extend Pixbuf with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPixbuf for Pixbuf with as_gdkpixbuf_pixbuf(self) {
+pub impl IsPixbuf for Pixbuf with fn as_gdkpixbuf_pixbuf(self) {
   self
 }
 
 ///|
-pub extend Pixbuf with IsPixbuf::{as_gdkpixbuf_pixbuf, add_alpha, apply_embedded_orientation, composite, composite_color, composite_color_simple, copy, copy_area, copy_options, fill, flip, bits_per_sample, byte_length, colorspace, has_alpha, height, n_channels, get_option, options, rowstride, width, new_subpixbuf, read_pixel_bytes, read_pixels, remove_option, rotate_simple, saturate_and_pixelate, save_to_streamv, savev, scale, scale_simple, set_option}
+pub extend Pixbuf with IsPixbuf::{
+  as_gdkpixbuf_pixbuf,
+  add_alpha,
+  apply_embedded_orientation,
+  composite,
+  composite_color,
+  composite_color_simple,
+  copy,
+  copy_area,
+  copy_options,
+  fill,
+  flip,
+  bits_per_sample,
+  byte_length,
+  colorspace,
+  has_alpha,
+  height,
+  n_channels,
+  get_option,
+  options,
+  rowstride,
+  width,
+  new_subpixbuf,
+  read_pixel_bytes,
+  read_pixels,
+  remove_option,
+  rotate_simple,
+  saturate_and_pixelate,
+  save_to_streamv,
+  savev,
+  scale,
+  scale_simple,
+  set_option,
+}
 
 ///|
-pub impl @GObject.IsObject for Pixbuf with as_gobject_object(self) {
+pub impl @GObject.IsObject for Pixbuf with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1790,23 +2399,58 @@ pub impl @GObject.IsObject for Pixbuf with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Pixbuf::connect_notify(self : Pixbuf, f : (Pixbuf, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Pixbuf::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Pixbuf::connect_notify(
+  self : Pixbuf,
+  f : (Pixbuf, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Pixbuf::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Pixbuf with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Pixbuf with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsIcon for Pixbuf with as_gio_icon(self) {
+pub impl @Gio.IsIcon for Pixbuf with fn as_gio_icon(self) {
   @Gio.Icon::from_gobject(self.0)
 }
 
 ///|
-pub extend Pixbuf with @Gio.IsIcon::{as_gio_icon, equals, hash_code, serialize, to_str}
+pub extend Pixbuf with @Gio.IsIcon::{
+  as_gio_icon,
+  equals,
+  hash_code,
+  serialize,
+  to_str,
+}
 
 ///|
-pub impl @Gio.IsLoadableIcon for Pixbuf with as_gio_loadable_icon(self) {
+pub impl @Gio.IsLoadableIcon for Pixbuf with fn as_gio_loadable_icon(self) {
   @Gio.LoadableIcon::from_gobject(self.0)
 }
 
@@ -1825,35 +2469,37 @@ extern "C" fn c_PixbufAnimation_get_type() -> UInt64 = "mbt_gdkpixbuf_gdk_pixbuf
 ///|
 /// Methods of `PixbufAnimation`, available on it and every subtype; `as_gdkpixbuf_pixbuf_animation` upcasts.
 pub(open) trait IsPixbufAnimation: @GObject.IsObject {
-  as_gdkpixbuf_pixbuf_animation(Self) -> PixbufAnimation
+  fn as_gdkpixbuf_pixbuf_animation(Self) -> PixbufAnimation
   /// Queries the height of the bounding box of a pixbuf animation.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimation.get_height.html>
-  height(Self) -> Int = _
+  fn height(Self) -> Int32 = _
   /// Get an iterator for displaying an animation.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimation.get_iter.html>
-  get_iter(Self, @GLib.TimeVal?) -> PixbufAnimationIter = _
+  fn get_iter(Self, @GLib.TimeVal?) -> PixbufAnimationIter = _
   /// Retrieves a static image for the animation.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimation.get_static_image.html>
-  static_image(Self) -> Pixbuf = _
+  fn static_image(Self) -> Pixbuf = _
   /// Queries the width of the bounding box of a pixbuf animation.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimation.get_width.html>
-  width(Self) -> Int = _
+  fn width(Self) -> Int32 = _
   /// Checks whether the animation is a static image.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimation.is_static_image.html>
-  is_static_image(Self) -> Bool = _
+  fn is_static_image(Self) -> Bool = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_animation_get_height_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_animation_get_height"
+extern "C" fn c_gdk_pixbuf_animation_get_height_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_animation_get_height"
 
 ///|
-impl IsPixbufAnimation with height(self) {
+impl IsPixbufAnimation with fn height(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation().0
   let raw = c_gdk_pixbuf_animation_get_height_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1862,12 +2508,17 @@ impl IsPixbufAnimation with height(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_animation_get_iter_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_get_iter"
+extern "C" fn c_gdk_pixbuf_animation_get_iter_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_get_iter"
 
 ///|
-impl IsPixbufAnimation with get_iter(self, start_time : @GLib.TimeVal?) {
+impl IsPixbufAnimation with fn get_iter(self, start_time : @GLib.TimeVal?) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation().0
-  let arg_0 = @LinuxRuntime.boxed_or_none(start_time.map(fn(x) { x.as_boxed() }))
+  let arg_0 = @LinuxRuntime.boxed_or_none(
+    start_time.map(fn(x) { x.as_boxed() }),
+  )
   let raw = c_gdk_pixbuf_animation_get_iter_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -1879,10 +2530,12 @@ impl IsPixbufAnimation with get_iter(self, start_time : @GLib.TimeVal?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_animation_get_static_image_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_get_static_image"
+extern "C" fn c_gdk_pixbuf_animation_get_static_image_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_get_static_image"
 
 ///|
-impl IsPixbufAnimation with static_image(self) {
+impl IsPixbufAnimation with fn static_image(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation().0
   let raw = c_gdk_pixbuf_animation_get_static_image_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1894,10 +2547,12 @@ impl IsPixbufAnimation with static_image(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_animation_get_width_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_animation_get_width"
+extern "C" fn c_gdk_pixbuf_animation_get_width_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_animation_get_width"
 
 ///|
-impl IsPixbufAnimation with width(self) {
+impl IsPixbufAnimation with fn width(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation().0
   let raw = c_gdk_pixbuf_animation_get_width_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1906,10 +2561,12 @@ impl IsPixbufAnimation with width(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_animation_is_static_image_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_animation_is_static_image"
+extern "C" fn c_gdk_pixbuf_animation_is_static_image_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_animation_is_static_image"
 
 ///|
-impl IsPixbufAnimation with is_static_image(self) {
+impl IsPixbufAnimation with fn is_static_image(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation().0
   let raw = c_gdk_pixbuf_animation_is_static_image_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1918,15 +2575,21 @@ impl IsPixbufAnimation with is_static_image(self) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_animation_new_from_file_constructor_PixbufAnimation(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_new_from_file"
+extern "C" fn c_gdk_pixbuf_animation_new_from_file_constructor_PixbufAnimation(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_new_from_file"
 
 ///|
 /// Creates a new animation by loading it from a file.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.PixbufAnimation.new_from_file.html>
-pub fn PixbufAnimation::new_from_file(filename : String) -> PixbufAnimation raise @LinuxRuntime.GError {
+pub fn PixbufAnimation::new_from_file(
+  filename : String,
+) -> PixbufAnimation raise @LinuxRuntime.GError {
   let arg_0 = filename
-  let raw = c_gdk_pixbuf_animation_new_from_file_constructor_PixbufAnimation(arg_0)
+  let raw = c_gdk_pixbuf_animation_new_from_file_constructor_PixbufAnimation(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -1937,15 +2600,21 @@ pub fn PixbufAnimation::new_from_file(filename : String) -> PixbufAnimation rais
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_animation_new_from_resource_constructor_PixbufAnimation(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_new_from_resource"
+extern "C" fn c_gdk_pixbuf_animation_new_from_resource_constructor_PixbufAnimation(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_new_from_resource"
 
 ///|
 /// Creates a new pixbuf animation by loading an image from an resource.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.PixbufAnimation.new_from_resource.html>
-pub fn PixbufAnimation::new_from_resource(resource_path : String) -> PixbufAnimation raise @LinuxRuntime.GError {
+pub fn PixbufAnimation::new_from_resource(
+  resource_path : String,
+) -> PixbufAnimation raise @LinuxRuntime.GError {
   let arg_0 = resource_path
-  let raw = c_gdk_pixbuf_animation_new_from_resource_constructor_PixbufAnimation(arg_0)
+  let raw = c_gdk_pixbuf_animation_new_from_resource_constructor_PixbufAnimation(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -1956,16 +2625,26 @@ pub fn PixbufAnimation::new_from_resource(resource_path : String) -> PixbufAnima
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gdk_pixbuf_animation_new_from_stream_constructor_PixbufAnimation(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_new_from_stream"
+extern "C" fn c_gdk_pixbuf_animation_new_from_stream_constructor_PixbufAnimation(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_new_from_stream"
 
 ///|
 /// Creates a new animation by loading it from an input stream.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.PixbufAnimation.new_from_stream.html>
-pub fn PixbufAnimation::new_from_stream(stream : &@Gio.IsInputStream, cancellable? : &@Gio.IsCancellable) -> PixbufAnimation raise @LinuxRuntime.GError {
+pub fn PixbufAnimation::new_from_stream(
+  stream : &@Gio.IsInputStream,
+  cancellable? : &@Gio.IsCancellable,
+) -> PixbufAnimation raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(stream)
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_gdk_pixbuf_animation_new_from_stream_constructor_PixbufAnimation(arg_0, arg_1)
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_gdk_pixbuf_animation_new_from_stream_constructor_PixbufAnimation(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
   @LinuxRuntime.check_gerror()
@@ -1977,60 +2656,82 @@ pub fn PixbufAnimation::new_from_stream(stream : &@Gio.IsInputStream, cancellabl
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_animation_new_from_stream_finish_constructor_PixbufAnimation(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_new_from_stream_finish"
+extern "C" fn c_gdk_pixbuf_animation_new_from_stream_finish_constructor_PixbufAnimation(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_new_from_stream_finish"
 
 ///|
 /// Finishes an asynchronous pixbuf animation creation operation started with
 /// [func@GdkPixbuf.PixbufAnimation.new_from_stream_async].
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.PixbufAnimation.new_from_stream_finish.html>
-pub fn PixbufAnimation::new_from_stream_finish(async_result : &@Gio.IsAsyncResult) -> PixbufAnimation raise @LinuxRuntime.GError {
+pub fn PixbufAnimation::new_from_stream_finish(
+  async_result : &@Gio.IsAsyncResult,
+) -> PixbufAnimation raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(async_result)
-  let raw = c_gdk_pixbuf_animation_new_from_stream_finish_constructor_PixbufAnimation(arg_0)
+  let raw = c_gdk_pixbuf_animation_new_from_stream_finish_constructor_PixbufAnimation(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => PixbufAnimation::from_gobject(h)
-    None => abort("unexpected NULL from gdk_pixbuf_animation_new_from_stream_finish")
+    None =>
+      abort("unexpected NULL from gdk_pixbuf_animation_new_from_stream_finish")
   }
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for PixbufAnimation with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for PixbufAnimation with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend PixbufAnimation with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend PixbufAnimation with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn PixbufAnimation::tap(self : PixbufAnimation, f : (PixbufAnimation) -> Unit raise?) -> PixbufAnimation raise? {
+pub fn PixbufAnimation::tap(
+  self : PixbufAnimation,
+  f : (PixbufAnimation) -> Unit raise?,
+) -> PixbufAnimation raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufAnimation with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for PixbufAnimation with fn from_gobject(h) {
   PixbufAnimation(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufAnimation with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for PixbufAnimation with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PixbufAnimation_get_type())
 }
 
 ///|
-pub extend PixbufAnimation with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend PixbufAnimation with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `PixbufAnimation` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] PixbufAnimation::cast(obj : S) -> PixbufAnimation? {
+pub fn[S : @LinuxRuntime.IsGObject] PixbufAnimation::cast(
+  obj : S,
+) -> PixbufAnimation? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for PixbufAnimation with equal(self, other) {
+pub impl Eq for PixbufAnimation with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2038,7 +2739,7 @@ pub impl Eq for PixbufAnimation with equal(self, other) {
 pub extend PixbufAnimation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufAnimation with hash_combine(self, hasher) {
+pub impl Hash for PixbufAnimation with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2046,7 +2747,7 @@ pub impl Hash for PixbufAnimation with hash_combine(self, hasher) {
 pub extend PixbufAnimation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufAnimation with output(self, logger) {
+pub impl Show for PixbufAnimation with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2054,7 +2755,7 @@ pub impl Show for PixbufAnimation with output(self, logger) {
 pub extend PixbufAnimation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufAnimation with to_repr(self) {
+pub impl @debug.Debug for PixbufAnimation with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2062,15 +2763,24 @@ pub impl @debug.Debug for PixbufAnimation with to_repr(self) {
 pub extend PixbufAnimation with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPixbufAnimation for PixbufAnimation with as_gdkpixbuf_pixbuf_animation(self) {
+pub impl IsPixbufAnimation for PixbufAnimation with fn as_gdkpixbuf_pixbuf_animation(
+  self,
+) {
   self
 }
 
 ///|
-pub extend PixbufAnimation with IsPixbufAnimation::{as_gdkpixbuf_pixbuf_animation, height, get_iter, static_image, width, is_static_image}
+pub extend PixbufAnimation with IsPixbufAnimation::{
+  as_gdkpixbuf_pixbuf_animation,
+  height,
+  get_iter,
+  static_image,
+  width,
+  is_static_image,
+}
 
 ///|
-pub impl @GObject.IsObject for PixbufAnimation with as_gobject_object(self) {
+pub impl @GObject.IsObject for PixbufAnimation with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2079,12 +2789,44 @@ pub impl @GObject.IsObject for PixbufAnimation with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn PixbufAnimation::connect_notify(self : PixbufAnimation, f : (PixbufAnimation, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(PixbufAnimation::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn PixbufAnimation::connect_notify(
+  self : PixbufAnimation,
+  f : (PixbufAnimation, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        PixbufAnimation::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend PixbufAnimation with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend PixbufAnimation with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// An opaque object representing an iterator which points to a
@@ -2099,34 +2841,39 @@ extern "C" fn c_PixbufAnimationIter_get_type() -> UInt64 = "mbt_gdkpixbuf_gdk_pi
 ///|
 /// Methods of `PixbufAnimationIter`, available on it and every subtype; `as_gdkpixbuf_pixbuf_animation_iter` upcasts.
 pub(open) trait IsPixbufAnimationIter: @GObject.IsObject {
-  as_gdkpixbuf_pixbuf_animation_iter(Self) -> PixbufAnimationIter
+  fn as_gdkpixbuf_pixbuf_animation_iter(Self) -> PixbufAnimationIter
   /// Possibly advances an animation to a new frame.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimationIter.advance.html>
-  advance(Self, @GLib.TimeVal?) -> Bool = _
+  fn advance(Self, @GLib.TimeVal?) -> Bool = _
   /// Gets the number of milliseconds the current pixbuf should be displayed,
   /// or -1 if the current pixbuf should be displayed forever.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimationIter.get_delay_time.html>
-  delay_time(Self) -> Int = _
+  fn delay_time(Self) -> Int32 = _
   /// Gets the current pixbuf which should be displayed.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimationIter.get_pixbuf.html>
-  pixbuf(Self) -> Pixbuf = _
+  fn pixbuf(Self) -> Pixbuf = _
   /// Used to determine how to respond to the area_updated signal on
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufAnimationIter.on_currently_loading_frame.html>
-  on_currently_loading_frame(Self) -> Bool = _
+  fn on_currently_loading_frame(Self) -> Bool = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_animation_iter_advance_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_animation_iter_advance"
+extern "C" fn c_gdk_pixbuf_animation_iter_advance_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_animation_iter_advance"
 
 ///|
-impl IsPixbufAnimationIter with advance(self, current_time : @GLib.TimeVal?) {
+impl IsPixbufAnimationIter with fn advance(self, current_time : @GLib.TimeVal?) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation_iter().0
-  let arg_0 = @LinuxRuntime.boxed_or_none(current_time.map(fn(x) { x.as_boxed() }))
+  let arg_0 = @LinuxRuntime.boxed_or_none(
+    current_time.map(fn(x) { x.as_boxed() }),
+  )
   let raw = c_gdk_pixbuf_animation_iter_advance_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -2135,10 +2882,12 @@ impl IsPixbufAnimationIter with advance(self, current_time : @GLib.TimeVal?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_animation_iter_get_delay_time_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkpixbuf_gdk_pixbuf_animation_iter_get_delay_time"
+extern "C" fn c_gdk_pixbuf_animation_iter_get_delay_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkpixbuf_gdk_pixbuf_animation_iter_get_delay_time"
 
 ///|
-impl IsPixbufAnimationIter with delay_time(self) {
+impl IsPixbufAnimationIter with fn delay_time(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation_iter().0
   let raw = c_gdk_pixbuf_animation_iter_get_delay_time_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2147,10 +2896,12 @@ impl IsPixbufAnimationIter with delay_time(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_animation_iter_get_pixbuf_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_iter_get_pixbuf"
+extern "C" fn c_gdk_pixbuf_animation_iter_get_pixbuf_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_animation_iter_get_pixbuf"
 
 ///|
-impl IsPixbufAnimationIter with pixbuf(self) {
+impl IsPixbufAnimationIter with fn pixbuf(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation_iter().0
   let raw = c_gdk_pixbuf_animation_iter_get_pixbuf_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2162,52 +2913,75 @@ impl IsPixbufAnimationIter with pixbuf(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_animation_iter_on_currently_loading_frame_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_animation_iter_on_currently_loading_frame"
+extern "C" fn c_gdk_pixbuf_animation_iter_on_currently_loading_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_animation_iter_on_currently_loading_frame"
 
 ///|
-impl IsPixbufAnimationIter with on_currently_loading_frame(self) {
+impl IsPixbufAnimationIter with fn on_currently_loading_frame(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_animation_iter().0
-  let raw = c_gdk_pixbuf_animation_iter_on_currently_loading_frame_method_(self_h)
+  let raw = c_gdk_pixbuf_animation_iter_on_currently_loading_frame_method_(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   raw
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for PixbufAnimationIter with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for PixbufAnimationIter with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend PixbufAnimationIter with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend PixbufAnimationIter with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn PixbufAnimationIter::tap(self : PixbufAnimationIter, f : (PixbufAnimationIter) -> Unit raise?) -> PixbufAnimationIter raise? {
+pub fn PixbufAnimationIter::tap(
+  self : PixbufAnimationIter,
+  f : (PixbufAnimationIter) -> Unit raise?,
+) -> PixbufAnimationIter raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufAnimationIter with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for PixbufAnimationIter with fn from_gobject(
+  h,
+) {
   PixbufAnimationIter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufAnimationIter with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for PixbufAnimationIter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PixbufAnimationIter_get_type())
 }
 
 ///|
-pub extend PixbufAnimationIter with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend PixbufAnimationIter with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `PixbufAnimationIter` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] PixbufAnimationIter::cast(obj : S) -> PixbufAnimationIter? {
+pub fn[S : @LinuxRuntime.IsGObject] PixbufAnimationIter::cast(
+  obj : S,
+) -> PixbufAnimationIter? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for PixbufAnimationIter with equal(self, other) {
+pub impl Eq for PixbufAnimationIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2215,7 +2989,7 @@ pub impl Eq for PixbufAnimationIter with equal(self, other) {
 pub extend PixbufAnimationIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufAnimationIter with hash_combine(self, hasher) {
+pub impl Hash for PixbufAnimationIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2223,7 +2997,7 @@ pub impl Hash for PixbufAnimationIter with hash_combine(self, hasher) {
 pub extend PixbufAnimationIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufAnimationIter with output(self, logger) {
+pub impl Show for PixbufAnimationIter with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2231,7 +3005,7 @@ pub impl Show for PixbufAnimationIter with output(self, logger) {
 pub extend PixbufAnimationIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufAnimationIter with to_repr(self) {
+pub impl @debug.Debug for PixbufAnimationIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2239,15 +3013,25 @@ pub impl @debug.Debug for PixbufAnimationIter with to_repr(self) {
 pub extend PixbufAnimationIter with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPixbufAnimationIter for PixbufAnimationIter with as_gdkpixbuf_pixbuf_animation_iter(self) {
+pub impl IsPixbufAnimationIter for PixbufAnimationIter with fn as_gdkpixbuf_pixbuf_animation_iter(
+  self,
+) {
   self
 }
 
 ///|
-pub extend PixbufAnimationIter with IsPixbufAnimationIter::{as_gdkpixbuf_pixbuf_animation_iter, advance, delay_time, pixbuf, on_currently_loading_frame}
+pub extend PixbufAnimationIter with IsPixbufAnimationIter::{
+  as_gdkpixbuf_pixbuf_animation_iter,
+  advance,
+  delay_time,
+  pixbuf,
+  on_currently_loading_frame,
+}
 
 ///|
-pub impl @GObject.IsObject for PixbufAnimationIter with as_gobject_object(self) {
+pub impl @GObject.IsObject for PixbufAnimationIter with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2256,12 +3040,46 @@ pub impl @GObject.IsObject for PixbufAnimationIter with as_gobject_object(self) 
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn PixbufAnimationIter::connect_notify(self : PixbufAnimationIter, f : (PixbufAnimationIter, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(PixbufAnimationIter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn PixbufAnimationIter::connect_notify(
+  self : PixbufAnimationIter,
+  f : (PixbufAnimationIter, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        PixbufAnimationIter::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend PixbufAnimationIter with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend PixbufAnimationIter with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Incremental image loader.
@@ -2275,66 +3093,76 @@ extern "C" fn c_PixbufLoader_get_type() -> UInt64 = "mbt_gdkpixbuf_gdk_pixbuf_lo
 ///|
 /// Methods of `PixbufLoader`, available on it and every subtype; `as_gdkpixbuf_pixbuf_loader` upcasts.
 pub(open) trait IsPixbufLoader: @GObject.IsObject {
-  as_gdkpixbuf_pixbuf_loader(Self) -> PixbufLoader
+  fn as_gdkpixbuf_pixbuf_loader(Self) -> PixbufLoader
   /// Informs a pixbuf loader that no further writes with
   /// gdk_pixbuf_loader_write() will occur, so that it can free its
   /// internal loading structures.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufLoader.close.html>
-  close(Self) -> Bool raise @LinuxRuntime.GError = _
+  fn close(Self) -> Bool raise @LinuxRuntime.GError = _
   /// Queries the #GdkPixbufAnimation that a pixbuf loader is currently creating.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufLoader.get_animation.html>
-  animation(Self) -> PixbufAnimation? = _
+  fn animation(Self) -> PixbufAnimation? = _
   /// Obtains the available information about the format of the
   /// currently loading image file.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufLoader.get_format.html>
-  format(Self) -> PixbufFormat? = _
+  fn format(Self) -> PixbufFormat? = _
   /// Queries the #GdkPixbuf that a pixbuf loader is currently creating.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufLoader.get_pixbuf.html>
-  pixbuf(Self) -> Pixbuf? = _
+  fn pixbuf(Self) -> Pixbuf? = _
   /// Causes the image to be scaled while it is loaded.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufLoader.set_size.html>
-  set_size(Self, Int, Int) -> Unit = _
+  fn set_size(Self, Int32, Int32) -> Unit = _
   /// Parses the next `count` bytes in the given image buffer.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufLoader.write.html>
-  write(Self, Bytes) -> Bool raise @LinuxRuntime.GError = _
+  fn write(Self, Bytes) -> Bool raise @LinuxRuntime.GError = _
   /// Parses the next contents of the given image buffer.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufLoader.write_bytes.html>
-  write_bytes(Self, Bytes) -> Bool raise @LinuxRuntime.GError = _
+  fn write_bytes(Self, Bytes) -> Bool raise @LinuxRuntime.GError = _
   /// This signal is emitted when the pixbuf loader has allocated the
   /// pixbuf in the desired size.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/signal.PixbufLoader.area-prepared.html>
-  connect_area_prepared(Self, (PixbufLoader) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_area_prepared(Self, (PixbufLoader) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// This signal is emitted when a significant area of the image being
   /// loaded has been updated.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/signal.PixbufLoader.area-updated.html>
-  connect_area_updated(Self, (PixbufLoader, Int, Int, Int, Int) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_area_updated(
+    Self,
+    (PixbufLoader, Int32, Int32, Int32, Int32) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// This signal is emitted when gdk_pixbuf_loader_close() is called.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/signal.PixbufLoader.closed.html>
-  connect_closed(Self, (PixbufLoader) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_closed(Self, (PixbufLoader) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// This signal is emitted when the pixbuf loader has been fed the
   /// initial amount of data that is required to figure out the size
   /// of the image that it will create.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/signal.PixbufLoader.size-prepared.html>
-  connect_size_prepared(Self, (PixbufLoader, Int, Int) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_size_prepared(
+    Self,
+    (PixbufLoader, Int32, Int32) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_loader_close_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_loader_close"
+extern "C" fn c_gdk_pixbuf_loader_close_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_loader_close"
 
 ///|
-impl IsPixbufLoader with close(self) {
+impl IsPixbufLoader with fn close(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_loader().0
   let raw = c_gdk_pixbuf_loader_close_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2344,10 +3172,12 @@ impl IsPixbufLoader with close(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_loader_get_animation_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_get_animation"
+extern "C" fn c_gdk_pixbuf_loader_get_animation_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_get_animation"
 
 ///|
-impl IsPixbufLoader with animation(self) {
+impl IsPixbufLoader with fn animation(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_loader().0
   let raw = c_gdk_pixbuf_loader_get_animation_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2356,10 +3186,12 @@ impl IsPixbufLoader with animation(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_loader_get_format_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_get_format"
+extern "C" fn c_gdk_pixbuf_loader_get_format_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_get_format"
 
 ///|
-impl IsPixbufLoader with format(self) {
+impl IsPixbufLoader with fn format(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_loader().0
   let raw = c_gdk_pixbuf_loader_get_format_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2368,10 +3200,12 @@ impl IsPixbufLoader with format(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_loader_get_pixbuf_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_get_pixbuf"
+extern "C" fn c_gdk_pixbuf_loader_get_pixbuf_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_get_pixbuf"
 
 ///|
-impl IsPixbufLoader with pixbuf(self) {
+impl IsPixbufLoader with fn pixbuf(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_loader().0
   let raw = c_gdk_pixbuf_loader_get_pixbuf_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2380,10 +3214,14 @@ impl IsPixbufLoader with pixbuf(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_loader_set_size_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_loader_set_size"
+extern "C" fn c_gdk_pixbuf_loader_set_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_loader_set_size"
 
 ///|
-impl IsPixbufLoader with set_size(self, width : Int, height : Int) {
+impl IsPixbufLoader with fn set_size(self, width : Int32, height : Int32) {
   let self_h = self.as_gdkpixbuf_pixbuf_loader().0
   c_gdk_pixbuf_loader_set_size_method_(self_h, width, height)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2391,10 +3229,13 @@ impl IsPixbufLoader with set_size(self, width : Int, height : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_loader_write_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bytes) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_loader_write"
+extern "C" fn c_gdk_pixbuf_loader_write_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bytes,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_loader_write"
 
 ///|
-impl IsPixbufLoader with write(self, buf : Bytes) {
+impl IsPixbufLoader with fn write(self, buf : Bytes) {
   let self_h = self.as_gdkpixbuf_pixbuf_loader().0
   let arg_0 = buf
   let raw = c_gdk_pixbuf_loader_write_method_(self_h, arg_0)
@@ -2406,10 +3247,13 @@ impl IsPixbufLoader with write(self, buf : Bytes) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_loader_write_bytes_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_loader_write_bytes"
+extern "C" fn c_gdk_pixbuf_loader_write_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_loader_write_bytes"
 
 ///|
-impl IsPixbufLoader with write_bytes(self, buffer : Bytes) {
+impl IsPixbufLoader with fn write_bytes(self, buffer : Bytes) {
   let self_h = self.as_gdkpixbuf_pixbuf_loader().0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(buffer)
   let raw = c_gdk_pixbuf_loader_write_bytes_method_(self_h, arg_0)
@@ -2424,20 +3268,28 @@ impl IsPixbufLoader with write_bytes(self, buffer : Bytes) {
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsPixbufLoader with connect_area_prepared(self, f, after?) {
+impl IsPixbufLoader with fn connect_area_prepared(self, f, after?) {
   let sig = "area-prepared"
   let h = self.as_gdkpixbuf_pixbuf_loader().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(PixbufLoader::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(PixbufLoader::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -2447,33 +3299,58 @@ impl IsPixbufLoader with connect_area_prepared(self, f, after?) {
 extern "C" fn c_connect_sig_void_i32_i32_i32_i32(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, Int, Int, Int, Int) -> Unit, @LinuxRuntime.NullableHandle, Int, Int, Int, Int) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, Int, Int, Int, Int) -> Unit,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, Int32, Int32, Int32, Int32) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      Int32,
+      Int32,
+      Int32,
+      Int32,
+    ) -> Unit,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, Int32, Int32, Int32, Int32) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_gdkpixbuf_connect_void_i32_i32_i32_i32"
 
 ///|
-impl IsPixbufLoader with connect_area_updated(self, f, after?) {
+impl IsPixbufLoader with fn connect_area_updated(self, f, after?) {
   let sig = "area-updated"
   let h = self.as_gdkpixbuf_pixbuf_loader().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_i32_i32_i32_i32(h, sig, fn(g, x_self, x_0, x_1, x_2, x_3) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0, x_1, x_2, x_3) }, fn(w_self, w_0, w_1, w_2, w_3) { f(PixbufLoader::from_gobject(w_self), w_0, w_1, w_2, w_3) }, aft)
+  let raw_id = c_connect_sig_void_i32_i32_i32_i32(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1, x_2, x_3) {
+      g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0, x_1, x_2, x_3)
+    },
+    fn(w_self, w_0, w_1, w_2, w_3) {
+      f(PixbufLoader::from_gobject(w_self), w_0, w_1, w_2, w_3)
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsPixbufLoader with connect_closed(self, f, after?) {
+impl IsPixbufLoader with fn connect_closed(self, f, after?) {
   let sig = "closed"
   let h = self.as_gdkpixbuf_pixbuf_loader().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(PixbufLoader::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(PixbufLoader::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -2483,20 +3360,35 @@ impl IsPixbufLoader with connect_closed(self, f, after?) {
 extern "C" fn c_connect_sig_void_i32_i32(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, Int, Int) -> Unit, @LinuxRuntime.NullableHandle, Int, Int) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, Int, Int) -> Unit,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, Int32, Int32) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      Int32,
+      Int32,
+    ) -> Unit,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, Int32, Int32) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void_i32_i32"
 
 ///|
-impl IsPixbufLoader with connect_size_prepared(self, f, after?) {
+impl IsPixbufLoader with fn connect_size_prepared(self, f, after?) {
   let sig = "size-prepared"
   let h = self.as_gdkpixbuf_pixbuf_loader().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_i32_i32(h, sig, fn(g, x_self, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0, x_1) }, fn(w_self, w_0, w_1) { f(PixbufLoader::from_gobject(w_self), w_0, w_1) }, aft)
+  let raw_id = c_connect_sig_void_i32_i32(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0, x_1)
+    },
+    fn(w_self, w_0, w_1) { f(PixbufLoader::from_gobject(w_self), w_0, w_1) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -2518,7 +3410,9 @@ pub fn PixbufLoader::new() -> PixbufLoader {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_loader_new_with_mime_type_constructor_PixbufLoader(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_new_with_mime_type"
+extern "C" fn c_gdk_pixbuf_loader_new_with_mime_type_constructor_PixbufLoader(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_new_with_mime_type"
 
 ///|
 /// Creates a new pixbuf loader object that always attempts to parse
@@ -2526,9 +3420,13 @@ extern "C" fn c_gdk_pixbuf_loader_new_with_mime_type_constructor_PixbufLoader(p_
 /// identifying the type automatically.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.PixbufLoader.new_with_mime_type.html>
-pub fn PixbufLoader::new_with_mime_type(mime_type : String) -> PixbufLoader raise @LinuxRuntime.GError {
+pub fn PixbufLoader::new_with_mime_type(
+  mime_type : String,
+) -> PixbufLoader raise @LinuxRuntime.GError {
   let arg_0 = mime_type
-  let raw = c_gdk_pixbuf_loader_new_with_mime_type_constructor_PixbufLoader(arg_0)
+  let raw = c_gdk_pixbuf_loader_new_with_mime_type_constructor_PixbufLoader(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -2539,7 +3437,9 @@ pub fn PixbufLoader::new_with_mime_type(mime_type : String) -> PixbufLoader rais
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_loader_new_with_type_constructor_PixbufLoader(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_new_with_type"
+extern "C" fn c_gdk_pixbuf_loader_new_with_type_constructor_PixbufLoader(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_loader_new_with_type"
 
 ///|
 /// Creates a new pixbuf loader object that always attempts to parse
@@ -2547,7 +3447,9 @@ extern "C" fn c_gdk_pixbuf_loader_new_with_type_constructor_PixbufLoader(p_0 : S
 /// identifying the type automatically.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.PixbufLoader.new_with_type.html>
-pub fn PixbufLoader::new_with_type(image_type : String) -> PixbufLoader raise @LinuxRuntime.GError {
+pub fn PixbufLoader::new_with_type(
+  image_type : String,
+) -> PixbufLoader raise @LinuxRuntime.GError {
   let arg_0 = image_type
   let raw = c_gdk_pixbuf_loader_new_with_type_constructor_PixbufLoader(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -2559,41 +3461,56 @@ pub fn PixbufLoader::new_with_type(image_type : String) -> PixbufLoader raise @L
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for PixbufLoader with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for PixbufLoader with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend PixbufLoader with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend PixbufLoader with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn PixbufLoader::tap(self : PixbufLoader, f : (PixbufLoader) -> Unit raise?) -> PixbufLoader raise? {
+pub fn PixbufLoader::tap(
+  self : PixbufLoader,
+  f : (PixbufLoader) -> Unit raise?,
+) -> PixbufLoader raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufLoader with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for PixbufLoader with fn from_gobject(h) {
   PixbufLoader(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufLoader with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for PixbufLoader with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PixbufLoader_get_type())
 }
 
 ///|
-pub extend PixbufLoader with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend PixbufLoader with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `PixbufLoader` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] PixbufLoader::cast(obj : S) -> PixbufLoader? {
+pub fn[S : @LinuxRuntime.IsGObject] PixbufLoader::cast(
+  obj : S,
+) -> PixbufLoader? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for PixbufLoader with equal(self, other) {
+pub impl Eq for PixbufLoader with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2601,7 +3518,7 @@ pub impl Eq for PixbufLoader with equal(self, other) {
 pub extend PixbufLoader with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufLoader with hash_combine(self, hasher) {
+pub impl Hash for PixbufLoader with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2609,7 +3526,7 @@ pub impl Hash for PixbufLoader with hash_combine(self, hasher) {
 pub extend PixbufLoader with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufLoader with output(self, logger) {
+pub impl Show for PixbufLoader with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2617,7 +3534,7 @@ pub impl Show for PixbufLoader with output(self, logger) {
 pub extend PixbufLoader with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufLoader with to_repr(self) {
+pub impl @debug.Debug for PixbufLoader with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2625,15 +3542,30 @@ pub impl @debug.Debug for PixbufLoader with to_repr(self) {
 pub extend PixbufLoader with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPixbufLoader for PixbufLoader with as_gdkpixbuf_pixbuf_loader(self) {
+pub impl IsPixbufLoader for PixbufLoader with fn as_gdkpixbuf_pixbuf_loader(
+  self,
+) {
   self
 }
 
 ///|
-pub extend PixbufLoader with IsPixbufLoader::{as_gdkpixbuf_pixbuf_loader, close, animation, format, pixbuf, set_size, write, write_bytes, connect_area_prepared, connect_area_updated, connect_closed, connect_size_prepared}
+pub extend PixbufLoader with IsPixbufLoader::{
+  as_gdkpixbuf_pixbuf_loader,
+  close,
+  animation,
+  format,
+  pixbuf,
+  set_size,
+  write,
+  write_bytes,
+  connect_area_prepared,
+  connect_area_updated,
+  connect_closed,
+  connect_size_prepared,
+}
 
 ///|
-pub impl @GObject.IsObject for PixbufLoader with as_gobject_object(self) {
+pub impl @GObject.IsObject for PixbufLoader with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2642,12 +3574,41 @@ pub impl @GObject.IsObject for PixbufLoader with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn PixbufLoader::connect_notify(self : PixbufLoader, f : (PixbufLoader, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(PixbufLoader::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn PixbufLoader::connect_notify(
+  self : PixbufLoader,
+  f : (PixbufLoader, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(PixbufLoader::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend PixbufLoader with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend PixbufLoader with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/class.PixbufNonAnim.html>
@@ -2659,12 +3620,14 @@ extern "C" fn c_PixbufNonAnim_get_type() -> UInt64 = "mbt_gdkpixbuf_gdk_pixbuf_n
 ///|
 /// Methods of `PixbufNonAnim`, available on it and every subtype; `as_gdkpixbuf_pixbuf_non_anim` upcasts.
 pub(open) trait IsPixbufNonAnim: IsPixbufAnimation {
-  as_gdkpixbuf_pixbuf_non_anim(Self) -> PixbufNonAnim
+  fn as_gdkpixbuf_pixbuf_non_anim(Self) -> PixbufNonAnim
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_pixbuf_non_anim_new_constructor_PixbufNonAnim(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_non_anim_new"
+extern "C" fn c_gdk_pixbuf_non_anim_new_constructor_PixbufNonAnim(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_non_anim_new"
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.PixbufNonAnim.new.html>
@@ -2679,41 +3642,56 @@ pub fn PixbufNonAnim::new(pixbuf : &IsPixbuf) -> PixbufNonAnim {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for PixbufNonAnim with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for PixbufNonAnim with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend PixbufNonAnim with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend PixbufNonAnim with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn PixbufNonAnim::tap(self : PixbufNonAnim, f : (PixbufNonAnim) -> Unit raise?) -> PixbufNonAnim raise? {
+pub fn PixbufNonAnim::tap(
+  self : PixbufNonAnim,
+  f : (PixbufNonAnim) -> Unit raise?,
+) -> PixbufNonAnim raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufNonAnim with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for PixbufNonAnim with fn from_gobject(h) {
   PixbufNonAnim(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufNonAnim with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for PixbufNonAnim with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PixbufNonAnim_get_type())
 }
 
 ///|
-pub extend PixbufNonAnim with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend PixbufNonAnim with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `PixbufNonAnim` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] PixbufNonAnim::cast(obj : S) -> PixbufNonAnim? {
+pub fn[S : @LinuxRuntime.IsGObject] PixbufNonAnim::cast(
+  obj : S,
+) -> PixbufNonAnim? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for PixbufNonAnim with equal(self, other) {
+pub impl Eq for PixbufNonAnim with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2721,7 +3699,7 @@ pub impl Eq for PixbufNonAnim with equal(self, other) {
 pub extend PixbufNonAnim with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufNonAnim with hash_combine(self, hasher) {
+pub impl Hash for PixbufNonAnim with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2729,7 +3707,7 @@ pub impl Hash for PixbufNonAnim with hash_combine(self, hasher) {
 pub extend PixbufNonAnim with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufNonAnim with output(self, logger) {
+pub impl Show for PixbufNonAnim with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2737,7 +3715,7 @@ pub impl Show for PixbufNonAnim with output(self, logger) {
 pub extend PixbufNonAnim with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufNonAnim with to_repr(self) {
+pub impl @debug.Debug for PixbufNonAnim with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2745,7 +3723,9 @@ pub impl @debug.Debug for PixbufNonAnim with to_repr(self) {
 pub extend PixbufNonAnim with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPixbufNonAnim for PixbufNonAnim with as_gdkpixbuf_pixbuf_non_anim(self) {
+pub impl IsPixbufNonAnim for PixbufNonAnim with fn as_gdkpixbuf_pixbuf_non_anim(
+  self,
+) {
   self
 }
 
@@ -2753,15 +3733,24 @@ pub impl IsPixbufNonAnim for PixbufNonAnim with as_gdkpixbuf_pixbuf_non_anim(sel
 pub extend PixbufNonAnim with IsPixbufNonAnim::{as_gdkpixbuf_pixbuf_non_anim}
 
 ///|
-pub impl IsPixbufAnimation for PixbufNonAnim with as_gdkpixbuf_pixbuf_animation(self) {
+pub impl IsPixbufAnimation for PixbufNonAnim with fn as_gdkpixbuf_pixbuf_animation(
+  self,
+) {
   PixbufAnimation::from_gobject(self.0)
 }
 
 ///|
-pub extend PixbufNonAnim with IsPixbufAnimation::{as_gdkpixbuf_pixbuf_animation, height, get_iter, static_image, width, is_static_image}
+pub extend PixbufNonAnim with IsPixbufAnimation::{
+  as_gdkpixbuf_pixbuf_animation,
+  height,
+  get_iter,
+  static_image,
+  width,
+  is_static_image,
+}
 
 ///|
-pub impl @GObject.IsObject for PixbufNonAnim with as_gobject_object(self) {
+pub impl @GObject.IsObject for PixbufNonAnim with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2770,12 +3759,44 @@ pub impl @GObject.IsObject for PixbufNonAnim with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn PixbufNonAnim::connect_notify(self : PixbufNonAnim, f : (PixbufNonAnim, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(PixbufNonAnim::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn PixbufNonAnim::connect_notify(
+  self : PixbufNonAnim,
+  f : (PixbufNonAnim, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        PixbufNonAnim::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend PixbufNonAnim with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend PixbufNonAnim with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// An opaque struct representing a simple animation.
@@ -2789,29 +3810,32 @@ extern "C" fn c_PixbufSimpleAnim_get_type() -> UInt64 = "mbt_gdkpixbuf_gdk_pixbu
 ///|
 /// Methods of `PixbufSimpleAnim`, available on it and every subtype; `as_gdkpixbuf_pixbuf_simple_anim` upcasts.
 pub(open) trait IsPixbufSimpleAnim: IsPixbufAnimation {
-  as_gdkpixbuf_pixbuf_simple_anim(Self) -> PixbufSimpleAnim
+  fn as_gdkpixbuf_pixbuf_simple_anim(Self) -> PixbufSimpleAnim
   /// Adds a new frame to @animation. The @pixbuf must
   /// have the dimensions specified when the animation
   /// was constructed.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufSimpleAnim.add_frame.html>
-  add_frame(Self, &IsPixbuf) -> Unit = _
+  fn add_frame(Self, &IsPixbuf) -> Unit = _
   /// Gets whether @animation should loop indefinitely when it reaches the end.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufSimpleAnim.get_loop.html>
-  get_loop(Self) -> Bool = _
+  fn get_loop(Self) -> Bool = _
   /// Sets whether @animation should loop indefinitely when it reaches the end.
   ///
   /// Docs: <https://docs.gtk.org/gdk-pixbuf/method.PixbufSimpleAnim.set_loop.html>
-  set_loop(Self, Bool) -> Unit = _
+  fn set_loop(Self, Bool) -> Unit = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_pixbuf_simple_anim_add_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_simple_anim_add_frame"
+extern "C" fn c_gdk_pixbuf_simple_anim_add_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_simple_anim_add_frame"
 
 ///|
-impl IsPixbufSimpleAnim with add_frame(self, pixbuf : &IsPixbuf) {
+impl IsPixbufSimpleAnim with fn add_frame(self, pixbuf : &IsPixbuf) {
   let self_h = self.as_gdkpixbuf_pixbuf_simple_anim().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(pixbuf)
   c_gdk_pixbuf_simple_anim_add_frame_method_(self_h, arg_0)
@@ -2821,10 +3845,12 @@ impl IsPixbufSimpleAnim with add_frame(self, pixbuf : &IsPixbuf) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_simple_anim_get_loop_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_simple_anim_get_loop"
+extern "C" fn c_gdk_pixbuf_simple_anim_get_loop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gdkpixbuf_gdk_pixbuf_simple_anim_get_loop"
 
 ///|
-impl IsPixbufSimpleAnim with get_loop(self) {
+impl IsPixbufSimpleAnim with fn get_loop(self) {
   let self_h = self.as_gdkpixbuf_pixbuf_simple_anim().0
   let raw = c_gdk_pixbuf_simple_anim_get_loop_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2833,24 +3859,37 @@ impl IsPixbufSimpleAnim with get_loop(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_pixbuf_simple_anim_set_loop_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_simple_anim_set_loop"
+extern "C" fn c_gdk_pixbuf_simple_anim_set_loop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gdkpixbuf_gdk_pixbuf_simple_anim_set_loop"
 
 ///|
-impl IsPixbufSimpleAnim with set_loop(self, loop_ : Bool) {
+impl IsPixbufSimpleAnim with fn set_loop(self, loop_ : Bool) {
   let self_h = self.as_gdkpixbuf_pixbuf_simple_anim().0
   c_gdk_pixbuf_simple_anim_set_loop_method_(self_h, loop_)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-extern "C" fn c_gdk_pixbuf_simple_anim_new_constructor_PixbufSimpleAnim(p_0 : Int, p_1 : Int, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_simple_anim_new"
+extern "C" fn c_gdk_pixbuf_simple_anim_new_constructor_PixbufSimpleAnim(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkpixbuf_gdk_pixbuf_simple_anim_new"
 
 ///|
 /// Creates a new, empty animation.
 ///
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/ctor.PixbufSimpleAnim.new.html>
-pub fn PixbufSimpleAnim::new(width : Int, height : Int, rate : Float) -> PixbufSimpleAnim {
-  let raw = c_gdk_pixbuf_simple_anim_new_constructor_PixbufSimpleAnim(width, height, rate)
+pub fn PixbufSimpleAnim::new(
+  width : Int32,
+  height : Int32,
+  rate : Float,
+) -> PixbufSimpleAnim {
+  let raw = c_gdk_pixbuf_simple_anim_new_constructor_PixbufSimpleAnim(
+    width, height, rate,
+  )
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => PixbufSimpleAnim::from_gobject(h)
     None => abort("unexpected NULL from gdk_pixbuf_simple_anim_new")
@@ -2858,41 +3897,56 @@ pub fn PixbufSimpleAnim::new(width : Int, height : Int, rate : Float) -> PixbufS
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for PixbufSimpleAnim with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for PixbufSimpleAnim with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend PixbufSimpleAnim with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend PixbufSimpleAnim with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn PixbufSimpleAnim::tap(self : PixbufSimpleAnim, f : (PixbufSimpleAnim) -> Unit raise?) -> PixbufSimpleAnim raise? {
+pub fn PixbufSimpleAnim::tap(
+  self : PixbufSimpleAnim,
+  f : (PixbufSimpleAnim) -> Unit raise?,
+) -> PixbufSimpleAnim raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufSimpleAnim with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for PixbufSimpleAnim with fn from_gobject(h) {
   PixbufSimpleAnim(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufSimpleAnim with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for PixbufSimpleAnim with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PixbufSimpleAnim_get_type())
 }
 
 ///|
-pub extend PixbufSimpleAnim with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend PixbufSimpleAnim with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `PixbufSimpleAnim` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] PixbufSimpleAnim::cast(obj : S) -> PixbufSimpleAnim? {
+pub fn[S : @LinuxRuntime.IsGObject] PixbufSimpleAnim::cast(
+  obj : S,
+) -> PixbufSimpleAnim? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for PixbufSimpleAnim with equal(self, other) {
+pub impl Eq for PixbufSimpleAnim with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2900,7 +3954,7 @@ pub impl Eq for PixbufSimpleAnim with equal(self, other) {
 pub extend PixbufSimpleAnim with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufSimpleAnim with hash_combine(self, hasher) {
+pub impl Hash for PixbufSimpleAnim with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2908,7 +3962,7 @@ pub impl Hash for PixbufSimpleAnim with hash_combine(self, hasher) {
 pub extend PixbufSimpleAnim with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufSimpleAnim with output(self, logger) {
+pub impl Show for PixbufSimpleAnim with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2916,7 +3970,7 @@ pub impl Show for PixbufSimpleAnim with output(self, logger) {
 pub extend PixbufSimpleAnim with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufSimpleAnim with to_repr(self) {
+pub impl @debug.Debug for PixbufSimpleAnim with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2924,23 +3978,39 @@ pub impl @debug.Debug for PixbufSimpleAnim with to_repr(self) {
 pub extend PixbufSimpleAnim with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPixbufSimpleAnim for PixbufSimpleAnim with as_gdkpixbuf_pixbuf_simple_anim(self) {
+pub impl IsPixbufSimpleAnim for PixbufSimpleAnim with fn as_gdkpixbuf_pixbuf_simple_anim(
+  self,
+) {
   self
 }
 
 ///|
-pub extend PixbufSimpleAnim with IsPixbufSimpleAnim::{as_gdkpixbuf_pixbuf_simple_anim, add_frame, get_loop, set_loop}
+pub extend PixbufSimpleAnim with IsPixbufSimpleAnim::{
+  as_gdkpixbuf_pixbuf_simple_anim,
+  add_frame,
+  get_loop,
+  set_loop,
+}
 
 ///|
-pub impl IsPixbufAnimation for PixbufSimpleAnim with as_gdkpixbuf_pixbuf_animation(self) {
+pub impl IsPixbufAnimation for PixbufSimpleAnim with fn as_gdkpixbuf_pixbuf_animation(
+  self,
+) {
   PixbufAnimation::from_gobject(self.0)
 }
 
 ///|
-pub extend PixbufSimpleAnim with IsPixbufAnimation::{as_gdkpixbuf_pixbuf_animation, height, get_iter, static_image, width, is_static_image}
+pub extend PixbufSimpleAnim with IsPixbufAnimation::{
+  as_gdkpixbuf_pixbuf_animation,
+  height,
+  get_iter,
+  static_image,
+  width,
+  is_static_image,
+}
 
 ///|
-pub impl @GObject.IsObject for PixbufSimpleAnim with as_gobject_object(self) {
+pub impl @GObject.IsObject for PixbufSimpleAnim with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2949,12 +4019,44 @@ pub impl @GObject.IsObject for PixbufSimpleAnim with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn PixbufSimpleAnim::connect_notify(self : PixbufSimpleAnim, f : (PixbufSimpleAnim, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(PixbufSimpleAnim::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn PixbufSimpleAnim::connect_notify(
+  self : PixbufSimpleAnim,
+  f : (PixbufSimpleAnim, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        PixbufSimpleAnim::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend PixbufSimpleAnim with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend PixbufSimpleAnim with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk-pixbuf/class.PixbufSimpleAnimIter.html>
@@ -2966,45 +4068,64 @@ extern "C" fn c_PixbufSimpleAnimIter_get_type() -> UInt64 = "mbt_gdkpixbuf_gdk_p
 ///|
 /// Methods of `PixbufSimpleAnimIter`, available on it and every subtype; `as_gdkpixbuf_pixbuf_simple_anim_iter` upcasts.
 pub(open) trait IsPixbufSimpleAnimIter: IsPixbufAnimationIter {
-  as_gdkpixbuf_pixbuf_simple_anim_iter(Self) -> PixbufSimpleAnimIter
+  fn as_gdkpixbuf_pixbuf_simple_anim_iter(Self) -> PixbufSimpleAnimIter
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for PixbufSimpleAnimIter with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for PixbufSimpleAnimIter with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend PixbufSimpleAnimIter with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend PixbufSimpleAnimIter with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn PixbufSimpleAnimIter::tap(self : PixbufSimpleAnimIter, f : (PixbufSimpleAnimIter) -> Unit raise?) -> PixbufSimpleAnimIter raise? {
+pub fn PixbufSimpleAnimIter::tap(
+  self : PixbufSimpleAnimIter,
+  f : (PixbufSimpleAnimIter) -> Unit raise?,
+) -> PixbufSimpleAnimIter raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufSimpleAnimIter with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for PixbufSimpleAnimIter with fn from_gobject(
+  h,
+) {
   PixbufSimpleAnimIter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PixbufSimpleAnimIter with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for PixbufSimpleAnimIter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PixbufSimpleAnimIter_get_type())
 }
 
 ///|
-pub extend PixbufSimpleAnimIter with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend PixbufSimpleAnimIter with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `PixbufSimpleAnimIter` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] PixbufSimpleAnimIter::cast(obj : S) -> PixbufSimpleAnimIter? {
+pub fn[S : @LinuxRuntime.IsGObject] PixbufSimpleAnimIter::cast(
+  obj : S,
+) -> PixbufSimpleAnimIter? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for PixbufSimpleAnimIter with equal(self, other) {
+pub impl Eq for PixbufSimpleAnimIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3012,7 +4133,7 @@ pub impl Eq for PixbufSimpleAnimIter with equal(self, other) {
 pub extend PixbufSimpleAnimIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PixbufSimpleAnimIter with hash_combine(self, hasher) {
+pub impl Hash for PixbufSimpleAnimIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3020,7 +4141,7 @@ pub impl Hash for PixbufSimpleAnimIter with hash_combine(self, hasher) {
 pub extend PixbufSimpleAnimIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PixbufSimpleAnimIter with output(self, logger) {
+pub impl Show for PixbufSimpleAnimIter with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -3028,7 +4149,7 @@ pub impl Show for PixbufSimpleAnimIter with output(self, logger) {
 pub extend PixbufSimpleAnimIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PixbufSimpleAnimIter with to_repr(self) {
+pub impl @debug.Debug for PixbufSimpleAnimIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3036,23 +4157,37 @@ pub impl @debug.Debug for PixbufSimpleAnimIter with to_repr(self) {
 pub extend PixbufSimpleAnimIter with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPixbufSimpleAnimIter for PixbufSimpleAnimIter with as_gdkpixbuf_pixbuf_simple_anim_iter(self) {
+pub impl IsPixbufSimpleAnimIter for PixbufSimpleAnimIter with fn as_gdkpixbuf_pixbuf_simple_anim_iter(
+  self,
+) {
   self
 }
 
 ///|
-pub extend PixbufSimpleAnimIter with IsPixbufSimpleAnimIter::{as_gdkpixbuf_pixbuf_simple_anim_iter}
+pub extend PixbufSimpleAnimIter with IsPixbufSimpleAnimIter::{
+  as_gdkpixbuf_pixbuf_simple_anim_iter,
+}
 
 ///|
-pub impl IsPixbufAnimationIter for PixbufSimpleAnimIter with as_gdkpixbuf_pixbuf_animation_iter(self) {
+pub impl IsPixbufAnimationIter for PixbufSimpleAnimIter with fn as_gdkpixbuf_pixbuf_animation_iter(
+  self,
+) {
   PixbufAnimationIter::from_gobject(self.0)
 }
 
 ///|
-pub extend PixbufSimpleAnimIter with IsPixbufAnimationIter::{as_gdkpixbuf_pixbuf_animation_iter, advance, delay_time, pixbuf, on_currently_loading_frame}
+pub extend PixbufSimpleAnimIter with IsPixbufAnimationIter::{
+  as_gdkpixbuf_pixbuf_animation_iter,
+  advance,
+  delay_time,
+  pixbuf,
+  on_currently_loading_frame,
+}
 
 ///|
-pub impl @GObject.IsObject for PixbufSimpleAnimIter with as_gobject_object(self) {
+pub impl @GObject.IsObject for PixbufSimpleAnimIter with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -3061,12 +4196,46 @@ pub impl @GObject.IsObject for PixbufSimpleAnimIter with as_gobject_object(self)
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn PixbufSimpleAnimIter::connect_notify(self : PixbufSimpleAnimIter, f : (PixbufSimpleAnimIter, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(PixbufSimpleAnimIter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn PixbufSimpleAnimIter::connect_notify(
+  self : PixbufSimpleAnimIter,
+  f : (PixbufSimpleAnimIter, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        PixbufSimpleAnimIter::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend PixbufSimpleAnimIter with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend PixbufSimpleAnimIter with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 // Skipped GIR items (22 total):
 // skip pixbuf_error_quark: moved to PixbufError.quark

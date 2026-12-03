@@ -2,11 +2,11 @@
 
 ///|
 /// `BASE_PARSE_FLAG_DRAINING` (GIR constant).
-pub const BASE_PARSE_FLAG_DRAINING : Int = 2
+pub const BASE_PARSE_FLAG_DRAINING : Int32 = 2
 
 ///|
 /// `BASE_PARSE_FLAG_LOST_SYNC` (GIR constant).
-pub const BASE_PARSE_FLAG_LOST_SYNC : Int = 1
+pub const BASE_PARSE_FLAG_LOST_SYNC : Int32 = 1
 
 ///|
 /// The name of the templates for the sink pad.
@@ -21,12 +21,14 @@ pub(all) enum AggregatorStartTimeSelection {
   Zero
   First
   Set
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAggregatorStartTimeSelection` value.
-pub fn AggregatorStartTimeSelection::to_raw(self : AggregatorStartTimeSelection) -> Int {
+pub fn AggregatorStartTimeSelection::to_raw(
+  self : AggregatorStartTimeSelection,
+) -> Int32 {
   match self {
     Zero => 0
     First => 1
@@ -37,7 +39,9 @@ pub fn AggregatorStartTimeSelection::to_raw(self : AggregatorStartTimeSelection)
 
 ///|
 /// Map a C `GstAggregatorStartTimeSelection` value; unknown values become `Unknown(raw)`.
-pub fn AggregatorStartTimeSelection::from_raw(raw : Int) -> AggregatorStartTimeSelection {
+pub fn AggregatorStartTimeSelection::from_raw(
+  raw : Int32,
+) -> AggregatorStartTimeSelection {
   match raw {
     0 => Zero
     1 => First
@@ -47,7 +51,7 @@ pub fn AggregatorStartTimeSelection::from_raw(raw : Int) -> AggregatorStartTimeS
 }
 
 ///|
-pub impl Eq for AggregatorStartTimeSelection with equal(self, other) {
+pub impl Eq for AggregatorStartTimeSelection with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -55,7 +59,10 @@ pub impl Eq for AggregatorStartTimeSelection with equal(self, other) {
 pub extend AggregatorStartTimeSelection with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AggregatorStartTimeSelection with hash_combine(self, hasher) {
+pub impl Hash for AggregatorStartTimeSelection with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine(self.to_raw())
 }
 
@@ -63,7 +70,7 @@ pub impl Hash for AggregatorStartTimeSelection with hash_combine(self, hasher) {
 pub extend AggregatorStartTimeSelection with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AggregatorStartTimeSelection with output(self, logger) {
+pub impl Show for AggregatorStartTimeSelection with fn output(self, logger) {
   let name = match self {
     Zero => "AggregatorStartTimeSelection::Zero"
     First => "AggregatorStartTimeSelection::First"
@@ -77,7 +84,7 @@ pub impl Show for AggregatorStartTimeSelection with output(self, logger) {
 pub extend AggregatorStartTimeSelection with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AggregatorStartTimeSelection with to_repr(self) {
+pub impl @debug.Debug for AggregatorStartTimeSelection with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -87,30 +94,36 @@ pub extend AggregatorStartTimeSelection with @debug.Debug::{to_repr}
 ///|
 /// Flags to be used in a #GstBaseParseFrame.
 pub(all) struct BaseParseFrameFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstBaseParseFrameFlags` bits.
-pub fn BaseParseFrameFlags::from_raw(raw : UInt) -> BaseParseFrameFlags {
+pub fn BaseParseFrameFlags::from_raw(raw : UInt32) -> BaseParseFrameFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn BaseParseFrameFlags::empty() -> BaseParseFrameFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn BaseParseFrameFlags::contains(self : BaseParseFrameFlags, flag : BaseParseFrameFlags) -> Bool {
+pub fn BaseParseFrameFlags::contains(
+  self : BaseParseFrameFlags,
+  flag : BaseParseFrameFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn BaseParseFrameFlags::intersects(self : BaseParseFrameFlags, flag : BaseParseFrameFlags) -> Bool {
+pub fn BaseParseFrameFlags::intersects(
+  self : BaseParseFrameFlags,
+  flag : BaseParseFrameFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -122,29 +135,32 @@ pub fn BaseParseFrameFlags::is_empty(self : BaseParseFrameFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn BaseParseFrameFlags::without(self : BaseParseFrameFlags, flag : BaseParseFrameFlags) -> BaseParseFrameFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn BaseParseFrameFlags::without(
+  self : BaseParseFrameFlags,
+  flag : BaseParseFrameFlags,
+) -> BaseParseFrameFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for BaseParseFrameFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for BaseParseFrameFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend BaseParseFrameFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for BaseParseFrameFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for BaseParseFrameFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend BaseParseFrameFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for BaseParseFrameFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for BaseParseFrameFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -153,83 +169,83 @@ pub extend BaseParseFrameFlags with BitXOr::{lxor}
 ///|
 /// no flag
 pub fn BaseParseFrameFlags::none() -> BaseParseFrameFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flag
-pub const BASEPARSEFRAMEFLAGS_NONE : UInt = 0U
+pub const BASEPARSEFRAMEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// set by baseclass if current frame
 /// is passed for processing to the subclass for the first time
 /// (and not set on subsequent calls with same data).
 pub fn BaseParseFrameFlags::new_frame() -> BaseParseFrameFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// set by baseclass if current frame
 /// is passed for processing to the subclass for the first time
 /// (and not set on subsequent calls with same data).
-pub const BASEPARSEFRAMEFLAGS_NEW_FRAME : UInt = 1U
+pub const BASEPARSEFRAMEFLAGS_NEW_FRAME : UInt32 = 1U
 
 ///|
 /// set to indicate this buffer should not be
 /// counted as frame, e.g. if this frame is dependent on a previous one.
 /// As it is not counted as a frame, bitrate increases but frame to time
 pub fn BaseParseFrameFlags::no_frame() -> BaseParseFrameFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// set to indicate this buffer should not be
 /// counted as frame, e.g. if this frame is dependent on a previous one.
 /// As it is not counted as a frame, bitrate increases but frame to time
-pub const BASEPARSEFRAMEFLAGS_NO_FRAME : UInt = 2U
+pub const BASEPARSEFRAMEFLAGS_NO_FRAME : UInt32 = 2U
 
 ///|
 /// @pre_push_frame can set this to indicate
 /// that regular segment clipping can still be performed (as opposed to
 /// any custom one having been done).
 pub fn BaseParseFrameFlags::clip() -> BaseParseFrameFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// @pre_push_frame can set this to indicate
 /// that regular segment clipping can still be performed (as opposed to
 /// any custom one having been done).
-pub const BASEPARSEFRAMEFLAGS_CLIP : UInt = 4U
+pub const BASEPARSEFRAMEFLAGS_CLIP : UInt32 = 4U
 
 ///|
 /// indicates to @finish_frame that the
 /// the frame should be dropped (and might be handled internally by subclass)
 pub fn BaseParseFrameFlags::drop() -> BaseParseFrameFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// indicates to @finish_frame that the
 /// the frame should be dropped (and might be handled internally by subclass)
-pub const BASEPARSEFRAMEFLAGS_DROP : UInt = 8U
+pub const BASEPARSEFRAMEFLAGS_DROP : UInt32 = 8U
 
 ///|
 /// indicates to @finish_frame that the
 /// the frame should be queued for now and processed fully later
 /// when the first non-queued frame is finished
 pub fn BaseParseFrameFlags::queue() -> BaseParseFrameFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// indicates to @finish_frame that the
 /// the frame should be queued for now and processed fully later
 /// when the first non-queued frame is finished
-pub const BASEPARSEFRAMEFLAGS_QUEUE : UInt = 16U
+pub const BASEPARSEFRAMEFLAGS_QUEUE : UInt32 = 16U
 
 ///|
-pub impl Eq for BaseParseFrameFlags with equal(self, other) {
+pub impl Eq for BaseParseFrameFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -237,7 +253,7 @@ pub impl Eq for BaseParseFrameFlags with equal(self, other) {
 pub extend BaseParseFrameFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BaseParseFrameFlags with hash_combine(self, hasher) {
+pub impl Hash for BaseParseFrameFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -245,7 +261,7 @@ pub impl Hash for BaseParseFrameFlags with hash_combine(self, hasher) {
 pub extend BaseParseFrameFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BaseParseFrameFlags with output(self, logger) {
+pub impl Show for BaseParseFrameFlags with fn output(self, logger) {
   logger.write_string("BaseParseFrameFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -253,7 +269,7 @@ pub impl Show for BaseParseFrameFlags with output(self, logger) {
 pub extend BaseParseFrameFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BaseParseFrameFlags with to_repr(self) {
+pub impl @debug.Debug for BaseParseFrameFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -263,19 +279,19 @@ pub extend BaseParseFrameFlags with @debug.Debug::{to_repr}
 ///|
 /// The #GstElement flags that a basesrc element may have.
 pub(all) struct BaseSrcFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstBaseSrcFlags` bits.
-pub fn BaseSrcFlags::from_raw(raw : UInt) -> BaseSrcFlags {
+pub fn BaseSrcFlags::from_raw(raw : UInt32) -> BaseSrcFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn BaseSrcFlags::empty() -> BaseSrcFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -286,7 +302,10 @@ pub fn BaseSrcFlags::contains(self : BaseSrcFlags, flag : BaseSrcFlags) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn BaseSrcFlags::intersects(self : BaseSrcFlags, flag : BaseSrcFlags) -> Bool {
+pub fn BaseSrcFlags::intersects(
+  self : BaseSrcFlags,
+  flag : BaseSrcFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -298,29 +317,32 @@ pub fn BaseSrcFlags::is_empty(self : BaseSrcFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn BaseSrcFlags::without(self : BaseSrcFlags, flag : BaseSrcFlags) -> BaseSrcFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn BaseSrcFlags::without(
+  self : BaseSrcFlags,
+  flag : BaseSrcFlags,
+) -> BaseSrcFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for BaseSrcFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for BaseSrcFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend BaseSrcFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for BaseSrcFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for BaseSrcFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend BaseSrcFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for BaseSrcFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for BaseSrcFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -329,35 +351,35 @@ pub extend BaseSrcFlags with BitXOr::{lxor}
 ///|
 /// has source is starting
 pub fn BaseSrcFlags::starting() -> BaseSrcFlags {
-  { raw: 16384U }
+  { raw: 16384U, }
 }
 
 ///|
 /// has source is starting
-pub const BASESRCFLAGS_STARTING : UInt = 16384U
+pub const BASESRCFLAGS_STARTING : UInt32 = 16384U
 
 ///|
 /// has source been started
 pub fn BaseSrcFlags::started() -> BaseSrcFlags {
-  { raw: 32768U }
+  { raw: 32768U, }
 }
 
 ///|
 /// has source been started
-pub const BASESRCFLAGS_STARTED : UInt = 32768U
+pub const BASESRCFLAGS_STARTED : UInt32 = 32768U
 
 ///|
 /// offset to define more flags
 pub fn BaseSrcFlags::last() -> BaseSrcFlags {
-  { raw: 1048576U }
+  { raw: 1048576U, }
 }
 
 ///|
 /// offset to define more flags
-pub const BASESRCFLAGS_LAST : UInt = 1048576U
+pub const BASESRCFLAGS_LAST : UInt32 = 1048576U
 
 ///|
-pub impl Eq for BaseSrcFlags with equal(self, other) {
+pub impl Eq for BaseSrcFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -365,7 +387,7 @@ pub impl Eq for BaseSrcFlags with equal(self, other) {
 pub extend BaseSrcFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BaseSrcFlags with hash_combine(self, hasher) {
+pub impl Hash for BaseSrcFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -373,7 +395,7 @@ pub impl Hash for BaseSrcFlags with hash_combine(self, hasher) {
 pub extend BaseSrcFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BaseSrcFlags with output(self, logger) {
+pub impl Show for BaseSrcFlags with fn output(self, logger) {
   logger.write_string("BaseSrcFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -381,7 +403,7 @@ pub impl Show for BaseSrcFlags with output(self, logger) {
 pub extend BaseSrcFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BaseSrcFlags with to_repr(self) {
+pub impl @debug.Debug for BaseSrcFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -390,30 +412,36 @@ pub extend BaseSrcFlags with @debug.Debug::{to_repr}
 
 ///|
 pub(all) struct CollectPadsStateFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstCollectPadsStateFlags` bits.
-pub fn CollectPadsStateFlags::from_raw(raw : UInt) -> CollectPadsStateFlags {
+pub fn CollectPadsStateFlags::from_raw(raw : UInt32) -> CollectPadsStateFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn CollectPadsStateFlags::empty() -> CollectPadsStateFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn CollectPadsStateFlags::contains(self : CollectPadsStateFlags, flag : CollectPadsStateFlags) -> Bool {
+pub fn CollectPadsStateFlags::contains(
+  self : CollectPadsStateFlags,
+  flag : CollectPadsStateFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn CollectPadsStateFlags::intersects(self : CollectPadsStateFlags, flag : CollectPadsStateFlags) -> Bool {
+pub fn CollectPadsStateFlags::intersects(
+  self : CollectPadsStateFlags,
+  flag : CollectPadsStateFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -425,29 +453,32 @@ pub fn CollectPadsStateFlags::is_empty(self : CollectPadsStateFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn CollectPadsStateFlags::without(self : CollectPadsStateFlags, flag : CollectPadsStateFlags) -> CollectPadsStateFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn CollectPadsStateFlags::without(
+  self : CollectPadsStateFlags,
+  flag : CollectPadsStateFlags,
+) -> CollectPadsStateFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for CollectPadsStateFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for CollectPadsStateFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend CollectPadsStateFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for CollectPadsStateFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for CollectPadsStateFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend CollectPadsStateFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for CollectPadsStateFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for CollectPadsStateFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -456,61 +487,61 @@ pub extend CollectPadsStateFlags with BitXOr::{lxor}
 ///|
 /// Set if collectdata's pad is EOS.
 pub fn CollectPadsStateFlags::eos() -> CollectPadsStateFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Set if collectdata's pad is EOS.
-pub const COLLECTPADSSTATEFLAGS_EOS : UInt = 1U
+pub const COLLECTPADSSTATEFLAGS_EOS : UInt32 = 1U
 
 ///|
 /// Set if collectdata's pad is flushing.
 pub fn CollectPadsStateFlags::flushing() -> CollectPadsStateFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Set if collectdata's pad is flushing.
-pub const COLLECTPADSSTATEFLAGS_FLUSHING : UInt = 2U
+pub const COLLECTPADSSTATEFLAGS_FLUSHING : UInt32 = 2U
 
 ///|
 /// Set if collectdata's pad received a
 /// new_segment event.
 pub fn CollectPadsStateFlags::new_segment() -> CollectPadsStateFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Set if collectdata's pad received a
 /// new_segment event.
-pub const COLLECTPADSSTATEFLAGS_NEW_SEGMENT : UInt = 4U
+pub const COLLECTPADSSTATEFLAGS_NEW_SEGMENT : UInt32 = 4U
 
 ///|
 /// Set if collectdata's pad must be waited
 /// for when collecting.
 pub fn CollectPadsStateFlags::waiting() -> CollectPadsStateFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Set if collectdata's pad must be waited
 /// for when collecting.
-pub const COLLECTPADSSTATEFLAGS_WAITING : UInt = 8U
+pub const COLLECTPADSSTATEFLAGS_WAITING : UInt32 = 8U
 
 ///|
 /// Set collectdata's pad WAITING state must
 /// not be changed.
 pub fn CollectPadsStateFlags::locked() -> CollectPadsStateFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Set collectdata's pad WAITING state must
 /// not be changed.
-pub const COLLECTPADSSTATEFLAGS_LOCKED : UInt = 16U
+pub const COLLECTPADSSTATEFLAGS_LOCKED : UInt32 = 16U
 
 ///|
-pub impl Eq for CollectPadsStateFlags with equal(self, other) {
+pub impl Eq for CollectPadsStateFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -518,7 +549,7 @@ pub impl Eq for CollectPadsStateFlags with equal(self, other) {
 pub extend CollectPadsStateFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CollectPadsStateFlags with hash_combine(self, hasher) {
+pub impl Hash for CollectPadsStateFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -526,15 +557,17 @@ pub impl Hash for CollectPadsStateFlags with hash_combine(self, hasher) {
 pub extend CollectPadsStateFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CollectPadsStateFlags with output(self, logger) {
-  logger.write_string("CollectPadsStateFlags(0x\{self.raw.to_string(radix=16)})")
+pub impl Show for CollectPadsStateFlags with fn output(self, logger) {
+  logger.write_string(
+    "CollectPadsStateFlags(0x\{self.raw.to_string(radix=16)})",
+  )
 }
 
 ///|
 pub extend CollectPadsStateFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CollectPadsStateFlags with to_repr(self) {
+pub impl @debug.Debug for CollectPadsStateFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -551,23 +584,27 @@ pub struct BaseParseFrame(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstBaseParseFrame` handle.
-pub fn BaseParseFrame::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> BaseParseFrame {
+pub fn BaseParseFrame::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> BaseParseFrame {
   BaseParseFrame(handle)
 }
 
 ///|
 /// The underlying `GstBaseParseFrame` handle.
-pub fn BaseParseFrame::as_boxed(self : BaseParseFrame) -> @LinuxRuntime.BoxedHandle {
+pub fn BaseParseFrame::as_boxed(
+  self : BaseParseFrame,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for BaseParseFrame with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for BaseParseFrame with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for BaseParseFrame with equal(self, other) {
+pub impl Eq for BaseParseFrame with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -575,7 +612,7 @@ pub impl Eq for BaseParseFrame with equal(self, other) {
 pub extend BaseParseFrame with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BaseParseFrame with hash_combine(self, hasher) {
+pub impl Hash for BaseParseFrame with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -583,7 +620,7 @@ pub impl Hash for BaseParseFrame with hash_combine(self, hasher) {
 pub extend BaseParseFrame with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BaseParseFrame with output(self, logger) {
+pub impl Show for BaseParseFrame with fn output(self, logger) {
   logger.write_string("BaseParseFrame@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -591,7 +628,7 @@ pub impl Show for BaseParseFrame with output(self, logger) {
 pub extend BaseParseFrame with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BaseParseFrame with to_repr(self) {
+pub impl @debug.Debug for BaseParseFrame with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -608,18 +645,22 @@ pub fn BaseParseFrame::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BaseParseFrame with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for BaseParseFrame with fn from_boxed(h) {
   BaseParseFrame(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BaseParseFrame with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for BaseParseFrame with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BaseParseFrame_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_base_parse_frame_new_constructor_BaseParseFrame(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_parse_frame_new"
+extern "C" fn c_gst_base_parse_frame_new_constructor_BaseParseFrame(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_parse_frame_new"
 
 ///|
 /// Allocates a new #GstBaseParseFrame. This function is mainly for bindings,
@@ -627,9 +668,17 @@ extern "C" fn c_gst_base_parse_frame_new_constructor_BaseParseFrame(p_0 : @Linux
 /// then use gst_base_parse_frame_init() to initialise it.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparseframe.html#gst_base_parse_frame_new>
-pub fn BaseParseFrame::new(buffer : @Gst.Buffer, flags : BaseParseFrameFlags, overhead : Int) -> BaseParseFrame {
+pub fn BaseParseFrame::new(
+  buffer : @Gst.Buffer,
+  flags : BaseParseFrameFlags,
+  overhead : Int32,
+) -> BaseParseFrame {
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_base_parse_frame_new_constructor_BaseParseFrame(arg_0, flags.raw, overhead)
+  let raw = c_gst_base_parse_frame_new_constructor_BaseParseFrame(
+    arg_0,
+    flags.raw,
+    overhead,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => BaseParseFrame::from_boxed(h)
@@ -639,7 +688,9 @@ pub fn BaseParseFrame::new(buffer : @Gst.Buffer, flags : BaseParseFrameFlags, ov
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_frame_copy_method_BaseParseFrame(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_parse_frame_copy"
+extern "C" fn c_gst_base_parse_frame_copy_method_BaseParseFrame(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_parse_frame_copy"
 
 ///|
 /// Copies a #GstBaseParseFrame.
@@ -657,7 +708,9 @@ pub fn BaseParseFrame::copy(self : BaseParseFrame) -> BaseParseFrame {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_frame_init_method_BaseParseFrame(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_base_parse_frame_init"
+extern "C" fn c_gst_base_parse_frame_init_method_BaseParseFrame(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_base_parse_frame_init"
 
 ///|
 /// Sets a #GstBaseParseFrame to initial state.  Currently this means
@@ -691,12 +744,12 @@ pub fn BitReader::as_boxed(self : BitReader) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for BitReader with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for BitReader with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for BitReader with equal(self, other) {
+pub impl Eq for BitReader with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -704,7 +757,7 @@ pub impl Eq for BitReader with equal(self, other) {
 pub extend BitReader with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BitReader with hash_combine(self, hasher) {
+pub impl Hash for BitReader with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -712,7 +765,7 @@ pub impl Hash for BitReader with hash_combine(self, hasher) {
 pub extend BitReader with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BitReader with output(self, logger) {
+pub impl Show for BitReader with fn output(self, logger) {
   logger.write_string("BitReader@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -720,7 +773,7 @@ pub impl Show for BitReader with output(self, logger) {
 pub extend BitReader with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BitReader with to_repr(self) {
+pub impl @debug.Debug for BitReader with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -738,77 +791,119 @@ pub fn BitReader::new() -> BitReader {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_bit_reader_get_bits_uint16_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_bit_reader_get_bits_uint16"
+extern "C" fn c_gst_bit_reader_get_bits_uint16_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_bit_reader_get_bits_uint16"
 
 ///|
 /// Read @nbits bits into @val and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_get_bits_uint16>
-pub fn BitReader::get_bits_uint16(self : BitReader, nbits : UInt) -> UInt16? {
+pub fn BitReader::get_bits_uint16(self : BitReader, nbits : UInt32) -> UInt16? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_bit_reader_get_bits_uint16_method_BitReader(self_h, nbits, out_buf)
+  let raw = c_gst_bit_reader_get_bits_uint16_method_BitReader(
+    self_h, nbits, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint16()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint16())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_bit_reader_get_bits_uint32_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_bit_reader_get_bits_uint32"
+extern "C" fn c_gst_bit_reader_get_bits_uint32_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_bit_reader_get_bits_uint32"
 
 ///|
 /// Read @nbits bits into @val and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_get_bits_uint32>
-pub fn BitReader::get_bits_uint32(self : BitReader, nbits : UInt) -> UInt? {
+pub fn BitReader::get_bits_uint32(self : BitReader, nbits : UInt32) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_bit_reader_get_bits_uint32_method_BitReader(self_h, nbits, out_buf)
+  let raw = c_gst_bit_reader_get_bits_uint32_method_BitReader(
+    self_h, nbits, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_bit_reader_get_bits_uint64_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_bit_reader_get_bits_uint64"
+extern "C" fn c_gst_bit_reader_get_bits_uint64_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_bit_reader_get_bits_uint64"
 
 ///|
 /// Read @nbits bits into @val and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_get_bits_uint64>
-pub fn BitReader::get_bits_uint64(self : BitReader, nbits : UInt) -> UInt64? {
+pub fn BitReader::get_bits_uint64(self : BitReader, nbits : UInt32) -> UInt64? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_bit_reader_get_bits_uint64_method_BitReader(self_h, nbits, out_buf)
+  let raw = c_gst_bit_reader_get_bits_uint64_method_BitReader(
+    self_h, nbits, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0]) } else { None }
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_bit_reader_get_bits_uint8_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_bit_reader_get_bits_uint8"
+extern "C" fn c_gst_bit_reader_get_bits_uint8_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_bit_reader_get_bits_uint8"
 
 ///|
 /// Read @nbits bits into @val and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_get_bits_uint8>
-pub fn BitReader::get_bits_uint8(self : BitReader, nbits : UInt) -> Byte? {
+pub fn BitReader::get_bits_uint8(self : BitReader, nbits : UInt32) -> Byte? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_bit_reader_get_bits_uint8_method_BitReader(self_h, nbits, out_buf)
+  let raw = c_gst_bit_reader_get_bits_uint8_method_BitReader(
+    self_h, nbits, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_byte()) } else { None }
+  if raw {
+    Some(out_buf[0].to_byte())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_reader_get_pos_method_BitReader(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_bit_reader_get_pos"
+extern "C" fn c_gst_bit_reader_get_pos_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_bit_reader_get_pos"
 
 ///|
 /// Returns the current position of a #GstBitReader instance in bits.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_get_pos>
-pub fn BitReader::pos(self : BitReader) -> UInt {
+pub fn BitReader::pos(self : BitReader) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_bit_reader_get_pos_method_BitReader(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -817,13 +912,15 @@ pub fn BitReader::pos(self : BitReader) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_reader_get_remaining_method_BitReader(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_bit_reader_get_remaining"
+extern "C" fn c_gst_bit_reader_get_remaining_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_bit_reader_get_remaining"
 
 ///|
 /// Returns the remaining number of bits of a #GstBitReader instance.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_get_remaining>
-pub fn BitReader::remaining(self : BitReader) -> UInt {
+pub fn BitReader::remaining(self : BitReader) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_bit_reader_get_remaining_method_BitReader(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -832,13 +929,15 @@ pub fn BitReader::remaining(self : BitReader) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_reader_get_size_method_BitReader(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_bit_reader_get_size"
+extern "C" fn c_gst_bit_reader_get_size_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_bit_reader_get_size"
 
 ///|
 /// Returns the total number of bits of a #GstBitReader instance.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_get_size>
-pub fn BitReader::size(self : BitReader) -> UInt {
+pub fn BitReader::size(self : BitReader) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_bit_reader_get_size_method_BitReader(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -847,7 +946,10 @@ pub fn BitReader::size(self : BitReader) -> UInt {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_bit_reader_init_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bytes) -> Unit = "mbt_gstbase_gst_bit_reader_init"
+extern "C" fn c_gst_bit_reader_init_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bytes,
+) -> Unit = "mbt_gstbase_gst_bit_reader_init"
 
 ///|
 /// Initializes a #GstBitReader instance to read from @data. This function
@@ -864,77 +966,120 @@ pub fn BitReader::init_(self : BitReader, data : Bytes) -> Unit {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_bit_reader_peek_bits_uint16_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_bit_reader_peek_bits_uint16"
+extern "C" fn c_gst_bit_reader_peek_bits_uint16_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_bit_reader_peek_bits_uint16"
 
 ///|
 /// Read @nbits bits into @val but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_peek_bits_uint16>
-pub fn BitReader::peek_bits_uint16(self : BitReader, nbits : UInt) -> UInt16? {
+pub fn BitReader::peek_bits_uint16(self : BitReader, nbits : UInt32) -> UInt16? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_bit_reader_peek_bits_uint16_method_BitReader(self_h, nbits, out_buf)
+  let raw = c_gst_bit_reader_peek_bits_uint16_method_BitReader(
+    self_h, nbits, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint16()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint16())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_bit_reader_peek_bits_uint32_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_bit_reader_peek_bits_uint32"
+extern "C" fn c_gst_bit_reader_peek_bits_uint32_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_bit_reader_peek_bits_uint32"
 
 ///|
 /// Read @nbits bits into @val but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_peek_bits_uint32>
-pub fn BitReader::peek_bits_uint32(self : BitReader, nbits : UInt) -> UInt? {
+pub fn BitReader::peek_bits_uint32(self : BitReader, nbits : UInt32) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_bit_reader_peek_bits_uint32_method_BitReader(self_h, nbits, out_buf)
+  let raw = c_gst_bit_reader_peek_bits_uint32_method_BitReader(
+    self_h, nbits, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_bit_reader_peek_bits_uint64_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_bit_reader_peek_bits_uint64"
+extern "C" fn c_gst_bit_reader_peek_bits_uint64_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_bit_reader_peek_bits_uint64"
 
 ///|
 /// Read @nbits bits into @val but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_peek_bits_uint64>
-pub fn BitReader::peek_bits_uint64(self : BitReader, nbits : UInt) -> UInt64? {
+pub fn BitReader::peek_bits_uint64(self : BitReader, nbits : UInt32) -> UInt64? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_bit_reader_peek_bits_uint64_method_BitReader(self_h, nbits, out_buf)
+  let raw = c_gst_bit_reader_peek_bits_uint64_method_BitReader(
+    self_h, nbits, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0]) } else { None }
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_bit_reader_peek_bits_uint8_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_bit_reader_peek_bits_uint8"
+extern "C" fn c_gst_bit_reader_peek_bits_uint8_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_bit_reader_peek_bits_uint8"
 
 ///|
 /// Read @nbits bits into @val but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_peek_bits_uint8>
-pub fn BitReader::peek_bits_uint8(self : BitReader, nbits : UInt) -> Byte? {
+pub fn BitReader::peek_bits_uint8(self : BitReader, nbits : UInt32) -> Byte? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_bit_reader_peek_bits_uint8_method_BitReader(self_h, nbits, out_buf)
+  let raw = c_gst_bit_reader_peek_bits_uint8_method_BitReader(
+    self_h, nbits, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_byte()) } else { None }
+  if raw {
+    Some(out_buf[0].to_byte())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_reader_set_pos_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_bit_reader_set_pos"
+extern "C" fn c_gst_bit_reader_set_pos_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_bit_reader_set_pos"
 
 ///|
 /// Sets the new position of a #GstBitReader instance to @pos in bits.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_set_pos>
-pub fn BitReader::set_pos(self : BitReader, pos : UInt) -> Bool {
+pub fn BitReader::set_pos(self : BitReader, pos : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_bit_reader_set_pos_method_BitReader(self_h, pos)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -943,13 +1088,16 @@ pub fn BitReader::set_pos(self : BitReader, pos : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_reader_skip_method_BitReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_bit_reader_skip"
+extern "C" fn c_gst_bit_reader_skip_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_bit_reader_skip"
 
 ///|
 /// Skips @nbits bits of the #GstBitReader instance.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitreader.html#gst_bit_reader_skip>
-pub fn BitReader::skip(self : BitReader, nbits : UInt) -> Bool {
+pub fn BitReader::skip(self : BitReader, nbits : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_bit_reader_skip_method_BitReader(self_h, nbits)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -958,7 +1106,9 @@ pub fn BitReader::skip(self : BitReader, nbits : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_reader_skip_to_byte_method_BitReader(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_bit_reader_skip_to_byte"
+extern "C" fn c_gst_bit_reader_skip_to_byte_method_BitReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_bit_reader_skip_to_byte"
 
 ///|
 /// Skips until the next byte.
@@ -991,12 +1141,12 @@ pub fn BitWriter::as_boxed(self : BitWriter) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for BitWriter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for BitWriter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for BitWriter with equal(self, other) {
+pub impl Eq for BitWriter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1004,7 +1154,7 @@ pub impl Eq for BitWriter with equal(self, other) {
 pub extend BitWriter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BitWriter with hash_combine(self, hasher) {
+pub impl Hash for BitWriter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1012,7 +1162,7 @@ pub impl Hash for BitWriter with hash_combine(self, hasher) {
 pub extend BitWriter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BitWriter with output(self, logger) {
+pub impl Show for BitWriter with fn output(self, logger) {
   logger.write_string("BitWriter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1020,7 +1170,7 @@ pub impl Show for BitWriter with output(self, logger) {
 pub extend BitWriter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BitWriter with to_repr(self) {
+pub impl @debug.Debug for BitWriter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1038,7 +1188,10 @@ pub fn BitWriter::new() -> BitWriter {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_align_bytes_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Byte) -> Bool = "mbt_gstbase_gst_bit_writer_align_bytes"
+extern "C" fn c_gst_bit_writer_align_bytes_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Byte,
+) -> Bool = "mbt_gstbase_gst_bit_writer_align_bytes"
 
 ///|
 /// Write trailing bit to align last byte of @data. @trailing_bit can
@@ -1054,7 +1207,9 @@ pub fn BitWriter::align_bytes(self : BitWriter, trailing_bit : Byte) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_free_and_get_buffer_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_bit_writer_free_and_get_buffer"
+extern "C" fn c_gst_bit_writer_free_and_get_buffer_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_bit_writer_free_and_get_buffer"
 
 ///|
 /// Frees @bitwriter without destroying the internal data, which is
@@ -1073,11 +1228,13 @@ pub fn BitWriter::free_and_get_buffer(self : BitWriter) -> @Gst.Buffer {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_get_remaining_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_bit_writer_get_remaining"
+extern "C" fn c_gst_bit_writer_get_remaining_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_bit_writer_get_remaining"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitwriter.html#gst_bit_writer_get_remaining>
-pub fn BitWriter::remaining(self : BitWriter) -> UInt {
+pub fn BitWriter::remaining(self : BitWriter) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_bit_writer_get_remaining_method_BitWriter(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1086,13 +1243,15 @@ pub fn BitWriter::remaining(self : BitWriter) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_get_size_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_bit_writer_get_size"
+extern "C" fn c_gst_bit_writer_get_size_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_bit_writer_get_size"
 
 ///|
 /// Get size of written @data
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitwriter.html#gst_bit_writer_get_size>
-pub fn BitWriter::size(self : BitWriter) -> UInt {
+pub fn BitWriter::size(self : BitWriter) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_bit_writer_get_size_method_BitWriter(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1101,67 +1260,109 @@ pub fn BitWriter::size(self : BitWriter) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_put_bits_uint16_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt16, p_1 : UInt) -> Bool = "mbt_gstbase_gst_bit_writer_put_bits_uint16"
+extern "C" fn c_gst_bit_writer_put_bits_uint16_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt16,
+  p_1 : UInt32,
+) -> Bool = "mbt_gstbase_gst_bit_writer_put_bits_uint16"
 
 ///|
 /// Write @nbits bits of @value to #GstBitWriter.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitwriter.html#gst_bit_writer_put_bits_uint16>
-pub fn BitWriter::put_bits_uint16(self : BitWriter, value : UInt16, nbits : UInt) -> Bool {
+pub fn BitWriter::put_bits_uint16(
+  self : BitWriter,
+  value : UInt16,
+  nbits : UInt32,
+) -> Bool {
   let self_h = self.0
-  let raw = c_gst_bit_writer_put_bits_uint16_method_BitWriter(self_h, value, nbits)
+  let raw = c_gst_bit_writer_put_bits_uint16_method_BitWriter(
+    self_h, value, nbits,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_put_bits_uint32_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt) -> Bool = "mbt_gstbase_gst_bit_writer_put_bits_uint32"
+extern "C" fn c_gst_bit_writer_put_bits_uint32_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+) -> Bool = "mbt_gstbase_gst_bit_writer_put_bits_uint32"
 
 ///|
 /// Write @nbits bits of @value to #GstBitWriter.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitwriter.html#gst_bit_writer_put_bits_uint32>
-pub fn BitWriter::put_bits_uint32(self : BitWriter, value : UInt, nbits : UInt) -> Bool {
+pub fn BitWriter::put_bits_uint32(
+  self : BitWriter,
+  value : UInt32,
+  nbits : UInt32,
+) -> Bool {
   let self_h = self.0
-  let raw = c_gst_bit_writer_put_bits_uint32_method_BitWriter(self_h, value, nbits)
+  let raw = c_gst_bit_writer_put_bits_uint32_method_BitWriter(
+    self_h, value, nbits,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_put_bits_uint64_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64, p_1 : UInt) -> Bool = "mbt_gstbase_gst_bit_writer_put_bits_uint64"
+extern "C" fn c_gst_bit_writer_put_bits_uint64_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+  p_1 : UInt32,
+) -> Bool = "mbt_gstbase_gst_bit_writer_put_bits_uint64"
 
 ///|
 /// Write @nbits bits of @value to #GstBitWriter.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitwriter.html#gst_bit_writer_put_bits_uint64>
-pub fn BitWriter::put_bits_uint64(self : BitWriter, value : UInt64, nbits : UInt) -> Bool {
+pub fn BitWriter::put_bits_uint64(
+  self : BitWriter,
+  value : UInt64,
+  nbits : UInt32,
+) -> Bool {
   let self_h = self.0
-  let raw = c_gst_bit_writer_put_bits_uint64_method_BitWriter(self_h, value, nbits)
+  let raw = c_gst_bit_writer_put_bits_uint64_method_BitWriter(
+    self_h, value, nbits,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_put_bits_uint8_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Byte, p_1 : UInt) -> Bool = "mbt_gstbase_gst_bit_writer_put_bits_uint8"
+extern "C" fn c_gst_bit_writer_put_bits_uint8_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Byte,
+  p_1 : UInt32,
+) -> Bool = "mbt_gstbase_gst_bit_writer_put_bits_uint8"
 
 ///|
 /// Write @nbits bits of @value to #GstBitWriter.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitwriter.html#gst_bit_writer_put_bits_uint8>
-pub fn BitWriter::put_bits_uint8(self : BitWriter, value : Byte, nbits : UInt) -> Bool {
+pub fn BitWriter::put_bits_uint8(
+  self : BitWriter,
+  value : Byte,
+  nbits : UInt32,
+) -> Bool {
   let self_h = self.0
-  let raw = c_gst_bit_writer_put_bits_uint8_method_BitWriter(self_h, value, nbits)
+  let raw = c_gst_bit_writer_put_bits_uint8_method_BitWriter(
+    self_h, value, nbits,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_reset_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_bit_writer_reset"
+extern "C" fn c_gst_bit_writer_reset_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_bit_writer_reset"
 
 ///|
 /// Resets @bitwriter and frees the data if it's owned by @bitwriter.
@@ -1175,7 +1376,9 @@ pub fn BitWriter::reset(self : BitWriter) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_reset_and_get_buffer_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_bit_writer_reset_and_get_buffer"
+extern "C" fn c_gst_bit_writer_reset_and_get_buffer_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_bit_writer_reset_and_get_buffer"
 
 ///|
 /// Resets @bitwriter and returns the current data as #GstBuffer.
@@ -1193,11 +1396,14 @@ pub fn BitWriter::reset_and_get_buffer(self : BitWriter) -> @Gst.Buffer {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_bit_writer_set_pos_method_BitWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_bit_writer_set_pos"
+extern "C" fn c_gst_bit_writer_set_pos_method_BitWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_bit_writer_set_pos"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbitwriter.html#gst_bit_writer_set_pos>
-pub fn BitWriter::set_pos(self : BitWriter, pos : UInt) -> Bool {
+pub fn BitWriter::set_pos(self : BitWriter, pos : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_bit_writer_set_pos_method_BitWriter(self_h, pos)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1225,12 +1431,12 @@ pub fn ByteReader::as_boxed(self : ByteReader) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ByteReader with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ByteReader with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ByteReader with equal(self, other) {
+pub impl Eq for ByteReader with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1238,7 +1444,7 @@ pub impl Eq for ByteReader with equal(self, other) {
 pub extend ByteReader with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ByteReader with hash_combine(self, hasher) {
+pub impl Hash for ByteReader with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1246,7 +1452,7 @@ pub impl Hash for ByteReader with hash_combine(self, hasher) {
 pub extend ByteReader with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ByteReader with output(self, logger) {
+pub impl Show for ByteReader with fn output(self, logger) {
   logger.write_string("ByteReader@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1254,7 +1460,7 @@ pub impl Show for ByteReader with output(self, logger) {
 pub extend ByteReader with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ByteReader with to_repr(self) {
+pub impl @debug.Debug for ByteReader with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1272,7 +1478,9 @@ pub fn ByteReader::new() -> ByteReader {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_dup_string_utf8_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_gstbase_gst_byte_reader_dup_string_utf8"
+extern "C" fn c_gst_byte_reader_dup_string_utf8_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_gstbase_gst_byte_reader_dup_string_utf8"
 
 ///|
 /// Free-function: g_free
@@ -1287,7 +1495,10 @@ pub fn ByteReader::dup_string_utf8(self : ByteReader) -> Array[String]? {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_float32_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_float32_be"
+extern "C" fn c_gst_byte_reader_get_float32_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_float32_be"
 
 ///|
 /// Read a 32 bit big endian floating point value into @val
@@ -1299,12 +1510,19 @@ pub fn ByteReader::float32_be(self : ByteReader) -> Float? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_float32_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(Float::reinterpret_from_uint(out_buf[0].to_uint())) } else { None }
+  if raw {
+    Some(Float::reinterpret_from_uint(out_buf[0].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_float32_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_float32_le"
+extern "C" fn c_gst_byte_reader_get_float32_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_float32_le"
 
 ///|
 /// Read a 32 bit little endian floating point value into @val
@@ -1316,12 +1534,19 @@ pub fn ByteReader::float32_le(self : ByteReader) -> Float? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_float32_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(Float::reinterpret_from_uint(out_buf[0].to_uint())) } else { None }
+  if raw {
+    Some(Float::reinterpret_from_uint(out_buf[0].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_float64_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_float64_be"
+extern "C" fn c_gst_byte_reader_get_float64_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_float64_be"
 
 ///|
 /// Read a 64 bit big endian floating point value into @val
@@ -1333,12 +1558,19 @@ pub fn ByteReader::float64_be(self : ByteReader) -> Double? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_float64_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_double()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_double())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_float64_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_float64_le"
+extern "C" fn c_gst_byte_reader_get_float64_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_float64_le"
 
 ///|
 /// Read a 64 bit little endian floating point value into @val
@@ -1350,12 +1582,19 @@ pub fn ByteReader::float64_le(self : ByteReader) -> Double? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_float64_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_double()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_double())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int16_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int16_be"
+extern "C" fn c_gst_byte_reader_get_int16_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int16_be"
 
 ///|
 /// Read a signed 16 bit big endian integer into @val
@@ -1367,12 +1606,19 @@ pub fn ByteReader::int16_be(self : ByteReader) -> Int16? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int16_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(Int16::from_int(((out_buf[0] & 0xFFFFUL).to_int() ^ 0x8000) - 0x8000)) } else { None }
+  if raw {
+    Some(Int16::from_int(((out_buf[0] & 0xFFFFUL).to_int() ^ 0x8000) - 0x8000))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int16_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int16_le"
+extern "C" fn c_gst_byte_reader_get_int16_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int16_le"
 
 ///|
 /// Read a signed 16 bit little endian integer into @val
@@ -1384,80 +1630,115 @@ pub fn ByteReader::int16_le(self : ByteReader) -> Int16? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int16_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(Int16::from_int(((out_buf[0] & 0xFFFFUL).to_int() ^ 0x8000) - 0x8000)) } else { None }
+  if raw {
+    Some(Int16::from_int(((out_buf[0] & 0xFFFFUL).to_int() ^ 0x8000) - 0x8000))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int24_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int24_be"
+extern "C" fn c_gst_byte_reader_get_int24_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int24_be"
 
 ///|
 /// Read a signed 24 bit big endian integer into @val
 /// and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_int24_be>
-pub fn ByteReader::int24_be(self : ByteReader) -> Int? {
+pub fn ByteReader::int24_be(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int24_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int24_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int24_le"
+extern "C" fn c_gst_byte_reader_get_int24_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int24_le"
 
 ///|
 /// Read a signed 24 bit little endian integer into @val
 /// and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_int24_le>
-pub fn ByteReader::int24_le(self : ByteReader) -> Int? {
+pub fn ByteReader::int24_le(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int24_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int32_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int32_be"
+extern "C" fn c_gst_byte_reader_get_int32_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int32_be"
 
 ///|
 /// Read a signed 32 bit big endian integer into @val
 /// and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_int32_be>
-pub fn ByteReader::int32_be(self : ByteReader) -> Int? {
+pub fn ByteReader::int32_be(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int32_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int32_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int32_le"
+extern "C" fn c_gst_byte_reader_get_int32_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int32_le"
 
 ///|
 /// Read a signed 32 bit little endian integer into @val
 /// and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_int32_le>
-pub fn ByteReader::int32_le(self : ByteReader) -> Int? {
+pub fn ByteReader::int32_le(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int32_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int64_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int64_be"
+extern "C" fn c_gst_byte_reader_get_int64_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int64_be"
 
 ///|
 /// Read a signed 64 bit big endian integer into @val
@@ -1469,12 +1750,19 @@ pub fn ByteReader::int64_be(self : ByteReader) -> Int64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int64_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_int64()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_int64())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int64_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int64_le"
+extern "C" fn c_gst_byte_reader_get_int64_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int64_le"
 
 ///|
 /// Read a signed 64 bit little endian integer into @val
@@ -1486,34 +1774,47 @@ pub fn ByteReader::int64_le(self : ByteReader) -> Int64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int64_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_int64()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_int64())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_int8_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_int8"
+extern "C" fn c_gst_byte_reader_get_int8_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_int8"
 
 ///|
 /// Read a signed 8 bit integer into @val and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_int8>
-pub fn ByteReader::int8(self : ByteReader) -> Int? {
+pub fn ByteReader::int8(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_int8_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_get_pos_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_byte_reader_get_pos"
+extern "C" fn c_gst_byte_reader_get_pos_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_byte_reader_get_pos"
 
 ///|
 /// Returns the current position of a #GstByteReader instance in bytes.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_pos>
-pub fn ByteReader::pos(self : ByteReader) -> UInt {
+pub fn ByteReader::pos(self : ByteReader) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_byte_reader_get_pos_method_ByteReader(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1522,13 +1823,15 @@ pub fn ByteReader::pos(self : ByteReader) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_get_remaining_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_byte_reader_get_remaining"
+extern "C" fn c_gst_byte_reader_get_remaining_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_byte_reader_get_remaining"
 
 ///|
 /// Returns the remaining number of bytes of a #GstByteReader instance.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_remaining>
-pub fn ByteReader::remaining(self : ByteReader) -> UInt {
+pub fn ByteReader::remaining(self : ByteReader) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_byte_reader_get_remaining_method_ByteReader(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1537,13 +1840,15 @@ pub fn ByteReader::remaining(self : ByteReader) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_get_size_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_byte_reader_get_size"
+extern "C" fn c_gst_byte_reader_get_size_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_byte_reader_get_size"
 
 ///|
 /// Returns the total number of bytes of a #GstByteReader instance.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_size>
-pub fn ByteReader::size(self : ByteReader) -> UInt {
+pub fn ByteReader::size(self : ByteReader) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_byte_reader_get_size_method_ByteReader(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1552,7 +1857,9 @@ pub fn ByteReader::size(self : ByteReader) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_get_string_utf8_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_gstbase_gst_byte_reader_get_string_utf8"
+extern "C" fn c_gst_byte_reader_get_string_utf8_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_gstbase_gst_byte_reader_get_string_utf8"
 
 ///|
 /// Returns a constant pointer to the current data position if there is
@@ -1569,7 +1876,10 @@ pub fn ByteReader::string_utf8(self : ByteReader) -> Array[String]? {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint16_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint16_be"
+extern "C" fn c_gst_byte_reader_get_uint16_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint16_be"
 
 ///|
 /// Read an unsigned 16 bit big endian integer into @val
@@ -1581,12 +1891,19 @@ pub fn ByteReader::uint16_be(self : ByteReader) -> UInt16? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint16_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint16()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint16())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint16_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint16_le"
+extern "C" fn c_gst_byte_reader_get_uint16_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint16_le"
 
 ///|
 /// Read an unsigned 16 bit little endian integer into @val
@@ -1598,80 +1915,115 @@ pub fn ByteReader::uint16_le(self : ByteReader) -> UInt16? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint16_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint16()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint16())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint24_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint24_be"
+extern "C" fn c_gst_byte_reader_get_uint24_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint24_be"
 
 ///|
 /// Read an unsigned 24 bit big endian integer into @val
 /// and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_uint24_be>
-pub fn ByteReader::uint24_be(self : ByteReader) -> UInt? {
+pub fn ByteReader::uint24_be(self : ByteReader) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint24_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint24_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint24_le"
+extern "C" fn c_gst_byte_reader_get_uint24_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint24_le"
 
 ///|
 /// Read an unsigned 24 bit little endian integer into @val
 /// and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_uint24_le>
-pub fn ByteReader::uint24_le(self : ByteReader) -> UInt? {
+pub fn ByteReader::uint24_le(self : ByteReader) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint24_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint32_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint32_be"
+extern "C" fn c_gst_byte_reader_get_uint32_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint32_be"
 
 ///|
 /// Read an unsigned 32 bit big endian integer into @val
 /// and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_uint32_be>
-pub fn ByteReader::uint32_be(self : ByteReader) -> UInt? {
+pub fn ByteReader::uint32_be(self : ByteReader) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint32_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint32_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint32_le"
+extern "C" fn c_gst_byte_reader_get_uint32_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint32_le"
 
 ///|
 /// Read an unsigned 32 bit little endian integer into @val
 /// and update the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_get_uint32_le>
-pub fn ByteReader::uint32_le(self : ByteReader) -> UInt? {
+pub fn ByteReader::uint32_le(self : ByteReader) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint32_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint64_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint64_be"
+extern "C" fn c_gst_byte_reader_get_uint64_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint64_be"
 
 ///|
 /// Read an unsigned 64 bit big endian integer into @val
@@ -1683,12 +2035,19 @@ pub fn ByteReader::uint64_be(self : ByteReader) -> UInt64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint64_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0]) } else { None }
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint64_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint64_le"
+extern "C" fn c_gst_byte_reader_get_uint64_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint64_le"
 
 ///|
 /// Read an unsigned 64 bit little endian integer into @val
@@ -1700,12 +2059,19 @@ pub fn ByteReader::uint64_le(self : ByteReader) -> UInt64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint64_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0]) } else { None }
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_get_uint8_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint8"
+extern "C" fn c_gst_byte_reader_get_uint8_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_get_uint8"
 
 ///|
 /// Read an unsigned 8 bit integer into @val and update the current position.
@@ -1716,12 +2082,19 @@ pub fn ByteReader::uint8(self : ByteReader) -> Byte? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_get_uint8_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_byte()) } else { None }
+  if raw {
+    Some(out_buf[0].to_byte())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_byte_reader_init_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bytes) -> Unit = "mbt_gstbase_gst_byte_reader_init"
+extern "C" fn c_gst_byte_reader_init_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bytes,
+) -> Unit = "mbt_gstbase_gst_byte_reader_init"
 
 ///|
 /// Initializes a #GstByteReader instance to read from @data. This function
@@ -1738,40 +2111,72 @@ pub fn ByteReader::init_(self : ByteReader, data : Bytes) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_masked_scan_uint32_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt, p_2 : UInt, p_3 : UInt) -> UInt = "mbt_gstbase_gst_byte_reader_masked_scan_uint32"
+extern "C" fn c_gst_byte_reader_masked_scan_uint32_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+) -> UInt32 = "mbt_gstbase_gst_byte_reader_masked_scan_uint32"
 
 ///|
 /// Scan for pattern @pattern with applied mask @mask in the byte reader data,
 /// starting from offset @offset relative to the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_masked_scan_uint32>
-pub fn ByteReader::masked_scan_uint32(self : ByteReader, mask : UInt, pattern : UInt, offset : UInt, size : UInt) -> UInt {
+pub fn ByteReader::masked_scan_uint32(
+  self : ByteReader,
+  mask : UInt32,
+  pattern : UInt32,
+  offset : UInt32,
+  size : UInt32,
+) -> UInt32 {
   let self_h = self.0
-  let raw = c_gst_byte_reader_masked_scan_uint32_method_ByteReader(self_h, mask, pattern, offset, size)
+  let raw = c_gst_byte_reader_masked_scan_uint32_method_ByteReader(
+    self_h, mask, pattern, offset, size,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_masked_scan_uint32_peek_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt, p_2 : UInt, p_3 : UInt, out_buf : FixedArray[UInt64]) -> UInt = "mbt_gstbase_gst_byte_reader_masked_scan_uint32_peek"
+extern "C" fn c_gst_byte_reader_masked_scan_uint32_peek_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> UInt32 = "mbt_gstbase_gst_byte_reader_masked_scan_uint32_peek"
 
 ///|
 /// Scan for pattern @pattern with applied mask @mask in the byte reader data,
 /// starting from offset @offset relative to the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_masked_scan_uint32_peek>
-pub fn ByteReader::masked_scan_uint32_peek(self : ByteReader, mask : UInt, pattern : UInt, offset : UInt, size : UInt) -> (UInt, UInt) {
+pub fn ByteReader::masked_scan_uint32_peek(
+  self : ByteReader,
+  mask : UInt32,
+  pattern : UInt32,
+  offset : UInt32,
+  size : UInt32,
+) -> (UInt32, UInt32) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_byte_reader_masked_scan_uint32_peek_method_ByteReader(self_h, mask, pattern, offset, size, out_buf)
+  let raw = c_gst_byte_reader_masked_scan_uint32_peek_method_ByteReader(
+    self_h, mask, pattern, offset, size, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   (raw, out_buf[0].to_uint())
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_float32_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_float32_be"
+extern "C" fn c_gst_byte_reader_peek_float32_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_float32_be"
 
 ///|
 /// Read a 32 bit big endian floating point value into @val
@@ -1783,12 +2188,19 @@ pub fn ByteReader::peek_float32_be(self : ByteReader) -> Float? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_float32_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(Float::reinterpret_from_uint(out_buf[0].to_uint())) } else { None }
+  if raw {
+    Some(Float::reinterpret_from_uint(out_buf[0].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_float32_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_float32_le"
+extern "C" fn c_gst_byte_reader_peek_float32_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_float32_le"
 
 ///|
 /// Read a 32 bit little endian floating point value into @val
@@ -1800,12 +2212,19 @@ pub fn ByteReader::peek_float32_le(self : ByteReader) -> Float? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_float32_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(Float::reinterpret_from_uint(out_buf[0].to_uint())) } else { None }
+  if raw {
+    Some(Float::reinterpret_from_uint(out_buf[0].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_float64_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_float64_be"
+extern "C" fn c_gst_byte_reader_peek_float64_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_float64_be"
 
 ///|
 /// Read a 64 bit big endian floating point value into @val
@@ -1817,12 +2236,19 @@ pub fn ByteReader::peek_float64_be(self : ByteReader) -> Double? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_float64_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_double()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_double())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_float64_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_float64_le"
+extern "C" fn c_gst_byte_reader_peek_float64_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_float64_le"
 
 ///|
 /// Read a 64 bit little endian floating point value into @val
@@ -1834,12 +2260,19 @@ pub fn ByteReader::peek_float64_le(self : ByteReader) -> Double? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_float64_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_double()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_double())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int16_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int16_be"
+extern "C" fn c_gst_byte_reader_peek_int16_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int16_be"
 
 ///|
 /// Read a signed 16 bit big endian integer into @val
@@ -1851,12 +2284,19 @@ pub fn ByteReader::peek_int16_be(self : ByteReader) -> Int16? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int16_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(Int16::from_int(((out_buf[0] & 0xFFFFUL).to_int() ^ 0x8000) - 0x8000)) } else { None }
+  if raw {
+    Some(Int16::from_int(((out_buf[0] & 0xFFFFUL).to_int() ^ 0x8000) - 0x8000))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int16_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int16_le"
+extern "C" fn c_gst_byte_reader_peek_int16_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int16_le"
 
 ///|
 /// Read a signed 16 bit little endian integer into @val
@@ -1868,80 +2308,115 @@ pub fn ByteReader::peek_int16_le(self : ByteReader) -> Int16? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int16_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(Int16::from_int(((out_buf[0] & 0xFFFFUL).to_int() ^ 0x8000) - 0x8000)) } else { None }
+  if raw {
+    Some(Int16::from_int(((out_buf[0] & 0xFFFFUL).to_int() ^ 0x8000) - 0x8000))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int24_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int24_be"
+extern "C" fn c_gst_byte_reader_peek_int24_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int24_be"
 
 ///|
 /// Read a signed 24 bit big endian integer into @val
 /// but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_int24_be>
-pub fn ByteReader::peek_int24_be(self : ByteReader) -> Int? {
+pub fn ByteReader::peek_int24_be(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int24_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int24_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int24_le"
+extern "C" fn c_gst_byte_reader_peek_int24_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int24_le"
 
 ///|
 /// Read a signed 24 bit little endian integer into @val
 /// but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_int24_le>
-pub fn ByteReader::peek_int24_le(self : ByteReader) -> Int? {
+pub fn ByteReader::peek_int24_le(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int24_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int32_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int32_be"
+extern "C" fn c_gst_byte_reader_peek_int32_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int32_be"
 
 ///|
 /// Read a signed 32 bit big endian integer into @val
 /// but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_int32_be>
-pub fn ByteReader::peek_int32_be(self : ByteReader) -> Int? {
+pub fn ByteReader::peek_int32_be(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int32_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int32_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int32_le"
+extern "C" fn c_gst_byte_reader_peek_int32_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int32_le"
 
 ///|
 /// Read a signed 32 bit little endian integer into @val
 /// but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_int32_le>
-pub fn ByteReader::peek_int32_le(self : ByteReader) -> Int? {
+pub fn ByteReader::peek_int32_le(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int32_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int64_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int64_be"
+extern "C" fn c_gst_byte_reader_peek_int64_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int64_be"
 
 ///|
 /// Read a signed 64 bit big endian integer into @val
@@ -1953,12 +2428,19 @@ pub fn ByteReader::peek_int64_be(self : ByteReader) -> Int64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int64_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_int64()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_int64())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int64_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int64_le"
+extern "C" fn c_gst_byte_reader_peek_int64_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int64_le"
 
 ///|
 /// Read a signed 64 bit little endian integer into @val
@@ -1970,28 +2452,41 @@ pub fn ByteReader::peek_int64_le(self : ByteReader) -> Int64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int64_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_int64()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_int64())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_int8_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int8"
+extern "C" fn c_gst_byte_reader_peek_int8_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_int8"
 
 ///|
 /// Read a signed 8 bit integer into @val but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_int8>
-pub fn ByteReader::peek_int8(self : ByteReader) -> Int? {
+pub fn ByteReader::peek_int8(self : ByteReader) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_int8_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_peek_string_utf8_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_gstbase_gst_byte_reader_peek_string_utf8"
+extern "C" fn c_gst_byte_reader_peek_string_utf8_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_gstbase_gst_byte_reader_peek_string_utf8"
 
 ///|
 /// Returns a constant pointer to the current data position if there is
@@ -2008,7 +2503,10 @@ pub fn ByteReader::peek_string_utf8(self : ByteReader) -> Array[String]? {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint16_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint16_be"
+extern "C" fn c_gst_byte_reader_peek_uint16_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint16_be"
 
 ///|
 /// Read an unsigned 16 bit big endian integer into @val
@@ -2020,12 +2518,19 @@ pub fn ByteReader::peek_uint16_be(self : ByteReader) -> UInt16? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint16_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint16()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint16())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint16_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint16_le"
+extern "C" fn c_gst_byte_reader_peek_uint16_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint16_le"
 
 ///|
 /// Read an unsigned 16 bit little endian integer into @val
@@ -2037,80 +2542,115 @@ pub fn ByteReader::peek_uint16_le(self : ByteReader) -> UInt16? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint16_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint16()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint16())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint24_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint24_be"
+extern "C" fn c_gst_byte_reader_peek_uint24_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint24_be"
 
 ///|
 /// Read an unsigned 24 bit big endian integer into @val
 /// but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_uint24_be>
-pub fn ByteReader::peek_uint24_be(self : ByteReader) -> UInt? {
+pub fn ByteReader::peek_uint24_be(self : ByteReader) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint24_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint24_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint24_le"
+extern "C" fn c_gst_byte_reader_peek_uint24_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint24_le"
 
 ///|
 /// Read an unsigned 24 bit little endian integer into @val
 /// but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_uint24_le>
-pub fn ByteReader::peek_uint24_le(self : ByteReader) -> UInt? {
+pub fn ByteReader::peek_uint24_le(self : ByteReader) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint24_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint32_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint32_be"
+extern "C" fn c_gst_byte_reader_peek_uint32_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint32_be"
 
 ///|
 /// Read an unsigned 32 bit big endian integer into @val
 /// but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_uint32_be>
-pub fn ByteReader::peek_uint32_be(self : ByteReader) -> UInt? {
+pub fn ByteReader::peek_uint32_be(self : ByteReader) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint32_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint32_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint32_le"
+extern "C" fn c_gst_byte_reader_peek_uint32_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint32_le"
 
 ///|
 /// Read an unsigned 32 bit little endian integer into @val
 /// but keep the current position.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_peek_uint32_le>
-pub fn ByteReader::peek_uint32_le(self : ByteReader) -> UInt? {
+pub fn ByteReader::peek_uint32_le(self : ByteReader) -> UInt32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint32_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint64_be_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint64_be"
+extern "C" fn c_gst_byte_reader_peek_uint64_be_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint64_be"
 
 ///|
 /// Read an unsigned 64 bit big endian integer into @val
@@ -2122,12 +2662,19 @@ pub fn ByteReader::peek_uint64_be(self : ByteReader) -> UInt64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint64_be_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0]) } else { None }
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint64_le_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint64_le"
+extern "C" fn c_gst_byte_reader_peek_uint64_le_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint64_le"
 
 ///|
 /// Read an unsigned 64 bit little endian integer into @val
@@ -2139,12 +2686,19 @@ pub fn ByteReader::peek_uint64_le(self : ByteReader) -> UInt64? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint64_le_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0]) } else { None }
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_byte_reader_peek_uint8_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint8"
+extern "C" fn c_gst_byte_reader_peek_uint8_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_byte_reader_peek_uint8"
 
 ///|
 /// Read an unsigned 8 bit integer into @val but keep the current position.
@@ -2155,18 +2709,25 @@ pub fn ByteReader::peek_uint8(self : ByteReader) -> Byte? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_byte_reader_peek_uint8_method_ByteReader(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_byte()) } else { None }
+  if raw {
+    Some(out_buf[0].to_byte())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_set_pos_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_byte_reader_set_pos"
+extern "C" fn c_gst_byte_reader_set_pos_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_byte_reader_set_pos"
 
 ///|
 /// Sets the new position of a #GstByteReader instance to @pos in bytes.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_set_pos>
-pub fn ByteReader::set_pos(self : ByteReader, pos : UInt) -> Bool {
+pub fn ByteReader::set_pos(self : ByteReader, pos : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_reader_set_pos_method_ByteReader(self_h, pos)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2175,13 +2736,16 @@ pub fn ByteReader::set_pos(self : ByteReader, pos : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_skip_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_byte_reader_skip"
+extern "C" fn c_gst_byte_reader_skip_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_byte_reader_skip"
 
 ///|
 /// Skips @nbytes bytes of the #GstByteReader instance.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytereader.html#gst_byte_reader_skip>
-pub fn ByteReader::skip(self : ByteReader, nbytes : UInt) -> Bool {
+pub fn ByteReader::skip(self : ByteReader, nbytes : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_reader_skip_method_ByteReader(self_h, nbytes)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2190,7 +2754,9 @@ pub fn ByteReader::skip(self : ByteReader, nbytes : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_skip_string_utf16_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_byte_reader_skip_string_utf16"
+extern "C" fn c_gst_byte_reader_skip_string_utf16_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_byte_reader_skip_string_utf16"
 
 ///|
 /// Skips a NUL-terminated UTF-16 string in the #GstByteReader instance,
@@ -2206,7 +2772,9 @@ pub fn ByteReader::skip_string_utf16(self : ByteReader) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_skip_string_utf32_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_byte_reader_skip_string_utf32"
+extern "C" fn c_gst_byte_reader_skip_string_utf32_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_byte_reader_skip_string_utf32"
 
 ///|
 /// Skips a NUL-terminated UTF-32 string in the #GstByteReader instance,
@@ -2222,7 +2790,9 @@ pub fn ByteReader::skip_string_utf32(self : ByteReader) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_reader_skip_string_utf8_method_ByteReader(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_byte_reader_skip_string_utf8"
+extern "C" fn c_gst_byte_reader_skip_string_utf8_method_ByteReader(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_byte_reader_skip_string_utf8"
 
 ///|
 /// Skips a NUL-terminated string in the #GstByteReader instance, advancing
@@ -2258,12 +2828,12 @@ pub fn ByteWriter::as_boxed(self : ByteWriter) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ByteWriter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ByteWriter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ByteWriter with equal(self, other) {
+pub impl Eq for ByteWriter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2271,7 +2841,7 @@ pub impl Eq for ByteWriter with equal(self, other) {
 pub extend ByteWriter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ByteWriter with hash_combine(self, hasher) {
+pub impl Hash for ByteWriter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2279,7 +2849,7 @@ pub impl Hash for ByteWriter with hash_combine(self, hasher) {
 pub extend ByteWriter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ByteWriter with output(self, logger) {
+pub impl Show for ByteWriter with fn output(self, logger) {
   logger.write_string("ByteWriter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2287,7 +2857,7 @@ pub impl Show for ByteWriter with output(self, logger) {
 pub extend ByteWriter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ByteWriter with to_repr(self) {
+pub impl @debug.Debug for ByteWriter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2305,14 +2875,17 @@ pub fn ByteWriter::new() -> ByteWriter {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_ensure_free_space_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_byte_writer_ensure_free_space"
+extern "C" fn c_gst_byte_writer_ensure_free_space_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_ensure_free_space"
 
 ///|
 /// Checks if enough free space from the current write cursor is
 /// available and reallocates if necessary.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_ensure_free_space>
-pub fn ByteWriter::ensure_free_space(self : ByteWriter, size : UInt) -> Bool {
+pub fn ByteWriter::ensure_free_space(self : ByteWriter, size : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_ensure_free_space_method_ByteWriter(self_h, size)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2321,13 +2894,17 @@ pub fn ByteWriter::ensure_free_space(self : ByteWriter, size : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_fill_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Byte, p_1 : UInt) -> Bool = "mbt_gstbase_gst_byte_writer_fill"
+extern "C" fn c_gst_byte_writer_fill_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Byte,
+  p_1 : UInt32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_fill"
 
 ///|
 /// Writes @size bytes containing @value to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_fill>
-pub fn ByteWriter::fill(self : ByteWriter, value : Byte, size : UInt) -> Bool {
+pub fn ByteWriter::fill(self : ByteWriter, value : Byte, size : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_fill_method_ByteWriter(self_h, value, size)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2336,7 +2913,9 @@ pub fn ByteWriter::fill(self : ByteWriter, value : Byte, size : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_free_and_get_buffer_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_byte_writer_free_and_get_buffer"
+extern "C" fn c_gst_byte_writer_free_and_get_buffer_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_byte_writer_free_and_get_buffer"
 
 ///|
 /// Frees @writer and all memory allocated by it except
@@ -2355,7 +2934,9 @@ pub fn ByteWriter::free_and_get_buffer(self : ByteWriter) -> @Gst.Buffer {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_free_and_get_data_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle) -> Byte = "mbt_gstbase_gst_byte_writer_free_and_get_data"
+extern "C" fn c_gst_byte_writer_free_and_get_data_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Byte = "mbt_gstbase_gst_byte_writer_free_and_get_data"
 
 ///|
 /// Frees @writer and all memory allocated by it except
@@ -2371,14 +2952,16 @@ pub fn ByteWriter::free_and_get_data(self : ByteWriter) -> Byte {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_get_remaining_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_gst_byte_writer_get_remaining"
+extern "C" fn c_gst_byte_writer_get_remaining_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_gst_byte_writer_get_remaining"
 
 ///|
 /// Returns the remaining size of data that can still be written. If
 /// -1 is returned the remaining size is only limited by system resources.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_get_remaining>
-pub fn ByteWriter::remaining(self : ByteWriter) -> UInt {
+pub fn ByteWriter::remaining(self : ByteWriter) -> UInt32 {
   let self_h = self.0
   let raw = c_gst_byte_writer_get_remaining_method_ByteWriter(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2387,7 +2970,9 @@ pub fn ByteWriter::remaining(self : ByteWriter) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_init_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_byte_writer_init"
+extern "C" fn c_gst_byte_writer_init_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_byte_writer_init"
 
 ///|
 /// Initializes @writer to an empty instance
@@ -2401,7 +2986,11 @@ pub fn ByteWriter::init_(self : ByteWriter) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_byte_writer_init_with_data_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bytes, p_1 : Bool) -> Unit = "mbt_gstbase_gst_byte_writer_init_with_data"
+extern "C" fn c_gst_byte_writer_init_with_data_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bytes,
+  p_1 : Bool,
+) -> Unit = "mbt_gstbase_gst_byte_writer_init_with_data"
 
 ///|
 /// Initializes @writer with the given
@@ -2409,7 +2998,11 @@ extern "C" fn c_gst_byte_writer_init_with_data_method_ByteWriter(self_h : @Linux
 /// read @size bytes from the #GstByteWriter from the beginning.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_init_with_data>
-pub fn ByteWriter::init_with_data(self : ByteWriter, data : Bytes, initialized : Bool) -> Unit {
+pub fn ByteWriter::init_with_data(
+  self : ByteWriter,
+  data : Bytes,
+  initialized : Bool,
+) -> Unit {
   let self_h = self.0
   let arg_0 = data
   c_gst_byte_writer_init_with_data_method_ByteWriter(self_h, arg_0, initialized)
@@ -2419,13 +3012,21 @@ pub fn ByteWriter::init_with_data(self : ByteWriter, data : Bytes, initialized :
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_init_with_size_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : Bool) -> Unit = "mbt_gstbase_gst_byte_writer_init_with_size"
+extern "C" fn c_gst_byte_writer_init_with_size_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : Bool,
+) -> Unit = "mbt_gstbase_gst_byte_writer_init_with_size"
 
 ///|
 /// Initializes @writer with the given initial data size.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_init_with_size>
-pub fn ByteWriter::init_with_size(self : ByteWriter, size : UInt, fixed : Bool) -> Unit {
+pub fn ByteWriter::init_with_size(
+  self : ByteWriter,
+  size : UInt32,
+  fixed : Bool,
+) -> Unit {
   let self_h = self.0
   c_gst_byte_writer_init_with_size_method_ByteWriter(self_h, size, fixed)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2433,16 +3034,28 @@ pub fn ByteWriter::init_with_size(self : ByteWriter, size : UInt, fixed : Bool) 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_byte_writer_put_buffer_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64, p_2 : Int64) -> Bool = "mbt_gstbase_gst_byte_writer_put_buffer"
+extern "C" fn c_gst_byte_writer_put_buffer_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+  p_2 : Int64,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_buffer"
 
 ///|
 /// Writes @size bytes of @data to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_buffer>
-pub fn ByteWriter::put_buffer(self : ByteWriter, buffer : @Gst.Buffer, offset : UInt64, size : Int64) -> Bool {
+pub fn ByteWriter::put_buffer(
+  self : ByteWriter,
+  buffer : @Gst.Buffer,
+  offset : UInt64,
+  size : Int64,
+) -> Bool {
   let self_h = self.0
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_byte_writer_put_buffer_method_ByteWriter(self_h, arg_0, offset, size)
+  let raw = c_gst_byte_writer_put_buffer_method_ByteWriter(
+    self_h, arg_0, offset, size,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -2450,7 +3063,10 @@ pub fn ByteWriter::put_buffer(self : ByteWriter, buffer : @Gst.Buffer, offset : 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_byte_writer_put_data_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bytes) -> Bool = "mbt_gstbase_gst_byte_writer_put_data"
+extern "C" fn c_gst_byte_writer_put_data_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bytes,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_data"
 
 ///|
 /// Writes @size bytes of @data to @writer.
@@ -2467,7 +3083,10 @@ pub fn ByteWriter::put_data(self : ByteWriter, data : Bytes) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_float32_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Bool = "mbt_gstbase_gst_byte_writer_put_float32_be"
+extern "C" fn c_gst_byte_writer_put_float32_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_float32_be"
 
 ///|
 /// Writes a big endian 32 bit float to @writer.
@@ -2482,7 +3101,10 @@ pub fn ByteWriter::put_float32_be(self : ByteWriter, val : Float) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_float32_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Bool = "mbt_gstbase_gst_byte_writer_put_float32_le"
+extern "C" fn c_gst_byte_writer_put_float32_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_float32_le"
 
 ///|
 /// Writes a little endian 32 bit float to @writer.
@@ -2497,7 +3119,10 @@ pub fn ByteWriter::put_float32_le(self : ByteWriter, val : Float) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_float64_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double) -> Bool = "mbt_gstbase_gst_byte_writer_put_float64_be"
+extern "C" fn c_gst_byte_writer_put_float64_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_float64_be"
 
 ///|
 /// Writes a big endian 64 bit float to @writer.
@@ -2512,7 +3137,10 @@ pub fn ByteWriter::put_float64_be(self : ByteWriter, val : Double) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_float64_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double) -> Bool = "mbt_gstbase_gst_byte_writer_put_float64_le"
+extern "C" fn c_gst_byte_writer_put_float64_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_float64_le"
 
 ///|
 /// Writes a little endian 64 bit float to @writer.
@@ -2527,7 +3155,10 @@ pub fn ByteWriter::put_float64_le(self : ByteWriter, val : Double) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int16_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int16) -> Bool = "mbt_gstbase_gst_byte_writer_put_int16_be"
+extern "C" fn c_gst_byte_writer_put_int16_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int16,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int16_be"
 
 ///|
 /// Writes a signed big endian 16 bit integer to @writer.
@@ -2542,7 +3173,10 @@ pub fn ByteWriter::put_int16_be(self : ByteWriter, val : Int16) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int16_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int16) -> Bool = "mbt_gstbase_gst_byte_writer_put_int16_le"
+extern "C" fn c_gst_byte_writer_put_int16_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int16,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int16_le"
 
 ///|
 /// Writes a signed little endian 16 bit integer to @writer.
@@ -2557,13 +3191,16 @@ pub fn ByteWriter::put_int16_le(self : ByteWriter, val : Int16) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int24_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Bool = "mbt_gstbase_gst_byte_writer_put_int24_be"
+extern "C" fn c_gst_byte_writer_put_int24_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int24_be"
 
 ///|
 /// Writes a signed big endian 24 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_int24_be>
-pub fn ByteWriter::put_int24_be(self : ByteWriter, val : Int) -> Bool {
+pub fn ByteWriter::put_int24_be(self : ByteWriter, val : Int32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_int24_be_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2572,13 +3209,16 @@ pub fn ByteWriter::put_int24_be(self : ByteWriter, val : Int) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int24_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Bool = "mbt_gstbase_gst_byte_writer_put_int24_le"
+extern "C" fn c_gst_byte_writer_put_int24_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int24_le"
 
 ///|
 /// Writes a signed little endian 24 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_int24_le>
-pub fn ByteWriter::put_int24_le(self : ByteWriter, val : Int) -> Bool {
+pub fn ByteWriter::put_int24_le(self : ByteWriter, val : Int32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_int24_le_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2587,13 +3227,16 @@ pub fn ByteWriter::put_int24_le(self : ByteWriter, val : Int) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int32_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Bool = "mbt_gstbase_gst_byte_writer_put_int32_be"
+extern "C" fn c_gst_byte_writer_put_int32_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int32_be"
 
 ///|
 /// Writes a signed big endian 32 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_int32_be>
-pub fn ByteWriter::put_int32_be(self : ByteWriter, val : Int) -> Bool {
+pub fn ByteWriter::put_int32_be(self : ByteWriter, val : Int32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_int32_be_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2602,13 +3245,16 @@ pub fn ByteWriter::put_int32_be(self : ByteWriter, val : Int) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int32_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Bool = "mbt_gstbase_gst_byte_writer_put_int32_le"
+extern "C" fn c_gst_byte_writer_put_int32_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int32_le"
 
 ///|
 /// Writes a signed little endian 32 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_int32_le>
-pub fn ByteWriter::put_int32_le(self : ByteWriter, val : Int) -> Bool {
+pub fn ByteWriter::put_int32_le(self : ByteWriter, val : Int32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_int32_le_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2617,7 +3263,10 @@ pub fn ByteWriter::put_int32_le(self : ByteWriter, val : Int) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int64_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> Bool = "mbt_gstbase_gst_byte_writer_put_int64_be"
+extern "C" fn c_gst_byte_writer_put_int64_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int64_be"
 
 ///|
 /// Writes a signed big endian 64 bit integer to @writer.
@@ -2632,7 +3281,10 @@ pub fn ByteWriter::put_int64_be(self : ByteWriter, val : Int64) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int64_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> Bool = "mbt_gstbase_gst_byte_writer_put_int64_le"
+extern "C" fn c_gst_byte_writer_put_int64_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int64_le"
 
 ///|
 /// Writes a signed little endian 64 bit integer to @writer.
@@ -2647,13 +3299,16 @@ pub fn ByteWriter::put_int64_le(self : ByteWriter, val : Int64) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_int8_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Bool = "mbt_gstbase_gst_byte_writer_put_int8"
+extern "C" fn c_gst_byte_writer_put_int8_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_int8"
 
 ///|
 /// Writes a signed 8 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_int8>
-pub fn ByteWriter::put_int8(self : ByteWriter, val : Int) -> Bool {
+pub fn ByteWriter::put_int8(self : ByteWriter, val : Int32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_int8_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2662,7 +3317,10 @@ pub fn ByteWriter::put_int8(self : ByteWriter, val : Int) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_byte_writer_put_string_utf8_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_gstbase_gst_byte_writer_put_string_utf8"
+extern "C" fn c_gst_byte_writer_put_string_utf8_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_string_utf8"
 
 ///|
 /// Writes a NUL-terminated UTF8 string to @writer (including the terminator).
@@ -2679,7 +3337,10 @@ pub fn ByteWriter::put_string_utf8(self : ByteWriter, data : String) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint16_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt16) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint16_be"
+extern "C" fn c_gst_byte_writer_put_uint16_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt16,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint16_be"
 
 ///|
 /// Writes a unsigned big endian 16 bit integer to @writer.
@@ -2694,7 +3355,10 @@ pub fn ByteWriter::put_uint16_be(self : ByteWriter, val : UInt16) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint16_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt16) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint16_le"
+extern "C" fn c_gst_byte_writer_put_uint16_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt16,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint16_le"
 
 ///|
 /// Writes a unsigned little endian 16 bit integer to @writer.
@@ -2709,13 +3373,16 @@ pub fn ByteWriter::put_uint16_le(self : ByteWriter, val : UInt16) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint24_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint24_be"
+extern "C" fn c_gst_byte_writer_put_uint24_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint24_be"
 
 ///|
 /// Writes a unsigned big endian 24 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_uint24_be>
-pub fn ByteWriter::put_uint24_be(self : ByteWriter, val : UInt) -> Bool {
+pub fn ByteWriter::put_uint24_be(self : ByteWriter, val : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_uint24_be_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2724,13 +3391,16 @@ pub fn ByteWriter::put_uint24_be(self : ByteWriter, val : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint24_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint24_le"
+extern "C" fn c_gst_byte_writer_put_uint24_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint24_le"
 
 ///|
 /// Writes a unsigned little endian 24 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_uint24_le>
-pub fn ByteWriter::put_uint24_le(self : ByteWriter, val : UInt) -> Bool {
+pub fn ByteWriter::put_uint24_le(self : ByteWriter, val : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_uint24_le_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2739,13 +3409,16 @@ pub fn ByteWriter::put_uint24_le(self : ByteWriter, val : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint32_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint32_be"
+extern "C" fn c_gst_byte_writer_put_uint32_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint32_be"
 
 ///|
 /// Writes a unsigned big endian 32 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_uint32_be>
-pub fn ByteWriter::put_uint32_be(self : ByteWriter, val : UInt) -> Bool {
+pub fn ByteWriter::put_uint32_be(self : ByteWriter, val : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_uint32_be_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2754,13 +3427,16 @@ pub fn ByteWriter::put_uint32_be(self : ByteWriter, val : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint32_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint32_le"
+extern "C" fn c_gst_byte_writer_put_uint32_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint32_le"
 
 ///|
 /// Writes a unsigned little endian 32 bit integer to @writer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbytewriter.html#gst_byte_writer_put_uint32_le>
-pub fn ByteWriter::put_uint32_le(self : ByteWriter, val : UInt) -> Bool {
+pub fn ByteWriter::put_uint32_le(self : ByteWriter, val : UInt32) -> Bool {
   let self_h = self.0
   let raw = c_gst_byte_writer_put_uint32_le_method_ByteWriter(self_h, val)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2769,7 +3445,10 @@ pub fn ByteWriter::put_uint32_le(self : ByteWriter, val : UInt) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint64_be_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint64_be"
+extern "C" fn c_gst_byte_writer_put_uint64_be_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint64_be"
 
 ///|
 /// Writes a unsigned big endian 64 bit integer to @writer.
@@ -2784,7 +3463,10 @@ pub fn ByteWriter::put_uint64_be(self : ByteWriter, val : UInt64) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint64_le_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint64_le"
+extern "C" fn c_gst_byte_writer_put_uint64_le_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint64_le"
 
 ///|
 /// Writes a unsigned little endian 64 bit integer to @writer.
@@ -2799,7 +3481,10 @@ pub fn ByteWriter::put_uint64_le(self : ByteWriter, val : UInt64) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_put_uint8_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Byte) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint8"
+extern "C" fn c_gst_byte_writer_put_uint8_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Byte,
+) -> Bool = "mbt_gstbase_gst_byte_writer_put_uint8"
 
 ///|
 /// Writes a unsigned 8 bit integer to @writer.
@@ -2814,7 +3499,9 @@ pub fn ByteWriter::put_uint8(self : ByteWriter, val : Byte) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_reset_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_byte_writer_reset"
+extern "C" fn c_gst_byte_writer_reset_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_byte_writer_reset"
 
 ///|
 /// Resets @writer and frees the data if it's
@@ -2829,7 +3516,9 @@ pub fn ByteWriter::reset(self : ByteWriter) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_byte_writer_reset_and_get_buffer_method_ByteWriter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_byte_writer_reset_and_get_buffer"
+extern "C" fn c_gst_byte_writer_reset_and_get_buffer_method_ByteWriter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_byte_writer_reset_and_get_buffer"
 
 ///|
 /// Resets @writer and returns the current data as buffer.
@@ -2853,7 +3542,9 @@ pub struct CollectData(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstCollectData` handle.
-pub fn CollectData::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> CollectData {
+pub fn CollectData::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> CollectData {
   CollectData(handle)
 }
 
@@ -2864,12 +3555,12 @@ pub fn CollectData::as_boxed(self : CollectData) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for CollectData with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for CollectData with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for CollectData with equal(self, other) {
+pub impl Eq for CollectData with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2877,7 +3568,7 @@ pub impl Eq for CollectData with equal(self, other) {
 pub extend CollectData with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CollectData with hash_combine(self, hasher) {
+pub impl Hash for CollectData with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2885,7 +3576,7 @@ pub impl Hash for CollectData with hash_combine(self, hasher) {
 pub extend CollectData with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CollectData with output(self, logger) {
+pub impl Show for CollectData with fn output(self, logger) {
   logger.write_string("CollectData@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2893,7 +3584,7 @@ pub impl Show for CollectData with output(self, logger) {
 pub extend CollectData with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CollectData with to_repr(self) {
+pub impl @debug.Debug for CollectData with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2917,23 +3608,27 @@ pub struct DataQueueSize(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstDataQueueSize` handle.
-pub fn DataQueueSize::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> DataQueueSize {
+pub fn DataQueueSize::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> DataQueueSize {
   DataQueueSize(handle)
 }
 
 ///|
 /// The underlying `GstDataQueueSize` handle.
-pub fn DataQueueSize::as_boxed(self : DataQueueSize) -> @LinuxRuntime.BoxedHandle {
+pub fn DataQueueSize::as_boxed(
+  self : DataQueueSize,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for DataQueueSize with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for DataQueueSize with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for DataQueueSize with equal(self, other) {
+pub impl Eq for DataQueueSize with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2941,7 +3636,7 @@ pub impl Eq for DataQueueSize with equal(self, other) {
 pub extend DataQueueSize with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DataQueueSize with hash_combine(self, hasher) {
+pub impl Hash for DataQueueSize with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2949,7 +3644,7 @@ pub impl Hash for DataQueueSize with hash_combine(self, hasher) {
 pub extend DataQueueSize with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DataQueueSize with output(self, logger) {
+pub impl Show for DataQueueSize with fn output(self, logger) {
   logger.write_string("DataQueueSize@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2957,7 +3652,7 @@ pub impl Show for DataQueueSize with output(self, logger) {
 pub extend DataQueueSize with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DataQueueSize with to_repr(self) {
+pub impl @debug.Debug for DataQueueSize with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2965,21 +3660,31 @@ pub impl @debug.Debug for DataQueueSize with to_repr(self) {
 pub extend DataQueueSize with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_DataQueueSize_new_fields(f_visible : UInt, f_bytes : UInt, f_time : UInt64) -> @LinuxRuntime.BoxedHandle = "mbt_gstbase_data_queue_size_new_fields"
+extern "C" fn c_DataQueueSize_new_fields(
+  f_visible : UInt32,
+  f_bytes : UInt32,
+  f_time : UInt64,
+) -> @LinuxRuntime.BoxedHandle = "mbt_gstbase_data_queue_size_new_fields"
 
 ///|
 /// A new `mbt_gstbase_rec_DataQueueSize` from its fields (copied into a boxed value).
-pub fn DataQueueSize::new(visible? : UInt = 0, bytes? : UInt = 0, time? : UInt64 = 0) -> DataQueueSize {
+pub fn DataQueueSize::new(
+  visible~ : UInt32 = 0,
+  bytes~ : UInt32 = 0,
+  time~ : UInt64 = 0,
+) -> DataQueueSize {
   DataQueueSize(c_DataQueueSize_new_fields(visible, bytes, time))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_DataQueueSize_get_visible(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_data_queue_size_get_visible"
+extern "C" fn c_DataQueueSize_get_visible(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_data_queue_size_get_visible"
 
 ///|
 /// The `visible` field of `mbt_gstbase_rec_DataQueueSize`.
-pub fn DataQueueSize::visible(self : DataQueueSize) -> UInt {
+pub fn DataQueueSize::visible(self : DataQueueSize) -> UInt32 {
   let v = c_DataQueueSize_get_visible(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -2987,22 +3692,27 @@ pub fn DataQueueSize::visible(self : DataQueueSize) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_DataQueueSize_set_visible(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_gstbase_data_queue_size_set_visible"
+extern "C" fn c_DataQueueSize_set_visible(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_gstbase_data_queue_size_set_visible"
 
 ///|
 /// Set the `visible` field of `mbt_gstbase_rec_DataQueueSize`.
-pub fn DataQueueSize::set_visible(self : DataQueueSize, val : UInt) -> Unit {
+pub fn DataQueueSize::set_visible(self : DataQueueSize, val : UInt32) -> Unit {
   c_DataQueueSize_set_visible(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_DataQueueSize_get_bytes(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstbase_data_queue_size_get_bytes"
+extern "C" fn c_DataQueueSize_get_bytes(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstbase_data_queue_size_get_bytes"
 
 ///|
 /// The `bytes` field of `mbt_gstbase_rec_DataQueueSize`.
-pub fn DataQueueSize::bytes(self : DataQueueSize) -> UInt {
+pub fn DataQueueSize::bytes(self : DataQueueSize) -> UInt32 {
   let v = c_DataQueueSize_get_bytes(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -3010,11 +3720,14 @@ pub fn DataQueueSize::bytes(self : DataQueueSize) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_DataQueueSize_set_bytes(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_gstbase_data_queue_size_set_bytes"
+extern "C" fn c_DataQueueSize_set_bytes(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_gstbase_data_queue_size_set_bytes"
 
 ///|
 /// Set the `bytes` field of `mbt_gstbase_rec_DataQueueSize`.
-pub fn DataQueueSize::set_bytes(self : DataQueueSize, val : UInt) -> Unit {
+pub fn DataQueueSize::set_bytes(self : DataQueueSize, val : UInt32) -> Unit {
   c_DataQueueSize_set_bytes(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -3033,7 +3746,10 @@ pub fn DataQueueSize::time(self : DataQueueSize) -> UInt64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_DataQueueSize_set_time(h : @LinuxRuntime.BoxedHandle, val : UInt64) -> Unit = "mbt_gstbase_data_queue_size_set_time"
+extern "C" fn c_DataQueueSize_set_time(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt64,
+) -> Unit = "mbt_gstbase_data_queue_size_set_time"
 
 ///|
 /// Set the `time` field of `mbt_gstbase_rec_DataQueueSize`.
@@ -3050,7 +3766,9 @@ pub struct FlowCombiner(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstFlowCombiner` handle.
-pub fn FlowCombiner::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> FlowCombiner {
+pub fn FlowCombiner::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> FlowCombiner {
   FlowCombiner(handle)
 }
 
@@ -3061,12 +3779,12 @@ pub fn FlowCombiner::as_boxed(self : FlowCombiner) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for FlowCombiner with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for FlowCombiner with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for FlowCombiner with equal(self, other) {
+pub impl Eq for FlowCombiner with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3074,7 +3792,7 @@ pub impl Eq for FlowCombiner with equal(self, other) {
 pub extend FlowCombiner with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FlowCombiner with hash_combine(self, hasher) {
+pub impl Hash for FlowCombiner with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3082,7 +3800,7 @@ pub impl Hash for FlowCombiner with hash_combine(self, hasher) {
 pub extend FlowCombiner with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FlowCombiner with output(self, logger) {
+pub impl Show for FlowCombiner with fn output(self, logger) {
   logger.write_string("FlowCombiner@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3090,7 +3808,7 @@ pub impl Show for FlowCombiner with output(self, logger) {
 pub extend FlowCombiner with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FlowCombiner with to_repr(self) {
+pub impl @debug.Debug for FlowCombiner with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3107,12 +3825,12 @@ pub fn FlowCombiner::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FlowCombiner with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for FlowCombiner with fn from_boxed(h) {
   FlowCombiner(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FlowCombiner with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for FlowCombiner with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FlowCombiner_get_type())
 }
 
@@ -3133,7 +3851,10 @@ pub fn FlowCombiner::new() -> FlowCombiner {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_flow_combiner_add_pad_method_FlowCombiner(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_flow_combiner_add_pad"
+extern "C" fn c_gst_flow_combiner_add_pad_method_FlowCombiner(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_flow_combiner_add_pad"
 
 ///|
 /// Adds a new #GstPad to the #GstFlowCombiner.
@@ -3149,7 +3870,9 @@ pub fn FlowCombiner::add_pad(self : FlowCombiner, pad : &@Gst.IsPad) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_flow_combiner_clear_method_FlowCombiner(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_flow_combiner_clear"
+extern "C" fn c_gst_flow_combiner_clear_method_FlowCombiner(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_flow_combiner_clear"
 
 ///|
 /// Removes all pads from a #GstFlowCombiner and resets it to its initial state.
@@ -3163,7 +3886,10 @@ pub fn FlowCombiner::clear(self : FlowCombiner) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_flow_combiner_remove_pad_method_FlowCombiner(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_flow_combiner_remove_pad"
+extern "C" fn c_gst_flow_combiner_remove_pad_method_FlowCombiner(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_flow_combiner_remove_pad"
 
 ///|
 /// Removes a #GstPad from the #GstFlowCombiner.
@@ -3179,7 +3905,9 @@ pub fn FlowCombiner::remove_pad(self : FlowCombiner, pad : &@Gst.IsPad) -> Unit 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_flow_combiner_reset_method_FlowCombiner(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_flow_combiner_reset"
+extern "C" fn c_gst_flow_combiner_reset_method_FlowCombiner(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_flow_combiner_reset"
 
 ///|
 /// Reset flow combiner and all pads to their initial state without removing pads.
@@ -3193,32 +3921,53 @@ pub fn FlowCombiner::reset(self : FlowCombiner) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_flow_combiner_update_flow_method_FlowCombiner(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Int = "mbt_gstbase_gst_flow_combiner_update_flow"
+extern "C" fn c_gst_flow_combiner_update_flow_method_FlowCombiner(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Int32 = "mbt_gstbase_gst_flow_combiner_update_flow"
 
 ///|
 /// Computes the combined flow return for the pads in it.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstflowcombiner.html#gst_flow_combiner_update_flow>
-pub fn FlowCombiner::update_flow(self : FlowCombiner, fret : @Gst.FlowReturn) -> @Gst.FlowReturn {
+pub fn FlowCombiner::update_flow(
+  self : FlowCombiner,
+  fret : @Gst.FlowReturn,
+) -> @Gst.FlowReturn {
   let self_h = self.0
-  let raw = c_gst_flow_combiner_update_flow_method_FlowCombiner(self_h, fret.to_raw())
+  let raw = c_gst_flow_combiner_update_flow_method_FlowCombiner(
+    self_h,
+    fret.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @Gst.FlowReturn::from_raw(raw)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_flow_combiner_update_pad_flow_method_FlowCombiner(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int) -> Int = "mbt_gstbase_gst_flow_combiner_update_pad_flow"
+extern "C" fn c_gst_flow_combiner_update_pad_flow_method_FlowCombiner(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+) -> Int32 = "mbt_gstbase_gst_flow_combiner_update_pad_flow"
 
 ///|
 /// Sets the provided pad's last flow return to provided value and computes
 /// the combined flow return for the pads in it.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstflowcombiner.html#gst_flow_combiner_update_pad_flow>
-pub fn FlowCombiner::update_pad_flow(self : FlowCombiner, pad : &@Gst.IsPad, fret : @Gst.FlowReturn) -> @Gst.FlowReturn {
+pub fn FlowCombiner::update_pad_flow(
+  self : FlowCombiner,
+  pad : &@Gst.IsPad,
+  fret : @Gst.FlowReturn,
+) -> @Gst.FlowReturn {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(pad)
-  let raw = c_gst_flow_combiner_update_pad_flow_method_FlowCombiner(self_h, arg_0, fret.to_raw())
+  let raw = c_gst_flow_combiner_update_pad_flow_method_FlowCombiner(
+    self_h,
+    arg_0,
+    fret.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @Gst.FlowReturn::from_raw(raw)
@@ -3238,143 +3987,148 @@ extern "C" fn c_Adapter_get_type() -> UInt64 = "mbt_gstbase_gst_adapter_get_type
 ///|
 /// Methods of `Adapter`, available on it and every subtype; `as_gstbase_adapter` upcasts.
 pub(open) trait IsAdapter: @GObject.IsObject {
-  as_gstbase_adapter(Self) -> Adapter
+  fn as_gstbase_adapter(Self) -> Adapter
   /// Gets the maximum amount of bytes available, that is it returns the maximum
   /// value that can be supplied to gst_adapter_map() without that function
   /// returning %NULL.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_available>
-  available(Self) -> UInt64 = _
+  fn available(Self) -> UInt64 = _
   /// Gets the maximum number of bytes that are immediately available without
   /// requiring any expensive operations (like copying the data into a
   /// temporary buffer).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_available_fast>
-  available_fast(Self) -> UInt64 = _
+  fn available_fast(Self) -> UInt64 = _
   /// Removes all buffers from @adapter.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_clear>
-  clear(Self) -> Unit = _
+  fn clear(Self) -> Unit = _
   /// Similar to gst_adapter_copy, but more suitable for language bindings. @size
   /// bytes of data starting at @offset will be copied out of the buffers contained
   /// in @adapter and into a new #GBytes structure which is returned. Depending on
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_copy_bytes>
-  copy_bytes(Self, UInt64, UInt64) -> Bytes = _
+  fn copy_bytes(Self, UInt64, UInt64) -> Bytes = _
   /// Get the distance in bytes since the last buffer with the
   /// %GST_BUFFER_FLAG_DISCONT flag.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_distance_from_discont>
-  distance_from_discont(Self) -> UInt64 = _
+  fn distance_from_discont(Self) -> UInt64 = _
   /// Get the DTS that was on the last buffer with the GST_BUFFER_FLAG_DISCONT
   /// flag, or GST_CLOCK_TIME_NONE.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_dts_at_discont>
-  dts_at_discont(Self) -> UInt64 = _
+  fn dts_at_discont(Self) -> UInt64 = _
   /// Flushes the first @flush bytes in the @adapter. The caller must ensure that
   /// at least this many bytes are available.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_flush>
-  flush(Self, UInt64) -> Unit = _
+  fn flush(Self, UInt64) -> Unit = _
   /// Returns a #GstBuffer containing the first @nbytes of the @adapter, but
   /// does not flush them from the adapter. See gst_adapter_take_buffer()
   /// for details.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_get_buffer>
-  get_buffer(Self, UInt64) -> @Gst.Buffer? = _
+  fn get_buffer(Self, UInt64) -> @Gst.Buffer? = _
   /// Returns a #GstBuffer containing the first @nbytes of the @adapter, but
   /// does not flush them from the adapter. See gst_adapter_take_buffer_fast()
   /// for details.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_get_buffer_fast>
-  get_buffer_fast(Self, UInt64) -> @Gst.Buffer? = _
+  fn get_buffer_fast(Self, UInt64) -> @Gst.Buffer? = _
   /// Returns a #GstBufferList of buffers containing the first @nbytes bytes of
   /// the @adapter but does not flush them from the adapter. See
   /// gst_adapter_take_buffer_list() for details.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_get_buffer_list>
-  get_buffer_list(Self, UInt64) -> @Gst.BufferList? = _
+  fn get_buffer_list(Self, UInt64) -> @Gst.BufferList? = _
   /// Scan for pattern @pattern with applied mask @mask in the adapter data,
   /// starting from offset @offset.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_masked_scan_uint32>
-  masked_scan_uint32(Self, UInt, UInt, UInt64, UInt64) -> Int64 = _
+  fn masked_scan_uint32(Self, UInt32, UInt32, UInt64, UInt64) -> Int64 = _
   /// Scan for pattern @pattern with applied mask @mask in the adapter data,
   /// starting from offset @offset.  If a match is found, the value that matched
   /// is returned through @value, otherwise @value is left untouched.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_masked_scan_uint32_peek>
-  masked_scan_uint32_peek(Self, UInt, UInt, UInt64, UInt64) -> (Int64, UInt) = _
+  fn masked_scan_uint32_peek(Self, UInt32, UInt32, UInt64, UInt64) -> (
+    Int64,
+    UInt32,
+  ) = _
   /// Get the offset that was on the last buffer with the GST_BUFFER_FLAG_DISCONT
   /// flag, or GST_BUFFER_OFFSET_NONE.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_offset_at_discont>
-  offset_at_discont(Self) -> UInt64 = _
+  fn offset_at_discont(Self) -> UInt64 = _
   /// Get the dts that was before the current byte in the adapter. When
   /// @distance is given, the amount of bytes between the dts and the current
   /// position is returned.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_prev_dts>
-  prev_dts(Self) -> (UInt64, UInt64) = _
+  fn prev_dts(Self) -> (UInt64, UInt64) = _
   /// Get the dts that was before the byte at offset @offset in the adapter. When
   /// @distance is given, the amount of bytes between the dts and the current
   /// position is returned.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_prev_dts_at_offset>
-  prev_dts_at_offset(Self, UInt64) -> (UInt64, UInt64) = _
+  fn prev_dts_at_offset(Self, UInt64) -> (UInt64, UInt64) = _
   /// Get the offset that was before the current byte in the adapter. When
   /// @distance is given, the amount of bytes between the offset and the current
   /// position is returned.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_prev_offset>
-  prev_offset(Self) -> (UInt64, UInt64) = _
+  fn prev_offset(Self) -> (UInt64, UInt64) = _
   /// Get the pts that was before the current byte in the adapter. When
   /// @distance is given, the amount of bytes between the pts and the current
   /// position is returned.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_prev_pts>
-  prev_pts(Self) -> (UInt64, UInt64) = _
+  fn prev_pts(Self) -> (UInt64, UInt64) = _
   /// Get the pts that was before the byte at offset @offset in the adapter. When
   /// @distance is given, the amount of bytes between the pts and the current
   /// position is returned.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_prev_pts_at_offset>
-  prev_pts_at_offset(Self, UInt64) -> (UInt64, UInt64) = _
+  fn prev_pts_at_offset(Self, UInt64) -> (UInt64, UInt64) = _
   /// Get the PTS that was on the last buffer with the GST_BUFFER_FLAG_DISCONT
   /// flag, or GST_CLOCK_TIME_NONE.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_pts_at_discont>
-  pts_at_discont(Self) -> UInt64 = _
+  fn pts_at_discont(Self) -> UInt64 = _
   /// Returns a #GstBuffer containing the first @nbytes bytes of the
   /// @adapter. The returned bytes will be flushed from the adapter.
   /// This function is potentially more performant than
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_take_buffer>
-  take_buffer(Self, UInt64) -> @Gst.Buffer? = _
+  fn take_buffer(Self, UInt64) -> @Gst.Buffer? = _
   /// Returns a #GstBuffer containing the first @nbytes of the @adapter.
   /// The returned bytes will be flushed from the adapter.  This function
   /// is potentially more performant than gst_adapter_take_buffer() since
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_take_buffer_fast>
-  take_buffer_fast(Self, UInt64) -> @Gst.Buffer? = _
+  fn take_buffer_fast(Self, UInt64) -> @Gst.Buffer? = _
   /// Returns a #GstBufferList of buffers containing the first @nbytes bytes of
   /// the @adapter. The returned bytes will be flushed from the adapter.
   /// When the caller can deal with individual buffers, this function is more
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_take_buffer_list>
-  take_buffer_list(Self, UInt64) -> @Gst.BufferList? = _
+  fn take_buffer_list(Self, UInt64) -> @Gst.BufferList? = _
   /// Releases the memory obtained with the last gst_adapter_map().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstadapter.html#gst_adapter_unmap>
-  unmap(Self) -> Unit = _
+  fn unmap(Self) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_available_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_adapter_available"
+extern "C" fn c_gst_adapter_available_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_adapter_available"
 
 ///|
-impl IsAdapter with available(self) {
+impl IsAdapter with fn available(self) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_available_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3383,10 +4137,12 @@ impl IsAdapter with available(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_available_fast_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_adapter_available_fast"
+extern "C" fn c_gst_adapter_available_fast_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_adapter_available_fast"
 
 ///|
-impl IsAdapter with available_fast(self) {
+impl IsAdapter with fn available_fast(self) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_available_fast_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3395,10 +4151,12 @@ impl IsAdapter with available_fast(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_clear_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_adapter_clear"
+extern "C" fn c_gst_adapter_clear_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_adapter_clear"
 
 ///|
-impl IsAdapter with clear(self) {
+impl IsAdapter with fn clear(self) {
   let self_h = self.as_gstbase_adapter().0
   c_gst_adapter_clear_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3406,10 +4164,14 @@ impl IsAdapter with clear(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_copy_bytes_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_copy_bytes"
+extern "C" fn c_gst_adapter_copy_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_copy_bytes"
 
 ///|
-impl IsAdapter with copy_bytes(self, offset : UInt64, size : UInt64) {
+impl IsAdapter with fn copy_bytes(self, offset : UInt64, size : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_copy_bytes_method_(self_h, offset, size)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3421,10 +4183,12 @@ impl IsAdapter with copy_bytes(self, offset : UInt64, size : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_distance_from_discont_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_adapter_distance_from_discont"
+extern "C" fn c_gst_adapter_distance_from_discont_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_adapter_distance_from_discont"
 
 ///|
-impl IsAdapter with distance_from_discont(self) {
+impl IsAdapter with fn distance_from_discont(self) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_distance_from_discont_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3433,10 +4197,12 @@ impl IsAdapter with distance_from_discont(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_dts_at_discont_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_adapter_dts_at_discont"
+extern "C" fn c_gst_adapter_dts_at_discont_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_adapter_dts_at_discont"
 
 ///|
-impl IsAdapter with dts_at_discont(self) {
+impl IsAdapter with fn dts_at_discont(self) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_dts_at_discont_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3445,10 +4211,13 @@ impl IsAdapter with dts_at_discont(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_flush_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstbase_gst_adapter_flush"
+extern "C" fn c_gst_adapter_flush_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstbase_gst_adapter_flush"
 
 ///|
-impl IsAdapter with flush(self, flush : UInt64) {
+impl IsAdapter with fn flush(self, flush : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   c_gst_adapter_flush_method_(self_h, flush)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3456,10 +4225,13 @@ impl IsAdapter with flush(self, flush : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_get_buffer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_get_buffer"
+extern "C" fn c_gst_adapter_get_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_get_buffer"
 
 ///|
-impl IsAdapter with get_buffer(self, nbytes : UInt64) {
+impl IsAdapter with fn get_buffer(self, nbytes : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_get_buffer_method_(self_h, nbytes)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3468,10 +4240,13 @@ impl IsAdapter with get_buffer(self, nbytes : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_get_buffer_fast_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_get_buffer_fast"
+extern "C" fn c_gst_adapter_get_buffer_fast_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_get_buffer_fast"
 
 ///|
-impl IsAdapter with get_buffer_fast(self, nbytes : UInt64) {
+impl IsAdapter with fn get_buffer_fast(self, nbytes : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_get_buffer_fast_method_(self_h, nbytes)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3480,10 +4255,13 @@ impl IsAdapter with get_buffer_fast(self, nbytes : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_get_buffer_list_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_get_buffer_list"
+extern "C" fn c_gst_adapter_get_buffer_list_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_get_buffer_list"
 
 ///|
-impl IsAdapter with get_buffer_list(self, nbytes : UInt64) {
+impl IsAdapter with fn get_buffer_list(self, nbytes : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_get_buffer_list_method_(self_h, nbytes)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3492,35 +4270,66 @@ impl IsAdapter with get_buffer_list(self, nbytes : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_masked_scan_uint32_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : UInt, p_2 : UInt64, p_3 : UInt64) -> Int64 = "mbt_gstbase_gst_adapter_masked_scan_uint32"
+extern "C" fn c_gst_adapter_masked_scan_uint32_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt64,
+  p_3 : UInt64,
+) -> Int64 = "mbt_gstbase_gst_adapter_masked_scan_uint32"
 
 ///|
-impl IsAdapter with masked_scan_uint32(self, mask : UInt, pattern : UInt, offset : UInt64, size : UInt64) {
+impl IsAdapter with fn masked_scan_uint32(
+  self,
+  mask : UInt32,
+  pattern : UInt32,
+  offset : UInt64,
+  size : UInt64,
+) {
   let self_h = self.as_gstbase_adapter().0
-  let raw = c_gst_adapter_masked_scan_uint32_method_(self_h, mask, pattern, offset, size)
+  let raw = c_gst_adapter_masked_scan_uint32_method_(
+    self_h, mask, pattern, offset, size,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   raw
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_adapter_masked_scan_uint32_peek_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : UInt, p_2 : UInt64, p_3 : UInt64, out_buf : FixedArray[UInt64]) -> Int64 = "mbt_gstbase_gst_adapter_masked_scan_uint32_peek"
+extern "C" fn c_gst_adapter_masked_scan_uint32_peek_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt64,
+  p_3 : UInt64,
+  out_buf : FixedArray[UInt64],
+) -> Int64 = "mbt_gstbase_gst_adapter_masked_scan_uint32_peek"
 
 ///|
-impl IsAdapter with masked_scan_uint32_peek(self, mask : UInt, pattern : UInt, offset : UInt64, size : UInt64) {
+impl IsAdapter with fn masked_scan_uint32_peek(
+  self,
+  mask : UInt32,
+  pattern : UInt32,
+  offset : UInt64,
+  size : UInt64,
+) {
   let self_h = self.as_gstbase_adapter().0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_adapter_masked_scan_uint32_peek_method_(self_h, mask, pattern, offset, size, out_buf)
+  let raw = c_gst_adapter_masked_scan_uint32_peek_method_(
+    self_h, mask, pattern, offset, size, out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   (raw, out_buf[0].to_uint())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_offset_at_discont_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_adapter_offset_at_discont"
+extern "C" fn c_gst_adapter_offset_at_discont_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_adapter_offset_at_discont"
 
 ///|
-impl IsAdapter with offset_at_discont(self) {
+impl IsAdapter with fn offset_at_discont(self) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_offset_at_discont_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3529,10 +4338,13 @@ impl IsAdapter with offset_at_discont(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_adapter_prev_dts_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> UInt64 = "mbt_gstbase_gst_adapter_prev_dts"
+extern "C" fn c_gst_adapter_prev_dts_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> UInt64 = "mbt_gstbase_gst_adapter_prev_dts"
 
 ///|
-impl IsAdapter with prev_dts(self) {
+impl IsAdapter with fn prev_dts(self) {
   let self_h = self.as_gstbase_adapter().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_adapter_prev_dts_method_(self_h, out_buf)
@@ -3542,10 +4354,14 @@ impl IsAdapter with prev_dts(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_adapter_prev_dts_at_offset_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, out_buf : FixedArray[UInt64]) -> UInt64 = "mbt_gstbase_gst_adapter_prev_dts_at_offset"
+extern "C" fn c_gst_adapter_prev_dts_at_offset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  out_buf : FixedArray[UInt64],
+) -> UInt64 = "mbt_gstbase_gst_adapter_prev_dts_at_offset"
 
 ///|
-impl IsAdapter with prev_dts_at_offset(self, offset : UInt64) {
+impl IsAdapter with fn prev_dts_at_offset(self, offset : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_adapter_prev_dts_at_offset_method_(self_h, offset, out_buf)
@@ -3555,10 +4371,13 @@ impl IsAdapter with prev_dts_at_offset(self, offset : UInt64) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_adapter_prev_offset_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> UInt64 = "mbt_gstbase_gst_adapter_prev_offset"
+extern "C" fn c_gst_adapter_prev_offset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> UInt64 = "mbt_gstbase_gst_adapter_prev_offset"
 
 ///|
-impl IsAdapter with prev_offset(self) {
+impl IsAdapter with fn prev_offset(self) {
   let self_h = self.as_gstbase_adapter().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_adapter_prev_offset_method_(self_h, out_buf)
@@ -3568,10 +4387,13 @@ impl IsAdapter with prev_offset(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_adapter_prev_pts_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> UInt64 = "mbt_gstbase_gst_adapter_prev_pts"
+extern "C" fn c_gst_adapter_prev_pts_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> UInt64 = "mbt_gstbase_gst_adapter_prev_pts"
 
 ///|
-impl IsAdapter with prev_pts(self) {
+impl IsAdapter with fn prev_pts(self) {
   let self_h = self.as_gstbase_adapter().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_adapter_prev_pts_method_(self_h, out_buf)
@@ -3581,10 +4403,14 @@ impl IsAdapter with prev_pts(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_adapter_prev_pts_at_offset_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, out_buf : FixedArray[UInt64]) -> UInt64 = "mbt_gstbase_gst_adapter_prev_pts_at_offset"
+extern "C" fn c_gst_adapter_prev_pts_at_offset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  out_buf : FixedArray[UInt64],
+) -> UInt64 = "mbt_gstbase_gst_adapter_prev_pts_at_offset"
 
 ///|
-impl IsAdapter with prev_pts_at_offset(self, offset : UInt64) {
+impl IsAdapter with fn prev_pts_at_offset(self, offset : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_adapter_prev_pts_at_offset_method_(self_h, offset, out_buf)
@@ -3594,10 +4420,12 @@ impl IsAdapter with prev_pts_at_offset(self, offset : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_pts_at_discont_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_adapter_pts_at_discont"
+extern "C" fn c_gst_adapter_pts_at_discont_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_adapter_pts_at_discont"
 
 ///|
-impl IsAdapter with pts_at_discont(self) {
+impl IsAdapter with fn pts_at_discont(self) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_pts_at_discont_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3606,10 +4434,13 @@ impl IsAdapter with pts_at_discont(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_take_buffer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_take_buffer"
+extern "C" fn c_gst_adapter_take_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_take_buffer"
 
 ///|
-impl IsAdapter with take_buffer(self, nbytes : UInt64) {
+impl IsAdapter with fn take_buffer(self, nbytes : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_take_buffer_method_(self_h, nbytes)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3618,10 +4449,13 @@ impl IsAdapter with take_buffer(self, nbytes : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_take_buffer_fast_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_take_buffer_fast"
+extern "C" fn c_gst_adapter_take_buffer_fast_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_take_buffer_fast"
 
 ///|
-impl IsAdapter with take_buffer_fast(self, nbytes : UInt64) {
+impl IsAdapter with fn take_buffer_fast(self, nbytes : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_take_buffer_fast_method_(self_h, nbytes)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3630,10 +4464,13 @@ impl IsAdapter with take_buffer_fast(self, nbytes : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_take_buffer_list_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_take_buffer_list"
+extern "C" fn c_gst_adapter_take_buffer_list_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_adapter_take_buffer_list"
 
 ///|
-impl IsAdapter with take_buffer_list(self, nbytes : UInt64) {
+impl IsAdapter with fn take_buffer_list(self, nbytes : UInt64) {
   let self_h = self.as_gstbase_adapter().0
   let raw = c_gst_adapter_take_buffer_list_method_(self_h, nbytes)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3642,10 +4479,12 @@ impl IsAdapter with take_buffer_list(self, nbytes : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_adapter_unmap_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_adapter_unmap"
+extern "C" fn c_gst_adapter_unmap_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_adapter_unmap"
 
 ///|
-impl IsAdapter with unmap(self) {
+impl IsAdapter with fn unmap(self) {
   let self_h = self.as_gstbase_adapter().0
   c_gst_adapter_unmap_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3667,27 +4506,37 @@ pub fn Adapter::new() -> Adapter {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Adapter with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Adapter with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Adapter with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Adapter with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Adapter::tap(self : Adapter, f : (Adapter) -> Unit raise?) -> Adapter raise? {
+pub fn Adapter::tap(
+  self : Adapter,
+  f : (Adapter) -> Unit raise?,
+) -> Adapter raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Adapter with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Adapter with fn from_gobject(h) {
   Adapter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Adapter with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Adapter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Adapter_get_type())
 }
 
@@ -3701,7 +4550,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Adapter::cast(obj : S) -> Adapter? {
 }
 
 ///|
-pub impl Eq for Adapter with equal(self, other) {
+pub impl Eq for Adapter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3709,7 +4558,7 @@ pub impl Eq for Adapter with equal(self, other) {
 pub extend Adapter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Adapter with hash_combine(self, hasher) {
+pub impl Hash for Adapter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3717,7 +4566,7 @@ pub impl Hash for Adapter with hash_combine(self, hasher) {
 pub extend Adapter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Adapter with output(self, logger) {
+pub impl Show for Adapter with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -3725,7 +4574,7 @@ pub impl Show for Adapter with output(self, logger) {
 pub extend Adapter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Adapter with to_repr(self) {
+pub impl @debug.Debug for Adapter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3733,15 +4582,40 @@ pub impl @debug.Debug for Adapter with to_repr(self) {
 pub extend Adapter with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAdapter for Adapter with as_gstbase_adapter(self) {
+pub impl IsAdapter for Adapter with fn as_gstbase_adapter(self) {
   self
 }
 
 ///|
-pub extend Adapter with IsAdapter::{as_gstbase_adapter, available, available_fast, clear, copy_bytes, distance_from_discont, dts_at_discont, flush, get_buffer, get_buffer_fast, get_buffer_list, masked_scan_uint32, masked_scan_uint32_peek, offset_at_discont, prev_dts, prev_dts_at_offset, prev_offset, prev_pts, prev_pts_at_offset, pts_at_discont, take_buffer, take_buffer_fast, take_buffer_list, unmap}
+pub extend Adapter with IsAdapter::{
+  as_gstbase_adapter,
+  available,
+  available_fast,
+  clear,
+  copy_bytes,
+  distance_from_discont,
+  dts_at_discont,
+  flush,
+  get_buffer,
+  get_buffer_fast,
+  get_buffer_list,
+  masked_scan_uint32,
+  masked_scan_uint32_peek,
+  offset_at_discont,
+  prev_dts,
+  prev_dts_at_offset,
+  prev_offset,
+  prev_pts,
+  prev_pts_at_offset,
+  pts_at_discont,
+  take_buffer,
+  take_buffer_fast,
+  take_buffer_list,
+  unmap,
+}
 
 ///|
-pub impl @GObject.IsObject for Adapter with as_gobject_object(self) {
+pub impl @GObject.IsObject for Adapter with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -3750,12 +4624,41 @@ pub impl @GObject.IsObject for Adapter with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Adapter::connect_notify(self : Adapter, f : (Adapter, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Adapter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Adapter::connect_notify(
+  self : Adapter,
+  f : (Adapter, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Adapter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Adapter with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Adapter with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Manages a set of pads with the purpose of aggregating their buffers.
@@ -3770,108 +4673,132 @@ extern "C" fn c_Aggregator_get_type() -> UInt64 = "mbt_gstbase_gst_aggregator_ge
 ///|
 /// Methods of `Aggregator`, available on it and every subtype; `as_gstbase_aggregator` upcasts.
 pub(open) trait IsAggregator: @Gst.IsElement {
-  as_gstbase_aggregator(Self) -> Aggregator
+  fn as_gstbase_aggregator(Self) -> Aggregator
   /// Lets #GstAggregator sub-classes get the memory @allocator
   /// acquired by the base class and its @params.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_get_allocator>
-  allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
+  fn allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_get_buffer_pool>
-  buffer_pool(Self) -> @Gst.BufferPool? = _
+  fn buffer_pool(Self) -> @Gst.BufferPool? = _
   /// Subclasses may use the return value to inform whether they should return
   /// %GST_FLOW_EOS from their aggregate implementation.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_get_force_live>
-  force_live(Self) -> Bool = _
+  fn force_live(Self) -> Bool = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_get_ignore_inactive_pads>
-  ignore_inactive_pads(Self) -> Bool = _
+  fn ignore_inactive_pads(Self) -> Bool = _
   /// Retrieves the latency values reported by @self in response to the latency
   /// query, or %GST_CLOCK_TIME_NONE if there is not live source connected and the element
   /// will not wait for the clock.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_get_latency>
-  latency(Self) -> UInt64 = _
+  fn latency(Self) -> UInt64 = _
   /// Negotiates src pad caps with downstream elements.
   /// Unmarks GST_PAD_FLAG_NEED_RECONFIGURE in any case. But marks it again
   /// if #GstAggregatorClass::negotiate fails.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_negotiate>
-  negotiate(Self) -> Bool = _
+  fn negotiate(Self) -> Bool = _
   /// Use this function to determine what input buffers will be aggregated
   /// to produce the next output buffer. This should only be called from
   /// a #GstAggregator::samples-selected handler, and can be used to precisely
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_peek_next_sample>
-  peek_next_sample(Self, &IsAggregatorPad) -> @Gst.Sample? = _
+  fn peek_next_sample(Self, &IsAggregatorPad) -> @Gst.Sample? = _
   /// Subclasses should call this when they have prepared the
   /// buffers they will aggregate for each of their sink pads, but
   /// before using any of the properties of the pads that govern
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_selected_samples>
-  selected_samples(Self, UInt64, UInt64, UInt64, info? : @Gst.Structure) -> Unit = _
+  fn selected_samples(Self, UInt64, UInt64, UInt64, info? : @Gst.Structure) -> Unit = _
   /// Subclasses should call this at construction time in order for @self to
   /// aggregate on a timeout even when no live source is connected.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_set_force_live>
-  set_force_live(Self, Bool) -> Unit = _
+  fn set_force_live(Self, Bool) -> Unit = _
   /// Subclasses should call this when they don't want to time out
   /// waiting for a pad that hasn't yet received any buffers in live
   /// mode.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_set_ignore_inactive_pads>
-  set_ignore_inactive_pads(Self, Bool) -> Unit = _
+  fn set_ignore_inactive_pads(Self, Bool) -> Unit = _
   /// Lets #GstAggregator sub-classes tell the baseclass what their internal
   /// latency is. Will also post a LATENCY message on the bus so the pipeline
   /// can reconfigure its global latency if the values changed.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_set_latency>
-  set_latency(Self, UInt64, UInt64) -> Unit = _
+  fn set_latency(Self, UInt64, UInt64) -> Unit = _
   /// Sets the caps to be used on the src pad.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_set_src_caps>
-  set_src_caps(Self, @Gst.Caps) -> Unit = _
+  fn set_src_caps(Self, @Gst.Caps) -> Unit = _
   /// This is a simple #GstAggregatorClass::get_next_time implementation that
   /// just looks at the #GstSegment on the srcpad of the aggregator and bases
   /// the next time on the running time there.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_simple_get_next_time>
-  simple_get_next_time(Self) -> UInt64 = _
+  fn simple_get_next_time(Self) -> UInt64 = _
   /// Subclasses should use this to update the segment on their
   /// source pad, instead of directly pushing new segment events
   /// downstream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#gst_aggregator_update_segment>
-  update_segment(Self, @Gst.Segment) -> Unit = _
+  fn update_segment(Self, @Gst.Segment) -> Unit = _
   /// Signals that the #GstAggregator subclass has selected the next set
   /// of input samples it will aggregate. Handlers may call
   /// gst_aggregator_peek_next_sample() at that point.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#GstAggregator::samples-selected>
-  connect_samples_selected(Self, (Aggregator, @Gst.Segment, UInt64, UInt64, UInt64, @Gst.Structure?) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_samples_selected(
+    Self,
+    (Aggregator, @Gst.Segment, UInt64, UInt64, UInt64, @Gst.Structure?) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
-extern "C" fn c_wrap_box_Gst_AllocationParams_gst_aggregator_get_allocator_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_wrap_box_gst_allocation_params"
+extern "C" fn c_wrap_box_Gst_AllocationParams_gst_aggregator_get_allocator_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_wrap_box_gst_allocation_params"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_gst_aggregator_get_allocator_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_gstbase_gst_aggregator_get_allocator"
+extern "C" fn c_gst_aggregator_get_allocator_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_gstbase_gst_aggregator_get_allocator"
 
 ///|
-impl IsAggregator with allocator(self) {
+impl IsAggregator with fn allocator(self) {
   let self_h = self.as_gstbase_aggregator().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_aggregator_get_allocator_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.wrap_raw_full(out_ptrs[0]).map(@Gst.Allocator::from_gobject).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Gst_AllocationParams_gst_aggregator_get_allocator_method__1(out_ptrs[1], 1)).map(@Gst.AllocationParams::from_boxed).unwrap())
+  (
+    @LinuxRuntime.wrap_raw_full(out_ptrs[0])
+    .map(@Gst.Allocator::from_gobject)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Gst_AllocationParams_gst_aggregator_get_allocator_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@Gst.AllocationParams::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_get_buffer_pool_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_aggregator_get_buffer_pool"
+extern "C" fn c_gst_aggregator_get_buffer_pool_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_aggregator_get_buffer_pool"
 
 ///|
-impl IsAggregator with buffer_pool(self) {
+impl IsAggregator with fn buffer_pool(self) {
   let self_h = self.as_gstbase_aggregator().0
   let raw = c_gst_aggregator_get_buffer_pool_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3880,10 +4807,12 @@ impl IsAggregator with buffer_pool(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_get_force_live_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_aggregator_get_force_live"
+extern "C" fn c_gst_aggregator_get_force_live_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_aggregator_get_force_live"
 
 ///|
-impl IsAggregator with force_live(self) {
+impl IsAggregator with fn force_live(self) {
   let self_h = self.as_gstbase_aggregator().0
   let raw = c_gst_aggregator_get_force_live_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3892,10 +4821,12 @@ impl IsAggregator with force_live(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_get_ignore_inactive_pads_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_aggregator_get_ignore_inactive_pads"
+extern "C" fn c_gst_aggregator_get_ignore_inactive_pads_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_aggregator_get_ignore_inactive_pads"
 
 ///|
-impl IsAggregator with ignore_inactive_pads(self) {
+impl IsAggregator with fn ignore_inactive_pads(self) {
   let self_h = self.as_gstbase_aggregator().0
   let raw = c_gst_aggregator_get_ignore_inactive_pads_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3904,10 +4835,12 @@ impl IsAggregator with ignore_inactive_pads(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_get_latency_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_aggregator_get_latency"
+extern "C" fn c_gst_aggregator_get_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_aggregator_get_latency"
 
 ///|
-impl IsAggregator with latency(self) {
+impl IsAggregator with fn latency(self) {
   let self_h = self.as_gstbase_aggregator().0
   let raw = c_gst_aggregator_get_latency_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3916,10 +4849,12 @@ impl IsAggregator with latency(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_negotiate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_aggregator_negotiate"
+extern "C" fn c_gst_aggregator_negotiate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_aggregator_negotiate"
 
 ///|
-impl IsAggregator with negotiate(self) {
+impl IsAggregator with fn negotiate(self) {
   let self_h = self.as_gstbase_aggregator().0
   let raw = c_gst_aggregator_negotiate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3928,10 +4863,13 @@ impl IsAggregator with negotiate(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_aggregator_peek_next_sample_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_aggregator_peek_next_sample"
+extern "C" fn c_gst_aggregator_peek_next_sample_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_aggregator_peek_next_sample"
 
 ///|
-impl IsAggregator with peek_next_sample(self, pad : &IsAggregatorPad) {
+impl IsAggregator with fn peek_next_sample(self, pad : &IsAggregatorPad) {
   let self_h = self.as_gstbase_aggregator().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(pad)
   let raw = c_gst_aggregator_peek_next_sample_method_(self_h, arg_0)
@@ -3942,10 +4880,22 @@ impl IsAggregator with peek_next_sample(self, pad : &IsAggregatorPad) {
 
 ///|
 #borrow(self_h, p_3)
-extern "C" fn c_gst_aggregator_selected_samples_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64, p_2 : UInt64, p_3 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_aggregator_selected_samples"
+extern "C" fn c_gst_aggregator_selected_samples_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+  p_2 : UInt64,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_aggregator_selected_samples"
 
 ///|
-impl IsAggregator with selected_samples(self, pts : UInt64, dts : UInt64, duration : UInt64, info? : @Gst.Structure) {
+impl IsAggregator with fn selected_samples(
+  self,
+  pts : UInt64,
+  dts : UInt64,
+  duration : UInt64,
+  info? : @Gst.Structure,
+) {
   let self_h = self.as_gstbase_aggregator().0
   let arg_3 = @LinuxRuntime.boxed_or_none(info.map(fn(x) { x.as_boxed() }))
   c_gst_aggregator_selected_samples_method_(self_h, pts, dts, duration, arg_3)
@@ -3955,10 +4905,13 @@ impl IsAggregator with selected_samples(self, pts : UInt64, dts : UInt64, durati
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_set_force_live_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_aggregator_set_force_live"
+extern "C" fn c_gst_aggregator_set_force_live_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_aggregator_set_force_live"
 
 ///|
-impl IsAggregator with set_force_live(self, force_live : Bool) {
+impl IsAggregator with fn set_force_live(self, force_live : Bool) {
   let self_h = self.as_gstbase_aggregator().0
   c_gst_aggregator_set_force_live_method_(self_h, force_live)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3966,10 +4919,13 @@ impl IsAggregator with set_force_live(self, force_live : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_set_ignore_inactive_pads_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_aggregator_set_ignore_inactive_pads"
+extern "C" fn c_gst_aggregator_set_ignore_inactive_pads_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_aggregator_set_ignore_inactive_pads"
 
 ///|
-impl IsAggregator with set_ignore_inactive_pads(self, ignore : Bool) {
+impl IsAggregator with fn set_ignore_inactive_pads(self, ignore : Bool) {
   let self_h = self.as_gstbase_aggregator().0
   c_gst_aggregator_set_ignore_inactive_pads_method_(self_h, ignore)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3977,10 +4933,18 @@ impl IsAggregator with set_ignore_inactive_pads(self, ignore : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_set_latency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gstbase_gst_aggregator_set_latency"
+extern "C" fn c_gst_aggregator_set_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gstbase_gst_aggregator_set_latency"
 
 ///|
-impl IsAggregator with set_latency(self, min_latency : UInt64, max_latency : UInt64) {
+impl IsAggregator with fn set_latency(
+  self,
+  min_latency : UInt64,
+  max_latency : UInt64,
+) {
   let self_h = self.as_gstbase_aggregator().0
   c_gst_aggregator_set_latency_method_(self_h, min_latency, max_latency)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3988,10 +4952,13 @@ impl IsAggregator with set_latency(self, min_latency : UInt64, max_latency : UIn
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_aggregator_set_src_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_aggregator_set_src_caps"
+extern "C" fn c_gst_aggregator_set_src_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_aggregator_set_src_caps"
 
 ///|
-impl IsAggregator with set_src_caps(self, caps : @Gst.Caps) {
+impl IsAggregator with fn set_src_caps(self, caps : @Gst.Caps) {
   let self_h = self.as_gstbase_aggregator().0
   let arg_0 = caps.as_boxed()
   c_gst_aggregator_set_src_caps_method_(self_h, arg_0)
@@ -4001,10 +4968,12 @@ impl IsAggregator with set_src_caps(self, caps : @Gst.Caps) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_simple_get_next_time_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_aggregator_simple_get_next_time"
+extern "C" fn c_gst_aggregator_simple_get_next_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_aggregator_simple_get_next_time"
 
 ///|
-impl IsAggregator with simple_get_next_time(self) {
+impl IsAggregator with fn simple_get_next_time(self) {
   let self_h = self.as_gstbase_aggregator().0
   let raw = c_gst_aggregator_simple_get_next_time_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4013,10 +4982,13 @@ impl IsAggregator with simple_get_next_time(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_aggregator_update_segment_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstbase_gst_aggregator_update_segment"
+extern "C" fn c_gst_aggregator_update_segment_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstbase_gst_aggregator_update_segment"
 
 ///|
-impl IsAggregator with update_segment(self, segment : @Gst.Segment) {
+impl IsAggregator with fn update_segment(self, segment : @Gst.Segment) {
   let self_h = self.as_gstbase_aggregator().0
   let arg_0 = segment.as_boxed()
   c_gst_aggregator_update_segment_method_(self_h, arg_0)
@@ -4029,51 +5001,112 @@ impl IsAggregator with update_segment(self, segment : @Gst.Segment) {
 extern "C" fn c_connect_sig_void_box_gst_segment_u64_u64_u64_box_gst_structure_opt(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, UInt64, UInt64, UInt64, @LinuxRuntime.BoxedHandle?) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, UInt64, UInt64, UInt64, @LinuxRuntime.NullableHandle) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, UInt64, UInt64, UInt64, @LinuxRuntime.BoxedHandle?) -> Unit,
+  invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.BoxedHandle,
+        UInt64,
+        UInt64,
+        UInt64,
+        @LinuxRuntime.BoxedHandle?,
+      ) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      UInt64,
+      UInt64,
+      UInt64,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    UInt64,
+    UInt64,
+    UInt64,
+    @LinuxRuntime.BoxedHandle?,
+  ) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_gstbase_connect_void_box_gst_segment_u64_u64_u64_box_gst_structure_opt"
 
 ///|
-impl IsAggregator with connect_samples_selected(self, f, after?) {
+impl IsAggregator with fn connect_samples_selected(self, f, after?) {
   let sig = "samples-selected"
   let h = self.as_gstbase_aggregator().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_box_gst_segment_u64_u64_u64_box_gst_structure_opt(h, sig, fn(g, x_self, x_0, x_1, x_2, x_3, x_4) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap(), x_1, x_2, x_3, @LinuxRuntime.adopt_boxed(x_4)) }, fn(w_self, w_0, w_1, w_2, w_3, w_4) { f(Aggregator::from_gobject(w_self), @Gst.Segment::from_boxed(w_0), w_1, w_2, w_3, w_4.map(@Gst.Structure::from_boxed)) }, aft)
+  let raw_id = c_connect_sig_void_box_gst_segment_u64_u64_u64_box_gst_structure_opt(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1, x_2, x_3, x_4) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+        x_1,
+        x_2,
+        x_3,
+        @LinuxRuntime.adopt_boxed(x_4),
+      )
+    },
+    fn(w_self, w_0, w_1, w_2, w_3, w_4) {
+      f(
+        Aggregator::from_gobject(w_self),
+        @Gst.Segment::from_boxed(w_0),
+        w_1,
+        w_2,
+        w_3,
+        w_4.map(@Gst.Structure::from_boxed),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Aggregator with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Aggregator with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Aggregator with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Aggregator with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Aggregator::tap(self : Aggregator, f : (Aggregator) -> Unit raise?) -> Aggregator raise? {
+pub fn Aggregator::tap(
+  self : Aggregator,
+  f : (Aggregator) -> Unit raise?,
+) -> Aggregator raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Aggregator with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Aggregator with fn from_gobject(h) {
   Aggregator(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Aggregator with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Aggregator with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Aggregator_get_type())
 }
 
 ///|
-pub extend Aggregator with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Aggregator with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Aggregator` or a subtype (implements it, for interfaces).
@@ -4082,7 +5115,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Aggregator::cast(obj : S) -> Aggregator? {
 }
 
 ///|
-pub impl Eq for Aggregator with equal(self, other) {
+pub impl Eq for Aggregator with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4090,7 +5123,7 @@ pub impl Eq for Aggregator with equal(self, other) {
 pub extend Aggregator with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Aggregator with hash_combine(self, hasher) {
+pub impl Hash for Aggregator with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4098,7 +5131,7 @@ pub impl Hash for Aggregator with hash_combine(self, hasher) {
 pub extend Aggregator with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Aggregator with output(self, logger) {
+pub impl Show for Aggregator with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4106,7 +5139,7 @@ pub impl Show for Aggregator with output(self, logger) {
 pub extend Aggregator with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Aggregator with to_repr(self) {
+pub impl @debug.Debug for Aggregator with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4114,15 +5147,32 @@ pub impl @debug.Debug for Aggregator with to_repr(self) {
 pub extend Aggregator with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAggregator for Aggregator with as_gstbase_aggregator(self) {
+pub impl IsAggregator for Aggregator with fn as_gstbase_aggregator(self) {
   self
 }
 
 ///|
-pub extend Aggregator with IsAggregator::{as_gstbase_aggregator, allocator, buffer_pool, force_live, ignore_inactive_pads, latency, negotiate, peek_next_sample, selected_samples, set_force_live, set_ignore_inactive_pads, set_latency, set_src_caps, simple_get_next_time, update_segment, connect_samples_selected}
+pub extend Aggregator with IsAggregator::{
+  as_gstbase_aggregator,
+  allocator,
+  buffer_pool,
+  force_live,
+  ignore_inactive_pads,
+  latency,
+  negotiate,
+  peek_next_sample,
+  selected_samples,
+  set_force_live,
+  set_ignore_inactive_pads,
+  set_latency,
+  set_src_caps,
+  simple_get_next_time,
+  update_segment,
+  connect_samples_selected,
+}
 
 ///|
-pub impl @Gst.IsElement for Aggregator with as_gst_element(self) {
+pub impl @Gst.IsElement for Aggregator with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -4132,8 +5182,18 @@ pub impl @Gst.IsElement for Aggregator with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn Aggregator::connect_no_more_pads(self : Aggregator, f : (Aggregator) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn Aggregator::connect_no_more_pads(
+  self : Aggregator,
+  f : (Aggregator) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -4142,23 +5202,108 @@ pub fn Aggregator::connect_no_more_pads(self : Aggregator, f : (Aggregator) -> U
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn Aggregator::connect_pad_added(self : Aggregator, f : (Aggregator, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn Aggregator::connect_pad_added(
+  self : Aggregator,
+  f : (Aggregator, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn Aggregator::connect_pad_removed(self : Aggregator, f : (Aggregator, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn Aggregator::connect_pad_removed(
+  self : Aggregator,
+  f : (Aggregator, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend Aggregator with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend Aggregator with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for Aggregator with as_gst_object(self) {
+pub impl @Gst.IsObject for Aggregator with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -4168,23 +5313,68 @@ pub impl @Gst.IsObject for Aggregator with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn Aggregator::connect_deep_notify(self : Aggregator, f : (Aggregator, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn Aggregator::connect_deep_notify(
+  self : Aggregator,
+  f : (Aggregator, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Aggregator with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend Aggregator with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for Aggregator with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for Aggregator with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend Aggregator with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend Aggregator with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for Aggregator with as_gobject_object(self) {
+pub impl @GObject.IsObject for Aggregator with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -4193,12 +5383,39 @@ pub impl @GObject.IsObject for Aggregator with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Aggregator::connect_notify(self : Aggregator, f : (Aggregator, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Aggregator::connect_notify(
+  self : Aggregator,
+  f : (Aggregator, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Aggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Aggregator with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend Aggregator with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// Pads managed by a #GstAggregator subclass.
@@ -4212,39 +5429,45 @@ extern "C" fn c_AggregatorPad_get_type() -> UInt64 = "mbt_gstbase_gst_aggregator
 ///|
 /// Methods of `AggregatorPad`, available on it and every subtype; `as_gstbase_aggregator_pad` upcasts.
 pub(open) trait IsAggregatorPad: @Gst.IsPad {
-  as_gstbase_aggregator_pad(Self) -> AggregatorPad
+  fn as_gstbase_aggregator_pad(Self) -> AggregatorPad
   /// Drop the buffer currently queued in @pad.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#gst_aggregator_pad_drop_buffer>
-  drop_buffer(Self) -> Bool = _
+  fn drop_buffer(Self) -> Bool = _
   /// This checks if a pad has a buffer available that will be returned by
   /// a call to gst_aggregator_pad_peek_buffer() or
   /// gst_aggregator_pad_pop_buffer().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#gst_aggregator_pad_has_buffer>
-  has_buffer(Self) -> Bool = _
+  fn has_buffer(Self) -> Bool = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#gst_aggregator_pad_is_eos>
-  is_eos(Self) -> Bool = _
+  fn is_eos(Self) -> Bool = _
   /// It is only valid to call this method from #GstAggregatorClass::aggregate()
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#gst_aggregator_pad_is_inactive>
-  is_inactive(Self) -> Bool = _
+  fn is_inactive(Self) -> Bool = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#gst_aggregator_pad_peek_buffer>
-  peek_buffer(Self) -> @Gst.Buffer? = _
+  fn peek_buffer(Self) -> @Gst.Buffer? = _
   /// Steal the ref to the buffer currently queued in @pad.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#gst_aggregator_pad_pop_buffer>
-  pop_buffer(Self) -> @Gst.Buffer? = _
+  fn pop_buffer(Self) -> @Gst.Buffer? = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#GstAggregatorPad::buffer-consumed>
-  connect_buffer_consumed(Self, (AggregatorPad, @Gst.Buffer) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_buffer_consumed(
+    Self,
+    (AggregatorPad, @Gst.Buffer) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_pad_drop_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_aggregator_pad_drop_buffer"
+extern "C" fn c_gst_aggregator_pad_drop_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_aggregator_pad_drop_buffer"
 
 ///|
-impl IsAggregatorPad with drop_buffer(self) {
+impl IsAggregatorPad with fn drop_buffer(self) {
   let self_h = self.as_gstbase_aggregator_pad().0
   let raw = c_gst_aggregator_pad_drop_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4253,10 +5476,12 @@ impl IsAggregatorPad with drop_buffer(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_pad_has_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_aggregator_pad_has_buffer"
+extern "C" fn c_gst_aggregator_pad_has_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_aggregator_pad_has_buffer"
 
 ///|
-impl IsAggregatorPad with has_buffer(self) {
+impl IsAggregatorPad with fn has_buffer(self) {
   let self_h = self.as_gstbase_aggregator_pad().0
   let raw = c_gst_aggregator_pad_has_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4265,10 +5490,12 @@ impl IsAggregatorPad with has_buffer(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_pad_is_eos_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_aggregator_pad_is_eos"
+extern "C" fn c_gst_aggregator_pad_is_eos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_aggregator_pad_is_eos"
 
 ///|
-impl IsAggregatorPad with is_eos(self) {
+impl IsAggregatorPad with fn is_eos(self) {
   let self_h = self.as_gstbase_aggregator_pad().0
   let raw = c_gst_aggregator_pad_is_eos_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4277,10 +5504,12 @@ impl IsAggregatorPad with is_eos(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_pad_is_inactive_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_aggregator_pad_is_inactive"
+extern "C" fn c_gst_aggregator_pad_is_inactive_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_aggregator_pad_is_inactive"
 
 ///|
-impl IsAggregatorPad with is_inactive(self) {
+impl IsAggregatorPad with fn is_inactive(self) {
   let self_h = self.as_gstbase_aggregator_pad().0
   let raw = c_gst_aggregator_pad_is_inactive_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4289,10 +5518,12 @@ impl IsAggregatorPad with is_inactive(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_pad_peek_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_aggregator_pad_peek_buffer"
+extern "C" fn c_gst_aggregator_pad_peek_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_aggregator_pad_peek_buffer"
 
 ///|
-impl IsAggregatorPad with peek_buffer(self) {
+impl IsAggregatorPad with fn peek_buffer(self) {
   let self_h = self.as_gstbase_aggregator_pad().0
   let raw = c_gst_aggregator_pad_peek_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4301,10 +5532,12 @@ impl IsAggregatorPad with peek_buffer(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_aggregator_pad_pop_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_aggregator_pad_pop_buffer"
+extern "C" fn c_gst_aggregator_pad_pop_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_aggregator_pad_pop_buffer"
 
 ///|
-impl IsAggregatorPad with pop_buffer(self) {
+impl IsAggregatorPad with fn pop_buffer(self) {
   let self_h = self.as_gstbase_aggregator_pad().0
   let raw = c_gst_aggregator_pad_pop_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4316,60 +5549,94 @@ impl IsAggregatorPad with pop_buffer(self) {
 extern "C" fn c_connect_sig_void_box_gst_buffer(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "mbt_gstbase_connect_void_box_gst_buffer"
 
 ///|
-impl IsAggregatorPad with connect_buffer_consumed(self, f, after?) {
+impl IsAggregatorPad with fn connect_buffer_consumed(self, f, after?) {
   let sig = "buffer-consumed"
   let h = self.as_gstbase_aggregator_pad().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_box_gst_buffer(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) }, fn(w_self, w_0) { f(AggregatorPad::from_gobject(w_self), @Gst.Buffer::from_boxed(w_0)) }, aft)
+  let raw_id = c_connect_sig_void_box_gst_buffer(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(AggregatorPad::from_gobject(w_self), @Gst.Buffer::from_boxed(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AggregatorPad with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AggregatorPad with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AggregatorPad with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AggregatorPad with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AggregatorPad::tap(self : AggregatorPad, f : (AggregatorPad) -> Unit raise?) -> AggregatorPad raise? {
+pub fn AggregatorPad::tap(
+  self : AggregatorPad,
+  f : (AggregatorPad) -> Unit raise?,
+) -> AggregatorPad raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AggregatorPad with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AggregatorPad with fn from_gobject(h) {
   AggregatorPad(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AggregatorPad with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AggregatorPad with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AggregatorPad_get_type())
 }
 
 ///|
-pub extend AggregatorPad with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AggregatorPad with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AggregatorPad` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AggregatorPad::cast(obj : S) -> AggregatorPad? {
+pub fn[S : @LinuxRuntime.IsGObject] AggregatorPad::cast(
+  obj : S,
+) -> AggregatorPad? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AggregatorPad with equal(self, other) {
+pub impl Eq for AggregatorPad with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4377,7 +5644,7 @@ pub impl Eq for AggregatorPad with equal(self, other) {
 pub extend AggregatorPad with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AggregatorPad with hash_combine(self, hasher) {
+pub impl Hash for AggregatorPad with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4385,7 +5652,7 @@ pub impl Hash for AggregatorPad with hash_combine(self, hasher) {
 pub extend AggregatorPad with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AggregatorPad with output(self, logger) {
+pub impl Show for AggregatorPad with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4393,7 +5660,7 @@ pub impl Show for AggregatorPad with output(self, logger) {
 pub extend AggregatorPad with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AggregatorPad with to_repr(self) {
+pub impl @debug.Debug for AggregatorPad with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4401,15 +5668,26 @@ pub impl @debug.Debug for AggregatorPad with to_repr(self) {
 pub extend AggregatorPad with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAggregatorPad for AggregatorPad with as_gstbase_aggregator_pad(self) {
+pub impl IsAggregatorPad for AggregatorPad with fn as_gstbase_aggregator_pad(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AggregatorPad with IsAggregatorPad::{as_gstbase_aggregator_pad, drop_buffer, has_buffer, is_eos, is_inactive, peek_buffer, pop_buffer, connect_buffer_consumed}
+pub extend AggregatorPad with IsAggregatorPad::{
+  as_gstbase_aggregator_pad,
+  drop_buffer,
+  has_buffer,
+  is_eos,
+  is_inactive,
+  peek_buffer,
+  pop_buffer,
+  connect_buffer_consumed,
+}
 
 ///|
-pub impl @Gst.IsPad for AggregatorPad with as_gst_pad(self) {
+pub impl @Gst.IsPad for AggregatorPad with fn as_gst_pad(self) {
   @Gst.Pad::from_gobject(self.0)
 }
 
@@ -4417,23 +5695,115 @@ pub impl @Gst.IsPad for AggregatorPad with as_gst_pad(self) {
 /// Signals that a pad has been linked to the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::linked>
-pub fn AggregatorPad::connect_linked(self : AggregatorPad, f : (AggregatorPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_linked(self, fn(s, a_0) { f(AggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AggregatorPad::connect_linked(
+  self : AggregatorPad,
+  f : (AggregatorPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_linked(
+    self,
+    fn(s, a_0) {
+      f(
+        AggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Signals that a pad has been unlinked from the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::unlinked>
-pub fn AggregatorPad::connect_unlinked(self : AggregatorPad, f : (AggregatorPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_unlinked(self, fn(s, a_0) { f(AggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AggregatorPad::connect_unlinked(
+  self : AggregatorPad,
+  f : (AggregatorPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_unlinked(
+    self,
+    fn(s, a_0) {
+      f(
+        AggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AggregatorPad with @Gst.IsPad::{as_gst_pad, activate_mode, can_link, check_reconfigure, create_stream_id, forward, allowed_caps, current_caps, direction, last_flow_return, offset, pad_template, pad_template_caps, parent_element, peer, get_range, single_internal_link, get_sticky_event, stream, stream_id, task_state, has_current_caps, is_active, is_blocked, is_blocking, is_linked, iterate_internal_links, iterate_internal_links_default, link, link_full, link_maybe_ghosting, link_maybe_ghosting_full, mark_reconfigure, needs_reconfigure, pause_task, peer_query, peer_query_accept_caps, peer_query_caps, peer_query_convert, peer_query_duration, peer_query_position, proxy_query_accept_caps, proxy_query_caps, pull_range, query, query_accept_caps, query_caps, query_convert, query_default, query_duration, query_position, remove_probe, set_activate_function_full, set_activatemode_function_full, set_active, set_event_function_full, set_offset, set_query_function_full, set_unlink_function_full, start_task, sticky_events_foreach, stop_task, store_sticky_event, unlink, use_fixed_caps}
+pub extend AggregatorPad with @Gst.IsPad::{
+  as_gst_pad,
+  activate_mode,
+  can_link,
+  check_reconfigure,
+  create_stream_id,
+  forward,
+  allowed_caps,
+  current_caps,
+  direction,
+  last_flow_return,
+  offset,
+  pad_template,
+  pad_template_caps,
+  parent_element,
+  peer,
+  get_range,
+  single_internal_link,
+  get_sticky_event,
+  stream,
+  stream_id,
+  task_state,
+  has_current_caps,
+  is_active,
+  is_blocked,
+  is_blocking,
+  is_linked,
+  iterate_internal_links,
+  iterate_internal_links_default,
+  link,
+  link_full,
+  link_maybe_ghosting,
+  link_maybe_ghosting_full,
+  mark_reconfigure,
+  needs_reconfigure,
+  pause_task,
+  peer_query,
+  peer_query_accept_caps,
+  peer_query_caps,
+  peer_query_convert,
+  peer_query_duration,
+  peer_query_position,
+  proxy_query_accept_caps,
+  proxy_query_caps,
+  pull_range,
+  query,
+  query_accept_caps,
+  query_caps,
+  query_convert,
+  query_default,
+  query_duration,
+  query_position,
+  remove_probe,
+  set_activate_function_full,
+  set_activatemode_function_full,
+  set_active,
+  set_event_function_full,
+  set_offset,
+  set_query_function_full,
+  set_unlink_function_full,
+  start_task,
+  sticky_events_foreach,
+  stop_task,
+  store_sticky_event,
+  unlink,
+  use_fixed_caps,
+}
 
 ///|
-pub impl @Gst.IsObject for AggregatorPad with as_gst_object(self) {
+pub impl @Gst.IsObject for AggregatorPad with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -4443,23 +5813,68 @@ pub impl @Gst.IsObject for AggregatorPad with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AggregatorPad::connect_deep_notify(self : AggregatorPad, f : (AggregatorPad, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AggregatorPad::connect_deep_notify(
+  self : AggregatorPad,
+  f : (AggregatorPad, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AggregatorPad with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AggregatorPad with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AggregatorPad with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AggregatorPad with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AggregatorPad with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AggregatorPad with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AggregatorPad with as_gobject_object(self) {
+pub impl @GObject.IsObject for AggregatorPad with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -4468,12 +5883,42 @@ pub impl @GObject.IsObject for AggregatorPad with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AggregatorPad::connect_notify(self : AggregatorPad, f : (AggregatorPad, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AggregatorPad::connect_notify(
+  self : AggregatorPad,
+  f : (AggregatorPad, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AggregatorPad with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AggregatorPad with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This base class is for parser elements that process data and splits it
@@ -4488,135 +5933,172 @@ extern "C" fn c_BaseParse_get_type() -> UInt64 = "mbt_gstbase_gst_base_parse_get
 ///|
 /// Methods of `BaseParse`, available on it and every subtype; `as_gstbase_base_parse` upcasts.
 pub(open) trait IsBaseParse: @Gst.IsElement {
-  as_gstbase_base_parse(Self) -> BaseParse
+  fn as_gstbase_base_parse(Self) -> BaseParse
   /// Adds an entry to the index associating @offset to @ts.  It is recommended
   /// to only add keyframe entries.  @force allows to bypass checks, such as
   /// whether the stream is (upstream) seekable, another entry is already "close"
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_add_index_entry>
-  add_index_entry(Self, UInt64, UInt64, Bool, Bool) -> Bool = _
+  fn add_index_entry(Self, UInt64, UInt64, Bool, Bool) -> Bool = _
   /// Default implementation of #GstBaseParseClass::convert.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_convert_default>
-  convert_default(Self, @Gst.Format, Int64, @Gst.Format) -> Int64? = _
+  fn convert_default(Self, @Gst.Format, Int64, @Gst.Format) -> Int64? = _
   /// Drains the adapter until it is empty. It decreases the min_frame_size to
   /// match the current adapter size and calls chain method until the adapter
   /// is emptied or chain returns with error.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_drain>
-  drain(Self) -> Unit = _
+  fn drain(Self) -> Unit = _
   /// Collects parsed data and pushes it downstream.
   /// Source pad caps must be set when this is called.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_finish_frame>
-  finish_frame(Self, BaseParseFrame, Int) -> @Gst.FlowReturn = _
+  fn finish_frame(Self, BaseParseFrame, Int32) -> @Gst.FlowReturn = _
   /// Sets the parser subclass's tags and how they should be merged with any
   /// upstream stream tags. This will override any tags previously-set
   /// with gst_base_parse_merge_tags().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_merge_tags>
-  merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
+  fn merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
   /// Pushes the frame's buffer downstream, sends any pending events and
   /// does some timestamp and segment handling. Takes ownership of
   /// frame's buffer, though caller retains ownership of @frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_push_frame>
-  push_frame(Self, BaseParseFrame) -> @Gst.FlowReturn = _
+  fn push_frame(Self, BaseParseFrame) -> @Gst.FlowReturn = _
   /// Optionally sets the average bitrate detected in media (if non-zero),
   /// e.g. based on metadata, as it will be posted to the application.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_average_bitrate>
-  set_average_bitrate(Self, UInt) -> Unit = _
+  fn set_average_bitrate(Self, UInt32) -> Unit = _
   /// Sets the duration of the currently playing media. Subclass can use this
   /// when it is able to determine duration and/or notices a change in the media
   /// duration.  Alternatively, if @interval is non-zero (default), then stream
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_duration>
-  set_duration(Self, @Gst.Format, Int64, Int) -> Unit = _
+  fn set_duration(Self, @Gst.Format, Int64, Int32) -> Unit = _
   /// If frames per second is configured, parser can take care of buffer duration
   /// and timestamping.  When performing segment clipping, or seeking to a specific
   /// location, a corresponding decoder might need an initial @lead_in and a
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_frame_rate>
-  set_frame_rate(Self, UInt, UInt, UInt, UInt) -> Unit = _
+  fn set_frame_rate(Self, UInt32, UInt32, UInt32, UInt32) -> Unit = _
   /// Set if frames carry timing information which the subclass can (generally)
   /// parse and provide.  In particular, intrinsic (rather than estimated) time
   /// can be obtained following a seek.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_has_timing_info>
-  set_has_timing_info(Self, Bool) -> Unit = _
+  fn set_has_timing_info(Self, Bool) -> Unit = _
   /// By default, the base class might try to infer PTS from DTS and vice
   /// versa.  While this is generally correct for audio data, it may not
   /// be otherwise. Sub-classes implementing such formats should disable
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_infer_ts>
-  set_infer_ts(Self, Bool) -> Unit = _
+  fn set_infer_ts(Self, Bool) -> Unit = _
   /// Sets the minimum and maximum (which may likely be equal) latency introduced
   /// by the parsing process. If there is such a latency, which depends on the
   /// particular parsing of the format, it typically corresponds to 1 frame duration.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_latency>
-  set_latency(Self, UInt64, UInt64) -> Unit = _
+  fn set_latency(Self, UInt64, UInt64) -> Unit = _
   /// Subclass can use this function to tell the base class that it needs to
   /// be given buffers of at least @min_size bytes.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_min_frame_size>
-  set_min_frame_size(Self, UInt) -> Unit = _
+  fn set_min_frame_size(Self, UInt32) -> Unit = _
   /// Set if the nature of the format or configuration does not allow (much)
   /// parsing, and the parser should operate in passthrough mode (which only
   /// applies when operating in push mode). That is, incoming buffers are
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_passthrough>
-  set_passthrough(Self, Bool) -> Unit = _
+  fn set_passthrough(Self, Bool) -> Unit = _
   /// By default, the base class will guess PTS timestamps using a simple
   /// interpolation (previous timestamp + duration), which is incorrect for
   /// data streams with reordering, where PTS can go backward. Sub-classes
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_pts_interpolation>
-  set_pts_interpolation(Self, Bool) -> Unit = _
+  fn set_pts_interpolation(Self, Bool) -> Unit = _
   /// Set if frame starts can be identified. This is set by default and
   /// determines whether seeking based on bitrate averages
   /// is possible for a format/stream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_syncable>
-  set_syncable(Self, Bool) -> Unit = _
+  fn set_syncable(Self, Bool) -> Unit = _
   /// This function should only be called from a @handle_frame implementation.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbaseparse.html#gst_base_parse_set_ts_at_offset>
-  set_ts_at_offset(Self, UInt64) -> Unit = _
+  fn set_ts_at_offset(Self, UInt64) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_add_index_entry_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64, p_2 : Bool, p_3 : Bool) -> Bool = "mbt_gstbase_gst_base_parse_add_index_entry"
+extern "C" fn c_gst_base_parse_add_index_entry_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+  p_2 : Bool,
+  p_3 : Bool,
+) -> Bool = "mbt_gstbase_gst_base_parse_add_index_entry"
 
 ///|
-impl IsBaseParse with add_index_entry(self, offset : UInt64, ts : UInt64, key : Bool, force : Bool) {
+impl IsBaseParse with fn add_index_entry(
+  self,
+  offset : UInt64,
+  ts : UInt64,
+  key : Bool,
+  force : Bool,
+) {
   let self_h = self.as_gstbase_base_parse().0
-  let raw = c_gst_base_parse_add_index_entry_method_(self_h, offset, ts, key, force)
+  let raw = c_gst_base_parse_add_index_entry_method_(
+    self_h, offset, ts, key, force,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   raw
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_base_parse_convert_default_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int64, p_2 : Int, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_base_parse_convert_default"
+extern "C" fn c_gst_base_parse_convert_default_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int64,
+  p_2 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_base_parse_convert_default"
 
 ///|
-impl IsBaseParse with convert_default(self, src_format : @Gst.Format, src_value : Int64, dest_format : @Gst.Format) {
+impl IsBaseParse with fn convert_default(
+  self,
+  src_format : @Gst.Format,
+  src_value : Int64,
+  dest_format : @Gst.Format,
+) {
   let self_h = self.as_gstbase_base_parse().0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_base_parse_convert_default_method_(self_h, src_format.to_raw(), src_value, dest_format.to_raw(), out_buf)
+  let raw = c_gst_base_parse_convert_default_method_(
+    self_h,
+    src_format.to_raw(),
+    src_value,
+    dest_format.to_raw(),
+    out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_int64()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_int64())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_drain_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_base_parse_drain"
+extern "C" fn c_gst_base_parse_drain_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_base_parse_drain"
 
 ///|
-impl IsBaseParse with drain(self) {
+impl IsBaseParse with fn drain(self) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_drain_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4624,10 +6106,18 @@ impl IsBaseParse with drain(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_base_parse_finish_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Int = "mbt_gstbase_gst_base_parse_finish_frame"
+extern "C" fn c_gst_base_parse_finish_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Int32 = "mbt_gstbase_gst_base_parse_finish_frame"
 
 ///|
-impl IsBaseParse with finish_frame(self, frame : BaseParseFrame, size : Int) {
+impl IsBaseParse with fn finish_frame(
+  self,
+  frame : BaseParseFrame,
+  size : Int32,
+) {
   let self_h = self.as_gstbase_base_parse().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_base_parse_finish_frame_method_(self_h, arg_0, size)
@@ -4638,10 +6128,18 @@ impl IsBaseParse with finish_frame(self, frame : BaseParseFrame, size : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_base_parse_merge_tags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Unit = "mbt_gstbase_gst_base_parse_merge_tags"
+extern "C" fn c_gst_base_parse_merge_tags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_gstbase_gst_base_parse_merge_tags"
 
 ///|
-impl IsBaseParse with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagMergeMode) {
+impl IsBaseParse with fn merge_tags(
+  self,
+  tags : @Gst.TagList?,
+  mode : @Gst.TagMergeMode,
+) {
   let self_h = self.as_gstbase_base_parse().0
   let arg_0 = @LinuxRuntime.boxed_or_none(tags.map(fn(x) { x.as_boxed() }))
   c_gst_base_parse_merge_tags_method_(self_h, arg_0, mode.to_raw())
@@ -4651,10 +6149,13 @@ impl IsBaseParse with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagMerg
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_base_parse_push_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstbase_gst_base_parse_push_frame"
+extern "C" fn c_gst_base_parse_push_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstbase_gst_base_parse_push_frame"
 
 ///|
-impl IsBaseParse with push_frame(self, frame : BaseParseFrame) {
+impl IsBaseParse with fn push_frame(self, frame : BaseParseFrame) {
   let self_h = self.as_gstbase_base_parse().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_base_parse_push_frame_method_(self_h, arg_0)
@@ -4665,10 +6166,13 @@ impl IsBaseParse with push_frame(self, frame : BaseParseFrame) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_average_bitrate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gstbase_gst_base_parse_set_average_bitrate"
+extern "C" fn c_gst_base_parse_set_average_bitrate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_average_bitrate"
 
 ///|
-impl IsBaseParse with set_average_bitrate(self, bitrate : UInt) {
+impl IsBaseParse with fn set_average_bitrate(self, bitrate : UInt32) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_average_bitrate_method_(self_h, bitrate)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4676,32 +6180,64 @@ impl IsBaseParse with set_average_bitrate(self, bitrate : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_duration_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int64, p_2 : Int) -> Unit = "mbt_gstbase_gst_base_parse_set_duration"
+extern "C" fn c_gst_base_parse_set_duration_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int64,
+  p_2 : Int32,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_duration"
 
 ///|
-impl IsBaseParse with set_duration(self, fmt : @Gst.Format, duration : Int64, interval : Int) {
+impl IsBaseParse with fn set_duration(
+  self,
+  fmt : @Gst.Format,
+  duration : Int64,
+  interval : Int32,
+) {
   let self_h = self.as_gstbase_base_parse().0
-  c_gst_base_parse_set_duration_method_(self_h, fmt.to_raw(), duration, interval)
+  c_gst_base_parse_set_duration_method_(
+    self_h,
+    fmt.to_raw(),
+    duration,
+    interval,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_frame_rate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt, p_1 : UInt, p_2 : UInt, p_3 : UInt) -> Unit = "mbt_gstbase_gst_base_parse_set_frame_rate"
+extern "C" fn c_gst_base_parse_set_frame_rate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_frame_rate"
 
 ///|
-impl IsBaseParse with set_frame_rate(self, fps_num : UInt, fps_den : UInt, lead_in : UInt, lead_out : UInt) {
+impl IsBaseParse with fn set_frame_rate(
+  self,
+  fps_num : UInt32,
+  fps_den : UInt32,
+  lead_in : UInt32,
+  lead_out : UInt32,
+) {
   let self_h = self.as_gstbase_base_parse().0
-  c_gst_base_parse_set_frame_rate_method_(self_h, fps_num, fps_den, lead_in, lead_out)
+  c_gst_base_parse_set_frame_rate_method_(
+    self_h, fps_num, fps_den, lead_in, lead_out,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_has_timing_info_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_parse_set_has_timing_info"
+extern "C" fn c_gst_base_parse_set_has_timing_info_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_has_timing_info"
 
 ///|
-impl IsBaseParse with set_has_timing_info(self, has_timing : Bool) {
+impl IsBaseParse with fn set_has_timing_info(self, has_timing : Bool) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_has_timing_info_method_(self_h, has_timing)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4709,10 +6245,13 @@ impl IsBaseParse with set_has_timing_info(self, has_timing : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_infer_ts_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_parse_set_infer_ts"
+extern "C" fn c_gst_base_parse_set_infer_ts_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_infer_ts"
 
 ///|
-impl IsBaseParse with set_infer_ts(self, infer_ts : Bool) {
+impl IsBaseParse with fn set_infer_ts(self, infer_ts : Bool) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_infer_ts_method_(self_h, infer_ts)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4720,10 +6259,18 @@ impl IsBaseParse with set_infer_ts(self, infer_ts : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_latency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gstbase_gst_base_parse_set_latency"
+extern "C" fn c_gst_base_parse_set_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_latency"
 
 ///|
-impl IsBaseParse with set_latency(self, min_latency : UInt64, max_latency : UInt64) {
+impl IsBaseParse with fn set_latency(
+  self,
+  min_latency : UInt64,
+  max_latency : UInt64,
+) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_latency_method_(self_h, min_latency, max_latency)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4731,10 +6278,13 @@ impl IsBaseParse with set_latency(self, min_latency : UInt64, max_latency : UInt
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_min_frame_size_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gstbase_gst_base_parse_set_min_frame_size"
+extern "C" fn c_gst_base_parse_set_min_frame_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_min_frame_size"
 
 ///|
-impl IsBaseParse with set_min_frame_size(self, min_size : UInt) {
+impl IsBaseParse with fn set_min_frame_size(self, min_size : UInt32) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_min_frame_size_method_(self_h, min_size)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4742,10 +6292,13 @@ impl IsBaseParse with set_min_frame_size(self, min_size : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_passthrough_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_parse_set_passthrough"
+extern "C" fn c_gst_base_parse_set_passthrough_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_passthrough"
 
 ///|
-impl IsBaseParse with set_passthrough(self, passthrough : Bool) {
+impl IsBaseParse with fn set_passthrough(self, passthrough : Bool) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_passthrough_method_(self_h, passthrough)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4753,10 +6306,13 @@ impl IsBaseParse with set_passthrough(self, passthrough : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_pts_interpolation_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_parse_set_pts_interpolation"
+extern "C" fn c_gst_base_parse_set_pts_interpolation_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_pts_interpolation"
 
 ///|
-impl IsBaseParse with set_pts_interpolation(self, pts_interpolate : Bool) {
+impl IsBaseParse with fn set_pts_interpolation(self, pts_interpolate : Bool) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_pts_interpolation_method_(self_h, pts_interpolate)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4764,10 +6320,13 @@ impl IsBaseParse with set_pts_interpolation(self, pts_interpolate : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_syncable_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_parse_set_syncable"
+extern "C" fn c_gst_base_parse_set_syncable_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_syncable"
 
 ///|
-impl IsBaseParse with set_syncable(self, syncable : Bool) {
+impl IsBaseParse with fn set_syncable(self, syncable : Bool) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_syncable_method_(self_h, syncable)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4775,42 +6334,58 @@ impl IsBaseParse with set_syncable(self, syncable : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_parse_set_ts_at_offset_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstbase_gst_base_parse_set_ts_at_offset"
+extern "C" fn c_gst_base_parse_set_ts_at_offset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstbase_gst_base_parse_set_ts_at_offset"
 
 ///|
-impl IsBaseParse with set_ts_at_offset(self, offset : UInt64) {
+impl IsBaseParse with fn set_ts_at_offset(self, offset : UInt64) {
   let self_h = self.as_gstbase_base_parse().0
   c_gst_base_parse_set_ts_at_offset_method_(self_h, offset)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for BaseParse with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for BaseParse with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend BaseParse with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend BaseParse with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn BaseParse::tap(self : BaseParse, f : (BaseParse) -> Unit raise?) -> BaseParse raise? {
+pub fn BaseParse::tap(
+  self : BaseParse,
+  f : (BaseParse) -> Unit raise?,
+) -> BaseParse raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BaseParse with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for BaseParse with fn from_gobject(h) {
   BaseParse(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BaseParse with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for BaseParse with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BaseParse_get_type())
 }
 
 ///|
-pub extend BaseParse with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend BaseParse with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `BaseParse` or a subtype (implements it, for interfaces).
@@ -4819,7 +6394,7 @@ pub fn[S : @LinuxRuntime.IsGObject] BaseParse::cast(obj : S) -> BaseParse? {
 }
 
 ///|
-pub impl Eq for BaseParse with equal(self, other) {
+pub impl Eq for BaseParse with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4827,7 +6402,7 @@ pub impl Eq for BaseParse with equal(self, other) {
 pub extend BaseParse with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BaseParse with hash_combine(self, hasher) {
+pub impl Hash for BaseParse with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4835,7 +6410,7 @@ pub impl Hash for BaseParse with hash_combine(self, hasher) {
 pub extend BaseParse with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BaseParse with output(self, logger) {
+pub impl Show for BaseParse with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4843,7 +6418,7 @@ pub impl Show for BaseParse with output(self, logger) {
 pub extend BaseParse with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BaseParse with to_repr(self) {
+pub impl @debug.Debug for BaseParse with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4851,15 +6426,34 @@ pub impl @debug.Debug for BaseParse with to_repr(self) {
 pub extend BaseParse with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsBaseParse for BaseParse with as_gstbase_base_parse(self) {
+pub impl IsBaseParse for BaseParse with fn as_gstbase_base_parse(self) {
   self
 }
 
 ///|
-pub extend BaseParse with IsBaseParse::{as_gstbase_base_parse, add_index_entry, convert_default, drain, finish_frame, merge_tags, push_frame, set_average_bitrate, set_duration, set_frame_rate, set_has_timing_info, set_infer_ts, set_latency, set_min_frame_size, set_passthrough, set_pts_interpolation, set_syncable, set_ts_at_offset}
+pub extend BaseParse with IsBaseParse::{
+  as_gstbase_base_parse,
+  add_index_entry,
+  convert_default,
+  drain,
+  finish_frame,
+  merge_tags,
+  push_frame,
+  set_average_bitrate,
+  set_duration,
+  set_frame_rate,
+  set_has_timing_info,
+  set_infer_ts,
+  set_latency,
+  set_min_frame_size,
+  set_passthrough,
+  set_pts_interpolation,
+  set_syncable,
+  set_ts_at_offset,
+}
 
 ///|
-pub impl @Gst.IsElement for BaseParse with as_gst_element(self) {
+pub impl @Gst.IsElement for BaseParse with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -4869,8 +6463,16 @@ pub impl @Gst.IsElement for BaseParse with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn BaseParse::connect_no_more_pads(self : BaseParse, f : (BaseParse) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn BaseParse::connect_no_more_pads(
+  self : BaseParse,
+  f : (BaseParse) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -4879,23 +6481,108 @@ pub fn BaseParse::connect_no_more_pads(self : BaseParse, f : (BaseParse) -> Unit
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn BaseParse::connect_pad_added(self : BaseParse, f : (BaseParse, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn BaseParse::connect_pad_added(
+  self : BaseParse,
+  f : (BaseParse, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn BaseParse::connect_pad_removed(self : BaseParse, f : (BaseParse, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn BaseParse::connect_pad_removed(
+  self : BaseParse,
+  f : (BaseParse, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend BaseParse with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend BaseParse with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for BaseParse with as_gst_object(self) {
+pub impl @Gst.IsObject for BaseParse with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -4905,23 +6592,68 @@ pub impl @Gst.IsObject for BaseParse with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn BaseParse::connect_deep_notify(self : BaseParse, f : (BaseParse, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn BaseParse::connect_deep_notify(
+  self : BaseParse,
+  f : (BaseParse, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BaseParse with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend BaseParse with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for BaseParse with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for BaseParse with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend BaseParse with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend BaseParse with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for BaseParse with as_gobject_object(self) {
+pub impl @GObject.IsObject for BaseParse with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -4930,12 +6662,39 @@ pub impl @GObject.IsObject for BaseParse with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn BaseParse::connect_notify(self : BaseParse, f : (BaseParse, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn BaseParse::connect_notify(
+  self : BaseParse,
+  f : (BaseParse, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(BaseParse::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BaseParse with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend BaseParse with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// xvimagesink or filesink. It is a layer on top of #GstElement that provides a
@@ -4951,181 +6710,184 @@ extern "C" fn c_BaseSink_get_type() -> UInt64 = "mbt_gstbase_gst_base_sink_get_t
 ///|
 /// Methods of `BaseSink`, available on it and every subtype; `as_gstbase_base_sink` upcasts.
 pub(open) trait IsBaseSink: @Gst.IsElement {
-  as_gstbase_base_sink(Self) -> BaseSink
+  fn as_gstbase_base_sink(Self) -> BaseSink
   /// If the @sink spawns its own thread for pulling buffers from upstream it
   /// should call this method after it has pulled a buffer. If the element needed
   /// to preroll, this function will perform the preroll and will then block
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_do_preroll>
-  do_preroll(Self, @Gst.MiniObject) -> @Gst.FlowReturn = _
+  fn do_preroll(Self, @Gst.MiniObject) -> @Gst.FlowReturn = _
   /// Get the number of bytes that the sink will pull when it is operating in pull
   /// mode.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_blocksize>
-  blocksize(Self) -> UInt = _
+  fn blocksize(Self) -> UInt32 = _
   /// Checks if @sink is currently configured to drop buffers which are outside
   /// the current segment
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_drop_out_of_segment>
-  drop_out_of_segment(Self) -> Bool = _
+  fn drop_out_of_segment(Self) -> Bool = _
   /// Get the last sample that arrived in the sink and was used for preroll or for
   /// rendering. This property can be used to generate thumbnails.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_last_sample>
-  last_sample(Self) -> @Gst.Sample? = _
+  fn last_sample(Self) -> @Gst.Sample? = _
   /// Get the currently configured latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_latency>
-  latency(Self) -> UInt64 = _
+  fn latency(Self) -> UInt64 = _
   /// Get the maximum amount of bits per second that the sink will render.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_max_bitrate>
-  max_bitrate(Self) -> UInt64 = _
+  fn max_bitrate(Self) -> UInt64 = _
   /// Gets the max lateness value. See gst_base_sink_set_max_lateness() for
   /// more details.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_max_lateness>
-  max_lateness(Self) -> Int64 = _
+  fn max_lateness(Self) -> Int64 = _
   /// Get the processing deadline of @sink. see
   /// gst_base_sink_set_processing_deadline() for more information about
   /// the processing deadline.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_processing_deadline>
-  processing_deadline(Self) -> UInt64 = _
+  fn processing_deadline(Self) -> UInt64 = _
   /// Get the render delay of @sink. see gst_base_sink_set_render_delay() for more
   /// information about the render delay.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_render_delay>
-  render_delay(Self) -> UInt64 = _
+  fn render_delay(Self) -> UInt64 = _
   /// Return various #GstBaseSink statistics. This function returns a #GstStructure
   /// with name `application/x-gst-base-sink-stats` with the following fields:
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_stats>
-  stats(Self) -> @Gst.Structure = _
+  fn stats(Self) -> @Gst.Structure = _
   /// Checks if @sink is currently configured to synchronize against the
   /// clock.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_sync>
-  sync(Self) -> Bool = _
+  fn sync(Self) -> Bool = _
   /// Get the time that will be inserted between frames to control the
   /// maximum buffers per second.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_throttle_time>
-  throttle_time(Self) -> UInt64 = _
+  fn throttle_time(Self) -> UInt64 = _
   /// Get the synchronisation offset of @sink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_get_ts_offset>
-  ts_offset(Self) -> Int64 = _
+  fn ts_offset(Self) -> Int64 = _
   /// Checks if @sink is currently configured to perform asynchronous state
   /// changes to PAUSED.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_is_async_enabled>
-  is_async_enabled(Self) -> Bool = _
+  fn is_async_enabled(Self) -> Bool = _
   /// Checks if @sink is currently configured to store the last received sample in
   /// the last-sample property.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_is_last_sample_enabled>
-  is_last_sample_enabled(Self) -> Bool = _
+  fn is_last_sample_enabled(Self) -> Bool = _
   /// Checks if @sink is currently configured to send Quality-of-Service events
   /// upstream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_is_qos_enabled>
-  is_qos_enabled(Self) -> Bool = _
+  fn is_qos_enabled(Self) -> Bool = _
   /// Query the sink for the latency parameters. The latency will be queried from
   /// the upstream elements. @live will be %TRUE if @sink is configured to
   /// synchronize against the clock. @upstream_live will be %TRUE if an upstream
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_query_latency>
-  query_latency(Self) -> (Bool, Bool, UInt64, UInt64)? = _
+  fn query_latency(Self) -> (Bool, Bool, UInt64, UInt64)? = _
   /// Configures @sink to perform all state changes asynchronously. When async is
   /// disabled, the sink will immediately go to PAUSED instead of waiting for a
   /// preroll buffer. This feature is useful if the sink does not synchronize
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_async_enabled>
-  set_async_enabled(Self, Bool) -> Unit = _
+  fn set_async_enabled(Self, Bool) -> Unit = _
   /// Set the number of bytes that the sink will pull when it is operating in pull
   /// mode.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_blocksize>
-  set_blocksize(Self, UInt) -> Unit = _
+  fn set_blocksize(Self, UInt32) -> Unit = _
   /// Configure @sink to drop buffers which are outside the current segment
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_drop_out_of_segment>
-  set_drop_out_of_segment(Self, Bool) -> Unit = _
+  fn set_drop_out_of_segment(Self, Bool) -> Unit = _
   /// Configures @sink to store the last received sample in the last-sample
   /// property.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_last_sample_enabled>
-  set_last_sample_enabled(Self, Bool) -> Unit = _
+  fn set_last_sample_enabled(Self, Bool) -> Unit = _
   /// Set the maximum amount of bits per second that the sink will render.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_max_bitrate>
-  set_max_bitrate(Self, UInt64) -> Unit = _
+  fn set_max_bitrate(Self, UInt64) -> Unit = _
   /// Sets the new max lateness value to @max_lateness. This value is
   /// used to decide if a buffer should be dropped or not based on the
   /// buffer timestamp and the current clock time. A value of -1 means
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_max_lateness>
-  set_max_lateness(Self, Int64) -> Unit = _
+  fn set_max_lateness(Self, Int64) -> Unit = _
   /// Maximum amount of time (in nanoseconds) that the pipeline can take
   /// for processing the buffer. This is added to the latency of live
   /// pipelines.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_processing_deadline>
-  set_processing_deadline(Self, UInt64) -> Unit = _
+  fn set_processing_deadline(Self, UInt64) -> Unit = _
   /// Configures @sink to send Quality-of-Service events upstream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_qos_enabled>
-  set_qos_enabled(Self, Bool) -> Unit = _
+  fn set_qos_enabled(Self, Bool) -> Unit = _
   /// Set the render delay in @sink to @delay. The render delay is the time
   /// between actual rendering of a buffer and its synchronisation time. Some
   /// devices might delay media rendering which can be compensated for with this
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_render_delay>
-  set_render_delay(Self, UInt64) -> Unit = _
+  fn set_render_delay(Self, UInt64) -> Unit = _
   /// Configures @sink to synchronize on the clock or not. When
   /// @sync is %FALSE, incoming samples will be played as fast as
   /// possible. If @sync is %TRUE, the timestamps of the incoming
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_sync>
-  set_sync(Self, Bool) -> Unit = _
+  fn set_sync(Self, Bool) -> Unit = _
   /// Set the time that will be inserted between rendered buffers. This
   /// can be used to control the maximum buffers per second that the sink
   /// will render.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_throttle_time>
-  set_throttle_time(Self, UInt64) -> Unit = _
+  fn set_throttle_time(Self, UInt64) -> Unit = _
   /// Adjust the synchronisation of @sink with @offset. A negative value will
   /// render buffers earlier than their timestamp. A positive value will delay
   /// rendering. This function can be used to fix playback of badly timestamped
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_set_ts_offset>
-  set_ts_offset(Self, Int64) -> Unit = _
+  fn set_ts_offset(Self, Int64) -> Unit = _
   /// This function will wait for preroll to complete and will then block until @time
   /// is reached. It is usually called by subclasses that use their own internal
   /// synchronisation but want to let some synchronization (like EOS) be handled
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_wait>
-  wait(Self, UInt64) -> (@Gst.FlowReturn, Int64) = _
+  fn wait(Self, UInt64) -> (@Gst.FlowReturn, Int64) = _
   /// This function will block until @time is reached. It is usually called by
   /// subclasses that use their own internal synchronisation.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_wait_clock>
-  wait_clock(Self, UInt64) -> (@Gst.ClockReturn, Int64) = _
+  fn wait_clock(Self, UInt64) -> (@Gst.ClockReturn, Int64) = _
   /// If the #GstBaseSinkClass::render method performs its own synchronisation
   /// against the clock it must unblock when going from PLAYING to the PAUSED state
   /// and call this method before continuing to render the remaining data.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesink.html#gst_base_sink_wait_preroll>
-  wait_preroll(Self) -> @Gst.FlowReturn = _
+  fn wait_preroll(Self) -> @Gst.FlowReturn = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_base_sink_do_preroll_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstbase_gst_base_sink_do_preroll"
+extern "C" fn c_gst_base_sink_do_preroll_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstbase_gst_base_sink_do_preroll"
 
 ///|
-impl IsBaseSink with do_preroll(self, obj : @Gst.MiniObject) {
+impl IsBaseSink with fn do_preroll(self, obj : @Gst.MiniObject) {
   let self_h = self.as_gstbase_base_sink().0
   let arg_0 = obj.as_boxed()
   let raw = c_gst_base_sink_do_preroll_method_(self_h, arg_0)
@@ -5136,10 +6898,12 @@ impl IsBaseSink with do_preroll(self, obj : @Gst.MiniObject) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_blocksize_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gstbase_gst_base_sink_get_blocksize"
+extern "C" fn c_gst_base_sink_get_blocksize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gstbase_gst_base_sink_get_blocksize"
 
 ///|
-impl IsBaseSink with blocksize(self) {
+impl IsBaseSink with fn blocksize(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_blocksize_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5148,10 +6912,12 @@ impl IsBaseSink with blocksize(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_drop_out_of_segment_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_sink_get_drop_out_of_segment"
+extern "C" fn c_gst_base_sink_get_drop_out_of_segment_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_sink_get_drop_out_of_segment"
 
 ///|
-impl IsBaseSink with drop_out_of_segment(self) {
+impl IsBaseSink with fn drop_out_of_segment(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_drop_out_of_segment_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5160,10 +6926,12 @@ impl IsBaseSink with drop_out_of_segment(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_last_sample_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_sink_get_last_sample"
+extern "C" fn c_gst_base_sink_get_last_sample_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_sink_get_last_sample"
 
 ///|
-impl IsBaseSink with last_sample(self) {
+impl IsBaseSink with fn last_sample(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_last_sample_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5172,10 +6940,12 @@ impl IsBaseSink with last_sample(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_latency_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_base_sink_get_latency"
+extern "C" fn c_gst_base_sink_get_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_base_sink_get_latency"
 
 ///|
-impl IsBaseSink with latency(self) {
+impl IsBaseSink with fn latency(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_latency_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5184,10 +6954,12 @@ impl IsBaseSink with latency(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_max_bitrate_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_base_sink_get_max_bitrate"
+extern "C" fn c_gst_base_sink_get_max_bitrate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_base_sink_get_max_bitrate"
 
 ///|
-impl IsBaseSink with max_bitrate(self) {
+impl IsBaseSink with fn max_bitrate(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_max_bitrate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5196,10 +6968,12 @@ impl IsBaseSink with max_bitrate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_max_lateness_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int64 = "mbt_gstbase_gst_base_sink_get_max_lateness"
+extern "C" fn c_gst_base_sink_get_max_lateness_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int64 = "mbt_gstbase_gst_base_sink_get_max_lateness"
 
 ///|
-impl IsBaseSink with max_lateness(self) {
+impl IsBaseSink with fn max_lateness(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_max_lateness_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5208,10 +6982,12 @@ impl IsBaseSink with max_lateness(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_processing_deadline_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_base_sink_get_processing_deadline"
+extern "C" fn c_gst_base_sink_get_processing_deadline_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_base_sink_get_processing_deadline"
 
 ///|
-impl IsBaseSink with processing_deadline(self) {
+impl IsBaseSink with fn processing_deadline(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_processing_deadline_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5220,10 +6996,12 @@ impl IsBaseSink with processing_deadline(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_render_delay_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_base_sink_get_render_delay"
+extern "C" fn c_gst_base_sink_get_render_delay_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_base_sink_get_render_delay"
 
 ///|
-impl IsBaseSink with render_delay(self) {
+impl IsBaseSink with fn render_delay(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_render_delay_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5232,10 +7010,12 @@ impl IsBaseSink with render_delay(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_stats_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_sink_get_stats"
+extern "C" fn c_gst_base_sink_get_stats_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_sink_get_stats"
 
 ///|
-impl IsBaseSink with stats(self) {
+impl IsBaseSink with fn stats(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_stats_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5247,10 +7027,12 @@ impl IsBaseSink with stats(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_sync_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_sink_get_sync"
+extern "C" fn c_gst_base_sink_get_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_sink_get_sync"
 
 ///|
-impl IsBaseSink with sync(self) {
+impl IsBaseSink with fn sync(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_sync_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5259,10 +7041,12 @@ impl IsBaseSink with sync(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_throttle_time_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstbase_gst_base_sink_get_throttle_time"
+extern "C" fn c_gst_base_sink_get_throttle_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstbase_gst_base_sink_get_throttle_time"
 
 ///|
-impl IsBaseSink with throttle_time(self) {
+impl IsBaseSink with fn throttle_time(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_throttle_time_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5271,10 +7055,12 @@ impl IsBaseSink with throttle_time(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_get_ts_offset_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int64 = "mbt_gstbase_gst_base_sink_get_ts_offset"
+extern "C" fn c_gst_base_sink_get_ts_offset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int64 = "mbt_gstbase_gst_base_sink_get_ts_offset"
 
 ///|
-impl IsBaseSink with ts_offset(self) {
+impl IsBaseSink with fn ts_offset(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_get_ts_offset_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5283,10 +7069,12 @@ impl IsBaseSink with ts_offset(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_is_async_enabled_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_sink_is_async_enabled"
+extern "C" fn c_gst_base_sink_is_async_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_sink_is_async_enabled"
 
 ///|
-impl IsBaseSink with is_async_enabled(self) {
+impl IsBaseSink with fn is_async_enabled(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_is_async_enabled_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5295,10 +7083,12 @@ impl IsBaseSink with is_async_enabled(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_is_last_sample_enabled_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_sink_is_last_sample_enabled"
+extern "C" fn c_gst_base_sink_is_last_sample_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_sink_is_last_sample_enabled"
 
 ///|
-impl IsBaseSink with is_last_sample_enabled(self) {
+impl IsBaseSink with fn is_last_sample_enabled(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_is_last_sample_enabled_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5307,10 +7097,12 @@ impl IsBaseSink with is_last_sample_enabled(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_is_qos_enabled_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_sink_is_qos_enabled"
+extern "C" fn c_gst_base_sink_is_qos_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_sink_is_qos_enabled"
 
 ///|
-impl IsBaseSink with is_qos_enabled(self) {
+impl IsBaseSink with fn is_qos_enabled(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_is_qos_enabled_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5319,23 +7111,33 @@ impl IsBaseSink with is_qos_enabled(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_base_sink_query_latency_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_base_sink_query_latency"
+extern "C" fn c_gst_base_sink_query_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_base_sink_query_latency"
 
 ///|
-impl IsBaseSink with query_latency(self) {
+impl IsBaseSink with fn query_latency(self) {
   let self_h = self.as_gstbase_base_sink().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL]
   let raw = c_gst_base_sink_query_latency_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some((out_buf[0] != 0UL, out_buf[1] != 0UL, out_buf[2], out_buf[3])) } else { None }
+  if raw {
+    Some((out_buf[0] != 0UL, out_buf[1] != 0UL, out_buf[2], out_buf[3]))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_async_enabled_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_sink_set_async_enabled"
+extern "C" fn c_gst_base_sink_set_async_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_async_enabled"
 
 ///|
-impl IsBaseSink with set_async_enabled(self, enabled : Bool) {
+impl IsBaseSink with fn set_async_enabled(self, enabled : Bool) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_async_enabled_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5343,10 +7145,13 @@ impl IsBaseSink with set_async_enabled(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_blocksize_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gstbase_gst_base_sink_set_blocksize"
+extern "C" fn c_gst_base_sink_set_blocksize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_blocksize"
 
 ///|
-impl IsBaseSink with set_blocksize(self, blocksize : UInt) {
+impl IsBaseSink with fn set_blocksize(self, blocksize : UInt32) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_blocksize_method_(self_h, blocksize)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5354,10 +7159,16 @@ impl IsBaseSink with set_blocksize(self, blocksize : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_drop_out_of_segment_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_sink_set_drop_out_of_segment"
+extern "C" fn c_gst_base_sink_set_drop_out_of_segment_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_drop_out_of_segment"
 
 ///|
-impl IsBaseSink with set_drop_out_of_segment(self, drop_out_of_segment : Bool) {
+impl IsBaseSink with fn set_drop_out_of_segment(
+  self,
+  drop_out_of_segment : Bool,
+) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_drop_out_of_segment_method_(self_h, drop_out_of_segment)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5365,10 +7176,13 @@ impl IsBaseSink with set_drop_out_of_segment(self, drop_out_of_segment : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_last_sample_enabled_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_sink_set_last_sample_enabled"
+extern "C" fn c_gst_base_sink_set_last_sample_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_last_sample_enabled"
 
 ///|
-impl IsBaseSink with set_last_sample_enabled(self, enabled : Bool) {
+impl IsBaseSink with fn set_last_sample_enabled(self, enabled : Bool) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_last_sample_enabled_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5376,10 +7190,13 @@ impl IsBaseSink with set_last_sample_enabled(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_max_bitrate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstbase_gst_base_sink_set_max_bitrate"
+extern "C" fn c_gst_base_sink_set_max_bitrate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_max_bitrate"
 
 ///|
-impl IsBaseSink with set_max_bitrate(self, max_bitrate : UInt64) {
+impl IsBaseSink with fn set_max_bitrate(self, max_bitrate : UInt64) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_max_bitrate_method_(self_h, max_bitrate)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5387,10 +7204,13 @@ impl IsBaseSink with set_max_bitrate(self, max_bitrate : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_max_lateness_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int64) -> Unit = "mbt_gstbase_gst_base_sink_set_max_lateness"
+extern "C" fn c_gst_base_sink_set_max_lateness_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_max_lateness"
 
 ///|
-impl IsBaseSink with set_max_lateness(self, max_lateness : Int64) {
+impl IsBaseSink with fn set_max_lateness(self, max_lateness : Int64) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_max_lateness_method_(self_h, max_lateness)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5398,10 +7218,16 @@ impl IsBaseSink with set_max_lateness(self, max_lateness : Int64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_processing_deadline_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstbase_gst_base_sink_set_processing_deadline"
+extern "C" fn c_gst_base_sink_set_processing_deadline_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_processing_deadline"
 
 ///|
-impl IsBaseSink with set_processing_deadline(self, processing_deadline : UInt64) {
+impl IsBaseSink with fn set_processing_deadline(
+  self,
+  processing_deadline : UInt64,
+) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_processing_deadline_method_(self_h, processing_deadline)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5409,10 +7235,13 @@ impl IsBaseSink with set_processing_deadline(self, processing_deadline : UInt64)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_qos_enabled_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_sink_set_qos_enabled"
+extern "C" fn c_gst_base_sink_set_qos_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_qos_enabled"
 
 ///|
-impl IsBaseSink with set_qos_enabled(self, enabled : Bool) {
+impl IsBaseSink with fn set_qos_enabled(self, enabled : Bool) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_qos_enabled_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5420,10 +7249,13 @@ impl IsBaseSink with set_qos_enabled(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_render_delay_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstbase_gst_base_sink_set_render_delay"
+extern "C" fn c_gst_base_sink_set_render_delay_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_render_delay"
 
 ///|
-impl IsBaseSink with set_render_delay(self, delay : UInt64) {
+impl IsBaseSink with fn set_render_delay(self, delay : UInt64) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_render_delay_method_(self_h, delay)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5431,10 +7263,13 @@ impl IsBaseSink with set_render_delay(self, delay : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_sink_set_sync"
+extern "C" fn c_gst_base_sink_set_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_sync"
 
 ///|
-impl IsBaseSink with set_sync(self, sync : Bool) {
+impl IsBaseSink with fn set_sync(self, sync : Bool) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_sync_method_(self_h, sync)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5442,10 +7277,13 @@ impl IsBaseSink with set_sync(self, sync : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_throttle_time_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstbase_gst_base_sink_set_throttle_time"
+extern "C" fn c_gst_base_sink_set_throttle_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_throttle_time"
 
 ///|
-impl IsBaseSink with set_throttle_time(self, throttle : UInt64) {
+impl IsBaseSink with fn set_throttle_time(self, throttle : UInt64) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_throttle_time_method_(self_h, throttle)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5453,10 +7291,13 @@ impl IsBaseSink with set_throttle_time(self, throttle : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_set_ts_offset_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int64) -> Unit = "mbt_gstbase_gst_base_sink_set_ts_offset"
+extern "C" fn c_gst_base_sink_set_ts_offset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_gstbase_gst_base_sink_set_ts_offset"
 
 ///|
-impl IsBaseSink with set_ts_offset(self, offset : Int64) {
+impl IsBaseSink with fn set_ts_offset(self, offset : Int64) {
   let self_h = self.as_gstbase_base_sink().0
   c_gst_base_sink_set_ts_offset_method_(self_h, offset)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5464,10 +7305,14 @@ impl IsBaseSink with set_ts_offset(self, offset : Int64) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_base_sink_wait_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, out_buf : FixedArray[UInt64]) -> Int = "mbt_gstbase_gst_base_sink_wait"
+extern "C" fn c_gst_base_sink_wait_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  out_buf : FixedArray[UInt64],
+) -> Int32 = "mbt_gstbase_gst_base_sink_wait"
 
 ///|
-impl IsBaseSink with wait(self, time : UInt64) {
+impl IsBaseSink with fn wait(self, time : UInt64) {
   let self_h = self.as_gstbase_base_sink().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_base_sink_wait_method_(self_h, time, out_buf)
@@ -5477,10 +7322,14 @@ impl IsBaseSink with wait(self, time : UInt64) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_base_sink_wait_clock_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, out_buf : FixedArray[UInt64]) -> Int = "mbt_gstbase_gst_base_sink_wait_clock"
+extern "C" fn c_gst_base_sink_wait_clock_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  out_buf : FixedArray[UInt64],
+) -> Int32 = "mbt_gstbase_gst_base_sink_wait_clock"
 
 ///|
-impl IsBaseSink with wait_clock(self, time : UInt64) {
+impl IsBaseSink with fn wait_clock(self, time : UInt64) {
   let self_h = self.as_gstbase_base_sink().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_base_sink_wait_clock_method_(self_h, time, out_buf)
@@ -5490,10 +7339,12 @@ impl IsBaseSink with wait_clock(self, time : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_sink_wait_preroll_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstbase_gst_base_sink_wait_preroll"
+extern "C" fn c_gst_base_sink_wait_preroll_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstbase_gst_base_sink_wait_preroll"
 
 ///|
-impl IsBaseSink with wait_preroll(self) {
+impl IsBaseSink with fn wait_preroll(self) {
   let self_h = self.as_gstbase_base_sink().0
   let raw = c_gst_base_sink_wait_preroll_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5501,32 +7352,45 @@ impl IsBaseSink with wait_preroll(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for BaseSink with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for BaseSink with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend BaseSink with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend BaseSink with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn BaseSink::tap(self : BaseSink, f : (BaseSink) -> Unit raise?) -> BaseSink raise? {
+pub fn BaseSink::tap(
+  self : BaseSink,
+  f : (BaseSink) -> Unit raise?,
+) -> BaseSink raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BaseSink with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for BaseSink with fn from_gobject(h) {
   BaseSink(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BaseSink with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for BaseSink with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BaseSink_get_type())
 }
 
 ///|
-pub extend BaseSink with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend BaseSink with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `BaseSink` or a subtype (implements it, for interfaces).
@@ -5535,7 +7399,7 @@ pub fn[S : @LinuxRuntime.IsGObject] BaseSink::cast(obj : S) -> BaseSink? {
 }
 
 ///|
-pub impl Eq for BaseSink with equal(self, other) {
+pub impl Eq for BaseSink with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5543,7 +7407,7 @@ pub impl Eq for BaseSink with equal(self, other) {
 pub extend BaseSink with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BaseSink with hash_combine(self, hasher) {
+pub impl Hash for BaseSink with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5551,7 +7415,7 @@ pub impl Hash for BaseSink with hash_combine(self, hasher) {
 pub extend BaseSink with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BaseSink with output(self, logger) {
+pub impl Show for BaseSink with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5559,7 +7423,7 @@ pub impl Show for BaseSink with output(self, logger) {
 pub extend BaseSink with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BaseSink with to_repr(self) {
+pub impl @debug.Debug for BaseSink with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5567,15 +7431,49 @@ pub impl @debug.Debug for BaseSink with to_repr(self) {
 pub extend BaseSink with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsBaseSink for BaseSink with as_gstbase_base_sink(self) {
+pub impl IsBaseSink for BaseSink with fn as_gstbase_base_sink(self) {
   self
 }
 
 ///|
-pub extend BaseSink with IsBaseSink::{as_gstbase_base_sink, do_preroll, blocksize, drop_out_of_segment, last_sample, latency, max_bitrate, max_lateness, processing_deadline, render_delay, stats, sync, throttle_time, ts_offset, is_async_enabled, is_last_sample_enabled, is_qos_enabled, query_latency, set_async_enabled, set_blocksize, set_drop_out_of_segment, set_last_sample_enabled, set_max_bitrate, set_max_lateness, set_processing_deadline, set_qos_enabled, set_render_delay, set_sync, set_throttle_time, set_ts_offset, wait, wait_clock, wait_preroll}
+pub extend BaseSink with IsBaseSink::{
+  as_gstbase_base_sink,
+  do_preroll,
+  blocksize,
+  drop_out_of_segment,
+  last_sample,
+  latency,
+  max_bitrate,
+  max_lateness,
+  processing_deadline,
+  render_delay,
+  stats,
+  sync,
+  throttle_time,
+  ts_offset,
+  is_async_enabled,
+  is_last_sample_enabled,
+  is_qos_enabled,
+  query_latency,
+  set_async_enabled,
+  set_blocksize,
+  set_drop_out_of_segment,
+  set_last_sample_enabled,
+  set_max_bitrate,
+  set_max_lateness,
+  set_processing_deadline,
+  set_qos_enabled,
+  set_render_delay,
+  set_sync,
+  set_throttle_time,
+  set_ts_offset,
+  wait,
+  wait_clock,
+  wait_preroll,
+}
 
 ///|
-pub impl @Gst.IsElement for BaseSink with as_gst_element(self) {
+pub impl @Gst.IsElement for BaseSink with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -5585,8 +7483,16 @@ pub impl @Gst.IsElement for BaseSink with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn BaseSink::connect_no_more_pads(self : BaseSink, f : (BaseSink) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn BaseSink::connect_no_more_pads(
+  self : BaseSink,
+  f : (BaseSink) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -5595,23 +7501,108 @@ pub fn BaseSink::connect_no_more_pads(self : BaseSink, f : (BaseSink) -> Unit, a
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn BaseSink::connect_pad_added(self : BaseSink, f : (BaseSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn BaseSink::connect_pad_added(
+  self : BaseSink,
+  f : (BaseSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn BaseSink::connect_pad_removed(self : BaseSink, f : (BaseSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn BaseSink::connect_pad_removed(
+  self : BaseSink,
+  f : (BaseSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend BaseSink with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend BaseSink with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for BaseSink with as_gst_object(self) {
+pub impl @Gst.IsObject for BaseSink with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -5621,23 +7612,68 @@ pub impl @Gst.IsObject for BaseSink with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn BaseSink::connect_deep_notify(self : BaseSink, f : (BaseSink, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn BaseSink::connect_deep_notify(
+  self : BaseSink,
+  f : (BaseSink, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BaseSink with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend BaseSink with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for BaseSink with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for BaseSink with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend BaseSink with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend BaseSink with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for BaseSink with as_gobject_object(self) {
+pub impl @GObject.IsObject for BaseSink with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5646,12 +7682,39 @@ pub impl @GObject.IsObject for BaseSink with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn BaseSink::connect_notify(self : BaseSink, f : (BaseSink, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn BaseSink::connect_notify(
+  self : BaseSink,
+  f : (BaseSink, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(BaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BaseSink with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend BaseSink with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This is a generic base class for source elements. The following
@@ -5666,143 +7729,163 @@ extern "C" fn c_BaseSrc_get_type() -> UInt64 = "mbt_gstbase_gst_base_src_get_typ
 ///|
 /// Methods of `BaseSrc`, available on it and every subtype; `as_gstbase_base_src` upcasts.
 pub(open) trait IsBaseSrc: @Gst.IsElement {
-  as_gstbase_base_src(Self) -> BaseSrc
+  fn as_gstbase_base_src(Self) -> BaseSrc
   /// Lets #GstBaseSrc sub-classes to know the memory @allocator
   /// used by the base class and its @params.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_get_allocator>
-  allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
+  fn allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
   /// Get the number of bytes that @src will push out with each buffer.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_get_blocksize>
-  blocksize(Self) -> UInt = _
+  fn blocksize(Self) -> UInt32 = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_get_buffer_pool>
-  buffer_pool(Self) -> @Gst.BufferPool? = _
+  fn buffer_pool(Self) -> @Gst.BufferPool? = _
   /// Query if @src timestamps outgoing buffers based on the current running_time.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_get_do_timestamp>
-  do_timestamp(Self) -> Bool = _
+  fn do_timestamp(Self) -> Bool = _
   /// Get the current async behaviour of @src. See also gst_base_src_set_async().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_is_async>
-  is_async(Self) -> Bool = _
+  fn is_async(Self) -> Bool = _
   /// Check if an element is in live mode.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_is_live>
-  is_live(Self) -> Bool = _
+  fn is_live(Self) -> Bool = _
   /// Negotiates src pad caps with downstream elements.
   /// Unmarks GST_PAD_FLAG_NEED_RECONFIGURE in any case. But marks it again
   /// if #GstBaseSrcClass::negotiate fails.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_negotiate>
-  negotiate(Self) -> Bool = _
+  fn negotiate(Self) -> Bool = _
   /// Prepare a new seamless segment for emission downstream. This function must
   /// only be called by derived sub-classes, and only from the #GstBaseSrcClass::create function,
   /// as the stream-lock needs to be held.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_new_seamless_segment>
-  new_seamless_segment(Self, Int64, Int64, Int64) -> Bool = _
+  fn new_seamless_segment(Self, Int64, Int64, Int64) -> Bool = _
   /// Prepare a new segment for emission downstream. This function must
   /// only be called by derived sub-classes, and only from the #GstBaseSrcClass::create function,
   /// as the stream-lock needs to be held.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_new_segment>
-  new_segment(Self, @Gst.Segment) -> Bool = _
+  fn new_segment(Self, @Gst.Segment) -> Bool = _
   /// Send a new segment downstream. This function must
   /// only be called by derived sub-classes, and only from the #GstBaseSrcClass::create function,
   /// as the stream-lock needs to be held.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_push_segment>
-  push_segment(Self, @Gst.Segment) -> Bool = _
+  fn push_segment(Self, @Gst.Segment) -> Bool = _
   /// Query the source for the latency parameters. @live will be %TRUE when @src is
   /// configured as a live source. @min_latency and @max_latency will be set
   /// to the difference between the running time and the timestamp of the first
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_query_latency>
-  query_latency(Self) -> (Bool, UInt64, UInt64)? = _
+  fn query_latency(Self) -> (Bool, UInt64, UInt64)? = _
   /// Configure async behaviour in @src, no state change will block. The open,
   /// close, start, stop, play and pause virtual methods will be executed in a
   /// different thread and are thus allowed to perform blocking operations. Any
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_set_async>
-  set_async(Self, Bool) -> Unit = _
+  fn set_async(Self, Bool) -> Unit = _
   /// If @automatic_eos is %TRUE, @src will automatically go EOS if a buffer
   /// after the total size is returned. By default this is %TRUE but sources
   /// that can't return an authoritative size and only know that they're EOS
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_set_automatic_eos>
-  set_automatic_eos(Self, Bool) -> Unit = _
+  fn set_automatic_eos(Self, Bool) -> Unit = _
   /// Set the number of bytes that @src will push out with each buffer. When
   /// @blocksize is set to -1, a default length will be used.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_set_blocksize>
-  set_blocksize(Self, UInt) -> Unit = _
+  fn set_blocksize(Self, UInt32) -> Unit = _
   /// Set new caps on the basesrc source pad.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_set_caps>
-  set_caps(Self, @Gst.Caps) -> Bool = _
+  fn set_caps(Self, @Gst.Caps) -> Bool = _
   /// Configure @src to automatically timestamp outgoing buffers based on the
   /// current running_time of the pipeline. This property is mostly useful for live
   /// sources.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_set_do_timestamp>
-  set_do_timestamp(Self, Bool) -> Unit = _
+  fn set_do_timestamp(Self, Bool) -> Unit = _
   /// If not @dynamic, size is only updated when needed, such as when trying to
   /// read past current tracked size.  Otherwise, size is checked for upon each
   /// read.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_set_dynamic_size>
-  set_dynamic_size(Self, Bool) -> Unit = _
+  fn set_dynamic_size(Self, Bool) -> Unit = _
   /// Sets the default format of the source. This will be the format used
   /// for sending SEGMENT events and for performing seeks.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_set_format>
-  set_format(Self, @Gst.Format) -> Unit = _
+  fn set_format(Self, @Gst.Format) -> Unit = _
   /// If the element listens to a live source, @live should
   /// be set to %TRUE.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_set_live>
-  set_live(Self, Bool) -> Unit = _
+  fn set_live(Self, Bool) -> Unit = _
   /// Complete an asynchronous start operation. When the subclass overrides the
   /// start method, it should call gst_base_src_start_complete() when the start
   /// operation completes either from the same thread or from an asynchronous
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_start_complete>
-  start_complete(Self, @Gst.FlowReturn) -> Unit = _
+  fn start_complete(Self, @Gst.FlowReturn) -> Unit = _
   /// Wait until the start operation completes.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_start_wait>
-  start_wait(Self) -> @Gst.FlowReturn = _
+  fn start_wait(Self) -> @Gst.FlowReturn = _
   /// If the #GstBaseSrcClass::create method performs its own synchronisation
   /// against the clock it must unblock when going from PLAYING to the PAUSED state
   /// and call this method before continuing to produce the remaining data.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasesrc.html#gst_base_src_wait_playing>
-  wait_playing(Self) -> @Gst.FlowReturn = _
+  fn wait_playing(Self) -> @Gst.FlowReturn = _
 }
 
 ///|
-extern "C" fn c_wrap_box_Gst_AllocationParams_gst_base_src_get_allocator_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_wrap_box_gst_allocation_params"
+extern "C" fn c_wrap_box_Gst_AllocationParams_gst_base_src_get_allocator_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_wrap_box_gst_allocation_params"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_gst_base_src_get_allocator_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_gstbase_gst_base_src_get_allocator"
+extern "C" fn c_gst_base_src_get_allocator_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_gstbase_gst_base_src_get_allocator"
 
 ///|
-impl IsBaseSrc with allocator(self) {
+impl IsBaseSrc with fn allocator(self) {
   let self_h = self.as_gstbase_base_src().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_base_src_get_allocator_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.wrap_raw_full(out_ptrs[0]).map(@Gst.Allocator::from_gobject).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Gst_AllocationParams_gst_base_src_get_allocator_method__1(out_ptrs[1], 1)).map(@Gst.AllocationParams::from_boxed).unwrap())
+  (
+    @LinuxRuntime.wrap_raw_full(out_ptrs[0])
+    .map(@Gst.Allocator::from_gobject)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Gst_AllocationParams_gst_base_src_get_allocator_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@Gst.AllocationParams::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_get_blocksize_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gstbase_gst_base_src_get_blocksize"
+extern "C" fn c_gst_base_src_get_blocksize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gstbase_gst_base_src_get_blocksize"
 
 ///|
-impl IsBaseSrc with blocksize(self) {
+impl IsBaseSrc with fn blocksize(self) {
   let self_h = self.as_gstbase_base_src().0
   let raw = c_gst_base_src_get_blocksize_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5811,10 +7894,12 @@ impl IsBaseSrc with blocksize(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_get_buffer_pool_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_src_get_buffer_pool"
+extern "C" fn c_gst_base_src_get_buffer_pool_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_src_get_buffer_pool"
 
 ///|
-impl IsBaseSrc with buffer_pool(self) {
+impl IsBaseSrc with fn buffer_pool(self) {
   let self_h = self.as_gstbase_base_src().0
   let raw = c_gst_base_src_get_buffer_pool_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5823,10 +7908,12 @@ impl IsBaseSrc with buffer_pool(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_get_do_timestamp_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_src_get_do_timestamp"
+extern "C" fn c_gst_base_src_get_do_timestamp_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_src_get_do_timestamp"
 
 ///|
-impl IsBaseSrc with do_timestamp(self) {
+impl IsBaseSrc with fn do_timestamp(self) {
   let self_h = self.as_gstbase_base_src().0
   let raw = c_gst_base_src_get_do_timestamp_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5835,10 +7922,12 @@ impl IsBaseSrc with do_timestamp(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_is_async_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_src_is_async"
+extern "C" fn c_gst_base_src_is_async_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_src_is_async"
 
 ///|
-impl IsBaseSrc with is_async(self) {
+impl IsBaseSrc with fn is_async(self) {
   let self_h = self.as_gstbase_base_src().0
   let raw = c_gst_base_src_is_async_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5847,10 +7936,12 @@ impl IsBaseSrc with is_async(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_is_live_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_src_is_live"
+extern "C" fn c_gst_base_src_is_live_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_src_is_live"
 
 ///|
-impl IsBaseSrc with is_live(self) {
+impl IsBaseSrc with fn is_live(self) {
   let self_h = self.as_gstbase_base_src().0
   let raw = c_gst_base_src_is_live_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5859,10 +7950,12 @@ impl IsBaseSrc with is_live(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_negotiate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_src_negotiate"
+extern "C" fn c_gst_base_src_negotiate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_src_negotiate"
 
 ///|
-impl IsBaseSrc with negotiate(self) {
+impl IsBaseSrc with fn negotiate(self) {
   let self_h = self.as_gstbase_base_src().0
   let raw = c_gst_base_src_negotiate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5871,22 +7964,37 @@ impl IsBaseSrc with negotiate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_new_seamless_segment_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int64, p_1 : Int64, p_2 : Int64) -> Bool = "mbt_gstbase_gst_base_src_new_seamless_segment"
+extern "C" fn c_gst_base_src_new_seamless_segment_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int64,
+  p_1 : Int64,
+  p_2 : Int64,
+) -> Bool = "mbt_gstbase_gst_base_src_new_seamless_segment"
 
 ///|
-impl IsBaseSrc with new_seamless_segment(self, start : Int64, stop : Int64, time : Int64) {
+impl IsBaseSrc with fn new_seamless_segment(
+  self,
+  start : Int64,
+  stop : Int64,
+  time : Int64,
+) {
   let self_h = self.as_gstbase_base_src().0
-  let raw = c_gst_base_src_new_seamless_segment_method_(self_h, start, stop, time)
+  let raw = c_gst_base_src_new_seamless_segment_method_(
+    self_h, start, stop, time,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   raw
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_base_src_new_segment_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_base_src_new_segment"
+extern "C" fn c_gst_base_src_new_segment_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_base_src_new_segment"
 
 ///|
-impl IsBaseSrc with new_segment(self, segment : @Gst.Segment) {
+impl IsBaseSrc with fn new_segment(self, segment : @Gst.Segment) {
   let self_h = self.as_gstbase_base_src().0
   let arg_0 = segment.as_boxed()
   let raw = c_gst_base_src_new_segment_method_(self_h, arg_0)
@@ -5897,10 +8005,13 @@ impl IsBaseSrc with new_segment(self, segment : @Gst.Segment) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_base_src_push_segment_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_base_src_push_segment"
+extern "C" fn c_gst_base_src_push_segment_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_base_src_push_segment"
 
 ///|
-impl IsBaseSrc with push_segment(self, segment : @Gst.Segment) {
+impl IsBaseSrc with fn push_segment(self, segment : @Gst.Segment) {
   let self_h = self.as_gstbase_base_src().0
   let arg_0 = segment.as_boxed()
   let raw = c_gst_base_src_push_segment_method_(self_h, arg_0)
@@ -5911,23 +8022,33 @@ impl IsBaseSrc with push_segment(self, segment : @Gst.Segment) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_base_src_query_latency_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstbase_gst_base_src_query_latency"
+extern "C" fn c_gst_base_src_query_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstbase_gst_base_src_query_latency"
 
 ///|
-impl IsBaseSrc with query_latency(self) {
+impl IsBaseSrc with fn query_latency(self) {
   let self_h = self.as_gstbase_base_src().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   let raw = c_gst_base_src_query_latency_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some((out_buf[0] != 0UL, out_buf[1], out_buf[2])) } else { None }
+  if raw {
+    Some((out_buf[0] != 0UL, out_buf[1], out_buf[2]))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_set_async_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_src_set_async"
+extern "C" fn c_gst_base_src_set_async_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_src_set_async"
 
 ///|
-impl IsBaseSrc with set_async(self, async_ : Bool) {
+impl IsBaseSrc with fn set_async(self, async_ : Bool) {
   let self_h = self.as_gstbase_base_src().0
   c_gst_base_src_set_async_method_(self_h, async_)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5935,10 +8056,13 @@ impl IsBaseSrc with set_async(self, async_ : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_set_automatic_eos_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_src_set_automatic_eos"
+extern "C" fn c_gst_base_src_set_automatic_eos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_src_set_automatic_eos"
 
 ///|
-impl IsBaseSrc with set_automatic_eos(self, automatic_eos : Bool) {
+impl IsBaseSrc with fn set_automatic_eos(self, automatic_eos : Bool) {
   let self_h = self.as_gstbase_base_src().0
   c_gst_base_src_set_automatic_eos_method_(self_h, automatic_eos)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5946,10 +8070,13 @@ impl IsBaseSrc with set_automatic_eos(self, automatic_eos : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_set_blocksize_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gstbase_gst_base_src_set_blocksize"
+extern "C" fn c_gst_base_src_set_blocksize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gstbase_gst_base_src_set_blocksize"
 
 ///|
-impl IsBaseSrc with set_blocksize(self, blocksize : UInt) {
+impl IsBaseSrc with fn set_blocksize(self, blocksize : UInt32) {
   let self_h = self.as_gstbase_base_src().0
   c_gst_base_src_set_blocksize_method_(self_h, blocksize)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5957,10 +8084,13 @@ impl IsBaseSrc with set_blocksize(self, blocksize : UInt) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_base_src_set_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_base_src_set_caps"
+extern "C" fn c_gst_base_src_set_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_base_src_set_caps"
 
 ///|
-impl IsBaseSrc with set_caps(self, caps : @Gst.Caps) {
+impl IsBaseSrc with fn set_caps(self, caps : @Gst.Caps) {
   let self_h = self.as_gstbase_base_src().0
   let arg_0 = caps.as_boxed()
   let raw = c_gst_base_src_set_caps_method_(self_h, arg_0)
@@ -5971,10 +8101,13 @@ impl IsBaseSrc with set_caps(self, caps : @Gst.Caps) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_set_do_timestamp_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_src_set_do_timestamp"
+extern "C" fn c_gst_base_src_set_do_timestamp_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_src_set_do_timestamp"
 
 ///|
-impl IsBaseSrc with set_do_timestamp(self, timestamp : Bool) {
+impl IsBaseSrc with fn set_do_timestamp(self, timestamp : Bool) {
   let self_h = self.as_gstbase_base_src().0
   c_gst_base_src_set_do_timestamp_method_(self_h, timestamp)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5982,10 +8115,13 @@ impl IsBaseSrc with set_do_timestamp(self, timestamp : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_set_dynamic_size_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_src_set_dynamic_size"
+extern "C" fn c_gst_base_src_set_dynamic_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_src_set_dynamic_size"
 
 ///|
-impl IsBaseSrc with set_dynamic_size(self, dynamic : Bool) {
+impl IsBaseSrc with fn set_dynamic_size(self, dynamic : Bool) {
   let self_h = self.as_gstbase_base_src().0
   c_gst_base_src_set_dynamic_size_method_(self_h, dynamic)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5993,10 +8129,13 @@ impl IsBaseSrc with set_dynamic_size(self, dynamic : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_set_format_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstbase_gst_base_src_set_format"
+extern "C" fn c_gst_base_src_set_format_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstbase_gst_base_src_set_format"
 
 ///|
-impl IsBaseSrc with set_format(self, format : @Gst.Format) {
+impl IsBaseSrc with fn set_format(self, format : @Gst.Format) {
   let self_h = self.as_gstbase_base_src().0
   c_gst_base_src_set_format_method_(self_h, format.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6004,10 +8143,13 @@ impl IsBaseSrc with set_format(self, format : @Gst.Format) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_set_live_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_src_set_live"
+extern "C" fn c_gst_base_src_set_live_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_src_set_live"
 
 ///|
-impl IsBaseSrc with set_live(self, live : Bool) {
+impl IsBaseSrc with fn set_live(self, live : Bool) {
   let self_h = self.as_gstbase_base_src().0
   c_gst_base_src_set_live_method_(self_h, live)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6015,10 +8157,13 @@ impl IsBaseSrc with set_live(self, live : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_start_complete_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstbase_gst_base_src_start_complete"
+extern "C" fn c_gst_base_src_start_complete_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstbase_gst_base_src_start_complete"
 
 ///|
-impl IsBaseSrc with start_complete(self, ret : @Gst.FlowReturn) {
+impl IsBaseSrc with fn start_complete(self, ret : @Gst.FlowReturn) {
   let self_h = self.as_gstbase_base_src().0
   c_gst_base_src_start_complete_method_(self_h, ret.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6026,10 +8171,12 @@ impl IsBaseSrc with start_complete(self, ret : @Gst.FlowReturn) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_start_wait_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstbase_gst_base_src_start_wait"
+extern "C" fn c_gst_base_src_start_wait_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstbase_gst_base_src_start_wait"
 
 ///|
-impl IsBaseSrc with start_wait(self) {
+impl IsBaseSrc with fn start_wait(self) {
   let self_h = self.as_gstbase_base_src().0
   let raw = c_gst_base_src_start_wait_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6038,10 +8185,12 @@ impl IsBaseSrc with start_wait(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_src_wait_playing_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstbase_gst_base_src_wait_playing"
+extern "C" fn c_gst_base_src_wait_playing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstbase_gst_base_src_wait_playing"
 
 ///|
-impl IsBaseSrc with wait_playing(self) {
+impl IsBaseSrc with fn wait_playing(self) {
   let self_h = self.as_gstbase_base_src().0
   let raw = c_gst_base_src_wait_playing_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6049,27 +8198,37 @@ impl IsBaseSrc with wait_playing(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for BaseSrc with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for BaseSrc with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend BaseSrc with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend BaseSrc with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn BaseSrc::tap(self : BaseSrc, f : (BaseSrc) -> Unit raise?) -> BaseSrc raise? {
+pub fn BaseSrc::tap(
+  self : BaseSrc,
+  f : (BaseSrc) -> Unit raise?,
+) -> BaseSrc raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BaseSrc with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for BaseSrc with fn from_gobject(h) {
   BaseSrc(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BaseSrc with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for BaseSrc with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BaseSrc_get_type())
 }
 
@@ -6083,7 +8242,7 @@ pub fn[S : @LinuxRuntime.IsGObject] BaseSrc::cast(obj : S) -> BaseSrc? {
 }
 
 ///|
-pub impl Eq for BaseSrc with equal(self, other) {
+pub impl Eq for BaseSrc with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6091,7 +8250,7 @@ pub impl Eq for BaseSrc with equal(self, other) {
 pub extend BaseSrc with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BaseSrc with hash_combine(self, hasher) {
+pub impl Hash for BaseSrc with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6099,7 +8258,7 @@ pub impl Hash for BaseSrc with hash_combine(self, hasher) {
 pub extend BaseSrc with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BaseSrc with output(self, logger) {
+pub impl Show for BaseSrc with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6107,7 +8266,7 @@ pub impl Show for BaseSrc with output(self, logger) {
 pub extend BaseSrc with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BaseSrc with to_repr(self) {
+pub impl @debug.Debug for BaseSrc with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6115,15 +8274,39 @@ pub impl @debug.Debug for BaseSrc with to_repr(self) {
 pub extend BaseSrc with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsBaseSrc for BaseSrc with as_gstbase_base_src(self) {
+pub impl IsBaseSrc for BaseSrc with fn as_gstbase_base_src(self) {
   self
 }
 
 ///|
-pub extend BaseSrc with IsBaseSrc::{as_gstbase_base_src, allocator, blocksize, buffer_pool, do_timestamp, is_async, is_live, negotiate, new_seamless_segment, new_segment, push_segment, query_latency, set_async, set_automatic_eos, set_blocksize, set_caps, set_do_timestamp, set_dynamic_size, set_format, set_live, start_complete, start_wait, wait_playing}
+pub extend BaseSrc with IsBaseSrc::{
+  as_gstbase_base_src,
+  allocator,
+  blocksize,
+  buffer_pool,
+  do_timestamp,
+  is_async,
+  is_live,
+  negotiate,
+  new_seamless_segment,
+  new_segment,
+  push_segment,
+  query_latency,
+  set_async,
+  set_automatic_eos,
+  set_blocksize,
+  set_caps,
+  set_do_timestamp,
+  set_dynamic_size,
+  set_format,
+  set_live,
+  start_complete,
+  start_wait,
+  wait_playing,
+}
 
 ///|
-pub impl @Gst.IsElement for BaseSrc with as_gst_element(self) {
+pub impl @Gst.IsElement for BaseSrc with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -6133,8 +8316,16 @@ pub impl @Gst.IsElement for BaseSrc with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn BaseSrc::connect_no_more_pads(self : BaseSrc, f : (BaseSrc) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn BaseSrc::connect_no_more_pads(
+  self : BaseSrc,
+  f : (BaseSrc) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -6143,23 +8334,108 @@ pub fn BaseSrc::connect_no_more_pads(self : BaseSrc, f : (BaseSrc) -> Unit, afte
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn BaseSrc::connect_pad_added(self : BaseSrc, f : (BaseSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn BaseSrc::connect_pad_added(
+  self : BaseSrc,
+  f : (BaseSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn BaseSrc::connect_pad_removed(self : BaseSrc, f : (BaseSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn BaseSrc::connect_pad_removed(
+  self : BaseSrc,
+  f : (BaseSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend BaseSrc with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend BaseSrc with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for BaseSrc with as_gst_object(self) {
+pub impl @Gst.IsObject for BaseSrc with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -6169,23 +8445,64 @@ pub impl @Gst.IsObject for BaseSrc with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn BaseSrc::connect_deep_notify(self : BaseSrc, f : (BaseSrc, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn BaseSrc::connect_deep_notify(
+  self : BaseSrc,
+  f : (BaseSrc, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BaseSrc with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend BaseSrc with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for BaseSrc with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for BaseSrc with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend BaseSrc with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend BaseSrc with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for BaseSrc with as_gobject_object(self) {
+pub impl @GObject.IsObject for BaseSrc with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -6194,12 +8511,39 @@ pub impl @GObject.IsObject for BaseSrc with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn BaseSrc::connect_notify(self : BaseSrc, f : (BaseSrc, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn BaseSrc::connect_notify(
+  self : BaseSrc,
+  f : (BaseSrc, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(BaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BaseSrc with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend BaseSrc with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This base class is for filter elements that process data. Elements
@@ -6215,105 +8559,125 @@ extern "C" fn c_BaseTransform_get_type() -> UInt64 = "mbt_gstbase_gst_base_trans
 ///|
 /// Methods of `BaseTransform`, available on it and every subtype; `as_gstbase_base_transform` upcasts.
 pub(open) trait IsBaseTransform: @Gst.IsElement {
-  as_gstbase_base_transform(Self) -> BaseTransform
+  fn as_gstbase_base_transform(Self) -> BaseTransform
   /// Lets #GstBaseTransform sub-classes know the memory @allocator
   /// used by the base class and its @params.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_get_allocator>
-  allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
+  fn allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_get_buffer_pool>
-  buffer_pool(Self) -> @Gst.BufferPool? = _
+  fn buffer_pool(Self) -> @Gst.BufferPool? = _
   /// See if @trans is configured as a in_place transform.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_is_in_place>
-  is_in_place(Self) -> Bool = _
+  fn is_in_place(Self) -> Bool = _
   /// See if @trans is configured as a passthrough transform.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_is_passthrough>
-  is_passthrough(Self) -> Bool = _
+  fn is_passthrough(Self) -> Bool = _
   /// Queries if the transform will handle QoS.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_is_qos_enabled>
-  is_qos_enabled(Self) -> Bool = _
+  fn is_qos_enabled(Self) -> Bool = _
   /// Negotiates src pad caps with downstream elements if the source pad is
   /// marked as needing reconfiguring. Unmarks GST_PAD_FLAG_NEED_RECONFIGURE in
   /// any case. But marks it again if negotiation fails.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_reconfigure>
-  reconfigure(Self) -> Bool = _
+  fn reconfigure(Self) -> Bool = _
   /// Instructs @trans to request renegotiation upstream. This function is
   /// typically called after properties on the transform were set that
   /// influence the input format.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_reconfigure_sink>
-  reconfigure_sink(Self) -> Unit = _
+  fn reconfigure_sink(Self) -> Unit = _
   /// Instructs @trans to renegotiate a new downstream transform on the next
   /// buffer. This function is typically called after properties on the transform
   /// were set that influence the output format.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_reconfigure_src>
-  reconfigure_src(Self) -> Unit = _
+  fn reconfigure_src(Self) -> Unit = _
   /// If @gap_aware is %FALSE (the default), output buffers will have the
   /// %GST_BUFFER_FLAG_GAP flag unset.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_set_gap_aware>
-  set_gap_aware(Self, Bool) -> Unit = _
+  fn set_gap_aware(Self, Bool) -> Unit = _
   /// Determines whether a non-writable buffer will be copied before passing
   /// to the transform_ip function.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_set_in_place>
-  set_in_place(Self, Bool) -> Unit = _
+  fn set_in_place(Self, Bool) -> Unit = _
   /// Set passthrough mode for this filter by default. This is mostly
   /// useful for filters that do not care about negotiation.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_set_passthrough>
-  set_passthrough(Self, Bool) -> Unit = _
+  fn set_passthrough(Self, Bool) -> Unit = _
   /// If @prefer_passthrough is %TRUE (the default), @trans will check and
   /// prefer passthrough caps from the list of caps returned by the
   /// transform_caps vmethod.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_set_prefer_passthrough>
-  set_prefer_passthrough(Self, Bool) -> Unit = _
+  fn set_prefer_passthrough(Self, Bool) -> Unit = _
   /// Enable or disable QoS handling in the transform.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_set_qos_enabled>
-  set_qos_enabled(Self, Bool) -> Unit = _
+  fn set_qos_enabled(Self, Bool) -> Unit = _
   /// Set the QoS parameters in the transform. This function is called internally
   /// when a QOS event is received but subclasses can provide custom information
   /// when needed.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_update_qos>
-  update_qos(Self, Double, Int64, UInt64) -> Unit = _
+  fn update_qos(Self, Double, Int64, UInt64) -> Unit = _
   /// Updates the srcpad caps and sends the caps downstream. This function
   /// can be used by subclasses when they have already negotiated their caps
   /// but found a change in them (or computed new information). This way,
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstbasetransform.html#gst_base_transform_update_src_caps>
-  update_src_caps(Self, @Gst.Caps) -> Bool = _
+  fn update_src_caps(Self, @Gst.Caps) -> Bool = _
 }
 
 ///|
-extern "C" fn c_wrap_box_Gst_AllocationParams_gst_base_transform_get_allocator_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_wrap_box_gst_allocation_params"
+extern "C" fn c_wrap_box_Gst_AllocationParams_gst_base_transform_get_allocator_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_wrap_box_gst_allocation_params"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_gst_base_transform_get_allocator_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_gstbase_gst_base_transform_get_allocator"
+extern "C" fn c_gst_base_transform_get_allocator_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_gstbase_gst_base_transform_get_allocator"
 
 ///|
-impl IsBaseTransform with allocator(self) {
+impl IsBaseTransform with fn allocator(self) {
   let self_h = self.as_gstbase_base_transform().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_base_transform_get_allocator_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.wrap_raw_full(out_ptrs[0]).map(@Gst.Allocator::from_gobject).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Gst_AllocationParams_gst_base_transform_get_allocator_method__1(out_ptrs[1], 1)).map(@Gst.AllocationParams::from_boxed).unwrap())
+  (
+    @LinuxRuntime.wrap_raw_full(out_ptrs[0])
+    .map(@Gst.Allocator::from_gobject)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Gst_AllocationParams_gst_base_transform_get_allocator_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@Gst.AllocationParams::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_get_buffer_pool_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_transform_get_buffer_pool"
+extern "C" fn c_gst_base_transform_get_buffer_pool_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_base_transform_get_buffer_pool"
 
 ///|
-impl IsBaseTransform with buffer_pool(self) {
+impl IsBaseTransform with fn buffer_pool(self) {
   let self_h = self.as_gstbase_base_transform().0
   let raw = c_gst_base_transform_get_buffer_pool_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6322,10 +8686,12 @@ impl IsBaseTransform with buffer_pool(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_is_in_place_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_transform_is_in_place"
+extern "C" fn c_gst_base_transform_is_in_place_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_transform_is_in_place"
 
 ///|
-impl IsBaseTransform with is_in_place(self) {
+impl IsBaseTransform with fn is_in_place(self) {
   let self_h = self.as_gstbase_base_transform().0
   let raw = c_gst_base_transform_is_in_place_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6334,10 +8700,12 @@ impl IsBaseTransform with is_in_place(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_is_passthrough_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_transform_is_passthrough"
+extern "C" fn c_gst_base_transform_is_passthrough_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_transform_is_passthrough"
 
 ///|
-impl IsBaseTransform with is_passthrough(self) {
+impl IsBaseTransform with fn is_passthrough(self) {
   let self_h = self.as_gstbase_base_transform().0
   let raw = c_gst_base_transform_is_passthrough_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6346,10 +8714,12 @@ impl IsBaseTransform with is_passthrough(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_is_qos_enabled_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_transform_is_qos_enabled"
+extern "C" fn c_gst_base_transform_is_qos_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_transform_is_qos_enabled"
 
 ///|
-impl IsBaseTransform with is_qos_enabled(self) {
+impl IsBaseTransform with fn is_qos_enabled(self) {
   let self_h = self.as_gstbase_base_transform().0
   let raw = c_gst_base_transform_is_qos_enabled_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6358,10 +8728,12 @@ impl IsBaseTransform with is_qos_enabled(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_reconfigure_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_base_transform_reconfigure"
+extern "C" fn c_gst_base_transform_reconfigure_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_base_transform_reconfigure"
 
 ///|
-impl IsBaseTransform with reconfigure(self) {
+impl IsBaseTransform with fn reconfigure(self) {
   let self_h = self.as_gstbase_base_transform().0
   let raw = c_gst_base_transform_reconfigure_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6370,10 +8742,12 @@ impl IsBaseTransform with reconfigure(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_reconfigure_sink_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_base_transform_reconfigure_sink"
+extern "C" fn c_gst_base_transform_reconfigure_sink_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_base_transform_reconfigure_sink"
 
 ///|
-impl IsBaseTransform with reconfigure_sink(self) {
+impl IsBaseTransform with fn reconfigure_sink(self) {
   let self_h = self.as_gstbase_base_transform().0
   c_gst_base_transform_reconfigure_sink_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6381,10 +8755,12 @@ impl IsBaseTransform with reconfigure_sink(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_reconfigure_src_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_base_transform_reconfigure_src"
+extern "C" fn c_gst_base_transform_reconfigure_src_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_base_transform_reconfigure_src"
 
 ///|
-impl IsBaseTransform with reconfigure_src(self) {
+impl IsBaseTransform with fn reconfigure_src(self) {
   let self_h = self.as_gstbase_base_transform().0
   c_gst_base_transform_reconfigure_src_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6392,10 +8768,13 @@ impl IsBaseTransform with reconfigure_src(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_set_gap_aware_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_transform_set_gap_aware"
+extern "C" fn c_gst_base_transform_set_gap_aware_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_transform_set_gap_aware"
 
 ///|
-impl IsBaseTransform with set_gap_aware(self, gap_aware : Bool) {
+impl IsBaseTransform with fn set_gap_aware(self, gap_aware : Bool) {
   let self_h = self.as_gstbase_base_transform().0
   c_gst_base_transform_set_gap_aware_method_(self_h, gap_aware)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6403,10 +8782,13 @@ impl IsBaseTransform with set_gap_aware(self, gap_aware : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_set_in_place_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_transform_set_in_place"
+extern "C" fn c_gst_base_transform_set_in_place_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_transform_set_in_place"
 
 ///|
-impl IsBaseTransform with set_in_place(self, in_place : Bool) {
+impl IsBaseTransform with fn set_in_place(self, in_place : Bool) {
   let self_h = self.as_gstbase_base_transform().0
   c_gst_base_transform_set_in_place_method_(self_h, in_place)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6414,10 +8796,13 @@ impl IsBaseTransform with set_in_place(self, in_place : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_set_passthrough_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_transform_set_passthrough"
+extern "C" fn c_gst_base_transform_set_passthrough_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_transform_set_passthrough"
 
 ///|
-impl IsBaseTransform with set_passthrough(self, passthrough : Bool) {
+impl IsBaseTransform with fn set_passthrough(self, passthrough : Bool) {
   let self_h = self.as_gstbase_base_transform().0
   c_gst_base_transform_set_passthrough_method_(self_h, passthrough)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6425,21 +8810,32 @@ impl IsBaseTransform with set_passthrough(self, passthrough : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_set_prefer_passthrough_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_transform_set_prefer_passthrough"
+extern "C" fn c_gst_base_transform_set_prefer_passthrough_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_transform_set_prefer_passthrough"
 
 ///|
-impl IsBaseTransform with set_prefer_passthrough(self, prefer_passthrough : Bool) {
+impl IsBaseTransform with fn set_prefer_passthrough(
+  self,
+  prefer_passthrough : Bool,
+) {
   let self_h = self.as_gstbase_base_transform().0
-  c_gst_base_transform_set_prefer_passthrough_method_(self_h, prefer_passthrough)
+  c_gst_base_transform_set_prefer_passthrough_method_(
+    self_h, prefer_passthrough,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_set_qos_enabled_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_base_transform_set_qos_enabled"
+extern "C" fn c_gst_base_transform_set_qos_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_base_transform_set_qos_enabled"
 
 ///|
-impl IsBaseTransform with set_qos_enabled(self, enabled : Bool) {
+impl IsBaseTransform with fn set_qos_enabled(self, enabled : Bool) {
   let self_h = self.as_gstbase_base_transform().0
   c_gst_base_transform_set_qos_enabled_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6447,10 +8843,20 @@ impl IsBaseTransform with set_qos_enabled(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_base_transform_update_qos_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Double, p_1 : Int64, p_2 : UInt64) -> Unit = "mbt_gstbase_gst_base_transform_update_qos"
+extern "C" fn c_gst_base_transform_update_qos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Double,
+  p_1 : Int64,
+  p_2 : UInt64,
+) -> Unit = "mbt_gstbase_gst_base_transform_update_qos"
 
 ///|
-impl IsBaseTransform with update_qos(self, proportion : Double, diff : Int64, timestamp : UInt64) {
+impl IsBaseTransform with fn update_qos(
+  self,
+  proportion : Double,
+  diff : Int64,
+  timestamp : UInt64,
+) {
   let self_h = self.as_gstbase_base_transform().0
   c_gst_base_transform_update_qos_method_(self_h, proportion, diff, timestamp)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6458,10 +8864,13 @@ impl IsBaseTransform with update_qos(self, proportion : Double, diff : Int64, ti
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_base_transform_update_src_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_base_transform_update_src_caps"
+extern "C" fn c_gst_base_transform_update_src_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_base_transform_update_src_caps"
 
 ///|
-impl IsBaseTransform with update_src_caps(self, updated_caps : @Gst.Caps) {
+impl IsBaseTransform with fn update_src_caps(self, updated_caps : @Gst.Caps) {
   let self_h = self.as_gstbase_base_transform().0
   let arg_0 = updated_caps.as_boxed()
   let raw = c_gst_base_transform_update_src_caps_method_(self_h, arg_0)
@@ -6471,41 +8880,56 @@ impl IsBaseTransform with update_src_caps(self, updated_caps : @Gst.Caps) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for BaseTransform with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for BaseTransform with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend BaseTransform with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend BaseTransform with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn BaseTransform::tap(self : BaseTransform, f : (BaseTransform) -> Unit raise?) -> BaseTransform raise? {
+pub fn BaseTransform::tap(
+  self : BaseTransform,
+  f : (BaseTransform) -> Unit raise?,
+) -> BaseTransform raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BaseTransform with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for BaseTransform with fn from_gobject(h) {
   BaseTransform(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BaseTransform with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for BaseTransform with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BaseTransform_get_type())
 }
 
 ///|
-pub extend BaseTransform with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend BaseTransform with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `BaseTransform` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] BaseTransform::cast(obj : S) -> BaseTransform? {
+pub fn[S : @LinuxRuntime.IsGObject] BaseTransform::cast(
+  obj : S,
+) -> BaseTransform? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for BaseTransform with equal(self, other) {
+pub impl Eq for BaseTransform with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6513,7 +8937,7 @@ pub impl Eq for BaseTransform with equal(self, other) {
 pub extend BaseTransform with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BaseTransform with hash_combine(self, hasher) {
+pub impl Hash for BaseTransform with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6521,7 +8945,7 @@ pub impl Hash for BaseTransform with hash_combine(self, hasher) {
 pub extend BaseTransform with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BaseTransform with output(self, logger) {
+pub impl Show for BaseTransform with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6529,7 +8953,7 @@ pub impl Show for BaseTransform with output(self, logger) {
 pub extend BaseTransform with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BaseTransform with to_repr(self) {
+pub impl @debug.Debug for BaseTransform with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6537,15 +8961,34 @@ pub impl @debug.Debug for BaseTransform with to_repr(self) {
 pub extend BaseTransform with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsBaseTransform for BaseTransform with as_gstbase_base_transform(self) {
+pub impl IsBaseTransform for BaseTransform with fn as_gstbase_base_transform(
+  self,
+) {
   self
 }
 
 ///|
-pub extend BaseTransform with IsBaseTransform::{as_gstbase_base_transform, allocator, buffer_pool, is_in_place, is_passthrough, is_qos_enabled, reconfigure, reconfigure_sink, reconfigure_src, set_gap_aware, set_in_place, set_passthrough, set_prefer_passthrough, set_qos_enabled, update_qos, update_src_caps}
+pub extend BaseTransform with IsBaseTransform::{
+  as_gstbase_base_transform,
+  allocator,
+  buffer_pool,
+  is_in_place,
+  is_passthrough,
+  is_qos_enabled,
+  reconfigure,
+  reconfigure_sink,
+  reconfigure_src,
+  set_gap_aware,
+  set_in_place,
+  set_passthrough,
+  set_prefer_passthrough,
+  set_qos_enabled,
+  update_qos,
+  update_src_caps,
+}
 
 ///|
-pub impl @Gst.IsElement for BaseTransform with as_gst_element(self) {
+pub impl @Gst.IsElement for BaseTransform with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -6555,8 +8998,18 @@ pub impl @Gst.IsElement for BaseTransform with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn BaseTransform::connect_no_more_pads(self : BaseTransform, f : (BaseTransform) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn BaseTransform::connect_no_more_pads(
+  self : BaseTransform,
+  f : (BaseTransform) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -6565,23 +9018,114 @@ pub fn BaseTransform::connect_no_more_pads(self : BaseTransform, f : (BaseTransf
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn BaseTransform::connect_pad_added(self : BaseTransform, f : (BaseTransform, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn BaseTransform::connect_pad_added(
+  self : BaseTransform,
+  f : (BaseTransform, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(
+        BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn BaseTransform::connect_pad_removed(self : BaseTransform, f : (BaseTransform, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn BaseTransform::connect_pad_removed(
+  self : BaseTransform,
+  f : (BaseTransform, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(
+        BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend BaseTransform with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend BaseTransform with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for BaseTransform with as_gst_object(self) {
+pub impl @Gst.IsObject for BaseTransform with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -6591,23 +9135,68 @@ pub impl @Gst.IsObject for BaseTransform with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn BaseTransform::connect_deep_notify(self : BaseTransform, f : (BaseTransform, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn BaseTransform::connect_deep_notify(
+  self : BaseTransform,
+  f : (BaseTransform, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BaseTransform with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend BaseTransform with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for BaseTransform with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for BaseTransform with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend BaseTransform with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend BaseTransform with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for BaseTransform with as_gobject_object(self) {
+pub impl @GObject.IsObject for BaseTransform with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -6616,12 +9205,42 @@ pub impl @GObject.IsObject for BaseTransform with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn BaseTransform::connect_notify(self : BaseTransform, f : (BaseTransform, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn BaseTransform::connect_notify(
+  self : BaseTransform,
+  f : (BaseTransform, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        BaseTransform::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BaseTransform with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend BaseTransform with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// Manages a set of pads that operate in collect mode. This means that control
@@ -6636,113 +9255,118 @@ extern "C" fn c_CollectPads_get_type() -> UInt64 = "mbt_gstbase_gst_collect_pads
 ///|
 /// Methods of `CollectPads`, available on it and every subtype; `as_gstbase_collect_pads` upcasts.
 pub(open) trait IsCollectPads: @Gst.IsObject {
-  as_gstbase_collect_pads(Self) -> CollectPads
+  fn as_gstbase_collect_pads(Self) -> CollectPads
   /// Query how much bytes can be read from each queued buffer. This means
   /// that the result of this call is the maximum number of bytes that can
   /// be read from each of the pads.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_available>
-  available(Self) -> UInt = _
+  fn available(Self) -> UInt32 = _
   /// Default #GstCollectPads event handling that elements should always
   /// chain up to to ensure proper operation.  Element might however indicate
   /// event should not be forwarded downstream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_event_default>
-  event_default(Self, CollectData, @Gst.Event, Bool) -> Bool = _
+  fn event_default(Self, CollectData, @Gst.Event, Bool) -> Bool = _
   /// Flush @size bytes from the pad @data.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_flush>
-  flush(Self, CollectData, UInt) -> UInt = _
+  fn flush(Self, CollectData, UInt32) -> UInt32 = _
   /// Peek at the buffer currently queued in @data. This function
   /// should be called with the @pads STREAM_LOCK held, such as in the callback
   /// handler.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_peek>
-  peek(Self, CollectData) -> @Gst.Buffer? = _
+  fn peek(Self, CollectData) -> @Gst.Buffer? = _
   /// Pop the buffer currently queued in @data. This function
   /// should be called with the @pads STREAM_LOCK held, such as in the callback
   /// handler.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_pop>
-  pop(Self, CollectData) -> @Gst.Buffer? = _
+  fn pop(Self, CollectData) -> @Gst.Buffer? = _
   /// Default #GstCollectPads query handling that elements should always
   /// chain up to to ensure proper operation.  Element might however indicate
   /// query should not be forwarded downstream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_query_default>
-  query_default(Self, CollectData, @Gst.Query, Bool) -> Bool = _
+  fn query_default(Self, CollectData, @Gst.Query, Bool) -> Bool = _
   /// Get a subbuffer of @size bytes from the given pad @data.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_read_buffer>
-  read_buffer(Self, CollectData, UInt) -> @Gst.Buffer? = _
+  fn read_buffer(Self, CollectData, UInt32) -> @Gst.Buffer? = _
   /// Remove a pad from the collection of collect pads. This function will also
   /// free the #GstCollectData and all the resources that were allocated with
   /// gst_collect_pads_add_pad().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_remove_pad>
-  remove_pad(Self, &@Gst.IsPad) -> Bool = _
+  fn remove_pad(Self, &@Gst.IsPad) -> Bool = _
   /// Set the timestamp comparison function.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_set_compare_function>
-  set_compare_function(Self, (CollectPads, CollectData, UInt64, CollectData, UInt64) -> Int) -> Unit = _
+  fn set_compare_function(
+    Self,
+    (CollectPads, CollectData, UInt64, CollectData, UInt64) -> Int32,
+  ) -> Unit = _
   /// Set the event callback function and user data that will be called when
   /// collectpads has received an event originating from one of the collected
   /// pads.  If the event being processed is a serialized one, this callback is
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_set_event_function>
-  set_event_function(Self, (CollectPads, CollectData, @Gst.Event) -> Bool) -> Unit = _
+  fn set_event_function(Self, (CollectPads, CollectData, @Gst.Event) -> Bool) -> Unit = _
   /// Install a flush function that is called when the internal
   /// state of all pads should be flushed as part of flushing seek
   /// handling. See #GstCollectPadsFlushFunction for more info.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_set_flush_function>
-  set_flush_function(Self, (CollectPads) -> Unit) -> Unit = _
+  fn set_flush_function(Self, (CollectPads) -> Unit) -> Unit = _
   /// Change the flushing state of all the pads in the collection. No pad
   /// is able to accept anymore data when @flushing is %TRUE. Calling this
   /// function with @flushing %FALSE makes @pads accept data again.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_set_flushing>
-  set_flushing(Self, Bool) -> Unit = _
+  fn set_flushing(Self, Bool) -> Unit = _
   /// Set the query callback function and user data that will be called after
   /// collectpads has received a query originating from one of the collected
   /// pads.  If the query being processed is a serialized one, this callback is
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_set_query_function>
-  set_query_function(Self, (CollectPads, CollectData, @Gst.Query) -> Bool) -> Unit = _
+  fn set_query_function(Self, (CollectPads, CollectData, @Gst.Query) -> Bool) -> Unit = _
   /// Sets a pad to waiting or non-waiting mode, if at least this pad
   /// has not been created with locked waiting state,
   /// in which case nothing happens.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_set_waiting>
-  set_waiting(Self, CollectData, Bool) -> Unit = _
+  fn set_waiting(Self, CollectData, Bool) -> Unit = _
   /// Default #GstCollectPads event handling for the src pad of elements.
   /// Elements can chain up to this to let flushing seek event handling
   /// be done by #GstCollectPads.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_src_event_default>
-  src_event_default(Self, &@Gst.IsPad, @Gst.Event) -> Bool = _
+  fn src_event_default(Self, &@Gst.IsPad, @Gst.Event) -> Bool = _
   /// Starts the processing of data in the collect_pads.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_start>
-  start(Self) -> Unit = _
+  fn start(Self) -> Unit = _
   /// Stops the processing of data in the collect_pads. this function
   /// will also unblock any blocking operations.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_stop>
-  stop(Self) -> Unit = _
+  fn stop(Self) -> Unit = _
   /// Get a subbuffer of @size bytes from the given pad @data. Flushes the amount
   /// of read bytes.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstcollectpads.html#gst_collect_pads_take_buffer>
-  take_buffer(Self, CollectData, UInt) -> @Gst.Buffer? = _
+  fn take_buffer(Self, CollectData, UInt32) -> @Gst.Buffer? = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_collect_pads_available_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gstbase_gst_collect_pads_available"
+extern "C" fn c_gst_collect_pads_available_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gstbase_gst_collect_pads_available"
 
 ///|
-impl IsCollectPads with available(self) {
+impl IsCollectPads with fn available(self) {
   let self_h = self.as_gstbase_collect_pads().0
   let raw = c_gst_collect_pads_available_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6751,14 +9375,26 @@ impl IsCollectPads with available(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_collect_pads_event_default_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Bool) -> Bool = "mbt_gstbase_gst_collect_pads_event_default"
+extern "C" fn c_gst_collect_pads_event_default_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Bool,
+) -> Bool = "mbt_gstbase_gst_collect_pads_event_default"
 
 ///|
-impl IsCollectPads with event_default(self, data : CollectData, event : @Gst.Event, discard : Bool) {
+impl IsCollectPads with fn event_default(
+  self,
+  data : CollectData,
+  event : @Gst.Event,
+  discard : Bool,
+) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = data.as_boxed()
   let arg_1 = event.as_boxed()
-  let raw = c_gst_collect_pads_event_default_method_(self_h, arg_0, arg_1, discard)
+  let raw = c_gst_collect_pads_event_default_method_(
+    self_h, arg_0, arg_1, discard,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -6767,10 +9403,14 @@ impl IsCollectPads with event_default(self, data : CollectData, event : @Gst.Eve
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_collect_pads_flush_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> UInt = "mbt_gstbase_gst_collect_pads_flush"
+extern "C" fn c_gst_collect_pads_flush_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> UInt32 = "mbt_gstbase_gst_collect_pads_flush"
 
 ///|
-impl IsCollectPads with flush(self, data : CollectData, size : UInt) {
+impl IsCollectPads with fn flush(self, data : CollectData, size : UInt32) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = data.as_boxed()
   let raw = c_gst_collect_pads_flush_method_(self_h, arg_0, size)
@@ -6781,10 +9421,13 @@ impl IsCollectPads with flush(self, data : CollectData, size : UInt) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_collect_pads_peek_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_collect_pads_peek"
+extern "C" fn c_gst_collect_pads_peek_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_collect_pads_peek"
 
 ///|
-impl IsCollectPads with peek(self, data : CollectData) {
+impl IsCollectPads with fn peek(self, data : CollectData) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = data.as_boxed()
   let raw = c_gst_collect_pads_peek_method_(self_h, arg_0)
@@ -6795,10 +9438,13 @@ impl IsCollectPads with peek(self, data : CollectData) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_collect_pads_pop_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_collect_pads_pop"
+extern "C" fn c_gst_collect_pads_pop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_collect_pads_pop"
 
 ///|
-impl IsCollectPads with pop(self, data : CollectData) {
+impl IsCollectPads with fn pop(self, data : CollectData) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = data.as_boxed()
   let raw = c_gst_collect_pads_pop_method_(self_h, arg_0)
@@ -6809,14 +9455,26 @@ impl IsCollectPads with pop(self, data : CollectData) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_collect_pads_query_default_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Bool) -> Bool = "mbt_gstbase_gst_collect_pads_query_default"
+extern "C" fn c_gst_collect_pads_query_default_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Bool,
+) -> Bool = "mbt_gstbase_gst_collect_pads_query_default"
 
 ///|
-impl IsCollectPads with query_default(self, data : CollectData, query : @Gst.Query, discard : Bool) {
+impl IsCollectPads with fn query_default(
+  self,
+  data : CollectData,
+  query : @Gst.Query,
+  discard : Bool,
+) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = data.as_boxed()
   let arg_1 = query.as_boxed()
-  let raw = c_gst_collect_pads_query_default_method_(self_h, arg_0, arg_1, discard)
+  let raw = c_gst_collect_pads_query_default_method_(
+    self_h, arg_0, arg_1, discard,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -6825,10 +9483,14 @@ impl IsCollectPads with query_default(self, data : CollectData, query : @Gst.Que
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_collect_pads_read_buffer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_collect_pads_read_buffer"
+extern "C" fn c_gst_collect_pads_read_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_collect_pads_read_buffer"
 
 ///|
-impl IsCollectPads with read_buffer(self, data : CollectData, size : UInt) {
+impl IsCollectPads with fn read_buffer(self, data : CollectData, size : UInt32) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = data.as_boxed()
   let raw = c_gst_collect_pads_read_buffer_method_(self_h, arg_0, size)
@@ -6839,10 +9501,13 @@ impl IsCollectPads with read_buffer(self, data : CollectData, size : UInt) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_collect_pads_remove_pad_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstbase_gst_collect_pads_remove_pad"
+extern "C" fn c_gst_collect_pads_remove_pad_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstbase_gst_collect_pads_remove_pad"
 
 ///|
-impl IsCollectPads with remove_pad(self, pad : &@Gst.IsPad) {
+impl IsCollectPads with fn remove_pad(self, pad : &@Gst.IsPad) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(pad)
   let raw = c_gst_collect_pads_remove_pad_method_(self_h, arg_0)
@@ -6853,46 +9518,161 @@ impl IsCollectPads with remove_pad(self, pad : &@Gst.IsPad) {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_gst_collect_pads_set_compare_function_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, UInt64, @LinuxRuntime.BoxedHandle, UInt64) -> Int, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, UInt64, @LinuxRuntime.NullableHandle, UInt64) -> Int], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, UInt64, @LinuxRuntime.BoxedHandle, UInt64) -> Int) -> Unit = "mbt_gstbase_gst_collect_pads_set_compare_function"
+extern "C" fn c_gst_collect_pads_set_compare_function_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.BoxedHandle,
+        UInt64,
+        @LinuxRuntime.BoxedHandle,
+        UInt64,
+      ) -> Int32,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      UInt64,
+      @LinuxRuntime.NullableHandle,
+      UInt64,
+    ) -> Int32,
+  ],
+  cb_closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    UInt64,
+    @LinuxRuntime.BoxedHandle,
+    UInt64,
+  ) -> Int32,
+) -> Unit = "mbt_gstbase_gst_collect_pads_set_compare_function"
 
 ///|
-impl IsCollectPads with set_compare_function(self, func) {
+impl IsCollectPads with fn set_compare_function(self, func) {
   let self_h = self.as_gstbase_collect_pads().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, UInt64, @LinuxRuntime.BoxedHandle, UInt64) -> Int = fn(w_0, w_1, w_2, w_3, w_4) { (func)(CollectPads::from_gobject(w_0), CollectData::from_boxed(w_1), w_2, CollectData::from_boxed(w_3), w_4) }
-  c_gst_collect_pads_set_compare_function_method_(self_h, true, fn(g, x_0, x_1, x_2, x_3, x_4) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_boxed(x_1).unwrap(), x_2, @LinuxRuntime.adopt_boxed(x_3).unwrap(), x_4) }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    UInt64,
+    @LinuxRuntime.BoxedHandle,
+    UInt64,
+  ) -> Int32 = fn(w_0, w_1, w_2, w_3, w_4) {
+    func(
+      CollectPads::from_gobject(w_0),
+      CollectData::from_boxed(w_1),
+      w_2,
+      CollectData::from_boxed(w_3),
+      w_4,
+    )
+  }
+  c_gst_collect_pads_set_compare_function_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1, x_2, x_3, x_4) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+        x_2,
+        @LinuxRuntime.adopt_boxed(x_3).unwrap(),
+        x_4,
+      )
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_gst_collect_pads_set_event_function_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool) -> Unit = "mbt_gstbase_gst_collect_pads_set_event_function"
+extern "C" fn c_gst_collect_pads_set_event_function_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.BoxedHandle,
+        @LinuxRuntime.BoxedHandle,
+      ) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
+  cb_closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+  ) -> Bool,
+) -> Unit = "mbt_gstbase_gst_collect_pads_set_event_function"
 
 ///|
-impl IsCollectPads with set_event_function(self, func) {
+impl IsCollectPads with fn set_event_function(self, func) {
   let self_h = self.as_gstbase_collect_pads().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool = fn(w_0, w_1, w_2) { (func)(CollectPads::from_gobject(w_0), CollectData::from_boxed(w_1), @Gst.Event::from_boxed(w_2)) }
-  c_gst_collect_pads_set_event_function_method_(self_h, true, fn(g, x_0, x_1, x_2) { if g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_boxed(x_1).unwrap(), @LinuxRuntime.adopt_boxed(x_2).unwrap()) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+  ) -> Bool = fn(w_0, w_1, w_2) {
+    func(
+      CollectPads::from_gobject(w_0),
+      CollectData::from_boxed(w_1),
+      @Gst.Event::from_boxed(w_2),
+    )
+  }
+  c_gst_collect_pads_set_event_function_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1, x_2) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+          @LinuxRuntime.adopt_boxed(x_2).unwrap(),
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_gst_collect_pads_set_flush_function_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle) -> Unit) -> Unit = "mbt_gstbase_gst_collect_pads_set_flush_function"
+extern "C" fn c_gst_collect_pads_set_flush_function_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
+  cb_closure : (@LinuxRuntime.GObjectHandle) -> Unit,
+) -> Unit = "mbt_gstbase_gst_collect_pads_set_flush_function"
 
 ///|
-impl IsCollectPads with set_flush_function(self, func) {
+impl IsCollectPads with fn set_flush_function(self, func) {
   let self_h = self.as_gstbase_collect_pads().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle) -> Unit = fn(w_0) { (func)(CollectPads::from_gobject(w_0)) }
-  c_gst_collect_pads_set_flush_function_method_(self_h, true, fn(g, x_0) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap()) }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.GObjectHandle) -> Unit = fn(w_0) {
+    func(CollectPads::from_gobject(w_0))
+  }
+  c_gst_collect_pads_set_flush_function_method_(
+    self_h,
+    true,
+    fn(g, x_0) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap()) },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_collect_pads_set_flushing_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstbase_gst_collect_pads_set_flushing"
+extern "C" fn c_gst_collect_pads_set_flushing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstbase_gst_collect_pads_set_flushing"
 
 ///|
-impl IsCollectPads with set_flushing(self, flushing : Bool) {
+impl IsCollectPads with fn set_flushing(self, flushing : Bool) {
   let self_h = self.as_gstbase_collect_pads().0
   c_gst_collect_pads_set_flushing_method_(self_h, flushing)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6900,22 +9680,71 @@ impl IsCollectPads with set_flushing(self, flushing : Bool) {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_gst_collect_pads_set_query_function_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int], cb_closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool) -> Unit = "mbt_gstbase_gst_collect_pads_set_query_function"
+extern "C" fn c_gst_collect_pads_set_query_function_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.GObjectHandle,
+        @LinuxRuntime.BoxedHandle,
+        @LinuxRuntime.BoxedHandle,
+      ) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
+  cb_closure : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+  ) -> Bool,
+) -> Unit = "mbt_gstbase_gst_collect_pads_set_query_function"
 
 ///|
-impl IsCollectPads with set_query_function(self, func) {
+impl IsCollectPads with fn set_query_function(self, func) {
   let self_h = self.as_gstbase_collect_pads().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool = fn(w_0, w_1, w_2) { (func)(CollectPads::from_gobject(w_0), CollectData::from_boxed(w_1), @Gst.Query::from_boxed(w_2)) }
-  c_gst_collect_pads_set_query_function_method_(self_h, true, fn(g, x_0, x_1, x_2) { if g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), @LinuxRuntime.adopt_boxed(x_1).unwrap(), @LinuxRuntime.adopt_boxed(x_2).unwrap()) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.GObjectHandle,
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+  ) -> Bool = fn(w_0, w_1, w_2) {
+    func(
+      CollectPads::from_gobject(w_0),
+      CollectData::from_boxed(w_1),
+      @Gst.Query::from_boxed(w_2),
+    )
+  }
+  c_gst_collect_pads_set_query_function_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1, x_2) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+          @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+          @LinuxRuntime.adopt_boxed(x_2).unwrap(),
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_collect_pads_set_waiting_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Bool) -> Unit = "mbt_gstbase_gst_collect_pads_set_waiting"
+extern "C" fn c_gst_collect_pads_set_waiting_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Bool,
+) -> Unit = "mbt_gstbase_gst_collect_pads_set_waiting"
 
 ///|
-impl IsCollectPads with set_waiting(self, data : CollectData, waiting : Bool) {
+impl IsCollectPads with fn set_waiting(self, data : CollectData, waiting : Bool) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = data.as_boxed()
   c_gst_collect_pads_set_waiting_method_(self_h, arg_0, waiting)
@@ -6925,10 +9754,18 @@ impl IsCollectPads with set_waiting(self, data : CollectData, waiting : Bool) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_collect_pads_src_event_default_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstbase_gst_collect_pads_src_event_default"
+extern "C" fn c_gst_collect_pads_src_event_default_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstbase_gst_collect_pads_src_event_default"
 
 ///|
-impl IsCollectPads with src_event_default(self, pad : &@Gst.IsPad, event : @Gst.Event) {
+impl IsCollectPads with fn src_event_default(
+  self,
+  pad : &@Gst.IsPad,
+  event : @Gst.Event,
+) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(pad)
   let arg_1 = event.as_boxed()
@@ -6941,10 +9778,12 @@ impl IsCollectPads with src_event_default(self, pad : &@Gst.IsPad, event : @Gst.
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_collect_pads_start_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_collect_pads_start"
+extern "C" fn c_gst_collect_pads_start_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_collect_pads_start"
 
 ///|
-impl IsCollectPads with start(self) {
+impl IsCollectPads with fn start(self) {
   let self_h = self.as_gstbase_collect_pads().0
   c_gst_collect_pads_start_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6952,10 +9791,12 @@ impl IsCollectPads with start(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_collect_pads_stop_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstbase_gst_collect_pads_stop"
+extern "C" fn c_gst_collect_pads_stop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstbase_gst_collect_pads_stop"
 
 ///|
-impl IsCollectPads with stop(self) {
+impl IsCollectPads with fn stop(self) {
   let self_h = self.as_gstbase_collect_pads().0
   c_gst_collect_pads_stop_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6963,10 +9804,14 @@ impl IsCollectPads with stop(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_collect_pads_take_buffer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_collect_pads_take_buffer"
+extern "C" fn c_gst_collect_pads_take_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_collect_pads_take_buffer"
 
 ///|
-impl IsCollectPads with take_buffer(self, data : CollectData, size : UInt) {
+impl IsCollectPads with fn take_buffer(self, data : CollectData, size : UInt32) {
   let self_h = self.as_gstbase_collect_pads().0
   let arg_0 = data.as_boxed()
   let raw = c_gst_collect_pads_take_buffer_method_(self_h, arg_0, size)
@@ -6991,32 +9836,45 @@ pub fn CollectPads::new() -> CollectPads {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for CollectPads with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for CollectPads with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend CollectPads with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend CollectPads with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn CollectPads::tap(self : CollectPads, f : (CollectPads) -> Unit raise?) -> CollectPads raise? {
+pub fn CollectPads::tap(
+  self : CollectPads,
+  f : (CollectPads) -> Unit raise?,
+) -> CollectPads raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CollectPads with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for CollectPads with fn from_gobject(h) {
   CollectPads(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CollectPads with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for CollectPads with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_CollectPads_get_type())
 }
 
 ///|
-pub extend CollectPads with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend CollectPads with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `CollectPads` or a subtype (implements it, for interfaces).
@@ -7025,7 +9883,7 @@ pub fn[S : @LinuxRuntime.IsGObject] CollectPads::cast(obj : S) -> CollectPads? {
 }
 
 ///|
-pub impl Eq for CollectPads with equal(self, other) {
+pub impl Eq for CollectPads with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7033,7 +9891,7 @@ pub impl Eq for CollectPads with equal(self, other) {
 pub extend CollectPads with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CollectPads with hash_combine(self, hasher) {
+pub impl Hash for CollectPads with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7041,7 +9899,7 @@ pub impl Hash for CollectPads with hash_combine(self, hasher) {
 pub extend CollectPads with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CollectPads with output(self, logger) {
+pub impl Show for CollectPads with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7049,7 +9907,7 @@ pub impl Show for CollectPads with output(self, logger) {
 pub extend CollectPads with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CollectPads with to_repr(self) {
+pub impl @debug.Debug for CollectPads with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7057,15 +9915,35 @@ pub impl @debug.Debug for CollectPads with to_repr(self) {
 pub extend CollectPads with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsCollectPads for CollectPads with as_gstbase_collect_pads(self) {
+pub impl IsCollectPads for CollectPads with fn as_gstbase_collect_pads(self) {
   self
 }
 
 ///|
-pub extend CollectPads with IsCollectPads::{as_gstbase_collect_pads, available, event_default, flush, peek, pop, query_default, read_buffer, remove_pad, set_compare_function, set_event_function, set_flush_function, set_flushing, set_query_function, set_waiting, src_event_default, start, stop, take_buffer}
+pub extend CollectPads with IsCollectPads::{
+  as_gstbase_collect_pads,
+  available,
+  event_default,
+  flush,
+  peek,
+  pop,
+  query_default,
+  read_buffer,
+  remove_pad,
+  set_compare_function,
+  set_event_function,
+  set_flush_function,
+  set_flushing,
+  set_query_function,
+  set_waiting,
+  src_event_default,
+  start,
+  stop,
+  take_buffer,
+}
 
 ///|
-pub impl @Gst.IsObject for CollectPads with as_gst_object(self) {
+pub impl @Gst.IsObject for CollectPads with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -7075,23 +9953,68 @@ pub impl @Gst.IsObject for CollectPads with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn CollectPads::connect_deep_notify(self : CollectPads, f : (CollectPads, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(CollectPads::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn CollectPads::connect_deep_notify(
+  self : CollectPads,
+  f : (CollectPads, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        CollectPads::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend CollectPads with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend CollectPads with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for CollectPads with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for CollectPads with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend CollectPads with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend CollectPads with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for CollectPads with as_gobject_object(self) {
+pub impl @GObject.IsObject for CollectPads with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7100,12 +10023,39 @@ pub impl @GObject.IsObject for CollectPads with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn CollectPads::connect_notify(self : CollectPads, f : (CollectPads, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(CollectPads::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn CollectPads::connect_notify(
+  self : CollectPads,
+  f : (CollectPads, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(CollectPads::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend CollectPads with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend CollectPads with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// also provides size-related functionality. This object should be used for
@@ -7120,19 +10070,19 @@ extern "C" fn c_DataQueue_get_type() -> UInt64 = "mbt_gstbase_gst_data_queue_get
 ///|
 /// Methods of `DataQueue`, available on it and every subtype; `as_gstbase_data_queue` upcasts.
 pub(open) trait IsDataQueue: @GObject.IsObject {
-  as_gstbase_data_queue(Self) -> DataQueue
+  fn as_gstbase_data_queue(Self) -> DataQueue
   /// Reports that the queue became empty (empty).
   /// A queue is empty if the total amount of visible items inside it (num-visible, time,
   /// size) is lower than the boundary values which can be set through the GObject
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstdataqueue.html#GstDataQueue::empty>
-  connect_empty(Self, (DataQueue) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_empty(Self, (DataQueue) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Reports that the queue became full (full).
   /// A queue is full if the total amount of data inside it (num-visible, time,
   /// size) is higher than the boundary values which can be set through the GObject
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstdataqueue.html#GstDataQueue::full>
-  connect_full(Self, (DataQueue) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_full(Self, (DataQueue) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
@@ -7140,64 +10090,91 @@ pub(open) trait IsDataQueue: @GObject.IsObject {
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsDataQueue with connect_empty(self, f, after?) {
+impl IsDataQueue with fn connect_empty(self, f, after?) {
   let sig = "empty"
   let h = self.as_gstbase_data_queue().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(DataQueue::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(DataQueue::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsDataQueue with connect_full(self, f, after?) {
+impl IsDataQueue with fn connect_full(self, f, after?) {
   let sig = "full"
   let h = self.as_gstbase_data_queue().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(DataQueue::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(DataQueue::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for DataQueue with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for DataQueue with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend DataQueue with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend DataQueue with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn DataQueue::tap(self : DataQueue, f : (DataQueue) -> Unit raise?) -> DataQueue raise? {
+pub fn DataQueue::tap(
+  self : DataQueue,
+  f : (DataQueue) -> Unit raise?,
+) -> DataQueue raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for DataQueue with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for DataQueue with fn from_gobject(h) {
   DataQueue(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for DataQueue with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for DataQueue with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_DataQueue_get_type())
 }
 
 ///|
-pub extend DataQueue with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend DataQueue with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `DataQueue` or a subtype (implements it, for interfaces).
@@ -7206,7 +10183,7 @@ pub fn[S : @LinuxRuntime.IsGObject] DataQueue::cast(obj : S) -> DataQueue? {
 }
 
 ///|
-pub impl Eq for DataQueue with equal(self, other) {
+pub impl Eq for DataQueue with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7214,7 +10191,7 @@ pub impl Eq for DataQueue with equal(self, other) {
 pub extend DataQueue with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DataQueue with hash_combine(self, hasher) {
+pub impl Hash for DataQueue with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7222,7 +10199,7 @@ pub impl Hash for DataQueue with hash_combine(self, hasher) {
 pub extend DataQueue with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DataQueue with output(self, logger) {
+pub impl Show for DataQueue with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7230,7 +10207,7 @@ pub impl Show for DataQueue with output(self, logger) {
 pub extend DataQueue with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DataQueue with to_repr(self) {
+pub impl @debug.Debug for DataQueue with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7238,15 +10215,19 @@ pub impl @debug.Debug for DataQueue with to_repr(self) {
 pub extend DataQueue with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsDataQueue for DataQueue with as_gstbase_data_queue(self) {
+pub impl IsDataQueue for DataQueue with fn as_gstbase_data_queue(self) {
   self
 }
 
 ///|
-pub extend DataQueue with IsDataQueue::{as_gstbase_data_queue, connect_empty, connect_full}
+pub extend DataQueue with IsDataQueue::{
+  as_gstbase_data_queue,
+  connect_empty,
+  connect_full,
+}
 
 ///|
-pub impl @GObject.IsObject for DataQueue with as_gobject_object(self) {
+pub impl @GObject.IsObject for DataQueue with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7255,12 +10236,41 @@ pub impl @GObject.IsObject for DataQueue with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn DataQueue::connect_notify(self : DataQueue, f : (DataQueue, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(DataQueue::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn DataQueue::connect_notify(
+  self : DataQueue,
+  f : (DataQueue, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(DataQueue::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend DataQueue with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend DataQueue with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// This class is mostly useful for elements that cannot do
@@ -7276,31 +10286,41 @@ extern "C" fn c_PushSrc_get_type() -> UInt64 = "mbt_gstbase_gst_push_src_get_typ
 ///|
 /// Methods of `PushSrc`, available on it and every subtype; `as_gstbase_push_src` upcasts.
 pub(open) trait IsPushSrc: IsBaseSrc {
-  as_gstbase_push_src(Self) -> PushSrc
+  fn as_gstbase_push_src(Self) -> PushSrc
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for PushSrc with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for PushSrc with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend PushSrc with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend PushSrc with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn PushSrc::tap(self : PushSrc, f : (PushSrc) -> Unit raise?) -> PushSrc raise? {
+pub fn PushSrc::tap(
+  self : PushSrc,
+  f : (PushSrc) -> Unit raise?,
+) -> PushSrc raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PushSrc with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for PushSrc with fn from_gobject(h) {
   PushSrc(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for PushSrc with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for PushSrc with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PushSrc_get_type())
 }
 
@@ -7314,7 +10334,7 @@ pub fn[S : @LinuxRuntime.IsGObject] PushSrc::cast(obj : S) -> PushSrc? {
 }
 
 ///|
-pub impl Eq for PushSrc with equal(self, other) {
+pub impl Eq for PushSrc with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7322,7 +10342,7 @@ pub impl Eq for PushSrc with equal(self, other) {
 pub extend PushSrc with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PushSrc with hash_combine(self, hasher) {
+pub impl Hash for PushSrc with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7330,7 +10350,7 @@ pub impl Hash for PushSrc with hash_combine(self, hasher) {
 pub extend PushSrc with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PushSrc with output(self, logger) {
+pub impl Show for PushSrc with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7338,7 +10358,7 @@ pub impl Show for PushSrc with output(self, logger) {
 pub extend PushSrc with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PushSrc with to_repr(self) {
+pub impl @debug.Debug for PushSrc with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7346,7 +10366,7 @@ pub impl @debug.Debug for PushSrc with to_repr(self) {
 pub extend PushSrc with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPushSrc for PushSrc with as_gstbase_push_src(self) {
+pub impl IsPushSrc for PushSrc with fn as_gstbase_push_src(self) {
   self
 }
 
@@ -7354,15 +10374,39 @@ pub impl IsPushSrc for PushSrc with as_gstbase_push_src(self) {
 pub extend PushSrc with IsPushSrc::{as_gstbase_push_src}
 
 ///|
-pub impl IsBaseSrc for PushSrc with as_gstbase_base_src(self) {
+pub impl IsBaseSrc for PushSrc with fn as_gstbase_base_src(self) {
   BaseSrc::from_gobject(self.0)
 }
 
 ///|
-pub extend PushSrc with IsBaseSrc::{as_gstbase_base_src, allocator, blocksize, buffer_pool, do_timestamp, is_async, is_live, negotiate, new_seamless_segment, new_segment, push_segment, query_latency, set_async, set_automatic_eos, set_blocksize, set_caps, set_do_timestamp, set_dynamic_size, set_format, set_live, start_complete, start_wait, wait_playing}
+pub extend PushSrc with IsBaseSrc::{
+  as_gstbase_base_src,
+  allocator,
+  blocksize,
+  buffer_pool,
+  do_timestamp,
+  is_async,
+  is_live,
+  negotiate,
+  new_seamless_segment,
+  new_segment,
+  push_segment,
+  query_latency,
+  set_async,
+  set_automatic_eos,
+  set_blocksize,
+  set_caps,
+  set_do_timestamp,
+  set_dynamic_size,
+  set_format,
+  set_live,
+  start_complete,
+  start_wait,
+  wait_playing,
+}
 
 ///|
-pub impl @Gst.IsElement for PushSrc with as_gst_element(self) {
+pub impl @Gst.IsElement for PushSrc with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -7372,8 +10416,16 @@ pub impl @Gst.IsElement for PushSrc with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn PushSrc::connect_no_more_pads(self : PushSrc, f : (PushSrc) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn PushSrc::connect_no_more_pads(
+  self : PushSrc,
+  f : (PushSrc) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -7382,23 +10434,108 @@ pub fn PushSrc::connect_no_more_pads(self : PushSrc, f : (PushSrc) -> Unit, afte
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn PushSrc::connect_pad_added(self : PushSrc, f : (PushSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn PushSrc::connect_pad_added(
+  self : PushSrc,
+  f : (PushSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn PushSrc::connect_pad_removed(self : PushSrc, f : (PushSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn PushSrc::connect_pad_removed(
+  self : PushSrc,
+  f : (PushSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend PushSrc with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend PushSrc with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for PushSrc with as_gst_object(self) {
+pub impl @Gst.IsObject for PushSrc with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -7408,23 +10545,64 @@ pub impl @Gst.IsObject for PushSrc with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn PushSrc::connect_deep_notify(self : PushSrc, f : (PushSrc, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn PushSrc::connect_deep_notify(
+  self : PushSrc,
+  f : (PushSrc, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend PushSrc with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend PushSrc with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for PushSrc with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for PushSrc with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend PushSrc with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend PushSrc with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for PushSrc with as_gobject_object(self) {
+pub impl @GObject.IsObject for PushSrc with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7433,16 +10611,46 @@ pub impl @GObject.IsObject for PushSrc with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn PushSrc::connect_notify(self : PushSrc, f : (PushSrc, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn PushSrc::connect_notify(
+  self : PushSrc,
+  f : (PushSrc, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(PushSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend PushSrc with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend PushSrc with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_type_find_helper_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper"
+extern "C" fn c_gst_type_find_helper_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper"
 
 ///|
 /// Tries to find what type of data is flowing from the given source #GstPad.
@@ -7455,128 +10663,224 @@ pub fn type_find_helper(src : &@Gst.IsPad, size : UInt64) -> @Gst.Caps? {
 
 ///|
 #borrow(p_0, p_1, out_buf)
-extern "C" fn c_gst_type_find_helper_for_buffer_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_buffer"
+extern "C" fn c_gst_type_find_helper_for_buffer_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_buffer"
 
 ///|
 /// Tries to find what type of data is contained in the given #GstBuffer, the
 /// assumption being that the buffer represents the beginning of the stream or
 /// file.
-pub fn type_find_helper_for_buffer(obj : &@Gst.IsObject?, buf : @Gst.Buffer) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
-  let arg_0 = @LinuxRuntime.gobject_or_none(obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn type_find_helper_for_buffer(
+  obj : &@Gst.IsObject?,
+  buf : @Gst.Buffer,
+) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = buf.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_type_find_helper_for_buffer_function_(arg_0, arg_1, out_buf)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
-  (@LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed), @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()))
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed),
+    @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()),
+  )
 }
 
 ///|
 #borrow(p_0, p_1, p_2, out_buf)
-extern "C" fn c_gst_type_find_helper_for_buffer_with_caps_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_buffer_with_caps"
+extern "C" fn c_gst_type_find_helper_for_buffer_with_caps_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_buffer_with_caps"
 
 ///|
 /// Tries to find if type of media contained in the given #GstBuffer, matches
 /// @caps specified, assumption being that the buffer represents the beginning
 /// of the stream or file.
-pub fn type_find_helper_for_buffer_with_caps(obj : &@Gst.IsObject?, buf : @Gst.Buffer, caps : @Gst.Caps) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
-  let arg_0 = @LinuxRuntime.gobject_or_none(obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn type_find_helper_for_buffer_with_caps(
+  obj : &@Gst.IsObject?,
+  buf : @Gst.Buffer,
+  caps : @Gst.Caps,
+) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = buf.as_boxed()
   let arg_2 = caps.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_type_find_helper_for_buffer_with_caps_function_(arg_0, arg_1, arg_2, out_buf)
+  let raw = c_gst_type_find_helper_for_buffer_with_caps_function_(
+    arg_0, arg_1, arg_2, out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
-  (@LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed), @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()))
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed),
+    @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()),
+  )
 }
 
 ///|
 #borrow(p_0, p_1, p_2, out_buf)
-extern "C" fn c_gst_type_find_helper_for_buffer_with_extension_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : String, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_buffer_with_extension"
+extern "C" fn c_gst_type_find_helper_for_buffer_with_extension_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : String,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_buffer_with_extension"
 
 ///|
 /// Tries to find what type of data is contained in the given #GstBuffer, the
 /// assumption being that the buffer represents the beginning of the stream or
 /// file.
-pub fn type_find_helper_for_buffer_with_extension(obj : &@Gst.IsObject?, buf : @Gst.Buffer, extension? : String) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
-  let arg_0 = @LinuxRuntime.gobject_or_none(obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn type_find_helper_for_buffer_with_extension(
+  obj : &@Gst.IsObject?,
+  buf : @Gst.Buffer,
+  extension? : String,
+) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = buf.as_boxed()
   let arg_2 = @LinuxRuntime.string_or_null(extension)
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_type_find_helper_for_buffer_with_extension_function_(arg_0, arg_1, arg_2, out_buf)
+  let raw = c_gst_type_find_helper_for_buffer_with_extension_function_(
+    arg_0, arg_1, arg_2, out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
-  (@LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed), @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()))
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed),
+    @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()),
+  )
 }
 
 ///|
 #borrow(p_0, p_1, out_buf)
-extern "C" fn c_gst_type_find_helper_for_data_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Bytes, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_data"
+extern "C" fn c_gst_type_find_helper_for_data_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Bytes,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_data"
 
 ///|
 /// Tries to find what type of data is contained in the given @data, the
 /// assumption being that the data represents the beginning of the stream or
 /// file.
-pub fn type_find_helper_for_data(obj : &@Gst.IsObject?, data : Bytes) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
-  let arg_0 = @LinuxRuntime.gobject_or_none(obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn type_find_helper_for_data(
+  obj : &@Gst.IsObject?,
+  data : Bytes,
+) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = data
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_type_find_helper_for_data_function_(arg_0, arg_1, out_buf)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_bytes(arg_1)
-  (@LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed), @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()))
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed),
+    @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()),
+  )
 }
 
 ///|
 #borrow(p_0, p_1, p_2, out_buf)
-extern "C" fn c_gst_type_find_helper_for_data_with_caps_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Bytes, p_2 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_data_with_caps"
+extern "C" fn c_gst_type_find_helper_for_data_with_caps_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Bytes,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_data_with_caps"
 
 ///|
 /// Tries to find if type of media contained in the given @data, matches the
 /// @caps specified, assumption being that the data represents the beginning
 /// of the stream or file.
-pub fn type_find_helper_for_data_with_caps(obj : &@Gst.IsObject?, data : Bytes, caps : @Gst.Caps) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
-  let arg_0 = @LinuxRuntime.gobject_or_none(obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn type_find_helper_for_data_with_caps(
+  obj : &@Gst.IsObject?,
+  data : Bytes,
+  caps : @Gst.Caps,
+) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = data
   let arg_2 = caps.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_type_find_helper_for_data_with_caps_function_(arg_0, arg_1, arg_2, out_buf)
+  let raw = c_gst_type_find_helper_for_data_with_caps_function_(
+    arg_0, arg_1, arg_2, out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_bytes(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
-  (@LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed), @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()))
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed),
+    @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()),
+  )
 }
 
 ///|
 #borrow(p_0, p_1, p_2, out_buf)
-extern "C" fn c_gst_type_find_helper_for_data_with_extension_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Bytes, p_2 : String, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_data_with_extension"
+extern "C" fn c_gst_type_find_helper_for_data_with_extension_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Bytes,
+  p_2 : String,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_data_with_extension"
 
 ///|
 /// Tries to find what type of data is contained in the given @data, the
 /// assumption being that the data represents the beginning of the stream or
 /// file.
-pub fn type_find_helper_for_data_with_extension(obj : &@Gst.IsObject?, data : Bytes, extension? : String) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
-  let arg_0 = @LinuxRuntime.gobject_or_none(obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn type_find_helper_for_data_with_extension(
+  obj : &@Gst.IsObject?,
+  data : Bytes,
+  extension? : String,
+) -> (@Gst.Caps?, @Gst.TypeFindProbability) {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = data
   let arg_2 = @LinuxRuntime.string_or_null(extension)
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_type_find_helper_for_data_with_extension_function_(arg_0, arg_1, arg_2, out_buf)
+  let raw = c_gst_type_find_helper_for_data_with_extension_function_(
+    arg_0, arg_1, arg_2, out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_bytes(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
-  (@LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed), @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()))
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@Gst.Caps::from_boxed),
+    @Gst.TypeFindProbability::from_raw(out_buf[0].to_int()),
+  )
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_type_find_helper_for_extension_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_extension"
+extern "C" fn c_gst_type_find_helper_for_extension_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstbase_gst_type_find_helper_for_extension"
 
 ///|
 /// Tries to find the best #GstCaps associated with @extension.
-pub fn type_find_helper_for_extension(obj : &@Gst.IsObject?, extension : String) -> @Gst.Caps? {
-  let arg_0 = @LinuxRuntime.gobject_or_none(obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn type_find_helper_for_extension(
+  obj : &@Gst.IsObject?,
+  extension : String,
+) -> @Gst.Caps? {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = extension
   let raw = c_gst_type_find_helper_for_extension_function_(arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -7586,12 +10890,20 @@ pub fn type_find_helper_for_extension(obj : &@Gst.IsObject?, extension : String)
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_type_find_list_factories_for_caps_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_gstbase_gst_type_find_list_factories_for_caps"
+extern "C" fn c_gst_type_find_list_factories_for_caps_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_gstbase_gst_type_find_list_factories_for_caps"
 
 ///|
 /// Tries to find the best #GstTypeFindFactory associated with @caps.
-pub fn type_find_list_factories_for_caps(obj : &@Gst.IsObject?, caps : @Gst.Caps) -> Array[@Gst.TypeFindFactory] {
-  let arg_0 = @LinuxRuntime.gobject_or_none(obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn type_find_list_factories_for_caps(
+  obj : &@Gst.IsObject?,
+  caps : @Gst.Caps,
+) -> Array[@Gst.TypeFindFactory] {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    obj.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = caps.as_boxed()
   let raw = c_gst_type_find_list_factories_for_caps_function_(arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_0)

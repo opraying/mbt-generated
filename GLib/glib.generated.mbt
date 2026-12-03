@@ -2,42 +2,42 @@
 
 ///|
 /// `ALLOCATOR_LIST` (GIR constant).
-pub const ALLOCATOR_LIST : Int = 1
+pub const ALLOCATOR_LIST : Int32 = 1
 
 ///|
 /// `ALLOCATOR_NODE` (GIR constant).
-pub const ALLOCATOR_NODE : Int = 3
+pub const ALLOCATOR_NODE : Int32 = 3
 
 ///|
 /// `ALLOCATOR_SLIST` (GIR constant).
-pub const ALLOCATOR_SLIST : Int = 2
+pub const ALLOCATOR_SLIST : Int32 = 2
 
 ///|
 /// `ALLOC_AND_FREE` (GIR constant).
-pub const ALLOC_AND_FREE : Int = 2
+pub const ALLOC_AND_FREE : Int32 = 2
 
 ///|
 /// `ALLOC_ONLY` (GIR constant).
-pub const ALLOC_ONLY : Int = 1
+pub const ALLOC_ONLY : Int32 = 1
 
 ///|
 /// `ANALYZER_ANALYZING` (GIR constant).
-pub const ANALYZER_ANALYZING : Int = 1
+pub const ANALYZER_ANALYZING : Int32 = 1
 
 ///|
 /// A good size for a buffer to be passed into [func@GLib.ascii_dtostr].
 /// It is guaranteed to be enough for all output of that function
 /// on systems with 64bit IEEE-compatible doubles.
-pub const ASCII_DTOSTR_BUF_SIZE : Int = 39
+pub const ASCII_DTOSTR_BUF_SIZE : Int32 = 39
 
 ///|
 /// Evaluates to the initial reference count for `gatomicrefcount`.
-pub const ATOMIC_REF_COUNT_INIT : Int = 1
+pub const ATOMIC_REF_COUNT_INIT : Int32 = 1
 
 ///|
 /// Specifies one of the possible types of byte order.
 /// See %G_BYTE_ORDER.
-pub const BIG_ENDIAN : Int = 4321
+pub const BIG_ENDIAN : Int32 = 4321
 
 ///|
 /// The set of uppercase ASCII alphabet characters.
@@ -55,29 +55,29 @@ pub const CSET_DIGITS : String = "0123456789"
 /// The C standard version the code is compiling against, it's normally
 /// defined with the same value of `__STDC_VERSION__` for C standard
 /// compatible compilers, while it uses the lowest standard version
-pub const C_STD_VERSION : Int = 199000
+pub const C_STD_VERSION : Int32 = 199000
 
 ///|
 /// A bitmask that restricts the possible flags passed to
 /// g_datalist_set_flags(). Passing a flags value where
 /// flags & ~G_DATALIST_FLAGS_MASK != 0 is an error.
-pub const DATALIST_FLAGS_MASK : Int = 3
+pub const DATALIST_FLAGS_MASK : Int32 = 3
 
 ///|
 /// Represents an invalid #GDateDay.
-pub const DATE_BAD_DAY : Int = 0
+pub const DATE_BAD_DAY : Int32 = 0
 
 ///|
 /// Represents an invalid Julian day number.
-pub const DATE_BAD_JULIAN : Int = 0
+pub const DATE_BAD_JULIAN : Int32 = 0
 
 ///|
 /// Represents an invalid year.
-pub const DATE_BAD_YEAR : Int = 0
+pub const DATE_BAD_YEAR : Int32 = 0
 
 ///|
 /// The directory separator character.
-pub const DIR_SEPARATOR : Int = 47
+pub const DIR_SEPARATOR : Int32 = 47
 
 ///|
 /// The directory separator as a string.
@@ -145,37 +145,37 @@ pub const GUINTPTR_FORMAT : String = "lu"
 
 ///|
 /// `HAVE_GINT64` (GIR constant).
-pub const HAVE_GINT64 : Int = 1
+pub const HAVE_GINT64 : Int32 = 1
 
 ///|
 /// `HAVE_GNUC_VARARGS` (GIR constant).
-pub const HAVE_GNUC_VARARGS : Int = 1
+pub const HAVE_GNUC_VARARGS : Int32 = 1
 
 ///|
 /// Defined to 1 if gcc-style visibility handling is supported.
-pub const HAVE_GNUC_VISIBILITY : Int = 1
+pub const HAVE_GNUC_VISIBILITY : Int32 = 1
 
 ///|
 /// `HAVE_GROWING_STACK` (GIR constant).
-pub const HAVE_GROWING_STACK : Int = 0
+pub const HAVE_GROWING_STACK : Int32 = 0
 
 ///|
 /// `HAVE_ISO_VARARGS` (GIR constant).
-pub const HAVE_ISO_VARARGS : Int = 1
+pub const HAVE_ISO_VARARGS : Int32 = 1
 
 ///|
 /// The position of the first bit which is not reserved for internal
 /// use be the #GHook implementation, i.e.
 /// `1 << G_HOOK_FLAG_USER_SHIFT` is the first
-pub const HOOK_FLAG_USER_SHIFT : Int = 4
+pub const HOOK_FLAG_USER_SHIFT : Int32 = 4
 
 ///|
 /// The bias by which exponents in double-precision floats are offset.
-pub const IEEE754_DOUBLE_BIAS : Int = 1023
+pub const IEEE754_DOUBLE_BIAS : Int32 = 1023
 
 ///|
 /// The bias by which exponents in single-precision floats are offset.
-pub const IEEE754_FLOAT_BIAS : Int = 127
+pub const IEEE754_FLOAT_BIAS : Int32 = 127
 
 ///|
 /// The name of the main group of a desktop entry file, as defined in the
@@ -313,24 +313,24 @@ pub const KEY_FILE_DESKTOP_TYPE_LINK : String = "Link"
 ///|
 /// Specifies one of the possible types of byte order.
 /// See %G_BYTE_ORDER.
-pub const LITTLE_ENDIAN : Int = 1234
+pub const LITTLE_ENDIAN : Int32 = 1234
 
 ///|
 /// GLib log levels that are considered fatal by default.
-pub const LOG_FATAL_MASK : Int = 5
+pub const LOG_FATAL_MASK : Int32 = 5
 
 ///|
 /// Log levels below `1<<G_LOG_LEVEL_USER_SHIFT` are used by GLib.
 /// Higher bits can be used for user-defined log levels.
-pub const LOG_LEVEL_USER_SHIFT : Int = 8
+pub const LOG_LEVEL_USER_SHIFT : Int32 = 8
 
 ///|
 /// The major version number of the GLib library.
-pub const MAJOR_VERSION : Int = 2
+pub const MAJOR_VERSION : Int32 = 2
 
 ///|
 /// `MAXINT32` (GIR constant).
-pub const MAXINT32 : Int = 2147483647
+pub const MAXINT32 : Int32 = 2147483647
 
 ///|
 /// `MAXINT64` (GIR constant).
@@ -338,15 +338,15 @@ pub const MAXINT64 : Int64 = 9223372036854775807L
 
 ///|
 /// `MAXUINT32` (GIR constant).
-pub const MAXUINT32 : UInt = 4294967295U
+pub const MAXUINT32 : UInt32 = 4294967295U
 
 ///|
 /// The micro version number of the GLib library.
-pub const MICRO_VERSION : Int = 0
+pub const MICRO_VERSION : Int32 = 0
 
 ///|
 /// The minimum value which can be held in a #gint32.
-pub const MININT32 : Int = -2147483648
+pub const MININT32 : Int32 = -2147483648
 
 ///|
 /// The minimum value which can be held in a #gint64.
@@ -354,7 +354,7 @@ pub const MININT64 : Int64 = -9223372036854775808L
 
 ///|
 /// The minor version number of the GLib library.
-pub const MINOR_VERSION : Int = 91
+pub const MINOR_VERSION : Int32 = 91
 
 ///|
 /// `MODULE_SUFFIX` (GIR constant).
@@ -363,7 +363,7 @@ pub const MODULE_SUFFIX : String = "so"
 ///|
 /// Specifies one of the possible types of byte order
 /// (currently unused). See %G_BYTE_ORDER.
-pub const PDP_ENDIAN : Int = 3412
+pub const PDP_ENDIAN : Int32 = 3412
 
 ///|
 /// A format specifier that can be used in printf()-style format strings
@@ -377,32 +377,32 @@ pub const POLLFD_FORMAT : String = "%d"
 
 ///|
 /// Use this for default priority event sources.
-pub const PRIORITY_DEFAULT : Int = 0
+pub const PRIORITY_DEFAULT : Int32 = 0
 
 ///|
 /// Use this for default priority idle functions.
-pub const PRIORITY_DEFAULT_IDLE : Int = 200
+pub const PRIORITY_DEFAULT_IDLE : Int32 = 200
 
 ///|
 /// Use this for high priority event sources.
-pub const PRIORITY_HIGH : Int = -100
+pub const PRIORITY_HIGH : Int32 = -100
 
 ///|
 /// Use this for high priority idle functions.
-pub const PRIORITY_HIGH_IDLE : Int = 100
+pub const PRIORITY_HIGH_IDLE : Int32 = 100
 
 ///|
 /// Use this for very low priority background tasks.
-pub const PRIORITY_LOW : Int = 300
+pub const PRIORITY_LOW : Int32 = 300
 
 ///|
 /// Evaluates to the initial reference count for `grefcount`.
-pub const REF_COUNT_INIT : Int = -1
+pub const REF_COUNT_INIT : Int32 = -1
 
 ///|
 /// The search path separator character.
 /// This is ':' on UNIX machines and ';' under Windows.
-pub const SEARCHPATH_SEPARATOR : Int = 58
+pub const SEARCHPATH_SEPARATOR : Int32 = 58
 
 ///|
 /// The search path separator as a string.
@@ -411,19 +411,19 @@ pub const SEARCHPATH_SEPARATOR_S : String = ":"
 
 ///|
 /// `SIZEOF_LONG` (GIR constant).
-pub const SIZEOF_LONG : Int = 8
+pub const SIZEOF_LONG : Int32 = 8
 
 ///|
 /// `SIZEOF_SIZE_T` (GIR constant).
-pub const SIZEOF_SIZE_T : Int = 8
+pub const SIZEOF_SIZE_T : Int32 = 8
 
 ///|
 /// `SIZEOF_SSIZE_T` (GIR constant).
-pub const SIZEOF_SSIZE_T : Int = 8
+pub const SIZEOF_SSIZE_T : Int32 = 8
 
 ///|
 /// `SIZEOF_VOID_P` (GIR constant).
-pub const SIZEOF_VOID_P : Int = 8
+pub const SIZEOF_VOID_P : Int32 = 8
 
 ///|
 /// Use this macro as the return value of a [callback@GLib.SourceFunc] to leave
@@ -441,27 +441,27 @@ pub const STR_DELIMITERS : String = "_-|> <."
 
 ///|
 /// `SYSDEF_AF_INET` (GIR constant).
-pub const SYSDEF_AF_INET : Int = 2
+pub const SYSDEF_AF_INET : Int32 = 2
 
 ///|
 /// `SYSDEF_AF_INET6` (GIR constant).
-pub const SYSDEF_AF_INET6 : Int = 10
+pub const SYSDEF_AF_INET6 : Int32 = 10
 
 ///|
 /// `SYSDEF_AF_UNIX` (GIR constant).
-pub const SYSDEF_AF_UNIX : Int = 1
+pub const SYSDEF_AF_UNIX : Int32 = 1
 
 ///|
 /// `SYSDEF_MSG_DONTROUTE` (GIR constant).
-pub const SYSDEF_MSG_DONTROUTE : Int = 4
+pub const SYSDEF_MSG_DONTROUTE : Int32 = 4
 
 ///|
 /// `SYSDEF_MSG_OOB` (GIR constant).
-pub const SYSDEF_MSG_OOB : Int = 1
+pub const SYSDEF_MSG_OOB : Int32 = 1
 
 ///|
 /// `SYSDEF_MSG_PEEK` (GIR constant).
-pub const SYSDEF_MSG_PEEK : Int = 2
+pub const SYSDEF_MSG_PEEK : Int32 = 2
 
 ///|
 /// A value that can be passed as an option to [func@GLib.test_init].
@@ -490,7 +490,7 @@ pub const TIME_SPAN_SECOND : Int64 = 1000000L
 ///|
 /// The maximum length (in codepoints) of a compatibility or canonical
 /// decomposition of a single Unicode character.
-pub const UNICHAR_MAX_DECOMPOSITION_LENGTH : Int = 18
+pub const UNICHAR_MAX_DECOMPOSITION_LENGTH : Int32 = 18
 
 ///|
 /// Generic delimiters characters as defined in
@@ -505,50 +505,50 @@ pub const URI_RESERVED_CHARS_SUBCOMPONENT_DELIMITERS : String = "!$&'()*+,;="
 ///|
 /// Number of microseconds in one second (1 million).
 /// This macro is provided for code readability.
-pub const USEC_PER_SEC : Int = 1000000
+pub const USEC_PER_SEC : Int32 = 1000000
 
 ///|
 /// `VA_COPY_AS_ARRAY` (GIR constant).
-pub const VA_COPY_AS_ARRAY : Int = 1
+pub const VA_COPY_AS_ARRAY : Int32 = 1
 
 ///|
 /// A macro that should be defined by the user prior to including
 /// the glib.h header.
 /// The definition should be one of the predefined GLib version
-pub const VERSION_MIN_REQUIRED : Int = 2
+pub const VERSION_MIN_REQUIRED : Int32 = 2
 
 ///|
 /// `WIN32_MSG_HANDLE` (GIR constant).
-pub const WIN32_MSG_HANDLE : Int = 19981206
+pub const WIN32_MSG_HANDLE : Int32 = 19981206
 
 ///|
 /// `MACRO_HAS_ATTRIBUTE_NORETURN` (GIR constant).
-pub const MACRO_HAS_ATTRIBUTE_NORETURN : Int = 0
+pub const MACRO_HAS_ATTRIBUTE_NORETURN : Int32 = 0
 
 ///|
 /// `MACRO_HAS_ATTRIBUTE_IFUNC` (GIR constant).
-pub const MACRO_HAS_ATTRIBUTE_IFUNC : Int = 0
+pub const MACRO_HAS_ATTRIBUTE_IFUNC : Int32 = 0
 
 ///|
 /// `MACRO_HAS_ATTRIBUTE_NO_SANITIZE_ADDRESS` (GIR constant).
-pub const MACRO_HAS_ATTRIBUTE_NO_SANITIZE_ADDRESS : Int = 0
+pub const MACRO_HAS_ATTRIBUTE_NO_SANITIZE_ADDRESS : Int32 = 0
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/flags.AsciiType.html>
 pub(all) struct AsciiType {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GAsciiType` bits.
-pub fn AsciiType::from_raw(raw : UInt) -> AsciiType {
+pub fn AsciiType::from_raw(raw : UInt32) -> AsciiType {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn AsciiType::empty() -> AsciiType {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -572,28 +572,28 @@ pub fn AsciiType::is_empty(self : AsciiType) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn AsciiType::without(self : AsciiType, flag : AsciiType) -> AsciiType {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for AsciiType with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for AsciiType with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend AsciiType with BitOr::{lor}
 
 ///|
-pub impl BitAnd for AsciiType with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for AsciiType with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend AsciiType with BitAnd::{land}
 
 ///|
-pub impl BitXOr for AsciiType with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for AsciiType with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -602,115 +602,115 @@ pub extend AsciiType with BitXOr::{lxor}
 ///|
 /// The `Alnum` flag of `AsciiType`.
 pub fn AsciiType::alnum() -> AsciiType {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Alnum`.
-pub const ASCIITYPE_ALNUM : UInt = 1U
+pub const ASCIITYPE_ALNUM : UInt32 = 1U
 
 ///|
 /// The `Alpha` flag of `AsciiType`.
 pub fn AsciiType::alpha() -> AsciiType {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Alpha`.
-pub const ASCIITYPE_ALPHA : UInt = 2U
+pub const ASCIITYPE_ALPHA : UInt32 = 2U
 
 ///|
 /// The `Cntrl` flag of `AsciiType`.
 pub fn AsciiType::cntrl() -> AsciiType {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Cntrl`.
-pub const ASCIITYPE_CNTRL : UInt = 4U
+pub const ASCIITYPE_CNTRL : UInt32 = 4U
 
 ///|
 /// The `Digit` flag of `AsciiType`.
 pub fn AsciiType::digit() -> AsciiType {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Digit`.
-pub const ASCIITYPE_DIGIT : UInt = 8U
+pub const ASCIITYPE_DIGIT : UInt32 = 8U
 
 ///|
 /// The `Graph` flag of `AsciiType`.
 pub fn AsciiType::graph() -> AsciiType {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Graph`.
-pub const ASCIITYPE_GRAPH : UInt = 16U
+pub const ASCIITYPE_GRAPH : UInt32 = 16U
 
 ///|
 /// The `Lower` flag of `AsciiType`.
 pub fn AsciiType::lower() -> AsciiType {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Lower`.
-pub const ASCIITYPE_LOWER : UInt = 32U
+pub const ASCIITYPE_LOWER : UInt32 = 32U
 
 ///|
 /// The `Print` flag of `AsciiType`.
 pub fn AsciiType::print() -> AsciiType {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Print`.
-pub const ASCIITYPE_PRINT : UInt = 64U
+pub const ASCIITYPE_PRINT : UInt32 = 64U
 
 ///|
 /// The `Punct` flag of `AsciiType`.
 pub fn AsciiType::punct() -> AsciiType {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Punct`.
-pub const ASCIITYPE_PUNCT : UInt = 128U
+pub const ASCIITYPE_PUNCT : UInt32 = 128U
 
 ///|
 /// The `Space` flag of `AsciiType`.
 pub fn AsciiType::space() -> AsciiType {
-  { raw: 256U }
+  { raw: 256U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Space`.
-pub const ASCIITYPE_SPACE : UInt = 256U
+pub const ASCIITYPE_SPACE : UInt32 = 256U
 
 ///|
 /// The `Upper` flag of `AsciiType`.
 pub fn AsciiType::upper() -> AsciiType {
-  { raw: 512U }
+  { raw: 512U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Upper`.
-pub const ASCIITYPE_UPPER : UInt = 512U
+pub const ASCIITYPE_UPPER : UInt32 = 512U
 
 ///|
 /// The `Xdigit` flag of `AsciiType`.
 pub fn AsciiType::xdigit() -> AsciiType {
-  { raw: 1024U }
+  { raw: 1024U, }
 }
 
 ///|
 /// Raw bits of `AsciiType` member `Xdigit`.
-pub const ASCIITYPE_XDIGIT : UInt = 1024U
+pub const ASCIITYPE_XDIGIT : UInt32 = 1024U
 
 ///|
-pub impl Eq for AsciiType with equal(self, other) {
+pub impl Eq for AsciiType with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -718,7 +718,7 @@ pub impl Eq for AsciiType with equal(self, other) {
 pub extend AsciiType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AsciiType with hash_combine(self, hasher) {
+pub impl Hash for AsciiType with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -726,7 +726,7 @@ pub impl Hash for AsciiType with hash_combine(self, hasher) {
 pub extend AsciiType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AsciiType with output(self, logger) {
+pub impl Show for AsciiType with fn output(self, logger) {
   logger.write_string("AsciiType(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -734,7 +734,7 @@ pub impl Show for AsciiType with output(self, logger) {
 pub extend AsciiType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AsciiType with to_repr(self) {
+pub impl @debug.Debug for AsciiType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -754,12 +754,12 @@ pub(all) enum BookmarkFileError {
   UnknownEncoding
   Write
   FileNotFound
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GBookmarkFileError` value.
-pub fn BookmarkFileError::to_raw(self : BookmarkFileError) -> Int {
+pub fn BookmarkFileError::to_raw(self : BookmarkFileError) -> Int32 {
   match self {
     InvalidUri => 0
     InvalidValue => 1
@@ -775,7 +775,7 @@ pub fn BookmarkFileError::to_raw(self : BookmarkFileError) -> Int {
 
 ///|
 /// Map a C `GBookmarkFileError` value; unknown values become `Unknown(raw)`.
-pub fn BookmarkFileError::from_raw(raw : Int) -> BookmarkFileError {
+pub fn BookmarkFileError::from_raw(raw : Int32) -> BookmarkFileError {
   match raw {
     0 => InvalidUri
     1 => InvalidValue
@@ -790,7 +790,7 @@ pub fn BookmarkFileError::from_raw(raw : Int) -> BookmarkFileError {
 }
 
 ///|
-pub impl Eq for BookmarkFileError with equal(self, other) {
+pub impl Eq for BookmarkFileError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -798,7 +798,7 @@ pub impl Eq for BookmarkFileError with equal(self, other) {
 pub extend BookmarkFileError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BookmarkFileError with hash_combine(self, hasher) {
+pub impl Hash for BookmarkFileError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -806,7 +806,7 @@ pub impl Hash for BookmarkFileError with hash_combine(self, hasher) {
 pub extend BookmarkFileError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BookmarkFileError with output(self, logger) {
+pub impl Show for BookmarkFileError with fn output(self, logger) {
   let name = match self {
     InvalidUri => "BookmarkFileError::InvalidUri"
     InvalidValue => "BookmarkFileError::InvalidValue"
@@ -825,7 +825,7 @@ pub impl Show for BookmarkFileError with output(self, logger) {
 pub extend BookmarkFileError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BookmarkFileError with to_repr(self) {
+pub impl @debug.Debug for BookmarkFileError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -843,12 +843,12 @@ pub(all) enum ChecksumType {
   Sha256
   Sha512
   Sha384
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GChecksumType` value.
-pub fn ChecksumType::to_raw(self : ChecksumType) -> Int {
+pub fn ChecksumType::to_raw(self : ChecksumType) -> Int32 {
   match self {
     Md5 => 0
     Sha1 => 1
@@ -861,7 +861,7 @@ pub fn ChecksumType::to_raw(self : ChecksumType) -> Int {
 
 ///|
 /// Map a C `GChecksumType` value; unknown values become `Unknown(raw)`.
-pub fn ChecksumType::from_raw(raw : Int) -> ChecksumType {
+pub fn ChecksumType::from_raw(raw : Int32) -> ChecksumType {
   match raw {
     0 => Md5
     1 => Sha1
@@ -873,7 +873,7 @@ pub fn ChecksumType::from_raw(raw : Int) -> ChecksumType {
 }
 
 ///|
-pub impl Eq for ChecksumType with equal(self, other) {
+pub impl Eq for ChecksumType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -881,7 +881,7 @@ pub impl Eq for ChecksumType with equal(self, other) {
 pub extend ChecksumType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ChecksumType with hash_combine(self, hasher) {
+pub impl Hash for ChecksumType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -889,7 +889,7 @@ pub impl Hash for ChecksumType with hash_combine(self, hasher) {
 pub extend ChecksumType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ChecksumType with output(self, logger) {
+pub impl Show for ChecksumType with fn output(self, logger) {
   let name = match self {
     Md5 => "ChecksumType::Md5"
     Sha1 => "ChecksumType::Sha1"
@@ -905,7 +905,7 @@ pub impl Show for ChecksumType with output(self, logger) {
 pub extend ChecksumType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ChecksumType with to_repr(self) {
+pub impl @debug.Debug for ChecksumType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -925,12 +925,12 @@ pub(all) enum ConvertError {
   NotAbsolutePath
   NoMemory
   EmbeddedNul
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GConvertError` value.
-pub fn ConvertError::to_raw(self : ConvertError) -> Int {
+pub fn ConvertError::to_raw(self : ConvertError) -> Int32 {
   match self {
     NoConversion => 0
     IllegalSequence => 1
@@ -946,7 +946,7 @@ pub fn ConvertError::to_raw(self : ConvertError) -> Int {
 
 ///|
 /// Map a C `GConvertError` value; unknown values become `Unknown(raw)`.
-pub fn ConvertError::from_raw(raw : Int) -> ConvertError {
+pub fn ConvertError::from_raw(raw : Int32) -> ConvertError {
   match raw {
     0 => NoConversion
     1 => IllegalSequence
@@ -961,7 +961,7 @@ pub fn ConvertError::from_raw(raw : Int) -> ConvertError {
 }
 
 ///|
-pub impl Eq for ConvertError with equal(self, other) {
+pub impl Eq for ConvertError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -969,7 +969,7 @@ pub impl Eq for ConvertError with equal(self, other) {
 pub extend ConvertError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ConvertError with hash_combine(self, hasher) {
+pub impl Hash for ConvertError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -977,7 +977,7 @@ pub impl Hash for ConvertError with hash_combine(self, hasher) {
 pub extend ConvertError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ConvertError with output(self, logger) {
+pub impl Show for ConvertError with fn output(self, logger) {
   let name = match self {
     NoConversion => "ConvertError::NoConversion"
     IllegalSequence => "ConvertError::IllegalSequence"
@@ -996,7 +996,7 @@ pub impl Show for ConvertError with output(self, logger) {
 pub extend ConvertError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ConvertError with to_repr(self) {
+pub impl @debug.Debug for ConvertError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1012,12 +1012,12 @@ pub(all) enum DateDMY {
   Day
   Month
   Year
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GDateDMY` value.
-pub fn DateDMY::to_raw(self : DateDMY) -> Int {
+pub fn DateDMY::to_raw(self : DateDMY) -> Int32 {
   match self {
     Day => 0
     Month => 1
@@ -1028,7 +1028,7 @@ pub fn DateDMY::to_raw(self : DateDMY) -> Int {
 
 ///|
 /// Map a C `GDateDMY` value; unknown values become `Unknown(raw)`.
-pub fn DateDMY::from_raw(raw : Int) -> DateDMY {
+pub fn DateDMY::from_raw(raw : Int32) -> DateDMY {
   match raw {
     0 => Day
     1 => Month
@@ -1038,7 +1038,7 @@ pub fn DateDMY::from_raw(raw : Int) -> DateDMY {
 }
 
 ///|
-pub impl Eq for DateDMY with equal(self, other) {
+pub impl Eq for DateDMY with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1046,7 +1046,7 @@ pub impl Eq for DateDMY with equal(self, other) {
 pub extend DateDMY with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DateDMY with hash_combine(self, hasher) {
+pub impl Hash for DateDMY with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1054,7 +1054,7 @@ pub impl Hash for DateDMY with hash_combine(self, hasher) {
 pub extend DateDMY with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DateDMY with output(self, logger) {
+pub impl Show for DateDMY with fn output(self, logger) {
   let name = match self {
     Day => "DateDMY::Day"
     Month => "DateDMY::Month"
@@ -1068,7 +1068,7 @@ pub impl Show for DateDMY with output(self, logger) {
 pub extend DateDMY with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DateDMY with to_repr(self) {
+pub impl @debug.Debug for DateDMY with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1094,12 +1094,12 @@ pub(all) enum DateMonth {
   October
   November
   December
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GDateMonth` value.
-pub fn DateMonth::to_raw(self : DateMonth) -> Int {
+pub fn DateMonth::to_raw(self : DateMonth) -> Int32 {
   match self {
     BadMonth => 0
     January => 1
@@ -1120,7 +1120,7 @@ pub fn DateMonth::to_raw(self : DateMonth) -> Int {
 
 ///|
 /// Map a C `GDateMonth` value; unknown values become `Unknown(raw)`.
-pub fn DateMonth::from_raw(raw : Int) -> DateMonth {
+pub fn DateMonth::from_raw(raw : Int32) -> DateMonth {
   match raw {
     0 => BadMonth
     1 => January
@@ -1140,7 +1140,7 @@ pub fn DateMonth::from_raw(raw : Int) -> DateMonth {
 }
 
 ///|
-pub impl Eq for DateMonth with equal(self, other) {
+pub impl Eq for DateMonth with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1148,7 +1148,7 @@ pub impl Eq for DateMonth with equal(self, other) {
 pub extend DateMonth with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DateMonth with hash_combine(self, hasher) {
+pub impl Hash for DateMonth with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1156,7 +1156,7 @@ pub impl Hash for DateMonth with hash_combine(self, hasher) {
 pub extend DateMonth with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DateMonth with output(self, logger) {
+pub impl Show for DateMonth with fn output(self, logger) {
   let name = match self {
     BadMonth => "DateMonth::BadMonth"
     January => "DateMonth::January"
@@ -1180,7 +1180,7 @@ pub impl Show for DateMonth with output(self, logger) {
 pub extend DateMonth with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DateMonth with to_repr(self) {
+pub impl @debug.Debug for DateMonth with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1201,12 +1201,12 @@ pub(all) enum DateWeekday {
   Friday
   Saturday
   Sunday
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GDateWeekday` value.
-pub fn DateWeekday::to_raw(self : DateWeekday) -> Int {
+pub fn DateWeekday::to_raw(self : DateWeekday) -> Int32 {
   match self {
     BadWeekday => 0
     Monday => 1
@@ -1222,7 +1222,7 @@ pub fn DateWeekday::to_raw(self : DateWeekday) -> Int {
 
 ///|
 /// Map a C `GDateWeekday` value; unknown values become `Unknown(raw)`.
-pub fn DateWeekday::from_raw(raw : Int) -> DateWeekday {
+pub fn DateWeekday::from_raw(raw : Int32) -> DateWeekday {
   match raw {
     0 => BadWeekday
     1 => Monday
@@ -1237,7 +1237,7 @@ pub fn DateWeekday::from_raw(raw : Int) -> DateWeekday {
 }
 
 ///|
-pub impl Eq for DateWeekday with equal(self, other) {
+pub impl Eq for DateWeekday with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1245,7 +1245,7 @@ pub impl Eq for DateWeekday with equal(self, other) {
 pub extend DateWeekday with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DateWeekday with hash_combine(self, hasher) {
+pub impl Hash for DateWeekday with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1253,7 +1253,7 @@ pub impl Hash for DateWeekday with hash_combine(self, hasher) {
 pub extend DateWeekday with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DateWeekday with output(self, logger) {
+pub impl Show for DateWeekday with fn output(self, logger) {
   let name = match self {
     BadWeekday => "DateWeekday::BadWeekday"
     Monday => "DateWeekday::Monday"
@@ -1272,7 +1272,7 @@ pub impl Show for DateWeekday with output(self, logger) {
 pub extend DateWeekday with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DateWeekday with to_repr(self) {
+pub impl @debug.Debug for DateWeekday with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1293,12 +1293,12 @@ pub(all) enum ErrorType {
   DigitRadix
   FloatRadix
   FloatMalformed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GErrorType` value.
-pub fn ErrorType::to_raw(self : ErrorType) -> Int {
+pub fn ErrorType::to_raw(self : ErrorType) -> Int32 {
   match self {
     UnknownValue => 0
     UnexpEof => 1
@@ -1314,7 +1314,7 @@ pub fn ErrorType::to_raw(self : ErrorType) -> Int {
 
 ///|
 /// Map a C `GErrorType` value; unknown values become `Unknown(raw)`.
-pub fn ErrorType::from_raw(raw : Int) -> ErrorType {
+pub fn ErrorType::from_raw(raw : Int32) -> ErrorType {
   match raw {
     0 => UnknownValue
     1 => UnexpEof
@@ -1329,7 +1329,7 @@ pub fn ErrorType::from_raw(raw : Int) -> ErrorType {
 }
 
 ///|
-pub impl Eq for ErrorType with equal(self, other) {
+pub impl Eq for ErrorType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1337,7 +1337,7 @@ pub impl Eq for ErrorType with equal(self, other) {
 pub extend ErrorType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ErrorType with hash_combine(self, hasher) {
+pub impl Hash for ErrorType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1345,7 +1345,7 @@ pub impl Hash for ErrorType with hash_combine(self, hasher) {
 pub extend ErrorType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ErrorType with output(self, logger) {
+pub impl Show for ErrorType with fn output(self, logger) {
   let name = match self {
     UnknownValue => "ErrorType::UnknownValue"
     UnexpEof => "ErrorType::UnexpEof"
@@ -1364,7 +1364,7 @@ pub impl Show for ErrorType with output(self, logger) {
 pub extend ErrorType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ErrorType with to_repr(self) {
+pub impl @debug.Debug for ErrorType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1403,12 +1403,12 @@ pub(all) enum FileError {
   Perm
   Nosys
   Failed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GFileError` value.
-pub fn FileError::to_raw(self : FileError) -> Int {
+pub fn FileError::to_raw(self : FileError) -> Int32 {
   match self {
     Exist => 0
     Isdir => 1
@@ -1441,7 +1441,7 @@ pub fn FileError::to_raw(self : FileError) -> Int {
 
 ///|
 /// Map a C `GFileError` value; unknown values become `Unknown(raw)`.
-pub fn FileError::from_raw(raw : Int) -> FileError {
+pub fn FileError::from_raw(raw : Int32) -> FileError {
   match raw {
     0 => Exist
     1 => Isdir
@@ -1473,7 +1473,7 @@ pub fn FileError::from_raw(raw : Int) -> FileError {
 }
 
 ///|
-pub impl Eq for FileError with equal(self, other) {
+pub impl Eq for FileError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1481,7 +1481,7 @@ pub impl Eq for FileError with equal(self, other) {
 pub extend FileError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FileError with hash_combine(self, hasher) {
+pub impl Hash for FileError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1489,7 +1489,7 @@ pub impl Hash for FileError with hash_combine(self, hasher) {
 pub extend FileError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FileError with output(self, logger) {
+pub impl Show for FileError with fn output(self, logger) {
   let name = match self {
     Exist => "FileError::Exist"
     Isdir => "FileError::Isdir"
@@ -1525,7 +1525,7 @@ pub impl Show for FileError with output(self, logger) {
 pub extend FileError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FileError with to_repr(self) {
+pub impl @debug.Debug for FileError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1538,30 +1538,36 @@ pub extend FileError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.FileSetContentsFlags.html>
 pub(all) struct FileSetContentsFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GFileSetContentsFlags` bits.
-pub fn FileSetContentsFlags::from_raw(raw : UInt) -> FileSetContentsFlags {
+pub fn FileSetContentsFlags::from_raw(raw : UInt32) -> FileSetContentsFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn FileSetContentsFlags::empty() -> FileSetContentsFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn FileSetContentsFlags::contains(self : FileSetContentsFlags, flag : FileSetContentsFlags) -> Bool {
+pub fn FileSetContentsFlags::contains(
+  self : FileSetContentsFlags,
+  flag : FileSetContentsFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn FileSetContentsFlags::intersects(self : FileSetContentsFlags, flag : FileSetContentsFlags) -> Bool {
+pub fn FileSetContentsFlags::intersects(
+  self : FileSetContentsFlags,
+  flag : FileSetContentsFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1573,29 +1579,32 @@ pub fn FileSetContentsFlags::is_empty(self : FileSetContentsFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn FileSetContentsFlags::without(self : FileSetContentsFlags, flag : FileSetContentsFlags) -> FileSetContentsFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn FileSetContentsFlags::without(
+  self : FileSetContentsFlags,
+  flag : FileSetContentsFlags,
+) -> FileSetContentsFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for FileSetContentsFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for FileSetContentsFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend FileSetContentsFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for FileSetContentsFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for FileSetContentsFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend FileSetContentsFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for FileSetContentsFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for FileSetContentsFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1605,58 +1614,58 @@ pub extend FileSetContentsFlags with BitXOr::{lxor}
 /// No guarantees about file consistency or durability.
 /// The most dangerous setting, which is slightly faster than other settings.
 pub fn FileSetContentsFlags::none() -> FileSetContentsFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No guarantees about file consistency or durability.
 /// The most dangerous setting, which is slightly faster than other settings.
-pub const FILESETCONTENTSFLAGS_NONE : UInt = 0U
+pub const FILESETCONTENTSFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Guarantee file consistency: after a crash,
 /// either the old version of the file or the new version of the file will be
 /// available, but not a mixture. On Unix systems this equates to an `fsync()`
 pub fn FileSetContentsFlags::consistent() -> FileSetContentsFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Guarantee file consistency: after a crash,
 /// either the old version of the file or the new version of the file will be
 /// available, but not a mixture. On Unix systems this equates to an `fsync()`
-pub const FILESETCONTENTSFLAGS_CONSISTENT : UInt = 1U
+pub const FILESETCONTENTSFLAGS_CONSISTENT : UInt32 = 1U
 
 ///|
 /// Guarantee file durability: after a crash, the
 /// new version of the file will be available. On Unix systems this equates to
 /// an `fsync()` on the file (if %G_FILE_SET_CONTENTS_CONSISTENT is unset), or
 pub fn FileSetContentsFlags::durable() -> FileSetContentsFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Guarantee file durability: after a crash, the
 /// new version of the file will be available. On Unix systems this equates to
 /// an `fsync()` on the file (if %G_FILE_SET_CONTENTS_CONSISTENT is unset), or
-pub const FILESETCONTENTSFLAGS_DURABLE : UInt = 2U
+pub const FILESETCONTENTSFLAGS_DURABLE : UInt32 = 2U
 
 ///|
 /// Only apply consistency and durability
 /// guarantees if the file already exists. This may speed up file operations
 /// if the file doesn’t currently exist, but may result in a corrupted version
 pub fn FileSetContentsFlags::only_existing() -> FileSetContentsFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Only apply consistency and durability
 /// guarantees if the file already exists. This may speed up file operations
 /// if the file doesn’t currently exist, but may result in a corrupted version
-pub const FILESETCONTENTSFLAGS_ONLY_EXISTING : UInt = 4U
+pub const FILESETCONTENTSFLAGS_ONLY_EXISTING : UInt32 = 4U
 
 ///|
-pub impl Eq for FileSetContentsFlags with equal(self, other) {
+pub impl Eq for FileSetContentsFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1664,7 +1673,7 @@ pub impl Eq for FileSetContentsFlags with equal(self, other) {
 pub extend FileSetContentsFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FileSetContentsFlags with hash_combine(self, hasher) {
+pub impl Hash for FileSetContentsFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1672,7 +1681,7 @@ pub impl Hash for FileSetContentsFlags with hash_combine(self, hasher) {
 pub extend FileSetContentsFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FileSetContentsFlags with output(self, logger) {
+pub impl Show for FileSetContentsFlags with fn output(self, logger) {
   logger.write_string("FileSetContentsFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1680,7 +1689,7 @@ pub impl Show for FileSetContentsFlags with output(self, logger) {
 pub extend FileSetContentsFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FileSetContentsFlags with to_repr(self) {
+pub impl @debug.Debug for FileSetContentsFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1692,19 +1701,19 @@ pub extend FileSetContentsFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.FileTest.html>
 pub(all) struct FileTest {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GFileTest` bits.
-pub fn FileTest::from_raw(raw : UInt) -> FileTest {
+pub fn FileTest::from_raw(raw : UInt32) -> FileTest {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn FileTest::empty() -> FileTest {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -1728,28 +1737,28 @@ pub fn FileTest::is_empty(self : FileTest) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn FileTest::without(self : FileTest, flag : FileTest) -> FileTest {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for FileTest with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for FileTest with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend FileTest with BitOr::{lor}
 
 ///|
-pub impl BitAnd for FileTest with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for FileTest with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend FileTest with BitAnd::{land}
 
 ///|
-pub impl BitXOr for FileTest with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for FileTest with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1760,59 +1769,59 @@ pub extend FileTest with BitXOr::{lxor}
 /// (not a directory). Note that this test will also return %TRUE
 /// if the tested file is a symlink to a regular file.
 pub fn FileTest::is_regular() -> FileTest {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// %TRUE if the file is a regular file
 /// (not a directory). Note that this test will also return %TRUE
 /// if the tested file is a symlink to a regular file.
-pub const FILETEST_IS_REGULAR : UInt = 1U
+pub const FILETEST_IS_REGULAR : UInt32 = 1U
 
 ///|
 /// %TRUE if the file is a symlink.
 pub fn FileTest::is_symlink() -> FileTest {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// %TRUE if the file is a symlink.
-pub const FILETEST_IS_SYMLINK : UInt = 2U
+pub const FILETEST_IS_SYMLINK : UInt32 = 2U
 
 ///|
 /// %TRUE if the file is a directory.
 pub fn FileTest::is_dir() -> FileTest {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// %TRUE if the file is a directory.
-pub const FILETEST_IS_DIR : UInt = 4U
+pub const FILETEST_IS_DIR : UInt32 = 4U
 
 ///|
 /// %TRUE if the file is executable.
 pub fn FileTest::is_executable() -> FileTest {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// %TRUE if the file is executable.
-pub const FILETEST_IS_EXECUTABLE : UInt = 8U
+pub const FILETEST_IS_EXECUTABLE : UInt32 = 8U
 
 ///|
 /// %TRUE if the file exists. It may or may not
 /// be a regular file.
 pub fn FileTest::exists() -> FileTest {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// %TRUE if the file exists. It may or may not
 /// be a regular file.
-pub const FILETEST_EXISTS : UInt = 16U
+pub const FILETEST_EXISTS : UInt32 = 16U
 
 ///|
-pub impl Eq for FileTest with equal(self, other) {
+pub impl Eq for FileTest with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1820,7 +1829,7 @@ pub impl Eq for FileTest with equal(self, other) {
 pub extend FileTest with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FileTest with hash_combine(self, hasher) {
+pub impl Hash for FileTest with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1828,7 +1837,7 @@ pub impl Hash for FileTest with hash_combine(self, hasher) {
 pub extend FileTest with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FileTest with output(self, logger) {
+pub impl Show for FileTest with fn output(self, logger) {
   logger.write_string("FileTest(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1836,7 +1845,7 @@ pub impl Show for FileTest with output(self, logger) {
 pub extend FileTest with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FileTest with to_repr(self) {
+pub impl @debug.Debug for FileTest with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1848,30 +1857,36 @@ pub extend FileTest with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.FormatSizeFlags.html>
 pub(all) struct FormatSizeFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GFormatSizeFlags` bits.
-pub fn FormatSizeFlags::from_raw(raw : UInt) -> FormatSizeFlags {
+pub fn FormatSizeFlags::from_raw(raw : UInt32) -> FormatSizeFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn FormatSizeFlags::empty() -> FormatSizeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn FormatSizeFlags::contains(self : FormatSizeFlags, flag : FormatSizeFlags) -> Bool {
+pub fn FormatSizeFlags::contains(
+  self : FormatSizeFlags,
+  flag : FormatSizeFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn FormatSizeFlags::intersects(self : FormatSizeFlags, flag : FormatSizeFlags) -> Bool {
+pub fn FormatSizeFlags::intersects(
+  self : FormatSizeFlags,
+  flag : FormatSizeFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1883,29 +1898,32 @@ pub fn FormatSizeFlags::is_empty(self : FormatSizeFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn FormatSizeFlags::without(self : FormatSizeFlags, flag : FormatSizeFlags) -> FormatSizeFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn FormatSizeFlags::without(
+  self : FormatSizeFlags,
+  flag : FormatSizeFlags,
+) -> FormatSizeFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for FormatSizeFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for FormatSizeFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend FormatSizeFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for FormatSizeFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for FormatSizeFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend FormatSizeFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for FormatSizeFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for FormatSizeFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1914,73 +1932,73 @@ pub extend FormatSizeFlags with BitXOr::{lxor}
 ///|
 /// behave the same as g_format_size()
 pub fn FormatSizeFlags::default() -> FormatSizeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// behave the same as g_format_size()
-pub const FORMATSIZEFLAGS_DEFAULT : UInt = 0U
+pub const FORMATSIZEFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// include the exact number of bytes as part
 /// of the returned string.  For example, "45.6 kB (45,612 bytes)".
 pub fn FormatSizeFlags::long_format() -> FormatSizeFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// include the exact number of bytes as part
 /// of the returned string.  For example, "45.6 kB (45,612 bytes)".
-pub const FORMATSIZEFLAGS_LONG_FORMAT : UInt = 1U
+pub const FORMATSIZEFLAGS_LONG_FORMAT : UInt32 = 1U
 
 ///|
 /// use IEC (base 1024) units with "KiB"-style
 /// suffixes. IEC units should only be used for reporting things with
 /// a strong "power of 2" basis, like RAM sizes or RAID stripe sizes.
 pub fn FormatSizeFlags::iec_units() -> FormatSizeFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// use IEC (base 1024) units with "KiB"-style
 /// suffixes. IEC units should only be used for reporting things with
 /// a strong "power of 2" basis, like RAM sizes or RAID stripe sizes.
-pub const FORMATSIZEFLAGS_IEC_UNITS : UInt = 2U
+pub const FORMATSIZEFLAGS_IEC_UNITS : UInt32 = 2U
 
 ///|
 /// set the size as a quantity in bits, rather than
 /// bytes, and return units in bits. For example, ‘Mbit’ rather than ‘MB’.
 pub fn FormatSizeFlags::bits() -> FormatSizeFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// set the size as a quantity in bits, rather than
 /// bytes, and return units in bits. For example, ‘Mbit’ rather than ‘MB’.
-pub const FORMATSIZEFLAGS_BITS : UInt = 4U
+pub const FORMATSIZEFLAGS_BITS : UInt32 = 4U
 
 ///|
 /// Returns only the value, without a unit.
 pub fn FormatSizeFlags::only_value() -> FormatSizeFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Returns only the value, without a unit.
-pub const FORMATSIZEFLAGS_ONLY_VALUE : UInt = 8U
+pub const FORMATSIZEFLAGS_ONLY_VALUE : UInt32 = 8U
 
 ///|
 /// Returns only the unit, without a value.
 pub fn FormatSizeFlags::only_unit() -> FormatSizeFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Returns only the unit, without a value.
-pub const FORMATSIZEFLAGS_ONLY_UNIT : UInt = 16U
+pub const FORMATSIZEFLAGS_ONLY_UNIT : UInt32 = 16U
 
 ///|
-pub impl Eq for FormatSizeFlags with equal(self, other) {
+pub impl Eq for FormatSizeFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1988,7 +2006,7 @@ pub impl Eq for FormatSizeFlags with equal(self, other) {
 pub extend FormatSizeFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FormatSizeFlags with hash_combine(self, hasher) {
+pub impl Hash for FormatSizeFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1996,7 +2014,7 @@ pub impl Hash for FormatSizeFlags with hash_combine(self, hasher) {
 pub extend FormatSizeFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FormatSizeFlags with output(self, logger) {
+pub impl Show for FormatSizeFlags with fn output(self, logger) {
   logger.write_string("FormatSizeFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2004,7 +2022,7 @@ pub impl Show for FormatSizeFlags with output(self, logger) {
 pub extend FormatSizeFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FormatSizeFlags with to_repr(self) {
+pub impl @debug.Debug for FormatSizeFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2016,19 +2034,19 @@ pub extend FormatSizeFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.HookFlagMask.html>
 pub(all) struct HookFlagMask {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GHookFlagMask` bits.
-pub fn HookFlagMask::from_raw(raw : UInt) -> HookFlagMask {
+pub fn HookFlagMask::from_raw(raw : UInt32) -> HookFlagMask {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn HookFlagMask::empty() -> HookFlagMask {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -2039,7 +2057,10 @@ pub fn HookFlagMask::contains(self : HookFlagMask, flag : HookFlagMask) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn HookFlagMask::intersects(self : HookFlagMask, flag : HookFlagMask) -> Bool {
+pub fn HookFlagMask::intersects(
+  self : HookFlagMask,
+  flag : HookFlagMask,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -2051,29 +2072,32 @@ pub fn HookFlagMask::is_empty(self : HookFlagMask) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn HookFlagMask::without(self : HookFlagMask, flag : HookFlagMask) -> HookFlagMask {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn HookFlagMask::without(
+  self : HookFlagMask,
+  flag : HookFlagMask,
+) -> HookFlagMask {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for HookFlagMask with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for HookFlagMask with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend HookFlagMask with BitOr::{lor}
 
 ///|
-pub impl BitAnd for HookFlagMask with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for HookFlagMask with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend HookFlagMask with BitAnd::{land}
 
 ///|
-pub impl BitXOr for HookFlagMask with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for HookFlagMask with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2082,35 +2106,35 @@ pub extend HookFlagMask with BitXOr::{lxor}
 ///|
 /// set if the hook has not been destroyed
 pub fn HookFlagMask::active() -> HookFlagMask {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// set if the hook has not been destroyed
-pub const HOOKFLAGMASK_ACTIVE : UInt = 1U
+pub const HOOKFLAGMASK_ACTIVE : UInt32 = 1U
 
 ///|
 /// set if the hook is currently being run
 pub fn HookFlagMask::in_call() -> HookFlagMask {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// set if the hook is currently being run
-pub const HOOKFLAGMASK_IN_CALL : UInt = 2U
+pub const HOOKFLAGMASK_IN_CALL : UInt32 = 2U
 
 ///|
 /// The `Reserved1` flag of `HookFlagMask`.
 pub fn HookFlagMask::reserved1() -> HookFlagMask {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Raw bits of `HookFlagMask` member `Reserved1`.
-pub const HOOKFLAGMASK_RESERVED1 : UInt = 4U
+pub const HOOKFLAGMASK_RESERVED1 : UInt32 = 4U
 
 ///|
-pub impl Eq for HookFlagMask with equal(self, other) {
+pub impl Eq for HookFlagMask with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2118,7 +2142,7 @@ pub impl Eq for HookFlagMask with equal(self, other) {
 pub extend HookFlagMask with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HookFlagMask with hash_combine(self, hasher) {
+pub impl Hash for HookFlagMask with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2126,7 +2150,7 @@ pub impl Hash for HookFlagMask with hash_combine(self, hasher) {
 pub extend HookFlagMask with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HookFlagMask with output(self, logger) {
+pub impl Show for HookFlagMask with fn output(self, logger) {
   logger.write_string("HookFlagMask(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2134,7 +2158,7 @@ pub impl Show for HookFlagMask with output(self, logger) {
 pub extend HookFlagMask with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HookFlagMask with to_repr(self) {
+pub impl @debug.Debug for HookFlagMask with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2155,12 +2179,12 @@ pub(all) enum IOChannelError {
   Overflow
   Pipe
   Failed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GIOChannelError` value.
-pub fn IOChannelError::to_raw(self : IOChannelError) -> Int {
+pub fn IOChannelError::to_raw(self : IOChannelError) -> Int32 {
   match self {
     Fbig => 0
     Inval => 1
@@ -2177,7 +2201,7 @@ pub fn IOChannelError::to_raw(self : IOChannelError) -> Int {
 
 ///|
 /// Map a C `GIOChannelError` value; unknown values become `Unknown(raw)`.
-pub fn IOChannelError::from_raw(raw : Int) -> IOChannelError {
+pub fn IOChannelError::from_raw(raw : Int32) -> IOChannelError {
   match raw {
     0 => Fbig
     1 => Inval
@@ -2193,7 +2217,7 @@ pub fn IOChannelError::from_raw(raw : Int) -> IOChannelError {
 }
 
 ///|
-pub impl Eq for IOChannelError with equal(self, other) {
+pub impl Eq for IOChannelError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2201,7 +2225,7 @@ pub impl Eq for IOChannelError with equal(self, other) {
 pub extend IOChannelError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for IOChannelError with hash_combine(self, hasher) {
+pub impl Hash for IOChannelError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2209,7 +2233,7 @@ pub impl Hash for IOChannelError with hash_combine(self, hasher) {
 pub extend IOChannelError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for IOChannelError with output(self, logger) {
+pub impl Show for IOChannelError with fn output(self, logger) {
   let name = match self {
     Fbig => "IOChannelError::Fbig"
     Inval => "IOChannelError::Inval"
@@ -2229,7 +2253,7 @@ pub impl Show for IOChannelError with output(self, logger) {
 pub extend IOChannelError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for IOChannelError with to_repr(self) {
+pub impl @debug.Debug for IOChannelError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2242,19 +2266,19 @@ pub extend IOChannelError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.IOCondition.html>
 pub(all) struct IOCondition {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GIOCondition` bits.
-pub fn IOCondition::from_raw(raw : UInt) -> IOCondition {
+pub fn IOCondition::from_raw(raw : UInt32) -> IOCondition {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn IOCondition::empty() -> IOCondition {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -2277,29 +2301,32 @@ pub fn IOCondition::is_empty(self : IOCondition) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn IOCondition::without(self : IOCondition, flag : IOCondition) -> IOCondition {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn IOCondition::without(
+  self : IOCondition,
+  flag : IOCondition,
+) -> IOCondition {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for IOCondition with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for IOCondition with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend IOCondition with BitOr::{lor}
 
 ///|
-pub impl BitAnd for IOCondition with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for IOCondition with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend IOCondition with BitAnd::{land}
 
 ///|
-pub impl BitXOr for IOCondition with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for IOCondition with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2308,67 +2335,67 @@ pub extend IOCondition with BitXOr::{lxor}
 ///|
 /// There is data to read.
 pub fn IOCondition::in_() -> IOCondition {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// There is data to read.
-pub const IOCONDITION_IN : UInt = 1U
+pub const IOCONDITION_IN : UInt32 = 1U
 
 ///|
 /// Data can be written (without blocking).
 pub fn IOCondition::out() -> IOCondition {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Data can be written (without blocking).
-pub const IOCONDITION_OUT : UInt = 4U
+pub const IOCONDITION_OUT : UInt32 = 4U
 
 ///|
 /// There is urgent data to read.
 pub fn IOCondition::pri() -> IOCondition {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// There is urgent data to read.
-pub const IOCONDITION_PRI : UInt = 2U
+pub const IOCONDITION_PRI : UInt32 = 2U
 
 ///|
 /// Error condition.
 pub fn IOCondition::err() -> IOCondition {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Error condition.
-pub const IOCONDITION_ERR : UInt = 8U
+pub const IOCONDITION_ERR : UInt32 = 8U
 
 ///|
 /// Hung up (the connection has been broken, usually for
 /// pipes and sockets).
 pub fn IOCondition::hup() -> IOCondition {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Hung up (the connection has been broken, usually for
 /// pipes and sockets).
-pub const IOCONDITION_HUP : UInt = 16U
+pub const IOCONDITION_HUP : UInt32 = 16U
 
 ///|
 /// Invalid request. The file descriptor is not open.
 pub fn IOCondition::nval() -> IOCondition {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// Invalid request. The file descriptor is not open.
-pub const IOCONDITION_NVAL : UInt = 32U
+pub const IOCONDITION_NVAL : UInt32 = 32U
 
 ///|
-pub impl Eq for IOCondition with equal(self, other) {
+pub impl Eq for IOCondition with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2376,7 +2403,7 @@ pub impl Eq for IOCondition with equal(self, other) {
 pub extend IOCondition with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for IOCondition with hash_combine(self, hasher) {
+pub impl Hash for IOCondition with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2384,7 +2411,7 @@ pub impl Hash for IOCondition with hash_combine(self, hasher) {
 pub extend IOCondition with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for IOCondition with output(self, logger) {
+pub impl Show for IOCondition with fn output(self, logger) {
   logger.write_string("IOCondition(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2392,7 +2419,7 @@ pub impl Show for IOCondition with output(self, logger) {
 pub extend IOCondition with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for IOCondition with to_repr(self) {
+pub impl @debug.Debug for IOCondition with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2408,12 +2435,12 @@ pub(all) enum IOError {
   Again
   Inval
   UnknownValue
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GIOError` value.
-pub fn IOError::to_raw(self : IOError) -> Int {
+pub fn IOError::to_raw(self : IOError) -> Int32 {
   match self {
     None => 0
     Again => 1
@@ -2425,7 +2452,7 @@ pub fn IOError::to_raw(self : IOError) -> Int {
 
 ///|
 /// Map a C `GIOError` value; unknown values become `Unknown(raw)`.
-pub fn IOError::from_raw(raw : Int) -> IOError {
+pub fn IOError::from_raw(raw : Int32) -> IOError {
   match raw {
     0 => None
     1 => Again
@@ -2436,7 +2463,7 @@ pub fn IOError::from_raw(raw : Int) -> IOError {
 }
 
 ///|
-pub impl Eq for IOError with equal(self, other) {
+pub impl Eq for IOError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2444,7 +2471,7 @@ pub impl Eq for IOError with equal(self, other) {
 pub extend IOError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for IOError with hash_combine(self, hasher) {
+pub impl Hash for IOError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2452,7 +2479,7 @@ pub impl Hash for IOError with hash_combine(self, hasher) {
 pub extend IOError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for IOError with output(self, logger) {
+pub impl Show for IOError with fn output(self, logger) {
   let name = match self {
     None => "IOError::None"
     Again => "IOError::Again"
@@ -2467,7 +2494,7 @@ pub impl Show for IOError with output(self, logger) {
 pub extend IOError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for IOError with to_repr(self) {
+pub impl @debug.Debug for IOError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2481,19 +2508,19 @@ pub extend IOError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.IOFlags.html>
 pub(all) struct IOFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GIOFlags` bits.
-pub fn IOFlags::from_raw(raw : UInt) -> IOFlags {
+pub fn IOFlags::from_raw(raw : UInt32) -> IOFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn IOFlags::empty() -> IOFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -2517,28 +2544,28 @@ pub fn IOFlags::is_empty(self : IOFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn IOFlags::without(self : IOFlags, flag : IOFlags) -> IOFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for IOFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for IOFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend IOFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for IOFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for IOFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend IOFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for IOFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for IOFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2547,127 +2574,127 @@ pub extend IOFlags with BitXOr::{lxor}
 ///|
 /// No special flags set.
 pub fn IOFlags::none() -> IOFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No special flags set.
-pub const IOFLAGS_NONE : UInt = 0U
+pub const IOFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Turns on append mode, corresponds to %O_APPEND
 /// (see the documentation of the UNIX open() syscall)
 pub fn IOFlags::append() -> IOFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Turns on append mode, corresponds to %O_APPEND
 /// (see the documentation of the UNIX open() syscall)
-pub const IOFLAGS_APPEND : UInt = 1U
+pub const IOFLAGS_APPEND : UInt32 = 1U
 
 ///|
 /// Turns on nonblocking mode, corresponds to
 /// %O_NONBLOCK/%O_NDELAY (see the documentation of the UNIX open()
 /// syscall)
 pub fn IOFlags::nonblock() -> IOFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Turns on nonblocking mode, corresponds to
 /// %O_NONBLOCK/%O_NDELAY (see the documentation of the UNIX open()
 /// syscall)
-pub const IOFLAGS_NONBLOCK : UInt = 2U
+pub const IOFLAGS_NONBLOCK : UInt32 = 2U
 
 ///|
 /// Indicates that the io channel is readable.
 /// This flag cannot be changed.
 pub fn IOFlags::is_readable() -> IOFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Indicates that the io channel is readable.
 /// This flag cannot be changed.
-pub const IOFLAGS_IS_READABLE : UInt = 4U
+pub const IOFLAGS_IS_READABLE : UInt32 = 4U
 
 ///|
 /// Indicates that the io channel is writable.
 /// This flag cannot be changed.
 pub fn IOFlags::is_writable() -> IOFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Indicates that the io channel is writable.
 /// This flag cannot be changed.
-pub const IOFLAGS_IS_WRITABLE : UInt = 8U
+pub const IOFLAGS_IS_WRITABLE : UInt32 = 8U
 
 ///|
 /// A misspelled version of @G_IO_FLAG_IS_WRITABLE
 /// that existed before the spelling was fixed in GLib 2.30. It is kept
 /// here for compatibility reasons. Deprecated since 2.30
 pub fn IOFlags::is_writeable() -> IOFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// A misspelled version of @G_IO_FLAG_IS_WRITABLE
 /// that existed before the spelling was fixed in GLib 2.30. It is kept
 /// here for compatibility reasons. Deprecated since 2.30
-pub const IOFLAGS_IS_WRITEABLE : UInt = 8U
+pub const IOFLAGS_IS_WRITEABLE : UInt32 = 8U
 
 ///|
 /// Indicates that the io channel is seekable,
 /// i.e. that g_io_channel_seek_position() can be used on it.
 /// This flag cannot be changed.
 pub fn IOFlags::is_seekable() -> IOFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Indicates that the io channel is seekable,
 /// i.e. that g_io_channel_seek_position() can be used on it.
 /// This flag cannot be changed.
-pub const IOFLAGS_IS_SEEKABLE : UInt = 16U
+pub const IOFLAGS_IS_SEEKABLE : UInt32 = 16U
 
 ///|
 /// The mask that specifies all the valid flags.
 pub fn IOFlags::mask() -> IOFlags {
-  { raw: 31U }
+  { raw: 31U, }
 }
 
 ///|
 /// The mask that specifies all the valid flags.
-pub const IOFLAGS_MASK : UInt = 31U
+pub const IOFLAGS_MASK : UInt32 = 31U
 
 ///|
 /// The mask of the flags that are returned from
 /// g_io_channel_get_flags()
 pub fn IOFlags::get_mask() -> IOFlags {
-  { raw: 31U }
+  { raw: 31U, }
 }
 
 ///|
 /// The mask of the flags that are returned from
 /// g_io_channel_get_flags()
-pub const IOFLAGS_GET_MASK : UInt = 31U
+pub const IOFLAGS_GET_MASK : UInt32 = 31U
 
 ///|
 /// The mask of the flags that the user can modify
 /// with g_io_channel_set_flags()
 pub fn IOFlags::set_mask() -> IOFlags {
-  { raw: 3U }
+  { raw: 3U, }
 }
 
 ///|
 /// The mask of the flags that the user can modify
 /// with g_io_channel_set_flags()
-pub const IOFLAGS_SET_MASK : UInt = 3U
+pub const IOFLAGS_SET_MASK : UInt32 = 3U
 
 ///|
-pub impl Eq for IOFlags with equal(self, other) {
+pub impl Eq for IOFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2675,7 +2702,7 @@ pub impl Eq for IOFlags with equal(self, other) {
 pub extend IOFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for IOFlags with hash_combine(self, hasher) {
+pub impl Hash for IOFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2683,7 +2710,7 @@ pub impl Hash for IOFlags with hash_combine(self, hasher) {
 pub extend IOFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for IOFlags with output(self, logger) {
+pub impl Show for IOFlags with fn output(self, logger) {
   logger.write_string("IOFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2691,7 +2718,7 @@ pub impl Show for IOFlags with output(self, logger) {
 pub extend IOFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for IOFlags with to_repr(self) {
+pub impl @debug.Debug for IOFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2707,12 +2734,12 @@ pub(all) enum IOStatus {
   Normal
   Eof
   Again
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GIOStatus` value.
-pub fn IOStatus::to_raw(self : IOStatus) -> Int {
+pub fn IOStatus::to_raw(self : IOStatus) -> Int32 {
   match self {
     GError => 0
     Normal => 1
@@ -2724,7 +2751,7 @@ pub fn IOStatus::to_raw(self : IOStatus) -> Int {
 
 ///|
 /// Map a C `GIOStatus` value; unknown values become `Unknown(raw)`.
-pub fn IOStatus::from_raw(raw : Int) -> IOStatus {
+pub fn IOStatus::from_raw(raw : Int32) -> IOStatus {
   match raw {
     0 => GError
     1 => Normal
@@ -2735,7 +2762,7 @@ pub fn IOStatus::from_raw(raw : Int) -> IOStatus {
 }
 
 ///|
-pub impl Eq for IOStatus with equal(self, other) {
+pub impl Eq for IOStatus with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2743,7 +2770,7 @@ pub impl Eq for IOStatus with equal(self, other) {
 pub extend IOStatus with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for IOStatus with hash_combine(self, hasher) {
+pub impl Hash for IOStatus with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2751,7 +2778,7 @@ pub impl Hash for IOStatus with hash_combine(self, hasher) {
 pub extend IOStatus with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for IOStatus with output(self, logger) {
+pub impl Show for IOStatus with fn output(self, logger) {
   let name = match self {
     GError => "IOStatus::GError"
     Normal => "IOStatus::Normal"
@@ -2766,7 +2793,7 @@ pub impl Show for IOStatus with output(self, logger) {
 pub extend IOStatus with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for IOStatus with to_repr(self) {
+pub impl @debug.Debug for IOStatus with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2784,12 +2811,12 @@ pub(all) enum KeyFileError {
   KeyNotFound
   GroupNotFound
   InvalidValue
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GKeyFileError` value.
-pub fn KeyFileError::to_raw(self : KeyFileError) -> Int {
+pub fn KeyFileError::to_raw(self : KeyFileError) -> Int32 {
   match self {
     UnknownEncoding => 0
     Parse => 1
@@ -2803,7 +2830,7 @@ pub fn KeyFileError::to_raw(self : KeyFileError) -> Int {
 
 ///|
 /// Map a C `GKeyFileError` value; unknown values become `Unknown(raw)`.
-pub fn KeyFileError::from_raw(raw : Int) -> KeyFileError {
+pub fn KeyFileError::from_raw(raw : Int32) -> KeyFileError {
   match raw {
     0 => UnknownEncoding
     1 => Parse
@@ -2816,7 +2843,7 @@ pub fn KeyFileError::from_raw(raw : Int) -> KeyFileError {
 }
 
 ///|
-pub impl Eq for KeyFileError with equal(self, other) {
+pub impl Eq for KeyFileError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2824,7 +2851,7 @@ pub impl Eq for KeyFileError with equal(self, other) {
 pub extend KeyFileError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for KeyFileError with hash_combine(self, hasher) {
+pub impl Hash for KeyFileError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2832,7 +2859,7 @@ pub impl Hash for KeyFileError with hash_combine(self, hasher) {
 pub extend KeyFileError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for KeyFileError with output(self, logger) {
+pub impl Show for KeyFileError with fn output(self, logger) {
   let name = match self {
     UnknownEncoding => "KeyFileError::UnknownEncoding"
     Parse => "KeyFileError::Parse"
@@ -2849,7 +2876,7 @@ pub impl Show for KeyFileError with output(self, logger) {
 pub extend KeyFileError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for KeyFileError with to_repr(self) {
+pub impl @debug.Debug for KeyFileError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2861,19 +2888,19 @@ pub extend KeyFileError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.KeyFileFlags.html>
 pub(all) struct KeyFileFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GKeyFileFlags` bits.
-pub fn KeyFileFlags::from_raw(raw : UInt) -> KeyFileFlags {
+pub fn KeyFileFlags::from_raw(raw : UInt32) -> KeyFileFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn KeyFileFlags::empty() -> KeyFileFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -2884,7 +2911,10 @@ pub fn KeyFileFlags::contains(self : KeyFileFlags, flag : KeyFileFlags) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn KeyFileFlags::intersects(self : KeyFileFlags, flag : KeyFileFlags) -> Bool {
+pub fn KeyFileFlags::intersects(
+  self : KeyFileFlags,
+  flag : KeyFileFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -2896,29 +2926,32 @@ pub fn KeyFileFlags::is_empty(self : KeyFileFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn KeyFileFlags::without(self : KeyFileFlags, flag : KeyFileFlags) -> KeyFileFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn KeyFileFlags::without(
+  self : KeyFileFlags,
+  flag : KeyFileFlags,
+) -> KeyFileFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for KeyFileFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for KeyFileFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend KeyFileFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for KeyFileFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for KeyFileFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend KeyFileFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for KeyFileFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for KeyFileFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2927,43 +2960,43 @@ pub extend KeyFileFlags with BitXOr::{lxor}
 ///|
 /// No flags, default behaviour
 pub fn KeyFileFlags::none() -> KeyFileFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flags, default behaviour
-pub const KEYFILEFLAGS_NONE : UInt = 0U
+pub const KEYFILEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Use this flag if you plan to write the
 /// (possibly modified) contents of the key file back to a file;
 /// otherwise all comments will be lost when the key file is
 pub fn KeyFileFlags::keep_comments() -> KeyFileFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Use this flag if you plan to write the
 /// (possibly modified) contents of the key file back to a file;
 /// otherwise all comments will be lost when the key file is
-pub const KEYFILEFLAGS_KEEP_COMMENTS : UInt = 1U
+pub const KEYFILEFLAGS_KEEP_COMMENTS : UInt32 = 1U
 
 ///|
 /// Use this flag if you plan to write the
 /// (possibly modified) contents of the key file back to a file;
 /// otherwise only the translations for the current language will be
 pub fn KeyFileFlags::keep_translations() -> KeyFileFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Use this flag if you plan to write the
 /// (possibly modified) contents of the key file back to a file;
 /// otherwise only the translations for the current language will be
-pub const KEYFILEFLAGS_KEEP_TRANSLATIONS : UInt = 2U
+pub const KEYFILEFLAGS_KEEP_TRANSLATIONS : UInt32 = 2U
 
 ///|
-pub impl Eq for KeyFileFlags with equal(self, other) {
+pub impl Eq for KeyFileFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2971,7 +3004,7 @@ pub impl Eq for KeyFileFlags with equal(self, other) {
 pub extend KeyFileFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for KeyFileFlags with hash_combine(self, hasher) {
+pub impl Hash for KeyFileFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2979,7 +3012,7 @@ pub impl Hash for KeyFileFlags with hash_combine(self, hasher) {
 pub extend KeyFileFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for KeyFileFlags with output(self, logger) {
+pub impl Show for KeyFileFlags with fn output(self, logger) {
   logger.write_string("KeyFileFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2987,7 +3020,7 @@ pub impl Show for KeyFileFlags with output(self, logger) {
 pub extend KeyFileFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for KeyFileFlags with to_repr(self) {
+pub impl @debug.Debug for KeyFileFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2999,30 +3032,36 @@ pub extend KeyFileFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.LogLevelFlags.html>
 pub(all) struct LogLevelFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GLogLevelFlags` bits.
-pub fn LogLevelFlags::from_raw(raw : UInt) -> LogLevelFlags {
+pub fn LogLevelFlags::from_raw(raw : UInt32) -> LogLevelFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn LogLevelFlags::empty() -> LogLevelFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn LogLevelFlags::contains(self : LogLevelFlags, flag : LogLevelFlags) -> Bool {
+pub fn LogLevelFlags::contains(
+  self : LogLevelFlags,
+  flag : LogLevelFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn LogLevelFlags::intersects(self : LogLevelFlags, flag : LogLevelFlags) -> Bool {
+pub fn LogLevelFlags::intersects(
+  self : LogLevelFlags,
+  flag : LogLevelFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -3034,29 +3073,32 @@ pub fn LogLevelFlags::is_empty(self : LogLevelFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn LogLevelFlags::without(self : LogLevelFlags, flag : LogLevelFlags) -> LogLevelFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn LogLevelFlags::without(
+  self : LogLevelFlags,
+  flag : LogLevelFlags,
+) -> LogLevelFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for LogLevelFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for LogLevelFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend LogLevelFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for LogLevelFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for LogLevelFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend LogLevelFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for LogLevelFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for LogLevelFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -3065,91 +3107,91 @@ pub extend LogLevelFlags with BitXOr::{lxor}
 ///|
 /// internal flag
 pub fn LogLevelFlags::flag_recursion() -> LogLevelFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// internal flag
-pub const LOGLEVELFLAGS_FLAG_RECURSION : UInt = 1U
+pub const LOGLEVELFLAGS_FLAG_RECURSION : UInt32 = 1U
 
 ///|
 /// internal flag
 pub fn LogLevelFlags::flag_fatal() -> LogLevelFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// internal flag
-pub const LOGLEVELFLAGS_FLAG_FATAL : UInt = 2U
+pub const LOGLEVELFLAGS_FLAG_FATAL : UInt32 = 2U
 
 ///|
 /// log level for errors, see [func@GLib.error].
 /// This level is also used for messages produced by [func@GLib.assert].
 pub fn LogLevelFlags::level_error() -> LogLevelFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// log level for errors, see [func@GLib.error].
 /// This level is also used for messages produced by [func@GLib.assert].
-pub const LOGLEVELFLAGS_LEVEL_ERROR : UInt = 4U
+pub const LOGLEVELFLAGS_LEVEL_ERROR : UInt32 = 4U
 
 ///|
 /// log level for critical warning messages, see
 /// [func@GLib.critical]. This level is also used for messages produced by
 /// [func@GLib.return_if_fail] and [func@GLib.return_val_if_fail].
 pub fn LogLevelFlags::level_critical() -> LogLevelFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// log level for critical warning messages, see
 /// [func@GLib.critical]. This level is also used for messages produced by
 /// [func@GLib.return_if_fail] and [func@GLib.return_val_if_fail].
-pub const LOGLEVELFLAGS_LEVEL_CRITICAL : UInt = 8U
+pub const LOGLEVELFLAGS_LEVEL_CRITICAL : UInt32 = 8U
 
 ///|
 /// log level for warnings, see [func@GLib.warning]
 pub fn LogLevelFlags::level_warning() -> LogLevelFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// log level for warnings, see [func@GLib.warning]
-pub const LOGLEVELFLAGS_LEVEL_WARNING : UInt = 16U
+pub const LOGLEVELFLAGS_LEVEL_WARNING : UInt32 = 16U
 
 ///|
 /// log level for messages, see [func@GLib.message]
 pub fn LogLevelFlags::level_message() -> LogLevelFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// log level for messages, see [func@GLib.message]
-pub const LOGLEVELFLAGS_LEVEL_MESSAGE : UInt = 32U
+pub const LOGLEVELFLAGS_LEVEL_MESSAGE : UInt32 = 32U
 
 ///|
 /// log level for informational messages, see [func@GLib.info]
 pub fn LogLevelFlags::level_info() -> LogLevelFlags {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// log level for informational messages, see [func@GLib.info]
-pub const LOGLEVELFLAGS_LEVEL_INFO : UInt = 64U
+pub const LOGLEVELFLAGS_LEVEL_INFO : UInt32 = 64U
 
 ///|
 /// log level for debug messages, see [func@GLib.debug]
 pub fn LogLevelFlags::level_debug() -> LogLevelFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// log level for debug messages, see [func@GLib.debug]
-pub const LOGLEVELFLAGS_LEVEL_DEBUG : UInt = 128U
+pub const LOGLEVELFLAGS_LEVEL_DEBUG : UInt32 = 128U
 
 ///|
-pub impl Eq for LogLevelFlags with equal(self, other) {
+pub impl Eq for LogLevelFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -3157,7 +3199,7 @@ pub impl Eq for LogLevelFlags with equal(self, other) {
 pub extend LogLevelFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LogLevelFlags with hash_combine(self, hasher) {
+pub impl Hash for LogLevelFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -3165,7 +3207,7 @@ pub impl Hash for LogLevelFlags with hash_combine(self, hasher) {
 pub extend LogLevelFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LogLevelFlags with output(self, logger) {
+pub impl Show for LogLevelFlags with fn output(self, logger) {
   logger.write_string("LogLevelFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -3173,7 +3215,7 @@ pub impl Show for LogLevelFlags with output(self, logger) {
 pub extend LogLevelFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LogLevelFlags with to_repr(self) {
+pub impl @debug.Debug for LogLevelFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3189,12 +3231,12 @@ pub extend LogLevelFlags with @debug.Debug::{to_repr}
 pub(all) enum LogWriterOutput {
   Handled
   Unhandled
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GLogWriterOutput` value.
-pub fn LogWriterOutput::to_raw(self : LogWriterOutput) -> Int {
+pub fn LogWriterOutput::to_raw(self : LogWriterOutput) -> Int32 {
   match self {
     Handled => 1
     Unhandled => 0
@@ -3204,7 +3246,7 @@ pub fn LogWriterOutput::to_raw(self : LogWriterOutput) -> Int {
 
 ///|
 /// Map a C `GLogWriterOutput` value; unknown values become `Unknown(raw)`.
-pub fn LogWriterOutput::from_raw(raw : Int) -> LogWriterOutput {
+pub fn LogWriterOutput::from_raw(raw : Int32) -> LogWriterOutput {
   match raw {
     1 => Handled
     0 => Unhandled
@@ -3213,7 +3255,7 @@ pub fn LogWriterOutput::from_raw(raw : Int) -> LogWriterOutput {
 }
 
 ///|
-pub impl Eq for LogWriterOutput with equal(self, other) {
+pub impl Eq for LogWriterOutput with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3221,7 +3263,7 @@ pub impl Eq for LogWriterOutput with equal(self, other) {
 pub extend LogWriterOutput with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LogWriterOutput with hash_combine(self, hasher) {
+pub impl Hash for LogWriterOutput with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3229,7 +3271,7 @@ pub impl Hash for LogWriterOutput with hash_combine(self, hasher) {
 pub extend LogWriterOutput with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LogWriterOutput with output(self, logger) {
+pub impl Show for LogWriterOutput with fn output(self, logger) {
   let name = match self {
     Handled => "LogWriterOutput::Handled"
     Unhandled => "LogWriterOutput::Unhandled"
@@ -3242,7 +3284,7 @@ pub impl Show for LogWriterOutput with output(self, logger) {
 pub extend LogWriterOutput with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LogWriterOutput with to_repr(self) {
+pub impl @debug.Debug for LogWriterOutput with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3255,30 +3297,36 @@ pub extend LogWriterOutput with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.MainContextFlags.html>
 pub(all) struct MainContextFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GMainContextFlags` bits.
-pub fn MainContextFlags::from_raw(raw : UInt) -> MainContextFlags {
+pub fn MainContextFlags::from_raw(raw : UInt32) -> MainContextFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn MainContextFlags::empty() -> MainContextFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn MainContextFlags::contains(self : MainContextFlags, flag : MainContextFlags) -> Bool {
+pub fn MainContextFlags::contains(
+  self : MainContextFlags,
+  flag : MainContextFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn MainContextFlags::intersects(self : MainContextFlags, flag : MainContextFlags) -> Bool {
+pub fn MainContextFlags::intersects(
+  self : MainContextFlags,
+  flag : MainContextFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -3290,29 +3338,32 @@ pub fn MainContextFlags::is_empty(self : MainContextFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn MainContextFlags::without(self : MainContextFlags, flag : MainContextFlags) -> MainContextFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn MainContextFlags::without(
+  self : MainContextFlags,
+  flag : MainContextFlags,
+) -> MainContextFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for MainContextFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for MainContextFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend MainContextFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for MainContextFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for MainContextFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend MainContextFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for MainContextFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for MainContextFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -3321,29 +3372,29 @@ pub extend MainContextFlags with BitXOr::{lxor}
 ///|
 /// Default behaviour.
 pub fn MainContextFlags::none() -> MainContextFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Default behaviour.
-pub const MAINCONTEXTFLAGS_NONE : UInt = 0U
+pub const MAINCONTEXTFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Assume that polling for events will
 /// free the thread to process other jobs. That's useful if you're using
 /// `g_main_context_{prepare,query,check,dispatch}` to integrate GMainContext in
 pub fn MainContextFlags::ownerless_polling() -> MainContextFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Assume that polling for events will
 /// free the thread to process other jobs. That's useful if you're using
 /// `g_main_context_{prepare,query,check,dispatch}` to integrate GMainContext in
-pub const MAINCONTEXTFLAGS_OWNERLESS_POLLING : UInt = 1U
+pub const MAINCONTEXTFLAGS_OWNERLESS_POLLING : UInt32 = 1U
 
 ///|
-pub impl Eq for MainContextFlags with equal(self, other) {
+pub impl Eq for MainContextFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -3351,7 +3402,7 @@ pub impl Eq for MainContextFlags with equal(self, other) {
 pub extend MainContextFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MainContextFlags with hash_combine(self, hasher) {
+pub impl Hash for MainContextFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -3359,7 +3410,7 @@ pub impl Hash for MainContextFlags with hash_combine(self, hasher) {
 pub extend MainContextFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MainContextFlags with output(self, logger) {
+pub impl Show for MainContextFlags with fn output(self, logger) {
   logger.write_string("MainContextFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -3367,7 +3418,7 @@ pub impl Show for MainContextFlags with output(self, logger) {
 pub extend MainContextFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MainContextFlags with to_repr(self) {
+pub impl @debug.Debug for MainContextFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3381,30 +3432,36 @@ pub extend MainContextFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.MarkupCollectType.html>
 pub(all) struct MarkupCollectType {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GMarkupCollectType` bits.
-pub fn MarkupCollectType::from_raw(raw : UInt) -> MarkupCollectType {
+pub fn MarkupCollectType::from_raw(raw : UInt32) -> MarkupCollectType {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn MarkupCollectType::empty() -> MarkupCollectType {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn MarkupCollectType::contains(self : MarkupCollectType, flag : MarkupCollectType) -> Bool {
+pub fn MarkupCollectType::contains(
+  self : MarkupCollectType,
+  flag : MarkupCollectType,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn MarkupCollectType::intersects(self : MarkupCollectType, flag : MarkupCollectType) -> Bool {
+pub fn MarkupCollectType::intersects(
+  self : MarkupCollectType,
+  flag : MarkupCollectType,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -3416,29 +3473,32 @@ pub fn MarkupCollectType::is_empty(self : MarkupCollectType) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn MarkupCollectType::without(self : MarkupCollectType, flag : MarkupCollectType) -> MarkupCollectType {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn MarkupCollectType::without(
+  self : MarkupCollectType,
+  flag : MarkupCollectType,
+) -> MarkupCollectType {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for MarkupCollectType with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for MarkupCollectType with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend MarkupCollectType with BitOr::{lor}
 
 ///|
-pub impl BitAnd for MarkupCollectType with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for MarkupCollectType with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend MarkupCollectType with BitAnd::{land}
 
 ///|
-pub impl BitXOr for MarkupCollectType with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for MarkupCollectType with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -3448,86 +3508,86 @@ pub extend MarkupCollectType with BitXOr::{lxor}
 /// used to terminate the list of attributes
 /// to collect
 pub fn MarkupCollectType::invalid() -> MarkupCollectType {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// used to terminate the list of attributes
 /// to collect
-pub const MARKUPCOLLECTTYPE_INVALID : UInt = 0U
+pub const MARKUPCOLLECTTYPE_INVALID : UInt32 = 0U
 
 ///|
 /// collect the string pointer directly from
 /// the attribute_values[] array. Expects a parameter of type (const
 /// char **). If %G_MARKUP_COLLECT_OPTIONAL is specified and the
 pub fn MarkupCollectType::g_string() -> MarkupCollectType {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// collect the string pointer directly from
 /// the attribute_values[] array. Expects a parameter of type (const
 /// char **). If %G_MARKUP_COLLECT_OPTIONAL is specified and the
-pub const MARKUPCOLLECTTYPE_STRING : UInt = 1U
+pub const MARKUPCOLLECTTYPE_STRING : UInt32 = 1U
 
 ///|
 /// as with %G_MARKUP_COLLECT_STRING, but
 /// expects a parameter of type (char **) and g_strdup()s the
 /// returned pointer. The pointer must be freed with g_free()
 pub fn MarkupCollectType::strdup() -> MarkupCollectType {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// as with %G_MARKUP_COLLECT_STRING, but
 /// expects a parameter of type (char **) and g_strdup()s the
 /// returned pointer. The pointer must be freed with g_free()
-pub const MARKUPCOLLECTTYPE_STRDUP : UInt = 2U
+pub const MARKUPCOLLECTTYPE_STRDUP : UInt32 = 2U
 
 ///|
 /// expects a parameter of type (`gboolean *`)
 /// and parses the attribute value as a boolean. Sets %FALSE if the
 /// attribute isn't present. Valid boolean values consist of
 pub fn MarkupCollectType::boolean() -> MarkupCollectType {
-  { raw: 3U }
+  { raw: 3U, }
 }
 
 ///|
 /// expects a parameter of type (`gboolean *`)
 /// and parses the attribute value as a boolean. Sets %FALSE if the
 /// attribute isn't present. Valid boolean values consist of
-pub const MARKUPCOLLECTTYPE_BOOLEAN : UInt = 3U
+pub const MARKUPCOLLECTTYPE_BOOLEAN : UInt32 = 3U
 
 ///|
 /// as with %G_MARKUP_COLLECT_BOOLEAN, but
 /// in the case of a missing attribute a value is set that compares
 /// equal to neither %FALSE nor %TRUE %G_MARKUP_COLLECT_OPTIONAL is
 pub fn MarkupCollectType::tristate() -> MarkupCollectType {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// as with %G_MARKUP_COLLECT_BOOLEAN, but
 /// in the case of a missing attribute a value is set that compares
 /// equal to neither %FALSE nor %TRUE %G_MARKUP_COLLECT_OPTIONAL is
-pub const MARKUPCOLLECTTYPE_TRISTATE : UInt = 4U
+pub const MARKUPCOLLECTTYPE_TRISTATE : UInt32 = 4U
 
 ///|
 /// can be bitwise ORed with the other fields.
 /// If present, allows the attribute not to appear. A default value
 /// is set depending on what value type is used
 pub fn MarkupCollectType::optional() -> MarkupCollectType {
-  { raw: 65536U }
+  { raw: 65536U, }
 }
 
 ///|
 /// can be bitwise ORed with the other fields.
 /// If present, allows the attribute not to appear. A default value
 /// is set depending on what value type is used
-pub const MARKUPCOLLECTTYPE_OPTIONAL : UInt = 65536U
+pub const MARKUPCOLLECTTYPE_OPTIONAL : UInt32 = 65536U
 
 ///|
-pub impl Eq for MarkupCollectType with equal(self, other) {
+pub impl Eq for MarkupCollectType with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -3535,7 +3595,7 @@ pub impl Eq for MarkupCollectType with equal(self, other) {
 pub extend MarkupCollectType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MarkupCollectType with hash_combine(self, hasher) {
+pub impl Hash for MarkupCollectType with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -3543,7 +3603,7 @@ pub impl Hash for MarkupCollectType with hash_combine(self, hasher) {
 pub extend MarkupCollectType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MarkupCollectType with output(self, logger) {
+pub impl Show for MarkupCollectType with fn output(self, logger) {
   logger.write_string("MarkupCollectType(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -3551,7 +3611,7 @@ pub impl Show for MarkupCollectType with output(self, logger) {
 pub extend MarkupCollectType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MarkupCollectType with to_repr(self) {
+pub impl @debug.Debug for MarkupCollectType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3570,12 +3630,12 @@ pub(all) enum MarkupError {
   UnknownAttribute
   InvalidContent
   MissingAttribute
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GMarkupError` value.
-pub fn MarkupError::to_raw(self : MarkupError) -> Int {
+pub fn MarkupError::to_raw(self : MarkupError) -> Int32 {
   match self {
     BadUtf8 => 0
     Empty => 1
@@ -3590,7 +3650,7 @@ pub fn MarkupError::to_raw(self : MarkupError) -> Int {
 
 ///|
 /// Map a C `GMarkupError` value; unknown values become `Unknown(raw)`.
-pub fn MarkupError::from_raw(raw : Int) -> MarkupError {
+pub fn MarkupError::from_raw(raw : Int32) -> MarkupError {
   match raw {
     0 => BadUtf8
     1 => Empty
@@ -3604,7 +3664,7 @@ pub fn MarkupError::from_raw(raw : Int) -> MarkupError {
 }
 
 ///|
-pub impl Eq for MarkupError with equal(self, other) {
+pub impl Eq for MarkupError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3612,7 +3672,7 @@ pub impl Eq for MarkupError with equal(self, other) {
 pub extend MarkupError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MarkupError with hash_combine(self, hasher) {
+pub impl Hash for MarkupError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3620,7 +3680,7 @@ pub impl Hash for MarkupError with hash_combine(self, hasher) {
 pub extend MarkupError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MarkupError with output(self, logger) {
+pub impl Show for MarkupError with fn output(self, logger) {
   let name = match self {
     BadUtf8 => "MarkupError::BadUtf8"
     Empty => "MarkupError::Empty"
@@ -3638,7 +3698,7 @@ pub impl Show for MarkupError with output(self, logger) {
 pub extend MarkupError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MarkupError with to_repr(self) {
+pub impl @debug.Debug for MarkupError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3650,30 +3710,36 @@ pub extend MarkupError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.MarkupParseFlags.html>
 pub(all) struct MarkupParseFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GMarkupParseFlags` bits.
-pub fn MarkupParseFlags::from_raw(raw : UInt) -> MarkupParseFlags {
+pub fn MarkupParseFlags::from_raw(raw : UInt32) -> MarkupParseFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn MarkupParseFlags::empty() -> MarkupParseFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn MarkupParseFlags::contains(self : MarkupParseFlags, flag : MarkupParseFlags) -> Bool {
+pub fn MarkupParseFlags::contains(
+  self : MarkupParseFlags,
+  flag : MarkupParseFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn MarkupParseFlags::intersects(self : MarkupParseFlags, flag : MarkupParseFlags) -> Bool {
+pub fn MarkupParseFlags::intersects(
+  self : MarkupParseFlags,
+  flag : MarkupParseFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -3685,29 +3751,32 @@ pub fn MarkupParseFlags::is_empty(self : MarkupParseFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn MarkupParseFlags::without(self : MarkupParseFlags, flag : MarkupParseFlags) -> MarkupParseFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn MarkupParseFlags::without(
+  self : MarkupParseFlags,
+  flag : MarkupParseFlags,
+) -> MarkupParseFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for MarkupParseFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for MarkupParseFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend MarkupParseFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for MarkupParseFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for MarkupParseFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend MarkupParseFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for MarkupParseFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for MarkupParseFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -3716,67 +3785,67 @@ pub extend MarkupParseFlags with BitXOr::{lxor}
 ///|
 /// No special behaviour.
 pub fn MarkupParseFlags::default_flags() -> MarkupParseFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No special behaviour.
-pub const MARKUPPARSEFLAGS_DEFAULT_FLAGS : UInt = 0U
+pub const MARKUPPARSEFLAGS_DEFAULT_FLAGS : UInt32 = 0U
 
 ///|
 /// Flag you should not use
 pub fn MarkupParseFlags::do_not_use_this_unsupported_flag() -> MarkupParseFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Flag you should not use
-pub const MARKUPPARSEFLAGS_DO_NOT_USE_THIS_UNSUPPORTED_FLAG : UInt = 1U
+pub const MARKUPPARSEFLAGS_DO_NOT_USE_THIS_UNSUPPORTED_FLAG : UInt32 = 1U
 
 ///|
 /// When this flag is set, CDATA marked
 /// sections are not passed literally to the @passthrough function of
 /// the parser. Instead, the content of the section (without the
 pub fn MarkupParseFlags::treat_cdata_as_text() -> MarkupParseFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// When this flag is set, CDATA marked
 /// sections are not passed literally to the @passthrough function of
 /// the parser. Instead, the content of the section (without the
-pub const MARKUPPARSEFLAGS_TREAT_CDATA_AS_TEXT : UInt = 2U
+pub const MARKUPPARSEFLAGS_TREAT_CDATA_AS_TEXT : UInt32 = 2U
 
 ///|
 /// Normally errors caught by GMarkup
 /// itself have line/column information prefixed to them to let the
 /// caller know the location of the error. When this flag is set the
 pub fn MarkupParseFlags::prefix_error_position() -> MarkupParseFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Normally errors caught by GMarkup
 /// itself have line/column information prefixed to them to let the
 /// caller know the location of the error. When this flag is set the
-pub const MARKUPPARSEFLAGS_PREFIX_ERROR_POSITION : UInt = 4U
+pub const MARKUPPARSEFLAGS_PREFIX_ERROR_POSITION : UInt32 = 4U
 
 ///|
 /// Ignore (don't report) qualified
 /// attributes and tags, along with their contents.  A qualified
 /// attribute or tag is one that contains ':' in its name (ie: is in
 pub fn MarkupParseFlags::ignore_qualified() -> MarkupParseFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Ignore (don't report) qualified
 /// attributes and tags, along with their contents.  A qualified
 /// attribute or tag is one that contains ':' in its name (ie: is in
-pub const MARKUPPARSEFLAGS_IGNORE_QUALIFIED : UInt = 8U
+pub const MARKUPPARSEFLAGS_IGNORE_QUALIFIED : UInt32 = 8U
 
 ///|
-pub impl Eq for MarkupParseFlags with equal(self, other) {
+pub impl Eq for MarkupParseFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -3784,7 +3853,7 @@ pub impl Eq for MarkupParseFlags with equal(self, other) {
 pub extend MarkupParseFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MarkupParseFlags with hash_combine(self, hasher) {
+pub impl Hash for MarkupParseFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -3792,7 +3861,7 @@ pub impl Hash for MarkupParseFlags with hash_combine(self, hasher) {
 pub extend MarkupParseFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MarkupParseFlags with output(self, logger) {
+pub impl Show for MarkupParseFlags with fn output(self, logger) {
   logger.write_string("MarkupParseFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -3800,7 +3869,7 @@ pub impl Show for MarkupParseFlags with output(self, logger) {
 pub extend MarkupParseFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MarkupParseFlags with to_repr(self) {
+pub impl @debug.Debug for MarkupParseFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3822,12 +3891,12 @@ pub(all) enum NormalizeMode {
   Nfkd
   AllCompose
   Nfkc
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GNormalizeMode` value.
-pub fn NormalizeMode::to_raw(self : NormalizeMode) -> Int {
+pub fn NormalizeMode::to_raw(self : NormalizeMode) -> Int32 {
   match self {
     Default => 0
     Nfd => 0
@@ -3843,7 +3912,7 @@ pub fn NormalizeMode::to_raw(self : NormalizeMode) -> Int {
 
 ///|
 /// Map a C `GNormalizeMode` value; unknown values become `Unknown(raw)`.
-pub fn NormalizeMode::from_raw(raw : Int) -> NormalizeMode {
+pub fn NormalizeMode::from_raw(raw : Int32) -> NormalizeMode {
   match raw {
     0 => Default
     1 => DefaultCompose
@@ -3854,7 +3923,7 @@ pub fn NormalizeMode::from_raw(raw : Int) -> NormalizeMode {
 }
 
 ///|
-pub impl Eq for NormalizeMode with equal(self, other) {
+pub impl Eq for NormalizeMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3862,7 +3931,7 @@ pub impl Eq for NormalizeMode with equal(self, other) {
 pub extend NormalizeMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for NormalizeMode with hash_combine(self, hasher) {
+pub impl Hash for NormalizeMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3870,7 +3939,7 @@ pub impl Hash for NormalizeMode with hash_combine(self, hasher) {
 pub extend NormalizeMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for NormalizeMode with output(self, logger) {
+pub impl Show for NormalizeMode with fn output(self, logger) {
   let name = match self {
     Default => "NormalizeMode::Default"
     Nfd => "NormalizeMode::Nfd"
@@ -3889,7 +3958,7 @@ pub impl Show for NormalizeMode with output(self, logger) {
 pub extend NormalizeMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for NormalizeMode with to_repr(self) {
+pub impl @debug.Debug for NormalizeMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3903,12 +3972,12 @@ pub extend NormalizeMode with @debug.Debug::{to_repr}
 pub(all) enum NumberParserError {
   Invalid
   OutOfBounds
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GNumberParserError` value.
-pub fn NumberParserError::to_raw(self : NumberParserError) -> Int {
+pub fn NumberParserError::to_raw(self : NumberParserError) -> Int32 {
   match self {
     Invalid => 0
     OutOfBounds => 1
@@ -3918,7 +3987,7 @@ pub fn NumberParserError::to_raw(self : NumberParserError) -> Int {
 
 ///|
 /// Map a C `GNumberParserError` value; unknown values become `Unknown(raw)`.
-pub fn NumberParserError::from_raw(raw : Int) -> NumberParserError {
+pub fn NumberParserError::from_raw(raw : Int32) -> NumberParserError {
   match raw {
     0 => Invalid
     1 => OutOfBounds
@@ -3927,7 +3996,7 @@ pub fn NumberParserError::from_raw(raw : Int) -> NumberParserError {
 }
 
 ///|
-pub impl Eq for NumberParserError with equal(self, other) {
+pub impl Eq for NumberParserError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3935,7 +4004,7 @@ pub impl Eq for NumberParserError with equal(self, other) {
 pub extend NumberParserError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for NumberParserError with hash_combine(self, hasher) {
+pub impl Hash for NumberParserError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3943,7 +4012,7 @@ pub impl Hash for NumberParserError with hash_combine(self, hasher) {
 pub extend NumberParserError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for NumberParserError with output(self, logger) {
+pub impl Show for NumberParserError with fn output(self, logger) {
   let name = match self {
     Invalid => "NumberParserError::Invalid"
     OutOfBounds => "NumberParserError::OutOfBounds"
@@ -3956,7 +4025,7 @@ pub impl Show for NumberParserError with output(self, logger) {
 pub extend NumberParserError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for NumberParserError with to_repr(self) {
+pub impl @debug.Debug for NumberParserError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3972,12 +4041,12 @@ pub(all) enum OnceStatus {
   Notcalled
   Progress
   Ready
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GOnceStatus` value.
-pub fn OnceStatus::to_raw(self : OnceStatus) -> Int {
+pub fn OnceStatus::to_raw(self : OnceStatus) -> Int32 {
   match self {
     Notcalled => 0
     Progress => 1
@@ -3988,7 +4057,7 @@ pub fn OnceStatus::to_raw(self : OnceStatus) -> Int {
 
 ///|
 /// Map a C `GOnceStatus` value; unknown values become `Unknown(raw)`.
-pub fn OnceStatus::from_raw(raw : Int) -> OnceStatus {
+pub fn OnceStatus::from_raw(raw : Int32) -> OnceStatus {
   match raw {
     0 => Notcalled
     1 => Progress
@@ -3998,7 +4067,7 @@ pub fn OnceStatus::from_raw(raw : Int) -> OnceStatus {
 }
 
 ///|
-pub impl Eq for OnceStatus with equal(self, other) {
+pub impl Eq for OnceStatus with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4006,7 +4075,7 @@ pub impl Eq for OnceStatus with equal(self, other) {
 pub extend OnceStatus with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OnceStatus with hash_combine(self, hasher) {
+pub impl Hash for OnceStatus with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4014,7 +4083,7 @@ pub impl Hash for OnceStatus with hash_combine(self, hasher) {
 pub extend OnceStatus with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OnceStatus with output(self, logger) {
+pub impl Show for OnceStatus with fn output(self, logger) {
   let name = match self {
     Notcalled => "OnceStatus::Notcalled"
     Progress => "OnceStatus::Progress"
@@ -4028,7 +4097,7 @@ pub impl Show for OnceStatus with output(self, logger) {
 pub extend OnceStatus with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OnceStatus with to_repr(self) {
+pub impl @debug.Debug for OnceStatus with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4051,12 +4120,12 @@ pub(all) enum OptionArg {
   FilenameArray
   GDouble
   GInt64
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GOptionArg` value.
-pub fn OptionArg::to_raw(self : OptionArg) -> Int {
+pub fn OptionArg::to_raw(self : OptionArg) -> Int32 {
   match self {
     None => 0
     GString => 1
@@ -4073,7 +4142,7 @@ pub fn OptionArg::to_raw(self : OptionArg) -> Int {
 
 ///|
 /// Map a C `GOptionArg` value; unknown values become `Unknown(raw)`.
-pub fn OptionArg::from_raw(raw : Int) -> OptionArg {
+pub fn OptionArg::from_raw(raw : Int32) -> OptionArg {
   match raw {
     0 => None
     1 => GString
@@ -4089,7 +4158,7 @@ pub fn OptionArg::from_raw(raw : Int) -> OptionArg {
 }
 
 ///|
-pub impl Eq for OptionArg with equal(self, other) {
+pub impl Eq for OptionArg with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4097,7 +4166,7 @@ pub impl Eq for OptionArg with equal(self, other) {
 pub extend OptionArg with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OptionArg with hash_combine(self, hasher) {
+pub impl Hash for OptionArg with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4105,7 +4174,7 @@ pub impl Hash for OptionArg with hash_combine(self, hasher) {
 pub extend OptionArg with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OptionArg with output(self, logger) {
+pub impl Show for OptionArg with fn output(self, logger) {
   let name = match self {
     None => "OptionArg::None"
     GString => "OptionArg::GString"
@@ -4125,7 +4194,7 @@ pub impl Show for OptionArg with output(self, logger) {
 pub extend OptionArg with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OptionArg with to_repr(self) {
+pub impl @debug.Debug for OptionArg with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4140,12 +4209,12 @@ pub(all) enum OptionError {
   UnknownOption
   BadValue
   Failed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GOptionError` value.
-pub fn OptionError::to_raw(self : OptionError) -> Int {
+pub fn OptionError::to_raw(self : OptionError) -> Int32 {
   match self {
     UnknownOption => 0
     BadValue => 1
@@ -4156,7 +4225,7 @@ pub fn OptionError::to_raw(self : OptionError) -> Int {
 
 ///|
 /// Map a C `GOptionError` value; unknown values become `Unknown(raw)`.
-pub fn OptionError::from_raw(raw : Int) -> OptionError {
+pub fn OptionError::from_raw(raw : Int32) -> OptionError {
   match raw {
     0 => UnknownOption
     1 => BadValue
@@ -4166,7 +4235,7 @@ pub fn OptionError::from_raw(raw : Int) -> OptionError {
 }
 
 ///|
-pub impl Eq for OptionError with equal(self, other) {
+pub impl Eq for OptionError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4174,7 +4243,7 @@ pub impl Eq for OptionError with equal(self, other) {
 pub extend OptionError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OptionError with hash_combine(self, hasher) {
+pub impl Hash for OptionError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4182,7 +4251,7 @@ pub impl Hash for OptionError with hash_combine(self, hasher) {
 pub extend OptionError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OptionError with output(self, logger) {
+pub impl Show for OptionError with fn output(self, logger) {
   let name = match self {
     UnknownOption => "OptionError::UnknownOption"
     BadValue => "OptionError::BadValue"
@@ -4196,7 +4265,7 @@ pub impl Show for OptionError with output(self, logger) {
 pub extend OptionError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OptionError with to_repr(self) {
+pub impl @debug.Debug for OptionError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4208,19 +4277,19 @@ pub extend OptionError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.OptionFlags.html>
 pub(all) struct OptionFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GOptionFlags` bits.
-pub fn OptionFlags::from_raw(raw : UInt) -> OptionFlags {
+pub fn OptionFlags::from_raw(raw : UInt32) -> OptionFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn OptionFlags::empty() -> OptionFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -4243,29 +4312,32 @@ pub fn OptionFlags::is_empty(self : OptionFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn OptionFlags::without(self : OptionFlags, flag : OptionFlags) -> OptionFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn OptionFlags::without(
+  self : OptionFlags,
+  flag : OptionFlags,
+) -> OptionFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for OptionFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for OptionFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend OptionFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for OptionFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for OptionFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend OptionFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for OptionFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for OptionFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -4274,107 +4346,107 @@ pub extend OptionFlags with BitXOr::{lxor}
 ///|
 /// No flags.
 pub fn OptionFlags::none() -> OptionFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flags.
-pub const OPTIONFLAGS_NONE : UInt = 0U
+pub const OPTIONFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// The option doesn't appear in `--help` output.
 pub fn OptionFlags::hidden() -> OptionFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// The option doesn't appear in `--help` output.
-pub const OPTIONFLAGS_HIDDEN : UInt = 1U
+pub const OPTIONFLAGS_HIDDEN : UInt32 = 1U
 
 ///|
 /// The option appears in the main section of the
 /// `--help` output, even if it is defined in a group.
 pub fn OptionFlags::in_main() -> OptionFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The option appears in the main section of the
 /// `--help` output, even if it is defined in a group.
-pub const OPTIONFLAGS_IN_MAIN : UInt = 2U
+pub const OPTIONFLAGS_IN_MAIN : UInt32 = 2U
 
 ///|
 /// For options of the %G_OPTION_ARG_NONE kind, this
 /// flag indicates that the sense of the option is reversed. i.e. %FALSE will
 /// be stored into the argument rather than %TRUE.
 pub fn OptionFlags::reverse() -> OptionFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// For options of the %G_OPTION_ARG_NONE kind, this
 /// flag indicates that the sense of the option is reversed. i.e. %FALSE will
 /// be stored into the argument rather than %TRUE.
-pub const OPTIONFLAGS_REVERSE : UInt = 4U
+pub const OPTIONFLAGS_REVERSE : UInt32 = 4U
 
 ///|
 /// For options of the %G_OPTION_ARG_CALLBACK kind,
 /// this flag indicates that the callback does not take any argument
 /// (like a %G_OPTION_ARG_NONE option). Since 2.8
 pub fn OptionFlags::no_arg() -> OptionFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// For options of the %G_OPTION_ARG_CALLBACK kind,
 /// this flag indicates that the callback does not take any argument
 /// (like a %G_OPTION_ARG_NONE option). Since 2.8
-pub const OPTIONFLAGS_NO_ARG : UInt = 8U
+pub const OPTIONFLAGS_NO_ARG : UInt32 = 8U
 
 ///|
 /// For options of the %G_OPTION_ARG_CALLBACK
 /// kind, this flag indicates that the argument should be passed to the
 /// callback in the GLib filename encoding rather than UTF-8. Since 2.8
 pub fn OptionFlags::filename() -> OptionFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// For options of the %G_OPTION_ARG_CALLBACK
 /// kind, this flag indicates that the argument should be passed to the
 /// callback in the GLib filename encoding rather than UTF-8. Since 2.8
-pub const OPTIONFLAGS_FILENAME : UInt = 16U
+pub const OPTIONFLAGS_FILENAME : UInt32 = 16U
 
 ///|
 /// For options of the %G_OPTION_ARG_CALLBACK
 /// kind, this flag indicates that the argument supply is optional.
 /// If no argument is given then data of %GOptionParseFunc will be
 pub fn OptionFlags::optional_arg() -> OptionFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// For options of the %G_OPTION_ARG_CALLBACK
 /// kind, this flag indicates that the argument supply is optional.
 /// If no argument is given then data of %GOptionParseFunc will be
-pub const OPTIONFLAGS_OPTIONAL_ARG : UInt = 32U
+pub const OPTIONFLAGS_OPTIONAL_ARG : UInt32 = 32U
 
 ///|
 /// This flag turns off the automatic conflict
 /// resolution which prefixes long option names with `groupname-` if
 /// there is a conflict. This option should only be used in situations
 pub fn OptionFlags::noalias() -> OptionFlags {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// This flag turns off the automatic conflict
 /// resolution which prefixes long option names with `groupname-` if
 /// there is a conflict. This option should only be used in situations
-pub const OPTIONFLAGS_NOALIAS : UInt = 64U
+pub const OPTIONFLAGS_NOALIAS : UInt32 = 64U
 
 ///|
-pub impl Eq for OptionFlags with equal(self, other) {
+pub impl Eq for OptionFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -4382,7 +4454,7 @@ pub impl Eq for OptionFlags with equal(self, other) {
 pub extend OptionFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OptionFlags with hash_combine(self, hasher) {
+pub impl Hash for OptionFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -4390,7 +4462,7 @@ pub impl Hash for OptionFlags with hash_combine(self, hasher) {
 pub extend OptionFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OptionFlags with output(self, logger) {
+pub impl Show for OptionFlags with fn output(self, logger) {
   logger.write_string("OptionFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -4398,7 +4470,7 @@ pub impl Show for OptionFlags with output(self, logger) {
 pub extend OptionFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OptionFlags with to_repr(self) {
+pub impl @debug.Debug for OptionFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4410,30 +4482,36 @@ pub extend OptionFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.RegexCompileFlags.html>
 pub(all) struct RegexCompileFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GRegexCompileFlags` bits.
-pub fn RegexCompileFlags::from_raw(raw : UInt) -> RegexCompileFlags {
+pub fn RegexCompileFlags::from_raw(raw : UInt32) -> RegexCompileFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn RegexCompileFlags::empty() -> RegexCompileFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn RegexCompileFlags::contains(self : RegexCompileFlags, flag : RegexCompileFlags) -> Bool {
+pub fn RegexCompileFlags::contains(
+  self : RegexCompileFlags,
+  flag : RegexCompileFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn RegexCompileFlags::intersects(self : RegexCompileFlags, flag : RegexCompileFlags) -> Bool {
+pub fn RegexCompileFlags::intersects(
+  self : RegexCompileFlags,
+  flag : RegexCompileFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -4445,29 +4523,32 @@ pub fn RegexCompileFlags::is_empty(self : RegexCompileFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn RegexCompileFlags::without(self : RegexCompileFlags, flag : RegexCompileFlags) -> RegexCompileFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn RegexCompileFlags::without(
+  self : RegexCompileFlags,
+  flag : RegexCompileFlags,
+) -> RegexCompileFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for RegexCompileFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for RegexCompileFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend RegexCompileFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for RegexCompileFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for RegexCompileFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend RegexCompileFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for RegexCompileFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for RegexCompileFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -4476,217 +4557,217 @@ pub extend RegexCompileFlags with BitXOr::{lxor}
 ///|
 /// No special options set.
 pub fn RegexCompileFlags::default() -> RegexCompileFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No special options set.
-pub const REGEXCOMPILEFLAGS_DEFAULT : UInt = 0U
+pub const REGEXCOMPILEFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// Letters in the pattern match both upper- and
 /// lowercase letters. This option can be changed within a pattern
 /// by a `(?i)` option setting.
 pub fn RegexCompileFlags::caseless() -> RegexCompileFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Letters in the pattern match both upper- and
 /// lowercase letters. This option can be changed within a pattern
 /// by a `(?i)` option setting.
-pub const REGEXCOMPILEFLAGS_CASELESS : UInt = 1U
+pub const REGEXCOMPILEFLAGS_CASELESS : UInt32 = 1U
 
 ///|
 /// By default, [type@GLib.Regex] treats the strings as consisting
 /// of a single line of characters (even if it actually contains
 /// newlines). The ‘start of line’ metacharacter (`^`) matches only
 pub fn RegexCompileFlags::multiline() -> RegexCompileFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// By default, [type@GLib.Regex] treats the strings as consisting
 /// of a single line of characters (even if it actually contains
 /// newlines). The ‘start of line’ metacharacter (`^`) matches only
-pub const REGEXCOMPILEFLAGS_MULTILINE : UInt = 2U
+pub const REGEXCOMPILEFLAGS_MULTILINE : UInt32 = 2U
 
 ///|
 /// A dot metacharacter (`.`) in the pattern matches all
 /// characters, including newlines. Without it, newlines are excluded.
 /// This option can be changed within a pattern by a `(?s)` option setting.
 pub fn RegexCompileFlags::dotall() -> RegexCompileFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// A dot metacharacter (`.`) in the pattern matches all
 /// characters, including newlines. Without it, newlines are excluded.
 /// This option can be changed within a pattern by a `(?s)` option setting.
-pub const REGEXCOMPILEFLAGS_DOTALL : UInt = 4U
+pub const REGEXCOMPILEFLAGS_DOTALL : UInt32 = 4U
 
 ///|
 /// Whitespace data characters in the pattern are
 /// totally ignored except when escaped or inside a character class.
 /// Whitespace does not include the VT character (code 11). In addition,
 pub fn RegexCompileFlags::extended() -> RegexCompileFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Whitespace data characters in the pattern are
 /// totally ignored except when escaped or inside a character class.
 /// Whitespace does not include the VT character (code 11). In addition,
-pub const REGEXCOMPILEFLAGS_EXTENDED : UInt = 8U
+pub const REGEXCOMPILEFLAGS_EXTENDED : UInt32 = 8U
 
 ///|
 /// The pattern is forced to be ‘anchored’, that is,
 /// it is constrained to match only at the first matching point in the
 /// string that is being searched. This effect can also be achieved by
 pub fn RegexCompileFlags::anchored() -> RegexCompileFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The pattern is forced to be ‘anchored’, that is,
 /// it is constrained to match only at the first matching point in the
 /// string that is being searched. This effect can also be achieved by
-pub const REGEXCOMPILEFLAGS_ANCHORED : UInt = 16U
+pub const REGEXCOMPILEFLAGS_ANCHORED : UInt32 = 16U
 
 ///|
 /// A dollar metacharacter (`$`) in the pattern
 /// matches only at the end of the string. Without this option, a
 /// dollar also matches immediately before the final character if
 pub fn RegexCompileFlags::dollar_endonly() -> RegexCompileFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// A dollar metacharacter (`$`) in the pattern
 /// matches only at the end of the string. Without this option, a
 /// dollar also matches immediately before the final character if
-pub const REGEXCOMPILEFLAGS_DOLLAR_ENDONLY : UInt = 32U
+pub const REGEXCOMPILEFLAGS_DOLLAR_ENDONLY : UInt32 = 32U
 
 ///|
 /// Inverts the ‘greediness’ of the quantifiers so that
 /// they are not greedy by default, but become greedy if followed by `?`.
 /// It can also be set by a `(?U)` option setting within the pattern.
 pub fn RegexCompileFlags::ungreedy() -> RegexCompileFlags {
-  { raw: 512U }
+  { raw: 512U, }
 }
 
 ///|
 /// Inverts the ‘greediness’ of the quantifiers so that
 /// they are not greedy by default, but become greedy if followed by `?`.
 /// It can also be set by a `(?U)` option setting within the pattern.
-pub const REGEXCOMPILEFLAGS_UNGREEDY : UInt = 512U
+pub const REGEXCOMPILEFLAGS_UNGREEDY : UInt32 = 512U
 
 ///|
 /// Usually strings must be valid UTF-8 strings, using this
 /// flag they are considered as a raw sequence of bytes.
 pub fn RegexCompileFlags::raw() -> RegexCompileFlags {
-  { raw: 2048U }
+  { raw: 2048U, }
 }
 
 ///|
 /// Usually strings must be valid UTF-8 strings, using this
 /// flag they are considered as a raw sequence of bytes.
-pub const REGEXCOMPILEFLAGS_RAW : UInt = 2048U
+pub const REGEXCOMPILEFLAGS_RAW : UInt32 = 2048U
 
 ///|
 /// Disables the use of numbered capturing
 /// parentheses in the pattern. Any opening parenthesis that is not
 /// followed by `?` behaves as if it were followed by `?:` but named
 pub fn RegexCompileFlags::no_auto_capture() -> RegexCompileFlags {
-  { raw: 4096U }
+  { raw: 4096U, }
 }
 
 ///|
 /// Disables the use of numbered capturing
 /// parentheses in the pattern. Any opening parenthesis that is not
 /// followed by `?` behaves as if it were followed by `?:` but named
-pub const REGEXCOMPILEFLAGS_NO_AUTO_CAPTURE : UInt = 4096U
+pub const REGEXCOMPILEFLAGS_NO_AUTO_CAPTURE : UInt32 = 4096U
 
 ///|
 /// Since 2.74 and the port to pcre2, requests JIT
 /// compilation, which, if the just-in-time compiler is available, further
 /// processes a compiled pattern into machine code that executes much
 pub fn RegexCompileFlags::optimize() -> RegexCompileFlags {
-  { raw: 8192U }
+  { raw: 8192U, }
 }
 
 ///|
 /// Since 2.74 and the port to pcre2, requests JIT
 /// compilation, which, if the just-in-time compiler is available, further
 /// processes a compiled pattern into machine code that executes much
-pub const REGEXCOMPILEFLAGS_OPTIMIZE : UInt = 8192U
+pub const REGEXCOMPILEFLAGS_OPTIMIZE : UInt32 = 8192U
 
 ///|
 /// Limits an unanchored pattern to match before (or at) the
 /// first newline. Since: 2.34
 pub fn RegexCompileFlags::firstline() -> RegexCompileFlags {
-  { raw: 262144U }
+  { raw: 262144U, }
 }
 
 ///|
 /// Limits an unanchored pattern to match before (or at) the
 /// first newline. Since: 2.34
-pub const REGEXCOMPILEFLAGS_FIRSTLINE : UInt = 262144U
+pub const REGEXCOMPILEFLAGS_FIRSTLINE : UInt32 = 262144U
 
 ///|
 /// Names used to identify capturing subpatterns need not
 /// be unique. This can be helpful for certain types of pattern when it
 /// is known that only one instance of the named subpattern can ever be
 pub fn RegexCompileFlags::dupnames() -> RegexCompileFlags {
-  { raw: 524288U }
+  { raw: 524288U, }
 }
 
 ///|
 /// Names used to identify capturing subpatterns need not
 /// be unique. This can be helpful for certain types of pattern when it
 /// is known that only one instance of the named subpattern can ever be
-pub const REGEXCOMPILEFLAGS_DUPNAMES : UInt = 524288U
+pub const REGEXCOMPILEFLAGS_DUPNAMES : UInt32 = 524288U
 
 ///|
 /// Usually any newline character or character sequence is
 /// recognized. If this option is set, the only recognized newline character
 /// is `\r`.
 pub fn RegexCompileFlags::newline_cr() -> RegexCompileFlags {
-  { raw: 1048576U }
+  { raw: 1048576U, }
 }
 
 ///|
 /// Usually any newline character or character sequence is
 /// recognized. If this option is set, the only recognized newline character
 /// is `\r`.
-pub const REGEXCOMPILEFLAGS_NEWLINE_CR : UInt = 1048576U
+pub const REGEXCOMPILEFLAGS_NEWLINE_CR : UInt32 = 1048576U
 
 ///|
 /// Usually any newline character or character sequence is
 /// recognized. If this option is set, the only recognized newline character
 /// is `\n`.
 pub fn RegexCompileFlags::newline_lf() -> RegexCompileFlags {
-  { raw: 2097152U }
+  { raw: 2097152U, }
 }
 
 ///|
 /// Usually any newline character or character sequence is
 /// recognized. If this option is set, the only recognized newline character
 /// is `\n`.
-pub const REGEXCOMPILEFLAGS_NEWLINE_LF : UInt = 2097152U
+pub const REGEXCOMPILEFLAGS_NEWLINE_LF : UInt32 = 2097152U
 
 ///|
 /// The `NewlineReserved1` flag of `RegexCompileFlags`.
 pub fn RegexCompileFlags::newline_reserved1() -> RegexCompileFlags {
-  { raw: 4194304U }
+  { raw: 4194304U, }
 }
 
 ///|
 /// Raw bits of `RegexCompileFlags` member `NewlineReserved1`.
-pub const REGEXCOMPILEFLAGS_NEWLINE_RESERVED1 : UInt = 4194304U
+pub const REGEXCOMPILEFLAGS_NEWLINE_RESERVED1 : UInt32 = 4194304U
 
 ///|
-pub impl Eq for RegexCompileFlags with equal(self, other) {
+pub impl Eq for RegexCompileFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -4694,7 +4775,7 @@ pub impl Eq for RegexCompileFlags with equal(self, other) {
 pub extend RegexCompileFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RegexCompileFlags with hash_combine(self, hasher) {
+pub impl Hash for RegexCompileFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -4702,7 +4783,7 @@ pub impl Hash for RegexCompileFlags with hash_combine(self, hasher) {
 pub extend RegexCompileFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RegexCompileFlags with output(self, logger) {
+pub impl Show for RegexCompileFlags with fn output(self, logger) {
   logger.write_string("RegexCompileFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -4710,7 +4791,7 @@ pub impl Show for RegexCompileFlags with output(self, logger) {
 pub extend RegexCompileFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RegexCompileFlags with to_repr(self) {
+pub impl @debug.Debug for RegexCompileFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4779,12 +4860,12 @@ pub(all) enum RegexError {
   TooManyForwardReferences
   NameTooLong
   CharacterValueTooLarge
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GRegexError` value.
-pub fn RegexError::to_raw(self : RegexError) -> Int {
+pub fn RegexError::to_raw(self : RegexError) -> Int32 {
   match self {
     Compile => 0
     Optimize => 1
@@ -4849,7 +4930,7 @@ pub fn RegexError::to_raw(self : RegexError) -> Int {
 
 ///|
 /// Map a C `GRegexError` value; unknown values become `Unknown(raw)`.
-pub fn RegexError::from_raw(raw : Int) -> RegexError {
+pub fn RegexError::from_raw(raw : Int32) -> RegexError {
   match raw {
     0 => Compile
     1 => Optimize
@@ -4913,7 +4994,7 @@ pub fn RegexError::from_raw(raw : Int) -> RegexError {
 }
 
 ///|
-pub impl Eq for RegexError with equal(self, other) {
+pub impl Eq for RegexError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4921,7 +5002,7 @@ pub impl Eq for RegexError with equal(self, other) {
 pub extend RegexError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RegexError with hash_combine(self, hasher) {
+pub impl Hash for RegexError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4929,7 +5010,7 @@ pub impl Hash for RegexError with hash_combine(self, hasher) {
 pub extend RegexError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RegexError with output(self, logger) {
+pub impl Show for RegexError with fn output(self, logger) {
   let name = match self {
     Compile => "RegexError::Compile"
     Optimize => "RegexError::Optimize"
@@ -4957,12 +5038,14 @@ pub impl Show for RegexError with output(self, logger) {
     TooManyConditionalBranches => "RegexError::TooManyConditionalBranches"
     AssertionExpected => "RegexError::AssertionExpected"
     UnknownPosixClassName => "RegexError::UnknownPosixClassName"
-    PosixCollatingElementsNotSupported => "RegexError::PosixCollatingElementsNotSupported"
+    PosixCollatingElementsNotSupported =>
+      "RegexError::PosixCollatingElementsNotSupported"
     HexCodeTooLarge => "RegexError::HexCodeTooLarge"
     InvalidCondition => "RegexError::InvalidCondition"
     SingleByteMatchInLookbehind => "RegexError::SingleByteMatchInLookbehind"
     InfiniteLoop => "RegexError::InfiniteLoop"
-    MissingSubpatternNameTerminator => "RegexError::MissingSubpatternNameTerminator"
+    MissingSubpatternNameTerminator =>
+      "RegexError::MissingSubpatternNameTerminator"
     DuplicateSubpatternName => "RegexError::DuplicateSubpatternName"
     MalformedProperty => "RegexError::MalformedProperty"
     UnknownProperty => "RegexError::UnknownProperty"
@@ -4974,14 +5057,17 @@ pub impl Show for RegexError with output(self, logger) {
     InconsistentNewlineOptions => "RegexError::InconsistentNewlineOptions"
     MissingBackReference => "RegexError::MissingBackReference"
     InvalidRelativeReference => "RegexError::InvalidRelativeReference"
-    BacktrackingControlVerbArgumentForbidden => "RegexError::BacktrackingControlVerbArgumentForbidden"
-    UnknownBacktrackingControlVerb => "RegexError::UnknownBacktrackingControlVerb"
+    BacktrackingControlVerbArgumentForbidden =>
+      "RegexError::BacktrackingControlVerbArgumentForbidden"
+    UnknownBacktrackingControlVerb =>
+      "RegexError::UnknownBacktrackingControlVerb"
     NumberTooBig => "RegexError::NumberTooBig"
     MissingSubpatternName => "RegexError::MissingSubpatternName"
     MissingDigit => "RegexError::MissingDigit"
     InvalidDataCharacter => "RegexError::InvalidDataCharacter"
     ExtraSubpatternName => "RegexError::ExtraSubpatternName"
-    BacktrackingControlVerbArgumentRequired => "RegexError::BacktrackingControlVerbArgumentRequired"
+    BacktrackingControlVerbArgumentRequired =>
+      "RegexError::BacktrackingControlVerbArgumentRequired"
     InvalidControlChar => "RegexError::InvalidControlChar"
     MissingName => "RegexError::MissingName"
     NotSupportedInClass => "RegexError::NotSupportedInClass"
@@ -4997,7 +5083,7 @@ pub impl Show for RegexError with output(self, logger) {
 pub extend RegexError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RegexError with to_repr(self) {
+pub impl @debug.Debug for RegexError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5009,30 +5095,36 @@ pub extend RegexError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.RegexMatchFlags.html>
 pub(all) struct RegexMatchFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GRegexMatchFlags` bits.
-pub fn RegexMatchFlags::from_raw(raw : UInt) -> RegexMatchFlags {
+pub fn RegexMatchFlags::from_raw(raw : UInt32) -> RegexMatchFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn RegexMatchFlags::empty() -> RegexMatchFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn RegexMatchFlags::contains(self : RegexMatchFlags, flag : RegexMatchFlags) -> Bool {
+pub fn RegexMatchFlags::contains(
+  self : RegexMatchFlags,
+  flag : RegexMatchFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn RegexMatchFlags::intersects(self : RegexMatchFlags, flag : RegexMatchFlags) -> Bool {
+pub fn RegexMatchFlags::intersects(
+  self : RegexMatchFlags,
+  flag : RegexMatchFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -5044,29 +5136,32 @@ pub fn RegexMatchFlags::is_empty(self : RegexMatchFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn RegexMatchFlags::without(self : RegexMatchFlags, flag : RegexMatchFlags) -> RegexMatchFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn RegexMatchFlags::without(
+  self : RegexMatchFlags,
+  flag : RegexMatchFlags,
+) -> RegexMatchFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for RegexMatchFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for RegexMatchFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend RegexMatchFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for RegexMatchFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for RegexMatchFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend RegexMatchFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for RegexMatchFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for RegexMatchFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -5075,223 +5170,223 @@ pub extend RegexMatchFlags with BitXOr::{lxor}
 ///|
 /// No special options set.
 pub fn RegexMatchFlags::default() -> RegexMatchFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No special options set.
-pub const REGEXMATCHFLAGS_DEFAULT : UInt = 0U
+pub const REGEXMATCHFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// The pattern is forced to be ‘anchored’, that is,
 /// it is constrained to match only at the first matching point in the
 /// string that is being searched. This effect can also be achieved by
 pub fn RegexMatchFlags::anchored() -> RegexMatchFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The pattern is forced to be ‘anchored’, that is,
 /// it is constrained to match only at the first matching point in the
 /// string that is being searched. This effect can also be achieved by
-pub const REGEXMATCHFLAGS_ANCHORED : UInt = 16U
+pub const REGEXMATCHFLAGS_ANCHORED : UInt32 = 16U
 
 ///|
 /// Specifies that first character of the string is
 /// not the beginning of a line, so the circumflex metacharacter should
 /// not match before it. Setting this without
 pub fn RegexMatchFlags::notbol() -> RegexMatchFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// Specifies that first character of the string is
 /// not the beginning of a line, so the circumflex metacharacter should
 /// not match before it. Setting this without
-pub const REGEXMATCHFLAGS_NOTBOL : UInt = 128U
+pub const REGEXMATCHFLAGS_NOTBOL : UInt32 = 128U
 
 ///|
 /// Specifies that the end of the subject string is
 /// not the end of a line, so the dollar metacharacter should not match
 /// it nor (except in multiline mode) a newline immediately before it.
 pub fn RegexMatchFlags::noteol() -> RegexMatchFlags {
-  { raw: 256U }
+  { raw: 256U, }
 }
 
 ///|
 /// Specifies that the end of the subject string is
 /// not the end of a line, so the dollar metacharacter should not match
 /// it nor (except in multiline mode) a newline immediately before it.
-pub const REGEXMATCHFLAGS_NOTEOL : UInt = 256U
+pub const REGEXMATCHFLAGS_NOTEOL : UInt32 = 256U
 
 ///|
 /// An empty string is not considered to be a valid
 /// match if this option is set. If there are alternatives in the pattern,
 /// they are tried. If all the alternatives match the empty string, the
 pub fn RegexMatchFlags::notempty() -> RegexMatchFlags {
-  { raw: 1024U }
+  { raw: 1024U, }
 }
 
 ///|
 /// An empty string is not considered to be a valid
 /// match if this option is set. If there are alternatives in the pattern,
 /// they are tried. If all the alternatives match the empty string, the
-pub const REGEXMATCHFLAGS_NOTEMPTY : UInt = 1024U
+pub const REGEXMATCHFLAGS_NOTEMPTY : UInt32 = 1024U
 
 ///|
 /// Turns on the partial matching feature, for more
 /// documentation on partial matching see
 /// [method@GLib.MatchInfo.is_partial_match].
 pub fn RegexMatchFlags::partial() -> RegexMatchFlags {
-  { raw: 32768U }
+  { raw: 32768U, }
 }
 
 ///|
 /// Turns on the partial matching feature, for more
 /// documentation on partial matching see
 /// [method@GLib.MatchInfo.is_partial_match].
-pub const REGEXMATCHFLAGS_PARTIAL : UInt = 32768U
+pub const REGEXMATCHFLAGS_PARTIAL : UInt32 = 32768U
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex], setting the `\r` character as line
 /// terminator.
 pub fn RegexMatchFlags::newline_cr() -> RegexMatchFlags {
-  { raw: 1048576U }
+  { raw: 1048576U, }
 }
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex], setting the `\r` character as line
 /// terminator.
-pub const REGEXMATCHFLAGS_NEWLINE_CR : UInt = 1048576U
+pub const REGEXMATCHFLAGS_NEWLINE_CR : UInt32 = 1048576U
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex], setting the `\n` character as line
 /// terminator.
 pub fn RegexMatchFlags::newline_lf() -> RegexMatchFlags {
-  { raw: 2097152U }
+  { raw: 2097152U, }
 }
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex], setting the `\n` character as line
 /// terminator.
-pub const REGEXMATCHFLAGS_NEWLINE_LF : UInt = 2097152U
+pub const REGEXMATCHFLAGS_NEWLINE_LF : UInt32 = 2097152U
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex], setting the `\r\n` character sequence as
 /// line terminator.
 pub fn RegexMatchFlags::newline_crlf() -> RegexMatchFlags {
-  { raw: 3145728U }
+  { raw: 3145728U, }
 }
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex], setting the `\r\n` character sequence as
 /// line terminator.
-pub const REGEXMATCHFLAGS_NEWLINE_CRLF : UInt = 3145728U
+pub const REGEXMATCHFLAGS_NEWLINE_CRLF : UInt32 = 3145728U
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex], any Unicode newline sequence
 /// is recognised as a newline. These are `\r`, `\n` and `\r\n`, and the
 pub fn RegexMatchFlags::newline_any() -> RegexMatchFlags {
-  { raw: 4194304U }
+  { raw: 4194304U, }
 }
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex], any Unicode newline sequence
 /// is recognised as a newline. These are `\r`, `\n` and `\r\n`, and the
-pub const REGEXMATCHFLAGS_NEWLINE_ANY : UInt = 4194304U
+pub const REGEXMATCHFLAGS_NEWLINE_ANY : UInt32 = 4194304U
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex]; any `\r`, `\n`, or `\r\n` character
 /// sequence is recognized as a newline. Since: 2.34
 pub fn RegexMatchFlags::newline_anycrlf() -> RegexMatchFlags {
-  { raw: 5242880U }
+  { raw: 5242880U, }
 }
 
 ///|
 /// Overrides the newline definition set when
 /// creating a new [type@GLib.Regex]; any `\r`, `\n`, or `\r\n` character
 /// sequence is recognized as a newline. Since: 2.34
-pub const REGEXMATCHFLAGS_NEWLINE_ANYCRLF : UInt = 5242880U
+pub const REGEXMATCHFLAGS_NEWLINE_ANYCRLF : UInt32 = 5242880U
 
 ///|
 /// Overrides the newline definition for `\R` set when
 /// creating a new [type@GLib.Regex]; only `\r`, `\n`, or `\r\n` character
 /// sequences are recognized as a newline by `\R`. Since: 2.34
 pub fn RegexMatchFlags::bsr_anycrlf() -> RegexMatchFlags {
-  { raw: 8388608U }
+  { raw: 8388608U, }
 }
 
 ///|
 /// Overrides the newline definition for `\R` set when
 /// creating a new [type@GLib.Regex]; only `\r`, `\n`, or `\r\n` character
 /// sequences are recognized as a newline by `\R`. Since: 2.34
-pub const REGEXMATCHFLAGS_BSR_ANYCRLF : UInt = 8388608U
+pub const REGEXMATCHFLAGS_BSR_ANYCRLF : UInt32 = 8388608U
 
 ///|
 /// Overrides the newline definition for `\R` set when
 /// creating a new [type@GLib.Regex]; any Unicode newline characters or
 /// character sequences are recognized as a newline by `\R`. These are `\r`,
 pub fn RegexMatchFlags::bsr_any() -> RegexMatchFlags {
-  { raw: 16777216U }
+  { raw: 16777216U, }
 }
 
 ///|
 /// Overrides the newline definition for `\R` set when
 /// creating a new [type@GLib.Regex]; any Unicode newline characters or
 /// character sequences are recognized as a newline by `\R`. These are `\r`,
-pub const REGEXMATCHFLAGS_BSR_ANY : UInt = 16777216U
+pub const REGEXMATCHFLAGS_BSR_ANY : UInt32 = 16777216U
 
 ///|
 /// An alias for [flags@GLib.RegexMatchFlags.PARTIAL].
 /// Since: 2.34
 pub fn RegexMatchFlags::partial_soft() -> RegexMatchFlags {
-  { raw: 32768U }
+  { raw: 32768U, }
 }
 
 ///|
 /// An alias for [flags@GLib.RegexMatchFlags.PARTIAL].
 /// Since: 2.34
-pub const REGEXMATCHFLAGS_PARTIAL_SOFT : UInt = 32768U
+pub const REGEXMATCHFLAGS_PARTIAL_SOFT : UInt32 = 32768U
 
 ///|
 /// Turns on the partial matching feature. In
 /// contrast to [flags@GLib.RegexMatchFlags.PARTIAL_SOFT], this stops matching
 /// as soon as a partial match is found, without continuing to search for a
 pub fn RegexMatchFlags::partial_hard() -> RegexMatchFlags {
-  { raw: 134217728U }
+  { raw: 134217728U, }
 }
 
 ///|
 /// Turns on the partial matching feature. In
 /// contrast to [flags@GLib.RegexMatchFlags.PARTIAL_SOFT], this stops matching
 /// as soon as a partial match is found, without continuing to search for a
-pub const REGEXMATCHFLAGS_PARTIAL_HARD : UInt = 134217728U
+pub const REGEXMATCHFLAGS_PARTIAL_HARD : UInt32 = 134217728U
 
 ///|
 /// Like [flags@GLib.RegexMatchFlags.NOTEMPTY],
 /// but only applied to the start of the matched string. For anchored
 /// patterns this can only happen for pattern containing `\K`. Since: 2.34
 pub fn RegexMatchFlags::notempty_atstart() -> RegexMatchFlags {
-  { raw: 268435456U }
+  { raw: 268435456U, }
 }
 
 ///|
 /// Like [flags@GLib.RegexMatchFlags.NOTEMPTY],
 /// but only applied to the start of the matched string. For anchored
 /// patterns this can only happen for pattern containing `\K`. Since: 2.34
-pub const REGEXMATCHFLAGS_NOTEMPTY_ATSTART : UInt = 268435456U
+pub const REGEXMATCHFLAGS_NOTEMPTY_ATSTART : UInt32 = 268435456U
 
 ///|
-pub impl Eq for RegexMatchFlags with equal(self, other) {
+pub impl Eq for RegexMatchFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -5299,7 +5394,7 @@ pub impl Eq for RegexMatchFlags with equal(self, other) {
 pub extend RegexMatchFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RegexMatchFlags with hash_combine(self, hasher) {
+pub impl Hash for RegexMatchFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -5307,7 +5402,7 @@ pub impl Hash for RegexMatchFlags with hash_combine(self, hasher) {
 pub extend RegexMatchFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RegexMatchFlags with output(self, logger) {
+pub impl Show for RegexMatchFlags with fn output(self, logger) {
   logger.write_string("RegexMatchFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -5315,7 +5410,7 @@ pub impl Show for RegexMatchFlags with output(self, logger) {
 pub extend RegexMatchFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RegexMatchFlags with to_repr(self) {
+pub impl @debug.Debug for RegexMatchFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5331,12 +5426,12 @@ pub(all) enum SeekType {
   Cur
   Set
   End
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GSeekType` value.
-pub fn SeekType::to_raw(self : SeekType) -> Int {
+pub fn SeekType::to_raw(self : SeekType) -> Int32 {
   match self {
     Cur => 0
     Set => 1
@@ -5347,7 +5442,7 @@ pub fn SeekType::to_raw(self : SeekType) -> Int {
 
 ///|
 /// Map a C `GSeekType` value; unknown values become `Unknown(raw)`.
-pub fn SeekType::from_raw(raw : Int) -> SeekType {
+pub fn SeekType::from_raw(raw : Int32) -> SeekType {
   match raw {
     0 => Cur
     1 => Set
@@ -5357,7 +5452,7 @@ pub fn SeekType::from_raw(raw : Int) -> SeekType {
 }
 
 ///|
-pub impl Eq for SeekType with equal(self, other) {
+pub impl Eq for SeekType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5365,7 +5460,7 @@ pub impl Eq for SeekType with equal(self, other) {
 pub extend SeekType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SeekType with hash_combine(self, hasher) {
+pub impl Hash for SeekType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5373,7 +5468,7 @@ pub impl Hash for SeekType with hash_combine(self, hasher) {
 pub extend SeekType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SeekType with output(self, logger) {
+pub impl Show for SeekType with fn output(self, logger) {
   let name = match self {
     Cur => "SeekType::Cur"
     Set => "SeekType::Set"
@@ -5387,7 +5482,7 @@ pub impl Show for SeekType with output(self, logger) {
 pub extend SeekType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SeekType with to_repr(self) {
+pub impl @debug.Debug for SeekType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5402,12 +5497,12 @@ pub(all) enum ShellError {
   BadQuoting
   EmptyString
   Failed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GShellError` value.
-pub fn ShellError::to_raw(self : ShellError) -> Int {
+pub fn ShellError::to_raw(self : ShellError) -> Int32 {
   match self {
     BadQuoting => 0
     EmptyString => 1
@@ -5418,7 +5513,7 @@ pub fn ShellError::to_raw(self : ShellError) -> Int {
 
 ///|
 /// Map a C `GShellError` value; unknown values become `Unknown(raw)`.
-pub fn ShellError::from_raw(raw : Int) -> ShellError {
+pub fn ShellError::from_raw(raw : Int32) -> ShellError {
   match raw {
     0 => BadQuoting
     1 => EmptyString
@@ -5428,7 +5523,7 @@ pub fn ShellError::from_raw(raw : Int) -> ShellError {
 }
 
 ///|
-pub impl Eq for ShellError with equal(self, other) {
+pub impl Eq for ShellError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5436,7 +5531,7 @@ pub impl Eq for ShellError with equal(self, other) {
 pub extend ShellError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ShellError with hash_combine(self, hasher) {
+pub impl Hash for ShellError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5444,7 +5539,7 @@ pub impl Hash for ShellError with hash_combine(self, hasher) {
 pub extend ShellError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ShellError with output(self, logger) {
+pub impl Show for ShellError with fn output(self, logger) {
   let name = match self {
     BadQuoting => "ShellError::BadQuoting"
     EmptyString => "ShellError::EmptyString"
@@ -5458,7 +5553,7 @@ pub impl Show for ShellError with output(self, logger) {
 pub extend ShellError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ShellError with to_repr(self) {
+pub impl @debug.Debug for ShellError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5474,12 +5569,12 @@ pub(all) enum SliceConfig {
   ColorIncrement
   ChunkSizes
   ContentionCounter
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GSliceConfig` value.
-pub fn SliceConfig::to_raw(self : SliceConfig) -> Int {
+pub fn SliceConfig::to_raw(self : SliceConfig) -> Int32 {
   match self {
     AlwaysMalloc => 1
     BypassMagazines => 2
@@ -5493,7 +5588,7 @@ pub fn SliceConfig::to_raw(self : SliceConfig) -> Int {
 
 ///|
 /// Map a C `GSliceConfig` value; unknown values become `Unknown(raw)`.
-pub fn SliceConfig::from_raw(raw : Int) -> SliceConfig {
+pub fn SliceConfig::from_raw(raw : Int32) -> SliceConfig {
   match raw {
     1 => AlwaysMalloc
     2 => BypassMagazines
@@ -5506,7 +5601,7 @@ pub fn SliceConfig::from_raw(raw : Int) -> SliceConfig {
 }
 
 ///|
-pub impl Eq for SliceConfig with equal(self, other) {
+pub impl Eq for SliceConfig with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5514,7 +5609,7 @@ pub impl Eq for SliceConfig with equal(self, other) {
 pub extend SliceConfig with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SliceConfig with hash_combine(self, hasher) {
+pub impl Hash for SliceConfig with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5522,7 +5617,7 @@ pub impl Hash for SliceConfig with hash_combine(self, hasher) {
 pub extend SliceConfig with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SliceConfig with output(self, logger) {
+pub impl Show for SliceConfig with fn output(self, logger) {
   let name = match self {
     AlwaysMalloc => "SliceConfig::AlwaysMalloc"
     BypassMagazines => "SliceConfig::BypassMagazines"
@@ -5539,7 +5634,7 @@ pub impl Show for SliceConfig with output(self, logger) {
 pub extend SliceConfig with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SliceConfig with to_repr(self) {
+pub impl @debug.Debug for SliceConfig with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5572,12 +5667,12 @@ pub(all) enum SpawnError {
   Isdir
   Libbad
   Failed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GSpawnError` value.
-pub fn SpawnError::to_raw(self : SpawnError) -> Int {
+pub fn SpawnError::to_raw(self : SpawnError) -> Int32 {
   match self {
     Fork => 0
     Read => 1
@@ -5606,7 +5701,7 @@ pub fn SpawnError::to_raw(self : SpawnError) -> Int {
 
 ///|
 /// Map a C `GSpawnError` value; unknown values become `Unknown(raw)`.
-pub fn SpawnError::from_raw(raw : Int) -> SpawnError {
+pub fn SpawnError::from_raw(raw : Int32) -> SpawnError {
   match raw {
     0 => Fork
     1 => Read
@@ -5633,7 +5728,7 @@ pub fn SpawnError::from_raw(raw : Int) -> SpawnError {
 }
 
 ///|
-pub impl Eq for SpawnError with equal(self, other) {
+pub impl Eq for SpawnError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5641,7 +5736,7 @@ pub impl Eq for SpawnError with equal(self, other) {
 pub extend SpawnError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SpawnError with hash_combine(self, hasher) {
+pub impl Hash for SpawnError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5649,7 +5744,7 @@ pub impl Hash for SpawnError with hash_combine(self, hasher) {
 pub extend SpawnError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SpawnError with output(self, logger) {
+pub impl Show for SpawnError with fn output(self, logger) {
   let name = match self {
     Fork => "SpawnError::Fork"
     Read => "SpawnError::Read"
@@ -5681,7 +5776,7 @@ pub impl Show for SpawnError with output(self, logger) {
 pub extend SpawnError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SpawnError with to_repr(self) {
+pub impl @debug.Debug for SpawnError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5693,19 +5788,19 @@ pub extend SpawnError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.SpawnFlags.html>
 pub(all) struct SpawnFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GSpawnFlags` bits.
-pub fn SpawnFlags::from_raw(raw : UInt) -> SpawnFlags {
+pub fn SpawnFlags::from_raw(raw : UInt32) -> SpawnFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn SpawnFlags::empty() -> SpawnFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -5729,28 +5824,28 @@ pub fn SpawnFlags::is_empty(self : SpawnFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn SpawnFlags::without(self : SpawnFlags, flag : SpawnFlags) -> SpawnFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for SpawnFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for SpawnFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend SpawnFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for SpawnFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for SpawnFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend SpawnFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for SpawnFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for SpawnFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -5759,159 +5854,159 @@ pub extend SpawnFlags with BitXOr::{lxor}
 ///|
 /// no flags, default behaviour
 pub fn SpawnFlags::default() -> SpawnFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags, default behaviour
-pub const SPAWNFLAGS_DEFAULT : UInt = 0U
+pub const SPAWNFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// the parent's open file descriptors will
 /// be inherited by the child; otherwise all descriptors except stdin,
 /// stdout and stderr will be closed before calling exec() in the child.
 pub fn SpawnFlags::leave_descriptors_open() -> SpawnFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the parent's open file descriptors will
 /// be inherited by the child; otherwise all descriptors except stdin,
 /// stdout and stderr will be closed before calling exec() in the child.
-pub const SPAWNFLAGS_LEAVE_DESCRIPTORS_OPEN : UInt = 1U
+pub const SPAWNFLAGS_LEAVE_DESCRIPTORS_OPEN : UInt32 = 1U
 
 ///|
 /// the child will not be automatically reaped;
 /// you must use g_child_watch_add() yourself (or call waitpid() or handle
 /// `SIGCHLD` yourself), or the child will become a zombie.
 pub fn SpawnFlags::do_not_reap_child() -> SpawnFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// the child will not be automatically reaped;
 /// you must use g_child_watch_add() yourself (or call waitpid() or handle
 /// `SIGCHLD` yourself), or the child will become a zombie.
-pub const SPAWNFLAGS_DO_NOT_REAP_CHILD : UInt = 2U
+pub const SPAWNFLAGS_DO_NOT_REAP_CHILD : UInt32 = 2U
 
 ///|
 /// `argv[0]` need not be an absolute path, it will be
 /// looked for in the user's `PATH`.
 pub fn SpawnFlags::search_path() -> SpawnFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// `argv[0]` need not be an absolute path, it will be
 /// looked for in the user's `PATH`.
-pub const SPAWNFLAGS_SEARCH_PATH : UInt = 4U
+pub const SPAWNFLAGS_SEARCH_PATH : UInt32 = 4U
 
 ///|
 /// the child's standard output will be discarded,
 /// instead of going to the same location as the parent's standard output.
 pub fn SpawnFlags::stdout_to_dev_null() -> SpawnFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// the child's standard output will be discarded,
 /// instead of going to the same location as the parent's standard output.
-pub const SPAWNFLAGS_STDOUT_TO_DEV_NULL : UInt = 8U
+pub const SPAWNFLAGS_STDOUT_TO_DEV_NULL : UInt32 = 8U
 
 ///|
 /// the child's standard error will be discarded.
 pub fn SpawnFlags::stderr_to_dev_null() -> SpawnFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// the child's standard error will be discarded.
-pub const SPAWNFLAGS_STDERR_TO_DEV_NULL : UInt = 16U
+pub const SPAWNFLAGS_STDERR_TO_DEV_NULL : UInt32 = 16U
 
 ///|
 /// the child will inherit the parent's standard
 /// input (by default, the child's standard input is attached to `/dev/null`).
 pub fn SpawnFlags::child_inherits_stdin() -> SpawnFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// the child will inherit the parent's standard
 /// input (by default, the child's standard input is attached to `/dev/null`).
-pub const SPAWNFLAGS_CHILD_INHERITS_STDIN : UInt = 32U
+pub const SPAWNFLAGS_CHILD_INHERITS_STDIN : UInt32 = 32U
 
 ///|
 /// the first element of `argv` is the file to
 /// execute, while the remaining elements are the actual argument vector
 /// to pass to the file. Normally g_spawn_async_with_pipes() uses `argv[0]`
 pub fn SpawnFlags::file_and_argv_zero() -> SpawnFlags {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// the first element of `argv` is the file to
 /// execute, while the remaining elements are the actual argument vector
 /// to pass to the file. Normally g_spawn_async_with_pipes() uses `argv[0]`
-pub const SPAWNFLAGS_FILE_AND_ARGV_ZERO : UInt = 64U
+pub const SPAWNFLAGS_FILE_AND_ARGV_ZERO : UInt32 = 64U
 
 ///|
 /// if `argv[0]` is not an absolute path,
 /// it will be looked for in the `PATH` from the passed child environment.
 /// Since: 2.34
 pub fn SpawnFlags::search_path_from_envp() -> SpawnFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// if `argv[0]` is not an absolute path,
 /// it will be looked for in the `PATH` from the passed child environment.
 /// Since: 2.34
-pub const SPAWNFLAGS_SEARCH_PATH_FROM_ENVP : UInt = 128U
+pub const SPAWNFLAGS_SEARCH_PATH_FROM_ENVP : UInt32 = 128U
 
 ///|
 /// create all pipes with the `O_CLOEXEC` flag set.
 /// Since: 2.40
 pub fn SpawnFlags::cloexec_pipes() -> SpawnFlags {
-  { raw: 256U }
+  { raw: 256U, }
 }
 
 ///|
 /// create all pipes with the `O_CLOEXEC` flag set.
 /// Since: 2.40
-pub const SPAWNFLAGS_CLOEXEC_PIPES : UInt = 256U
+pub const SPAWNFLAGS_CLOEXEC_PIPES : UInt32 = 256U
 
 ///|
 /// The child will inherit the parent's standard output.
 pub fn SpawnFlags::child_inherits_stdout() -> SpawnFlags {
-  { raw: 512U }
+  { raw: 512U, }
 }
 
 ///|
 /// The child will inherit the parent's standard output.
-pub const SPAWNFLAGS_CHILD_INHERITS_STDOUT : UInt = 512U
+pub const SPAWNFLAGS_CHILD_INHERITS_STDOUT : UInt32 = 512U
 
 ///|
 /// The child will inherit the parent's standard error.
 pub fn SpawnFlags::child_inherits_stderr() -> SpawnFlags {
-  { raw: 1024U }
+  { raw: 1024U, }
 }
 
 ///|
 /// The child will inherit the parent's standard error.
-pub const SPAWNFLAGS_CHILD_INHERITS_STDERR : UInt = 1024U
+pub const SPAWNFLAGS_CHILD_INHERITS_STDERR : UInt32 = 1024U
 
 ///|
 /// The child's standard input is attached to `/dev/null`.
 pub fn SpawnFlags::stdin_from_dev_null() -> SpawnFlags {
-  { raw: 2048U }
+  { raw: 2048U, }
 }
 
 ///|
 /// The child's standard input is attached to `/dev/null`.
-pub const SPAWNFLAGS_STDIN_FROM_DEV_NULL : UInt = 2048U
+pub const SPAWNFLAGS_STDIN_FROM_DEV_NULL : UInt32 = 2048U
 
 ///|
-pub impl Eq for SpawnFlags with equal(self, other) {
+pub impl Eq for SpawnFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -5919,7 +6014,7 @@ pub impl Eq for SpawnFlags with equal(self, other) {
 pub extend SpawnFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SpawnFlags with hash_combine(self, hasher) {
+pub impl Hash for SpawnFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -5927,7 +6022,7 @@ pub impl Hash for SpawnFlags with hash_combine(self, hasher) {
 pub extend SpawnFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SpawnFlags with output(self, logger) {
+pub impl Show for SpawnFlags with fn output(self, logger) {
   logger.write_string("SpawnFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -5935,7 +6030,7 @@ pub impl Show for SpawnFlags with output(self, logger) {
 pub extend SpawnFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SpawnFlags with to_repr(self) {
+pub impl @debug.Debug for SpawnFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5950,12 +6045,12 @@ pub extend SpawnFlags with @debug.Debug::{to_repr}
 pub(all) enum TestFileType {
   Dist
   Built
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GTestFileType` value.
-pub fn TestFileType::to_raw(self : TestFileType) -> Int {
+pub fn TestFileType::to_raw(self : TestFileType) -> Int32 {
   match self {
     Dist => 0
     Built => 1
@@ -5965,7 +6060,7 @@ pub fn TestFileType::to_raw(self : TestFileType) -> Int {
 
 ///|
 /// Map a C `GTestFileType` value; unknown values become `Unknown(raw)`.
-pub fn TestFileType::from_raw(raw : Int) -> TestFileType {
+pub fn TestFileType::from_raw(raw : Int32) -> TestFileType {
   match raw {
     0 => Dist
     1 => Built
@@ -5974,7 +6069,7 @@ pub fn TestFileType::from_raw(raw : Int) -> TestFileType {
 }
 
 ///|
-pub impl Eq for TestFileType with equal(self, other) {
+pub impl Eq for TestFileType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5982,7 +6077,7 @@ pub impl Eq for TestFileType with equal(self, other) {
 pub extend TestFileType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TestFileType with hash_combine(self, hasher) {
+pub impl Hash for TestFileType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5990,7 +6085,7 @@ pub impl Hash for TestFileType with hash_combine(self, hasher) {
 pub extend TestFileType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TestFileType with output(self, logger) {
+pub impl Show for TestFileType with fn output(self, logger) {
   let name = match self {
     Dist => "TestFileType::Dist"
     Built => "TestFileType::Built"
@@ -6003,7 +6098,7 @@ pub impl Show for TestFileType with output(self, logger) {
 pub extend TestFileType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TestFileType with to_repr(self) {
+pub impl @debug.Debug for TestFileType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6025,12 +6120,12 @@ pub(all) enum TestLogType {
   Message
   StartSuite
   StopSuite
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GTestLogType` value.
-pub fn TestLogType::to_raw(self : TestLogType) -> Int {
+pub fn TestLogType::to_raw(self : TestLogType) -> Int32 {
   match self {
     None => 0
     GError => 1
@@ -6050,7 +6145,7 @@ pub fn TestLogType::to_raw(self : TestLogType) -> Int {
 
 ///|
 /// Map a C `GTestLogType` value; unknown values become `Unknown(raw)`.
-pub fn TestLogType::from_raw(raw : Int) -> TestLogType {
+pub fn TestLogType::from_raw(raw : Int32) -> TestLogType {
   match raw {
     0 => None
     1 => GError
@@ -6069,7 +6164,7 @@ pub fn TestLogType::from_raw(raw : Int) -> TestLogType {
 }
 
 ///|
-pub impl Eq for TestLogType with equal(self, other) {
+pub impl Eq for TestLogType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6077,7 +6172,7 @@ pub impl Eq for TestLogType with equal(self, other) {
 pub extend TestLogType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TestLogType with hash_combine(self, hasher) {
+pub impl Hash for TestLogType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6085,7 +6180,7 @@ pub impl Hash for TestLogType with hash_combine(self, hasher) {
 pub extend TestLogType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TestLogType with output(self, logger) {
+pub impl Show for TestLogType with fn output(self, logger) {
   let name = match self {
     None => "TestLogType::None"
     GError => "TestLogType::GError"
@@ -6108,7 +6203,7 @@ pub impl Show for TestLogType with output(self, logger) {
 pub extend TestLogType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TestLogType with to_repr(self) {
+pub impl @debug.Debug for TestLogType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6122,12 +6217,12 @@ pub(all) enum TestResult {
   Skipped
   Failure
   Incomplete
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GTestResult` value.
-pub fn TestResult::to_raw(self : TestResult) -> Int {
+pub fn TestResult::to_raw(self : TestResult) -> Int32 {
   match self {
     Success => 0
     Skipped => 1
@@ -6139,7 +6234,7 @@ pub fn TestResult::to_raw(self : TestResult) -> Int {
 
 ///|
 /// Map a C `GTestResult` value; unknown values become `Unknown(raw)`.
-pub fn TestResult::from_raw(raw : Int) -> TestResult {
+pub fn TestResult::from_raw(raw : Int32) -> TestResult {
   match raw {
     0 => Success
     1 => Skipped
@@ -6150,7 +6245,7 @@ pub fn TestResult::from_raw(raw : Int) -> TestResult {
 }
 
 ///|
-pub impl Eq for TestResult with equal(self, other) {
+pub impl Eq for TestResult with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6158,7 +6253,7 @@ pub impl Eq for TestResult with equal(self, other) {
 pub extend TestResult with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TestResult with hash_combine(self, hasher) {
+pub impl Hash for TestResult with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6166,7 +6261,7 @@ pub impl Hash for TestResult with hash_combine(self, hasher) {
 pub extend TestResult with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TestResult with output(self, logger) {
+pub impl Show for TestResult with fn output(self, logger) {
   let name = match self {
     Success => "TestResult::Success"
     Skipped => "TestResult::Skipped"
@@ -6181,7 +6276,7 @@ pub impl Show for TestResult with output(self, logger) {
 pub extend TestResult with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TestResult with to_repr(self) {
+pub impl @debug.Debug for TestResult with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6193,30 +6288,36 @@ pub extend TestResult with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.TestSubprocessFlags.html>
 pub(all) struct TestSubprocessFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GTestSubprocessFlags` bits.
-pub fn TestSubprocessFlags::from_raw(raw : UInt) -> TestSubprocessFlags {
+pub fn TestSubprocessFlags::from_raw(raw : UInt32) -> TestSubprocessFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn TestSubprocessFlags::empty() -> TestSubprocessFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn TestSubprocessFlags::contains(self : TestSubprocessFlags, flag : TestSubprocessFlags) -> Bool {
+pub fn TestSubprocessFlags::contains(
+  self : TestSubprocessFlags,
+  flag : TestSubprocessFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn TestSubprocessFlags::intersects(self : TestSubprocessFlags, flag : TestSubprocessFlags) -> Bool {
+pub fn TestSubprocessFlags::intersects(
+  self : TestSubprocessFlags,
+  flag : TestSubprocessFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -6228,29 +6329,32 @@ pub fn TestSubprocessFlags::is_empty(self : TestSubprocessFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn TestSubprocessFlags::without(self : TestSubprocessFlags, flag : TestSubprocessFlags) -> TestSubprocessFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn TestSubprocessFlags::without(
+  self : TestSubprocessFlags,
+  flag : TestSubprocessFlags,
+) -> TestSubprocessFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for TestSubprocessFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for TestSubprocessFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend TestSubprocessFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for TestSubprocessFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for TestSubprocessFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend TestSubprocessFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for TestSubprocessFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for TestSubprocessFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -6259,69 +6363,69 @@ pub extend TestSubprocessFlags with BitXOr::{lxor}
 ///|
 /// Default behaviour.
 pub fn TestSubprocessFlags::default() -> TestSubprocessFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Default behaviour.
-pub const TESTSUBPROCESSFLAGS_DEFAULT : UInt = 0U
+pub const TESTSUBPROCESSFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// If this flag is given, the child
 /// process will inherit the parent's stdin. Otherwise, the child's
 /// stdin is redirected to `/dev/null`.
 pub fn TestSubprocessFlags::inherit_stdin() -> TestSubprocessFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// If this flag is given, the child
 /// process will inherit the parent's stdin. Otherwise, the child's
 /// stdin is redirected to `/dev/null`.
-pub const TESTSUBPROCESSFLAGS_INHERIT_STDIN : UInt = 1U
+pub const TESTSUBPROCESSFLAGS_INHERIT_STDIN : UInt32 = 1U
 
 ///|
 /// If this flag is given, the child
 /// process will inherit the parent's stdout. Otherwise, the child's
 /// stdout will not be visible, but it will be captured to allow
 pub fn TestSubprocessFlags::inherit_stdout() -> TestSubprocessFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// If this flag is given, the child
 /// process will inherit the parent's stdout. Otherwise, the child's
 /// stdout will not be visible, but it will be captured to allow
-pub const TESTSUBPROCESSFLAGS_INHERIT_STDOUT : UInt = 2U
+pub const TESTSUBPROCESSFLAGS_INHERIT_STDOUT : UInt32 = 2U
 
 ///|
 /// If this flag is given, the child
 /// process will inherit the parent's stderr. Otherwise, the child's
 /// stderr will not be visible, but it will be captured to allow
 pub fn TestSubprocessFlags::inherit_stderr() -> TestSubprocessFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// If this flag is given, the child
 /// process will inherit the parent's stderr. Otherwise, the child's
 /// stderr will not be visible, but it will be captured to allow
-pub const TESTSUBPROCESSFLAGS_INHERIT_STDERR : UInt = 4U
+pub const TESTSUBPROCESSFLAGS_INHERIT_STDERR : UInt32 = 4U
 
 ///|
 /// If this flag is given, the
 /// child process will inherit the parent’s open file descriptors.
 pub fn TestSubprocessFlags::inherit_descriptors() -> TestSubprocessFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// If this flag is given, the
 /// child process will inherit the parent’s open file descriptors.
-pub const TESTSUBPROCESSFLAGS_INHERIT_DESCRIPTORS : UInt = 8U
+pub const TESTSUBPROCESSFLAGS_INHERIT_DESCRIPTORS : UInt32 = 8U
 
 ///|
-pub impl Eq for TestSubprocessFlags with equal(self, other) {
+pub impl Eq for TestSubprocessFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -6329,7 +6433,7 @@ pub impl Eq for TestSubprocessFlags with equal(self, other) {
 pub extend TestSubprocessFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TestSubprocessFlags with hash_combine(self, hasher) {
+pub impl Hash for TestSubprocessFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -6337,7 +6441,7 @@ pub impl Hash for TestSubprocessFlags with hash_combine(self, hasher) {
 pub extend TestSubprocessFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TestSubprocessFlags with output(self, logger) {
+pub impl Show for TestSubprocessFlags with fn output(self, logger) {
   logger.write_string("TestSubprocessFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -6345,7 +6449,7 @@ pub impl Show for TestSubprocessFlags with output(self, logger) {
 pub extend TestSubprocessFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TestSubprocessFlags with to_repr(self) {
+pub impl @debug.Debug for TestSubprocessFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6357,30 +6461,36 @@ pub extend TestSubprocessFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.TestTrapFlags.html>
 pub(all) struct TestTrapFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GTestTrapFlags` bits.
-pub fn TestTrapFlags::from_raw(raw : UInt) -> TestTrapFlags {
+pub fn TestTrapFlags::from_raw(raw : UInt32) -> TestTrapFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn TestTrapFlags::empty() -> TestTrapFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn TestTrapFlags::contains(self : TestTrapFlags, flag : TestTrapFlags) -> Bool {
+pub fn TestTrapFlags::contains(
+  self : TestTrapFlags,
+  flag : TestTrapFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn TestTrapFlags::intersects(self : TestTrapFlags, flag : TestTrapFlags) -> Bool {
+pub fn TestTrapFlags::intersects(
+  self : TestTrapFlags,
+  flag : TestTrapFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -6392,29 +6502,32 @@ pub fn TestTrapFlags::is_empty(self : TestTrapFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn TestTrapFlags::without(self : TestTrapFlags, flag : TestTrapFlags) -> TestTrapFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn TestTrapFlags::without(
+  self : TestTrapFlags,
+  flag : TestTrapFlags,
+) -> TestTrapFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for TestTrapFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for TestTrapFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend TestTrapFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for TestTrapFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for TestTrapFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend TestTrapFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for TestTrapFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for TestTrapFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -6423,57 +6536,57 @@ pub extend TestTrapFlags with BitXOr::{lxor}
 ///|
 /// Default behaviour.
 pub fn TestTrapFlags::default() -> TestTrapFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Default behaviour.
-pub const TESTTRAPFLAGS_DEFAULT : UInt = 0U
+pub const TESTTRAPFLAGS_DEFAULT : UInt32 = 0U
 
 ///|
 /// Redirect stdout of the test child to
 /// `/dev/null` so it cannot be observed on the console during test
 /// runs. The actual output is still captured though to allow later
 pub fn TestTrapFlags::silence_stdout() -> TestTrapFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// Redirect stdout of the test child to
 /// `/dev/null` so it cannot be observed on the console during test
 /// runs. The actual output is still captured though to allow later
-pub const TESTTRAPFLAGS_SILENCE_STDOUT : UInt = 128U
+pub const TESTTRAPFLAGS_SILENCE_STDOUT : UInt32 = 128U
 
 ///|
 /// Redirect stderr of the test child to
 /// `/dev/null` so it cannot be observed on the console during test
 /// runs. The actual output is still captured though to allow later
 pub fn TestTrapFlags::silence_stderr() -> TestTrapFlags {
-  { raw: 256U }
+  { raw: 256U, }
 }
 
 ///|
 /// Redirect stderr of the test child to
 /// `/dev/null` so it cannot be observed on the console during test
 /// runs. The actual output is still captured though to allow later
-pub const TESTTRAPFLAGS_SILENCE_STDERR : UInt = 256U
+pub const TESTTRAPFLAGS_SILENCE_STDERR : UInt32 = 256U
 
 ///|
 /// If this flag is given, stdin of the
 /// child process is shared with stdin of its parent process.
 /// It is redirected to `/dev/null` otherwise.
 pub fn TestTrapFlags::inherit_stdin() -> TestTrapFlags {
-  { raw: 512U }
+  { raw: 512U, }
 }
 
 ///|
 /// If this flag is given, stdin of the
 /// child process is shared with stdin of its parent process.
 /// It is redirected to `/dev/null` otherwise.
-pub const TESTTRAPFLAGS_INHERIT_STDIN : UInt = 512U
+pub const TESTTRAPFLAGS_INHERIT_STDIN : UInt32 = 512U
 
 ///|
-pub impl Eq for TestTrapFlags with equal(self, other) {
+pub impl Eq for TestTrapFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -6481,7 +6594,7 @@ pub impl Eq for TestTrapFlags with equal(self, other) {
 pub extend TestTrapFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TestTrapFlags with hash_combine(self, hasher) {
+pub impl Hash for TestTrapFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -6489,7 +6602,7 @@ pub impl Hash for TestTrapFlags with hash_combine(self, hasher) {
 pub extend TestTrapFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TestTrapFlags with output(self, logger) {
+pub impl Show for TestTrapFlags with fn output(self, logger) {
   logger.write_string("TestTrapFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -6497,7 +6610,7 @@ pub impl Show for TestTrapFlags with output(self, logger) {
 pub extend TestTrapFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TestTrapFlags with to_repr(self) {
+pub impl @debug.Debug for TestTrapFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6510,12 +6623,12 @@ pub extend TestTrapFlags with @debug.Debug::{to_repr}
 /// Docs: <https://docs.gtk.org/glib/enum.ThreadError.html>
 pub(all) enum ThreadError {
   ThreadErrorAgain
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GThreadError` value.
-pub fn ThreadError::to_raw(self : ThreadError) -> Int {
+pub fn ThreadError::to_raw(self : ThreadError) -> Int32 {
   match self {
     ThreadErrorAgain => 0
     Unknown(v) => v
@@ -6524,7 +6637,7 @@ pub fn ThreadError::to_raw(self : ThreadError) -> Int {
 
 ///|
 /// Map a C `GThreadError` value; unknown values become `Unknown(raw)`.
-pub fn ThreadError::from_raw(raw : Int) -> ThreadError {
+pub fn ThreadError::from_raw(raw : Int32) -> ThreadError {
   match raw {
     0 => ThreadErrorAgain
     v => Unknown(v)
@@ -6532,7 +6645,7 @@ pub fn ThreadError::from_raw(raw : Int) -> ThreadError {
 }
 
 ///|
-pub impl Eq for ThreadError with equal(self, other) {
+pub impl Eq for ThreadError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6540,7 +6653,7 @@ pub impl Eq for ThreadError with equal(self, other) {
 pub extend ThreadError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ThreadError with hash_combine(self, hasher) {
+pub impl Hash for ThreadError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6548,7 +6661,7 @@ pub impl Hash for ThreadError with hash_combine(self, hasher) {
 pub extend ThreadError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ThreadError with output(self, logger) {
+pub impl Show for ThreadError with fn output(self, logger) {
   let name = match self {
     ThreadErrorAgain => "ThreadError::ThreadErrorAgain"
     Unknown(v) => "ThreadError::Unknown(\{v})"
@@ -6560,7 +6673,7 @@ pub impl Show for ThreadError with output(self, logger) {
 pub extend ThreadError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ThreadError with to_repr(self) {
+pub impl @debug.Debug for ThreadError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6576,12 +6689,12 @@ pub(all) enum ThreadPriority {
   Normal
   High
   Urgent
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GThreadPriority` value.
-pub fn ThreadPriority::to_raw(self : ThreadPriority) -> Int {
+pub fn ThreadPriority::to_raw(self : ThreadPriority) -> Int32 {
   match self {
     Low => 0
     Normal => 1
@@ -6593,7 +6706,7 @@ pub fn ThreadPriority::to_raw(self : ThreadPriority) -> Int {
 
 ///|
 /// Map a C `GThreadPriority` value; unknown values become `Unknown(raw)`.
-pub fn ThreadPriority::from_raw(raw : Int) -> ThreadPriority {
+pub fn ThreadPriority::from_raw(raw : Int32) -> ThreadPriority {
   match raw {
     0 => Low
     1 => Normal
@@ -6604,7 +6717,7 @@ pub fn ThreadPriority::from_raw(raw : Int) -> ThreadPriority {
 }
 
 ///|
-pub impl Eq for ThreadPriority with equal(self, other) {
+pub impl Eq for ThreadPriority with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6612,7 +6725,7 @@ pub impl Eq for ThreadPriority with equal(self, other) {
 pub extend ThreadPriority with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ThreadPriority with hash_combine(self, hasher) {
+pub impl Hash for ThreadPriority with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6620,7 +6733,7 @@ pub impl Hash for ThreadPriority with hash_combine(self, hasher) {
 pub extend ThreadPriority with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ThreadPriority with output(self, logger) {
+pub impl Show for ThreadPriority with fn output(self, logger) {
   let name = match self {
     Low => "ThreadPriority::Low"
     Normal => "ThreadPriority::Normal"
@@ -6635,7 +6748,7 @@ pub impl Show for ThreadPriority with output(self, logger) {
 pub extend ThreadPriority with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ThreadPriority with to_repr(self) {
+pub impl @debug.Debug for ThreadPriority with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6650,12 +6763,12 @@ pub(all) enum TimeType {
   Standard
   Daylight
   Universal
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GTimeType` value.
-pub fn TimeType::to_raw(self : TimeType) -> Int {
+pub fn TimeType::to_raw(self : TimeType) -> Int32 {
   match self {
     Standard => 0
     Daylight => 1
@@ -6666,7 +6779,7 @@ pub fn TimeType::to_raw(self : TimeType) -> Int {
 
 ///|
 /// Map a C `GTimeType` value; unknown values become `Unknown(raw)`.
-pub fn TimeType::from_raw(raw : Int) -> TimeType {
+pub fn TimeType::from_raw(raw : Int32) -> TimeType {
   match raw {
     0 => Standard
     1 => Daylight
@@ -6676,7 +6789,7 @@ pub fn TimeType::from_raw(raw : Int) -> TimeType {
 }
 
 ///|
-pub impl Eq for TimeType with equal(self, other) {
+pub impl Eq for TimeType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6684,7 +6797,7 @@ pub impl Eq for TimeType with equal(self, other) {
 pub extend TimeType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TimeType with hash_combine(self, hasher) {
+pub impl Hash for TimeType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6692,7 +6805,7 @@ pub impl Hash for TimeType with hash_combine(self, hasher) {
 pub extend TimeType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TimeType with output(self, logger) {
+pub impl Show for TimeType with fn output(self, logger) {
   let name = match self {
     Standard => "TimeType::Standard"
     Daylight => "TimeType::Daylight"
@@ -6706,7 +6819,7 @@ pub impl Show for TimeType with output(self, logger) {
 pub extend TimeType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TimeType with to_repr(self) {
+pub impl @debug.Debug for TimeType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6742,12 +6855,12 @@ pub(all) enum TokenType {
   IdentifierNull
   CommentSingle
   CommentMulti
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GTokenType` value.
-pub fn TokenType::to_raw(self : TokenType) -> Int {
+pub fn TokenType::to_raw(self : TokenType) -> Int32 {
   match self {
     Eof => 0
     LeftParen => 40
@@ -6778,7 +6891,7 @@ pub fn TokenType::to_raw(self : TokenType) -> Int {
 
 ///|
 /// Map a C `GTokenType` value; unknown values become `Unknown(raw)`.
-pub fn TokenType::from_raw(raw : Int) -> TokenType {
+pub fn TokenType::from_raw(raw : Int32) -> TokenType {
   match raw {
     0 => Eof
     40 => LeftParen
@@ -6808,7 +6921,7 @@ pub fn TokenType::from_raw(raw : Int) -> TokenType {
 }
 
 ///|
-pub impl Eq for TokenType with equal(self, other) {
+pub impl Eq for TokenType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6816,7 +6929,7 @@ pub impl Eq for TokenType with equal(self, other) {
 pub extend TokenType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TokenType with hash_combine(self, hasher) {
+pub impl Hash for TokenType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6824,7 +6937,7 @@ pub impl Hash for TokenType with hash_combine(self, hasher) {
 pub extend TokenType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TokenType with output(self, logger) {
+pub impl Show for TokenType with fn output(self, logger) {
   let name = match self {
     Eof => "TokenType::Eof"
     LeftParen => "TokenType::LeftParen"
@@ -6858,7 +6971,7 @@ pub impl Show for TokenType with output(self, logger) {
 pub extend TokenType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TokenType with to_repr(self) {
+pub impl @debug.Debug for TokenType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6871,30 +6984,36 @@ pub extend TokenType with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.TraverseFlags.html>
 pub(all) struct TraverseFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GTraverseFlags` bits.
-pub fn TraverseFlags::from_raw(raw : UInt) -> TraverseFlags {
+pub fn TraverseFlags::from_raw(raw : UInt32) -> TraverseFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn TraverseFlags::empty() -> TraverseFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn TraverseFlags::contains(self : TraverseFlags, flag : TraverseFlags) -> Bool {
+pub fn TraverseFlags::contains(
+  self : TraverseFlags,
+  flag : TraverseFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn TraverseFlags::intersects(self : TraverseFlags, flag : TraverseFlags) -> Bool {
+pub fn TraverseFlags::intersects(
+  self : TraverseFlags,
+  flag : TraverseFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -6906,29 +7025,32 @@ pub fn TraverseFlags::is_empty(self : TraverseFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn TraverseFlags::without(self : TraverseFlags, flag : TraverseFlags) -> TraverseFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn TraverseFlags::without(
+  self : TraverseFlags,
+  flag : TraverseFlags,
+) -> TraverseFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for TraverseFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for TraverseFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend TraverseFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for TraverseFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for TraverseFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend TraverseFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for TraverseFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for TraverseFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -6939,71 +7061,71 @@ pub extend TraverseFlags with BitXOr::{lxor}
 /// been introduced in 2.6, for older version use
 /// %G_TRAVERSE_LEAFS.
 pub fn TraverseFlags::leaves() -> TraverseFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// only leaf nodes should be visited. This name has
 /// been introduced in 2.6, for older version use
 /// %G_TRAVERSE_LEAFS.
-pub const TRAVERSEFLAGS_LEAVES : UInt = 1U
+pub const TRAVERSEFLAGS_LEAVES : UInt32 = 1U
 
 ///|
 /// only non-leaf nodes should be visited. This
 /// name has been introduced in 2.6, for older
 /// version use %G_TRAVERSE_NON_LEAFS.
 pub fn TraverseFlags::non_leaves() -> TraverseFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// only non-leaf nodes should be visited. This
 /// name has been introduced in 2.6, for older
 /// version use %G_TRAVERSE_NON_LEAFS.
-pub const TRAVERSEFLAGS_NON_LEAVES : UInt = 2U
+pub const TRAVERSEFLAGS_NON_LEAVES : UInt32 = 2U
 
 ///|
 /// all nodes should be visited.
 pub fn TraverseFlags::all() -> TraverseFlags {
-  { raw: 3U }
+  { raw: 3U, }
 }
 
 ///|
 /// all nodes should be visited.
-pub const TRAVERSEFLAGS_ALL : UInt = 3U
+pub const TRAVERSEFLAGS_ALL : UInt32 = 3U
 
 ///|
 /// a mask of all traverse flags.
 pub fn TraverseFlags::mask() -> TraverseFlags {
-  { raw: 3U }
+  { raw: 3U, }
 }
 
 ///|
 /// a mask of all traverse flags.
-pub const TRAVERSEFLAGS_MASK : UInt = 3U
+pub const TRAVERSEFLAGS_MASK : UInt32 = 3U
 
 ///|
 /// identical to %G_TRAVERSE_LEAVES.
 pub fn TraverseFlags::leafs() -> TraverseFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// identical to %G_TRAVERSE_LEAVES.
-pub const TRAVERSEFLAGS_LEAFS : UInt = 1U
+pub const TRAVERSEFLAGS_LEAFS : UInt32 = 1U
 
 ///|
 /// identical to %G_TRAVERSE_NON_LEAVES.
 pub fn TraverseFlags::non_leafs() -> TraverseFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// identical to %G_TRAVERSE_NON_LEAVES.
-pub const TRAVERSEFLAGS_NON_LEAFS : UInt = 2U
+pub const TRAVERSEFLAGS_NON_LEAFS : UInt32 = 2U
 
 ///|
-pub impl Eq for TraverseFlags with equal(self, other) {
+pub impl Eq for TraverseFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -7011,7 +7133,7 @@ pub impl Eq for TraverseFlags with equal(self, other) {
 pub extend TraverseFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TraverseFlags with hash_combine(self, hasher) {
+pub impl Hash for TraverseFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -7019,7 +7141,7 @@ pub impl Hash for TraverseFlags with hash_combine(self, hasher) {
 pub extend TraverseFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TraverseFlags with output(self, logger) {
+pub impl Show for TraverseFlags with fn output(self, logger) {
   logger.write_string("TraverseFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -7027,7 +7149,7 @@ pub impl Show for TraverseFlags with output(self, logger) {
 pub extend TraverseFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TraverseFlags with to_repr(self) {
+pub impl @debug.Debug for TraverseFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7044,12 +7166,12 @@ pub(all) enum TraverseType {
   PreOrder
   PostOrder
   LevelOrder
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GTraverseType` value.
-pub fn TraverseType::to_raw(self : TraverseType) -> Int {
+pub fn TraverseType::to_raw(self : TraverseType) -> Int32 {
   match self {
     InOrder => 0
     PreOrder => 1
@@ -7061,7 +7183,7 @@ pub fn TraverseType::to_raw(self : TraverseType) -> Int {
 
 ///|
 /// Map a C `GTraverseType` value; unknown values become `Unknown(raw)`.
-pub fn TraverseType::from_raw(raw : Int) -> TraverseType {
+pub fn TraverseType::from_raw(raw : Int32) -> TraverseType {
   match raw {
     0 => InOrder
     1 => PreOrder
@@ -7072,7 +7194,7 @@ pub fn TraverseType::from_raw(raw : Int) -> TraverseType {
 }
 
 ///|
-pub impl Eq for TraverseType with equal(self, other) {
+pub impl Eq for TraverseType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -7080,7 +7202,7 @@ pub impl Eq for TraverseType with equal(self, other) {
 pub extend TraverseType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TraverseType with hash_combine(self, hasher) {
+pub impl Hash for TraverseType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -7088,7 +7210,7 @@ pub impl Hash for TraverseType with hash_combine(self, hasher) {
 pub extend TraverseType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TraverseType with output(self, logger) {
+pub impl Show for TraverseType with fn output(self, logger) {
   let name = match self {
     InOrder => "TraverseType::InOrder"
     PreOrder => "TraverseType::PreOrder"
@@ -7103,7 +7225,7 @@ pub impl Show for TraverseType with output(self, logger) {
 pub extend TraverseType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TraverseType with to_repr(self) {
+pub impl @debug.Debug for TraverseType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7164,12 +7286,12 @@ pub(all) enum UnicodeBreakType {
   AksaraStart
   ViramaFinal
   Virama
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GUnicodeBreakType` value.
-pub fn UnicodeBreakType::to_raw(self : UnicodeBreakType) -> Int {
+pub fn UnicodeBreakType::to_raw(self : UnicodeBreakType) -> Int32 {
   match self {
     Mandatory => 0
     CarriageReturn => 1
@@ -7226,7 +7348,7 @@ pub fn UnicodeBreakType::to_raw(self : UnicodeBreakType) -> Int {
 
 ///|
 /// Map a C `GUnicodeBreakType` value; unknown values become `Unknown(raw)`.
-pub fn UnicodeBreakType::from_raw(raw : Int) -> UnicodeBreakType {
+pub fn UnicodeBreakType::from_raw(raw : Int32) -> UnicodeBreakType {
   match raw {
     0 => Mandatory
     1 => CarriageReturn
@@ -7281,7 +7403,7 @@ pub fn UnicodeBreakType::from_raw(raw : Int) -> UnicodeBreakType {
 }
 
 ///|
-pub impl Eq for UnicodeBreakType with equal(self, other) {
+pub impl Eq for UnicodeBreakType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -7289,7 +7411,7 @@ pub impl Eq for UnicodeBreakType with equal(self, other) {
 pub extend UnicodeBreakType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UnicodeBreakType with hash_combine(self, hasher) {
+pub impl Hash for UnicodeBreakType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -7297,7 +7419,7 @@ pub impl Hash for UnicodeBreakType with hash_combine(self, hasher) {
 pub extend UnicodeBreakType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UnicodeBreakType with output(self, logger) {
+pub impl Show for UnicodeBreakType with fn output(self, logger) {
   let name = match self {
     Mandatory => "UnicodeBreakType::Mandatory"
     CarriageReturn => "UnicodeBreakType::CarriageReturn"
@@ -7357,7 +7479,7 @@ pub impl Show for UnicodeBreakType with output(self, logger) {
 pub extend UnicodeBreakType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UnicodeBreakType with to_repr(self) {
+pub impl @debug.Debug for UnicodeBreakType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7537,12 +7659,12 @@ pub(all) enum UnicodeScript {
   Math
   Kawi
   NagMundari
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GUnicodeScript` value.
-pub fn UnicodeScript::to_raw(self : UnicodeScript) -> Int {
+pub fn UnicodeScript::to_raw(self : UnicodeScript) -> Int32 {
   match self {
     InvalidCode => -1
     Common => 0
@@ -7716,7 +7838,7 @@ pub fn UnicodeScript::to_raw(self : UnicodeScript) -> Int {
 
 ///|
 /// Map a C `GUnicodeScript` value; unknown values become `Unknown(raw)`.
-pub fn UnicodeScript::from_raw(raw : Int) -> UnicodeScript {
+pub fn UnicodeScript::from_raw(raw : Int32) -> UnicodeScript {
   match raw {
     -1 => InvalidCode
     0 => Common
@@ -7889,7 +8011,7 @@ pub fn UnicodeScript::from_raw(raw : Int) -> UnicodeScript {
 }
 
 ///|
-pub impl Eq for UnicodeScript with equal(self, other) {
+pub impl Eq for UnicodeScript with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -7897,7 +8019,7 @@ pub impl Eq for UnicodeScript with equal(self, other) {
 pub extend UnicodeScript with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UnicodeScript with hash_combine(self, hasher) {
+pub impl Hash for UnicodeScript with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -7905,7 +8027,7 @@ pub impl Hash for UnicodeScript with hash_combine(self, hasher) {
 pub extend UnicodeScript with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UnicodeScript with output(self, logger) {
+pub impl Show for UnicodeScript with fn output(self, logger) {
   let name = match self {
     InvalidCode => "UnicodeScript::InvalidCode"
     Common => "UnicodeScript::Common"
@@ -8082,7 +8204,7 @@ pub impl Show for UnicodeScript with output(self, logger) {
 pub extend UnicodeScript with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UnicodeScript with to_repr(self) {
+pub impl @debug.Debug for UnicodeScript with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8090,7 +8212,9 @@ pub impl @debug.Debug for UnicodeScript with to_repr(self) {
 pub extend UnicodeScript with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_g_unicode_script_from_iso15924_function_UnicodeScript(p_0 : UInt) -> Int = "mbt_glib_g_unicode_script_from_iso15924"
+extern "C" fn c_g_unicode_script_from_iso15924_function_UnicodeScript(
+  p_0 : UInt32,
+) -> Int32 = "mbt_glib_g_unicode_script_from_iso15924"
 
 ///|
 /// Looks up the Unicode script for @iso15924.  ISO 15924 assigns four-letter
@@ -8098,13 +8222,15 @@ extern "C" fn c_g_unicode_script_from_iso15924_function_UnicodeScript(p_0 : UInt
 /// This function accepts four letter codes encoded as a @guint32 in a
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.UnicodeScript.from_iso15924.html>
-pub fn UnicodeScript::from_iso15924(iso15924 : UInt) -> UnicodeScript {
+pub fn UnicodeScript::from_iso15924(iso15924 : UInt32) -> UnicodeScript {
   let raw = c_g_unicode_script_from_iso15924_function_UnicodeScript(iso15924)
   UnicodeScript::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_g_unicode_script_to_iso15924_function_UnicodeScript(p_0 : Int) -> UInt = "mbt_glib_g_unicode_script_to_iso15924"
+extern "C" fn c_g_unicode_script_to_iso15924_function_UnicodeScript(
+  p_0 : Int32,
+) -> UInt32 = "mbt_glib_g_unicode_script_to_iso15924"
 
 ///|
 /// Looks up the ISO 15924 code for @script.  ISO 15924 assigns four-letter
@@ -8112,8 +8238,10 @@ extern "C" fn c_g_unicode_script_to_iso15924_function_UnicodeScript(p_0 : Int) -
 /// four letter codes are encoded as a @guint32 by this function in a
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.UnicodeScript.to_iso15924.html>
-pub fn UnicodeScript::to_iso15924(script : UnicodeScript) -> UInt {
-  let raw = c_g_unicode_script_to_iso15924_function_UnicodeScript(script.to_raw())
+pub fn UnicodeScript::to_iso15924(script : UnicodeScript) -> UInt32 {
+  let raw = c_g_unicode_script_to_iso15924_function_UnicodeScript(
+    script.to_raw(),
+  )
   raw
 }
 
@@ -8154,12 +8282,12 @@ pub(all) enum UnicodeType {
   LineSeparator
   ParagraphSeparator
   SpaceSeparator
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GUnicodeType` value.
-pub fn UnicodeType::to_raw(self : UnicodeType) -> Int {
+pub fn UnicodeType::to_raw(self : UnicodeType) -> Int32 {
   match self {
     Control => 0
     Format => 1
@@ -8197,7 +8325,7 @@ pub fn UnicodeType::to_raw(self : UnicodeType) -> Int {
 
 ///|
 /// Map a C `GUnicodeType` value; unknown values become `Unknown(raw)`.
-pub fn UnicodeType::from_raw(raw : Int) -> UnicodeType {
+pub fn UnicodeType::from_raw(raw : Int32) -> UnicodeType {
   match raw {
     0 => Control
     1 => Format
@@ -8234,7 +8362,7 @@ pub fn UnicodeType::from_raw(raw : Int) -> UnicodeType {
 }
 
 ///|
-pub impl Eq for UnicodeType with equal(self, other) {
+pub impl Eq for UnicodeType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -8242,7 +8370,7 @@ pub impl Eq for UnicodeType with equal(self, other) {
 pub extend UnicodeType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UnicodeType with hash_combine(self, hasher) {
+pub impl Hash for UnicodeType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -8250,7 +8378,7 @@ pub impl Hash for UnicodeType with hash_combine(self, hasher) {
 pub extend UnicodeType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UnicodeType with output(self, logger) {
+pub impl Show for UnicodeType with fn output(self, logger) {
   let name = match self {
     Control => "UnicodeType::Control"
     Format => "UnicodeType::Format"
@@ -8291,7 +8419,7 @@ pub impl Show for UnicodeType with output(self, logger) {
 pub extend UnicodeType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UnicodeType with to_repr(self) {
+pub impl @debug.Debug for UnicodeType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8313,12 +8441,12 @@ pub(all) enum UriError {
   BadPath
   BadQuery
   BadFragment
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GUriError` value.
-pub fn UriError::to_raw(self : UriError) -> Int {
+pub fn UriError::to_raw(self : UriError) -> Int32 {
   match self {
     Failed => 0
     BadScheme => 1
@@ -8336,7 +8464,7 @@ pub fn UriError::to_raw(self : UriError) -> Int {
 
 ///|
 /// Map a C `GUriError` value; unknown values become `Unknown(raw)`.
-pub fn UriError::from_raw(raw : Int) -> UriError {
+pub fn UriError::from_raw(raw : Int32) -> UriError {
   match raw {
     0 => Failed
     1 => BadScheme
@@ -8353,7 +8481,7 @@ pub fn UriError::from_raw(raw : Int) -> UriError {
 }
 
 ///|
-pub impl Eq for UriError with equal(self, other) {
+pub impl Eq for UriError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -8361,7 +8489,7 @@ pub impl Eq for UriError with equal(self, other) {
 pub extend UriError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UriError with hash_combine(self, hasher) {
+pub impl Hash for UriError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -8369,7 +8497,7 @@ pub impl Hash for UriError with hash_combine(self, hasher) {
 pub extend UriError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UriError with output(self, logger) {
+pub impl Show for UriError with fn output(self, logger) {
   let name = match self {
     Failed => "UriError::Failed"
     BadScheme => "UriError::BadScheme"
@@ -8390,7 +8518,7 @@ pub impl Show for UriError with output(self, logger) {
 pub extend UriError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UriError with to_repr(self) {
+pub impl @debug.Debug for UriError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8402,19 +8530,19 @@ pub extend UriError with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.UriFlags.html>
 pub(all) struct UriFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GUriFlags` bits.
-pub fn UriFlags::from_raw(raw : UInt) -> UriFlags {
+pub fn UriFlags::from_raw(raw : UInt32) -> UriFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn UriFlags::empty() -> UriFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -8438,28 +8566,28 @@ pub fn UriFlags::is_empty(self : UriFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn UriFlags::without(self : UriFlags, flag : UriFlags) -> UriFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for UriFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for UriFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend UriFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for UriFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for UriFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend UriFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for UriFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for UriFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -8468,131 +8596,131 @@ pub extend UriFlags with BitXOr::{lxor}
 ///|
 /// No flags set.
 pub fn UriFlags::none() -> UriFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flags set.
-pub const URIFLAGS_NONE : UInt = 0U
+pub const URIFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Parse the URI more relaxedly than the
 /// [RFC 3986](https://tools.ietf.org/html/rfc3986) grammar specifies,
 /// fixing up or ignoring common mistakes in URIs coming from external
 pub fn UriFlags::parse_relaxed() -> UriFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Parse the URI more relaxedly than the
 /// [RFC 3986](https://tools.ietf.org/html/rfc3986) grammar specifies,
 /// fixing up or ignoring common mistakes in URIs coming from external
-pub const URIFLAGS_PARSE_RELAXED : UInt = 1U
+pub const URIFLAGS_PARSE_RELAXED : UInt32 = 1U
 
 ///|
 /// The userinfo field may contain a password,
 /// which will be separated from the username by `:`.
 pub fn UriFlags::has_password() -> UriFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The userinfo field may contain a password,
 /// which will be separated from the username by `:`.
-pub const URIFLAGS_HAS_PASSWORD : UInt = 2U
+pub const URIFLAGS_HAS_PASSWORD : UInt32 = 2U
 
 ///|
 /// The userinfo may contain additional
 /// authentication-related parameters, which will be separated from
 /// the username and/or password by `;`.
 pub fn UriFlags::has_auth_params() -> UriFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// The userinfo may contain additional
 /// authentication-related parameters, which will be separated from
 /// the username and/or password by `;`.
-pub const URIFLAGS_HAS_AUTH_PARAMS : UInt = 4U
+pub const URIFLAGS_HAS_AUTH_PARAMS : UInt32 = 4U
 
 ///|
 /// When parsing a URI, this indicates that `%`-encoded
 /// characters in the userinfo, path, query, and fragment fields
 /// should not be decoded. (And likewise the host field if
 pub fn UriFlags::encoded() -> UriFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// When parsing a URI, this indicates that `%`-encoded
 /// characters in the userinfo, path, query, and fragment fields
 /// should not be decoded. (And likewise the host field if
-pub const URIFLAGS_ENCODED : UInt = 8U
+pub const URIFLAGS_ENCODED : UInt32 = 8U
 
 ///|
 /// The host component should not be assumed to be a
 /// DNS hostname or IP address (for example, for `smb` URIs with NetBIOS
 /// hostnames).
 pub fn UriFlags::non_dns() -> UriFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The host component should not be assumed to be a
 /// DNS hostname or IP address (for example, for `smb` URIs with NetBIOS
 /// hostnames).
-pub const URIFLAGS_NON_DNS : UInt = 16U
+pub const URIFLAGS_NON_DNS : UInt32 = 16U
 
 ///|
 /// Same as %G_URI_FLAGS_ENCODED, for the query
 /// field only.
 pub fn UriFlags::encoded_query() -> UriFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// Same as %G_URI_FLAGS_ENCODED, for the query
 /// field only.
-pub const URIFLAGS_ENCODED_QUERY : UInt = 32U
+pub const URIFLAGS_ENCODED_QUERY : UInt32 = 32U
 
 ///|
 /// Same as %G_URI_FLAGS_ENCODED, for the path only.
 pub fn UriFlags::encoded_path() -> UriFlags {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// Same as %G_URI_FLAGS_ENCODED, for the path only.
-pub const URIFLAGS_ENCODED_PATH : UInt = 64U
+pub const URIFLAGS_ENCODED_PATH : UInt32 = 64U
 
 ///|
 /// Same as %G_URI_FLAGS_ENCODED, for the
 /// fragment only.
 pub fn UriFlags::encoded_fragment() -> UriFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// Same as %G_URI_FLAGS_ENCODED, for the
 /// fragment only.
-pub const URIFLAGS_ENCODED_FRAGMENT : UInt = 128U
+pub const URIFLAGS_ENCODED_FRAGMENT : UInt32 = 128U
 
 ///|
 /// A scheme-based normalization will be applied.
 /// For example, when parsing an HTTP URI changing omitted path to `/` and
 /// omitted port to `80`; and when building a URI, changing empty path to `/`
 pub fn UriFlags::scheme_normalize() -> UriFlags {
-  { raw: 256U }
+  { raw: 256U, }
 }
 
 ///|
 /// A scheme-based normalization will be applied.
 /// For example, when parsing an HTTP URI changing omitted path to `/` and
 /// omitted port to `80`; and when building a URI, changing empty path to `/`
-pub const URIFLAGS_SCHEME_NORMALIZE : UInt = 256U
+pub const URIFLAGS_SCHEME_NORMALIZE : UInt32 = 256U
 
 ///|
-pub impl Eq for UriFlags with equal(self, other) {
+pub impl Eq for UriFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -8600,7 +8728,7 @@ pub impl Eq for UriFlags with equal(self, other) {
 pub extend UriFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UriFlags with hash_combine(self, hasher) {
+pub impl Hash for UriFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -8608,7 +8736,7 @@ pub impl Hash for UriFlags with hash_combine(self, hasher) {
 pub extend UriFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UriFlags with output(self, logger) {
+pub impl Show for UriFlags with fn output(self, logger) {
   logger.write_string("UriFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -8616,7 +8744,7 @@ pub impl Show for UriFlags with output(self, logger) {
 pub extend UriFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UriFlags with to_repr(self) {
+pub impl @debug.Debug for UriFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8630,19 +8758,19 @@ pub extend UriFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.UriHideFlags.html>
 pub(all) struct UriHideFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GUriHideFlags` bits.
-pub fn UriHideFlags::from_raw(raw : UInt) -> UriHideFlags {
+pub fn UriHideFlags::from_raw(raw : UInt32) -> UriHideFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn UriHideFlags::empty() -> UriHideFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -8653,7 +8781,10 @@ pub fn UriHideFlags::contains(self : UriHideFlags, flag : UriHideFlags) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn UriHideFlags::intersects(self : UriHideFlags, flag : UriHideFlags) -> Bool {
+pub fn UriHideFlags::intersects(
+  self : UriHideFlags,
+  flag : UriHideFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -8665,29 +8796,32 @@ pub fn UriHideFlags::is_empty(self : UriHideFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn UriHideFlags::without(self : UriHideFlags, flag : UriHideFlags) -> UriHideFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn UriHideFlags::without(
+  self : UriHideFlags,
+  flag : UriHideFlags,
+) -> UriHideFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for UriHideFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for UriHideFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend UriHideFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for UriHideFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for UriHideFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend UriHideFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for UriHideFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for UriHideFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -8696,65 +8830,65 @@ pub extend UriHideFlags with BitXOr::{lxor}
 ///|
 /// No flags set.
 pub fn UriHideFlags::none() -> UriHideFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flags set.
-pub const URIHIDEFLAGS_NONE : UInt = 0U
+pub const URIHIDEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Hide the userinfo.
 pub fn UriHideFlags::userinfo() -> UriHideFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Hide the userinfo.
-pub const URIHIDEFLAGS_USERINFO : UInt = 1U
+pub const URIHIDEFLAGS_USERINFO : UInt32 = 1U
 
 ///|
 /// Hide the password.
 pub fn UriHideFlags::password() -> UriHideFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Hide the password.
-pub const URIHIDEFLAGS_PASSWORD : UInt = 2U
+pub const URIHIDEFLAGS_PASSWORD : UInt32 = 2U
 
 ///|
 /// Hide the auth_params.
 pub fn UriHideFlags::auth_params() -> UriHideFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Hide the auth_params.
-pub const URIHIDEFLAGS_AUTH_PARAMS : UInt = 4U
+pub const URIHIDEFLAGS_AUTH_PARAMS : UInt32 = 4U
 
 ///|
 /// Hide the query.
 pub fn UriHideFlags::query() -> UriHideFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// Hide the query.
-pub const URIHIDEFLAGS_QUERY : UInt = 8U
+pub const URIHIDEFLAGS_QUERY : UInt32 = 8U
 
 ///|
 /// Hide the fragment.
 pub fn UriHideFlags::fragment() -> UriHideFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// Hide the fragment.
-pub const URIHIDEFLAGS_FRAGMENT : UInt = 16U
+pub const URIHIDEFLAGS_FRAGMENT : UInt32 = 16U
 
 ///|
-pub impl Eq for UriHideFlags with equal(self, other) {
+pub impl Eq for UriHideFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -8762,7 +8896,7 @@ pub impl Eq for UriHideFlags with equal(self, other) {
 pub extend UriHideFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UriHideFlags with hash_combine(self, hasher) {
+pub impl Hash for UriHideFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -8770,7 +8904,7 @@ pub impl Hash for UriHideFlags with hash_combine(self, hasher) {
 pub extend UriHideFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UriHideFlags with output(self, logger) {
+pub impl Show for UriHideFlags with fn output(self, logger) {
   logger.write_string("UriHideFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -8778,7 +8912,7 @@ pub impl Show for UriHideFlags with output(self, logger) {
 pub extend UriHideFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UriHideFlags with to_repr(self) {
+pub impl @debug.Debug for UriHideFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8790,30 +8924,36 @@ pub extend UriHideFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/glib/flags.UriParamsFlags.html>
 pub(all) struct UriParamsFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GUriParamsFlags` bits.
-pub fn UriParamsFlags::from_raw(raw : UInt) -> UriParamsFlags {
+pub fn UriParamsFlags::from_raw(raw : UInt32) -> UriParamsFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn UriParamsFlags::empty() -> UriParamsFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn UriParamsFlags::contains(self : UriParamsFlags, flag : UriParamsFlags) -> Bool {
+pub fn UriParamsFlags::contains(
+  self : UriParamsFlags,
+  flag : UriParamsFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn UriParamsFlags::intersects(self : UriParamsFlags, flag : UriParamsFlags) -> Bool {
+pub fn UriParamsFlags::intersects(
+  self : UriParamsFlags,
+  flag : UriParamsFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -8825,29 +8965,32 @@ pub fn UriParamsFlags::is_empty(self : UriParamsFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn UriParamsFlags::without(self : UriParamsFlags, flag : UriParamsFlags) -> UriParamsFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn UriParamsFlags::without(
+  self : UriParamsFlags,
+  flag : UriParamsFlags,
+) -> UriParamsFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for UriParamsFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for UriParamsFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend UriParamsFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for UriParamsFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for UriParamsFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend UriParamsFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for UriParamsFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for UriParamsFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -8856,47 +8999,47 @@ pub extend UriParamsFlags with BitXOr::{lxor}
 ///|
 /// No flags set.
 pub fn UriParamsFlags::none() -> UriParamsFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flags set.
-pub const URIPARAMSFLAGS_NONE : UInt = 0U
+pub const URIPARAMSFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Parameter names are case insensitive.
 pub fn UriParamsFlags::case_insensitive() -> UriParamsFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Parameter names are case insensitive.
-pub const URIPARAMSFLAGS_CASE_INSENSITIVE : UInt = 1U
+pub const URIPARAMSFLAGS_CASE_INSENSITIVE : UInt32 = 1U
 
 ///|
 /// Replace `+` with space character. Only useful for
 /// URLs on the web, using the `https` or `http` schemas.
 pub fn UriParamsFlags::www_form() -> UriParamsFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Replace `+` with space character. Only useful for
 /// URLs on the web, using the `https` or `http` schemas.
-pub const URIPARAMSFLAGS_WWW_FORM : UInt = 2U
+pub const URIPARAMSFLAGS_WWW_FORM : UInt32 = 2U
 
 ///|
 /// See %G_URI_FLAGS_PARSE_RELAXED.
 pub fn UriParamsFlags::parse_relaxed() -> UriParamsFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// See %G_URI_FLAGS_PARSE_RELAXED.
-pub const URIPARAMSFLAGS_PARSE_RELAXED : UInt = 4U
+pub const URIPARAMSFLAGS_PARSE_RELAXED : UInt32 = 4U
 
 ///|
-pub impl Eq for UriParamsFlags with equal(self, other) {
+pub impl Eq for UriParamsFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -8904,7 +9047,7 @@ pub impl Eq for UriParamsFlags with equal(self, other) {
 pub extend UriParamsFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UriParamsFlags with hash_combine(self, hasher) {
+pub impl Hash for UriParamsFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -8912,7 +9055,7 @@ pub impl Hash for UriParamsFlags with hash_combine(self, hasher) {
 pub extend UriParamsFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UriParamsFlags with output(self, logger) {
+pub impl Show for UriParamsFlags with fn output(self, logger) {
   logger.write_string("UriParamsFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -8920,7 +9063,7 @@ pub impl Show for UriParamsFlags with output(self, logger) {
 pub extend UriParamsFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UriParamsFlags with to_repr(self) {
+pub impl @debug.Debug for UriParamsFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8943,12 +9086,12 @@ pub(all) enum UserDirectory {
   DirectoryTemplates
   DirectoryVideos
   NDirectories
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GUserDirectory` value.
-pub fn UserDirectory::to_raw(self : UserDirectory) -> Int {
+pub fn UserDirectory::to_raw(self : UserDirectory) -> Int32 {
   match self {
     DirectoryDesktop => 0
     DirectoryDocuments => 1
@@ -8965,7 +9108,7 @@ pub fn UserDirectory::to_raw(self : UserDirectory) -> Int {
 
 ///|
 /// Map a C `GUserDirectory` value; unknown values become `Unknown(raw)`.
-pub fn UserDirectory::from_raw(raw : Int) -> UserDirectory {
+pub fn UserDirectory::from_raw(raw : Int32) -> UserDirectory {
   match raw {
     0 => DirectoryDesktop
     1 => DirectoryDocuments
@@ -8981,7 +9124,7 @@ pub fn UserDirectory::from_raw(raw : Int) -> UserDirectory {
 }
 
 ///|
-pub impl Eq for UserDirectory with equal(self, other) {
+pub impl Eq for UserDirectory with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -8989,7 +9132,7 @@ pub impl Eq for UserDirectory with equal(self, other) {
 pub extend UserDirectory with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UserDirectory with hash_combine(self, hasher) {
+pub impl Hash for UserDirectory with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -8997,7 +9140,7 @@ pub impl Hash for UserDirectory with hash_combine(self, hasher) {
 pub extend UserDirectory with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UserDirectory with output(self, logger) {
+pub impl Show for UserDirectory with fn output(self, logger) {
   let name = match self {
     DirectoryDesktop => "UserDirectory::DirectoryDesktop"
     DirectoryDocuments => "UserDirectory::DirectoryDocuments"
@@ -9017,7 +9160,7 @@ pub impl Show for UserDirectory with output(self, logger) {
 pub extend UserDirectory with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UserDirectory with to_repr(self) {
+pub impl @debug.Debug for UserDirectory with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9047,12 +9190,12 @@ pub(all) enum VariantClass {
   GArray
   Tuple
   DictEntry
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GVariantClass` value.
-pub fn VariantClass::to_raw(self : VariantClass) -> Int {
+pub fn VariantClass::to_raw(self : VariantClass) -> Int32 {
   match self {
     Boolean => 98
     GByte => 121
@@ -9078,7 +9221,7 @@ pub fn VariantClass::to_raw(self : VariantClass) -> Int {
 
 ///|
 /// Map a C `GVariantClass` value; unknown values become `Unknown(raw)`.
-pub fn VariantClass::from_raw(raw : Int) -> VariantClass {
+pub fn VariantClass::from_raw(raw : Int32) -> VariantClass {
   match raw {
     98 => Boolean
     121 => GByte
@@ -9103,7 +9246,7 @@ pub fn VariantClass::from_raw(raw : Int) -> VariantClass {
 }
 
 ///|
-pub impl Eq for VariantClass with equal(self, other) {
+pub impl Eq for VariantClass with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -9111,7 +9254,7 @@ pub impl Eq for VariantClass with equal(self, other) {
 pub extend VariantClass with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VariantClass with hash_combine(self, hasher) {
+pub impl Hash for VariantClass with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -9119,7 +9262,7 @@ pub impl Hash for VariantClass with hash_combine(self, hasher) {
 pub extend VariantClass with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VariantClass with output(self, logger) {
+pub impl Show for VariantClass with fn output(self, logger) {
   let name = match self {
     Boolean => "VariantClass::Boolean"
     GByte => "VariantClass::GByte"
@@ -9148,7 +9291,7 @@ pub impl Show for VariantClass with output(self, logger) {
 pub extend VariantClass with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VariantClass with to_repr(self) {
+pub impl @debug.Debug for VariantClass with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9179,12 +9322,12 @@ pub(all) enum VariantParseError {
   UnterminatedStringConstant
   ValueExpected
   Recursion
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GVariantParseError` value.
-pub fn VariantParseError::to_raw(self : VariantParseError) -> Int {
+pub fn VariantParseError::to_raw(self : VariantParseError) -> Int32 {
   match self {
     Failed => 0
     BasicTypeExpected => 1
@@ -9211,7 +9354,7 @@ pub fn VariantParseError::to_raw(self : VariantParseError) -> Int {
 
 ///|
 /// Map a C `GVariantParseError` value; unknown values become `Unknown(raw)`.
-pub fn VariantParseError::from_raw(raw : Int) -> VariantParseError {
+pub fn VariantParseError::from_raw(raw : Int32) -> VariantParseError {
   match raw {
     0 => Failed
     1 => BasicTypeExpected
@@ -9237,7 +9380,7 @@ pub fn VariantParseError::from_raw(raw : Int) -> VariantParseError {
 }
 
 ///|
-pub impl Eq for VariantParseError with equal(self, other) {
+pub impl Eq for VariantParseError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -9245,7 +9388,7 @@ pub impl Eq for VariantParseError with equal(self, other) {
 pub extend VariantParseError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VariantParseError with hash_combine(self, hasher) {
+pub impl Hash for VariantParseError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -9253,7 +9396,7 @@ pub impl Hash for VariantParseError with hash_combine(self, hasher) {
 pub extend VariantParseError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VariantParseError with output(self, logger) {
+pub impl Show for VariantParseError with fn output(self, logger) {
   let name = match self {
     Failed => "VariantParseError::Failed"
     BasicTypeExpected => "VariantParseError::BasicTypeExpected"
@@ -9271,7 +9414,8 @@ pub impl Show for VariantParseError with output(self, logger) {
     TypeError => "VariantParseError::TypeError"
     UnexpectedToken => "VariantParseError::UnexpectedToken"
     UnknownKeyword => "VariantParseError::UnknownKeyword"
-    UnterminatedStringConstant => "VariantParseError::UnterminatedStringConstant"
+    UnterminatedStringConstant =>
+      "VariantParseError::UnterminatedStringConstant"
     ValueExpected => "VariantParseError::ValueExpected"
     Recursion => "VariantParseError::Recursion"
     Unknown(v) => "VariantParseError::Unknown(\{v})"
@@ -9283,7 +9427,7 @@ pub impl Show for VariantParseError with output(self, logger) {
 pub extend VariantParseError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VariantParseError with to_repr(self) {
+pub impl @debug.Debug for VariantParseError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9309,12 +9453,12 @@ pub fn GArray::as_boxed(self : GArray) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GArray with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GArray with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GArray with equal(self, other) {
+pub impl Eq for GArray with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9322,7 +9466,7 @@ pub impl Eq for GArray with equal(self, other) {
 pub extend GArray with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GArray with hash_combine(self, hasher) {
+pub impl Hash for GArray with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9330,7 +9474,7 @@ pub impl Hash for GArray with hash_combine(self, hasher) {
 pub extend GArray with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GArray with output(self, logger) {
+pub impl Show for GArray with fn output(self, logger) {
   logger.write_string("GArray@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -9338,7 +9482,7 @@ pub impl Show for GArray with output(self, logger) {
 pub extend GArray with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GArray with to_repr(self) {
+pub impl @debug.Debug for GArray with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9355,12 +9499,12 @@ pub fn GArray::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GArray with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for GArray with fn from_boxed(h) {
   GArray(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GArray with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for GArray with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GArray_get_type())
 }
 
@@ -9381,7 +9525,9 @@ pub struct BookmarkFile(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GBookmarkFile` handle.
-pub fn BookmarkFile::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> BookmarkFile {
+pub fn BookmarkFile::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> BookmarkFile {
   BookmarkFile(handle)
 }
 
@@ -9392,12 +9538,12 @@ pub fn BookmarkFile::as_boxed(self : BookmarkFile) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for BookmarkFile with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for BookmarkFile with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for BookmarkFile with equal(self, other) {
+pub impl Eq for BookmarkFile with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9405,7 +9551,7 @@ pub impl Eq for BookmarkFile with equal(self, other) {
 pub extend BookmarkFile with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BookmarkFile with hash_combine(self, hasher) {
+pub impl Hash for BookmarkFile with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9413,7 +9559,7 @@ pub impl Hash for BookmarkFile with hash_combine(self, hasher) {
 pub extend BookmarkFile with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BookmarkFile with output(self, logger) {
+pub impl Show for BookmarkFile with fn output(self, logger) {
   logger.write_string("BookmarkFile@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -9421,7 +9567,7 @@ pub impl Show for BookmarkFile with output(self, logger) {
 pub extend BookmarkFile with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BookmarkFile with to_repr(self) {
+pub impl @debug.Debug for BookmarkFile with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9438,12 +9584,12 @@ pub fn BookmarkFile::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BookmarkFile with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for BookmarkFile with fn from_boxed(h) {
   BookmarkFile(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BookmarkFile with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for BookmarkFile with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BookmarkFile_get_type())
 }
 
@@ -9464,7 +9610,12 @@ pub fn BookmarkFile::new() -> BookmarkFile {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_bookmark_file_add_application_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String) -> Unit = "mbt_glib_g_bookmark_file_add_application"
+extern "C" fn c_g_bookmark_file_add_application_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> Unit = "mbt_glib_g_bookmark_file_add_application"
 
 ///|
 /// Adds the application with @name and @exec to the list of
@@ -9472,12 +9623,19 @@ extern "C" fn c_g_bookmark_file_add_application_method_BookmarkFile(self_h : @Li
 /// @bookmark.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.add_application.html>
-pub fn BookmarkFile::add_application(self : BookmarkFile, uri : String, name? : String, exec? : String) -> Unit {
+pub fn BookmarkFile::add_application(
+  self : BookmarkFile,
+  uri : String,
+  name? : String,
+  exec? : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = @LinuxRuntime.string_or_null(name)
   let arg_2 = @LinuxRuntime.string_or_null(exec)
-  c_g_bookmark_file_add_application_method_BookmarkFile(self_h, arg_0, arg_1, arg_2)
+  c_g_bookmark_file_add_application_method_BookmarkFile(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -9486,14 +9644,22 @@ pub fn BookmarkFile::add_application(self : BookmarkFile, uri : String, name? : 
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_add_group_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Unit = "mbt_glib_g_bookmark_file_add_group"
+extern "C" fn c_g_bookmark_file_add_group_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_glib_g_bookmark_file_add_group"
 
 ///|
 /// Adds @group to the list of groups to which the bookmark for @uri
 /// belongs to.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.add_group.html>
-pub fn BookmarkFile::add_group(self : BookmarkFile, uri : String, group : String) -> Unit {
+pub fn BookmarkFile::add_group(
+  self : BookmarkFile,
+  uri : String,
+  group : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = group
@@ -9505,7 +9671,9 @@ pub fn BookmarkFile::add_group(self : BookmarkFile, uri : String, group : String
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_bookmark_file_copy_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bookmark_file_copy"
+extern "C" fn c_g_bookmark_file_copy_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bookmark_file_copy"
 
 ///|
 /// Deeply copies a @bookmark #GBookmarkFile object to a new one.
@@ -9523,16 +9691,24 @@ pub fn BookmarkFile::copy(self : BookmarkFile) -> BookmarkFile {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_added_date_time_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bookmark_file_get_added_date_time"
+extern "C" fn c_g_bookmark_file_get_added_date_time_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bookmark_file_get_added_date_time"
 
 ///|
 /// Gets the time the bookmark for @uri was added to @bookmark
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_added_date_time.html>
-pub fn BookmarkFile::get_added_date_time(self : BookmarkFile, uri : String) -> DateTime raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_added_date_time(
+  self : BookmarkFile,
+  uri : String,
+) -> DateTime raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
-  let raw = c_g_bookmark_file_get_added_date_time_method_BookmarkFile(self_h, arg_0)
+  let raw = c_g_bookmark_file_get_added_date_time_method_BookmarkFile(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
@@ -9544,17 +9720,25 @@ pub fn BookmarkFile::get_added_date_time(self : BookmarkFile, uri : String) -> D
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_applications_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> FixedArray[String] = "mbt_glib_g_bookmark_file_get_applications"
+extern "C" fn c_g_bookmark_file_get_applications_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> FixedArray[String] = "mbt_glib_g_bookmark_file_get_applications"
 
 ///|
 /// Retrieves the names of the applications that have registered the
 /// bookmark for @uri.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_applications.html>
-pub fn BookmarkFile::get_applications(self : BookmarkFile, uri : String) -> Array[String] raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_applications(
+  self : BookmarkFile,
+  uri : String,
+) -> Array[String] raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
-  let raw = c_g_bookmark_file_get_applications_method_BookmarkFile(self_h, arg_0)
+  let raw = c_g_bookmark_file_get_applications_method_BookmarkFile(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
@@ -9563,13 +9747,19 @@ pub fn BookmarkFile::get_applications(self : BookmarkFile, uri : String) -> Arra
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_description_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> String = "mbt_glib_g_bookmark_file_get_description"
+extern "C" fn c_g_bookmark_file_get_description_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> String = "mbt_glib_g_bookmark_file_get_description"
 
 ///|
 /// Retrieves the description of the bookmark for @uri.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_description.html>
-pub fn BookmarkFile::get_description(self : BookmarkFile, uri : String) -> String raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_description(
+  self : BookmarkFile,
+  uri : String,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let raw = c_g_bookmark_file_get_description_method_BookmarkFile(self_h, arg_0)
@@ -9581,13 +9771,19 @@ pub fn BookmarkFile::get_description(self : BookmarkFile, uri : String) -> Strin
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_groups_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> FixedArray[String] = "mbt_glib_g_bookmark_file_get_groups"
+extern "C" fn c_g_bookmark_file_get_groups_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> FixedArray[String] = "mbt_glib_g_bookmark_file_get_groups"
 
 ///|
 /// Retrieves the list of group names of the bookmark for @uri.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_groups.html>
-pub fn BookmarkFile::get_groups(self : BookmarkFile, uri : String) -> Array[String] raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_groups(
+  self : BookmarkFile,
+  uri : String,
+) -> Array[String] raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let raw = c_g_bookmark_file_get_groups_method_BookmarkFile(self_h, arg_0)
@@ -9599,13 +9795,19 @@ pub fn BookmarkFile::get_groups(self : BookmarkFile, uri : String) -> Array[Stri
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_is_private_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_bookmark_file_get_is_private"
+extern "C" fn c_g_bookmark_file_get_is_private_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_get_is_private"
 
 ///|
 /// Gets whether the private flag of the bookmark for @uri is set.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_is_private.html>
-pub fn BookmarkFile::get_is_private(self : BookmarkFile, uri : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_is_private(
+  self : BookmarkFile,
+  uri : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let raw = c_g_bookmark_file_get_is_private_method_BookmarkFile(self_h, arg_0)
@@ -9617,13 +9819,19 @@ pub fn BookmarkFile::get_is_private(self : BookmarkFile, uri : String) -> Bool r
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_mime_type_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> String = "mbt_glib_g_bookmark_file_get_mime_type"
+extern "C" fn c_g_bookmark_file_get_mime_type_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> String = "mbt_glib_g_bookmark_file_get_mime_type"
 
 ///|
 /// Retrieves the MIME type of the resource pointed by @uri.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_mime_type.html>
-pub fn BookmarkFile::get_mime_type(self : BookmarkFile, uri : String) -> String raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_mime_type(
+  self : BookmarkFile,
+  uri : String,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let raw = c_g_bookmark_file_get_mime_type_method_BookmarkFile(self_h, arg_0)
@@ -9635,16 +9843,24 @@ pub fn BookmarkFile::get_mime_type(self : BookmarkFile, uri : String) -> String 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_modified_date_time_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bookmark_file_get_modified_date_time"
+extern "C" fn c_g_bookmark_file_get_modified_date_time_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bookmark_file_get_modified_date_time"
 
 ///|
 /// Gets the time when the bookmark for @uri was last modified.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_modified_date_time.html>
-pub fn BookmarkFile::get_modified_date_time(self : BookmarkFile, uri : String) -> DateTime raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_modified_date_time(
+  self : BookmarkFile,
+  uri : String,
+) -> DateTime raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
-  let raw = c_g_bookmark_file_get_modified_date_time_method_BookmarkFile(self_h, arg_0)
+  let raw = c_g_bookmark_file_get_modified_date_time_method_BookmarkFile(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
@@ -9656,13 +9872,15 @@ pub fn BookmarkFile::get_modified_date_time(self : BookmarkFile, uri : String) -
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_bookmark_file_get_size_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_bookmark_file_get_size"
+extern "C" fn c_g_bookmark_file_get_size_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_bookmark_file_get_size"
 
 ///|
 /// Gets the number of bookmarks inside @bookmark.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_size.html>
-pub fn BookmarkFile::size(self : BookmarkFile) -> Int {
+pub fn BookmarkFile::size(self : BookmarkFile) -> Int32 {
   let self_h = self.0
   let raw = c_g_bookmark_file_get_size_method_BookmarkFile(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -9671,13 +9889,19 @@ pub fn BookmarkFile::size(self : BookmarkFile) -> Int {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_title_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> String = "mbt_glib_g_bookmark_file_get_title"
+extern "C" fn c_g_bookmark_file_get_title_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> String = "mbt_glib_g_bookmark_file_get_title"
 
 ///|
 /// Returns the title of the bookmark for @uri.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_title.html>
-pub fn BookmarkFile::get_title(self : BookmarkFile, uri : String?) -> String raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_title(
+  self : BookmarkFile,
+  uri : String?,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(uri)
   let raw = c_g_bookmark_file_get_title_method_BookmarkFile(self_h, arg_0)
@@ -9689,7 +9913,9 @@ pub fn BookmarkFile::get_title(self : BookmarkFile, uri : String?) -> String rai
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_bookmark_file_get_uris_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_bookmark_file_get_uris"
+extern "C" fn c_g_bookmark_file_get_uris_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_bookmark_file_get_uris"
 
 ///|
 /// Returns all URIs of the bookmarks in the bookmark file @bookmark.
@@ -9706,16 +9932,24 @@ pub fn BookmarkFile::uris(self : BookmarkFile) -> Array[String] {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_get_visited_date_time_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bookmark_file_get_visited_date_time"
+extern "C" fn c_g_bookmark_file_get_visited_date_time_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bookmark_file_get_visited_date_time"
 
 ///|
 /// Gets the time the bookmark for @uri was last visited.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.get_visited_date_time.html>
-pub fn BookmarkFile::get_visited_date_time(self : BookmarkFile, uri : String) -> DateTime raise @LinuxRuntime.GError {
+pub fn BookmarkFile::get_visited_date_time(
+  self : BookmarkFile,
+  uri : String,
+) -> DateTime raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
-  let raw = c_g_bookmark_file_get_visited_date_time_method_BookmarkFile(self_h, arg_0)
+  let raw = c_g_bookmark_file_get_visited_date_time_method_BookmarkFile(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
@@ -9727,18 +9961,28 @@ pub fn BookmarkFile::get_visited_date_time(self : BookmarkFile, uri : String) ->
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_has_application_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_bookmark_file_has_application"
+extern "C" fn c_g_bookmark_file_has_application_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_has_application"
 
 ///|
 /// Checks whether the bookmark for @uri inside @bookmark has been
 /// registered by application @name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.has_application.html>
-pub fn BookmarkFile::has_application(self : BookmarkFile, uri : String, name : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::has_application(
+  self : BookmarkFile,
+  uri : String,
+  name : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = name
-  let raw = c_g_bookmark_file_has_application_method_BookmarkFile(self_h, arg_0, arg_1)
+  let raw = c_g_bookmark_file_has_application_method_BookmarkFile(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -9748,18 +9992,28 @@ pub fn BookmarkFile::has_application(self : BookmarkFile, uri : String, name : S
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_has_group_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_bookmark_file_has_group"
+extern "C" fn c_g_bookmark_file_has_group_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_has_group"
 
 ///|
 /// Checks whether @group appears in the list of groups to which
 /// the bookmark for @uri belongs to.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.has_group.html>
-pub fn BookmarkFile::has_group(self : BookmarkFile, uri : String, group : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::has_group(
+  self : BookmarkFile,
+  uri : String,
+  group : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = group
-  let raw = c_g_bookmark_file_has_group_method_BookmarkFile(self_h, arg_0, arg_1)
+  let raw = c_g_bookmark_file_has_group_method_BookmarkFile(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -9769,7 +10023,10 @@ pub fn BookmarkFile::has_group(self : BookmarkFile, uri : String, group : String
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_has_item_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_bookmark_file_has_item"
+extern "C" fn c_g_bookmark_file_has_item_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_has_item"
 
 ///|
 /// Looks whether the desktop bookmark has an item with its URI set to @uri.
@@ -9786,14 +10043,20 @@ pub fn BookmarkFile::has_item(self : BookmarkFile, uri : String) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_load_from_data_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bytes) -> Bool = "mbt_glib_g_bookmark_file_load_from_data"
+extern "C" fn c_g_bookmark_file_load_from_data_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bytes,
+) -> Bool = "mbt_glib_g_bookmark_file_load_from_data"
 
 ///|
 /// Loads a bookmark file from memory into an empty #GBookmarkFile
 /// structure.  If the object cannot be created then @error is set to a
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.load_from_data.html>
-pub fn BookmarkFile::load_from_data(self : BookmarkFile, data : Bytes) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::load_from_data(
+  self : BookmarkFile,
+  data : Bytes,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = data
   let raw = c_g_bookmark_file_load_from_data_method_BookmarkFile(self_h, arg_0)
@@ -9805,7 +10068,10 @@ pub fn BookmarkFile::load_from_data(self : BookmarkFile, data : Bytes) -> Bool r
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_load_from_file_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_bookmark_file_load_from_file"
+extern "C" fn c_g_bookmark_file_load_from_file_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_load_from_file"
 
 ///|
 /// Loads a desktop bookmark file into an empty #GBookmarkFile structure.
@@ -9813,7 +10079,10 @@ extern "C" fn c_g_bookmark_file_load_from_file_method_BookmarkFile(self_h : @Lin
 /// or #GBookmarkFileError.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.load_from_file.html>
-pub fn BookmarkFile::load_from_file(self : BookmarkFile, filename : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::load_from_file(
+  self : BookmarkFile,
+  filename : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = filename
   let raw = c_g_bookmark_file_load_from_file_method_BookmarkFile(self_h, arg_0)
@@ -9825,7 +10094,11 @@ pub fn BookmarkFile::load_from_file(self : BookmarkFile, filename : String) -> B
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_move_item_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_bookmark_file_move_item"
+extern "C" fn c_g_bookmark_file_move_item_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_move_item"
 
 ///|
 /// Changes the URI of a bookmark item from @old_uri to @new_uri.  Any
@@ -9833,11 +10106,17 @@ extern "C" fn c_g_bookmark_file_move_item_method_BookmarkFile(self_h : @LinuxRun
 /// %NULL, then the bookmark is removed.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.move_item.html>
-pub fn BookmarkFile::move_item(self : BookmarkFile, old_uri : String, new_uri? : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::move_item(
+  self : BookmarkFile,
+  old_uri : String,
+  new_uri? : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = old_uri
   let arg_1 = @LinuxRuntime.string_or_null(new_uri)
-  let raw = c_g_bookmark_file_move_item_method_BookmarkFile(self_h, arg_0, arg_1)
+  let raw = c_g_bookmark_file_move_item_method_BookmarkFile(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -9847,18 +10126,28 @@ pub fn BookmarkFile::move_item(self : BookmarkFile, old_uri : String, new_uri? :
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_remove_application_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_bookmark_file_remove_application"
+extern "C" fn c_g_bookmark_file_remove_application_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_remove_application"
 
 ///|
 /// Removes application registered with @name from the list of applications
 /// that have registered a bookmark for @uri inside @bookmark.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.remove_application.html>
-pub fn BookmarkFile::remove_application(self : BookmarkFile, uri : String, name : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::remove_application(
+  self : BookmarkFile,
+  uri : String,
+  name : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = name
-  let raw = c_g_bookmark_file_remove_application_method_BookmarkFile(self_h, arg_0, arg_1)
+  let raw = c_g_bookmark_file_remove_application_method_BookmarkFile(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -9868,18 +10157,28 @@ pub fn BookmarkFile::remove_application(self : BookmarkFile, uri : String, name 
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_remove_group_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_bookmark_file_remove_group"
+extern "C" fn c_g_bookmark_file_remove_group_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_remove_group"
 
 ///|
 /// Removes @group from the list of groups to which the bookmark
 /// for @uri belongs to.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.remove_group.html>
-pub fn BookmarkFile::remove_group(self : BookmarkFile, uri : String, group : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::remove_group(
+  self : BookmarkFile,
+  uri : String,
+  group : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = group
-  let raw = c_g_bookmark_file_remove_group_method_BookmarkFile(self_h, arg_0, arg_1)
+  let raw = c_g_bookmark_file_remove_group_method_BookmarkFile(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -9889,13 +10188,19 @@ pub fn BookmarkFile::remove_group(self : BookmarkFile, uri : String, group : Str
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_remove_item_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_bookmark_file_remove_item"
+extern "C" fn c_g_bookmark_file_remove_item_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_remove_item"
 
 ///|
 /// Removes the bookmark for @uri from the bookmark file @bookmark.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.remove_item.html>
-pub fn BookmarkFile::remove_item(self : BookmarkFile, uri : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::remove_item(
+  self : BookmarkFile,
+  uri : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let raw = c_g_bookmark_file_remove_item_method_BookmarkFile(self_h, arg_0)
@@ -9907,17 +10212,27 @@ pub fn BookmarkFile::remove_item(self : BookmarkFile, uri : String) -> Bool rais
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_set_added_date_time_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_bookmark_file_set_added_date_time"
+extern "C" fn c_g_bookmark_file_set_added_date_time_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_bookmark_file_set_added_date_time"
 
 ///|
 /// Sets the time the bookmark for @uri was added into @bookmark.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_added_date_time.html>
-pub fn BookmarkFile::set_added_date_time(self : BookmarkFile, uri : String, added : DateTime) -> Unit {
+pub fn BookmarkFile::set_added_date_time(
+  self : BookmarkFile,
+  uri : String,
+  added : DateTime,
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = added.as_boxed()
-  c_g_bookmark_file_set_added_date_time_method_BookmarkFile(self_h, arg_0, arg_1)
+  c_g_bookmark_file_set_added_date_time_method_BookmarkFile(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -9925,7 +10240,14 @@ pub fn BookmarkFile::set_added_date_time(self : BookmarkFile, uri : String, adde
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_4)
-extern "C" fn c_g_bookmark_file_set_application_info_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String, p_3 : Int, p_4 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_bookmark_file_set_application_info"
+extern "C" fn c_g_bookmark_file_set_application_info_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : Int32,
+  p_4 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_bookmark_file_set_application_info"
 
 ///|
 /// Sets the meta-data of application @name inside the list of
@@ -9933,13 +10255,22 @@ extern "C" fn c_g_bookmark_file_set_application_info_method_BookmarkFile(self_h 
 /// @bookmark.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_application_info.html>
-pub fn BookmarkFile::set_application_info(self : BookmarkFile, uri : String, name : String, exec : String, count : Int, stamp? : DateTime) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::set_application_info(
+  self : BookmarkFile,
+  uri : String,
+  name : String,
+  exec : String,
+  count : Int32,
+  stamp? : DateTime,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = name
   let arg_2 = exec
   let arg_4 = @LinuxRuntime.boxed_or_none(stamp.map(fn(x) { x.as_boxed() }))
-  let raw = c_g_bookmark_file_set_application_info_method_BookmarkFile(self_h, arg_0, arg_1, arg_2, count, arg_4)
+  let raw = c_g_bookmark_file_set_application_info_method_BookmarkFile(
+    self_h, arg_0, arg_1, arg_2, count, arg_4,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -9951,13 +10282,21 @@ pub fn BookmarkFile::set_application_info(self : BookmarkFile, uri : String, nam
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_set_description_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Unit = "mbt_glib_g_bookmark_file_set_description"
+extern "C" fn c_g_bookmark_file_set_description_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_glib_g_bookmark_file_set_description"
 
 ///|
 /// Sets @description as the description of the bookmark for @uri.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_description.html>
-pub fn BookmarkFile::set_description(self : BookmarkFile, uri : String?, description : String) -> Unit {
+pub fn BookmarkFile::set_description(
+  self : BookmarkFile,
+  uri : String?,
+  description : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(uri)
   let arg_1 = description
@@ -9969,14 +10308,22 @@ pub fn BookmarkFile::set_description(self : BookmarkFile, uri : String?, descrip
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_set_groups_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : FixedArray[String]) -> Unit = "mbt_glib_g_bookmark_file_set_groups"
+extern "C" fn c_g_bookmark_file_set_groups_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : FixedArray[String],
+) -> Unit = "mbt_glib_g_bookmark_file_set_groups"
 
 ///|
 /// Sets a list of group names for the item with URI @uri.  Each previously
 /// set group name list is removed.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_groups.html>
-pub fn BookmarkFile::set_groups(self : BookmarkFile, uri : String, groups? : ArrayView[String]) -> Unit {
+pub fn BookmarkFile::set_groups(
+  self : BookmarkFile,
+  uri : String,
+  groups? : ArrayView[String],
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = @LinuxRuntime.strv_or_null(groups)
@@ -9988,7 +10335,12 @@ pub fn BookmarkFile::set_groups(self : BookmarkFile, uri : String, groups? : Arr
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_bookmark_file_set_icon_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String) -> Unit = "mbt_glib_g_bookmark_file_set_icon"
+extern "C" fn c_g_bookmark_file_set_icon_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> Unit = "mbt_glib_g_bookmark_file_set_icon"
 
 ///|
 /// Sets the icon for the bookmark for @uri. If @href is %NULL, unsets
@@ -9996,7 +10348,12 @@ extern "C" fn c_g_bookmark_file_set_icon_method_BookmarkFile(self_h : @LinuxRunt
 /// file or the icon name following the Icon Naming specification.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_icon.html>
-pub fn BookmarkFile::set_icon(self : BookmarkFile, uri : String, href : String?, mime_type : String) -> Unit {
+pub fn BookmarkFile::set_icon(
+  self : BookmarkFile,
+  uri : String,
+  href : String?,
+  mime_type : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = @LinuxRuntime.string_or_null(href)
@@ -10010,29 +10367,47 @@ pub fn BookmarkFile::set_icon(self : BookmarkFile, uri : String, href : String?,
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_set_is_private_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Bool) -> Unit = "mbt_glib_g_bookmark_file_set_is_private"
+extern "C" fn c_g_bookmark_file_set_is_private_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Bool,
+) -> Unit = "mbt_glib_g_bookmark_file_set_is_private"
 
 ///|
 /// Sets the private flag of the bookmark for @uri.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_is_private.html>
-pub fn BookmarkFile::set_is_private(self : BookmarkFile, uri : String, is_private : Bool) -> Unit {
+pub fn BookmarkFile::set_is_private(
+  self : BookmarkFile,
+  uri : String,
+  is_private : Bool,
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
-  c_g_bookmark_file_set_is_private_method_BookmarkFile(self_h, arg_0, is_private)
+  c_g_bookmark_file_set_is_private_method_BookmarkFile(
+    self_h, arg_0, is_private,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_set_mime_type_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Unit = "mbt_glib_g_bookmark_file_set_mime_type"
+extern "C" fn c_g_bookmark_file_set_mime_type_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_glib_g_bookmark_file_set_mime_type"
 
 ///|
 /// Sets @mime_type as the MIME type of the bookmark for @uri.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_mime_type.html>
-pub fn BookmarkFile::set_mime_type(self : BookmarkFile, uri : String, mime_type : String) -> Unit {
+pub fn BookmarkFile::set_mime_type(
+  self : BookmarkFile,
+  uri : String,
+  mime_type : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = mime_type
@@ -10044,17 +10419,27 @@ pub fn BookmarkFile::set_mime_type(self : BookmarkFile, uri : String, mime_type 
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_set_modified_date_time_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_bookmark_file_set_modified_date_time"
+extern "C" fn c_g_bookmark_file_set_modified_date_time_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_bookmark_file_set_modified_date_time"
 
 ///|
 /// Sets the last time the bookmark for @uri was last modified.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_modified_date_time.html>
-pub fn BookmarkFile::set_modified_date_time(self : BookmarkFile, uri : String, modified : DateTime) -> Unit {
+pub fn BookmarkFile::set_modified_date_time(
+  self : BookmarkFile,
+  uri : String,
+  modified : DateTime,
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = modified.as_boxed()
-  c_g_bookmark_file_set_modified_date_time_method_BookmarkFile(self_h, arg_0, arg_1)
+  c_g_bookmark_file_set_modified_date_time_method_BookmarkFile(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -10062,14 +10447,22 @@ pub fn BookmarkFile::set_modified_date_time(self : BookmarkFile, uri : String, m
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_set_title_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Unit = "mbt_glib_g_bookmark_file_set_title"
+extern "C" fn c_g_bookmark_file_set_title_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_glib_g_bookmark_file_set_title"
 
 ///|
 /// Sets @title as the title of the bookmark for @uri inside the
 /// bookmark file @bookmark.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_title.html>
-pub fn BookmarkFile::set_title(self : BookmarkFile, uri : String?, title : String) -> Unit {
+pub fn BookmarkFile::set_title(
+  self : BookmarkFile,
+  uri : String?,
+  title : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(uri)
   let arg_1 = title
@@ -10081,17 +10474,27 @@ pub fn BookmarkFile::set_title(self : BookmarkFile, uri : String?, title : Strin
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_bookmark_file_set_visited_date_time_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_bookmark_file_set_visited_date_time"
+extern "C" fn c_g_bookmark_file_set_visited_date_time_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_bookmark_file_set_visited_date_time"
 
 ///|
 /// Sets the time the bookmark for @uri was last visited.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.set_visited_date_time.html>
-pub fn BookmarkFile::set_visited_date_time(self : BookmarkFile, uri : String, visited : DateTime) -> Unit {
+pub fn BookmarkFile::set_visited_date_time(
+  self : BookmarkFile,
+  uri : String,
+  visited : DateTime,
+) -> Unit {
   let self_h = self.0
   let arg_0 = uri
   let arg_1 = visited.as_boxed()
-  c_g_bookmark_file_set_visited_date_time_method_BookmarkFile(self_h, arg_0, arg_1)
+  c_g_bookmark_file_set_visited_date_time_method_BookmarkFile(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -10099,14 +10502,20 @@ pub fn BookmarkFile::set_visited_date_time(self : BookmarkFile, uri : String, vi
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bookmark_file_to_file_method_BookmarkFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_bookmark_file_to_file"
+extern "C" fn c_g_bookmark_file_to_file_method_BookmarkFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_bookmark_file_to_file"
 
 ///|
 /// This function outputs @bookmark into a file.  The write process is
 /// guaranteed to be atomic by using g_file_set_contents() internally.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.BookmarkFile.to_file.html>
-pub fn BookmarkFile::to_file(self : BookmarkFile, filename : String) -> Bool raise @LinuxRuntime.GError {
+pub fn BookmarkFile::to_file(
+  self : BookmarkFile,
+  filename : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = filename
   let raw = c_g_bookmark_file_to_file_method_BookmarkFile(self_h, arg_0)
@@ -10117,11 +10526,11 @@ pub fn BookmarkFile::to_file(self : BookmarkFile, filename : String) -> Bool rai
 }
 
 ///|
-extern "C" fn c_g_bookmark_file_error_quark_function_BookmarkFile() -> UInt = "mbt_glib_g_bookmark_file_error_quark"
+extern "C" fn c_g_bookmark_file_error_quark_function_BookmarkFile() -> UInt32 = "mbt_glib_g_bookmark_file_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.BookmarkFile.error_quark.html>
-pub fn BookmarkFile::error_quark() -> UInt {
+pub fn BookmarkFile::error_quark() -> UInt32 {
   let raw = c_g_bookmark_file_error_quark_function_BookmarkFile()
   raw
 }
@@ -10145,12 +10554,12 @@ pub fn ByteArray::as_boxed(self : ByteArray) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ByteArray with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ByteArray with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ByteArray with equal(self, other) {
+pub impl Eq for ByteArray with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10158,7 +10567,7 @@ pub impl Eq for ByteArray with equal(self, other) {
 pub extend ByteArray with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ByteArray with hash_combine(self, hasher) {
+pub impl Hash for ByteArray with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10166,7 +10575,7 @@ pub impl Hash for ByteArray with hash_combine(self, hasher) {
 pub extend ByteArray with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ByteArray with output(self, logger) {
+pub impl Show for ByteArray with fn output(self, logger) {
   logger.write_string("ByteArray@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -10174,7 +10583,7 @@ pub impl Show for ByteArray with output(self, logger) {
 pub extend ByteArray with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ByteArray with to_repr(self) {
+pub impl @debug.Debug for ByteArray with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10191,21 +10600,24 @@ pub fn ByteArray::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ByteArray with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ByteArray with fn from_boxed(h) {
   ByteArray(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ByteArray with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ByteArray with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ByteArray_get_type())
 }
 
 ///|
-extern "C" fn c_ByteArray_new_fields(f_data : Byte, f_len : UInt) -> @LinuxRuntime.BoxedHandle = "mbt_glib_byte_array_new_fields"
+extern "C" fn c_ByteArray_new_fields(
+  f_data : Byte,
+  f_len : UInt32,
+) -> @LinuxRuntime.BoxedHandle = "mbt_glib_byte_array_new_fields"
 
 ///|
 /// A new `mbt_glib_rec_ByteArray` from its fields (copied into a boxed value).
-pub fn ByteArray::new(data? : Byte = 0, len? : UInt = 0) -> ByteArray {
+pub fn ByteArray::new(data~ : Byte = 0, len~ : UInt32 = 0) -> ByteArray {
   ByteArray(c_ByteArray_new_fields(data, len))
 }
 
@@ -10223,7 +10635,10 @@ pub fn ByteArray::data(self : ByteArray) -> Byte {
 
 ///|
 #borrow(h)
-extern "C" fn c_ByteArray_set_data(h : @LinuxRuntime.BoxedHandle, val : Byte) -> Unit = "mbt_glib_byte_array_set_data"
+extern "C" fn c_ByteArray_set_data(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Byte,
+) -> Unit = "mbt_glib_byte_array_set_data"
 
 ///|
 /// Set the `data` field of `mbt_glib_rec_ByteArray`.
@@ -10234,11 +10649,11 @@ pub fn ByteArray::set_data(self : ByteArray, val : Byte) -> Unit {
 
 ///|
 #borrow(h)
-extern "C" fn c_ByteArray_get_len(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_byte_array_get_len"
+extern "C" fn c_ByteArray_get_len(h : @LinuxRuntime.BoxedHandle) -> UInt32 = "mbt_glib_byte_array_get_len"
 
 ///|
 /// The `len` field of `mbt_glib_rec_ByteArray`.
-pub fn ByteArray::len(self : ByteArray) -> UInt {
+pub fn ByteArray::len(self : ByteArray) -> UInt32 {
   let v = c_ByteArray_get_len(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10246,11 +10661,14 @@ pub fn ByteArray::len(self : ByteArray) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_ByteArray_set_len(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_glib_byte_array_set_len"
+extern "C" fn c_ByteArray_set_len(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_glib_byte_array_set_len"
 
 ///|
 /// Set the `len` field of `mbt_glib_rec_ByteArray`.
-pub fn ByteArray::set_len(self : ByteArray, val : UInt) -> Unit {
+pub fn ByteArray::set_len(self : ByteArray, val : UInt32) -> Unit {
   c_ByteArray_set_len(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -10275,12 +10693,12 @@ pub fn GBytes::as_boxed(self : GBytes) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GBytes with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GBytes with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GBytes with equal(self, other) {
+pub impl Eq for GBytes with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10288,7 +10706,7 @@ pub impl Eq for GBytes with equal(self, other) {
 pub extend GBytes with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GBytes with hash_combine(self, hasher) {
+pub impl Hash for GBytes with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10296,7 +10714,7 @@ pub impl Hash for GBytes with hash_combine(self, hasher) {
 pub extend GBytes with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GBytes with output(self, logger) {
+pub impl Show for GBytes with fn output(self, logger) {
   logger.write_string("GBytes@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -10304,7 +10722,7 @@ pub impl Show for GBytes with output(self, logger) {
 pub extend GBytes with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GBytes with to_repr(self) {
+pub impl @debug.Debug for GBytes with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10321,24 +10739,32 @@ pub fn GBytes::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GBytes with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for GBytes with fn from_boxed(h) {
   GBytes(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GBytes with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for GBytes with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GBytes_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_bytes_new_from_bytes_constructor_GBytes(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64, p_2 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bytes_new_from_bytes"
+extern "C" fn c_g_bytes_new_from_bytes_constructor_GBytes(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+  p_2 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_bytes_new_from_bytes"
 
 ///|
 /// Creates a [struct@GLib.Bytes] which is a subsection of another `GBytes`.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Bytes.new_from_bytes.html>
-pub fn GBytes::new_from_bytes(bytes : GBytes, offset : UInt64, length : UInt64) -> GBytes {
+pub fn GBytes::new_from_bytes(
+  bytes : GBytes,
+  offset : UInt64,
+  length : UInt64,
+) -> GBytes {
   let arg_0 = bytes.as_boxed()
   let raw = c_g_bytes_new_from_bytes_constructor_GBytes(arg_0, offset, length)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -10350,13 +10776,16 @@ pub fn GBytes::new_from_bytes(bytes : GBytes, offset : UInt64, length : UInt64) 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bytes_compare_method_GBytes(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_bytes_compare"
+extern "C" fn c_g_bytes_compare_method_GBytes(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_bytes_compare"
 
 ///|
 /// Compares the two [struct@GLib.Bytes] values.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Bytes.compare.html>
-pub fn GBytes::compare(self : GBytes, bytes2 : GBytes) -> Int {
+pub fn GBytes::compare(self : GBytes, bytes2 : GBytes) -> Int32 {
   let self_h = self.0
   let arg_0 = bytes2.as_boxed()
   let raw = c_g_bytes_compare_method_GBytes(self_h, arg_0)
@@ -10367,7 +10796,10 @@ pub fn GBytes::compare(self : GBytes, bytes2 : GBytes) -> Int {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_bytes_equal_method_GBytes(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_bytes_equal"
+extern "C" fn c_g_bytes_equal_method_GBytes(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_bytes_equal"
 
 ///|
 /// Compares the two [struct@GLib.Bytes] values being pointed to and returns
@@ -10385,7 +10817,9 @@ pub fn GBytes::equals(self : GBytes, bytes2 : GBytes) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_bytes_get_size_method_GBytes(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_bytes_get_size"
+extern "C" fn c_g_bytes_get_size_method_GBytes(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_bytes_get_size"
 
 ///|
 /// Get the size of the byte data in the [struct@GLib.Bytes].
@@ -10400,13 +10834,15 @@ pub fn GBytes::size(self : GBytes) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_bytes_hash_method_GBytes(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_bytes_hash"
+extern "C" fn c_g_bytes_hash_method_GBytes(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_bytes_hash"
 
 ///|
 /// Creates an integer hash code for the byte data in the [struct@GLib.Bytes].
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Bytes.hash.html>
-pub fn GBytes::hash_code(self : GBytes) -> UInt {
+pub fn GBytes::hash_code(self : GBytes) -> UInt32 {
   let self_h = self.0
   let raw = c_g_bytes_hash_method_GBytes(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -10434,12 +10870,12 @@ pub fn Checksum::as_boxed(self : Checksum) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Checksum with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Checksum with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Checksum with equal(self, other) {
+pub impl Eq for Checksum with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10447,7 +10883,7 @@ pub impl Eq for Checksum with equal(self, other) {
 pub extend Checksum with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Checksum with hash_combine(self, hasher) {
+pub impl Hash for Checksum with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10455,7 +10891,7 @@ pub impl Hash for Checksum with hash_combine(self, hasher) {
 pub extend Checksum with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Checksum with output(self, logger) {
+pub impl Show for Checksum with fn output(self, logger) {
   logger.write_string("Checksum@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -10463,7 +10899,7 @@ pub impl Show for Checksum with output(self, logger) {
 pub extend Checksum with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Checksum with to_repr(self) {
+pub impl @debug.Debug for Checksum with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10480,17 +10916,19 @@ pub fn Checksum::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Checksum with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Checksum with fn from_boxed(h) {
   Checksum(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Checksum with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Checksum with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Checksum_get_type())
 }
 
 ///|
-extern "C" fn c_g_checksum_new_constructor_Checksum(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_checksum_new"
+extern "C" fn c_g_checksum_new_constructor_Checksum(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_checksum_new"
 
 ///|
 /// Creates a new #GChecksum, using the checksum algorithm @checksum_type.
@@ -10505,7 +10943,9 @@ pub fn Checksum::new(checksum_type : ChecksumType) -> Checksum? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_checksum_copy_method_Checksum(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_checksum_copy"
+extern "C" fn c_g_checksum_copy_method_Checksum(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_checksum_copy"
 
 ///|
 /// Copies a #GChecksum. If @checksum has been closed, by calling
@@ -10525,7 +10965,9 @@ pub fn Checksum::copy(self : Checksum) -> Checksum {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_checksum_get_string_method_Checksum(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_checksum_get_string"
+extern "C" fn c_g_checksum_get_string_method_Checksum(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_checksum_get_string"
 
 ///|
 /// Gets the digest as a hexadecimal string.
@@ -10540,7 +10982,9 @@ pub fn Checksum::string(self : Checksum) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_checksum_reset_method_Checksum(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_checksum_reset"
+extern "C" fn c_g_checksum_reset_method_Checksum(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_checksum_reset"
 
 ///|
 /// Resets the state of the @checksum back to its initial state.
@@ -10554,7 +10998,10 @@ pub fn Checksum::reset(self : Checksum) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_checksum_update_method_Checksum(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bytes) -> Unit = "mbt_glib_g_checksum_update"
+extern "C" fn c_g_checksum_update_method_Checksum(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bytes,
+) -> Unit = "mbt_glib_g_checksum_update"
 
 ///|
 /// Feeds @data into an existing #GChecksum. The checksum must still be
@@ -10571,14 +11018,18 @@ pub fn Checksum::update(self : Checksum, data : Bytes) -> Unit {
 }
 
 ///|
-extern "C" fn c_g_checksum_type_get_length_function_Checksum(p_0 : Int) -> Int64 = "mbt_glib_g_checksum_type_get_length"
+extern "C" fn c_g_checksum_type_get_length_function_Checksum(
+  p_0 : Int32,
+) -> Int64 = "mbt_glib_g_checksum_type_get_length"
 
 ///|
 /// Gets the length in bytes of digests of type @checksum_type
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Checksum.type_get_length.html>
 pub fn Checksum::type_get_length(checksum_type : ChecksumType) -> Int64 {
-  let raw = c_g_checksum_type_get_length_function_Checksum(checksum_type.to_raw())
+  let raw = c_g_checksum_type_get_length_function_Checksum(
+    checksum_type.to_raw(),
+  )
   raw
 }
 
@@ -10601,12 +11052,12 @@ pub fn Date::as_boxed(self : Date) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Date with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Date with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Date with equal(self, other) {
+pub impl Eq for Date with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10614,7 +11065,7 @@ pub impl Eq for Date with equal(self, other) {
 pub extend Date with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Date with hash_combine(self, hasher) {
+pub impl Hash for Date with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10622,7 +11073,7 @@ pub impl Hash for Date with hash_combine(self, hasher) {
 pub extend Date with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Date with output(self, logger) {
+pub impl Show for Date with fn output(self, logger) {
   logger.write_string("Date@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -10630,7 +11081,7 @@ pub impl Show for Date with output(self, logger) {
 pub extend Date with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Date with to_repr(self) {
+pub impl @debug.Debug for Date with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10647,22 +11098,22 @@ pub fn Date::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Date with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Date with fn from_boxed(h) {
   Date(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Date with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Date with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Date_get_type())
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_get_julian_days(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_date_get_julian_days"
+extern "C" fn c_Date_get_julian_days(h : @LinuxRuntime.BoxedHandle) -> UInt32 = "mbt_glib_date_get_julian_days"
 
 ///|
 /// The `julian_days` field of `mbt_glib_rec_Date`.
-pub fn Date::julian_days(self : Date) -> UInt {
+pub fn Date::julian_days(self : Date) -> UInt32 {
   let v = c_Date_get_julian_days(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10670,22 +11121,25 @@ pub fn Date::julian_days(self : Date) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_set_julian_days(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_glib_date_set_julian_days"
+extern "C" fn c_Date_set_julian_days(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_glib_date_set_julian_days"
 
 ///|
 /// Set the `julian_days` field of `mbt_glib_rec_Date`.
-pub fn Date::set_julian_days(self : Date, val : UInt) -> Unit {
+pub fn Date::set_julian_days(self : Date, val : UInt32) -> Unit {
   c_Date_set_julian_days(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_get_julian(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_date_get_julian"
+extern "C" fn c_Date_get_julian(h : @LinuxRuntime.BoxedHandle) -> UInt32 = "mbt_glib_date_get_julian"
 
 ///|
 /// The `julian` field of `mbt_glib_rec_Date`.
-pub fn Date::julian(self : Date) -> UInt {
+pub fn Date::julian(self : Date) -> UInt32 {
   let v = c_Date_get_julian(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10693,22 +11147,25 @@ pub fn Date::julian(self : Date) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_set_julian(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_glib_date_set_julian"
+extern "C" fn c_Date_set_julian(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_glib_date_set_julian"
 
 ///|
 /// Set the `julian` field of `mbt_glib_rec_Date`.
-pub fn Date::set_julian(self : Date, val : UInt) -> Unit {
+pub fn Date::set_julian(self : Date, val : UInt32) -> Unit {
   c_Date_set_julian(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_get_dmy(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_date_get_dmy"
+extern "C" fn c_Date_get_dmy(h : @LinuxRuntime.BoxedHandle) -> UInt32 = "mbt_glib_date_get_dmy"
 
 ///|
 /// The `dmy` field of `mbt_glib_rec_Date`.
-pub fn Date::dmy(self : Date) -> UInt {
+pub fn Date::dmy(self : Date) -> UInt32 {
   let v = c_Date_get_dmy(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10716,22 +11173,25 @@ pub fn Date::dmy(self : Date) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_set_dmy(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_glib_date_set_dmy"
+extern "C" fn c_Date_set_dmy(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_glib_date_set_dmy"
 
 ///|
 /// Set the `dmy` field of `mbt_glib_rec_Date`.
-pub fn Date::set_dmy(self : Date, val : UInt) -> Unit {
+pub fn Date::set_dmy(self : Date, val : UInt32) -> Unit {
   c_Date_set_dmy(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_get_day(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_date_get_day"
+extern "C" fn c_Date_get_day(h : @LinuxRuntime.BoxedHandle) -> UInt32 = "mbt_glib_date_get_day"
 
 ///|
 /// The `day` field of `mbt_glib_rec_Date`.
-pub fn Date::day(self : Date) -> UInt {
+pub fn Date::day(self : Date) -> UInt32 {
   let v = c_Date_get_day(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10739,22 +11199,25 @@ pub fn Date::day(self : Date) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_set_day(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_glib_date_set_day"
+extern "C" fn c_Date_set_day(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_glib_date_set_day"
 
 ///|
 /// Set the `day` field of `mbt_glib_rec_Date`.
-pub fn Date::set_day(self : Date, val : UInt) -> Unit {
+pub fn Date::set_day(self : Date, val : UInt32) -> Unit {
   c_Date_set_day(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_get_month(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_date_get_month"
+extern "C" fn c_Date_get_month(h : @LinuxRuntime.BoxedHandle) -> UInt32 = "mbt_glib_date_get_month"
 
 ///|
 /// The `month` field of `mbt_glib_rec_Date`.
-pub fn Date::month(self : Date) -> UInt {
+pub fn Date::month(self : Date) -> UInt32 {
   let v = c_Date_get_month(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10762,22 +11225,25 @@ pub fn Date::month(self : Date) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_set_month(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_glib_date_set_month"
+extern "C" fn c_Date_set_month(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_glib_date_set_month"
 
 ///|
 /// Set the `month` field of `mbt_glib_rec_Date`.
-pub fn Date::set_month(self : Date, val : UInt) -> Unit {
+pub fn Date::set_month(self : Date, val : UInt32) -> Unit {
   c_Date_set_month(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_get_year(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_date_get_year"
+extern "C" fn c_Date_get_year(h : @LinuxRuntime.BoxedHandle) -> UInt32 = "mbt_glib_date_get_year"
 
 ///|
 /// The `year` field of `mbt_glib_rec_Date`.
-pub fn Date::year(self : Date) -> UInt {
+pub fn Date::year(self : Date) -> UInt32 {
   let v = c_Date_get_year(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10785,11 +11251,14 @@ pub fn Date::year(self : Date) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_Date_set_year(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_glib_date_set_year"
+extern "C" fn c_Date_set_year(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_glib_date_set_year"
 
 ///|
 /// Set the `year` field of `mbt_glib_rec_Date`.
-pub fn Date::set_year(self : Date, val : UInt) -> Unit {
+pub fn Date::set_year(self : Date, val : UInt32) -> Unit {
   c_Date_set_year(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -10812,7 +11281,11 @@ pub fn Date::new() -> Date {
 }
 
 ///|
-extern "C" fn c_g_date_new_dmy_constructor_Date(p_0 : Byte, p_1 : Int, p_2 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_new_dmy"
+extern "C" fn c_g_date_new_dmy_constructor_Date(
+  p_0 : Byte,
+  p_1 : Int32,
+  p_2 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_new_dmy"
 
 ///|
 /// Create a new #GDate representing the given day-month-year triplet.
@@ -10827,13 +11300,15 @@ pub fn Date::new_dmy(day : Byte, month : DateMonth, year : UInt16) -> Date {
 }
 
 ///|
-extern "C" fn c_g_date_new_julian_constructor_Date(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_new_julian"
+extern "C" fn c_g_date_new_julian_constructor_Date(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_new_julian"
 
 ///|
 /// Create a new #GDate representing the given Julian date.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Date.new_julian.html>
-pub fn Date::new_julian(julian_day : UInt) -> Date {
+pub fn Date::new_julian(julian_day : UInt32) -> Date {
   let raw = c_g_date_new_julian_constructor_Date(julian_day)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Date::from_boxed(h)
@@ -10843,7 +11318,10 @@ pub fn Date::new_julian(julian_day : UInt) -> Date {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_add_days_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_glib_g_date_add_days"
+extern "C" fn c_g_date_add_days_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_glib_g_date_add_days"
 
 ///|
 /// Increments a date some number of days.
@@ -10851,7 +11329,7 @@ extern "C" fn c_g_date_add_days_method_Date(self_h : @LinuxRuntime.BoxedHandle, 
 /// The date must be valid.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.add_days.html>
-pub fn Date::add_days(self : Date, n_days : UInt) -> Unit {
+pub fn Date::add_days(self : Date, n_days : UInt32) -> Unit {
   let self_h = self.0
   c_g_date_add_days_method_Date(self_h, n_days)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -10859,7 +11337,10 @@ pub fn Date::add_days(self : Date, n_days : UInt) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_add_months_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_glib_g_date_add_months"
+extern "C" fn c_g_date_add_months_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_glib_g_date_add_months"
 
 ///|
 /// Increments a date by some number of months.
@@ -10867,7 +11348,7 @@ extern "C" fn c_g_date_add_months_method_Date(self_h : @LinuxRuntime.BoxedHandle
 /// this routine may change the day of the month
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.add_months.html>
-pub fn Date::add_months(self : Date, n_months : UInt) -> Unit {
+pub fn Date::add_months(self : Date, n_months : UInt32) -> Unit {
   let self_h = self.0
   c_g_date_add_months_method_Date(self_h, n_months)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -10875,7 +11356,10 @@ pub fn Date::add_months(self : Date, n_months : UInt) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_add_years_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_glib_g_date_add_years"
+extern "C" fn c_g_date_add_years_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_glib_g_date_add_years"
 
 ///|
 /// Increments a date by some number of years.
@@ -10883,7 +11367,7 @@ extern "C" fn c_g_date_add_years_method_Date(self_h : @LinuxRuntime.BoxedHandle,
 /// year is not a leap year, the date will be changed
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.add_years.html>
-pub fn Date::add_years(self : Date, n_years : UInt) -> Unit {
+pub fn Date::add_years(self : Date, n_years : UInt32) -> Unit {
   let self_h = self.0
   c_g_date_add_years_method_Date(self_h, n_years)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -10891,7 +11375,11 @@ pub fn Date::add_years(self : Date, n_years : UInt) -> Unit {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_date_clamp_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_date_clamp"
+extern "C" fn c_g_date_clamp_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_date_clamp"
 
 ///|
 /// If @date is prior to @min_date, sets @date equal to @min_date.
@@ -10911,7 +11399,10 @@ pub fn Date::clamp(self : Date, min_date : Date, max_date : Date) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_clear_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_glib_g_date_clear"
+extern "C" fn c_g_date_clear_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_glib_g_date_clear"
 
 ///|
 /// Initializes one or more #GDate structs to a safe but invalid
@@ -10919,7 +11410,7 @@ extern "C" fn c_g_date_clear_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0
 /// not contain garbage. Useful to init a date declared on the stack.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.clear.html>
-pub fn Date::clear(self : Date, n_dates : UInt) -> Unit {
+pub fn Date::clear(self : Date, n_dates : UInt32) -> Unit {
   let self_h = self.0
   c_g_date_clear_method_Date(self_h, n_dates)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -10927,14 +11418,17 @@ pub fn Date::clear(self : Date, n_dates : UInt) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_compare_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_compare"
+extern "C" fn c_g_date_compare_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_compare"
 
 ///|
 /// qsort()-style comparison function for dates.
 /// Both dates must be valid.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.compare.html>
-pub fn Date::compare(self : Date, rhs : Date) -> Int {
+pub fn Date::compare(self : Date, rhs : Date) -> Int32 {
   let self_h = self.0
   let arg_0 = rhs.as_boxed()
   let raw = c_g_date_compare_method_Date(self_h, arg_0)
@@ -10945,7 +11439,9 @@ pub fn Date::compare(self : Date, rhs : Date) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_copy_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_copy"
+extern "C" fn c_g_date_copy_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_copy"
 
 ///|
 /// Copies a GDate to a newly-allocated GDate. If the input was invalid
@@ -10965,7 +11461,10 @@ pub fn Date::copy(self : Date) -> Date {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_days_between_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_days_between"
+extern "C" fn c_g_date_days_between_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_days_between"
 
 ///|
 /// Computes the number of days between two dates.
@@ -10973,7 +11472,7 @@ extern "C" fn c_g_date_days_between_method_Date(self_h : @LinuxRuntime.BoxedHand
 /// Both dates must be valid.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.days_between.html>
-pub fn Date::days_between(self : Date, date2 : Date) -> Int {
+pub fn Date::days_between(self : Date, date2 : Date) -> Int32 {
   let self_h = self.0
   let arg_0 = date2.as_boxed()
   let raw = c_g_date_days_between_method_Date(self_h, arg_0)
@@ -10984,7 +11483,9 @@ pub fn Date::days_between(self : Date, date2 : Date) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_day_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> Byte = "mbt_glib_g_date_get_day"
+extern "C" fn c_g_date_get_day_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Byte = "mbt_glib_g_date_get_day"
 
 ///|
 /// Returns the day of the month. The date must be valid.
@@ -10999,14 +11500,16 @@ pub fn Date::get_day(self : Date) -> Byte {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_day_of_year_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_date_get_day_of_year"
+extern "C" fn c_g_date_get_day_of_year_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_date_get_day_of_year"
 
 ///|
 /// Returns the day of the year, where Jan 1 is the first day of the
 /// year. The date must be valid.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.get_day_of_year.html>
-pub fn Date::day_of_year(self : Date) -> UInt {
+pub fn Date::day_of_year(self : Date) -> UInt32 {
   let self_h = self.0
   let raw = c_g_date_get_day_of_year_method_Date(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11015,14 +11518,16 @@ pub fn Date::day_of_year(self : Date) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_iso8601_week_of_year_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_date_get_iso8601_week_of_year"
+extern "C" fn c_g_date_get_iso8601_week_of_year_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_date_get_iso8601_week_of_year"
 
 ///|
 /// Returns the week of the year, where weeks are interpreted according
 /// to ISO 8601.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.get_iso8601_week_of_year.html>
-pub fn Date::iso8601_week_of_year(self : Date) -> UInt {
+pub fn Date::iso8601_week_of_year(self : Date) -> UInt32 {
   let self_h = self.0
   let raw = c_g_date_get_iso8601_week_of_year_method_Date(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11031,7 +11536,9 @@ pub fn Date::iso8601_week_of_year(self : Date) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_julian_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_date_get_julian"
+extern "C" fn c_g_date_get_julian_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_date_get_julian"
 
 ///|
 /// Returns the Julian day or "serial number" of the #GDate. The
@@ -11039,7 +11546,7 @@ extern "C" fn c_g_date_get_julian_method_Date(self_h : @LinuxRuntime.BoxedHandle
 /// January 1, Year 1 is Julian day 1; January 2, Year 1 is Julian day 2,
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.get_julian.html>
-pub fn Date::get_julian(self : Date) -> UInt {
+pub fn Date::get_julian(self : Date) -> UInt32 {
   let self_h = self.0
   let raw = c_g_date_get_julian_method_Date(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11048,7 +11555,9 @@ pub fn Date::get_julian(self : Date) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_monday_week_of_year_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_date_get_monday_week_of_year"
+extern "C" fn c_g_date_get_monday_week_of_year_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_date_get_monday_week_of_year"
 
 ///|
 /// Returns the week of the year, where weeks are understood to start on
@@ -11056,7 +11565,7 @@ extern "C" fn c_g_date_get_monday_week_of_year_method_Date(self_h : @LinuxRuntim
 /// The date must be valid.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.get_monday_week_of_year.html>
-pub fn Date::monday_week_of_year(self : Date) -> UInt {
+pub fn Date::monday_week_of_year(self : Date) -> UInt32 {
   let self_h = self.0
   let raw = c_g_date_get_monday_week_of_year_method_Date(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11065,7 +11574,9 @@ pub fn Date::monday_week_of_year(self : Date) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_month_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_get_month"
+extern "C" fn c_g_date_get_month_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_get_month"
 
 ///|
 /// Returns the month of the year. The date must be valid.
@@ -11080,7 +11591,9 @@ pub fn Date::get_month(self : Date) -> DateMonth {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_sunday_week_of_year_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_date_get_sunday_week_of_year"
+extern "C" fn c_g_date_get_sunday_week_of_year_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_date_get_sunday_week_of_year"
 
 ///|
 /// Returns the week of the year during which this date falls, if
@@ -11088,7 +11601,7 @@ extern "C" fn c_g_date_get_sunday_week_of_year_method_Date(self_h : @LinuxRuntim
 /// Can return 0 if the day is before the first Sunday of the year.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.get_sunday_week_of_year.html>
-pub fn Date::sunday_week_of_year(self : Date) -> UInt {
+pub fn Date::sunday_week_of_year(self : Date) -> UInt32 {
   let self_h = self.0
   let raw = c_g_date_get_sunday_week_of_year_method_Date(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11097,7 +11610,9 @@ pub fn Date::sunday_week_of_year(self : Date) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_weekday_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_get_weekday"
+extern "C" fn c_g_date_get_weekday_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_get_weekday"
 
 ///|
 /// Returns the day of the week for a #GDate. The date must be valid.
@@ -11112,7 +11627,9 @@ pub fn Date::weekday(self : Date) -> DateWeekday {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_get_year_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> UInt16 = "mbt_glib_g_date_get_year"
+extern "C" fn c_g_date_get_year_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt16 = "mbt_glib_g_date_get_year"
 
 ///|
 /// Returns the year of a #GDate. The date must be valid.
@@ -11127,7 +11644,9 @@ pub fn Date::get_year(self : Date) -> UInt16 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_is_first_of_month_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_date_is_first_of_month"
+extern "C" fn c_g_date_is_first_of_month_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_date_is_first_of_month"
 
 ///|
 /// Returns %TRUE if the date is on the first of a month.
@@ -11143,7 +11662,9 @@ pub fn Date::is_first_of_month(self : Date) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_is_last_of_month_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_date_is_last_of_month"
+extern "C" fn c_g_date_is_last_of_month_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_date_is_last_of_month"
 
 ///|
 /// Returns %TRUE if the date is the last day of the month.
@@ -11159,7 +11680,10 @@ pub fn Date::is_last_of_month(self : Date) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_order_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_date_order"
+extern "C" fn c_g_date_order_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_date_order"
 
 ///|
 /// Checks if @date1 is less than or equal to @date2,
@@ -11176,7 +11700,10 @@ pub fn Date::order(self : Date, date2 : Date) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_set_parse_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_glib_g_date_set_parse"
+extern "C" fn c_g_date_set_parse_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_glib_g_date_set_parse"
 
 ///|
 /// Parses a user-inputted string @str, and try to figure out what date it
@@ -11194,14 +11721,17 @@ pub fn Date::set_parse(self : Date, str : String) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_set_time_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_glib_g_date_set_time"
+extern "C" fn c_g_date_set_time_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_glib_g_date_set_time"
 
 ///|
 /// Sets the value of a date from a #GTime value.
 /// The time to date conversion is done using the user's current timezone.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.set_time.html>
-pub fn Date::set_time(self : Date, time : Int) -> Unit {
+pub fn Date::set_time(self : Date, time : Int32) -> Unit {
   let self_h = self.0
   c_g_date_set_time_method_Date(self_h, time)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11209,7 +11739,10 @@ pub fn Date::set_time(self : Date, time : Int) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_set_time_val_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_date_set_time_val"
+extern "C" fn c_g_date_set_time_val_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_date_set_time_val"
 
 ///|
 /// Sets the value of a date from a #GTimeVal value.  Note that the
@@ -11227,7 +11760,10 @@ pub fn Date::set_time_val(self : Date, timeval : TimeVal) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_subtract_days_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_glib_g_date_subtract_days"
+extern "C" fn c_g_date_subtract_days_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_glib_g_date_subtract_days"
 
 ///|
 /// Moves a date some number of days into the past.
@@ -11235,7 +11771,7 @@ extern "C" fn c_g_date_subtract_days_method_Date(self_h : @LinuxRuntime.BoxedHan
 /// The date must be valid.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.subtract_days.html>
-pub fn Date::subtract_days(self : Date, n_days : UInt) -> Unit {
+pub fn Date::subtract_days(self : Date, n_days : UInt32) -> Unit {
   let self_h = self.0
   c_g_date_subtract_days_method_Date(self_h, n_days)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11243,7 +11779,10 @@ pub fn Date::subtract_days(self : Date, n_days : UInt) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_subtract_months_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_glib_g_date_subtract_months"
+extern "C" fn c_g_date_subtract_months_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_glib_g_date_subtract_months"
 
 ///|
 /// Moves a date some number of months into the past.
@@ -11251,7 +11790,7 @@ extern "C" fn c_g_date_subtract_months_method_Date(self_h : @LinuxRuntime.BoxedH
 /// the destination month, the day of the month
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.subtract_months.html>
-pub fn Date::subtract_months(self : Date, n_months : UInt) -> Unit {
+pub fn Date::subtract_months(self : Date, n_months : UInt32) -> Unit {
   let self_h = self.0
   c_g_date_subtract_months_method_Date(self_h, n_months)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11259,7 +11798,10 @@ pub fn Date::subtract_months(self : Date, n_months : UInt) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_subtract_years_method_Date(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_glib_g_date_subtract_years"
+extern "C" fn c_g_date_subtract_years_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_glib_g_date_subtract_years"
 
 ///|
 /// Moves a date some number of years into the past.
@@ -11267,7 +11809,7 @@ extern "C" fn c_g_date_subtract_years_method_Date(self_h : @LinuxRuntime.BoxedHa
 /// year (i.e. it's February 29 and you move to a non-leap-year)
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Date.subtract_years.html>
-pub fn Date::subtract_years(self : Date, n_years : UInt) -> Unit {
+pub fn Date::subtract_years(self : Date, n_years : UInt32) -> Unit {
   let self_h = self.0
   c_g_date_subtract_years_method_Date(self_h, n_years)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11275,7 +11817,9 @@ pub fn Date::subtract_years(self : Date, n_years : UInt) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_valid_method_Date(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_date_valid"
+extern "C" fn c_g_date_valid_method_Date(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_date_valid"
 
 ///|
 /// Returns %TRUE if the #GDate represents an existing day. The date must not
@@ -11291,7 +11835,10 @@ pub fn Date::valid(self : Date) -> Bool {
 }
 
 ///|
-extern "C" fn c_g_date_get_days_in_month_function_Date(p_0 : Int, p_1 : UInt16) -> Byte = "mbt_glib_g_date_get_days_in_month"
+extern "C" fn c_g_date_get_days_in_month_function_Date(
+  p_0 : Int32,
+  p_1 : UInt16,
+) -> Byte = "mbt_glib_g_date_get_days_in_month"
 
 ///|
 /// Returns the number of days in a month, taking leap
@@ -11304,7 +11851,9 @@ pub fn Date::get_days_in_month(month : DateMonth, year : UInt16) -> Byte {
 }
 
 ///|
-extern "C" fn c_g_date_get_monday_weeks_in_year_function_Date(p_0 : UInt16) -> Byte = "mbt_glib_g_date_get_monday_weeks_in_year"
+extern "C" fn c_g_date_get_monday_weeks_in_year_function_Date(
+  p_0 : UInt16,
+) -> Byte = "mbt_glib_g_date_get_monday_weeks_in_year"
 
 ///|
 /// Returns the number of weeks in the year, where weeks
@@ -11318,7 +11867,9 @@ pub fn Date::get_monday_weeks_in_year(year : UInt16) -> Byte {
 }
 
 ///|
-extern "C" fn c_g_date_get_sunday_weeks_in_year_function_Date(p_0 : UInt16) -> Byte = "mbt_glib_g_date_get_sunday_weeks_in_year"
+extern "C" fn c_g_date_get_sunday_weeks_in_year_function_Date(
+  p_0 : UInt16,
+) -> Byte = "mbt_glib_g_date_get_sunday_weeks_in_year"
 
 ///|
 /// Returns the number of weeks in the year, where weeks
@@ -11345,7 +11896,12 @@ pub fn Date::is_leap_year(year : UInt16) -> Bool {
 
 ///|
 #borrow(p_0, p_2, p_3)
-extern "C" fn c_g_date_strftime_function_Date(p_0 : String, p_1 : UInt64, p_2 : String, p_3 : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_date_strftime"
+extern "C" fn c_g_date_strftime_function_Date(
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : String,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_date_strftime"
 
 ///|
 /// Generates a printed representation of the date, in a
@@ -11353,7 +11909,12 @@ extern "C" fn c_g_date_strftime_function_Date(p_0 : String, p_1 : UInt64, p_2 : 
 /// Works just like the platform's C library strftime() function,
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Date.strftime.html>
-pub fn Date::strftime(s : String, slen : UInt64, format : String, date : Date) -> UInt64 {
+pub fn Date::strftime(
+  s : String,
+  slen : UInt64,
+  format : String,
+  date : Date,
+) -> UInt64 {
   let arg_0 = s
   let arg_2 = format
   let arg_3 = date.as_boxed()
@@ -11378,7 +11939,11 @@ pub fn Date::valid_day(day : Byte) -> Bool {
 }
 
 ///|
-extern "C" fn c_g_date_valid_dmy_function_Date(p_0 : Byte, p_1 : Int, p_2 : UInt16) -> Bool = "mbt_glib_g_date_valid_dmy"
+extern "C" fn c_g_date_valid_dmy_function_Date(
+  p_0 : Byte,
+  p_1 : Int32,
+  p_2 : UInt16,
+) -> Bool = "mbt_glib_g_date_valid_dmy"
 
 ///|
 /// Returns %TRUE if the day-month-year triplet forms a valid, existing day
@@ -11392,20 +11957,20 @@ pub fn Date::valid_dmy(day : Byte, month : DateMonth, year : UInt16) -> Bool {
 }
 
 ///|
-extern "C" fn c_g_date_valid_julian_function_Date(p_0 : UInt) -> Bool = "mbt_glib_g_date_valid_julian"
+extern "C" fn c_g_date_valid_julian_function_Date(p_0 : UInt32) -> Bool = "mbt_glib_g_date_valid_julian"
 
 ///|
 /// Returns %TRUE if the Julian day is valid. Anything greater than zero
 /// is basically a valid Julian, though there is a 32-bit limit.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Date.valid_julian.html>
-pub fn Date::valid_julian(julian_date : UInt) -> Bool {
+pub fn Date::valid_julian(julian_date : UInt32) -> Bool {
   let raw = c_g_date_valid_julian_function_Date(julian_date)
   raw
 }
 
 ///|
-extern "C" fn c_g_date_valid_month_function_Date(p_0 : Int) -> Bool = "mbt_glib_g_date_valid_month"
+extern "C" fn c_g_date_valid_month_function_Date(p_0 : Int32) -> Bool = "mbt_glib_g_date_valid_month"
 
 ///|
 /// Returns %TRUE if the month value is valid. The 12 #GDateMonth
@@ -11418,7 +11983,7 @@ pub fn Date::valid_month(month : DateMonth) -> Bool {
 }
 
 ///|
-extern "C" fn c_g_date_valid_weekday_function_Date(p_0 : Int) -> Bool = "mbt_glib_g_date_valid_weekday"
+extern "C" fn c_g_date_valid_weekday_function_Date(p_0 : Int32) -> Bool = "mbt_glib_g_date_valid_weekday"
 
 ///|
 /// Returns %TRUE if the weekday is valid. The seven #GDateWeekday enumeration
@@ -11463,12 +12028,12 @@ pub fn DateTime::as_boxed(self : DateTime) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for DateTime with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for DateTime with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for DateTime with equal(self, other) {
+pub impl Eq for DateTime with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -11476,7 +12041,7 @@ pub impl Eq for DateTime with equal(self, other) {
 pub extend DateTime with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DateTime with hash_combine(self, hasher) {
+pub impl Hash for DateTime with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -11484,7 +12049,7 @@ pub impl Hash for DateTime with hash_combine(self, hasher) {
 pub extend DateTime with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DateTime with output(self, logger) {
+pub impl Show for DateTime with fn output(self, logger) {
   logger.write_string("DateTime@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -11492,7 +12057,7 @@ pub impl Show for DateTime with output(self, logger) {
 pub extend DateTime with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DateTime with to_repr(self) {
+pub impl @debug.Debug for DateTime with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -11509,34 +12074,55 @@ pub fn DateTime::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for DateTime with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for DateTime with fn from_boxed(h) {
   DateTime(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for DateTime with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for DateTime with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_DateTime_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_date_time_new_constructor_DateTime(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : Int, p_6 : Double) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new"
+extern "C" fn c_g_date_time_new_constructor_DateTime(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Int32,
+  p_6 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new"
 
 ///|
 /// Creates a new #GDateTime corresponding to the given date and time in
 /// the time zone @tz.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.DateTime.new.html>
-pub fn DateTime::new(tz : TimeZone, year : Int, month : Int, day : Int, hour : Int, minute : Int, seconds : Double) -> DateTime? {
+pub fn DateTime::new(
+  tz : TimeZone,
+  year : Int32,
+  month : Int32,
+  day : Int32,
+  hour : Int32,
+  minute : Int32,
+  seconds : Double,
+) -> DateTime? {
   let arg_0 = tz.as_boxed()
-  let raw = c_g_date_time_new_constructor_DateTime(arg_0, year, month, day, hour, minute, seconds)
+  let raw = c_g_date_time_new_constructor_DateTime(
+    arg_0, year, month, day, hour, minute, seconds,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(DateTime::from_boxed)
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_date_time_new_from_iso8601_constructor_DateTime(p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_iso8601"
+extern "C" fn c_g_date_time_new_from_iso8601_constructor_DateTime(
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_iso8601"
 
 ///|
 /// Creates a #GDateTime corresponding to the given
@@ -11544,9 +12130,14 @@ extern "C" fn c_g_date_time_new_from_iso8601_constructor_DateTime(p_0 : String, 
 /// @text. ISO 8601 strings of the form `<date><sep><time><tz>` are supported, with
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.DateTime.new_from_iso8601.html>
-pub fn DateTime::new_from_iso8601(text : String, default_tz? : TimeZone) -> DateTime? {
+pub fn DateTime::new_from_iso8601(
+  text : String,
+  default_tz? : TimeZone,
+) -> DateTime? {
   let arg_0 = text
-  let arg_1 = @LinuxRuntime.boxed_or_none(default_tz.map(fn(x) { x.as_boxed() }))
+  let arg_1 = @LinuxRuntime.boxed_or_none(
+    default_tz.map(fn(x) { x.as_boxed() }),
+  )
   let raw = c_g_date_time_new_from_iso8601_constructor_DateTime(arg_0, arg_1)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -11555,7 +12146,9 @@ pub fn DateTime::new_from_iso8601(text : String, default_tz? : TimeZone) -> Date
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_date_time_new_from_timeval_local_constructor_DateTime(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_timeval_local"
+extern "C" fn c_g_date_time_new_from_timeval_local_constructor_DateTime(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_timeval_local"
 
 ///|
 /// Creates a #GDateTime corresponding to the given #GTimeVal @tv in the
@@ -11571,7 +12164,9 @@ pub fn DateTime::new_from_timeval_local(tv : TimeVal) -> DateTime? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_date_time_new_from_timeval_utc_constructor_DateTime(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_timeval_utc"
+extern "C" fn c_g_date_time_new_from_timeval_utc_constructor_DateTime(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_timeval_utc"
 
 ///|
 /// Creates a #GDateTime corresponding to the given #GTimeVal @tv in UTC.
@@ -11585,7 +12180,9 @@ pub fn DateTime::new_from_timeval_utc(tv : TimeVal) -> DateTime? {
 }
 
 ///|
-extern "C" fn c_g_date_time_new_from_unix_local_constructor_DateTime(p_0 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_unix_local"
+extern "C" fn c_g_date_time_new_from_unix_local_constructor_DateTime(
+  p_0 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_unix_local"
 
 ///|
 /// Creates a #GDateTime corresponding to the given Unix time @t in the
@@ -11598,7 +12195,9 @@ pub fn DateTime::new_from_unix_local(t : Int64) -> DateTime? {
 }
 
 ///|
-extern "C" fn c_g_date_time_new_from_unix_local_usec_constructor_DateTime(p_0 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_unix_local_usec"
+extern "C" fn c_g_date_time_new_from_unix_local_usec_constructor_DateTime(
+  p_0 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_unix_local_usec"
 
 ///|
 /// Creates a [struct@GLib.DateTime] corresponding to the given Unix time @t in the
@@ -11611,7 +12210,9 @@ pub fn DateTime::new_from_unix_local_usec(usecs : Int64) -> DateTime? {
 }
 
 ///|
-extern "C" fn c_g_date_time_new_from_unix_utc_constructor_DateTime(p_0 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_unix_utc"
+extern "C" fn c_g_date_time_new_from_unix_utc_constructor_DateTime(
+  p_0 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_unix_utc"
 
 ///|
 /// Creates a #GDateTime corresponding to the given Unix time @t in UTC.
@@ -11623,7 +12224,9 @@ pub fn DateTime::new_from_unix_utc(t : Int64) -> DateTime? {
 }
 
 ///|
-extern "C" fn c_g_date_time_new_from_unix_utc_usec_constructor_DateTime(p_0 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_unix_utc_usec"
+extern "C" fn c_g_date_time_new_from_unix_utc_usec_constructor_DateTime(
+  p_0 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_from_unix_utc_usec"
 
 ///|
 /// Creates a [struct@GLib.DateTime] corresponding to the given Unix time @t in UTC.
@@ -11635,21 +12238,39 @@ pub fn DateTime::new_from_unix_utc_usec(usecs : Int64) -> DateTime? {
 }
 
 ///|
-extern "C" fn c_g_date_time_new_local_constructor_DateTime(p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : Double) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_local"
+extern "C" fn c_g_date_time_new_local_constructor_DateTime(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_local"
 
 ///|
 /// Creates a new #GDateTime corresponding to the given date and time in
 /// the local time zone.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.DateTime.new_local.html>
-pub fn DateTime::new_local(year : Int, month : Int, day : Int, hour : Int, minute : Int, seconds : Double) -> DateTime? {
-  let raw = c_g_date_time_new_local_constructor_DateTime(year, month, day, hour, minute, seconds)
+pub fn DateTime::new_local(
+  year : Int32,
+  month : Int32,
+  day : Int32,
+  hour : Int32,
+  minute : Int32,
+  seconds : Double,
+) -> DateTime? {
+  let raw = c_g_date_time_new_local_constructor_DateTime(
+    year, month, day, hour, minute, seconds,
+  )
   @LinuxRuntime.adopt_boxed(raw).map(DateTime::from_boxed)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_date_time_new_now_constructor_DateTime(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_now"
+extern "C" fn c_g_date_time_new_now_constructor_DateTime(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_now"
 
 ///|
 /// Creates a #GDateTime corresponding to this exact instant in the given
@@ -11690,21 +12311,40 @@ pub fn DateTime::new_now_utc() -> DateTime? {
 }
 
 ///|
-extern "C" fn c_g_date_time_new_utc_constructor_DateTime(p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : Double) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_utc"
+extern "C" fn c_g_date_time_new_utc_constructor_DateTime(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_new_utc"
 
 ///|
 /// Creates a new #GDateTime corresponding to the given date and time in
 /// UTC.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.DateTime.new_utc.html>
-pub fn DateTime::new_utc(year : Int, month : Int, day : Int, hour : Int, minute : Int, seconds : Double) -> DateTime? {
-  let raw = c_g_date_time_new_utc_constructor_DateTime(year, month, day, hour, minute, seconds)
+pub fn DateTime::new_utc(
+  year : Int32,
+  month : Int32,
+  day : Int32,
+  hour : Int32,
+  minute : Int32,
+  seconds : Double,
+) -> DateTime? {
+  let raw = c_g_date_time_new_utc_constructor_DateTime(
+    year, month, day, hour, minute, seconds,
+  )
   @LinuxRuntime.adopt_boxed(raw).map(DateTime::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add"
+extern "C" fn c_g_date_time_add_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add"
 
 ///|
 /// Creates a copy of @datetime and adds the specified timespan to the copy.
@@ -11719,14 +12359,17 @@ pub fn DateTime::add(self : DateTime, timespan : Int64) -> DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_days_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_days"
+extern "C" fn c_g_date_time_add_days_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_days"
 
 ///|
 /// Creates a copy of @datetime and adds the specified number of days to the
 /// copy. Add negative values to subtract days.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.add_days.html>
-pub fn DateTime::add_days(self : DateTime, days : Int) -> DateTime? {
+pub fn DateTime::add_days(self : DateTime, days : Int32) -> DateTime? {
   let self_h = self.0
   let raw = c_g_date_time_add_days_method_DateTime(self_h, days)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11735,30 +12378,51 @@ pub fn DateTime::add_days(self : DateTime, days : Int) -> DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_full_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : Double) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_full"
+extern "C" fn c_g_date_time_add_full_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_full"
 
 ///|
 /// Creates a new #GDateTime adding the specified values to the current date and
 /// time in @datetime. Add negative values to subtract.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.add_full.html>
-pub fn DateTime::add_full(self : DateTime, years : Int, months : Int, days : Int, hours : Int, minutes : Int, seconds : Double) -> DateTime? {
+pub fn DateTime::add_full(
+  self : DateTime,
+  years : Int32,
+  months : Int32,
+  days : Int32,
+  hours : Int32,
+  minutes : Int32,
+  seconds : Double,
+) -> DateTime? {
   let self_h = self.0
-  let raw = c_g_date_time_add_full_method_DateTime(self_h, years, months, days, hours, minutes, seconds)
+  let raw = c_g_date_time_add_full_method_DateTime(
+    self_h, years, months, days, hours, minutes, seconds,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.adopt_boxed(raw).map(DateTime::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_hours_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_hours"
+extern "C" fn c_g_date_time_add_hours_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_hours"
 
 ///|
 /// Creates a copy of @datetime and adds the specified number of hours.
 /// Add negative values to subtract hours.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.add_hours.html>
-pub fn DateTime::add_hours(self : DateTime, hours : Int) -> DateTime? {
+pub fn DateTime::add_hours(self : DateTime, hours : Int32) -> DateTime? {
   let self_h = self.0
   let raw = c_g_date_time_add_hours_method_DateTime(self_h, hours)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11767,14 +12431,17 @@ pub fn DateTime::add_hours(self : DateTime, hours : Int) -> DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_minutes_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_minutes"
+extern "C" fn c_g_date_time_add_minutes_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_minutes"
 
 ///|
 /// Creates a copy of @datetime adding the specified number of minutes.
 /// Add negative values to subtract minutes.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.add_minutes.html>
-pub fn DateTime::add_minutes(self : DateTime, minutes : Int) -> DateTime? {
+pub fn DateTime::add_minutes(self : DateTime, minutes : Int32) -> DateTime? {
   let self_h = self.0
   let raw = c_g_date_time_add_minutes_method_DateTime(self_h, minutes)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11783,14 +12450,17 @@ pub fn DateTime::add_minutes(self : DateTime, minutes : Int) -> DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_months_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_months"
+extern "C" fn c_g_date_time_add_months_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_months"
 
 ///|
 /// Creates a copy of @datetime and adds the specified number of months to the
 /// copy. Add negative values to subtract months.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.add_months.html>
-pub fn DateTime::add_months(self : DateTime, months : Int) -> DateTime? {
+pub fn DateTime::add_months(self : DateTime, months : Int32) -> DateTime? {
   let self_h = self.0
   let raw = c_g_date_time_add_months_method_DateTime(self_h, months)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11799,7 +12469,10 @@ pub fn DateTime::add_months(self : DateTime, months : Int) -> DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_seconds_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_seconds"
+extern "C" fn c_g_date_time_add_seconds_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_seconds"
 
 ///|
 /// Creates a copy of @datetime and adds the specified number of seconds.
@@ -11815,14 +12488,17 @@ pub fn DateTime::add_seconds(self : DateTime, seconds : Double) -> DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_weeks_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_weeks"
+extern "C" fn c_g_date_time_add_weeks_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_weeks"
 
 ///|
 /// Creates a copy of @datetime and adds the specified number of weeks to the
 /// copy. Add negative values to subtract weeks.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.add_weeks.html>
-pub fn DateTime::add_weeks(self : DateTime, weeks : Int) -> DateTime? {
+pub fn DateTime::add_weeks(self : DateTime, weeks : Int32) -> DateTime? {
   let self_h = self.0
   let raw = c_g_date_time_add_weeks_method_DateTime(self_h, weeks)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11831,14 +12507,17 @@ pub fn DateTime::add_weeks(self : DateTime, weeks : Int) -> DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_add_years_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_years"
+extern "C" fn c_g_date_time_add_years_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_add_years"
 
 ///|
 /// Creates a copy of @datetime and adds the specified number of years to the
 /// copy. Add negative values to subtract years.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.add_years.html>
-pub fn DateTime::add_years(self : DateTime, years : Int) -> DateTime? {
+pub fn DateTime::add_years(self : DateTime, years : Int32) -> DateTime? {
   let self_h = self.0
   let raw = c_g_date_time_add_years_method_DateTime(self_h, years)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11847,14 +12526,17 @@ pub fn DateTime::add_years(self : DateTime, years : Int) -> DateTime? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_time_compare_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_compare"
+extern "C" fn c_g_date_time_compare_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_compare"
 
 ///|
 /// A comparison function for date-times that is suitable
 /// as a [type@GLib.CompareFunc].
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.compare.html>
-pub fn DateTime::compare(self : DateTime, dt2 : DateTime) -> Int {
+pub fn DateTime::compare(self : DateTime, dt2 : DateTime) -> Int32 {
   let self_h = self.0
   let arg_0 = dt2.as_boxed()
   let raw = c_g_date_time_compare_method_DateTime(self_h, arg_0)
@@ -11865,7 +12547,10 @@ pub fn DateTime::compare(self : DateTime, dt2 : DateTime) -> Int {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_time_difference_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_glib_g_date_time_difference"
+extern "C" fn c_g_date_time_difference_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_glib_g_date_time_difference"
 
 ///|
 /// Calculates the difference in time between @end and @begin.
@@ -11882,7 +12567,10 @@ pub fn DateTime::difference(self : DateTime, begin : DateTime) -> Int64 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_time_equal_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_date_time_equal"
+extern "C" fn c_g_date_time_equal_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_date_time_equal"
 
 ///|
 /// Checks to see if @dt1 and @dt2 are equal.
@@ -11899,7 +12587,10 @@ pub fn DateTime::equals(self : DateTime, dt2 : DateTime) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_time_format_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> String = "mbt_glib_g_date_time_format"
+extern "C" fn c_g_date_time_format_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> String = "mbt_glib_g_date_time_format"
 
 ///|
 /// Creates a newly allocated string representing the requested @format.
@@ -11916,7 +12607,9 @@ pub fn DateTime::format(self : DateTime, format : String) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_format_iso8601_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_date_time_format_iso8601"
+extern "C" fn c_g_date_time_format_iso8601_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_date_time_format_iso8601"
 
 ///|
 /// Format @datetime in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601),
@@ -11933,14 +12626,16 @@ pub fn DateTime::format_iso8601(self : DateTime) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_day_of_month_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_day_of_month"
+extern "C" fn c_g_date_time_get_day_of_month_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_day_of_month"
 
 ///|
 /// Retrieves the day of the month represented by @datetime in the gregorian
 /// calendar.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_day_of_month.html>
-pub fn DateTime::day_of_month(self : DateTime) -> Int {
+pub fn DateTime::day_of_month(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_day_of_month_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11949,14 +12644,16 @@ pub fn DateTime::day_of_month(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_day_of_week_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_day_of_week"
+extern "C" fn c_g_date_time_get_day_of_week_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_day_of_week"
 
 ///|
 /// Retrieves the ISO 8601 day of the week on which @datetime falls (1 is
 /// Monday, 2 is Tuesday... 7 is Sunday).
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_day_of_week.html>
-pub fn DateTime::day_of_week(self : DateTime) -> Int {
+pub fn DateTime::day_of_week(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_day_of_week_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11965,14 +12662,16 @@ pub fn DateTime::day_of_week(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_day_of_year_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_day_of_year"
+extern "C" fn c_g_date_time_get_day_of_year_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_day_of_year"
 
 ///|
 /// Retrieves the day of the year represented by @datetime in the Gregorian
 /// calendar.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_day_of_year.html>
-pub fn DateTime::day_of_year(self : DateTime) -> Int {
+pub fn DateTime::day_of_year(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_day_of_year_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11981,13 +12680,15 @@ pub fn DateTime::day_of_year(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_hour_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_hour"
+extern "C" fn c_g_date_time_get_hour_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_hour"
 
 ///|
 /// Retrieves the hour of the day represented by @datetime
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_hour.html>
-pub fn DateTime::hour(self : DateTime) -> Int {
+pub fn DateTime::hour(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_hour_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -11996,13 +12697,15 @@ pub fn DateTime::hour(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_microsecond_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_microsecond"
+extern "C" fn c_g_date_time_get_microsecond_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_microsecond"
 
 ///|
 /// Retrieves the microsecond of the date represented by @datetime
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_microsecond.html>
-pub fn DateTime::microsecond(self : DateTime) -> Int {
+pub fn DateTime::microsecond(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_microsecond_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12011,13 +12714,15 @@ pub fn DateTime::microsecond(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_minute_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_minute"
+extern "C" fn c_g_date_time_get_minute_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_minute"
 
 ///|
 /// Retrieves the minute of the hour represented by @datetime
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_minute.html>
-pub fn DateTime::minute(self : DateTime) -> Int {
+pub fn DateTime::minute(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_minute_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12026,14 +12731,16 @@ pub fn DateTime::minute(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_month_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_month"
+extern "C" fn c_g_date_time_get_month_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_month"
 
 ///|
 /// Retrieves the month of the year represented by @datetime in the Gregorian
 /// calendar.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_month.html>
-pub fn DateTime::month(self : DateTime) -> Int {
+pub fn DateTime::month(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_month_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12042,13 +12749,15 @@ pub fn DateTime::month(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_second_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_second"
+extern "C" fn c_g_date_time_get_second_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_second"
 
 ///|
 /// Retrieves the second of the minute represented by @datetime
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_second.html>
-pub fn DateTime::second(self : DateTime) -> Int {
+pub fn DateTime::second(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_second_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12057,7 +12766,9 @@ pub fn DateTime::second(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_seconds_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Double = "mbt_glib_g_date_time_get_seconds"
+extern "C" fn c_g_date_time_get_seconds_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Double = "mbt_glib_g_date_time_get_seconds"
 
 ///|
 /// Retrieves the number of seconds since the start of the last minute,
@@ -12073,7 +12784,9 @@ pub fn DateTime::seconds(self : DateTime) -> Double {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_timezone_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_get_timezone"
+extern "C" fn c_g_date_time_get_timezone_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_get_timezone"
 
 ///|
 /// Get the time zone for this @datetime.
@@ -12091,7 +12804,9 @@ pub fn DateTime::timezone(self : DateTime) -> TimeZone {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_timezone_abbreviation_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_date_time_get_timezone_abbreviation"
+extern "C" fn c_g_date_time_get_timezone_abbreviation_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_date_time_get_timezone_abbreviation"
 
 ///|
 /// Determines the time zone abbreviation to be used at the time and in
@@ -12107,7 +12822,9 @@ pub fn DateTime::timezone_abbreviation(self : DateTime) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_utc_offset_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_glib_g_date_time_get_utc_offset"
+extern "C" fn c_g_date_time_get_utc_offset_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_glib_g_date_time_get_utc_offset"
 
 ///|
 /// Determines the offset to UTC in effect at the time and in the time
@@ -12123,14 +12840,16 @@ pub fn DateTime::utc_offset(self : DateTime) -> Int64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_week_numbering_year_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_week_numbering_year"
+extern "C" fn c_g_date_time_get_week_numbering_year_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_week_numbering_year"
 
 ///|
 /// Returns the ISO 8601 week-numbering year in which the week containing
 /// @datetime falls.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_week_numbering_year.html>
-pub fn DateTime::week_numbering_year(self : DateTime) -> Int {
+pub fn DateTime::week_numbering_year(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_week_numbering_year_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12139,7 +12858,9 @@ pub fn DateTime::week_numbering_year(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_week_of_year_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_week_of_year"
+extern "C" fn c_g_date_time_get_week_of_year_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_week_of_year"
 
 ///|
 /// Returns the ISO 8601 week number for the week containing @datetime.
@@ -12147,7 +12868,7 @@ extern "C" fn c_g_date_time_get_week_of_year_method_DateTime(self_h : @LinuxRunt
 /// Moday through Sunday).  That can produce some unusual results
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_week_of_year.html>
-pub fn DateTime::week_of_year(self : DateTime) -> Int {
+pub fn DateTime::week_of_year(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_week_of_year_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12156,13 +12877,15 @@ pub fn DateTime::week_of_year(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_get_year_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_date_time_get_year"
+extern "C" fn c_g_date_time_get_year_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_date_time_get_year"
 
 ///|
 /// Retrieves the year represented by @datetime in the Gregorian calendar.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_year.html>
-pub fn DateTime::year(self : DateTime) -> Int {
+pub fn DateTime::year(self : DateTime) -> Int32 {
   let self_h = self.0
   let raw = c_g_date_time_get_year_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12171,13 +12894,16 @@ pub fn DateTime::year(self : DateTime) -> Int {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_g_date_time_get_ymd_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_glib_g_date_time_get_ymd"
+extern "C" fn c_g_date_time_get_ymd_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_glib_g_date_time_get_ymd"
 
 ///|
 /// Retrieves the Gregorian day, month, and year of a given #GDateTime.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.get_ymd.html>
-pub fn DateTime::ymd(self : DateTime) -> (Int, Int, Int) {
+pub fn DateTime::ymd(self : DateTime) -> (Int32, Int32, Int32) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   c_g_date_time_get_ymd_method_DateTime(self_h, out_buf)
@@ -12187,13 +12913,15 @@ pub fn DateTime::ymd(self : DateTime) -> (Int, Int, Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_hash_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_date_time_hash"
+extern "C" fn c_g_date_time_hash_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_date_time_hash"
 
 ///|
 /// Hashes @datetime into a #guint, suitable for use within #GHashTable.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.DateTime.hash.html>
-pub fn DateTime::hash_code(self : DateTime) -> UInt {
+pub fn DateTime::hash_code(self : DateTime) -> UInt32 {
   let self_h = self.0
   let raw = c_g_date_time_hash_method_DateTime(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12202,7 +12930,9 @@ pub fn DateTime::hash_code(self : DateTime) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_is_daylight_savings_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_date_time_is_daylight_savings"
+extern "C" fn c_g_date_time_is_daylight_savings_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_date_time_is_daylight_savings"
 
 ///|
 /// Determines if daylight savings time is in effect at the time and in
@@ -12218,7 +12948,9 @@ pub fn DateTime::is_daylight_savings(self : DateTime) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_to_local_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_to_local"
+extern "C" fn c_g_date_time_to_local_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_to_local"
 
 ///|
 /// Creates a new #GDateTime corresponding to the same instant in time as
@@ -12234,7 +12966,10 @@ pub fn DateTime::to_local(self : DateTime) -> DateTime? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_time_to_timeval_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_date_time_to_timeval"
+extern "C" fn c_g_date_time_to_timeval_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_date_time_to_timeval"
 
 ///|
 /// Stores the instant in time that @datetime represents into @tv.
@@ -12251,7 +12986,10 @@ pub fn DateTime::to_timeval(self : DateTime, tv : TimeVal) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_date_time_to_timezone_method_DateTime(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_to_timezone"
+extern "C" fn c_g_date_time_to_timezone_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_to_timezone"
 
 ///|
 /// Create a new #GDateTime corresponding to the same instant in time as
@@ -12269,7 +13007,9 @@ pub fn DateTime::to_timezone(self : DateTime, tz : TimeZone) -> DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_to_unix_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_glib_g_date_time_to_unix"
+extern "C" fn c_g_date_time_to_unix_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_glib_g_date_time_to_unix"
 
 ///|
 /// Gives the Unix time corresponding to @datetime, rounding down to the
@@ -12285,7 +13025,9 @@ pub fn DateTime::to_unix(self : DateTime) -> Int64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_to_unix_usec_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_glib_g_date_time_to_unix_usec"
+extern "C" fn c_g_date_time_to_unix_usec_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_glib_g_date_time_to_unix_usec"
 
 ///|
 /// Gives the Unix time corresponding to @datetime, in microseconds.
@@ -12300,7 +13042,9 @@ pub fn DateTime::to_unix_usec(self : DateTime) -> Int64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_date_time_to_utc_method_DateTime(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_to_utc"
+extern "C" fn c_g_date_time_to_utc_method_DateTime(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_date_time_to_utc"
 
 ///|
 /// Creates a new #GDateTime corresponding to the same instant in time as
@@ -12334,12 +13078,12 @@ pub fn DebugKey::as_boxed(self : DebugKey) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for DebugKey with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for DebugKey with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for DebugKey with equal(self, other) {
+pub impl Eq for DebugKey with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12347,7 +13091,7 @@ pub impl Eq for DebugKey with equal(self, other) {
 pub extend DebugKey with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DebugKey with hash_combine(self, hasher) {
+pub impl Hash for DebugKey with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12355,7 +13099,7 @@ pub impl Hash for DebugKey with hash_combine(self, hasher) {
 pub extend DebugKey with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DebugKey with output(self, logger) {
+pub impl Show for DebugKey with fn output(self, logger) {
   logger.write_string("DebugKey@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -12363,7 +13107,7 @@ pub impl Show for DebugKey with output(self, logger) {
 pub extend DebugKey with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DebugKey with to_repr(self) {
+pub impl @debug.Debug for DebugKey with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12398,12 +13142,12 @@ pub fn Dir::as_boxed(self : Dir) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Dir with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Dir with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Dir with equal(self, other) {
+pub impl Eq for Dir with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12411,7 +13155,7 @@ pub impl Eq for Dir with equal(self, other) {
 pub extend Dir with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Dir with hash_combine(self, hasher) {
+pub impl Hash for Dir with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12419,7 +13163,7 @@ pub impl Hash for Dir with hash_combine(self, hasher) {
 pub extend Dir with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Dir with output(self, logger) {
+pub impl Show for Dir with fn output(self, logger) {
   logger.write_string("Dir@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -12427,7 +13171,7 @@ pub impl Show for Dir with output(self, logger) {
 pub extend Dir with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Dir with to_repr(self) {
+pub impl @debug.Debug for Dir with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12444,18 +13188,21 @@ pub fn Dir::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Dir with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Dir with fn from_boxed(h) {
   Dir(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Dir with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Dir with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Dir_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_dir_open_constructor_Dir(p_0 : String, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_dir_open"
+extern "C" fn c_g_dir_open_constructor_Dir(
+  p_0 : String,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_dir_open"
 
 ///|
 /// Opens a directory for reading. The names of the files in the
@@ -12463,7 +13210,10 @@ extern "C" fn c_g_dir_open_constructor_Dir(p_0 : String, p_1 : UInt) -> @LinuxRu
 /// that the ordering is not defined.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Dir.open.html>
-pub fn Dir::open_(path : String, flags : UInt) -> Dir raise @LinuxRuntime.GError {
+pub fn Dir::open_(
+  path : String,
+  flags : UInt32,
+) -> Dir raise @LinuxRuntime.GError {
   let arg_0 = path
   let raw = c_g_dir_open_constructor_Dir(arg_0, flags)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -12476,7 +13226,9 @@ pub fn Dir::open_(path : String, flags : UInt) -> Dir raise @LinuxRuntime.GError
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_dir_close_method_Dir(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_dir_close"
+extern "C" fn c_g_dir_close_method_Dir(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_dir_close"
 
 ///|
 /// Closes the directory immediately and decrements the reference count.
@@ -12490,7 +13242,9 @@ pub fn Dir::close(self : Dir) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_dir_read_name_method_Dir(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_dir_read_name"
+extern "C" fn c_g_dir_read_name_method_Dir(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_dir_read_name"
 
 ///|
 /// Retrieves the name of another entry in the directory, or %NULL.
@@ -12507,7 +13261,9 @@ pub fn Dir::read_name(self : Dir) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_dir_rewind_method_Dir(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_dir_rewind"
+extern "C" fn c_g_dir_rewind_method_Dir(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_dir_rewind"
 
 ///|
 /// Resets the given directory. The next call to g_dir_read_name()
@@ -12557,12 +13313,12 @@ pub fn GError::as_boxed(self : GError) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GError with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GError with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GError with equal(self, other) {
+pub impl Eq for GError with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12570,7 +13326,7 @@ pub impl Eq for GError with equal(self, other) {
 pub extend GError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GError with hash_combine(self, hasher) {
+pub impl Hash for GError with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12578,7 +13334,7 @@ pub impl Hash for GError with hash_combine(self, hasher) {
 pub extend GError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GError with output(self, logger) {
+pub impl Show for GError with fn output(self, logger) {
   logger.write_string("GError@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -12586,7 +13342,7 @@ pub impl Show for GError with output(self, logger) {
 pub extend GError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GError with to_repr(self) {
+pub impl @debug.Debug for GError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12603,12 +13359,12 @@ pub fn GError::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GError with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for GError with fn from_boxed(h) {
   GError(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GError with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for GError with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GError_get_type())
 }
 
@@ -12623,7 +13379,11 @@ pub fn GError::new() -> GError {
 
 ///|
 #borrow(p_2)
-extern "C" fn c_g_error_new_literal_constructor_GError(p_0 : UInt, p_1 : Int, p_2 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_error_new_literal"
+extern "C" fn c_g_error_new_literal_constructor_GError(
+  p_0 : UInt32,
+  p_1 : Int32,
+  p_2 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_error_new_literal"
 
 ///|
 /// Creates a new #GError; unlike g_error_new(), @message is
@@ -12631,7 +13391,11 @@ extern "C" fn c_g_error_new_literal_constructor_GError(p_0 : UInt, p_1 : Int, p_
 /// @message contains text you don't have control over,
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Error.new_literal.html>
-pub fn GError::new_literal(domain : UInt, code : Int, message : String) -> GError {
+pub fn GError::new_literal(
+  domain : UInt32,
+  code : Int32,
+  message : String,
+) -> GError {
   let arg_2 = message
   let raw = c_g_error_new_literal_constructor_GError(domain, code, arg_2)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -12643,7 +13407,9 @@ pub fn GError::new_literal(domain : UInt, code : Int, message : String) -> GErro
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_error_copy_method_GError(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_error_copy"
+extern "C" fn c_g_error_copy_method_GError(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_error_copy"
 
 ///|
 /// Makes a copy of @error.
@@ -12661,7 +13427,11 @@ pub fn GError::copy(self : GError) -> GError {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_error_matches_method_GError(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : Int) -> Bool = "mbt_glib_g_error_matches"
+extern "C" fn c_g_error_matches_method_GError(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : Int32,
+) -> Bool = "mbt_glib_g_error_matches"
 
 ///|
 /// Returns %TRUE if @error matches @domain and @code, %FALSE
@@ -12669,7 +13439,7 @@ extern "C" fn c_g_error_matches_method_GError(self_h : @LinuxRuntime.BoxedHandle
 /// be returned.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Error.matches.html>
-pub fn GError::matches(self : GError, domain : UInt, code : Int) -> Bool {
+pub fn GError::matches(self : GError, domain : UInt32, code : Int32) -> Bool {
   let self_h = self.0
   let raw = c_g_error_matches_method_GError(self_h, domain, code)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -12697,12 +13467,12 @@ pub fn HashTable::as_boxed(self : HashTable) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for HashTable with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for HashTable with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for HashTable with equal(self, other) {
+pub impl Eq for HashTable with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12710,7 +13480,7 @@ pub impl Eq for HashTable with equal(self, other) {
 pub extend HashTable with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HashTable with hash_combine(self, hasher) {
+pub impl Hash for HashTable with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12718,7 +13488,7 @@ pub impl Hash for HashTable with hash_combine(self, hasher) {
 pub extend HashTable with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HashTable with output(self, logger) {
+pub impl Show for HashTable with fn output(self, logger) {
   logger.write_string("HashTable@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -12726,7 +13496,7 @@ pub impl Show for HashTable with output(self, logger) {
 pub extend HashTable with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HashTable with to_repr(self) {
+pub impl @debug.Debug for HashTable with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12743,18 +13513,20 @@ pub fn HashTable::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for HashTable with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for HashTable with fn from_boxed(h) {
   HashTable(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for HashTable with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for HashTable with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_HashTable_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_hash_table_destroy_function_HashTable(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_hash_table_destroy"
+extern "C" fn c_g_hash_table_destroy_function_HashTable(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_hash_table_destroy"
 
 ///|
 /// Destroys all keys and values in the #GHashTable and decrements its
@@ -12770,7 +13542,9 @@ pub fn HashTable::destroy(hash_table : HashTable) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_hash_table_new_similar_function_HashTable(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hash_table_new_similar"
+extern "C" fn c_g_hash_table_new_similar_function_HashTable(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hash_table_new_similar"
 
 ///|
 /// Creates a new #GHashTable like g_hash_table_new_full() with a reference
@@ -12789,7 +13563,9 @@ pub fn HashTable::new_similar(other_hash_table : HashTable) -> HashTable {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_hash_table_ref_function_HashTable(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hash_table_ref"
+extern "C" fn c_g_hash_table_ref_function_HashTable(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hash_table_ref"
 
 ///|
 /// Atomically increments the reference count of @hash_table by one.
@@ -12808,7 +13584,9 @@ pub fn HashTable::ref_(hash_table : HashTable) -> HashTable {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_hash_table_remove_all_function_HashTable(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_hash_table_remove_all"
+extern "C" fn c_g_hash_table_remove_all_function_HashTable(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_hash_table_remove_all"
 
 ///|
 /// Removes all keys and their associated values from a #GHashTable.
@@ -12822,13 +13600,15 @@ pub fn HashTable::remove_all(hash_table : HashTable) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_hash_table_size_function_HashTable(p_0 : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_hash_table_size"
+extern "C" fn c_g_hash_table_size_function_HashTable(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_hash_table_size"
 
 ///|
 /// Returns the number of elements contained in the #GHashTable.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.HashTable.size.html>
-pub fn HashTable::size(hash_table : HashTable) -> UInt {
+pub fn HashTable::size(hash_table : HashTable) -> UInt32 {
   let arg_0 = hash_table.as_boxed()
   let raw = c_g_hash_table_size_function_HashTable(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -12837,7 +13617,9 @@ pub fn HashTable::size(hash_table : HashTable) -> UInt {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_hash_table_steal_all_function_HashTable(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_hash_table_steal_all"
+extern "C" fn c_g_hash_table_steal_all_function_HashTable(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_hash_table_steal_all"
 
 ///|
 /// Removes all keys and their associated values from a #GHashTable
@@ -12860,23 +13642,27 @@ pub struct HashTableIter(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GHashTableIter` handle.
-pub fn HashTableIter::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> HashTableIter {
+pub fn HashTableIter::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> HashTableIter {
   HashTableIter(handle)
 }
 
 ///|
 /// The underlying `GHashTableIter` handle.
-pub fn HashTableIter::as_boxed(self : HashTableIter) -> @LinuxRuntime.BoxedHandle {
+pub fn HashTableIter::as_boxed(
+  self : HashTableIter,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for HashTableIter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for HashTableIter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for HashTableIter with equal(self, other) {
+pub impl Eq for HashTableIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12884,7 +13670,7 @@ pub impl Eq for HashTableIter with equal(self, other) {
 pub extend HashTableIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HashTableIter with hash_combine(self, hasher) {
+pub impl Hash for HashTableIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12892,7 +13678,7 @@ pub impl Hash for HashTableIter with hash_combine(self, hasher) {
 pub extend HashTableIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HashTableIter with output(self, logger) {
+pub impl Show for HashTableIter with fn output(self, logger) {
   logger.write_string("HashTableIter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -12900,7 +13686,7 @@ pub impl Show for HashTableIter with output(self, logger) {
 pub extend HashTableIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HashTableIter with to_repr(self) {
+pub impl @debug.Debug for HashTableIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12918,7 +13704,9 @@ pub fn HashTableIter::new() -> HashTableIter {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_hash_table_iter_get_hash_table_method_HashTableIter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hash_table_iter_get_hash_table"
+extern "C" fn c_g_hash_table_iter_get_hash_table_method_HashTableIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hash_table_iter_get_hash_table"
 
 ///|
 /// Returns the #GHashTable associated with @iter.
@@ -12936,7 +13724,10 @@ pub fn HashTableIter::hash_table(self : HashTableIter) -> HashTable {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_hash_table_iter_init_method_HashTableIter(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_hash_table_iter_init"
+extern "C" fn c_g_hash_table_iter_init_method_HashTableIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_hash_table_iter_init"
 
 ///|
 /// Initializes a key/value pair iterator and associates it with
@@ -12944,7 +13735,10 @@ extern "C" fn c_g_hash_table_iter_init_method_HashTableIter(self_h : @LinuxRunti
 /// invalidates the returned iterator.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.HashTableIter.init.html>
-pub fn HashTableIter::init_(self : HashTableIter, hash_table : HashTable) -> Unit {
+pub fn HashTableIter::init_(
+  self : HashTableIter,
+  hash_table : HashTable,
+) -> Unit {
   let self_h = self.0
   let arg_0 = hash_table.as_boxed()
   c_g_hash_table_iter_init_method_HashTableIter(self_h, arg_0)
@@ -12954,7 +13748,9 @@ pub fn HashTableIter::init_(self : HashTableIter, hash_table : HashTable) -> Uni
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_hash_table_iter_remove_method_HashTableIter(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_hash_table_iter_remove"
+extern "C" fn c_g_hash_table_iter_remove_method_HashTableIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_hash_table_iter_remove"
 
 ///|
 /// Removes the key/value pair currently pointed to by the iterator
@@ -12970,7 +13766,9 @@ pub fn HashTableIter::remove(self : HashTableIter) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_hash_table_iter_steal_method_HashTableIter(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_hash_table_iter_steal"
+extern "C" fn c_g_hash_table_iter_steal_method_HashTableIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_hash_table_iter_steal"
 
 ///|
 /// Removes the key/value pair currently pointed to by the
@@ -13005,12 +13803,12 @@ pub fn Hmac::as_boxed(self : Hmac) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Hmac with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Hmac with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Hmac with equal(self, other) {
+pub impl Eq for Hmac with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -13018,7 +13816,7 @@ pub impl Eq for Hmac with equal(self, other) {
 pub extend Hmac with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Hmac with hash_combine(self, hasher) {
+pub impl Hash for Hmac with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -13026,7 +13824,7 @@ pub impl Hash for Hmac with hash_combine(self, hasher) {
 pub extend Hmac with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Hmac with output(self, logger) {
+pub impl Show for Hmac with fn output(self, logger) {
   logger.write_string("Hmac@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -13034,7 +13832,7 @@ pub impl Show for Hmac with output(self, logger) {
 pub extend Hmac with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Hmac with to_repr(self) {
+pub impl @debug.Debug for Hmac with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -13051,18 +13849,21 @@ pub fn Hmac::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Hmac with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Hmac with fn from_boxed(h) {
   Hmac(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Hmac with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Hmac with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Hmac_get_type())
 }
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_hmac_new_constructor_Hmac(p_0 : Int, p_1 : Bytes) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hmac_new"
+extern "C" fn c_g_hmac_new_constructor_Hmac(
+  p_0 : Int32,
+  p_1 : Bytes,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hmac_new"
 
 ///|
 /// Creates a new #GHmac, using the digest algorithm @digest_type.
@@ -13079,7 +13880,9 @@ pub fn Hmac::new(digest_type : ChecksumType, key : Bytes) -> Hmac? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_hmac_copy_method_Hmac(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hmac_copy"
+extern "C" fn c_g_hmac_copy_method_Hmac(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_hmac_copy"
 
 ///|
 /// Copies a #GHmac. If @hmac has been closed, by calling
@@ -13099,7 +13902,9 @@ pub fn Hmac::copy(self : Hmac) -> Hmac {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_hmac_get_string_method_Hmac(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_hmac_get_string"
+extern "C" fn c_g_hmac_get_string_method_Hmac(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_hmac_get_string"
 
 ///|
 /// Gets the HMAC as a hexadecimal string.
@@ -13114,7 +13919,10 @@ pub fn Hmac::string(self : Hmac) -> String {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_hmac_update_method_Hmac(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bytes) -> Unit = "mbt_glib_g_hmac_update"
+extern "C" fn c_g_hmac_update_method_Hmac(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bytes,
+) -> Unit = "mbt_glib_g_hmac_update"
 
 ///|
 /// Feeds @data into an existing #GHmac.
@@ -13149,12 +13957,12 @@ pub fn IOChannel::as_boxed(self : IOChannel) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for IOChannel with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for IOChannel with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for IOChannel with equal(self, other) {
+pub impl Eq for IOChannel with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -13162,7 +13970,7 @@ pub impl Eq for IOChannel with equal(self, other) {
 pub extend IOChannel with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for IOChannel with hash_combine(self, hasher) {
+pub impl Hash for IOChannel with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -13170,7 +13978,7 @@ pub impl Hash for IOChannel with hash_combine(self, hasher) {
 pub extend IOChannel with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for IOChannel with output(self, logger) {
+pub impl Show for IOChannel with fn output(self, logger) {
   logger.write_string("IOChannel@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -13178,7 +13986,7 @@ pub impl Show for IOChannel with output(self, logger) {
 pub extend IOChannel with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for IOChannel with to_repr(self) {
+pub impl @debug.Debug for IOChannel with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -13195,18 +14003,21 @@ pub fn IOChannel::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for IOChannel with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for IOChannel with fn from_boxed(h) {
   IOChannel(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for IOChannel with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for IOChannel with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_IOChannel_get_type())
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_io_channel_new_file_constructor_IOChannel(p_0 : String, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_io_channel_new_file"
+extern "C" fn c_g_io_channel_new_file_constructor_IOChannel(
+  p_0 : String,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_io_channel_new_file"
 
 ///|
 /// Open a file @filename as a #GIOChannel using mode @mode. This
@@ -13214,7 +14025,10 @@ extern "C" fn c_g_io_channel_new_file_constructor_IOChannel(p_0 : String, p_1 : 
 /// so there is no need to call g_io_channel_close() (though doing
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.IOChannel.new_file.html>
-pub fn IOChannel::new_file(filename : String, mode : String) -> IOChannel raise @LinuxRuntime.GError {
+pub fn IOChannel::new_file(
+  filename : String,
+  mode : String,
+) -> IOChannel raise @LinuxRuntime.GError {
   let arg_0 = filename
   let arg_1 = mode
   let raw = c_g_io_channel_new_file_constructor_IOChannel(arg_0, arg_1)
@@ -13228,14 +14042,16 @@ pub fn IOChannel::new_file(filename : String, mode : String) -> IOChannel raise 
 }
 
 ///|
-extern "C" fn c_g_io_channel_unix_new_constructor_IOChannel(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_io_channel_unix_new"
+extern "C" fn c_g_io_channel_unix_new_constructor_IOChannel(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_io_channel_unix_new"
 
 ///|
 /// Creates a new #GIOChannel given a file descriptor. On UNIX systems
 /// this works for plain files, pipes, and sockets.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.IOChannel.unix_new.html>
-pub fn IOChannel::unix_new(fd : Int) -> IOChannel {
+pub fn IOChannel::unix_new(fd : Int32) -> IOChannel {
   let raw = c_g_io_channel_unix_new_constructor_IOChannel(fd)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => IOChannel::from_boxed(h)
@@ -13245,7 +14061,9 @@ pub fn IOChannel::unix_new(fd : Int) -> IOChannel {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_close_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_io_channel_close"
+extern "C" fn c_g_io_channel_close_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_io_channel_close"
 
 ///|
 /// Close an IO channel. Any pending data to be written will be
@@ -13261,13 +14079,17 @@ pub fn IOChannel::close(self : IOChannel) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_flush_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_io_channel_flush"
+extern "C" fn c_g_io_channel_flush_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_io_channel_flush"
 
 ///|
 /// Flushes the write buffer for the GIOChannel.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.flush.html>
-pub fn IOChannel::flush(self : IOChannel) -> IOStatus raise @LinuxRuntime.GError {
+pub fn IOChannel::flush(
+  self : IOChannel,
+) -> IOStatus raise @LinuxRuntime.GError {
   let self_h = self.0
   let raw = c_g_io_channel_flush_method_IOChannel(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -13277,7 +14099,9 @@ pub fn IOChannel::flush(self : IOChannel) -> IOStatus raise @LinuxRuntime.GError
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_get_buffer_condition_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_io_channel_get_buffer_condition"
+extern "C" fn c_g_io_channel_get_buffer_condition_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_io_channel_get_buffer_condition"
 
 ///|
 /// This function returns a #GIOCondition depending on whether there
@@ -13294,7 +14118,9 @@ pub fn IOChannel::buffer_condition(self : IOChannel) -> IOCondition {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_get_buffer_size_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_io_channel_get_buffer_size"
+extern "C" fn c_g_io_channel_get_buffer_size_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_io_channel_get_buffer_size"
 
 ///|
 /// Gets the buffer size.
@@ -13309,7 +14135,9 @@ pub fn IOChannel::buffer_size(self : IOChannel) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_get_buffered_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_io_channel_get_buffered"
+extern "C" fn c_g_io_channel_get_buffered_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_io_channel_get_buffered"
 
 ///|
 /// Returns whether @channel is buffered.
@@ -13324,7 +14152,9 @@ pub fn IOChannel::buffered(self : IOChannel) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_get_close_on_unref_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_io_channel_get_close_on_unref"
+extern "C" fn c_g_io_channel_get_close_on_unref_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_io_channel_get_close_on_unref"
 
 ///|
 /// Returns whether the file/socket/whatever associated with @channel
@@ -13341,7 +14171,9 @@ pub fn IOChannel::close_on_unref(self : IOChannel) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_get_encoding_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_io_channel_get_encoding"
+extern "C" fn c_g_io_channel_get_encoding_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_io_channel_get_encoding"
 
 ///|
 /// Gets the encoding for the input/output of the channel.
@@ -13358,7 +14190,9 @@ pub fn IOChannel::encoding(self : IOChannel) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_get_flags_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_io_channel_get_flags"
+extern "C" fn c_g_io_channel_get_flags_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_io_channel_get_flags"
 
 ///|
 /// Gets the current flags for a #GIOChannel, including read-only
@@ -13374,7 +14208,10 @@ pub fn IOChannel::flags(self : IOChannel) -> IOFlags {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_g_io_channel_get_line_term_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> String = "mbt_glib_g_io_channel_get_line_term"
+extern "C" fn c_g_io_channel_get_line_term_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> String = "mbt_glib_g_io_channel_get_line_term"
 
 ///|
 /// This returns the string that #GIOChannel uses to determine
@@ -13382,7 +14219,7 @@ extern "C" fn c_g_io_channel_get_line_term_method_IOChannel(self_h : @LinuxRunti
 /// indicates autodetection. Since 2.84, the return value is always
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.get_line_term.html>
-pub fn IOChannel::line_term(self : IOChannel) -> (String, Int) {
+pub fn IOChannel::line_term(self : IOChannel) -> (String, Int32) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_g_io_channel_get_line_term_method_IOChannel(self_h, out_buf)
@@ -13392,7 +14229,9 @@ pub fn IOChannel::line_term(self : IOChannel) -> (String, Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_init_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_io_channel_init"
+extern "C" fn c_g_io_channel_init_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_io_channel_init"
 
 ///|
 /// Initializes a #GIOChannel struct.
@@ -13406,16 +14245,28 @@ pub fn IOChannel::init_(self : IOChannel) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_io_channel_read_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : UInt64, p_2 : UInt64) -> Int = "mbt_glib_g_io_channel_read"
+extern "C" fn c_g_io_channel_read_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : UInt64,
+) -> Int32 = "mbt_glib_g_io_channel_read"
 
 ///|
 /// Reads data from a #GIOChannel.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.read.html>
-pub fn IOChannel::read(self : IOChannel, buf : String, count : UInt64, bytes_read : UInt64) -> IOError {
+pub fn IOChannel::read(
+  self : IOChannel,
+  buf : String,
+  count : UInt64,
+  bytes_read : UInt64,
+) -> IOError {
   let self_h = self.0
   let arg_0 = buf
-  let raw = c_g_io_channel_read_method_IOChannel(self_h, arg_0, count, bytes_read)
+  let raw = c_g_io_channel_read_method_IOChannel(
+    self_h, arg_0, count, bytes_read,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   IOError::from_raw(raw)
@@ -13423,14 +14274,22 @@ pub fn IOChannel::read(self : IOChannel, buf : String, count : UInt64, bytes_rea
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_seek_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64, p_1 : Int) -> Int = "mbt_glib_g_io_channel_seek"
+extern "C" fn c_g_io_channel_seek_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+  p_1 : Int32,
+) -> Int32 = "mbt_glib_g_io_channel_seek"
 
 ///|
 /// Sets the current position in the #GIOChannel, similar to the standard
 /// library function fseek().
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.seek.html>
-pub fn IOChannel::seek(self : IOChannel, offset : Int64, type_ : SeekType) -> IOError {
+pub fn IOChannel::seek(
+  self : IOChannel,
+  offset : Int64,
+  type_ : SeekType,
+) -> IOError {
   let self_h = self.0
   let raw = c_g_io_channel_seek_method_IOChannel(self_h, offset, type_.to_raw())
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -13439,15 +14298,27 @@ pub fn IOChannel::seek(self : IOChannel, offset : Int64, type_ : SeekType) -> IO
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_seek_position_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64, p_1 : Int) -> Int = "mbt_glib_g_io_channel_seek_position"
+extern "C" fn c_g_io_channel_seek_position_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+  p_1 : Int32,
+) -> Int32 = "mbt_glib_g_io_channel_seek_position"
 
 ///|
 /// Replacement for g_io_channel_seek() with the new API.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.seek_position.html>
-pub fn IOChannel::seek_position(self : IOChannel, offset : Int64, type_ : SeekType) -> IOStatus raise @LinuxRuntime.GError {
+pub fn IOChannel::seek_position(
+  self : IOChannel,
+  offset : Int64,
+  type_ : SeekType,
+) -> IOStatus raise @LinuxRuntime.GError {
   let self_h = self.0
-  let raw = c_g_io_channel_seek_position_method_IOChannel(self_h, offset, type_.to_raw())
+  let raw = c_g_io_channel_seek_position_method_IOChannel(
+    self_h,
+    offset,
+    type_.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.check_gerror()
   IOStatus::from_raw(raw)
@@ -13455,7 +14326,10 @@ pub fn IOChannel::seek_position(self : IOChannel, offset : Int64, type_ : SeekTy
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_set_buffer_size_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Unit = "mbt_glib_g_io_channel_set_buffer_size"
+extern "C" fn c_g_io_channel_set_buffer_size_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_glib_g_io_channel_set_buffer_size"
 
 ///|
 /// Sets the buffer size.
@@ -13469,7 +14343,10 @@ pub fn IOChannel::set_buffer_size(self : IOChannel, size : UInt64) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_set_buffered_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_glib_g_io_channel_set_buffered"
+extern "C" fn c_g_io_channel_set_buffered_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_glib_g_io_channel_set_buffered"
 
 ///|
 /// The buffering state can only be set if the channel's encoding
@@ -13484,7 +14361,10 @@ pub fn IOChannel::set_buffered(self : IOChannel, buffered : Bool) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_set_close_on_unref_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_glib_g_io_channel_set_close_on_unref"
+extern "C" fn c_g_io_channel_set_close_on_unref_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_glib_g_io_channel_set_close_on_unref"
 
 ///|
 /// Whether to close the channel on the final unref of the #GIOChannel
@@ -13500,7 +14380,10 @@ pub fn IOChannel::set_close_on_unref(self : IOChannel, do_close : Bool) -> Unit 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_io_channel_set_encoding_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Int = "mbt_glib_g_io_channel_set_encoding"
+extern "C" fn c_g_io_channel_set_encoding_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Int32 = "mbt_glib_g_io_channel_set_encoding"
 
 ///|
 /// Sets the encoding for the input/output of the channel.
@@ -13508,7 +14391,10 @@ extern "C" fn c_g_io_channel_set_encoding_method_IOChannel(self_h : @LinuxRuntim
 /// for the external file is UTF-8.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.set_encoding.html>
-pub fn IOChannel::set_encoding(self : IOChannel, encoding : String?) -> IOStatus raise @LinuxRuntime.GError {
+pub fn IOChannel::set_encoding(
+  self : IOChannel,
+  encoding : String?,
+) -> IOStatus raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(encoding)
   let raw = c_g_io_channel_set_encoding_method_IOChannel(self_h, arg_0)
@@ -13520,13 +14406,19 @@ pub fn IOChannel::set_encoding(self : IOChannel, encoding : String?) -> IOStatus
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_set_flags_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Int = "mbt_glib_g_io_channel_set_flags"
+extern "C" fn c_g_io_channel_set_flags_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Int32 = "mbt_glib_g_io_channel_set_flags"
 
 ///|
 /// Sets the (writeable) flags in @channel to (@flags & %G_IO_FLAG_SET_MASK).
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.set_flags.html>
-pub fn IOChannel::set_flags(self : IOChannel, flags : IOFlags) -> IOStatus raise @LinuxRuntime.GError {
+pub fn IOChannel::set_flags(
+  self : IOChannel,
+  flags : IOFlags,
+) -> IOStatus raise @LinuxRuntime.GError {
   let self_h = self.0
   let raw = c_g_io_channel_set_flags_method_IOChannel(self_h, flags.raw)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -13536,14 +14428,22 @@ pub fn IOChannel::set_flags(self : IOChannel, flags : IOFlags) -> IOStatus raise
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_io_channel_set_line_term_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int) -> Unit = "mbt_glib_g_io_channel_set_line_term"
+extern "C" fn c_g_io_channel_set_line_term_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int32,
+) -> Unit = "mbt_glib_g_io_channel_set_line_term"
 
 ///|
 /// This sets the string that #GIOChannel uses to determine
 /// where in the file a line break occurs.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.set_line_term.html>
-pub fn IOChannel::set_line_term(self : IOChannel, line_term : String?, length : Int) -> Unit {
+pub fn IOChannel::set_line_term(
+  self : IOChannel,
+  line_term : String?,
+  length : Int32,
+) -> Unit {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(line_term)
   c_g_io_channel_set_line_term_method_IOChannel(self_h, arg_0, length)
@@ -13553,7 +14453,10 @@ pub fn IOChannel::set_line_term(self : IOChannel, line_term : String?, length : 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_shutdown_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Int = "mbt_glib_g_io_channel_shutdown"
+extern "C" fn c_g_io_channel_shutdown_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Int32 = "mbt_glib_g_io_channel_shutdown"
 
 ///|
 /// Close an IO channel. Any pending data to be written will be
@@ -13561,7 +14464,10 @@ extern "C" fn c_g_io_channel_shutdown_method_IOChannel(self_h : @LinuxRuntime.Bo
 /// last reference is dropped using g_io_channel_unref().
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.shutdown.html>
-pub fn IOChannel::shutdown(self : IOChannel, flush : Bool) -> IOStatus raise @LinuxRuntime.GError {
+pub fn IOChannel::shutdown(
+  self : IOChannel,
+  flush : Bool,
+) -> IOStatus raise @LinuxRuntime.GError {
   let self_h = self.0
   let raw = c_g_io_channel_shutdown_method_IOChannel(self_h, flush)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -13571,13 +14477,15 @@ pub fn IOChannel::shutdown(self : IOChannel, flush : Bool) -> IOStatus raise @Li
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_unix_get_fd_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_io_channel_unix_get_fd"
+extern "C" fn c_g_io_channel_unix_get_fd_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_io_channel_unix_get_fd"
 
 ///|
 /// Returns the file descriptor of the #GIOChannel.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.unix_get_fd.html>
-pub fn IOChannel::unix_get_fd(self : IOChannel) -> Int {
+pub fn IOChannel::unix_get_fd(self : IOChannel) -> Int32 {
   let self_h = self.0
   let raw = c_g_io_channel_unix_get_fd_method_IOChannel(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -13586,16 +14494,28 @@ pub fn IOChannel::unix_get_fd(self : IOChannel) -> Int {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_io_channel_write_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : UInt64, p_2 : UInt64) -> Int = "mbt_glib_g_io_channel_write"
+extern "C" fn c_g_io_channel_write_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : UInt64,
+) -> Int32 = "mbt_glib_g_io_channel_write"
 
 ///|
 /// Writes data to a #GIOChannel.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.write.html>
-pub fn IOChannel::write(self : IOChannel, buf : String, count : UInt64, bytes_written : UInt64) -> IOError {
+pub fn IOChannel::write(
+  self : IOChannel,
+  buf : String,
+  count : UInt64,
+  bytes_written : UInt64,
+) -> IOError {
   let self_h = self.0
   let arg_0 = buf
-  let raw = c_g_io_channel_write_method_IOChannel(self_h, arg_0, count, bytes_written)
+  let raw = c_g_io_channel_write_method_IOChannel(
+    self_h, arg_0, count, bytes_written,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   IOError::from_raw(raw)
@@ -13603,14 +14523,20 @@ pub fn IOChannel::write(self : IOChannel, buf : String, count : UInt64, bytes_wr
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_io_channel_write_unichar_method_IOChannel(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Int = "mbt_glib_g_io_channel_write_unichar"
+extern "C" fn c_g_io_channel_write_unichar_method_IOChannel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Int32 = "mbt_glib_g_io_channel_write_unichar"
 
 ///|
 /// Writes a Unicode character to @channel.
 /// This function cannot be called on a channel with %NULL encoding.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.IOChannel.write_unichar.html>
-pub fn IOChannel::write_unichar(self : IOChannel, thechar : UInt) -> IOStatus raise @LinuxRuntime.GError {
+pub fn IOChannel::write_unichar(
+  self : IOChannel,
+  thechar : UInt32,
+) -> IOStatus raise @LinuxRuntime.GError {
   let self_h = self.0
   let raw = c_g_io_channel_write_unichar_method_IOChannel(self_h, thechar)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -13619,23 +14545,25 @@ pub fn IOChannel::write_unichar(self : IOChannel, thechar : UInt) -> IOStatus ra
 }
 
 ///|
-extern "C" fn c_g_io_channel_error_from_errno_function_IOChannel(p_0 : Int) -> Int = "mbt_glib_g_io_channel_error_from_errno"
+extern "C" fn c_g_io_channel_error_from_errno_function_IOChannel(
+  p_0 : Int32,
+) -> Int32 = "mbt_glib_g_io_channel_error_from_errno"
 
 ///|
 /// Converts an `errno` error number to a #GIOChannelError.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.IOChannel.error_from_errno.html>
-pub fn IOChannel::error_from_errno(en : Int) -> IOChannelError {
+pub fn IOChannel::error_from_errno(en : Int32) -> IOChannelError {
   let raw = c_g_io_channel_error_from_errno_function_IOChannel(en)
   IOChannelError::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_g_io_channel_error_quark_function_IOChannel() -> UInt = "mbt_glib_g_io_channel_error_quark"
+extern "C" fn c_g_io_channel_error_quark_function_IOChannel() -> UInt32 = "mbt_glib_g_io_channel_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.IOChannel.error_quark.html>
-pub fn IOChannel::error_quark() -> UInt {
+pub fn IOChannel::error_quark() -> UInt32 {
   let raw = c_g_io_channel_error_quark_function_IOChannel()
   raw
 }
@@ -13659,12 +14587,12 @@ pub fn KeyFile::as_boxed(self : KeyFile) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for KeyFile with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for KeyFile with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for KeyFile with equal(self, other) {
+pub impl Eq for KeyFile with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -13672,7 +14600,7 @@ pub impl Eq for KeyFile with equal(self, other) {
 pub extend KeyFile with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for KeyFile with hash_combine(self, hasher) {
+pub impl Hash for KeyFile with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -13680,7 +14608,7 @@ pub impl Hash for KeyFile with hash_combine(self, hasher) {
 pub extend KeyFile with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for KeyFile with output(self, logger) {
+pub impl Show for KeyFile with fn output(self, logger) {
   logger.write_string("KeyFile@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -13688,7 +14616,7 @@ pub impl Show for KeyFile with output(self, logger) {
 pub extend KeyFile with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for KeyFile with to_repr(self) {
+pub impl @debug.Debug for KeyFile with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -13705,12 +14633,12 @@ pub fn KeyFile::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for KeyFile with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for KeyFile with fn from_boxed(h) {
   KeyFile(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for KeyFile with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for KeyFile with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_KeyFile_get_type())
 }
 
@@ -13731,14 +14659,22 @@ pub fn KeyFile::new() -> KeyFile {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_boolean_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_key_file_get_boolean"
+extern "C" fn c_g_key_file_get_boolean_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_key_file_get_boolean"
 
 ///|
 /// Returns the value associated with @key under @group_name as a
 /// boolean.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_boolean.html>
-pub fn KeyFile::get_boolean(self : KeyFile, group_name : String, key : String) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::get_boolean(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -13752,13 +14688,21 @@ pub fn KeyFile::get_boolean(self : KeyFile, group_name : String, key : String) -
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_comment_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> String = "mbt_glib_g_key_file_get_comment"
+extern "C" fn c_g_key_file_get_comment_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_key_file_get_comment"
 
 ///|
 /// Retrieves a comment above @key from @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_comment.html>
-pub fn KeyFile::get_comment(self : KeyFile, group_name : String?, key? : String) -> String raise @LinuxRuntime.GError {
+pub fn KeyFile::get_comment(
+  self : KeyFile,
+  group_name : String?,
+  key? : String,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(group_name)
   let arg_1 = @LinuxRuntime.string_or_null(key)
@@ -13772,13 +14716,21 @@ pub fn KeyFile::get_comment(self : KeyFile, group_name : String?, key? : String)
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_double_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Double = "mbt_glib_g_key_file_get_double"
+extern "C" fn c_g_key_file_get_double_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Double = "mbt_glib_g_key_file_get_double"
 
 ///|
 /// Returns the value associated with @key under @group_name as a double.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_double.html>
-pub fn KeyFile::get_double(self : KeyFile, group_name : String, key : String) -> Double raise @LinuxRuntime.GError {
+pub fn KeyFile::get_double(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> Double raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -13792,7 +14744,10 @@ pub fn KeyFile::get_double(self : KeyFile, group_name : String, key : String) ->
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_g_key_file_get_groups_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> FixedArray[String] = "mbt_glib_g_key_file_get_groups"
+extern "C" fn c_g_key_file_get_groups_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> FixedArray[String] = "mbt_glib_g_key_file_get_groups"
 
 ///|
 /// Returns all groups in the key file loaded with @key_file.
@@ -13808,14 +14763,22 @@ pub fn KeyFile::groups(self : KeyFile) -> (Array[String], UInt64) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_int64_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Int64 = "mbt_glib_g_key_file_get_int64"
+extern "C" fn c_g_key_file_get_int64_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Int64 = "mbt_glib_g_key_file_get_int64"
 
 ///|
 /// Returns the value associated with @key under @group_name as a signed
 /// 64-bit integer.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_int64.html>
-pub fn KeyFile::get_int64(self : KeyFile, group_name : String, key : String) -> Int64 raise @LinuxRuntime.GError {
+pub fn KeyFile::get_int64(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> Int64 raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -13829,14 +14792,22 @@ pub fn KeyFile::get_int64(self : KeyFile, group_name : String, key : String) -> 
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_integer_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Int = "mbt_glib_g_key_file_get_integer"
+extern "C" fn c_g_key_file_get_integer_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Int32 = "mbt_glib_g_key_file_get_integer"
 
 ///|
 /// Returns the value associated with @key under @group_name as an
 /// integer.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_integer.html>
-pub fn KeyFile::get_integer(self : KeyFile, group_name : String, key : String) -> Int raise @LinuxRuntime.GError {
+pub fn KeyFile::get_integer(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> Int32 raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -13850,7 +14821,12 @@ pub fn KeyFile::get_integer(self : KeyFile, group_name : String, key : String) -
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_get_locale_for_key_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String) -> String = "mbt_glib_g_key_file_get_locale_for_key"
+extern "C" fn c_g_key_file_get_locale_for_key_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> String = "mbt_glib_g_key_file_get_locale_for_key"
 
 ///|
 /// Returns the actual locale which the result of
@@ -13858,12 +14834,19 @@ extern "C" fn c_g_key_file_get_locale_for_key_method_KeyFile(self_h : @LinuxRunt
 /// [method@GLib.KeyFile.get_locale_string_list] came from.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_locale_for_key.html>
-pub fn KeyFile::get_locale_for_key(self : KeyFile, group_name : String, key : String, locale? : String) -> String? {
+pub fn KeyFile::get_locale_for_key(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  locale? : String,
+) -> String? {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
   let arg_2 = @LinuxRuntime.string_or_null(locale)
-  let raw = c_g_key_file_get_locale_for_key_method_KeyFile(self_h, arg_0, arg_1, arg_2)
+  let raw = c_g_key_file_get_locale_for_key_method_KeyFile(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -13873,19 +14856,31 @@ pub fn KeyFile::get_locale_for_key(self : KeyFile, group_name : String, key : St
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_get_locale_string_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String) -> String = "mbt_glib_g_key_file_get_locale_string"
+extern "C" fn c_g_key_file_get_locale_string_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> String = "mbt_glib_g_key_file_get_locale_string"
 
 ///|
 /// Returns the value associated with @key under @group_name
 /// translated in the given @locale if available.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_locale_string.html>
-pub fn KeyFile::get_locale_string(self : KeyFile, group_name : String, key : String, locale? : String) -> String raise @LinuxRuntime.GError {
+pub fn KeyFile::get_locale_string(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  locale? : String,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
   let arg_2 = @LinuxRuntime.string_or_null(locale)
-  let raw = c_g_key_file_get_locale_string_method_KeyFile(self_h, arg_0, arg_1, arg_2)
+  let raw = c_g_key_file_get_locale_string_method_KeyFile(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -13896,19 +14891,31 @@ pub fn KeyFile::get_locale_string(self : KeyFile, group_name : String, key : Str
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_get_locale_string_list_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String) -> FixedArray[String] = "mbt_glib_g_key_file_get_locale_string_list"
+extern "C" fn c_g_key_file_get_locale_string_list_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> FixedArray[String] = "mbt_glib_g_key_file_get_locale_string_list"
 
 ///|
 /// Returns the values associated with @key under @group_name
 /// translated in the given @locale if available.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_locale_string_list.html>
-pub fn KeyFile::get_locale_string_list(self : KeyFile, group_name : String, key : String, locale? : String) -> Array[String] raise @LinuxRuntime.GError {
+pub fn KeyFile::get_locale_string_list(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  locale? : String,
+) -> Array[String] raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
   let arg_2 = @LinuxRuntime.string_or_null(locale)
-  let raw = c_g_key_file_get_locale_string_list_method_KeyFile(self_h, arg_0, arg_1, arg_2)
+  let raw = c_g_key_file_get_locale_string_list_method_KeyFile(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -13919,7 +14926,9 @@ pub fn KeyFile::get_locale_string_list(self : KeyFile, group_name : String, key 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_key_file_get_start_group_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_key_file_get_start_group"
+extern "C" fn c_g_key_file_get_start_group_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_key_file_get_start_group"
 
 ///|
 /// Returns the name of the start group of the file.
@@ -13934,13 +14943,21 @@ pub fn KeyFile::start_group(self : KeyFile) -> String? {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_string_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> String = "mbt_glib_g_key_file_get_string"
+extern "C" fn c_g_key_file_get_string_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_key_file_get_string"
 
 ///|
 /// Returns the string value associated with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_string.html>
-pub fn KeyFile::get_string(self : KeyFile, group_name : String, key : String) -> String raise @LinuxRuntime.GError {
+pub fn KeyFile::get_string(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -13954,13 +14971,21 @@ pub fn KeyFile::get_string(self : KeyFile, group_name : String, key : String) ->
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_string_list_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> FixedArray[String] = "mbt_glib_g_key_file_get_string_list"
+extern "C" fn c_g_key_file_get_string_list_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> FixedArray[String] = "mbt_glib_g_key_file_get_string_list"
 
 ///|
 /// Returns the values associated with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_string_list.html>
-pub fn KeyFile::get_string_list(self : KeyFile, group_name : String, key : String) -> Array[String] raise @LinuxRuntime.GError {
+pub fn KeyFile::get_string_list(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> Array[String] raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -13974,14 +14999,22 @@ pub fn KeyFile::get_string_list(self : KeyFile, group_name : String, key : Strin
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_uint64_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> UInt64 = "mbt_glib_g_key_file_get_uint64"
+extern "C" fn c_g_key_file_get_uint64_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> UInt64 = "mbt_glib_g_key_file_get_uint64"
 
 ///|
 /// Returns the value associated with @key under @group_name as an unsigned
 /// 64-bit integer.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_uint64.html>
-pub fn KeyFile::get_uint64(self : KeyFile, group_name : String, key : String) -> UInt64 raise @LinuxRuntime.GError {
+pub fn KeyFile::get_uint64(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> UInt64 raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -13995,13 +15028,21 @@ pub fn KeyFile::get_uint64(self : KeyFile, group_name : String, key : String) ->
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_get_value_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> String = "mbt_glib_g_key_file_get_value"
+extern "C" fn c_g_key_file_get_value_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_key_file_get_value"
 
 ///|
 /// Returns the raw value associated with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.get_value.html>
-pub fn KeyFile::get_value(self : KeyFile, group_name : String, key : String) -> String raise @LinuxRuntime.GError {
+pub fn KeyFile::get_value(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14015,7 +15056,10 @@ pub fn KeyFile::get_value(self : KeyFile, group_name : String, key : String) -> 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_key_file_has_group_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_key_file_has_group"
+extern "C" fn c_g_key_file_has_group_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_key_file_has_group"
 
 ///|
 /// Looks whether the key file has the group @group_name.
@@ -14032,17 +15076,29 @@ pub fn KeyFile::has_group(self : KeyFile, group_name : String) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_key_file_load_from_bytes_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> Bool = "mbt_glib_g_key_file_load_from_bytes"
+extern "C" fn c_g_key_file_load_from_bytes_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> Bool = "mbt_glib_g_key_file_load_from_bytes"
 
 ///|
 /// Loads a key file from the data in @bytes into an empty [struct@GLib.KeyFile]
 /// structure.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.load_from_bytes.html>
-pub fn KeyFile::load_from_bytes(self : KeyFile, bytes : Bytes, flags? : KeyFileFlags = KeyFileFlags::empty()) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::load_from_bytes(
+  self : KeyFile,
+  bytes : Bytes,
+  flags~ : KeyFileFlags = KeyFileFlags::empty(),
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(bytes)
-  let raw = c_g_key_file_load_from_bytes_method_KeyFile(self_h, arg_0, flags.raw)
+  let raw = c_g_key_file_load_from_bytes_method_KeyFile(
+    self_h,
+    arg_0,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.check_gerror()
@@ -14051,16 +15107,31 @@ pub fn KeyFile::load_from_bytes(self : KeyFile, bytes : Bytes, flags? : KeyFileF
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_key_file_load_from_data_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : UInt64, p_2 : UInt) -> Bool = "mbt_glib_g_key_file_load_from_data"
+extern "C" fn c_g_key_file_load_from_data_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : UInt32,
+) -> Bool = "mbt_glib_g_key_file_load_from_data"
 
 ///|
 /// Loads a key file from memory into an empty [struct@GLib.KeyFile] structure.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.load_from_data.html>
-pub fn KeyFile::load_from_data(self : KeyFile, data : String, length : UInt64, flags? : KeyFileFlags = KeyFileFlags::empty()) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::load_from_data(
+  self : KeyFile,
+  data : String,
+  length : UInt64,
+  flags~ : KeyFileFlags = KeyFileFlags::empty(),
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = data
-  let raw = c_g_key_file_load_from_data_method_KeyFile(self_h, arg_0, length, flags.raw)
+  let raw = c_g_key_file_load_from_data_method_KeyFile(
+    self_h,
+    arg_0,
+    length,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
@@ -14069,13 +15140,21 @@ pub fn KeyFile::load_from_data(self : KeyFile, data : String, length : UInt64, f
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_key_file_load_from_file_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : UInt) -> Bool = "mbt_glib_g_key_file_load_from_file"
+extern "C" fn c_g_key_file_load_from_file_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : UInt32,
+) -> Bool = "mbt_glib_g_key_file_load_from_file"
 
 ///|
 /// Loads a key file into an empty [struct@GLib.KeyFile] structure.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.load_from_file.html>
-pub fn KeyFile::load_from_file(self : KeyFile, file : String, flags? : KeyFileFlags = KeyFileFlags::empty()) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::load_from_file(
+  self : KeyFile,
+  file : String,
+  flags~ : KeyFileFlags = KeyFileFlags::empty(),
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = file
   let raw = c_g_key_file_load_from_file_method_KeyFile(self_h, arg_0, flags.raw)
@@ -14087,13 +15166,21 @@ pub fn KeyFile::load_from_file(self : KeyFile, file : String, flags? : KeyFileFl
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_remove_comment_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_key_file_remove_comment"
+extern "C" fn c_g_key_file_remove_comment_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_key_file_remove_comment"
 
 ///|
 /// Removes a comment above @key from @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.remove_comment.html>
-pub fn KeyFile::remove_comment(self : KeyFile, group_name : String?, key? : String) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::remove_comment(
+  self : KeyFile,
+  group_name : String?,
+  key? : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(group_name)
   let arg_1 = @LinuxRuntime.string_or_null(key)
@@ -14107,14 +15194,20 @@ pub fn KeyFile::remove_comment(self : KeyFile, group_name : String?, key? : Stri
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_key_file_remove_group_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_key_file_remove_group"
+extern "C" fn c_g_key_file_remove_group_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_key_file_remove_group"
 
 ///|
 /// Removes the specified group, @group_name,
 /// from the key file.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.remove_group.html>
-pub fn KeyFile::remove_group(self : KeyFile, group_name : String) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::remove_group(
+  self : KeyFile,
+  group_name : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let raw = c_g_key_file_remove_group_method_KeyFile(self_h, arg_0)
@@ -14126,13 +15219,21 @@ pub fn KeyFile::remove_group(self : KeyFile, group_name : String) -> Bool raise 
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_remove_key_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_key_file_remove_key"
+extern "C" fn c_g_key_file_remove_key_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_key_file_remove_key"
 
 ///|
 /// Removes @key in @group_name from the key file.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.remove_key.html>
-pub fn KeyFile::remove_key(self : KeyFile, group_name : String, key : String) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::remove_key(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14146,14 +15247,20 @@ pub fn KeyFile::remove_key(self : KeyFile, group_name : String, key : String) ->
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_key_file_save_to_file_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_key_file_save_to_file"
+extern "C" fn c_g_key_file_save_to_file_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_key_file_save_to_file"
 
 ///|
 /// Writes the contents of @key_file to @filename using
 /// [func@GLib.file_set_contents].
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.save_to_file.html>
-pub fn KeyFile::save_to_file(self : KeyFile, filename : String) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::save_to_file(
+  self : KeyFile,
+  filename : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = filename
   let raw = c_g_key_file_save_to_file_method_KeyFile(self_h, arg_0)
@@ -14165,13 +15272,23 @@ pub fn KeyFile::save_to_file(self : KeyFile, filename : String) -> Bool raise @L
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_set_boolean_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : Bool) -> Unit = "mbt_glib_g_key_file_set_boolean"
+extern "C" fn c_g_key_file_set_boolean_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : Bool,
+) -> Unit = "mbt_glib_g_key_file_set_boolean"
 
 ///|
 /// Associates a new boolean value with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_boolean.html>
-pub fn KeyFile::set_boolean(self : KeyFile, group_name : String, key : String, value : Bool) -> Unit {
+pub fn KeyFile::set_boolean(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  value : Bool,
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14183,13 +15300,23 @@ pub fn KeyFile::set_boolean(self : KeyFile, group_name : String, key : String, v
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_set_comment_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String) -> Bool = "mbt_glib_g_key_file_set_comment"
+extern "C" fn c_g_key_file_set_comment_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> Bool = "mbt_glib_g_key_file_set_comment"
 
 ///|
 /// Places a comment above @key from @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_comment.html>
-pub fn KeyFile::set_comment(self : KeyFile, group_name : String?, key : String?, comment : String) -> Bool raise @LinuxRuntime.GError {
+pub fn KeyFile::set_comment(
+  self : KeyFile,
+  group_name : String?,
+  key : String?,
+  comment : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.string_or_null(group_name)
   let arg_1 = @LinuxRuntime.string_or_null(key)
@@ -14205,13 +15332,23 @@ pub fn KeyFile::set_comment(self : KeyFile, group_name : String?, key : String?,
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_set_double_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : Double) -> Unit = "mbt_glib_g_key_file_set_double"
+extern "C" fn c_g_key_file_set_double_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : Double,
+) -> Unit = "mbt_glib_g_key_file_set_double"
 
 ///|
 /// Associates a new double value with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_double.html>
-pub fn KeyFile::set_double(self : KeyFile, group_name : String, key : String, value : Double) -> Unit {
+pub fn KeyFile::set_double(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  value : Double,
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14223,17 +15360,27 @@ pub fn KeyFile::set_double(self : KeyFile, group_name : String, key : String, va
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_set_double_list_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : FixedArray[Double]) -> Unit = "mbt_glib_g_key_file_set_double_list"
+extern "C" fn c_g_key_file_set_double_list_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : FixedArray[Double],
+) -> Unit = "mbt_glib_g_key_file_set_double_list"
 
 ///|
 /// Associates a list of double values with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_double_list.html>
-pub fn KeyFile::set_double_list(self : KeyFile, group_name : String, key : String, list : ArrayView[Double]) -> Unit {
+pub fn KeyFile::set_double_list(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  list : ArrayView[Double],
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
-  let arg_2 = FixedArray::makei((list).length(), fn(idx_) { (list)[idx_] })
+  let arg_2 = FixedArray::makei(list.length(), fn(idx_) { list[idx_] })
   c_g_key_file_set_double_list_method_KeyFile(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -14242,13 +15389,23 @@ pub fn KeyFile::set_double_list(self : KeyFile, group_name : String, key : Strin
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_set_int64_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : Int64) -> Unit = "mbt_glib_g_key_file_set_int64"
+extern "C" fn c_g_key_file_set_int64_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int64,
+) -> Unit = "mbt_glib_g_key_file_set_int64"
 
 ///|
 /// Associates a new integer value with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_int64.html>
-pub fn KeyFile::set_int64(self : KeyFile, group_name : String, key : String, value : Int64) -> Unit {
+pub fn KeyFile::set_int64(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  value : Int64,
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14260,13 +15417,23 @@ pub fn KeyFile::set_int64(self : KeyFile, group_name : String, key : String, val
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_set_integer_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : Int) -> Unit = "mbt_glib_g_key_file_set_integer"
+extern "C" fn c_g_key_file_set_integer_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+) -> Unit = "mbt_glib_g_key_file_set_integer"
 
 ///|
 /// Associates a new integer value with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_integer.html>
-pub fn KeyFile::set_integer(self : KeyFile, group_name : String, key : String, value : Int) -> Unit {
+pub fn KeyFile::set_integer(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  value : Int32,
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14278,17 +15445,27 @@ pub fn KeyFile::set_integer(self : KeyFile, group_name : String, key : String, v
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_set_integer_list_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : FixedArray[Int]) -> Unit = "mbt_glib_g_key_file_set_integer_list"
+extern "C" fn c_g_key_file_set_integer_list_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : FixedArray[Int32],
+) -> Unit = "mbt_glib_g_key_file_set_integer_list"
 
 ///|
 /// Associates a list of integer values with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_integer_list.html>
-pub fn KeyFile::set_integer_list(self : KeyFile, group_name : String, key : String, list : ArrayView[Int]) -> Unit {
+pub fn KeyFile::set_integer_list(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  list : ArrayView[Int32],
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
-  let arg_2 = FixedArray::makei((list).length(), fn(idx_) { (list)[idx_] })
+  let arg_2 = FixedArray::makei(list.length(), fn(idx_) { list[idx_] })
   c_g_key_file_set_integer_list_method_KeyFile(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -14297,19 +15474,33 @@ pub fn KeyFile::set_integer_list(self : KeyFile, group_name : String, key : Stri
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3)
-extern "C" fn c_g_key_file_set_locale_string_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String, p_3 : String) -> Unit = "mbt_glib_g_key_file_set_locale_string"
+extern "C" fn c_g_key_file_set_locale_string_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : String,
+) -> Unit = "mbt_glib_g_key_file_set_locale_string"
 
 ///|
 /// Associates a string value for @key and @locale under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_locale_string.html>
-pub fn KeyFile::set_locale_string(self : KeyFile, group_name : String, key : String, locale : String, string : String) -> Unit {
+pub fn KeyFile::set_locale_string(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  locale : String,
+  string : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
   let arg_2 = locale
   let arg_3 = string
-  c_g_key_file_set_locale_string_method_KeyFile(self_h, arg_0, arg_1, arg_2, arg_3)
+  c_g_key_file_set_locale_string_method_KeyFile(
+    self_h, arg_0, arg_1, arg_2, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -14319,20 +15510,34 @@ pub fn KeyFile::set_locale_string(self : KeyFile, group_name : String, key : Str
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3)
-extern "C" fn c_g_key_file_set_locale_string_list_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String, p_3 : FixedArray[String]) -> Unit = "mbt_glib_g_key_file_set_locale_string_list"
+extern "C" fn c_g_key_file_set_locale_string_list_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : FixedArray[String],
+) -> Unit = "mbt_glib_g_key_file_set_locale_string_list"
 
 ///|
 /// Associates a list of string values for @key and @locale under
 /// @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_locale_string_list.html>
-pub fn KeyFile::set_locale_string_list(self : KeyFile, group_name : String, key : String, locale : String, list : ArrayView[String]) -> Unit {
+pub fn KeyFile::set_locale_string_list(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  locale : String,
+  list : ArrayView[String],
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
   let arg_2 = locale
   let arg_3 = @LinuxRuntime.strv_from_array(list)
-  c_g_key_file_set_locale_string_list_method_KeyFile(self_h, arg_0, arg_1, arg_2, arg_3)
+  c_g_key_file_set_locale_string_list_method_KeyFile(
+    self_h, arg_0, arg_1, arg_2, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -14342,13 +15547,23 @@ pub fn KeyFile::set_locale_string_list(self : KeyFile, group_name : String, key 
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_set_string_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String) -> Unit = "mbt_glib_g_key_file_set_string"
+extern "C" fn c_g_key_file_set_string_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> Unit = "mbt_glib_g_key_file_set_string"
 
 ///|
 /// Associates a new string value with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_string.html>
-pub fn KeyFile::set_string(self : KeyFile, group_name : String, key : String, string : String) -> Unit {
+pub fn KeyFile::set_string(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  string : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14362,13 +15577,23 @@ pub fn KeyFile::set_string(self : KeyFile, group_name : String, key : String, st
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_set_string_list_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : FixedArray[String]) -> Unit = "mbt_glib_g_key_file_set_string_list"
+extern "C" fn c_g_key_file_set_string_list_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : FixedArray[String],
+) -> Unit = "mbt_glib_g_key_file_set_string_list"
 
 ///|
 /// Associates a list of string values for @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_string_list.html>
-pub fn KeyFile::set_string_list(self : KeyFile, group_name : String, key : String, list : ArrayView[String]) -> Unit {
+pub fn KeyFile::set_string_list(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  list : ArrayView[String],
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14382,13 +15607,23 @@ pub fn KeyFile::set_string_list(self : KeyFile, group_name : String, key : Strin
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_key_file_set_uint64_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : UInt64) -> Unit = "mbt_glib_g_key_file_set_uint64"
+extern "C" fn c_g_key_file_set_uint64_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt64,
+) -> Unit = "mbt_glib_g_key_file_set_uint64"
 
 ///|
 /// Associates a new integer value with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_uint64.html>
-pub fn KeyFile::set_uint64(self : KeyFile, group_name : String, key : String, value : UInt64) -> Unit {
+pub fn KeyFile::set_uint64(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  value : UInt64,
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14400,13 +15635,23 @@ pub fn KeyFile::set_uint64(self : KeyFile, group_name : String, key : String, va
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_g_key_file_set_value_method_KeyFile(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : String) -> Unit = "mbt_glib_g_key_file_set_value"
+extern "C" fn c_g_key_file_set_value_method_KeyFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> Unit = "mbt_glib_g_key_file_set_value"
 
 ///|
 /// Associates a new value with @key under @group_name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.KeyFile.set_value.html>
-pub fn KeyFile::set_value(self : KeyFile, group_name : String, key : String, value : String) -> Unit {
+pub fn KeyFile::set_value(
+  self : KeyFile,
+  group_name : String,
+  key : String,
+  value : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = group_name
   let arg_1 = key
@@ -14419,11 +15664,11 @@ pub fn KeyFile::set_value(self : KeyFile, group_name : String, key : String, val
 }
 
 ///|
-extern "C" fn c_g_key_file_error_quark_function_KeyFile() -> UInt = "mbt_glib_g_key_file_error_quark"
+extern "C" fn c_g_key_file_error_quark_function_KeyFile() -> UInt32 = "mbt_glib_g_key_file_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.KeyFile.error_quark.html>
-pub fn KeyFile::error_quark() -> UInt {
+pub fn KeyFile::error_quark() -> UInt32 {
   let raw = c_g_key_file_error_quark_function_KeyFile()
   raw
 }
@@ -14447,12 +15692,12 @@ pub fn List::as_boxed(self : List) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for List with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for List with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for List with equal(self, other) {
+pub impl Eq for List with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -14460,7 +15705,7 @@ pub impl Eq for List with equal(self, other) {
 pub extend List with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for List with hash_combine(self, hasher) {
+pub impl Hash for List with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -14468,7 +15713,7 @@ pub impl Hash for List with hash_combine(self, hasher) {
 pub extend List with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for List with output(self, logger) {
+pub impl Show for List with fn output(self, logger) {
   logger.write_string("List@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -14476,7 +15721,7 @@ pub impl Show for List with output(self, logger) {
 pub extend List with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for List with to_repr(self) {
+pub impl @debug.Debug for List with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -14521,12 +15766,12 @@ pub fn LogField::as_boxed(self : LogField) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for LogField with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for LogField with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for LogField with equal(self, other) {
+pub impl Eq for LogField with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -14534,7 +15779,7 @@ pub impl Eq for LogField with equal(self, other) {
 pub extend LogField with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LogField with hash_combine(self, hasher) {
+pub impl Hash for LogField with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -14542,7 +15787,7 @@ pub impl Hash for LogField with hash_combine(self, hasher) {
 pub extend LogField with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LogField with output(self, logger) {
+pub impl Show for LogField with fn output(self, logger) {
   logger.write_string("LogField@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -14550,7 +15795,7 @@ pub impl Show for LogField with output(self, logger) {
 pub extend LogField with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LogField with to_repr(self) {
+pub impl @debug.Debug for LogField with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -14575,7 +15820,9 @@ pub struct MainContext(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GMainContext` handle.
-pub fn MainContext::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> MainContext {
+pub fn MainContext::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> MainContext {
   MainContext(handle)
 }
 
@@ -14586,12 +15833,12 @@ pub fn MainContext::as_boxed(self : MainContext) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MainContext with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MainContext with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MainContext with equal(self, other) {
+pub impl Eq for MainContext with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -14599,7 +15846,7 @@ pub impl Eq for MainContext with equal(self, other) {
 pub extend MainContext with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MainContext with hash_combine(self, hasher) {
+pub impl Hash for MainContext with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -14607,7 +15854,7 @@ pub impl Hash for MainContext with hash_combine(self, hasher) {
 pub extend MainContext with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MainContext with output(self, logger) {
+pub impl Show for MainContext with fn output(self, logger) {
   logger.write_string("MainContext@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -14615,7 +15862,7 @@ pub impl Show for MainContext with output(self, logger) {
 pub extend MainContext with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MainContext with to_repr(self) {
+pub impl @debug.Debug for MainContext with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -14632,12 +15879,12 @@ pub fn MainContext::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MainContext with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MainContext with fn from_boxed(h) {
   MainContext(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MainContext with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MainContext with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MainContext_get_type())
 }
 
@@ -14657,7 +15904,9 @@ pub fn MainContext::new() -> MainContext {
 }
 
 ///|
-extern "C" fn c_g_main_context_new_with_flags_constructor_MainContext(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_main_context_new_with_flags"
+extern "C" fn c_g_main_context_new_with_flags_constructor_MainContext(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_main_context_new_with_flags"
 
 ///|
 /// Creates a new [struct@GLib.MainContext] structure.
@@ -14673,7 +15922,9 @@ pub fn MainContext::new_with_flags(flags : MainContextFlags) -> MainContext {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_acquire_method_MainContext(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_main_context_acquire"
+extern "C" fn c_g_main_context_acquire_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_main_context_acquire"
 
 ///|
 /// Tries to become the owner of the specified context.
@@ -14688,14 +15939,22 @@ pub fn MainContext::acquire(self : MainContext) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_main_context_add_poll_method_MainContext(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Unit = "mbt_glib_g_main_context_add_poll"
+extern "C" fn c_g_main_context_add_poll_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_glib_g_main_context_add_poll"
 
 ///|
 /// Adds a file descriptor to the set of file descriptors polled for
 /// this context.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MainContext.add_poll.html>
-pub fn MainContext::add_poll(self : MainContext, fd : PollFD, priority : Int) -> Unit {
+pub fn MainContext::add_poll(
+  self : MainContext,
+  fd : PollFD,
+  priority : Int32,
+) -> Unit {
   let self_h = self.0
   let arg_0 = fd.as_boxed()
   c_g_main_context_add_poll_method_MainContext(self_h, arg_0, priority)
@@ -14705,24 +15964,38 @@ pub fn MainContext::add_poll(self : MainContext, fd : PollFD, priority : Int) ->
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_g_main_context_check_method_MainContext(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : FixedArray[@LinuxRuntime.BoxedHandle]) -> Bool = "mbt_glib_g_main_context_check"
+extern "C" fn c_g_main_context_check_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> Bool = "mbt_glib_g_main_context_check"
 
 ///|
 /// Passes the results of polling back to the main loop.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MainContext.check.html>
-pub fn MainContext::check(self : MainContext, max_priority : Int, fds : ArrayView[PollFD]) -> Bool {
+pub fn MainContext::check(
+  self : MainContext,
+  max_priority : Int32,
+  fds : ArrayView[PollFD],
+) -> Bool {
   let self_h = self.0
-  let arg_1 = FixedArray::makei((fds).length(), fn(idx_) { (fds)[idx_].as_boxed() })
-  let raw = c_g_main_context_check_method_MainContext(self_h, max_priority, arg_1)
+  let arg_1 = FixedArray::makei(fds.length(), fn(idx_) { fds[idx_].as_boxed() })
+  let raw = c_g_main_context_check_method_MainContext(
+    self_h, max_priority, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  for x_ in arg_1 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_1 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_dispatch_method_MainContext(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_main_context_dispatch"
+extern "C" fn c_g_main_context_dispatch_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_main_context_dispatch"
 
 ///|
 /// Dispatches all pending sources.
@@ -14736,15 +16009,23 @@ pub fn MainContext::dispatch(self : MainContext) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_find_source_by_id_method_MainContext(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_main_context_find_source_by_id"
+extern "C" fn c_g_main_context_find_source_by_id_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_main_context_find_source_by_id"
 
 ///|
 /// Finds a [struct@GLib.Source] given a pair of context and ID.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MainContext.find_source_by_id.html>
-pub fn MainContext::find_source_by_id(self : MainContext, source_id : UInt) -> Source {
+pub fn MainContext::find_source_by_id(
+  self : MainContext,
+  source_id : UInt32,
+) -> Source {
   let self_h = self.0
-  let raw = c_g_main_context_find_source_by_id_method_MainContext(self_h, source_id)
+  let raw = c_g_main_context_find_source_by_id_method_MainContext(
+    self_h, source_id,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Source::from_boxed(h)
@@ -14754,23 +16035,41 @@ pub fn MainContext::find_source_by_id(self : MainContext, source_id : UInt) -> S
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_g_main_context_invoke_full_method_MainContext(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, cb_has : Bool, cb_invoke : FuncRef[(() -> Bool) -> Int], cb_closure : () -> Bool) -> Unit = "mbt_glib_g_main_context_invoke_full"
+extern "C" fn c_g_main_context_invoke_full_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Bool) -> Int32],
+  cb_closure : () -> Bool,
+) -> Unit = "mbt_glib_g_main_context_invoke_full"
 
 ///|
 /// Invokes a function in such a way that @context is owned during the
 /// invocation of @function.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MainContext.invoke_full.html>
-pub fn MainContext::invoke_full(self : MainContext, priority : Int, function : () -> Bool) -> Unit {
+pub fn MainContext::invoke_full(
+  self : MainContext,
+  priority : Int32,
+  function : () -> Bool,
+) -> Unit {
   let self_h = self.0
-  let cb_wrapped : () -> Bool = fn() { (function)() }
-  c_g_main_context_invoke_full_method_MainContext(self_h, priority, true, fn(g) { if g() { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : () -> Bool = fn() { function() }
+  c_g_main_context_invoke_full_method_MainContext(
+    self_h,
+    priority,
+    true,
+    fn(g) { if g() { 1 } else { 0 } },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_is_owner_method_MainContext(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_main_context_is_owner"
+extern "C" fn c_g_main_context_is_owner_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_main_context_is_owner"
 
 ///|
 /// Determines whether this thread holds the (recursive)
@@ -14786,7 +16085,10 @@ pub fn MainContext::is_owner(self : MainContext) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_iteration_method_MainContext(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Bool = "mbt_glib_g_main_context_iteration"
+extern "C" fn c_g_main_context_iteration_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Bool = "mbt_glib_g_main_context_iteration"
 
 ///|
 /// Runs a single iteration for the given main loop.
@@ -14801,7 +16103,9 @@ pub fn MainContext::iteration(self : MainContext, may_block : Bool) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_pending_method_MainContext(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_main_context_pending"
+extern "C" fn c_g_main_context_pending_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_main_context_pending"
 
 ///|
 /// Checks if any sources have pending events for the given context.
@@ -14816,7 +16120,9 @@ pub fn MainContext::pending(self : MainContext) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_pop_thread_default_method_MainContext(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_main_context_pop_thread_default"
+extern "C" fn c_g_main_context_pop_thread_default_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_main_context_pop_thread_default"
 
 ///|
 /// Pops @context off the thread-default context stack (verifying that
@@ -14831,23 +16137,32 @@ pub fn MainContext::pop_thread_default(self : MainContext) -> Unit {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_g_main_context_prepare_method_MainContext(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_glib_g_main_context_prepare"
+extern "C" fn c_g_main_context_prepare_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_glib_g_main_context_prepare"
 
 ///|
 /// Prepares to poll sources within a main loop.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MainContext.prepare.html>
-pub fn MainContext::prepare(self : MainContext) -> Int? {
+pub fn MainContext::prepare(self : MainContext) -> Int32? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_g_main_context_prepare_method_MainContext(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_push_thread_default_method_MainContext(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_main_context_push_thread_default"
+extern "C" fn c_g_main_context_push_thread_default_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_main_context_push_thread_default"
 
 ///|
 /// Acquires @context and sets it as the thread-default context for the
@@ -14863,7 +16178,9 @@ pub fn MainContext::push_thread_default(self : MainContext) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_release_method_MainContext(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_main_context_release"
+extern "C" fn c_g_main_context_release_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_main_context_release"
 
 ///|
 /// Releases ownership of a context previously acquired by this thread
@@ -14878,7 +16195,10 @@ pub fn MainContext::release(self : MainContext) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_main_context_remove_poll_method_MainContext(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_main_context_remove_poll"
+extern "C" fn c_g_main_context_remove_poll_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_main_context_remove_poll"
 
 ///|
 /// Removes file descriptor from the set of file descriptors to be
@@ -14895,7 +16215,9 @@ pub fn MainContext::remove_poll(self : MainContext, fd : PollFD) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_context_wakeup_method_MainContext(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_main_context_wakeup"
+extern "C" fn c_g_main_context_wakeup_method_MainContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_main_context_wakeup"
 
 ///|
 /// Wake up @context if it’s currently blocking in
@@ -14971,12 +16293,12 @@ pub fn MainLoop::as_boxed(self : MainLoop) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MainLoop with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MainLoop with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MainLoop with equal(self, other) {
+pub impl Eq for MainLoop with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -14984,7 +16306,7 @@ pub impl Eq for MainLoop with equal(self, other) {
 pub extend MainLoop with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MainLoop with hash_combine(self, hasher) {
+pub impl Hash for MainLoop with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -14992,7 +16314,7 @@ pub impl Hash for MainLoop with hash_combine(self, hasher) {
 pub extend MainLoop with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MainLoop with output(self, logger) {
+pub impl Show for MainLoop with fn output(self, logger) {
   logger.write_string("MainLoop@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -15000,7 +16322,7 @@ pub impl Show for MainLoop with output(self, logger) {
 pub extend MainLoop with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MainLoop with to_repr(self) {
+pub impl @debug.Debug for MainLoop with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -15017,18 +16339,21 @@ pub fn MainLoop::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MainLoop with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MainLoop with fn from_boxed(h) {
   MainLoop(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MainLoop with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MainLoop with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MainLoop_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_main_loop_new_constructor_MainLoop(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_main_loop_new"
+extern "C" fn c_g_main_loop_new_constructor_MainLoop(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_main_loop_new"
 
 ///|
 /// Creates a new [struct@GLib.MainLoop] structure.
@@ -15046,7 +16371,9 @@ pub fn MainLoop::new(context : MainContext?, is_running : Bool) -> MainLoop {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_loop_get_context_method_MainLoop(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_main_loop_get_context"
+extern "C" fn c_g_main_loop_get_context_method_MainLoop(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_main_loop_get_context"
 
 ///|
 /// Returns the [struct@GLib.MainContext] of @loop.
@@ -15064,7 +16391,9 @@ pub fn MainLoop::context(self : MainLoop) -> MainContext {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_loop_is_running_method_MainLoop(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_main_loop_is_running"
+extern "C" fn c_g_main_loop_is_running_method_MainLoop(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_main_loop_is_running"
 
 ///|
 /// Checks to see if the main loop is currently being run via
@@ -15080,7 +16409,9 @@ pub fn MainLoop::is_running(self : MainLoop) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_loop_quit_method_MainLoop(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_main_loop_quit"
+extern "C" fn c_g_main_loop_quit_method_MainLoop(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_main_loop_quit"
 
 ///|
 /// Stops a [struct@GLib.MainLoop] from running. Any calls to
@@ -15095,7 +16426,9 @@ pub fn MainLoop::quit(self : MainLoop) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_main_loop_run_method_MainLoop(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_main_loop_run"
+extern "C" fn c_g_main_loop_run_method_MainLoop(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_main_loop_run"
 
 ///|
 /// Runs a main loop until [method@GLib.MainLoop.quit] is called on the loop.
@@ -15128,12 +16461,12 @@ pub fn MappedFile::as_boxed(self : MappedFile) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MappedFile with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MappedFile with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MappedFile with equal(self, other) {
+pub impl Eq for MappedFile with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -15141,7 +16474,7 @@ pub impl Eq for MappedFile with equal(self, other) {
 pub extend MappedFile with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MappedFile with hash_combine(self, hasher) {
+pub impl Hash for MappedFile with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -15149,7 +16482,7 @@ pub impl Hash for MappedFile with hash_combine(self, hasher) {
 pub extend MappedFile with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MappedFile with output(self, logger) {
+pub impl Show for MappedFile with fn output(self, logger) {
   logger.write_string("MappedFile@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -15157,7 +16490,7 @@ pub impl Show for MappedFile with output(self, logger) {
 pub extend MappedFile with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MappedFile with to_repr(self) {
+pub impl @debug.Debug for MappedFile with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -15174,24 +16507,30 @@ pub fn MappedFile::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MappedFile with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MappedFile with fn from_boxed(h) {
   MappedFile(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MappedFile with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MappedFile with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MappedFile_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_mapped_file_new_constructor_MappedFile(p_0 : String, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_mapped_file_new"
+extern "C" fn c_g_mapped_file_new_constructor_MappedFile(
+  p_0 : String,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_mapped_file_new"
 
 ///|
 /// Maps a file into memory. On UNIX, this is using the mmap() function.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.MappedFile.new.html>
-pub fn MappedFile::new(filename : String, writable : Bool) -> MappedFile raise @LinuxRuntime.GError {
+pub fn MappedFile::new(
+  filename : String,
+  writable : Bool,
+) -> MappedFile raise @LinuxRuntime.GError {
   let arg_0 = filename
   let raw = c_g_mapped_file_new_constructor_MappedFile(arg_0, writable)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -15203,13 +16542,19 @@ pub fn MappedFile::new(filename : String, writable : Bool) -> MappedFile raise @
 }
 
 ///|
-extern "C" fn c_g_mapped_file_new_from_fd_constructor_MappedFile(p_0 : Int, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_mapped_file_new_from_fd"
+extern "C" fn c_g_mapped_file_new_from_fd_constructor_MappedFile(
+  p_0 : Int32,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_mapped_file_new_from_fd"
 
 ///|
 /// Maps a file into memory. On UNIX, this is using the mmap() function.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.MappedFile.new_from_fd.html>
-pub fn MappedFile::new_from_fd(fd : Int, writable : Bool) -> MappedFile raise @LinuxRuntime.GError {
+pub fn MappedFile::new_from_fd(
+  fd : Int32,
+  writable : Bool,
+) -> MappedFile raise @LinuxRuntime.GError {
   let raw = c_g_mapped_file_new_from_fd_constructor_MappedFile(fd, writable)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -15220,7 +16565,9 @@ pub fn MappedFile::new_from_fd(fd : Int, writable : Bool) -> MappedFile raise @L
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_mapped_file_get_bytes_method_MappedFile(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_mapped_file_get_bytes"
+extern "C" fn c_g_mapped_file_get_bytes_method_MappedFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_mapped_file_get_bytes"
 
 ///|
 /// Creates a new #GBytes which references the data mapped from @file.
@@ -15240,7 +16587,9 @@ pub fn MappedFile::bytes(self : MappedFile) -> Bytes {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_mapped_file_get_contents_method_MappedFile(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_mapped_file_get_contents"
+extern "C" fn c_g_mapped_file_get_contents_method_MappedFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_mapped_file_get_contents"
 
 ///|
 /// Returns the contents of a #GMappedFile.
@@ -15255,7 +16604,9 @@ pub fn MappedFile::contents(self : MappedFile) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_mapped_file_get_length_method_MappedFile(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_mapped_file_get_length"
+extern "C" fn c_g_mapped_file_get_length_method_MappedFile(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_mapped_file_get_length"
 
 ///|
 /// Returns the length of the contents of a #GMappedFile.
@@ -15277,23 +16628,27 @@ pub struct MarkupParseContext(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GMarkupParseContext` handle.
-pub fn MarkupParseContext::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> MarkupParseContext {
+pub fn MarkupParseContext::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> MarkupParseContext {
   MarkupParseContext(handle)
 }
 
 ///|
 /// The underlying `GMarkupParseContext` handle.
-pub fn MarkupParseContext::as_boxed(self : MarkupParseContext) -> @LinuxRuntime.BoxedHandle {
+pub fn MarkupParseContext::as_boxed(
+  self : MarkupParseContext,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MarkupParseContext with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MarkupParseContext with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MarkupParseContext with equal(self, other) {
+pub impl Eq for MarkupParseContext with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -15301,7 +16656,7 @@ pub impl Eq for MarkupParseContext with equal(self, other) {
 pub extend MarkupParseContext with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MarkupParseContext with hash_combine(self, hasher) {
+pub impl Hash for MarkupParseContext with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -15309,15 +16664,17 @@ pub impl Hash for MarkupParseContext with hash_combine(self, hasher) {
 pub extend MarkupParseContext with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MarkupParseContext with output(self, logger) {
-  logger.write_string("MarkupParseContext@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for MarkupParseContext with fn output(self, logger) {
+  logger.write_string(
+    "MarkupParseContext@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend MarkupParseContext with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MarkupParseContext with to_repr(self) {
+pub impl @debug.Debug for MarkupParseContext with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -15334,25 +16691,29 @@ pub fn MarkupParseContext::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MarkupParseContext with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MarkupParseContext with fn from_boxed(h) {
   MarkupParseContext(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MarkupParseContext with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MarkupParseContext with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MarkupParseContext_get_type())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_markup_parse_context_end_parse_method_MarkupParseContext(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_markup_parse_context_end_parse"
+extern "C" fn c_g_markup_parse_context_end_parse_method_MarkupParseContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_markup_parse_context_end_parse"
 
 ///|
 /// Signals to the #GMarkupParseContext that all data has been
 /// fed into the parse context with g_markup_parse_context_parse().
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MarkupParseContext.end_parse.html>
-pub fn MarkupParseContext::end_parse(self : MarkupParseContext) -> Bool raise @LinuxRuntime.GError {
+pub fn MarkupParseContext::end_parse(
+  self : MarkupParseContext,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let raw = c_g_markup_parse_context_end_parse_method_MarkupParseContext(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -15362,7 +16723,9 @@ pub fn MarkupParseContext::end_parse(self : MarkupParseContext) -> Bool raise @L
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_markup_parse_context_get_element_method_MarkupParseContext(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_markup_parse_context_get_element"
+extern "C" fn c_g_markup_parse_context_get_element_method_MarkupParseContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_markup_parse_context_get_element"
 
 ///|
 /// Retrieves the name of the currently open element.
@@ -15370,29 +16733,40 @@ extern "C" fn c_g_markup_parse_context_get_element_method_MarkupParseContext(sel
 /// Docs: <https://docs.gtk.org/glib/method.MarkupParseContext.get_element.html>
 pub fn MarkupParseContext::element(self : MarkupParseContext) -> String {
   let self_h = self.0
-  let raw = c_g_markup_parse_context_get_element_method_MarkupParseContext(self_h)
+  let raw = c_g_markup_parse_context_get_element_method_MarkupParseContext(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_markup_parse_context_get_element_stack_method_MarkupParseContext(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_markup_parse_context_get_element_stack"
+extern "C" fn c_g_markup_parse_context_get_element_stack_method_MarkupParseContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_markup_parse_context_get_element_stack"
 
 ///|
 /// Retrieves the element stack from the internal state of the parser.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MarkupParseContext.get_element_stack.html>
-pub fn MarkupParseContext::element_stack(self : MarkupParseContext) -> Array[String] {
+pub fn MarkupParseContext::element_stack(
+  self : MarkupParseContext,
+) -> Array[String] {
   let self_h = self.0
-  let raw = c_g_markup_parse_context_get_element_stack_method_MarkupParseContext(self_h)
+  let raw = c_g_markup_parse_context_get_element_stack_method_MarkupParseContext(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.strv_to_array(raw)
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_g_markup_parse_context_get_position_method_MarkupParseContext(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_glib_g_markup_parse_context_get_position"
+extern "C" fn c_g_markup_parse_context_get_position_method_MarkupParseContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_glib_g_markup_parse_context_get_position"
 
 ///|
 /// Retrieves the current line number and the number of the character on
@@ -15400,26 +16774,40 @@ extern "C" fn c_g_markup_parse_context_get_position_method_MarkupParseContext(se
 /// semantics for what constitutes the "current" line number other than
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MarkupParseContext.get_position.html>
-pub fn MarkupParseContext::position(self : MarkupParseContext) -> (Int, Int) {
+pub fn MarkupParseContext::position(
+  self : MarkupParseContext,
+) -> (Int32, Int32) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  c_g_markup_parse_context_get_position_method_MarkupParseContext(self_h, out_buf)
+  c_g_markup_parse_context_get_position_method_MarkupParseContext(
+    self_h, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   (out_buf[0].to_int(), out_buf[1].to_int())
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_markup_parse_context_parse_method_MarkupParseContext(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int64) -> Bool = "mbt_glib_g_markup_parse_context_parse"
+extern "C" fn c_g_markup_parse_context_parse_method_MarkupParseContext(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int64,
+) -> Bool = "mbt_glib_g_markup_parse_context_parse"
 
 ///|
 /// Feed some data to the #GMarkupParseContext.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MarkupParseContext.parse.html>
-pub fn MarkupParseContext::parse(self : MarkupParseContext, text : String, text_len : Int64) -> Bool raise @LinuxRuntime.GError {
+pub fn MarkupParseContext::parse(
+  self : MarkupParseContext,
+  text : String,
+  text_len : Int64,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = text
-  let raw = c_g_markup_parse_context_parse_method_MarkupParseContext(self_h, arg_0, text_len)
+  let raw = c_g_markup_parse_context_parse_method_MarkupParseContext(
+    self_h, arg_0, text_len,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
@@ -15446,12 +16834,12 @@ pub fn MatchInfo::as_boxed(self : MatchInfo) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MatchInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MatchInfo with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MatchInfo with equal(self, other) {
+pub impl Eq for MatchInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -15459,7 +16847,7 @@ pub impl Eq for MatchInfo with equal(self, other) {
 pub extend MatchInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MatchInfo with hash_combine(self, hasher) {
+pub impl Hash for MatchInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -15467,7 +16855,7 @@ pub impl Hash for MatchInfo with hash_combine(self, hasher) {
 pub extend MatchInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MatchInfo with output(self, logger) {
+pub impl Show for MatchInfo with fn output(self, logger) {
   logger.write_string("MatchInfo@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -15475,7 +16863,7 @@ pub impl Show for MatchInfo with output(self, logger) {
 pub extend MatchInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MatchInfo with to_repr(self) {
+pub impl @debug.Debug for MatchInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -15492,18 +16880,21 @@ pub fn MatchInfo::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MatchInfo with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MatchInfo with fn from_boxed(h) {
   MatchInfo(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MatchInfo with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MatchInfo with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MatchInfo_get_type())
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_match_info_expand_references_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> String = "mbt_glib_g_match_info_expand_references"
+extern "C" fn c_g_match_info_expand_references_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> String = "mbt_glib_g_match_info_expand_references"
 
 ///|
 /// Returns a new string containing the text in @string_to_expand with
@@ -15511,7 +16902,10 @@ extern "C" fn c_g_match_info_expand_references_method_MatchInfo(self_h : @LinuxR
 /// match done with @string against @regex and have the same syntax used by
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MatchInfo.expand_references.html>
-pub fn MatchInfo::expand_references(self : MatchInfo, string_to_expand : String) -> String raise @LinuxRuntime.GError {
+pub fn MatchInfo::expand_references(
+  self : MatchInfo,
+  string_to_expand : String,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = string_to_expand
   let raw = c_g_match_info_expand_references_method_MatchInfo(self_h, arg_0)
@@ -15523,7 +16917,10 @@ pub fn MatchInfo::expand_references(self : MatchInfo, string_to_expand : String)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_match_info_fetch_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> String = "mbt_glib_g_match_info_fetch"
+extern "C" fn c_g_match_info_fetch_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> String = "mbt_glib_g_match_info_fetch"
 
 ///|
 /// Retrieves the text matching the @match_num'th capturing
@@ -15531,7 +16928,7 @@ extern "C" fn c_g_match_info_fetch_method_MatchInfo(self_h : @LinuxRuntime.Boxed
 /// set, 2 the second, and so on.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MatchInfo.fetch.html>
-pub fn MatchInfo::fetch(self : MatchInfo, match_num : Int) -> String? {
+pub fn MatchInfo::fetch(self : MatchInfo, match_num : Int32) -> String? {
   let self_h = self.0
   let raw = c_g_match_info_fetch_method_MatchInfo(self_h, match_num)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -15540,7 +16937,9 @@ pub fn MatchInfo::fetch(self : MatchInfo, match_num : Int) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_match_info_fetch_all_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_match_info_fetch_all"
+extern "C" fn c_g_match_info_fetch_all_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_match_info_fetch_all"
 
 ///|
 /// Bundles up pointers to each of the matching substrings from a match
@@ -15557,7 +16956,10 @@ pub fn MatchInfo::fetch_all(self : MatchInfo) -> Array[String] {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_match_info_fetch_named_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> String = "mbt_glib_g_match_info_fetch_named"
+extern "C" fn c_g_match_info_fetch_named_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> String = "mbt_glib_g_match_info_fetch_named"
 
 ///|
 /// Retrieves the text matching the capturing parentheses named @name.
@@ -15574,42 +16976,70 @@ pub fn MatchInfo::fetch_named(self : MatchInfo, name : String) -> String? {
 
 ///|
 #borrow(self_h, p_0, out_buf)
-extern "C" fn c_g_match_info_fetch_named_pos_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, out_buf : FixedArray[UInt64]) -> Bool = "mbt_glib_g_match_info_fetch_named_pos"
+extern "C" fn c_g_match_info_fetch_named_pos_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_glib_g_match_info_fetch_named_pos"
 
 ///|
 /// Retrieves the position in bytes of the capturing parentheses named @name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MatchInfo.fetch_named_pos.html>
-pub fn MatchInfo::fetch_named_pos(self : MatchInfo, name : String) -> (Int, Int)? {
+pub fn MatchInfo::fetch_named_pos(
+  self : MatchInfo,
+  name : String,
+) -> (Int32, Int32)? {
   let self_h = self.0
   let arg_0 = name
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_g_match_info_fetch_named_pos_method_MatchInfo(self_h, arg_0, out_buf)
+  let raw = c_g_match_info_fetch_named_pos_method_MatchInfo(
+    self_h, arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].to_int())) } else { None }
+  if raw {
+    Some((out_buf[0].to_int(), out_buf[1].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_g_match_info_fetch_pos_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, out_buf : FixedArray[UInt64]) -> Bool = "mbt_glib_g_match_info_fetch_pos"
+extern "C" fn c_g_match_info_fetch_pos_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_glib_g_match_info_fetch_pos"
 
 ///|
 /// Returns the start and end positions (in bytes) of a successfully matching
 /// capture parenthesis.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MatchInfo.fetch_pos.html>
-pub fn MatchInfo::fetch_pos(self : MatchInfo, match_num : Int) -> (Int, Int)? {
+pub fn MatchInfo::fetch_pos(
+  self : MatchInfo,
+  match_num : Int32,
+) -> (Int32, Int32)? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_g_match_info_fetch_pos_method_MatchInfo(self_h, match_num, out_buf)
+  let raw = c_g_match_info_fetch_pos_method_MatchInfo(
+    self_h, match_num, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].to_int())) } else { None }
+  if raw {
+    Some((out_buf[0].to_int(), out_buf[1].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_match_info_get_match_count_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_match_info_get_match_count"
+extern "C" fn c_g_match_info_get_match_count_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_match_info_get_match_count"
 
 ///|
 /// Retrieves the number of matched substrings (including substring 0,
@@ -15617,7 +17047,7 @@ extern "C" fn c_g_match_info_get_match_count_method_MatchInfo(self_h : @LinuxRun
 /// has no substrings in it and 0 is returned if the match failed.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.MatchInfo.get_match_count.html>
-pub fn MatchInfo::match_count(self : MatchInfo) -> Int {
+pub fn MatchInfo::match_count(self : MatchInfo) -> Int32 {
   let self_h = self.0
   let raw = c_g_match_info_get_match_count_method_MatchInfo(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -15626,7 +17056,9 @@ pub fn MatchInfo::match_count(self : MatchInfo) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_match_info_get_regex_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_match_info_get_regex"
+extern "C" fn c_g_match_info_get_regex_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_match_info_get_regex"
 
 ///|
 /// Returns #GRegex object used in @match_info. It belongs to Glib
@@ -15646,7 +17078,9 @@ pub fn MatchInfo::regex(self : MatchInfo) -> Regex {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_match_info_get_string_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_match_info_get_string"
+extern "C" fn c_g_match_info_get_string_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_match_info_get_string"
 
 ///|
 /// Returns the string searched with @match_info. This is the
@@ -15663,7 +17097,9 @@ pub fn MatchInfo::string(self : MatchInfo) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_match_info_is_partial_match_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_match_info_is_partial_match"
+extern "C" fn c_g_match_info_is_partial_match_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_match_info_is_partial_match"
 
 ///|
 /// Usually if the string passed to g_regex_match*() matches as far as
@@ -15680,7 +17116,9 @@ pub fn MatchInfo::is_partial_match(self : MatchInfo) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_match_info_matches_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_match_info_matches"
+extern "C" fn c_g_match_info_matches_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_match_info_matches"
 
 ///|
 /// Returns whether the previous match operation succeeded.
@@ -15695,7 +17133,9 @@ pub fn MatchInfo::matches(self : MatchInfo) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_match_info_next_method_MatchInfo(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_match_info_next"
+extern "C" fn c_g_match_info_next_method_MatchInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_match_info_next"
 
 ///|
 /// Scans for the next match using the same parameters of the previous
@@ -15730,12 +17170,12 @@ pub fn Node::as_boxed(self : Node) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Node with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Node with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Node with equal(self, other) {
+pub impl Eq for Node with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -15743,7 +17183,7 @@ pub impl Eq for Node with equal(self, other) {
 pub extend Node with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Node with hash_combine(self, hasher) {
+pub impl Hash for Node with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -15751,7 +17191,7 @@ pub impl Hash for Node with hash_combine(self, hasher) {
 pub extend Node with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Node with output(self, logger) {
+pub impl Show for Node with fn output(self, logger) {
   logger.write_string("Node@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -15759,7 +17199,7 @@ pub impl Show for Node with output(self, logger) {
 pub extend Node with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Node with to_repr(self) {
+pub impl @debug.Debug for Node with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -15777,7 +17217,10 @@ pub fn Node::new() -> Node {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_node_child_position_method_Node(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_node_child_position"
+extern "C" fn c_g_node_child_position_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_node_child_position"
 
 ///|
 /// Gets the position of a #GNode with respect to its siblings.
@@ -15785,7 +17228,7 @@ extern "C" fn c_g_node_child_position_method_Node(self_h : @LinuxRuntime.BoxedHa
 /// the second 1, and so on.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Node.child_position.html>
-pub fn Node::child_position(self : Node, child : Node) -> Int {
+pub fn Node::child_position(self : Node, child : Node) -> Int32 {
   let self_h = self.0
   let arg_0 = child.as_boxed()
   let raw = c_g_node_child_position_method_Node(self_h, arg_0)
@@ -15796,7 +17239,15 @@ pub fn Node::child_position(self : Node, child : Node) -> Int {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_g_node_children_foreach_method_Node(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.BoxedHandle) -> Unit) -> Unit = "mbt_glib_g_node_children_foreach"
+extern "C" fn c_g_node_children_foreach_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    ((@LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
+  cb_closure : (@LinuxRuntime.BoxedHandle) -> Unit,
+) -> Unit = "mbt_glib_g_node_children_foreach"
 
 ///|
 /// Calls a function for each of the children of a #GNode. Note that it
@@ -15804,22 +17255,36 @@ extern "C" fn c_g_node_children_foreach_method_Node(self_h : @LinuxRuntime.Boxed
 /// that would modify the structure of the tree.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Node.children_foreach.html>
-pub fn Node::children_foreach(self : Node, flags : TraverseFlags, func : (Node) -> Unit) -> Unit {
+pub fn Node::children_foreach(
+  self : Node,
+  flags : TraverseFlags,
+  func : (Node) -> Unit,
+) -> Unit {
   let self_h = self.0
-  let cb_wrapped : (@LinuxRuntime.BoxedHandle) -> Unit = fn(w_0) { (func)(Node::from_boxed(w_0)) }
-  c_g_node_children_foreach_method_Node(self_h, flags.raw, true, fn(g, x_0) { g(@LinuxRuntime.adopt_boxed(x_0).unwrap()) }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.BoxedHandle) -> Unit = fn(w_0) {
+    func(Node::from_boxed(w_0))
+  }
+  c_g_node_children_foreach_method_Node(
+    self_h,
+    flags.raw,
+    true,
+    fn(g, x_0) { g(@LinuxRuntime.adopt_boxed(x_0).unwrap()) },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_node_depth_method_Node(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_node_depth"
+extern "C" fn c_g_node_depth_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_node_depth"
 
 ///|
 /// Gets the depth of a #GNode.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Node.depth.html>
-pub fn Node::depth(self : Node) -> UInt {
+pub fn Node::depth(self : Node) -> UInt32 {
   let self_h = self.0
   let raw = c_g_node_depth_method_Node(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -15828,7 +17293,9 @@ pub fn Node::depth(self : Node) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_node_destroy_method_Node(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_node_destroy"
+extern "C" fn c_g_node_destroy_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_node_destroy"
 
 ///|
 /// Removes @root and its children from the tree, freeing any memory
@@ -15843,7 +17310,10 @@ pub fn Node::destroy(self : Node) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_node_is_ancestor_method_Node(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_node_is_ancestor"
+extern "C" fn c_g_node_is_ancestor_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_node_is_ancestor"
 
 ///|
 /// Returns %TRUE if @node is an ancestor of @descendant.
@@ -15862,14 +17332,16 @@ pub fn Node::is_ancestor(self : Node, descendant : Node) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_node_max_height_method_Node(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_node_max_height"
+extern "C" fn c_g_node_max_height_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_node_max_height"
 
 ///|
 /// Gets the maximum height of all branches beneath a #GNode.
 /// This is the maximum distance from the #GNode to all leaf nodes.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Node.max_height.html>
-pub fn Node::max_height(self : Node) -> UInt {
+pub fn Node::max_height(self : Node) -> UInt32 {
   let self_h = self.0
   let raw = c_g_node_max_height_method_Node(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -15878,13 +17350,15 @@ pub fn Node::max_height(self : Node) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_node_n_children_method_Node(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_node_n_children"
+extern "C" fn c_g_node_n_children_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_node_n_children"
 
 ///|
 /// Gets the number of children of a #GNode.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Node.n_children.html>
-pub fn Node::n_children(self : Node) -> UInt {
+pub fn Node::n_children(self : Node) -> UInt32 {
   let self_h = self.0
   let raw = c_g_node_n_children_method_Node(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -15893,13 +17367,16 @@ pub fn Node::n_children(self : Node) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_node_n_nodes_method_Node(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> UInt = "mbt_glib_g_node_n_nodes"
+extern "C" fn c_g_node_n_nodes_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> UInt32 = "mbt_glib_g_node_n_nodes"
 
 ///|
 /// Gets the number of nodes in a tree.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Node.n_nodes.html>
-pub fn Node::n_nodes(self : Node, flags : TraverseFlags) -> UInt {
+pub fn Node::n_nodes(self : Node, flags : TraverseFlags) -> UInt32 {
   let self_h = self.0
   let raw = c_g_node_n_nodes_method_Node(self_h, flags.raw)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -15908,7 +17385,9 @@ pub fn Node::n_nodes(self : Node, flags : TraverseFlags) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_node_reverse_children_method_Node(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_node_reverse_children"
+extern "C" fn c_g_node_reverse_children_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_node_reverse_children"
 
 ///|
 /// Reverses the order of the children of a #GNode.
@@ -15923,7 +17402,17 @@ pub fn Node::reverse_children(self : Node) -> Unit {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_g_node_traverse_method_Node(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : UInt, p_2 : Int, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.BoxedHandle) -> Bool, @LinuxRuntime.NullableHandle) -> Int], cb_closure : (@LinuxRuntime.BoxedHandle) -> Bool) -> Unit = "mbt_glib_g_node_traverse"
+extern "C" fn c_g_node_traverse_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : UInt32,
+  p_2 : Int32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    ((@LinuxRuntime.BoxedHandle) -> Bool, @LinuxRuntime.NullableHandle) -> Int32,
+  ],
+  cb_closure : (@LinuxRuntime.BoxedHandle) -> Bool,
+) -> Unit = "mbt_glib_g_node_traverse"
 
 ///|
 /// Traverses a tree starting at the given root #GNode.
@@ -15931,16 +17420,40 @@ extern "C" fn c_g_node_traverse_method_Node(self_h : @LinuxRuntime.BoxedHandle, 
 /// The traversal can be halted at any point by returning %TRUE from @func.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Node.traverse.html>
-pub fn Node::traverse(self : Node, order : TraverseType, flags : TraverseFlags, max_depth : Int, func : (Node) -> Bool) -> Unit {
+pub fn Node::traverse(
+  self : Node,
+  order : TraverseType,
+  flags : TraverseFlags,
+  max_depth : Int32,
+  func : (Node) -> Bool,
+) -> Unit {
   let self_h = self.0
-  let cb_wrapped : (@LinuxRuntime.BoxedHandle) -> Bool = fn(w_0) { (func)(Node::from_boxed(w_0)) }
-  c_g_node_traverse_method_Node(self_h, order.to_raw(), flags.raw, max_depth, true, fn(g, x_0) { if g(@LinuxRuntime.adopt_boxed(x_0).unwrap()) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.BoxedHandle) -> Bool = fn(w_0) {
+    func(Node::from_boxed(w_0))
+  }
+  c_g_node_traverse_method_Node(
+    self_h,
+    order.to_raw(),
+    flags.raw,
+    max_depth,
+    true,
+    fn(g, x_0) {
+      if g(@LinuxRuntime.adopt_boxed(x_0).unwrap()) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_node_unlink_method_Node(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_node_unlink"
+extern "C" fn c_g_node_unlink_method_Node(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_node_unlink"
 
 ///|
 /// Unlinks a #GNode from a tree, resulting in two separate trees.
@@ -15971,7 +17484,9 @@ pub struct OptionEntry(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GOptionEntry` handle.
-pub fn OptionEntry::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> OptionEntry {
+pub fn OptionEntry::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> OptionEntry {
   OptionEntry(handle)
 }
 
@@ -15982,12 +17497,12 @@ pub fn OptionEntry::as_boxed(self : OptionEntry) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for OptionEntry with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for OptionEntry with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for OptionEntry with equal(self, other) {
+pub impl Eq for OptionEntry with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -15995,7 +17510,7 @@ pub impl Eq for OptionEntry with equal(self, other) {
 pub extend OptionEntry with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OptionEntry with hash_combine(self, hasher) {
+pub impl Hash for OptionEntry with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -16003,7 +17518,7 @@ pub impl Hash for OptionEntry with hash_combine(self, hasher) {
 pub extend OptionEntry with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OptionEntry with output(self, logger) {
+pub impl Show for OptionEntry with fn output(self, logger) {
   logger.write_string("OptionEntry@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -16011,7 +17526,7 @@ pub impl Show for OptionEntry with output(self, logger) {
 pub extend OptionEntry with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OptionEntry with to_repr(self) {
+pub impl @debug.Debug for OptionEntry with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -16036,7 +17551,9 @@ pub struct OptionGroup(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GOptionGroup` handle.
-pub fn OptionGroup::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> OptionGroup {
+pub fn OptionGroup::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> OptionGroup {
   OptionGroup(handle)
 }
 
@@ -16047,12 +17564,12 @@ pub fn OptionGroup::as_boxed(self : OptionGroup) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for OptionGroup with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for OptionGroup with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for OptionGroup with equal(self, other) {
+pub impl Eq for OptionGroup with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -16060,7 +17577,7 @@ pub impl Eq for OptionGroup with equal(self, other) {
 pub extend OptionGroup with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OptionGroup with hash_combine(self, hasher) {
+pub impl Hash for OptionGroup with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -16068,7 +17585,7 @@ pub impl Hash for OptionGroup with hash_combine(self, hasher) {
 pub extend OptionGroup with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OptionGroup with output(self, logger) {
+pub impl Show for OptionGroup with fn output(self, logger) {
   logger.write_string("OptionGroup@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -16076,7 +17593,7 @@ pub impl Show for OptionGroup with output(self, logger) {
 pub extend OptionGroup with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OptionGroup with to_repr(self) {
+pub impl @debug.Debug for OptionGroup with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -16093,25 +17610,31 @@ pub fn OptionGroup::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for OptionGroup with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for OptionGroup with fn from_boxed(h) {
   OptionGroup(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for OptionGroup with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for OptionGroup with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_OptionGroup_get_type())
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_option_group_set_translation_domain_method_OptionGroup(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_glib_g_option_group_set_translation_domain"
+extern "C" fn c_g_option_group_set_translation_domain_method_OptionGroup(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_glib_g_option_group_set_translation_domain"
 
 ///|
 /// A convenience function to use gettext() for translating
 /// user-visible strings.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.OptionGroup.set_translation_domain.html>
-pub fn OptionGroup::set_translation_domain(self : OptionGroup, domain : String) -> Unit {
+pub fn OptionGroup::set_translation_domain(
+  self : OptionGroup,
+  domain : String,
+) -> Unit {
   let self_h = self.0
   let arg_0 = domain
   c_g_option_group_set_translation_domain_method_OptionGroup(self_h, arg_0)
@@ -16140,12 +17663,12 @@ pub fn PathBuf::as_boxed(self : PathBuf) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PathBuf with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PathBuf with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PathBuf with equal(self, other) {
+pub impl Eq for PathBuf with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -16153,7 +17676,7 @@ pub impl Eq for PathBuf with equal(self, other) {
 pub extend PathBuf with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PathBuf with hash_combine(self, hasher) {
+pub impl Hash for PathBuf with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -16161,7 +17684,7 @@ pub impl Hash for PathBuf with hash_combine(self, hasher) {
 pub extend PathBuf with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PathBuf with output(self, logger) {
+pub impl Show for PathBuf with fn output(self, logger) {
   logger.write_string("PathBuf@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -16169,7 +17692,7 @@ pub impl Show for PathBuf with output(self, logger) {
 pub extend PathBuf with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PathBuf with to_repr(self) {
+pub impl @debug.Debug for PathBuf with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -16178,7 +17701,9 @@ pub extend PathBuf with @debug.Debug::{to_repr}
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_path_buf_clear_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_path_buf_clear"
+extern "C" fn c_g_path_buf_clear_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_path_buf_clear"
 
 ///|
 /// Clears the contents of the path buffer.
@@ -16192,7 +17717,9 @@ pub fn PathBuf::clear(self : PathBuf) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_path_buf_clear_to_path_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_path_buf_clear_to_path"
+extern "C" fn c_g_path_buf_clear_to_path_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_path_buf_clear_to_path"
 
 ///|
 /// Clears the contents of the path buffer and returns the built path.
@@ -16207,7 +17734,9 @@ pub fn PathBuf::clear_to_path(self : PathBuf) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_path_buf_free_to_path_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_path_buf_free_to_path"
+extern "C" fn c_g_path_buf_free_to_path_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_path_buf_free_to_path"
 
 ///|
 /// Frees a `GPathBuf` allocated by g_path_buf_new(), and
@@ -16223,7 +17752,9 @@ pub fn PathBuf::free_to_path(self : PathBuf) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_path_buf_init_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_path_buf_init"
+extern "C" fn c_g_path_buf_init_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_path_buf_init"
 
 ///|
 /// Initializes a `GPathBuf` instance.
@@ -16241,7 +17772,10 @@ pub fn PathBuf::init_(self : PathBuf) -> PathBuf {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_path_buf_init_from_path_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_path_buf_init_from_path"
+extern "C" fn c_g_path_buf_init_from_path_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_path_buf_init_from_path"
 
 ///|
 /// Initializes a `GPathBuf` instance with the given path.
@@ -16261,7 +17795,9 @@ pub fn PathBuf::init_from_path(self : PathBuf, path : String?) -> PathBuf {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_path_buf_pop_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_path_buf_pop"
+extern "C" fn c_g_path_buf_pop_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_path_buf_pop"
 
 ///|
 /// Removes the last element of the path buffer.
@@ -16276,7 +17812,10 @@ pub fn PathBuf::pop(self : PathBuf) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_path_buf_push_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_path_buf_push"
+extern "C" fn c_g_path_buf_push_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_path_buf_push"
 
 ///|
 /// Extends the given path buffer with @path.
@@ -16296,7 +17835,10 @@ pub fn PathBuf::push(self : PathBuf, path : String) -> PathBuf {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_path_buf_set_extension_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_path_buf_set_extension"
+extern "C" fn c_g_path_buf_set_extension_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_path_buf_set_extension"
 
 ///|
 /// Adds an extension to the file name in the path buffer.
@@ -16313,7 +17855,10 @@ pub fn PathBuf::set_extension(self : PathBuf, extension : String?) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_path_buf_set_filename_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_path_buf_set_filename"
+extern "C" fn c_g_path_buf_set_filename_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_path_buf_set_filename"
 
 ///|
 /// Sets the file name of the path.
@@ -16330,7 +17875,9 @@ pub fn PathBuf::set_filename(self : PathBuf, file_name : String) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_path_buf_to_path_method_PathBuf(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_path_buf_to_path"
+extern "C" fn c_g_path_buf_to_path_method_PathBuf(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_path_buf_to_path"
 
 ///|
 /// Retrieves the built path from the path buffer.
@@ -16351,7 +17898,9 @@ pub struct PatternSpec(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GPatternSpec` handle.
-pub fn PatternSpec::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> PatternSpec {
+pub fn PatternSpec::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> PatternSpec {
   PatternSpec(handle)
 }
 
@@ -16362,12 +17911,12 @@ pub fn PatternSpec::as_boxed(self : PatternSpec) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PatternSpec with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PatternSpec with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PatternSpec with equal(self, other) {
+pub impl Eq for PatternSpec with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -16375,7 +17924,7 @@ pub impl Eq for PatternSpec with equal(self, other) {
 pub extend PatternSpec with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PatternSpec with hash_combine(self, hasher) {
+pub impl Hash for PatternSpec with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -16383,7 +17932,7 @@ pub impl Hash for PatternSpec with hash_combine(self, hasher) {
 pub extend PatternSpec with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PatternSpec with output(self, logger) {
+pub impl Show for PatternSpec with fn output(self, logger) {
   logger.write_string("PatternSpec@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -16391,7 +17940,7 @@ pub impl Show for PatternSpec with output(self, logger) {
 pub extend PatternSpec with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PatternSpec with to_repr(self) {
+pub impl @debug.Debug for PatternSpec with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -16408,18 +17957,20 @@ pub fn PatternSpec::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PatternSpec with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for PatternSpec with fn from_boxed(h) {
   PatternSpec(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PatternSpec with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for PatternSpec with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PatternSpec_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_pattern_spec_new_constructor_PatternSpec(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_pattern_spec_new"
+extern "C" fn c_g_pattern_spec_new_constructor_PatternSpec(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_pattern_spec_new"
 
 ///|
 /// Compiles a pattern to a [type@GLib.PatternSpec].
@@ -16437,7 +17988,9 @@ pub fn PatternSpec::new(pattern : String) -> PatternSpec {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_pattern_spec_copy_method_PatternSpec(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_pattern_spec_copy"
+extern "C" fn c_g_pattern_spec_copy_method_PatternSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_pattern_spec_copy"
 
 ///|
 /// Copies @pspec in a new [type@GLib.PatternSpec].
@@ -16455,7 +18008,10 @@ pub fn PatternSpec::copy(self : PatternSpec) -> PatternSpec {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_pattern_spec_equal_method_PatternSpec(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_pattern_spec_equal"
+extern "C" fn c_g_pattern_spec_equal_method_PatternSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_pattern_spec_equal"
 
 ///|
 /// Compares two compiled pattern specs and returns whether they will
@@ -16473,17 +18029,29 @@ pub fn PatternSpec::equals(self : PatternSpec, pspec2 : PatternSpec) -> Bool {
 
 ///|
 #borrow(self_h, p_1, p_2)
-extern "C" fn c_g_pattern_spec_match_method_PatternSpec(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64, p_1 : String, p_2 : String) -> Bool = "mbt_glib_g_pattern_spec_match"
+extern "C" fn c_g_pattern_spec_match_method_PatternSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+  p_1 : String,
+  p_2 : String,
+) -> Bool = "mbt_glib_g_pattern_spec_match"
 
 ///|
 /// Matches a string against a compiled pattern.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.PatternSpec.match.html>
-pub fn PatternSpec::match_(self : PatternSpec, string_length : UInt64, string : String, string_reversed? : String) -> Bool {
+pub fn PatternSpec::match_(
+  self : PatternSpec,
+  string_length : UInt64,
+  string : String,
+  string_reversed? : String,
+) -> Bool {
   let self_h = self.0
   let arg_1 = string
   let arg_2 = @LinuxRuntime.string_or_null(string_reversed)
-  let raw = c_g_pattern_spec_match_method_PatternSpec(self_h, string_length, arg_1, arg_2)
+  let raw = c_g_pattern_spec_match_method_PatternSpec(
+    self_h, string_length, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -16492,7 +18060,10 @@ pub fn PatternSpec::match_(self : PatternSpec, string_length : UInt64, string : 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_pattern_spec_match_string_method_PatternSpec(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_pattern_spec_match_string"
+extern "C" fn c_g_pattern_spec_match_string_method_PatternSpec(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_pattern_spec_match_string"
 
 ///|
 /// Matches a string against a compiled pattern.
@@ -16527,12 +18098,12 @@ pub fn PollFD::as_boxed(self : PollFD) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PollFD with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PollFD with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PollFD with equal(self, other) {
+pub impl Eq for PollFD with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -16540,7 +18111,7 @@ pub impl Eq for PollFD with equal(self, other) {
 pub extend PollFD with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PollFD with hash_combine(self, hasher) {
+pub impl Hash for PollFD with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -16548,7 +18119,7 @@ pub impl Hash for PollFD with hash_combine(self, hasher) {
 pub extend PollFD with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PollFD with output(self, logger) {
+pub impl Show for PollFD with fn output(self, logger) {
   logger.write_string("PollFD@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -16556,7 +18127,7 @@ pub impl Show for PollFD with output(self, logger) {
 pub extend PollFD with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PollFD with to_repr(self) {
+pub impl @debug.Debug for PollFD with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -16573,31 +18144,39 @@ pub fn PollFD::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PollFD with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for PollFD with fn from_boxed(h) {
   PollFD(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PollFD with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for PollFD with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PollFD_get_type())
 }
 
 ///|
-extern "C" fn c_PollFD_new_fields(f_fd : Int, f_events : UInt16, f_revents : UInt16) -> @LinuxRuntime.BoxedHandle = "mbt_glib_poll_fd_new_fields"
+extern "C" fn c_PollFD_new_fields(
+  f_fd : Int32,
+  f_events : UInt16,
+  f_revents : UInt16,
+) -> @LinuxRuntime.BoxedHandle = "mbt_glib_poll_fd_new_fields"
 
 ///|
 /// A new `mbt_glib_rec_PollFD` from its fields (copied into a boxed value).
-pub fn PollFD::new(fd? : Int = 0, events? : UInt16 = 0, revents? : UInt16 = 0) -> PollFD {
+pub fn PollFD::new(
+  fd~ : Int32 = 0,
+  events~ : UInt16 = 0,
+  revents~ : UInt16 = 0,
+) -> PollFD {
   PollFD(c_PollFD_new_fields(fd, events, revents))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_PollFD_get_fd(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_poll_fd_get_fd"
+extern "C" fn c_PollFD_get_fd(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_glib_poll_fd_get_fd"
 
 ///|
 /// The `fd` field of `mbt_glib_rec_PollFD`.
-pub fn PollFD::fd(self : PollFD) -> Int {
+pub fn PollFD::fd(self : PollFD) -> Int32 {
   let v = c_PollFD_get_fd(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -16605,11 +18184,14 @@ pub fn PollFD::fd(self : PollFD) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_PollFD_set_fd(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_glib_poll_fd_set_fd"
+extern "C" fn c_PollFD_set_fd(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_glib_poll_fd_set_fd"
 
 ///|
 /// Set the `fd` field of `mbt_glib_rec_PollFD`.
-pub fn PollFD::set_fd(self : PollFD, val : Int) -> Unit {
+pub fn PollFD::set_fd(self : PollFD, val : Int32) -> Unit {
   c_PollFD_set_fd(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -16628,7 +18210,10 @@ pub fn PollFD::events(self : PollFD) -> UInt16 {
 
 ///|
 #borrow(h)
-extern "C" fn c_PollFD_set_events(h : @LinuxRuntime.BoxedHandle, val : UInt16) -> Unit = "mbt_glib_poll_fd_set_events"
+extern "C" fn c_PollFD_set_events(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt16,
+) -> Unit = "mbt_glib_poll_fd_set_events"
 
 ///|
 /// Set the `events` field of `mbt_glib_rec_PollFD`.
@@ -16651,7 +18236,10 @@ pub fn PollFD::revents(self : PollFD) -> UInt16 {
 
 ///|
 #borrow(h)
-extern "C" fn c_PollFD_set_revents(h : @LinuxRuntime.BoxedHandle, val : UInt16) -> Unit = "mbt_glib_poll_fd_set_revents"
+extern "C" fn c_PollFD_set_revents(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt16,
+) -> Unit = "mbt_glib_poll_fd_set_revents"
 
 ///|
 /// Set the `revents` field of `mbt_glib_rec_PollFD`.
@@ -16679,12 +18267,12 @@ pub fn PtrArray::as_boxed(self : PtrArray) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PtrArray with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PtrArray with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PtrArray with equal(self, other) {
+pub impl Eq for PtrArray with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -16692,7 +18280,7 @@ pub impl Eq for PtrArray with equal(self, other) {
 pub extend PtrArray with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PtrArray with hash_combine(self, hasher) {
+pub impl Hash for PtrArray with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -16700,7 +18288,7 @@ pub impl Hash for PtrArray with hash_combine(self, hasher) {
 pub extend PtrArray with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PtrArray with output(self, logger) {
+pub impl Show for PtrArray with fn output(self, logger) {
   logger.write_string("PtrArray@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -16708,7 +18296,7 @@ pub impl Show for PtrArray with output(self, logger) {
 pub extend PtrArray with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PtrArray with to_repr(self) {
+pub impl @debug.Debug for PtrArray with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -16725,12 +18313,12 @@ pub fn PtrArray::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PtrArray with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for PtrArray with fn from_boxed(h) {
   PtrArray(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PtrArray with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for PtrArray with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PtrArray_get_type())
 }
 
@@ -16763,12 +18351,12 @@ pub fn Queue::as_boxed(self : Queue) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Queue with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Queue with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Queue with equal(self, other) {
+pub impl Eq for Queue with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -16776,7 +18364,7 @@ pub impl Eq for Queue with equal(self, other) {
 pub extend Queue with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Queue with hash_combine(self, hasher) {
+pub impl Hash for Queue with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -16784,7 +18372,7 @@ pub impl Hash for Queue with hash_combine(self, hasher) {
 pub extend Queue with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Queue with output(self, logger) {
+pub impl Show for Queue with fn output(self, logger) {
   logger.write_string("Queue@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -16792,7 +18380,7 @@ pub impl Show for Queue with output(self, logger) {
 pub extend Queue with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Queue with to_repr(self) {
+pub impl @debug.Debug for Queue with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -16801,7 +18389,9 @@ pub extend Queue with @debug.Debug::{to_repr}
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_queue_clear_method_Queue(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_queue_clear"
+extern "C" fn c_g_queue_clear_method_Queue(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_queue_clear"
 
 ///|
 /// Removes all the elements in @queue. If queue elements contain
@@ -16816,7 +18406,12 @@ pub fn Queue::clear(self : Queue) -> Unit {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_g_queue_foreach_method_Queue(self_h : @LinuxRuntime.BoxedHandle, cb_has : Bool, cb_invoke : FuncRef[(() -> Unit) -> Unit], cb_closure : () -> Unit) -> Unit = "mbt_glib_g_queue_foreach"
+extern "C" fn c_g_queue_foreach_method_Queue(
+  self_h : @LinuxRuntime.BoxedHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Unit) -> Unit],
+  cb_closure : () -> Unit,
+) -> Unit = "mbt_glib_g_queue_foreach"
 
 ///|
 /// Calls @func for each element in the queue passing @user_data to the
@@ -16825,20 +18420,22 @@ extern "C" fn c_g_queue_foreach_method_Queue(self_h : @LinuxRuntime.BoxedHandle,
 /// Docs: <https://docs.gtk.org/glib/method.Queue.foreach.html>
 pub fn Queue::foreach(self : Queue, func : () -> Unit) -> Unit {
   let self_h = self.0
-  let cb_wrapped : () -> Unit = fn() { (func)() }
+  let cb_wrapped : () -> Unit = fn() { func() }
   c_g_queue_foreach_method_Queue(self_h, true, fn(g) { g() }, cb_wrapped)
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_queue_get_length_method_Queue(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_queue_get_length"
+extern "C" fn c_g_queue_get_length_method_Queue(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_queue_get_length"
 
 ///|
 /// Returns the number of items in @queue.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Queue.get_length.html>
-pub fn Queue::length(self : Queue) -> UInt {
+pub fn Queue::length(self : Queue) -> UInt32 {
   let self_h = self.0
   let raw = c_g_queue_get_length_method_Queue(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -16847,7 +18444,9 @@ pub fn Queue::length(self : Queue) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_queue_init_method_Queue(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_queue_init"
+extern "C" fn c_g_queue_init_method_Queue(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_queue_init"
 
 ///|
 /// A statically-allocated #GQueue must be initialized with this function
@@ -16863,7 +18462,9 @@ pub fn Queue::init_(self : Queue) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_queue_is_empty_method_Queue(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_queue_is_empty"
+extern "C" fn c_g_queue_is_empty_method_Queue(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_queue_is_empty"
 
 ///|
 /// Returns %TRUE if the queue is empty.
@@ -16878,7 +18479,9 @@ pub fn Queue::is_empty(self : Queue) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_queue_reverse_method_Queue(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_queue_reverse"
+extern "C" fn c_g_queue_reverse_method_Queue(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_queue_reverse"
 
 ///|
 /// Reverses the order of the items in @queue.
@@ -16910,12 +18513,12 @@ pub fn Rand::as_boxed(self : Rand) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Rand with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Rand with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Rand with equal(self, other) {
+pub impl Eq for Rand with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -16923,7 +18526,7 @@ pub impl Eq for Rand with equal(self, other) {
 pub extend Rand with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Rand with hash_combine(self, hasher) {
+pub impl Hash for Rand with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -16931,7 +18534,7 @@ pub impl Hash for Rand with hash_combine(self, hasher) {
 pub extend Rand with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Rand with output(self, logger) {
+pub impl Show for Rand with fn output(self, logger) {
   logger.write_string("Rand@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -16939,7 +18542,7 @@ pub impl Show for Rand with output(self, logger) {
 pub extend Rand with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Rand with to_repr(self) {
+pub impl @debug.Debug for Rand with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -16956,12 +18559,12 @@ pub fn Rand::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Rand with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Rand with fn from_boxed(h) {
   Rand(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Rand with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Rand with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Rand_get_type())
 }
 
@@ -16983,13 +18586,15 @@ pub fn Rand::new() -> Rand {
 }
 
 ///|
-extern "C" fn c_g_rand_new_with_seed_constructor_Rand(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_rand_new_with_seed"
+extern "C" fn c_g_rand_new_with_seed_constructor_Rand(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_rand_new_with_seed"
 
 ///|
 /// Creates a new random number generator initialized with @seed.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Rand.new_with_seed.html>
-pub fn Rand::new_with_seed(seed : UInt) -> Rand {
+pub fn Rand::new_with_seed(seed : UInt32) -> Rand {
   let raw = c_g_rand_new_with_seed_constructor_Rand(seed)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Rand::from_boxed(h)
@@ -16998,13 +18603,16 @@ pub fn Rand::new_with_seed(seed : UInt) -> Rand {
 }
 
 ///|
-extern "C" fn c_g_rand_new_with_seed_array_constructor_Rand(p_0 : UInt, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_rand_new_with_seed_array"
+extern "C" fn c_g_rand_new_with_seed_array_constructor_Rand(
+  p_0 : UInt32,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_rand_new_with_seed_array"
 
 ///|
 /// Creates a new random number generator initialized with @seed.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Rand.new_with_seed_array.html>
-pub fn Rand::new_with_seed_array(seed : UInt, seed_length : UInt) -> Rand {
+pub fn Rand::new_with_seed_array(seed : UInt32, seed_length : UInt32) -> Rand {
   let raw = c_g_rand_new_with_seed_array_constructor_Rand(seed, seed_length)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Rand::from_boxed(h)
@@ -17014,7 +18622,9 @@ pub fn Rand::new_with_seed_array(seed : UInt, seed_length : UInt) -> Rand {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_rand_copy_method_Rand(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_rand_copy"
+extern "C" fn c_g_rand_copy_method_Rand(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_rand_copy"
 
 ///|
 /// Copies a #GRand into a new one with the same exact state as before.
@@ -17034,7 +18644,9 @@ pub fn Rand::copy(self : Rand) -> Rand {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_rand_double_method_Rand(self_h : @LinuxRuntime.BoxedHandle) -> Double = "mbt_glib_g_rand_double"
+extern "C" fn c_g_rand_double_method_Rand(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Double = "mbt_glib_g_rand_double"
 
 ///|
 /// Returns the next random #gdouble from @rand_ equally distributed over
@@ -17050,7 +18662,11 @@ pub fn Rand::double(self : Rand) -> Double {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_rand_double_range_method_Rand(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double, p_1 : Double) -> Double = "mbt_glib_g_rand_double_range"
+extern "C" fn c_g_rand_double_range_method_Rand(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+  p_1 : Double,
+) -> Double = "mbt_glib_g_rand_double_range"
 
 ///|
 /// Returns the next random #gdouble from @rand_ equally distributed over
@@ -17066,14 +18682,16 @@ pub fn Rand::double_range(self : Rand, begin : Double, end : Double) -> Double {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_rand_int_method_Rand(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_rand_int"
+extern "C" fn c_g_rand_int_method_Rand(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_rand_int"
 
 ///|
 /// Returns the next random #guint32 from @rand_ equally distributed over
 /// the range [0..2^32-1].
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Rand.int.html>
-pub fn Rand::int(self : Rand) -> UInt {
+pub fn Rand::int(self : Rand) -> UInt32 {
   let self_h = self.0
   let raw = c_g_rand_int_method_Rand(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17082,14 +18700,18 @@ pub fn Rand::int(self : Rand) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_rand_int_range_method_Rand(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int) -> Int = "mbt_glib_g_rand_int_range"
+extern "C" fn c_g_rand_int_range_method_Rand(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+) -> Int32 = "mbt_glib_g_rand_int_range"
 
 ///|
 /// Returns the next random #gint32 from @rand_ equally distributed over
 /// the range [@begin..@end-1].
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Rand.int_range.html>
-pub fn Rand::int_range(self : Rand, begin : Int, end : Int) -> Int {
+pub fn Rand::int_range(self : Rand, begin : Int32, end : Int32) -> Int32 {
   let self_h = self.0
   let raw = c_g_rand_int_range_method_Rand(self_h, begin, end)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17098,13 +18720,16 @@ pub fn Rand::int_range(self : Rand, begin : Int, end : Int) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_rand_set_seed_method_Rand(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> Unit = "mbt_glib_g_rand_set_seed"
+extern "C" fn c_g_rand_set_seed_method_Rand(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_glib_g_rand_set_seed"
 
 ///|
 /// Sets the seed for the random number generator #GRand to @seed.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Rand.set_seed.html>
-pub fn Rand::set_seed(self : Rand, seed : UInt) -> Unit {
+pub fn Rand::set_seed(self : Rand, seed : UInt32) -> Unit {
   let self_h = self.0
   c_g_rand_set_seed_method_Rand(self_h, seed)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17112,7 +18737,11 @@ pub fn Rand::set_seed(self : Rand, seed : UInt) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_rand_set_seed_array_method_Rand(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt) -> Unit = "mbt_glib_g_rand_set_seed_array"
+extern "C" fn c_g_rand_set_seed_array_method_Rand(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+) -> Unit = "mbt_glib_g_rand_set_seed_array"
 
 ///|
 /// Initializes the random number generator by an array of longs.
@@ -17120,7 +18749,11 @@ extern "C" fn c_g_rand_set_seed_array_method_Rand(self_h : @LinuxRuntime.BoxedHa
 /// are taken.  This function is useful if you have many low entropy
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Rand.set_seed_array.html>
-pub fn Rand::set_seed_array(self : Rand, seed : UInt, seed_length : UInt) -> Unit {
+pub fn Rand::set_seed_array(
+  self : Rand,
+  seed : UInt32,
+  seed_length : UInt32,
+) -> Unit {
   let self_h = self.0
   c_g_rand_set_seed_array_method_Rand(self_h, seed, seed_length)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17145,12 +18778,12 @@ pub fn Regex::as_boxed(self : Regex) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Regex with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Regex with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Regex with equal(self, other) {
+pub impl Eq for Regex with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -17158,7 +18791,7 @@ pub impl Eq for Regex with equal(self, other) {
 pub extend Regex with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Regex with hash_combine(self, hasher) {
+pub impl Hash for Regex with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -17166,7 +18799,7 @@ pub impl Hash for Regex with hash_combine(self, hasher) {
 pub extend Regex with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Regex with output(self, logger) {
+pub impl Show for Regex with fn output(self, logger) {
   logger.write_string("Regex@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -17174,7 +18807,7 @@ pub impl Show for Regex with output(self, logger) {
 pub extend Regex with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Regex with to_repr(self) {
+pub impl @debug.Debug for Regex with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -17191,27 +18824,39 @@ pub fn Regex::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Regex with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Regex with fn from_boxed(h) {
   Regex(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Regex with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Regex with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Regex_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_regex_new_constructor_Regex(p_0 : String, p_1 : UInt, p_2 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_regex_new"
+extern "C" fn c_g_regex_new_constructor_Regex(
+  p_0 : String,
+  p_1 : UInt32,
+  p_2 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_regex_new"
 
 ///|
 /// Compiles the regular expression to an internal form, and does
 /// the initial setup of the #GRegex structure.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Regex.new.html>
-pub fn Regex::new(pattern : String, compile_options? : RegexCompileFlags = RegexCompileFlags::empty(), match_options? : RegexMatchFlags = RegexMatchFlags::empty()) -> Regex raise @LinuxRuntime.GError {
+pub fn Regex::new(
+  pattern : String,
+  compile_options~ : RegexCompileFlags = RegexCompileFlags::empty(),
+  match_options~ : RegexMatchFlags = RegexMatchFlags::empty(),
+) -> Regex raise @LinuxRuntime.GError {
   let arg_0 = pattern
-  let raw = c_g_regex_new_constructor_Regex(arg_0, compile_options.raw, match_options.raw)
+  let raw = c_g_regex_new_constructor_Regex(
+    arg_0,
+    compile_options.raw,
+    match_options.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -17222,13 +18867,15 @@ pub fn Regex::new(pattern : String, compile_options? : RegexCompileFlags = Regex
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_regex_get_capture_count_method_Regex(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_regex_get_capture_count"
+extern "C" fn c_g_regex_get_capture_count_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_regex_get_capture_count"
 
 ///|
 /// Returns the number of capturing subpatterns in the pattern.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.get_capture_count.html>
-pub fn Regex::capture_count(self : Regex) -> Int {
+pub fn Regex::capture_count(self : Regex) -> Int32 {
   let self_h = self.0
   let raw = c_g_regex_get_capture_count_method_Regex(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17237,7 +18884,9 @@ pub fn Regex::capture_count(self : Regex) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_regex_get_compile_flags_method_Regex(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_regex_get_compile_flags"
+extern "C" fn c_g_regex_get_compile_flags_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_regex_get_compile_flags"
 
 ///|
 /// Returns the compile options that @regex was created with.
@@ -17252,7 +18901,9 @@ pub fn Regex::compile_flags(self : Regex) -> RegexCompileFlags {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_regex_get_has_cr_or_lf_method_Regex(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_regex_get_has_cr_or_lf"
+extern "C" fn c_g_regex_get_has_cr_or_lf_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_regex_get_has_cr_or_lf"
 
 ///|
 /// Checks whether the pattern contains explicit CR or LF references.
@@ -17267,7 +18918,9 @@ pub fn Regex::has_cr_or_lf(self : Regex) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_regex_get_match_flags_method_Regex(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_regex_get_match_flags"
+extern "C" fn c_g_regex_get_match_flags_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_regex_get_match_flags"
 
 ///|
 /// Returns the match options that @regex was created with.
@@ -17282,7 +18935,9 @@ pub fn Regex::match_flags(self : Regex) -> RegexMatchFlags {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_regex_get_max_backref_method_Regex(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_regex_get_max_backref"
+extern "C" fn c_g_regex_get_max_backref_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_regex_get_max_backref"
 
 ///|
 /// Returns the number of the highest back reference
@@ -17290,7 +18945,7 @@ extern "C" fn c_g_regex_get_max_backref_method_Regex(self_h : @LinuxRuntime.Boxe
 /// back references.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.get_max_backref.html>
-pub fn Regex::max_backref(self : Regex) -> Int {
+pub fn Regex::max_backref(self : Regex) -> Int32 {
   let self_h = self.0
   let raw = c_g_regex_get_max_backref_method_Regex(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17299,7 +18954,9 @@ pub fn Regex::max_backref(self : Regex) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_regex_get_max_lookbehind_method_Regex(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_regex_get_max_lookbehind"
+extern "C" fn c_g_regex_get_max_lookbehind_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_regex_get_max_lookbehind"
 
 ///|
 /// Gets the number of characters in the longest lookbehind assertion in the
@@ -17307,7 +18964,7 @@ extern "C" fn c_g_regex_get_max_lookbehind_method_Regex(self_h : @LinuxRuntime.B
 /// the partial matching facilities.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.get_max_lookbehind.html>
-pub fn Regex::max_lookbehind(self : Regex) -> Int {
+pub fn Regex::max_lookbehind(self : Regex) -> Int32 {
   let self_h = self.0
   let raw = c_g_regex_get_max_lookbehind_method_Regex(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17316,7 +18973,9 @@ pub fn Regex::max_lookbehind(self : Regex) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_regex_get_pattern_method_Regex(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_regex_get_pattern"
+extern "C" fn c_g_regex_get_pattern_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_regex_get_pattern"
 
 ///|
 /// Gets the pattern string associated with @regex, i.e. a copy of
@@ -17332,13 +18991,16 @@ pub fn Regex::pattern(self : Regex) -> String {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_regex_get_string_number_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Int = "mbt_glib_g_regex_get_string_number"
+extern "C" fn c_g_regex_get_string_number_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Int32 = "mbt_glib_g_regex_get_string_number"
 
 ///|
 /// Retrieves the number of the subexpression named @name.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.get_string_number.html>
-pub fn Regex::get_string_number(self : Regex, name : String) -> Int {
+pub fn Regex::get_string_number(self : Regex, name : String) -> Int32 {
   let self_h = self.0
   let arg_0 = name
   let raw = c_g_regex_get_string_number_method_Regex(self_h, arg_0)
@@ -17349,7 +19011,11 @@ pub fn Regex::get_string_number(self : Regex, name : String) -> Int {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_regex_match_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_regex_match"
+extern "C" fn c_g_regex_match_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_regex_match"
 
 ///|
 /// Scans for a match in @string for the pattern in @regex.
@@ -17357,7 +19023,11 @@ extern "C" fn c_g_regex_match_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p
 /// when the @regex structure was created, letting you have more
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.match.html>
-pub fn Regex::match_(self : Regex, string : String, match_options? : RegexMatchFlags = RegexMatchFlags::empty()) -> MatchInfo? {
+pub fn Regex::match_(
+  self : Regex,
+  string : String,
+  match_options~ : RegexMatchFlags = RegexMatchFlags::empty(),
+) -> MatchInfo? {
   let self_h = self.0
   let arg_0 = string
   let raw = c_g_regex_match_method_Regex(self_h, arg_0, match_options.raw)
@@ -17368,7 +19038,11 @@ pub fn Regex::match_(self : Regex, string : String, match_options? : RegexMatchF
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_regex_match_all_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_regex_match_all"
+extern "C" fn c_g_regex_match_all_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_regex_match_all"
 
 ///|
 /// Using the standard algorithm for regular expression matching only
@@ -17376,7 +19050,11 @@ extern "C" fn c_g_regex_match_all_method_Regex(self_h : @LinuxRuntime.BoxedHandl
 /// a different algorithm so it can retrieve all the possible matches.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.match_all.html>
-pub fn Regex::match_all(self : Regex, string : String, match_options? : RegexMatchFlags = RegexMatchFlags::empty()) -> MatchInfo? {
+pub fn Regex::match_all(
+  self : Regex,
+  string : String,
+  match_options~ : RegexMatchFlags = RegexMatchFlags::empty(),
+) -> MatchInfo? {
   let self_h = self.0
   let arg_0 = string
   let raw = c_g_regex_match_all_method_Regex(self_h, arg_0, match_options.raw)
@@ -17387,7 +19065,14 @@ pub fn Regex::match_all(self : Regex, string : String, match_options? : RegexMat
 
 ///|
 #borrow(self_h, p_0, p_3)
-extern "C" fn c_g_regex_replace_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int64, p_2 : Int, p_3 : String, p_4 : UInt) -> String = "mbt_glib_g_regex_replace"
+extern "C" fn c_g_regex_replace_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : UInt32,
+) -> String = "mbt_glib_g_regex_replace"
 
 ///|
 /// Replaces all occurrences of the pattern in @regex with the
@@ -17395,11 +19080,25 @@ extern "C" fn c_g_regex_replace_method_Regex(self_h : @LinuxRuntime.BoxedHandle,
 /// `\g<number>` in the replacement text are interpolated by the
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.replace.html>
-pub fn Regex::replace(self : Regex, string : String, string_len : Int64, start_position : Int, replacement : String, match_options? : RegexMatchFlags = RegexMatchFlags::empty()) -> String raise @LinuxRuntime.GError {
+pub fn Regex::replace(
+  self : Regex,
+  string : String,
+  string_len : Int64,
+  start_position : Int32,
+  replacement : String,
+  match_options~ : RegexMatchFlags = RegexMatchFlags::empty(),
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = string
   let arg_3 = replacement
-  let raw = c_g_regex_replace_method_Regex(self_h, arg_0, string_len, start_position, arg_3, match_options.raw)
+  let raw = c_g_regex_replace_method_Regex(
+    self_h,
+    arg_0,
+    string_len,
+    start_position,
+    arg_3,
+    match_options.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -17409,18 +19108,63 @@ pub fn Regex::replace(self : Regex, string : String, string_len : Int64, start_p
 
 ///|
 #borrow(self_h, p_0, cb_closure)
-extern "C" fn c_g_regex_replace_eval_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int64, p_2 : Int, p_3 : UInt, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int], cb_closure : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool) -> String = "mbt_glib_g_regex_replace_eval"
+extern "C" fn c_g_regex_replace_eval_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : Int32,
+  p_3 : UInt32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
+  cb_closure : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool,
+) -> String = "mbt_glib_g_regex_replace_eval"
 
 ///|
 /// Replaces occurrences of the pattern in regex with the output of
 /// @eval for that occurrence.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.replace_eval.html>
-pub fn Regex::replace_eval(self : Regex, string : String, string_len : Int64, start_position : Int, match_options : RegexMatchFlags, eval : (MatchInfo, GString) -> Bool) -> String raise @LinuxRuntime.GError {
+pub fn Regex::replace_eval(
+  self : Regex,
+  string : String,
+  string_len : Int64,
+  start_position : Int32,
+  match_options : RegexMatchFlags,
+  eval : (MatchInfo, GString) -> Bool,
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = string
-  let cb_wrapped : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool = fn(w_0, w_1) { (eval)(MatchInfo::from_boxed(w_0), GString::from_boxed(w_1)) }
-  let raw = c_g_regex_replace_eval_method_Regex(self_h, arg_0, string_len, start_position, match_options.raw, true, fn(g, x_0, x_1) { if g(@LinuxRuntime.adopt_boxed(x_0).unwrap(), @LinuxRuntime.adopt_boxed(x_1).unwrap()) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Bool = fn(
+    w_0,
+    w_1,
+  ) {
+    eval(MatchInfo::from_boxed(w_0), GString::from_boxed(w_1))
+  }
+  let raw = c_g_regex_replace_eval_method_Regex(
+    self_h,
+    arg_0,
+    string_len,
+    start_position,
+    match_options.raw,
+    true,
+    fn(g, x_0, x_1) {
+      if g(
+          @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+          @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
@@ -17429,7 +19173,14 @@ pub fn Regex::replace_eval(self : Regex, string : String, string_len : Int64, st
 
 ///|
 #borrow(self_h, p_0, p_3)
-extern "C" fn c_g_regex_replace_literal_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int64, p_2 : Int, p_3 : String, p_4 : UInt) -> String = "mbt_glib_g_regex_replace_literal"
+extern "C" fn c_g_regex_replace_literal_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : UInt32,
+) -> String = "mbt_glib_g_regex_replace_literal"
 
 ///|
 /// Replaces all occurrences of the pattern in @regex with the
@@ -17437,11 +19188,25 @@ extern "C" fn c_g_regex_replace_literal_method_Regex(self_h : @LinuxRuntime.Boxe
 /// include backreferences use g_regex_replace().
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.replace_literal.html>
-pub fn Regex::replace_literal(self : Regex, string : String, string_len : Int64, start_position : Int, replacement : String, match_options? : RegexMatchFlags = RegexMatchFlags::empty()) -> String raise @LinuxRuntime.GError {
+pub fn Regex::replace_literal(
+  self : Regex,
+  string : String,
+  string_len : Int64,
+  start_position : Int32,
+  replacement : String,
+  match_options~ : RegexMatchFlags = RegexMatchFlags::empty(),
+) -> String raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = string
   let arg_3 = replacement
-  let raw = c_g_regex_replace_literal_method_Regex(self_h, arg_0, string_len, start_position, arg_3, match_options.raw)
+  let raw = c_g_regex_replace_literal_method_Regex(
+    self_h,
+    arg_0,
+    string_len,
+    start_position,
+    arg_3,
+    match_options.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -17451,7 +19216,11 @@ pub fn Regex::replace_literal(self : Regex, string : String, string_len : Int64,
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_regex_split_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : UInt) -> FixedArray[String] = "mbt_glib_g_regex_split"
+extern "C" fn c_g_regex_split_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : UInt32,
+) -> FixedArray[String] = "mbt_glib_g_regex_split"
 
 ///|
 /// Breaks the string on the pattern, and returns an array of the tokens.
@@ -17459,7 +19228,11 @@ extern "C" fn c_g_regex_split_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p
 /// of the substrings will also be returned. If the pattern does not match
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.split.html>
-pub fn Regex::split(self : Regex, string : String, match_options? : RegexMatchFlags = RegexMatchFlags::empty()) -> Array[String] {
+pub fn Regex::split(
+  self : Regex,
+  string : String,
+  match_options~ : RegexMatchFlags = RegexMatchFlags::empty(),
+) -> Array[String] {
   let self_h = self.0
   let arg_0 = string
   let raw = c_g_regex_split_method_Regex(self_h, arg_0, match_options.raw)
@@ -17470,7 +19243,14 @@ pub fn Regex::split(self : Regex, string : String, match_options? : RegexMatchFl
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_regex_split_full_method_Regex(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int64, p_2 : Int, p_3 : UInt, p_4 : Int) -> FixedArray[String] = "mbt_glib_g_regex_split_full"
+extern "C" fn c_g_regex_split_full_method_Regex(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : Int32,
+  p_3 : UInt32,
+  p_4 : Int32,
+) -> FixedArray[String] = "mbt_glib_g_regex_split_full"
 
 ///|
 /// Breaks the string on the pattern, and returns an array of the tokens.
@@ -17478,10 +19258,24 @@ extern "C" fn c_g_regex_split_full_method_Regex(self_h : @LinuxRuntime.BoxedHand
 /// of the substrings will also be returned. If the pattern does not match
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Regex.split_full.html>
-pub fn Regex::split_full(self : Regex, string : String, string_len : Int64, start_position : Int, match_options : RegexMatchFlags, max_tokens : Int) -> Array[String] raise @LinuxRuntime.GError {
+pub fn Regex::split_full(
+  self : Regex,
+  string : String,
+  string_len : Int64,
+  start_position : Int32,
+  match_options : RegexMatchFlags,
+  max_tokens : Int32,
+) -> Array[String] raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = string
-  let raw = c_g_regex_split_full_method_Regex(self_h, arg_0, string_len, start_position, match_options.raw, max_tokens)
+  let raw = c_g_regex_split_full_method_Regex(
+    self_h,
+    arg_0,
+    string_len,
+    start_position,
+    match_options.raw,
+    max_tokens,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
@@ -17489,25 +19283,28 @@ pub fn Regex::split_full(self : Regex, string : String, string_len : Int64, star
 }
 
 ///|
-extern "C" fn c_g_regex_error_quark_function_Regex() -> UInt = "mbt_glib_g_regex_error_quark"
+extern "C" fn c_g_regex_error_quark_function_Regex() -> UInt32 = "mbt_glib_g_regex_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.Regex.error_quark.html>
-pub fn Regex::error_quark() -> UInt {
+pub fn Regex::error_quark() -> UInt32 {
   let raw = c_g_regex_error_quark_function_Regex()
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_regex_escape_nul_function_Regex(p_0 : String, p_1 : Int) -> String = "mbt_glib_g_regex_escape_nul"
+extern "C" fn c_g_regex_escape_nul_function_Regex(
+  p_0 : String,
+  p_1 : Int32,
+) -> String = "mbt_glib_g_regex_escape_nul"
 
 ///|
 /// Escapes the nul characters in @string to "\x00".  It can be used
 /// to compile a regex with embedded nul characters.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Regex.escape_nul.html>
-pub fn Regex::escape_nul(string : String, length : Int) -> String {
+pub fn Regex::escape_nul(string : String, length : Int32) -> String {
   let arg_0 = string
   let raw = c_g_regex_escape_nul_function_Regex(arg_0, length)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -17516,7 +19313,10 @@ pub fn Regex::escape_nul(string : String, length : Int) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_regex_escape_string_function_Regex(p_0 : String, p_1 : Int) -> String = "mbt_glib_g_regex_escape_string"
+extern "C" fn c_g_regex_escape_string_function_Regex(
+  p_0 : String,
+  p_1 : Int32,
+) -> String = "mbt_glib_g_regex_escape_string"
 
 ///|
 /// Escapes the special characters used for regular expressions
@@ -17524,7 +19324,7 @@ extern "C" fn c_g_regex_escape_string_function_Regex(p_0 : String, p_1 : Int) ->
 /// function is useful to dynamically generate regular expressions.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Regex.escape_string.html>
-pub fn Regex::escape_string(string : String, length : Int) -> String {
+pub fn Regex::escape_string(string : String, length : Int32) -> String {
   let arg_0 = string
   let raw = c_g_regex_escape_string_function_Regex(arg_0, length)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -17533,16 +19333,31 @@ pub fn Regex::escape_string(string : String, length : Int) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_regex_match_simple_function_Regex(p_0 : String, p_1 : String, p_2 : UInt, p_3 : UInt) -> Bool = "mbt_glib_g_regex_match_simple"
+extern "C" fn c_g_regex_match_simple_function_Regex(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt32,
+  p_3 : UInt32,
+) -> Bool = "mbt_glib_g_regex_match_simple"
 
 ///|
 /// Scans for a match in @string for @pattern.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Regex.match_simple.html>
-pub fn Regex::match_simple(pattern : String, string : String, compile_options? : RegexCompileFlags = RegexCompileFlags::empty(), match_options? : RegexMatchFlags = RegexMatchFlags::empty()) -> Bool {
+pub fn Regex::match_simple(
+  pattern : String,
+  string : String,
+  compile_options~ : RegexCompileFlags = RegexCompileFlags::empty(),
+  match_options~ : RegexMatchFlags = RegexMatchFlags::empty(),
+) -> Bool {
   let arg_0 = pattern
   let arg_1 = string
-  let raw = c_g_regex_match_simple_function_Regex(arg_0, arg_1, compile_options.raw, match_options.raw)
+  let raw = c_g_regex_match_simple_function_Regex(
+    arg_0,
+    arg_1,
+    compile_options.raw,
+    match_options.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   raw
@@ -17550,7 +19365,12 @@ pub fn Regex::match_simple(pattern : String, string : String, compile_options? :
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_regex_split_simple_function_Regex(p_0 : String, p_1 : String, p_2 : UInt, p_3 : UInt) -> FixedArray[String] = "mbt_glib_g_regex_split_simple"
+extern "C" fn c_g_regex_split_simple_function_Regex(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt32,
+  p_3 : UInt32,
+) -> FixedArray[String] = "mbt_glib_g_regex_split_simple"
 
 ///|
 /// Breaks the string on the pattern, and returns an array of
@@ -17558,10 +19378,20 @@ extern "C" fn c_g_regex_split_simple_function_Regex(p_0 : String, p_1 : String, 
 /// then the text for each of the substrings will also be returned.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Regex.split_simple.html>
-pub fn Regex::split_simple(pattern : String, string : String, compile_options? : RegexCompileFlags = RegexCompileFlags::empty(), match_options? : RegexMatchFlags = RegexMatchFlags::empty()) -> Array[String] {
+pub fn Regex::split_simple(
+  pattern : String,
+  string : String,
+  compile_options~ : RegexCompileFlags = RegexCompileFlags::empty(),
+  match_options~ : RegexMatchFlags = RegexMatchFlags::empty(),
+) -> Array[String] {
   let arg_0 = pattern
   let arg_1 = string
-  let raw = c_g_regex_split_simple_function_Regex(arg_0, arg_1, compile_options.raw, match_options.raw)
+  let raw = c_g_regex_split_simple_function_Regex(
+    arg_0,
+    arg_1,
+    compile_options.raw,
+    match_options.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.strv_to_array(raw)
@@ -17587,12 +19417,12 @@ pub fn SList::as_boxed(self : SList) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for SList with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for SList with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for SList with equal(self, other) {
+pub impl Eq for SList with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -17600,7 +19430,7 @@ pub impl Eq for SList with equal(self, other) {
 pub extend SList with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SList with hash_combine(self, hasher) {
+pub impl Hash for SList with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -17608,7 +19438,7 @@ pub impl Hash for SList with hash_combine(self, hasher) {
 pub extend SList with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SList with output(self, logger) {
+pub impl Show for SList with fn output(self, logger) {
   logger.write_string("SList@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -17616,7 +19446,7 @@ pub impl Show for SList with output(self, logger) {
 pub extend SList with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SList with to_repr(self) {
+pub impl @debug.Debug for SList with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -17661,12 +19491,12 @@ pub fn Source::as_boxed(self : Source) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Source with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Source with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Source with equal(self, other) {
+pub impl Eq for Source with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -17674,7 +19504,7 @@ pub impl Eq for Source with equal(self, other) {
 pub extend Source with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Source with hash_combine(self, hasher) {
+pub impl Hash for Source with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -17682,7 +19512,7 @@ pub impl Hash for Source with hash_combine(self, hasher) {
 pub extend Source with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Source with output(self, logger) {
+pub impl Show for Source with fn output(self, logger) {
   logger.write_string("Source@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -17690,7 +19520,7 @@ pub impl Show for Source with output(self, logger) {
 pub extend Source with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Source with to_repr(self) {
+pub impl @debug.Debug for Source with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -17707,12 +19537,12 @@ pub fn Source::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Source with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Source with fn from_boxed(h) {
   Source(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Source with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Source with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Source_get_type())
 }
 
@@ -17727,7 +19557,10 @@ pub fn Source::new() -> Source {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_source_add_child_source_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_source_add_child_source"
+extern "C" fn c_g_source_add_child_source_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_source_add_child_source"
 
 ///|
 /// Adds @child_source to @source as a ‘polled’ source.
@@ -17743,7 +19576,10 @@ pub fn Source::add_child_source(self : Source, child_source : Source) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_source_add_poll_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_source_add_poll"
+extern "C" fn c_g_source_add_poll_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_source_add_poll"
 
 ///|
 /// Adds a file descriptor to the set of file descriptors polled for
@@ -17760,14 +19596,17 @@ pub fn Source::add_poll(self : Source, fd : PollFD) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_source_attach_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_source_attach"
+extern "C" fn c_g_source_attach_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_source_attach"
 
 ///|
 /// Adds a [struct@GLib.Source] to a @context so that it will be executed within
 /// that context.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Source.attach.html>
-pub fn Source::attach(self : Source, context : MainContext?) -> UInt {
+pub fn Source::attach(self : Source, context : MainContext?) -> UInt32 {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(context.map(fn(x) { x.as_boxed() }))
   let raw = c_g_source_attach_method_Source(self_h, arg_0)
@@ -17778,7 +19617,9 @@ pub fn Source::attach(self : Source, context : MainContext?) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_destroy_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_source_destroy"
+extern "C" fn c_g_source_destroy_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_source_destroy"
 
 ///|
 /// Removes a source from its [struct@GLib.MainContext], if any, and marks it as
@@ -17793,7 +19634,9 @@ pub fn Source::destroy(self : Source) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_get_can_recurse_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_source_get_can_recurse"
+extern "C" fn c_g_source_get_can_recurse_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_source_get_can_recurse"
 
 ///|
 /// Checks whether a source is allowed to be called recursively.
@@ -17808,7 +19651,9 @@ pub fn Source::can_recurse(self : Source) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_get_context_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_source_get_context"
+extern "C" fn c_g_source_get_context_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_source_get_context"
 
 ///|
 /// Gets the [struct@GLib.MainContext] with which the source is associated.
@@ -17823,7 +19668,10 @@ pub fn Source::context(self : Source) -> MainContext? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_source_get_current_time_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_source_get_current_time"
+extern "C" fn c_g_source_get_current_time_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_source_get_current_time"
 
 ///|
 /// This function ignores @source and is otherwise the same as
@@ -17840,13 +19688,15 @@ pub fn Source::get_current_time(self : Source, timeval : TimeVal) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_get_id_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_source_get_id"
+extern "C" fn c_g_source_get_id_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_source_get_id"
 
 ///|
 /// Returns the numeric ID for a particular source.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Source.get_id.html>
-pub fn Source::id(self : Source) -> UInt {
+pub fn Source::id(self : Source) -> UInt32 {
   let self_h = self.0
   let raw = c_g_source_get_id_method_Source(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17855,7 +19705,9 @@ pub fn Source::id(self : Source) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_get_name_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_source_get_name"
+extern "C" fn c_g_source_get_name_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_source_get_name"
 
 ///|
 /// Gets a name for the source, used in debugging and profiling.
@@ -17870,13 +19722,15 @@ pub fn Source::name(self : Source) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_get_priority_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_source_get_priority"
+extern "C" fn c_g_source_get_priority_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_source_get_priority"
 
 ///|
 /// Gets the priority of a source.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Source.get_priority.html>
-pub fn Source::priority(self : Source) -> Int {
+pub fn Source::priority(self : Source) -> Int32 {
   let self_h = self.0
   let raw = c_g_source_get_priority_method_Source(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -17885,7 +19739,9 @@ pub fn Source::priority(self : Source) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_get_ready_time_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_glib_g_source_get_ready_time"
+extern "C" fn c_g_source_get_ready_time_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_glib_g_source_get_ready_time"
 
 ///|
 /// Gets the ‘ready time’ of @source, as set by
@@ -17901,7 +19757,9 @@ pub fn Source::ready_time(self : Source) -> Int64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_get_time_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_glib_g_source_get_time"
+extern "C" fn c_g_source_get_time_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_glib_g_source_get_time"
 
 ///|
 /// Gets the time to be used when checking this source.
@@ -17916,7 +19774,9 @@ pub fn Source::time(self : Source) -> Int64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_is_destroyed_method_Source(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_source_is_destroyed"
+extern "C" fn c_g_source_is_destroyed_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_source_is_destroyed"
 
 ///|
 /// Returns whether @source has been destroyed.
@@ -17931,13 +19791,19 @@ pub fn Source::is_destroyed(self : Source) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_source_remove_child_source_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_source_remove_child_source"
+extern "C" fn c_g_source_remove_child_source_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_source_remove_child_source"
 
 ///|
 /// Detaches @child_source from @source and destroys it.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Source.remove_child_source.html>
-pub fn Source::remove_child_source(self : Source, child_source : Source) -> Unit {
+pub fn Source::remove_child_source(
+  self : Source,
+  child_source : Source,
+) -> Unit {
   let self_h = self.0
   let arg_0 = child_source.as_boxed()
   c_g_source_remove_child_source_method_Source(self_h, arg_0)
@@ -17947,7 +19813,10 @@ pub fn Source::remove_child_source(self : Source, child_source : Source) -> Unit
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_source_remove_poll_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_source_remove_poll"
+extern "C" fn c_g_source_remove_poll_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_source_remove_poll"
 
 ///|
 /// Removes a file descriptor from the set of file descriptors polled for
@@ -17964,7 +19833,12 @@ pub fn Source::remove_poll(self : Source, fd : PollFD) -> Unit {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_g_source_set_callback_method_Source(self_h : @LinuxRuntime.BoxedHandle, cb_has : Bool, cb_invoke : FuncRef[(() -> Bool) -> Int], cb_closure : () -> Bool) -> Unit = "mbt_glib_g_source_set_callback"
+extern "C" fn c_g_source_set_callback_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Bool) -> Int32],
+  cb_closure : () -> Bool,
+) -> Unit = "mbt_glib_g_source_set_callback"
 
 ///|
 /// Sets the callback function for a source. The callback for a source is
@@ -17973,14 +19847,22 @@ extern "C" fn c_g_source_set_callback_method_Source(self_h : @LinuxRuntime.Boxed
 /// Docs: <https://docs.gtk.org/glib/method.Source.set_callback.html>
 pub fn Source::set_callback(self : Source, func : () -> Bool) -> Unit {
   let self_h = self.0
-  let cb_wrapped : () -> Bool = fn() { (func)() }
-  c_g_source_set_callback_method_Source(self_h, true, fn(g) { if g() { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : () -> Bool = fn() { func() }
+  c_g_source_set_callback_method_Source(
+    self_h,
+    true,
+    fn(g) { if g() { 1 } else { 0 } },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_set_can_recurse_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> Unit = "mbt_glib_g_source_set_can_recurse"
+extern "C" fn c_g_source_set_can_recurse_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_glib_g_source_set_can_recurse"
 
 ///|
 /// Sets whether a source can be called recursively.
@@ -17994,7 +19876,10 @@ pub fn Source::set_can_recurse(self : Source, can_recurse : Bool) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_source_set_name_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_glib_g_source_set_name"
+extern "C" fn c_g_source_set_name_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_glib_g_source_set_name"
 
 ///|
 /// Sets a name for the source, used in debugging and profiling.
@@ -18010,13 +19895,16 @@ pub fn Source::set_name(self : Source, name : String) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_set_priority_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_glib_g_source_set_priority"
+extern "C" fn c_g_source_set_priority_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_glib_g_source_set_priority"
 
 ///|
 /// Sets the priority of a source.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Source.set_priority.html>
-pub fn Source::set_priority(self : Source, priority : Int) -> Unit {
+pub fn Source::set_priority(self : Source, priority : Int32) -> Unit {
   let self_h = self.0
   c_g_source_set_priority_method_Source(self_h, priority)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -18024,7 +19912,10 @@ pub fn Source::set_priority(self : Source, priority : Int) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_source_set_ready_time_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> Unit = "mbt_glib_g_source_set_ready_time"
+extern "C" fn c_g_source_set_ready_time_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_glib_g_source_set_ready_time"
 
 ///|
 /// Sets a source to be dispatched when the given monotonic time is
@@ -18039,7 +19930,10 @@ pub fn Source::set_ready_time(self : Source, ready_time : Int64) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_source_set_static_name_method_Source(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_glib_g_source_set_static_name"
+extern "C" fn c_g_source_set_static_name_method_Source(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_glib_g_source_set_static_name"
 
 ///|
 /// A variant of [method@GLib.Source.set_name] that does not
@@ -18056,26 +19950,29 @@ pub fn Source::set_static_name(self : Source, name : String) -> Unit {
 }
 
 ///|
-extern "C" fn c_g_source_remove_function_Source(p_0 : UInt) -> Bool = "mbt_glib_g_source_remove"
+extern "C" fn c_g_source_remove_function_Source(p_0 : UInt32) -> Bool = "mbt_glib_g_source_remove"
 
 ///|
 /// Removes the source with the given ID from the default main context.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Source.remove.html>
-pub fn Source::remove(tag : UInt) -> Bool {
+pub fn Source::remove(tag : UInt32) -> Bool {
   let raw = c_g_source_remove_function_Source(tag)
   raw
 }
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_source_set_name_by_id_function_Source(p_0 : UInt, p_1 : String) -> Unit = "mbt_glib_g_source_set_name_by_id"
+extern "C" fn c_g_source_set_name_by_id_function_Source(
+  p_0 : UInt32,
+  p_1 : String,
+) -> Unit = "mbt_glib_g_source_set_name_by_id"
 
 ///|
 /// Sets the name of a source using its ID.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Source.set_name_by_id.html>
-pub fn Source::set_name_by_id(tag : UInt, name : String) -> Unit {
+pub fn Source::set_name_by_id(tag : UInt32, name : String) -> Unit {
   let arg_1 = name
   c_g_source_set_name_by_id_function_Source(tag, arg_1)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -18089,7 +19986,9 @@ pub struct StaticMutex(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GStaticMutex` handle.
-pub fn StaticMutex::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> StaticMutex {
+pub fn StaticMutex::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> StaticMutex {
   StaticMutex(handle)
 }
 
@@ -18100,12 +19999,12 @@ pub fn StaticMutex::as_boxed(self : StaticMutex) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for StaticMutex with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for StaticMutex with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for StaticMutex with equal(self, other) {
+pub impl Eq for StaticMutex with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -18113,7 +20012,7 @@ pub impl Eq for StaticMutex with equal(self, other) {
 pub extend StaticMutex with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for StaticMutex with hash_combine(self, hasher) {
+pub impl Hash for StaticMutex with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -18121,7 +20020,7 @@ pub impl Hash for StaticMutex with hash_combine(self, hasher) {
 pub extend StaticMutex with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for StaticMutex with output(self, logger) {
+pub impl Show for StaticMutex with fn output(self, logger) {
   logger.write_string("StaticMutex@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -18129,7 +20028,7 @@ pub impl Show for StaticMutex with output(self, logger) {
 pub extend StaticMutex with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for StaticMutex with to_repr(self) {
+pub impl @debug.Debug for StaticMutex with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -18155,23 +20054,27 @@ pub struct StaticPrivate(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GStaticPrivate` handle.
-pub fn StaticPrivate::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> StaticPrivate {
+pub fn StaticPrivate::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> StaticPrivate {
   StaticPrivate(handle)
 }
 
 ///|
 /// The underlying `GStaticPrivate` handle.
-pub fn StaticPrivate::as_boxed(self : StaticPrivate) -> @LinuxRuntime.BoxedHandle {
+pub fn StaticPrivate::as_boxed(
+  self : StaticPrivate,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for StaticPrivate with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for StaticPrivate with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for StaticPrivate with equal(self, other) {
+pub impl Eq for StaticPrivate with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -18179,7 +20082,7 @@ pub impl Eq for StaticPrivate with equal(self, other) {
 pub extend StaticPrivate with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for StaticPrivate with hash_combine(self, hasher) {
+pub impl Hash for StaticPrivate with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -18187,7 +20090,7 @@ pub impl Hash for StaticPrivate with hash_combine(self, hasher) {
 pub extend StaticPrivate with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for StaticPrivate with output(self, logger) {
+pub impl Show for StaticPrivate with fn output(self, logger) {
   logger.write_string("StaticPrivate@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -18195,7 +20098,7 @@ pub impl Show for StaticPrivate with output(self, logger) {
 pub extend StaticPrivate with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for StaticPrivate with to_repr(self) {
+pub impl @debug.Debug for StaticPrivate with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -18221,7 +20124,9 @@ pub struct StaticRWLock(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GStaticRWLock` handle.
-pub fn StaticRWLock::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> StaticRWLock {
+pub fn StaticRWLock::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> StaticRWLock {
   StaticRWLock(handle)
 }
 
@@ -18232,12 +20137,12 @@ pub fn StaticRWLock::as_boxed(self : StaticRWLock) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for StaticRWLock with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for StaticRWLock with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for StaticRWLock with equal(self, other) {
+pub impl Eq for StaticRWLock with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -18245,7 +20150,7 @@ pub impl Eq for StaticRWLock with equal(self, other) {
 pub extend StaticRWLock with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for StaticRWLock with hash_combine(self, hasher) {
+pub impl Hash for StaticRWLock with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -18253,7 +20158,7 @@ pub impl Hash for StaticRWLock with hash_combine(self, hasher) {
 pub extend StaticRWLock with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for StaticRWLock with output(self, logger) {
+pub impl Show for StaticRWLock with fn output(self, logger) {
   logger.write_string("StaticRWLock@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -18261,7 +20166,7 @@ pub impl Show for StaticRWLock with output(self, logger) {
 pub extend StaticRWLock with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for StaticRWLock with to_repr(self) {
+pub impl @debug.Debug for StaticRWLock with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -18287,23 +20192,27 @@ pub struct StaticRecMutex(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GStaticRecMutex` handle.
-pub fn StaticRecMutex::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> StaticRecMutex {
+pub fn StaticRecMutex::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> StaticRecMutex {
   StaticRecMutex(handle)
 }
 
 ///|
 /// The underlying `GStaticRecMutex` handle.
-pub fn StaticRecMutex::as_boxed(self : StaticRecMutex) -> @LinuxRuntime.BoxedHandle {
+pub fn StaticRecMutex::as_boxed(
+  self : StaticRecMutex,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for StaticRecMutex with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for StaticRecMutex with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for StaticRecMutex with equal(self, other) {
+pub impl Eq for StaticRecMutex with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -18311,7 +20220,7 @@ pub impl Eq for StaticRecMutex with equal(self, other) {
 pub extend StaticRecMutex with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for StaticRecMutex with hash_combine(self, hasher) {
+pub impl Hash for StaticRecMutex with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -18319,7 +20228,7 @@ pub impl Hash for StaticRecMutex with hash_combine(self, hasher) {
 pub extend StaticRecMutex with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for StaticRecMutex with output(self, logger) {
+pub impl Show for StaticRecMutex with fn output(self, logger) {
   logger.write_string("StaticRecMutex@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -18327,7 +20236,7 @@ pub impl Show for StaticRecMutex with output(self, logger) {
 pub extend StaticRecMutex with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for StaticRecMutex with to_repr(self) {
+pub impl @debug.Debug for StaticRecMutex with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -18362,12 +20271,12 @@ pub fn GString::as_boxed(self : GString) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GString with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GString with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GString with equal(self, other) {
+pub impl Eq for GString with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -18375,7 +20284,7 @@ pub impl Eq for GString with equal(self, other) {
 pub extend GString with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GString with hash_combine(self, hasher) {
+pub impl Hash for GString with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -18383,7 +20292,7 @@ pub impl Hash for GString with hash_combine(self, hasher) {
 pub extend GString with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GString with output(self, logger) {
+pub impl Show for GString with fn output(self, logger) {
   logger.write_string("GString@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -18391,7 +20300,7 @@ pub impl Show for GString with output(self, logger) {
 pub extend GString with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GString with to_repr(self) {
+pub impl @debug.Debug for GString with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -18408,18 +20317,20 @@ pub fn GString::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GString with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for GString with fn from_boxed(h) {
   GString(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GString with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for GString with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GString_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_string_new_constructor_GString(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_new"
+extern "C" fn c_g_string_new_constructor_GString(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_new"
 
 ///|
 /// Creates a new #GString, initialized with the given string.
@@ -18437,7 +20348,10 @@ pub fn GString::new(init_ : String?) -> GString {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_string_new_len_constructor_GString(p_0 : String, p_1 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_new_len"
+extern "C" fn c_g_string_new_len_constructor_GString(
+  p_0 : String,
+  p_1 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_new_len"
 
 ///|
 /// Creates a new #GString with @len bytes of the @init buffer.
@@ -18456,7 +20370,9 @@ pub fn GString::new_len(init_ : String, len : Int64) -> GString {
 }
 
 ///|
-extern "C" fn c_g_string_sized_new_constructor_GString(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_sized_new"
+extern "C" fn c_g_string_sized_new_constructor_GString(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_sized_new"
 
 ///|
 /// Creates a new #GString, with enough space for @dfl_size
@@ -18474,7 +20390,10 @@ pub fn GString::sized_new(dfl_size : UInt64) -> GString {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_string_append_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_append"
+extern "C" fn c_g_string_append_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_append"
 
 ///|
 /// Adds a string onto the end of a #GString, expanding
@@ -18495,13 +20414,21 @@ pub fn GString::append(self : GString, val : String) -> GString {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_string_append_len_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_append_len"
+extern "C" fn c_g_string_append_len_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_append_len"
 
 ///|
 /// Appends @len bytes of @val to @string.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.append_len.html>
-pub fn GString::append_len(self : GString, val : String, len : Int64) -> GString {
+pub fn GString::append_len(
+  self : GString,
+  val : String,
+  len : Int64,
+) -> GString {
   let self_h = self.0
   let arg_0 = val
   let raw = c_g_string_append_len_method_GString(self_h, arg_0, len)
@@ -18515,14 +20442,17 @@ pub fn GString::append_len(self : GString, val : String, len : Int64) -> GString
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_append_unichar_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_append_unichar"
+extern "C" fn c_g_string_append_unichar_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_append_unichar"
 
 ///|
 /// Converts a Unicode character into UTF-8, and appends it
 /// to the string.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.append_unichar.html>
-pub fn GString::append_unichar(self : GString, wc : UInt) -> GString {
+pub fn GString::append_unichar(self : GString, wc : UInt32) -> GString {
   let self_h = self.0
   let raw = c_g_string_append_unichar_method_GString(self_h, wc)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -18534,18 +20464,30 @@ pub fn GString::append_unichar(self : GString, wc : UInt) -> GString {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_string_append_uri_escaped_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_append_uri_escaped"
+extern "C" fn c_g_string_append_uri_escaped_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_append_uri_escaped"
 
 ///|
 /// Appends @unescaped to @string, escaping any characters that
 /// are reserved in URIs using URI-style escape sequences.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.append_uri_escaped.html>
-pub fn GString::append_uri_escaped(self : GString, unescaped : String, reserved_chars_allowed : String, allow_utf8 : Bool) -> GString {
+pub fn GString::append_uri_escaped(
+  self : GString,
+  unescaped : String,
+  reserved_chars_allowed : String,
+  allow_utf8 : Bool,
+) -> GString {
   let self_h = self.0
   let arg_0 = unescaped
   let arg_1 = reserved_chars_allowed
-  let raw = c_g_string_append_uri_escaped_method_GString(self_h, arg_0, arg_1, allow_utf8)
+  let raw = c_g_string_append_uri_escaped_method_GString(
+    self_h, arg_0, arg_1, allow_utf8,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -18557,7 +20499,9 @@ pub fn GString::append_uri_escaped(self : GString, unescaped : String, reserved_
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_ascii_down_method_GString(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_ascii_down"
+extern "C" fn c_g_string_ascii_down_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_ascii_down"
 
 ///|
 /// Converts all uppercase ASCII letters to lowercase ASCII letters.
@@ -18575,7 +20519,9 @@ pub fn GString::ascii_down(self : GString) -> GString {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_ascii_up_method_GString(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_ascii_up"
+extern "C" fn c_g_string_ascii_up_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_ascii_up"
 
 ///|
 /// Converts all lowercase ASCII letters to uppercase ASCII letters.
@@ -18593,7 +20539,10 @@ pub fn GString::ascii_up(self : GString) -> GString {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_string_assign_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_assign"
+extern "C" fn c_g_string_assign_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_assign"
 
 ///|
 /// Copies the bytes from a string into a #GString,
@@ -18615,7 +20564,9 @@ pub fn GString::assign(self : GString, rval : String) -> GString {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_down_method_GString(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_down"
+extern "C" fn c_g_string_down_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_down"
 
 ///|
 /// Converts a #GString to lowercase.
@@ -18633,7 +20584,10 @@ pub fn GString::down(self : GString) -> GString {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_string_equal_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_string_equal"
+extern "C" fn c_g_string_equal_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_string_equal"
 
 ///|
 /// Compares two strings for equality, returning %TRUE if they are equal.
@@ -18651,7 +20605,11 @@ pub fn GString::equals(self : GString, v2 : GString) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_erase_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64, p_1 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_erase"
+extern "C" fn c_g_string_erase_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+  p_1 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_erase"
 
 ///|
 /// Removes @len bytes from a #GString, starting at position @pos.
@@ -18670,13 +20628,15 @@ pub fn GString::erase(self : GString, pos : Int64, len : Int64) -> GString {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_hash_method_GString(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_string_hash"
+extern "C" fn c_g_string_hash_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_string_hash"
 
 ///|
 /// Creates a hash code for @str; for use with #GHashTable.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.hash.html>
-pub fn GString::hash_code(self : GString) -> UInt {
+pub fn GString::hash_code(self : GString) -> UInt32 {
   let self_h = self.0
   let raw = c_g_string_hash_method_GString(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -18685,7 +20645,11 @@ pub fn GString::hash_code(self : GString) -> UInt {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_g_string_insert_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_insert"
+extern "C" fn c_g_string_insert_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_insert"
 
 ///|
 /// Inserts a copy of a string into a #GString,
@@ -18706,13 +20670,23 @@ pub fn GString::insert(self : GString, pos : Int64, val : String) -> GString {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_g_string_insert_len_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64, p_1 : String, p_2 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_insert_len"
+extern "C" fn c_g_string_insert_len_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+  p_1 : String,
+  p_2 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_insert_len"
 
 ///|
 /// Inserts @len bytes of @val into @string at @pos.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.insert_len.html>
-pub fn GString::insert_len(self : GString, pos : Int64, val : String, len : Int64) -> GString {
+pub fn GString::insert_len(
+  self : GString,
+  pos : Int64,
+  val : String,
+  len : Int64,
+) -> GString {
   let self_h = self.0
   let arg_1 = val
   let raw = c_g_string_insert_len_method_GString(self_h, pos, arg_1, len)
@@ -18726,14 +20700,22 @@ pub fn GString::insert_len(self : GString, pos : Int64, val : String, len : Int6
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_insert_unichar_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_insert_unichar"
+extern "C" fn c_g_string_insert_unichar_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_insert_unichar"
 
 ///|
 /// Converts a Unicode character into UTF-8, and insert it
 /// into the string at the given position.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.insert_unichar.html>
-pub fn GString::insert_unichar(self : GString, pos : Int64, wc : UInt) -> GString {
+pub fn GString::insert_unichar(
+  self : GString,
+  pos : Int64,
+  wc : UInt32,
+) -> GString {
   let self_h = self.0
   let raw = c_g_string_insert_unichar_method_GString(self_h, pos, wc)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -18745,13 +20727,21 @@ pub fn GString::insert_unichar(self : GString, pos : Int64, wc : UInt) -> GStrin
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_g_string_overwrite_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64, p_1 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_overwrite"
+extern "C" fn c_g_string_overwrite_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+  p_1 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_overwrite"
 
 ///|
 /// Overwrites part of a string, lengthening it if necessary.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.overwrite.html>
-pub fn GString::overwrite(self : GString, pos : UInt64, val : String) -> GString {
+pub fn GString::overwrite(
+  self : GString,
+  pos : UInt64,
+  val : String,
+) -> GString {
   let self_h = self.0
   let arg_1 = val
   let raw = c_g_string_overwrite_method_GString(self_h, pos, arg_1)
@@ -18765,14 +20755,24 @@ pub fn GString::overwrite(self : GString, pos : UInt64, val : String) -> GString
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_g_string_overwrite_len_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64, p_1 : String, p_2 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_overwrite_len"
+extern "C" fn c_g_string_overwrite_len_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+  p_1 : String,
+  p_2 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_overwrite_len"
 
 ///|
 /// Overwrites part of a string, lengthening it if necessary.
 /// This function will work with embedded nuls.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.overwrite_len.html>
-pub fn GString::overwrite_len(self : GString, pos : UInt64, val : String, len : Int64) -> GString {
+pub fn GString::overwrite_len(
+  self : GString,
+  pos : UInt64,
+  val : String,
+  len : Int64,
+) -> GString {
   let self_h = self.0
   let arg_1 = val
   let raw = c_g_string_overwrite_len_method_GString(self_h, pos, arg_1, len)
@@ -18786,7 +20786,10 @@ pub fn GString::overwrite_len(self : GString, pos : UInt64, val : String, len : 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_string_prepend_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_prepend"
+extern "C" fn c_g_string_prepend_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_prepend"
 
 ///|
 /// Adds a string on to the start of a #GString,
@@ -18807,13 +20810,21 @@ pub fn GString::prepend(self : GString, val : String) -> GString {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_string_prepend_len_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_prepend_len"
+extern "C" fn c_g_string_prepend_len_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_prepend_len"
 
 ///|
 /// Prepends @len bytes of @val to @string.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.prepend_len.html>
-pub fn GString::prepend_len(self : GString, val : String, len : Int64) -> GString {
+pub fn GString::prepend_len(
+  self : GString,
+  val : String,
+  len : Int64,
+) -> GString {
   let self_h = self.0
   let arg_0 = val
   let raw = c_g_string_prepend_len_method_GString(self_h, arg_0, len)
@@ -18827,14 +20838,17 @@ pub fn GString::prepend_len(self : GString, val : String, len : Int64) -> GStrin
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_prepend_unichar_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_prepend_unichar"
+extern "C" fn c_g_string_prepend_unichar_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_prepend_unichar"
 
 ///|
 /// Converts a Unicode character into UTF-8, and prepends it
 /// to the string.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.prepend_unichar.html>
-pub fn GString::prepend_unichar(self : GString, wc : UInt) -> GString {
+pub fn GString::prepend_unichar(self : GString, wc : UInt32) -> GString {
   let self_h = self.0
   let raw = c_g_string_prepend_unichar_method_GString(self_h, wc)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -18846,7 +20860,12 @@ pub fn GString::prepend_unichar(self : GString, wc : UInt) -> GString {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_string_replace_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : String, p_2 : UInt) -> UInt = "mbt_glib_g_string_replace"
+extern "C" fn c_g_string_replace_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt32,
+) -> UInt32 = "mbt_glib_g_string_replace"
 
 ///|
 /// Replaces the string @find with the string @replace in a #GString up to
@@ -18854,7 +20873,12 @@ extern "C" fn c_g_string_replace_method_GString(self_h : @LinuxRuntime.BoxedHand
 /// less than @limit, all instances are replaced. If @limit is `0`,
 ///
 /// Docs: <https://docs.gtk.org/glib/method.String.replace.html>
-pub fn GString::replace(self : GString, find : String, replace : String, limit : UInt) -> UInt {
+pub fn GString::replace(
+  self : GString,
+  find : String,
+  replace : String,
+  limit : UInt32,
+) -> UInt32 {
   let self_h = self.0
   let arg_0 = find
   let arg_1 = replace
@@ -18867,7 +20891,10 @@ pub fn GString::replace(self : GString, find : String, replace : String, limit :
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_set_size_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_set_size"
+extern "C" fn c_g_string_set_size_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_set_size"
 
 ///|
 /// Sets the length of a #GString. If the length is less than
@@ -18887,7 +20914,10 @@ pub fn GString::set_size(self : GString, len : UInt64) -> GString {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_truncate_method_GString(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_truncate"
+extern "C" fn c_g_string_truncate_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_truncate"
 
 ///|
 /// Cuts off the end of the GString, leaving the first @len bytes.
@@ -18905,7 +20935,9 @@ pub fn GString::truncate(self : GString, len : UInt64) -> GString {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_string_up_method_GString(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_up"
+extern "C" fn c_g_string_up_method_GString(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_string_up"
 
 ///|
 /// Converts a #GString to uppercase.
@@ -18929,7 +20961,9 @@ pub struct StrvBuilder(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GStrvBuilder` handle.
-pub fn StrvBuilder::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> StrvBuilder {
+pub fn StrvBuilder::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> StrvBuilder {
   StrvBuilder(handle)
 }
 
@@ -18940,12 +20974,12 @@ pub fn StrvBuilder::as_boxed(self : StrvBuilder) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for StrvBuilder with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for StrvBuilder with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for StrvBuilder with equal(self, other) {
+pub impl Eq for StrvBuilder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -18953,7 +20987,7 @@ pub impl Eq for StrvBuilder with equal(self, other) {
 pub extend StrvBuilder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for StrvBuilder with hash_combine(self, hasher) {
+pub impl Hash for StrvBuilder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -18961,7 +20995,7 @@ pub impl Hash for StrvBuilder with hash_combine(self, hasher) {
 pub extend StrvBuilder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for StrvBuilder with output(self, logger) {
+pub impl Show for StrvBuilder with fn output(self, logger) {
   logger.write_string("StrvBuilder@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -18969,7 +21003,7 @@ pub impl Show for StrvBuilder with output(self, logger) {
 pub extend StrvBuilder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for StrvBuilder with to_repr(self) {
+pub impl @debug.Debug for StrvBuilder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -18986,12 +21020,12 @@ pub fn StrvBuilder::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for StrvBuilder with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for StrvBuilder with fn from_boxed(h) {
   StrvBuilder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for StrvBuilder with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for StrvBuilder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_StrvBuilder_get_type())
 }
 
@@ -19013,7 +21047,10 @@ pub fn StrvBuilder::new() -> StrvBuilder {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_strv_builder_add_method_StrvBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Unit = "mbt_glib_g_strv_builder_add"
+extern "C" fn c_g_strv_builder_add_method_StrvBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Unit = "mbt_glib_g_strv_builder_add"
 
 ///|
 /// Add a string to the end of the array.
@@ -19029,7 +21066,10 @@ pub fn StrvBuilder::add(self : StrvBuilder, value : String) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_strv_builder_addv_method_StrvBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[String]) -> Unit = "mbt_glib_g_strv_builder_addv"
+extern "C" fn c_g_strv_builder_addv_method_StrvBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[String],
+) -> Unit = "mbt_glib_g_strv_builder_addv"
 
 ///|
 /// Appends all the strings in the given vector to the builder.
@@ -19045,7 +21085,9 @@ pub fn StrvBuilder::addv(self : StrvBuilder, value : ArrayView[String]) -> Unit 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_strv_builder_end_method_StrvBuilder(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_strv_builder_end"
+extern "C" fn c_g_strv_builder_end_method_StrvBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_strv_builder_end"
 
 ///|
 /// Ends the builder process and returns the constructed NULL-terminated string
@@ -19077,12 +21119,12 @@ pub fn TestConfig::as_boxed(self : TestConfig) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TestConfig with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TestConfig with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TestConfig with equal(self, other) {
+pub impl Eq for TestConfig with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -19090,7 +21132,7 @@ pub impl Eq for TestConfig with equal(self, other) {
 pub extend TestConfig with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TestConfig with hash_combine(self, hasher) {
+pub impl Hash for TestConfig with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -19098,7 +21140,7 @@ pub impl Hash for TestConfig with hash_combine(self, hasher) {
 pub extend TestConfig with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TestConfig with output(self, logger) {
+pub impl Show for TestConfig with fn output(self, logger) {
   logger.write_string("TestConfig@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -19106,7 +21148,7 @@ pub impl Show for TestConfig with output(self, logger) {
 pub extend TestConfig with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TestConfig with to_repr(self) {
+pub impl @debug.Debug for TestConfig with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -19114,17 +21156,37 @@ pub impl @debug.Debug for TestConfig with to_repr(self) {
 pub extend TestConfig with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_TestConfig_new_fields(f_test_initialized : Bool, f_test_quick : Bool, f_test_perf : Bool, f_test_verbose : Bool, f_test_quiet : Bool, f_test_undefined : Bool) -> @LinuxRuntime.BoxedHandle = "mbt_glib_test_config_new_fields"
+extern "C" fn c_TestConfig_new_fields(
+  f_test_initialized : Bool,
+  f_test_quick : Bool,
+  f_test_perf : Bool,
+  f_test_verbose : Bool,
+  f_test_quiet : Bool,
+  f_test_undefined : Bool,
+) -> @LinuxRuntime.BoxedHandle = "mbt_glib_test_config_new_fields"
 
 ///|
 /// A new `mbt_glib_rec_TestConfig` from its fields (copied into a boxed value).
-pub fn TestConfig::new(test_initialized? : Bool = false, test_quick? : Bool = false, test_perf? : Bool = false, test_verbose? : Bool = false, test_quiet? : Bool = false, test_undefined? : Bool = false) -> TestConfig {
-  TestConfig(c_TestConfig_new_fields(test_initialized, test_quick, test_perf, test_verbose, test_quiet, test_undefined))
+pub fn TestConfig::new(
+  test_initialized~ : Bool = false,
+  test_quick~ : Bool = false,
+  test_perf~ : Bool = false,
+  test_verbose~ : Bool = false,
+  test_quiet~ : Bool = false,
+  test_undefined~ : Bool = false,
+) -> TestConfig {
+  TestConfig(
+    c_TestConfig_new_fields(
+      test_initialized, test_quick, test_perf, test_verbose, test_quiet, test_undefined,
+    ),
+  )
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_get_test_initialized(h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_test_config_get_test_initialized"
+extern "C" fn c_TestConfig_get_test_initialized(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_test_config_get_test_initialized"
 
 ///|
 /// The `test_initialized` field of `mbt_glib_rec_TestConfig`.
@@ -19136,7 +21198,10 @@ pub fn TestConfig::test_initialized(self : TestConfig) -> Bool {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_set_test_initialized(h : @LinuxRuntime.BoxedHandle, val : Bool) -> Unit = "mbt_glib_test_config_set_test_initialized"
+extern "C" fn c_TestConfig_set_test_initialized(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Bool,
+) -> Unit = "mbt_glib_test_config_set_test_initialized"
 
 ///|
 /// Set the `test_initialized` field of `mbt_glib_rec_TestConfig`.
@@ -19147,7 +21212,9 @@ pub fn TestConfig::set_test_initialized(self : TestConfig, val : Bool) -> Unit {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_get_test_quick(h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_test_config_get_test_quick"
+extern "C" fn c_TestConfig_get_test_quick(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_test_config_get_test_quick"
 
 ///|
 /// The `test_quick` field of `mbt_glib_rec_TestConfig`.
@@ -19159,7 +21226,10 @@ pub fn TestConfig::test_quick(self : TestConfig) -> Bool {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_set_test_quick(h : @LinuxRuntime.BoxedHandle, val : Bool) -> Unit = "mbt_glib_test_config_set_test_quick"
+extern "C" fn c_TestConfig_set_test_quick(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Bool,
+) -> Unit = "mbt_glib_test_config_set_test_quick"
 
 ///|
 /// Set the `test_quick` field of `mbt_glib_rec_TestConfig`.
@@ -19182,7 +21252,10 @@ pub fn TestConfig::test_perf(self : TestConfig) -> Bool {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_set_test_perf(h : @LinuxRuntime.BoxedHandle, val : Bool) -> Unit = "mbt_glib_test_config_set_test_perf"
+extern "C" fn c_TestConfig_set_test_perf(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Bool,
+) -> Unit = "mbt_glib_test_config_set_test_perf"
 
 ///|
 /// Set the `test_perf` field of `mbt_glib_rec_TestConfig`.
@@ -19193,7 +21266,9 @@ pub fn TestConfig::set_test_perf(self : TestConfig, val : Bool) -> Unit {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_get_test_verbose(h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_test_config_get_test_verbose"
+extern "C" fn c_TestConfig_get_test_verbose(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_test_config_get_test_verbose"
 
 ///|
 /// The `test_verbose` field of `mbt_glib_rec_TestConfig`.
@@ -19205,7 +21280,10 @@ pub fn TestConfig::test_verbose(self : TestConfig) -> Bool {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_set_test_verbose(h : @LinuxRuntime.BoxedHandle, val : Bool) -> Unit = "mbt_glib_test_config_set_test_verbose"
+extern "C" fn c_TestConfig_set_test_verbose(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Bool,
+) -> Unit = "mbt_glib_test_config_set_test_verbose"
 
 ///|
 /// Set the `test_verbose` field of `mbt_glib_rec_TestConfig`.
@@ -19216,7 +21294,9 @@ pub fn TestConfig::set_test_verbose(self : TestConfig, val : Bool) -> Unit {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_get_test_quiet(h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_test_config_get_test_quiet"
+extern "C" fn c_TestConfig_get_test_quiet(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_test_config_get_test_quiet"
 
 ///|
 /// The `test_quiet` field of `mbt_glib_rec_TestConfig`.
@@ -19228,7 +21308,10 @@ pub fn TestConfig::test_quiet(self : TestConfig) -> Bool {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_set_test_quiet(h : @LinuxRuntime.BoxedHandle, val : Bool) -> Unit = "mbt_glib_test_config_set_test_quiet"
+extern "C" fn c_TestConfig_set_test_quiet(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Bool,
+) -> Unit = "mbt_glib_test_config_set_test_quiet"
 
 ///|
 /// Set the `test_quiet` field of `mbt_glib_rec_TestConfig`.
@@ -19239,7 +21322,9 @@ pub fn TestConfig::set_test_quiet(self : TestConfig, val : Bool) -> Unit {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_get_test_undefined(h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_test_config_get_test_undefined"
+extern "C" fn c_TestConfig_get_test_undefined(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_test_config_get_test_undefined"
 
 ///|
 /// The `test_undefined` field of `mbt_glib_rec_TestConfig`.
@@ -19251,7 +21336,10 @@ pub fn TestConfig::test_undefined(self : TestConfig) -> Bool {
 
 ///|
 #borrow(h)
-extern "C" fn c_TestConfig_set_test_undefined(h : @LinuxRuntime.BoxedHandle, val : Bool) -> Unit = "mbt_glib_test_config_set_test_undefined"
+extern "C" fn c_TestConfig_set_test_undefined(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Bool,
+) -> Unit = "mbt_glib_test_config_set_test_undefined"
 
 ///|
 /// Set the `test_undefined` field of `mbt_glib_rec_TestConfig`.
@@ -19266,23 +21354,27 @@ pub struct TestLogBuffer(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GTestLogBuffer` handle.
-pub fn TestLogBuffer::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> TestLogBuffer {
+pub fn TestLogBuffer::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> TestLogBuffer {
   TestLogBuffer(handle)
 }
 
 ///|
 /// The underlying `GTestLogBuffer` handle.
-pub fn TestLogBuffer::as_boxed(self : TestLogBuffer) -> @LinuxRuntime.BoxedHandle {
+pub fn TestLogBuffer::as_boxed(
+  self : TestLogBuffer,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TestLogBuffer with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TestLogBuffer with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TestLogBuffer with equal(self, other) {
+pub impl Eq for TestLogBuffer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -19290,7 +21382,7 @@ pub impl Eq for TestLogBuffer with equal(self, other) {
 pub extend TestLogBuffer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TestLogBuffer with hash_combine(self, hasher) {
+pub impl Hash for TestLogBuffer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -19298,7 +21390,7 @@ pub impl Hash for TestLogBuffer with hash_combine(self, hasher) {
 pub extend TestLogBuffer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TestLogBuffer with output(self, logger) {
+pub impl Show for TestLogBuffer with fn output(self, logger) {
   logger.write_string("TestLogBuffer@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -19306,7 +21398,7 @@ pub impl Show for TestLogBuffer with output(self, logger) {
 pub extend TestLogBuffer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TestLogBuffer with to_repr(self) {
+pub impl @debug.Debug for TestLogBuffer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -19324,13 +21416,21 @@ pub fn TestLogBuffer::new() -> TestLogBuffer {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_test_log_buffer_push_method_TestLogBuffer(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : Byte) -> Unit = "mbt_glib_g_test_log_buffer_push"
+extern "C" fn c_g_test_log_buffer_push_method_TestLogBuffer(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : Byte,
+) -> Unit = "mbt_glib_g_test_log_buffer_push"
 
 ///|
 /// Internal function for gtester to decode test log messages, no ABI guarantees provided.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.TestLogBuffer.push.html>
-pub fn TestLogBuffer::push(self : TestLogBuffer, n_bytes : UInt, bytes : Byte) -> Unit {
+pub fn TestLogBuffer::push(
+  self : TestLogBuffer,
+  n_bytes : UInt32,
+  bytes : Byte,
+) -> Unit {
   let self_h = self.0
   c_g_test_log_buffer_push_method_TestLogBuffer(self_h, n_bytes, bytes)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -19353,12 +21453,12 @@ pub fn TestLogMsg::as_boxed(self : TestLogMsg) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TestLogMsg with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TestLogMsg with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TestLogMsg with equal(self, other) {
+pub impl Eq for TestLogMsg with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -19366,7 +21466,7 @@ pub impl Eq for TestLogMsg with equal(self, other) {
 pub extend TestLogMsg with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TestLogMsg with hash_combine(self, hasher) {
+pub impl Hash for TestLogMsg with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -19374,7 +21474,7 @@ pub impl Hash for TestLogMsg with hash_combine(self, hasher) {
 pub extend TestLogMsg with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TestLogMsg with output(self, logger) {
+pub impl Show for TestLogMsg with fn output(self, logger) {
   logger.write_string("TestLogMsg@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -19382,7 +21482,7 @@ pub impl Show for TestLogMsg with output(self, logger) {
 pub extend TestLogMsg with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TestLogMsg with to_repr(self) {
+pub impl @debug.Debug for TestLogMsg with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -19419,12 +21519,12 @@ pub fn Thread::as_boxed(self : Thread) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Thread with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Thread with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Thread with equal(self, other) {
+pub impl Eq for Thread with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -19432,7 +21532,7 @@ pub impl Eq for Thread with equal(self, other) {
 pub extend Thread with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Thread with hash_combine(self, hasher) {
+pub impl Hash for Thread with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -19440,7 +21540,7 @@ pub impl Hash for Thread with hash_combine(self, hasher) {
 pub extend Thread with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Thread with output(self, logger) {
+pub impl Show for Thread with fn output(self, logger) {
   logger.write_string("Thread@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -19448,7 +21548,7 @@ pub impl Show for Thread with output(self, logger) {
 pub extend Thread with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Thread with to_repr(self) {
+pub impl @debug.Debug for Thread with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -19465,21 +21565,21 @@ pub fn Thread::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Thread with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Thread with fn from_boxed(h) {
   Thread(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Thread with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Thread with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Thread_get_type())
 }
 
 ///|
-extern "C" fn c_g_thread_error_quark_function_Thread() -> UInt = "mbt_glib_g_thread_error_quark"
+extern "C" fn c_g_thread_error_quark_function_Thread() -> UInt32 = "mbt_glib_g_thread_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.Thread.error_quark.html>
-pub fn Thread::error_quark() -> UInt {
+pub fn Thread::error_quark() -> UInt32 {
   let raw = c_g_thread_error_quark_function_Thread()
   raw
 }
@@ -19532,12 +21632,12 @@ pub fn TimeVal::as_boxed(self : TimeVal) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TimeVal with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TimeVal with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TimeVal with equal(self, other) {
+pub impl Eq for TimeVal with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -19545,7 +21645,7 @@ pub impl Eq for TimeVal with equal(self, other) {
 pub extend TimeVal with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TimeVal with hash_combine(self, hasher) {
+pub impl Hash for TimeVal with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -19553,7 +21653,7 @@ pub impl Hash for TimeVal with hash_combine(self, hasher) {
 pub extend TimeVal with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TimeVal with output(self, logger) {
+pub impl Show for TimeVal with fn output(self, logger) {
   logger.write_string("TimeVal@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -19561,7 +21661,7 @@ pub impl Show for TimeVal with output(self, logger) {
 pub extend TimeVal with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TimeVal with to_repr(self) {
+pub impl @debug.Debug for TimeVal with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -19569,11 +21669,14 @@ pub impl @debug.Debug for TimeVal with to_repr(self) {
 pub extend TimeVal with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_TimeVal_new_fields(f_tv_sec : Int64, f_tv_usec : Int64) -> @LinuxRuntime.BoxedHandle = "mbt_glib_time_val_new_fields"
+extern "C" fn c_TimeVal_new_fields(
+  f_tv_sec : Int64,
+  f_tv_usec : Int64,
+) -> @LinuxRuntime.BoxedHandle = "mbt_glib_time_val_new_fields"
 
 ///|
 /// A new `mbt_glib_rec_TimeVal` from its fields (copied into a boxed value).
-pub fn TimeVal::new(tv_sec? : Int64 = 0, tv_usec? : Int64 = 0) -> TimeVal {
+pub fn TimeVal::new(tv_sec~ : Int64 = 0, tv_usec~ : Int64 = 0) -> TimeVal {
   TimeVal(c_TimeVal_new_fields(tv_sec, tv_usec))
 }
 
@@ -19591,7 +21694,10 @@ pub fn TimeVal::tv_sec(self : TimeVal) -> Int64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_TimeVal_set_tv_sec(h : @LinuxRuntime.BoxedHandle, val : Int64) -> Unit = "mbt_glib_time_val_set_tv_sec"
+extern "C" fn c_TimeVal_set_tv_sec(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int64,
+) -> Unit = "mbt_glib_time_val_set_tv_sec"
 
 ///|
 /// Set the `tv_sec` field of `mbt_glib_rec_TimeVal`.
@@ -19614,7 +21720,10 @@ pub fn TimeVal::tv_usec(self : TimeVal) -> Int64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_TimeVal_set_tv_usec(h : @LinuxRuntime.BoxedHandle, val : Int64) -> Unit = "mbt_glib_time_val_set_tv_usec"
+extern "C" fn c_TimeVal_set_tv_usec(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int64,
+) -> Unit = "mbt_glib_time_val_set_tv_usec"
 
 ///|
 /// Set the `tv_usec` field of `mbt_glib_rec_TimeVal`.
@@ -19625,7 +21734,10 @@ pub fn TimeVal::set_tv_usec(self : TimeVal, val : Int64) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_time_val_add_method_TimeVal(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> Unit = "mbt_glib_g_time_val_add"
+extern "C" fn c_g_time_val_add_method_TimeVal(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_glib_g_time_val_add"
 
 ///|
 /// Adds the given number of microseconds to @time_. @microseconds can
@@ -19640,7 +21752,9 @@ pub fn TimeVal::add(self : TimeVal, microseconds : Int64) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_time_val_to_iso8601_method_TimeVal(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_time_val_to_iso8601"
+extern "C" fn c_g_time_val_to_iso8601_method_TimeVal(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_time_val_to_iso8601"
 
 ///|
 /// Converts @time_ into an RFC 3339 encoded string, relative to the
@@ -19657,7 +21771,9 @@ pub fn TimeVal::to_iso8601(self : TimeVal) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_time_val_from_iso8601_function_TimeVal(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_time_val_from_iso8601"
+extern "C" fn c_g_time_val_from_iso8601_function_TimeVal(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_time_val_from_iso8601"
 
 ///|
 /// Converts a string containing an ISO 8601 encoded date and time
@@ -19690,12 +21806,12 @@ pub fn TimeZone::as_boxed(self : TimeZone) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TimeZone with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TimeZone with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TimeZone with equal(self, other) {
+pub impl Eq for TimeZone with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -19703,7 +21819,7 @@ pub impl Eq for TimeZone with equal(self, other) {
 pub extend TimeZone with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TimeZone with hash_combine(self, hasher) {
+pub impl Hash for TimeZone with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -19711,7 +21827,7 @@ pub impl Hash for TimeZone with hash_combine(self, hasher) {
 pub extend TimeZone with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TimeZone with output(self, logger) {
+pub impl Show for TimeZone with fn output(self, logger) {
   logger.write_string("TimeZone@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -19719,7 +21835,7 @@ pub impl Show for TimeZone with output(self, logger) {
 pub extend TimeZone with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TimeZone with to_repr(self) {
+pub impl @debug.Debug for TimeZone with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -19736,18 +21852,20 @@ pub fn TimeZone::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TimeZone with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for TimeZone with fn from_boxed(h) {
   TimeZone(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TimeZone with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for TimeZone with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TimeZone_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_time_zone_new_constructor_TimeZone(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_time_zone_new"
+extern "C" fn c_g_time_zone_new_constructor_TimeZone(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_time_zone_new"
 
 ///|
 /// A version of g_time_zone_new_identifier() which returns the UTC time zone
@@ -19766,7 +21884,9 @@ pub fn TimeZone::new(identifier : String?) -> TimeZone {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_time_zone_new_identifier_constructor_TimeZone(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_time_zone_new_identifier"
+extern "C" fn c_g_time_zone_new_identifier_constructor_TimeZone(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_time_zone_new_identifier"
 
 ///|
 /// Creates a #GTimeZone corresponding to @identifier. If @identifier cannot be
@@ -19798,14 +21918,16 @@ pub fn TimeZone::new_local() -> TimeZone {
 }
 
 ///|
-extern "C" fn c_g_time_zone_new_offset_constructor_TimeZone(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_time_zone_new_offset"
+extern "C" fn c_g_time_zone_new_offset_constructor_TimeZone(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_time_zone_new_offset"
 
 ///|
 /// Creates a #GTimeZone corresponding to the given constant offset from UTC,
 /// in seconds.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.TimeZone.new_offset.html>
-pub fn TimeZone::new_offset(seconds : Int) -> TimeZone {
+pub fn TimeZone::new_offset(seconds : Int32) -> TimeZone {
   let raw = c_g_time_zone_new_offset_constructor_TimeZone(seconds)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => TimeZone::from_boxed(h)
@@ -19830,30 +21952,45 @@ pub fn TimeZone::new_utc() -> TimeZone {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_time_zone_find_interval_method_TimeZone(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int64) -> Int = "mbt_glib_g_time_zone_find_interval"
+extern "C" fn c_g_time_zone_find_interval_method_TimeZone(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int64,
+) -> Int32 = "mbt_glib_g_time_zone_find_interval"
 
 ///|
 /// Finds an interval within @tz that corresponds to the given @time_.
 /// The meaning of @time_ depends on @type.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.TimeZone.find_interval.html>
-pub fn TimeZone::find_interval(self : TimeZone, type_ : TimeType, time : Int64) -> Int {
+pub fn TimeZone::find_interval(
+  self : TimeZone,
+  type_ : TimeType,
+  time : Int64,
+) -> Int32 {
   let self_h = self.0
-  let raw = c_g_time_zone_find_interval_method_TimeZone(self_h, type_.to_raw(), time)
+  let raw = c_g_time_zone_find_interval_method_TimeZone(
+    self_h,
+    type_.to_raw(),
+    time,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_time_zone_get_abbreviation_method_TimeZone(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> String = "mbt_glib_g_time_zone_get_abbreviation"
+extern "C" fn c_g_time_zone_get_abbreviation_method_TimeZone(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> String = "mbt_glib_g_time_zone_get_abbreviation"
 
 ///|
 /// Determines the time zone abbreviation to be used during a particular
 /// @interval of time in the time zone @tz.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.TimeZone.get_abbreviation.html>
-pub fn TimeZone::get_abbreviation(self : TimeZone, interval : Int) -> String {
+pub fn TimeZone::get_abbreviation(self : TimeZone, interval : Int32) -> String {
   let self_h = self.0
   let raw = c_g_time_zone_get_abbreviation_method_TimeZone(self_h, interval)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -19862,7 +21999,9 @@ pub fn TimeZone::get_abbreviation(self : TimeZone, interval : Int) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_time_zone_get_identifier_method_TimeZone(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_time_zone_get_identifier"
+extern "C" fn c_g_time_zone_get_identifier_method_TimeZone(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_time_zone_get_identifier"
 
 ///|
 /// Get the identifier of this #GTimeZone, as passed to g_time_zone_new().
@@ -19879,14 +22018,17 @@ pub fn TimeZone::identifier(self : TimeZone) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_time_zone_get_offset_method_TimeZone(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Int = "mbt_glib_g_time_zone_get_offset"
+extern "C" fn c_g_time_zone_get_offset_method_TimeZone(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Int32 = "mbt_glib_g_time_zone_get_offset"
 
 ///|
 /// Determines the offset to UTC in effect during a particular @interval
 /// of time in the time zone @tz.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.TimeZone.get_offset.html>
-pub fn TimeZone::get_offset(self : TimeZone, interval : Int) -> Int {
+pub fn TimeZone::get_offset(self : TimeZone, interval : Int32) -> Int32 {
   let self_h = self.0
   let raw = c_g_time_zone_get_offset_method_TimeZone(self_h, interval)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -19895,14 +22037,17 @@ pub fn TimeZone::get_offset(self : TimeZone, interval : Int) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_time_zone_is_dst_method_TimeZone(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Bool = "mbt_glib_g_time_zone_is_dst"
+extern "C" fn c_g_time_zone_is_dst_method_TimeZone(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_glib_g_time_zone_is_dst"
 
 ///|
 /// Determines if daylight savings time is in effect during a particular
 /// @interval of time in the time zone @tz.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.TimeZone.is_dst.html>
-pub fn TimeZone::is_dst(self : TimeZone, interval : Int) -> Bool {
+pub fn TimeZone::is_dst(self : TimeZone, interval : Int32) -> Bool {
   let self_h = self.0
   let raw = c_g_time_zone_is_dst_method_TimeZone(self_h, interval)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -19930,12 +22075,12 @@ pub fn TrashStack::as_boxed(self : TrashStack) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TrashStack with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TrashStack with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TrashStack with equal(self, other) {
+pub impl Eq for TrashStack with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -19943,7 +22088,7 @@ pub impl Eq for TrashStack with equal(self, other) {
 pub extend TrashStack with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TrashStack with hash_combine(self, hasher) {
+pub impl Hash for TrashStack with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -19951,7 +22096,7 @@ pub impl Hash for TrashStack with hash_combine(self, hasher) {
 pub extend TrashStack with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TrashStack with output(self, logger) {
+pub impl Show for TrashStack with fn output(self, logger) {
   logger.write_string("TrashStack@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -19959,7 +22104,7 @@ pub impl Show for TrashStack with output(self, logger) {
 pub extend TrashStack with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TrashStack with to_repr(self) {
+pub impl @debug.Debug for TrashStack with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -19977,13 +22122,15 @@ pub fn TrashStack::new() -> TrashStack {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_trash_stack_height_function_TrashStack(p_0 : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_trash_stack_height"
+extern "C" fn c_g_trash_stack_height_function_TrashStack(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_trash_stack_height"
 
 ///|
 /// Returns the height of a #GTrashStack.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.TrashStack.height.html>
-pub fn TrashStack::height(stack_p : TrashStack) -> UInt {
+pub fn TrashStack::height(stack_p : TrashStack) -> UInt32 {
   let arg_0 = stack_p.as_boxed()
   let raw = c_g_trash_stack_height_function_TrashStack(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -20011,12 +22158,12 @@ pub fn Tree::as_boxed(self : Tree) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Tree with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Tree with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Tree with equal(self, other) {
+pub impl Eq for Tree with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -20024,7 +22171,7 @@ pub impl Eq for Tree with equal(self, other) {
 pub extend Tree with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Tree with hash_combine(self, hasher) {
+pub impl Hash for Tree with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -20032,7 +22179,7 @@ pub impl Hash for Tree with hash_combine(self, hasher) {
 pub extend Tree with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Tree with output(self, logger) {
+pub impl Show for Tree with fn output(self, logger) {
   logger.write_string("Tree@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -20040,7 +22187,7 @@ pub impl Show for Tree with output(self, logger) {
 pub extend Tree with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Tree with to_repr(self) {
+pub impl @debug.Debug for Tree with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -20057,18 +22204,20 @@ pub fn Tree::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Tree with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Tree with fn from_boxed(h) {
   Tree(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Tree with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Tree with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Tree_get_type())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_tree_destroy_method_Tree(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_tree_destroy"
+extern "C" fn c_g_tree_destroy_method_Tree(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_tree_destroy"
 
 ///|
 /// Removes all keys and values from the #GTree and decreases its
@@ -20084,13 +22233,15 @@ pub fn Tree::destroy(self : Tree) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_tree_height_method_Tree(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_tree_height"
+extern "C" fn c_g_tree_height_method_Tree(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_tree_height"
 
 ///|
 /// Gets the height of a #GTree.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Tree.height.html>
-pub fn Tree::height(self : Tree) -> Int {
+pub fn Tree::height(self : Tree) -> Int32 {
   let self_h = self.0
   let raw = c_g_tree_height_method_Tree(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -20099,13 +22250,15 @@ pub fn Tree::height(self : Tree) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_tree_nnodes_method_Tree(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_tree_nnodes"
+extern "C" fn c_g_tree_nnodes_method_Tree(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_tree_nnodes"
 
 ///|
 /// Gets the number of nodes in a #GTree.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Tree.nnodes.html>
-pub fn Tree::nnodes(self : Tree) -> Int {
+pub fn Tree::nnodes(self : Tree) -> Int32 {
   let self_h = self.0
   let raw = c_g_tree_nnodes_method_Tree(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -20114,7 +22267,9 @@ pub fn Tree::nnodes(self : Tree) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_tree_remove_all_method_Tree(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_tree_remove_all"
+extern "C" fn c_g_tree_remove_all_method_Tree(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_tree_remove_all"
 
 ///|
 /// Removes all nodes from a #GTree and destroys their keys and values,
@@ -20146,12 +22301,12 @@ pub fn Tuples::as_boxed(self : Tuples) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Tuples with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Tuples with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Tuples with equal(self, other) {
+pub impl Eq for Tuples with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -20159,7 +22314,7 @@ pub impl Eq for Tuples with equal(self, other) {
 pub extend Tuples with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Tuples with hash_combine(self, hasher) {
+pub impl Hash for Tuples with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -20167,7 +22322,7 @@ pub impl Hash for Tuples with hash_combine(self, hasher) {
 pub extend Tuples with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Tuples with output(self, logger) {
+pub impl Show for Tuples with fn output(self, logger) {
   logger.write_string("Tuples@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -20175,7 +22330,7 @@ pub impl Show for Tuples with output(self, logger) {
 pub extend Tuples with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Tuples with to_repr(self) {
+pub impl @debug.Debug for Tuples with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -20183,21 +22338,21 @@ pub impl @debug.Debug for Tuples with to_repr(self) {
 pub extend Tuples with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_Tuples_new_fields(f_len : UInt) -> @LinuxRuntime.BoxedHandle = "mbt_glib_tuples_new_fields"
+extern "C" fn c_Tuples_new_fields(f_len : UInt32) -> @LinuxRuntime.BoxedHandle = "mbt_glib_tuples_new_fields"
 
 ///|
 /// A new `mbt_glib_rec_Tuples` from its fields (copied into a boxed value).
-pub fn Tuples::new(len? : UInt = 0) -> Tuples {
+pub fn Tuples::new(len~ : UInt32 = 0) -> Tuples {
   Tuples(c_Tuples_new_fields(len))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_Tuples_get_len(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_tuples_get_len"
+extern "C" fn c_Tuples_get_len(h : @LinuxRuntime.BoxedHandle) -> UInt32 = "mbt_glib_tuples_get_len"
 
 ///|
 /// The `len` field of `mbt_glib_rec_Tuples`.
-pub fn Tuples::len(self : Tuples) -> UInt {
+pub fn Tuples::len(self : Tuples) -> UInt32 {
   let v = c_Tuples_get_len(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -20205,18 +22360,23 @@ pub fn Tuples::len(self : Tuples) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_Tuples_set_len(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_glib_tuples_set_len"
+extern "C" fn c_Tuples_set_len(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_glib_tuples_set_len"
 
 ///|
 /// Set the `len` field of `mbt_glib_rec_Tuples`.
-pub fn Tuples::set_len(self : Tuples, val : UInt) -> Unit {
+pub fn Tuples::set_len(self : Tuples, val : UInt32) -> Unit {
   c_Tuples_set_len(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_tuples_destroy_method_Tuples(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_tuples_destroy"
+extern "C" fn c_g_tuples_destroy_method_Tuples(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_tuples_destroy"
 
 ///|
 /// Frees the records which were returned by g_relation_select(). This
@@ -20250,12 +22410,12 @@ pub fn Uri::as_boxed(self : Uri) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Uri with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Uri with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Uri with equal(self, other) {
+pub impl Eq for Uri with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -20263,7 +22423,7 @@ pub impl Eq for Uri with equal(self, other) {
 pub extend Uri with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Uri with hash_combine(self, hasher) {
+pub impl Hash for Uri with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -20271,7 +22431,7 @@ pub impl Hash for Uri with hash_combine(self, hasher) {
 pub extend Uri with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Uri with output(self, logger) {
+pub impl Show for Uri with fn output(self, logger) {
   logger.write_string("Uri@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -20279,7 +22439,7 @@ pub impl Show for Uri with output(self, logger) {
 pub extend Uri with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Uri with to_repr(self) {
+pub impl @debug.Debug for Uri with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -20296,18 +22456,20 @@ pub fn Uri::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Uri with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Uri with fn from_boxed(h) {
   Uri(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Uri with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Uri with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Uri_get_type())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_auth_params_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_auth_params"
+extern "C" fn c_g_uri_get_auth_params_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_auth_params"
 
 ///|
 /// Gets @uri's authentication parameters, which may contain
@@ -20324,7 +22486,9 @@ pub fn Uri::auth_params(self : Uri) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_flags_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_uri_get_flags"
+extern "C" fn c_g_uri_get_flags_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_uri_get_flags"
 
 ///|
 /// Gets @uri's flags set upon construction.
@@ -20339,7 +22503,9 @@ pub fn Uri::flags(self : Uri) -> UriFlags {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_fragment_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_fragment"
+extern "C" fn c_g_uri_get_fragment_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_fragment"
 
 ///|
 /// Gets @uri's fragment, which may contain `%`-encoding, depending on
@@ -20355,7 +22521,9 @@ pub fn Uri::fragment(self : Uri) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_host_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_host"
+extern "C" fn c_g_uri_get_host_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_host"
 
 ///|
 /// Gets @uri's host. This will never have `%`-encoded characters,
@@ -20372,7 +22540,9 @@ pub fn Uri::host(self : Uri) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_password_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_password"
+extern "C" fn c_g_uri_get_password_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_password"
 
 ///|
 /// Gets @uri's password, which may contain `%`-encoding, depending on
@@ -20389,7 +22559,9 @@ pub fn Uri::password(self : Uri) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_path_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_path"
+extern "C" fn c_g_uri_get_path_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_path"
 
 ///|
 /// Gets @uri's path, which may contain `%`-encoding, depending on the
@@ -20405,13 +22577,15 @@ pub fn Uri::path(self : Uri) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_port_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_uri_get_port"
+extern "C" fn c_g_uri_get_port_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_uri_get_port"
 
 ///|
 /// Gets @uri's port.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Uri.get_port.html>
-pub fn Uri::port(self : Uri) -> Int {
+pub fn Uri::port(self : Uri) -> Int32 {
   let self_h = self.0
   let raw = c_g_uri_get_port_method_Uri(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -20420,7 +22594,9 @@ pub fn Uri::port(self : Uri) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_query_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_query"
+extern "C" fn c_g_uri_get_query_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_query"
 
 ///|
 /// Gets @uri's query, which may contain `%`-encoding, depending on the
@@ -20436,7 +22612,9 @@ pub fn Uri::query(self : Uri) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_scheme_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_scheme"
+extern "C" fn c_g_uri_get_scheme_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_scheme"
 
 ///|
 /// Gets @uri's scheme. Note that this will always be all-lowercase,
@@ -20452,7 +22630,9 @@ pub fn Uri::scheme(self : Uri) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_user_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_user"
+extern "C" fn c_g_uri_get_user_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_user"
 
 ///|
 /// Gets the ‘username’ component of @uri's userinfo, which may contain
@@ -20469,7 +22649,9 @@ pub fn Uri::user(self : Uri) -> String? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_get_userinfo_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_get_userinfo"
+extern "C" fn c_g_uri_get_userinfo_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_get_userinfo"
 
 ///|
 /// Gets @uri's userinfo, which may contain `%`-encoding, depending on
@@ -20485,7 +22667,11 @@ pub fn Uri::userinfo(self : Uri) -> String? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_uri_parse_relative_method_Uri(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_parse_relative"
+extern "C" fn c_g_uri_parse_relative_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_parse_relative"
 
 ///|
 /// Parses @uri_ref according to @flags and, if it is a
@@ -20493,7 +22679,11 @@ extern "C" fn c_g_uri_parse_relative_method_Uri(self_h : @LinuxRuntime.BoxedHand
 /// If the result is not a valid absolute URI, it will be discarded, and an error
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Uri.parse_relative.html>
-pub fn Uri::parse_relative(self : Uri, uri_ref : String, flags? : UriFlags = UriFlags::empty()) -> Uri raise @LinuxRuntime.GError {
+pub fn Uri::parse_relative(
+  self : Uri,
+  uri_ref : String,
+  flags~ : UriFlags = UriFlags::empty(),
+) -> Uri raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = uri_ref
   let raw = c_g_uri_parse_relative_method_Uri(self_h, arg_0, flags.raw)
@@ -20508,7 +22698,9 @@ pub fn Uri::parse_relative(self : Uri, uri_ref : String, flags? : UriFlags = Uri
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_to_string_method_Uri(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_uri_to_string"
+extern "C" fn c_g_uri_to_string_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_uri_to_string"
 
 ///|
 /// Returns a string representing @uri.
@@ -20523,7 +22715,10 @@ pub fn Uri::to_str(self : Uri) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_uri_to_string_partial_method_Uri(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> String = "mbt_glib_g_uri_to_string_partial"
+extern "C" fn c_g_uri_to_string_partial_method_Uri(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> String = "mbt_glib_g_uri_to_string_partial"
 
 ///|
 /// Returns a string representing @uri, subject to the options in
@@ -20539,20 +22734,47 @@ pub fn Uri::to_string_partial(self : Uri, flags : UriHideFlags) -> String {
 
 ///|
 #borrow(p_1, p_2, p_3, p_5, p_6, p_7)
-extern "C" fn c_g_uri_build_function_Uri(p_0 : UInt, p_1 : String, p_2 : String, p_3 : String, p_4 : Int, p_5 : String, p_6 : String, p_7 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_build"
+extern "C" fn c_g_uri_build_function_Uri(
+  p_0 : UInt32,
+  p_1 : String,
+  p_2 : String,
+  p_3 : String,
+  p_4 : Int32,
+  p_5 : String,
+  p_6 : String,
+  p_7 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_build"
 
 ///|
 /// Creates a new #GUri from the given components according to @flags.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.build.html>
-pub fn Uri::build(flags : UriFlags, scheme : String, userinfo : String?, host : String?, port : Int, path : String, query? : String, fragment? : String) -> Uri {
+pub fn Uri::build(
+  flags : UriFlags,
+  scheme : String,
+  userinfo : String?,
+  host : String?,
+  port : Int32,
+  path : String,
+  query? : String,
+  fragment? : String,
+) -> Uri {
   let arg_1 = scheme
   let arg_2 = @LinuxRuntime.string_or_null(userinfo)
   let arg_3 = @LinuxRuntime.string_or_null(host)
   let arg_5 = path
   let arg_6 = @LinuxRuntime.string_or_null(query)
   let arg_7 = @LinuxRuntime.string_or_null(fragment)
-  let raw = c_g_uri_build_function_Uri(flags.raw, arg_1, arg_2, arg_3, port, arg_5, arg_6, arg_7)
+  let raw = c_g_uri_build_function_Uri(
+    flags.raw,
+    arg_1,
+    arg_2,
+    arg_3,
+    port,
+    arg_5,
+    arg_6,
+    arg_7,
+  )
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -20567,7 +22789,18 @@ pub fn Uri::build(flags : UriFlags, scheme : String, userinfo : String?, host : 
 
 ///|
 #borrow(p_1, p_2, p_3, p_4, p_5, p_7, p_8, p_9)
-extern "C" fn c_g_uri_build_with_user_function_Uri(p_0 : UInt, p_1 : String, p_2 : String, p_3 : String, p_4 : String, p_5 : String, p_6 : Int, p_7 : String, p_8 : String, p_9 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_build_with_user"
+extern "C" fn c_g_uri_build_with_user_function_Uri(
+  p_0 : UInt32,
+  p_1 : String,
+  p_2 : String,
+  p_3 : String,
+  p_4 : String,
+  p_5 : String,
+  p_6 : Int32,
+  p_7 : String,
+  p_8 : String,
+  p_9 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_build_with_user"
 
 ///|
 /// Creates a new #GUri from the given components according to @flags
@@ -20575,7 +22808,18 @@ extern "C" fn c_g_uri_build_with_user_function_Uri(p_0 : UInt, p_1 : String, p_2
 /// coherent with the passed values, in particular use `%`-encoded values with
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.build_with_user.html>
-pub fn Uri::build_with_user(flags : UriFlags, scheme : String, user : String?, password : String?, auth_params : String?, host : String?, port : Int, path : String, query? : String, fragment? : String) -> Uri {
+pub fn Uri::build_with_user(
+  flags : UriFlags,
+  scheme : String,
+  user : String?,
+  password : String?,
+  auth_params : String?,
+  host : String?,
+  port : Int32,
+  path : String,
+  query? : String,
+  fragment? : String,
+) -> Uri {
   let arg_1 = scheme
   let arg_2 = @LinuxRuntime.string_or_null(user)
   let arg_3 = @LinuxRuntime.string_or_null(password)
@@ -20584,7 +22828,18 @@ pub fn Uri::build_with_user(flags : UriFlags, scheme : String, user : String?, p
   let arg_7 = path
   let arg_8 = @LinuxRuntime.string_or_null(query)
   let arg_9 = @LinuxRuntime.string_or_null(fragment)
-  let raw = c_g_uri_build_with_user_function_Uri(flags.raw, arg_1, arg_2, arg_3, arg_4, arg_5, port, arg_7, arg_8, arg_9)
+  let raw = c_g_uri_build_with_user_function_Uri(
+    flags.raw,
+    arg_1,
+    arg_2,
+    arg_3,
+    arg_4,
+    arg_5,
+    port,
+    arg_7,
+    arg_8,
+    arg_9,
+  )
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -20600,24 +22855,30 @@ pub fn Uri::build_with_user(flags : UriFlags, scheme : String, user : String?, p
 }
 
 ///|
-extern "C" fn c_g_uri_error_quark_function_Uri() -> UInt = "mbt_glib_g_uri_error_quark"
+extern "C" fn c_g_uri_error_quark_function_Uri() -> UInt32 = "mbt_glib_g_uri_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.error_quark.html>
-pub fn Uri::error_quark() -> UInt {
+pub fn Uri::error_quark() -> UInt32 {
   let raw = c_g_uri_error_quark_function_Uri()
   raw
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_uri_escape_bytes_function_Uri(p_0 : Bytes, p_1 : String) -> String = "mbt_glib_g_uri_escape_bytes"
+extern "C" fn c_g_uri_escape_bytes_function_Uri(
+  p_0 : Bytes,
+  p_1 : String,
+) -> String = "mbt_glib_g_uri_escape_bytes"
 
 ///|
 /// Escapes arbitrary data for use in a URI.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.escape_bytes.html>
-pub fn Uri::escape_bytes(unescaped : Bytes, reserved_chars_allowed? : String) -> String {
+pub fn Uri::escape_bytes(
+  unescaped : Bytes,
+  reserved_chars_allowed? : String,
+) -> String {
   let arg_0 = unescaped
   let arg_1 = @LinuxRuntime.string_or_null(reserved_chars_allowed)
   let raw = c_g_uri_escape_bytes_function_Uri(arg_0, arg_1)
@@ -20628,13 +22889,21 @@ pub fn Uri::escape_bytes(unescaped : Bytes, reserved_chars_allowed? : String) ->
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_uri_escape_string_function_Uri(p_0 : String, p_1 : String, p_2 : Bool) -> String = "mbt_glib_g_uri_escape_string"
+extern "C" fn c_g_uri_escape_string_function_Uri(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Bool,
+) -> String = "mbt_glib_g_uri_escape_string"
 
 ///|
 /// Escapes a string for use in a URI.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.escape_string.html>
-pub fn Uri::escape_string(unescaped : String, reserved_chars_allowed : String?, allow_utf8 : Bool) -> String {
+pub fn Uri::escape_string(
+  unescaped : String,
+  reserved_chars_allowed : String?,
+  allow_utf8 : Bool,
+) -> String {
   let arg_0 = unescaped
   let arg_1 = @LinuxRuntime.string_or_null(reserved_chars_allowed)
   let raw = c_g_uri_escape_string_function_Uri(arg_0, arg_1, allow_utf8)
@@ -20645,7 +22914,7 @@ pub fn Uri::escape_string(unescaped : String, reserved_chars_allowed : String?, 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_uri_is_valid_function_Uri(p_0 : String, p_1 : UInt) -> Bool = "mbt_glib_g_uri_is_valid"
+extern "C" fn c_g_uri_is_valid_function_Uri(p_0 : String, p_1 : UInt32) -> Bool = "mbt_glib_g_uri_is_valid"
 
 ///|
 /// Parses @uri_string according to @flags, to determine whether it is a valid
@@ -20653,7 +22922,10 @@ extern "C" fn c_g_uri_is_valid_function_Uri(p_0 : String, p_1 : UInt) -> Bool = 
 /// relative to another URI using g_uri_parse_relative().
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.is_valid.html>
-pub fn Uri::is_valid(uri_string : String, flags? : UriFlags = UriFlags::empty()) -> Bool raise @LinuxRuntime.GError {
+pub fn Uri::is_valid(
+  uri_string : String,
+  flags~ : UriFlags = UriFlags::empty(),
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = uri_string
   let raw = c_g_uri_is_valid_function_Uri(arg_0, flags.raw)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -20663,7 +22935,16 @@ pub fn Uri::is_valid(uri_string : String, flags? : UriFlags = UriFlags::empty())
 
 ///|
 #borrow(p_1, p_2, p_3, p_5, p_6, p_7)
-extern "C" fn c_g_uri_join_function_Uri(p_0 : UInt, p_1 : String, p_2 : String, p_3 : String, p_4 : Int, p_5 : String, p_6 : String, p_7 : String) -> String = "mbt_glib_g_uri_join"
+extern "C" fn c_g_uri_join_function_Uri(
+  p_0 : UInt32,
+  p_1 : String,
+  p_2 : String,
+  p_3 : String,
+  p_4 : Int32,
+  p_5 : String,
+  p_6 : String,
+  p_7 : String,
+) -> String = "mbt_glib_g_uri_join"
 
 ///|
 /// Joins the given components together according to @flags to create
@@ -20671,14 +22952,32 @@ extern "C" fn c_g_uri_join_function_Uri(p_0 : UInt, p_1 : String, p_2 : String, 
 /// string).
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.join.html>
-pub fn Uri::join(flags : UriFlags, scheme : String?, userinfo : String?, host : String?, port : Int, path : String, query? : String, fragment? : String) -> String {
+pub fn Uri::join(
+  flags : UriFlags,
+  scheme : String?,
+  userinfo : String?,
+  host : String?,
+  port : Int32,
+  path : String,
+  query? : String,
+  fragment? : String,
+) -> String {
   let arg_1 = @LinuxRuntime.string_or_null(scheme)
   let arg_2 = @LinuxRuntime.string_or_null(userinfo)
   let arg_3 = @LinuxRuntime.string_or_null(host)
   let arg_5 = path
   let arg_6 = @LinuxRuntime.string_or_null(query)
   let arg_7 = @LinuxRuntime.string_or_null(fragment)
-  let raw = c_g_uri_join_function_Uri(flags.raw, arg_1, arg_2, arg_3, port, arg_5, arg_6, arg_7)
+  let raw = c_g_uri_join_function_Uri(
+    flags.raw,
+    arg_1,
+    arg_2,
+    arg_3,
+    port,
+    arg_5,
+    arg_6,
+    arg_7,
+  )
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -20690,7 +22989,18 @@ pub fn Uri::join(flags : UriFlags, scheme : String?, userinfo : String?, host : 
 
 ///|
 #borrow(p_1, p_2, p_3, p_4, p_5, p_7, p_8, p_9)
-extern "C" fn c_g_uri_join_with_user_function_Uri(p_0 : UInt, p_1 : String, p_2 : String, p_3 : String, p_4 : String, p_5 : String, p_6 : Int, p_7 : String, p_8 : String, p_9 : String) -> String = "mbt_glib_g_uri_join_with_user"
+extern "C" fn c_g_uri_join_with_user_function_Uri(
+  p_0 : UInt32,
+  p_1 : String,
+  p_2 : String,
+  p_3 : String,
+  p_4 : String,
+  p_5 : String,
+  p_6 : Int32,
+  p_7 : String,
+  p_8 : String,
+  p_9 : String,
+) -> String = "mbt_glib_g_uri_join_with_user"
 
 ///|
 /// Joins the given components together according to @flags to create
@@ -20698,7 +23008,18 @@ extern "C" fn c_g_uri_join_with_user_function_Uri(p_0 : UInt, p_1 : String, p_2 
 /// string).
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.join_with_user.html>
-pub fn Uri::join_with_user(flags : UriFlags, scheme : String?, user : String?, password : String?, auth_params : String?, host : String?, port : Int, path : String, query? : String, fragment? : String) -> String {
+pub fn Uri::join_with_user(
+  flags : UriFlags,
+  scheme : String?,
+  user : String?,
+  password : String?,
+  auth_params : String?,
+  host : String?,
+  port : Int32,
+  path : String,
+  query? : String,
+  fragment? : String,
+) -> String {
   let arg_1 = @LinuxRuntime.string_or_null(scheme)
   let arg_2 = @LinuxRuntime.string_or_null(user)
   let arg_3 = @LinuxRuntime.string_or_null(password)
@@ -20707,7 +23028,18 @@ pub fn Uri::join_with_user(flags : UriFlags, scheme : String?, user : String?, p
   let arg_7 = path
   let arg_8 = @LinuxRuntime.string_or_null(query)
   let arg_9 = @LinuxRuntime.string_or_null(fragment)
-  let raw = c_g_uri_join_with_user_function_Uri(flags.raw, arg_1, arg_2, arg_3, arg_4, arg_5, port, arg_7, arg_8, arg_9)
+  let raw = c_g_uri_join_with_user_function_Uri(
+    flags.raw,
+    arg_1,
+    arg_2,
+    arg_3,
+    arg_4,
+    arg_5,
+    port,
+    arg_7,
+    arg_8,
+    arg_9,
+  )
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -20721,7 +23053,9 @@ pub fn Uri::join_with_user(flags : UriFlags, scheme : String?, user : String?, p
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_uri_list_extract_uris_function_Uri(p_0 : String) -> FixedArray[String] = "mbt_glib_g_uri_list_extract_uris"
+extern "C" fn c_g_uri_list_extract_uris_function_Uri(
+  p_0 : String,
+) -> FixedArray[String] = "mbt_glib_g_uri_list_extract_uris"
 
 ///|
 /// Splits an URI list conforming to the text/uri-list
@@ -20738,7 +23072,10 @@ pub fn Uri::list_extract_uris(uri_list : String) -> Array[String] {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_uri_parse_function_Uri(p_0 : String, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_parse"
+extern "C" fn c_g_uri_parse_function_Uri(
+  p_0 : String,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_parse"
 
 ///|
 /// Parses @uri_string according to @flags. If the result is not a
@@ -20746,7 +23083,10 @@ extern "C" fn c_g_uri_parse_function_Uri(p_0 : String, p_1 : UInt) -> @LinuxRunt
 /// error returned.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.parse.html>
-pub fn Uri::parse(uri_string : String, flags? : UriFlags = UriFlags::empty()) -> Uri raise @LinuxRuntime.GError {
+pub fn Uri::parse(
+  uri_string : String,
+  flags~ : UriFlags = UriFlags::empty(),
+) -> Uri raise @LinuxRuntime.GError {
   let arg_0 = uri_string
   let raw = c_g_uri_parse_function_Uri(arg_0, flags.raw)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -20759,7 +23099,12 @@ pub fn Uri::parse(uri_string : String, flags? : UriFlags = UriFlags::empty()) ->
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_g_uri_parse_params_function_Uri(p_0 : String, p_1 : Int64, p_2 : String, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_parse_params"
+extern "C" fn c_g_uri_parse_params_function_Uri(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : String,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_parse_params"
 
 ///|
 /// Many URI schemes include one or more attribute/value pairs as part of the URI
@@ -20767,7 +23112,12 @@ extern "C" fn c_g_uri_parse_params_function_Uri(p_0 : String, p_1 : Int64, p_2 :
 /// attribute has multiple occurrences, the last value is the final returned
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.parse_params.html>
-pub fn Uri::parse_params(params : String, length : Int64, separators : String, flags? : UriParamsFlags = UriParamsFlags::empty()) -> HashTable raise @LinuxRuntime.GError {
+pub fn Uri::parse_params(
+  params : String,
+  length : Int64,
+  separators : String,
+  flags~ : UriParamsFlags = UriParamsFlags::empty(),
+) -> HashTable raise @LinuxRuntime.GError {
   let arg_0 = params
   let arg_2 = separators
   let raw = c_g_uri_parse_params_function_Uri(arg_0, length, arg_2, flags.raw)
@@ -20816,7 +23166,11 @@ pub fn Uri::peek_scheme(uri : String) -> String? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_uri_resolve_relative_function_Uri(p_0 : String, p_1 : String, p_2 : UInt) -> String = "mbt_glib_g_uri_resolve_relative"
+extern "C" fn c_g_uri_resolve_relative_function_Uri(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt32,
+) -> String = "mbt_glib_g_uri_resolve_relative"
 
 ///|
 /// Parses @uri_ref according to @flags and, if it is a
@@ -20824,7 +23178,11 @@ extern "C" fn c_g_uri_resolve_relative_function_Uri(p_0 : String, p_1 : String, 
 /// @base_uri_string. If the result is not a valid absolute URI, it will be
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.resolve_relative.html>
-pub fn Uri::resolve_relative(base_uri_string : String?, uri_ref : String, flags? : UriFlags = UriFlags::empty()) -> String raise @LinuxRuntime.GError {
+pub fn Uri::resolve_relative(
+  base_uri_string : String?,
+  uri_ref : String,
+  flags~ : UriFlags = UriFlags::empty(),
+) -> String raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.string_or_null(base_uri_string)
   let arg_1 = uri_ref
   let raw = c_g_uri_resolve_relative_function_Uri(arg_0, arg_1, flags.raw)
@@ -20836,13 +23194,21 @@ pub fn Uri::resolve_relative(base_uri_string : String?, uri_ref : String, flags?
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_g_uri_unescape_bytes_function_Uri(p_0 : String, p_1 : Int64, p_2 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_unescape_bytes"
+extern "C" fn c_g_uri_unescape_bytes_function_Uri(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_uri_unescape_bytes"
 
 ///|
 /// Unescapes a segment of an escaped string as binary data.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.unescape_bytes.html>
-pub fn Uri::unescape_bytes(escaped_string : String, length : Int64, illegal_characters? : String) -> Bytes raise @LinuxRuntime.GError {
+pub fn Uri::unescape_bytes(
+  escaped_string : String,
+  length : Int64,
+  illegal_characters? : String,
+) -> Bytes raise @LinuxRuntime.GError {
   let arg_0 = escaped_string
   let arg_2 = @LinuxRuntime.string_or_null(illegal_characters)
   let raw = c_g_uri_unescape_bytes_function_Uri(arg_0, length, arg_2)
@@ -20857,13 +23223,21 @@ pub fn Uri::unescape_bytes(escaped_string : String, length : Int64, illegal_char
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_uri_unescape_segment_function_Uri(p_0 : String, p_1 : String, p_2 : String) -> String = "mbt_glib_g_uri_unescape_segment"
+extern "C" fn c_g_uri_unescape_segment_function_Uri(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> String = "mbt_glib_g_uri_unescape_segment"
 
 ///|
 /// Unescapes a segment of an escaped string.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.unescape_segment.html>
-pub fn Uri::unescape_segment(escaped_string : String?, escaped_string_end? : String, illegal_characters? : String) -> String? {
+pub fn Uri::unescape_segment(
+  escaped_string : String?,
+  escaped_string_end? : String,
+  illegal_characters? : String,
+) -> String? {
   let arg_0 = @LinuxRuntime.string_or_null(escaped_string)
   let arg_1 = @LinuxRuntime.string_or_null(escaped_string_end)
   let arg_2 = @LinuxRuntime.string_or_null(illegal_characters)
@@ -20876,13 +23250,19 @@ pub fn Uri::unescape_segment(escaped_string : String?, escaped_string_end? : Str
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_uri_unescape_string_function_Uri(p_0 : String, p_1 : String) -> String = "mbt_glib_g_uri_unescape_string"
+extern "C" fn c_g_uri_unescape_string_function_Uri(
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_uri_unescape_string"
 
 ///|
 /// Unescapes a whole escaped string.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Uri.unescape_string.html>
-pub fn Uri::unescape_string(escaped_string : String, illegal_characters? : String) -> String? {
+pub fn Uri::unescape_string(
+  escaped_string : String,
+  illegal_characters? : String,
+) -> String? {
   let arg_0 = escaped_string
   let arg_1 = @LinuxRuntime.string_or_null(illegal_characters)
   let raw = c_g_uri_unescape_string_function_Uri(arg_0, arg_1)
@@ -20901,23 +23281,27 @@ pub struct UriParamsIter(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GUriParamsIter` handle.
-pub fn UriParamsIter::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> UriParamsIter {
+pub fn UriParamsIter::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> UriParamsIter {
   UriParamsIter(handle)
 }
 
 ///|
 /// The underlying `GUriParamsIter` handle.
-pub fn UriParamsIter::as_boxed(self : UriParamsIter) -> @LinuxRuntime.BoxedHandle {
+pub fn UriParamsIter::as_boxed(
+  self : UriParamsIter,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for UriParamsIter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for UriParamsIter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for UriParamsIter with equal(self, other) {
+pub impl Eq for UriParamsIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -20925,7 +23309,7 @@ pub impl Eq for UriParamsIter with equal(self, other) {
 pub extend UriParamsIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for UriParamsIter with hash_combine(self, hasher) {
+pub impl Hash for UriParamsIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -20933,7 +23317,7 @@ pub impl Hash for UriParamsIter with hash_combine(self, hasher) {
 pub extend UriParamsIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for UriParamsIter with output(self, logger) {
+pub impl Show for UriParamsIter with fn output(self, logger) {
   logger.write_string("UriParamsIter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -20941,7 +23325,7 @@ pub impl Show for UriParamsIter with output(self, logger) {
 pub extend UriParamsIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for UriParamsIter with to_repr(self) {
+pub impl @debug.Debug for UriParamsIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -20959,17 +23343,35 @@ pub fn UriParamsIter::new() -> UriParamsIter {
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_g_uri_params_iter_init_method_UriParamsIter(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Int64, p_2 : String, p_3 : UInt) -> Unit = "mbt_glib_g_uri_params_iter_init"
+extern "C" fn c_g_uri_params_iter_init_method_UriParamsIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : String,
+  p_3 : UInt32,
+) -> Unit = "mbt_glib_g_uri_params_iter_init"
 
 ///|
 /// Initializes an attribute/value pair iterator.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.UriParamsIter.init.html>
-pub fn UriParamsIter::init_(self : UriParamsIter, params : String, length : Int64, separators : String, flags? : UriParamsFlags = UriParamsFlags::empty()) -> Unit {
+pub fn UriParamsIter::init_(
+  self : UriParamsIter,
+  params : String,
+  length : Int64,
+  separators : String,
+  flags~ : UriParamsFlags = UriParamsFlags::empty(),
+) -> Unit {
   let self_h = self.0
   let arg_0 = params
   let arg_2 = separators
-  c_g_uri_params_iter_init_method_UriParamsIter(self_h, arg_0, length, arg_2, flags.raw)
+  c_g_uri_params_iter_init_method_UriParamsIter(
+    self_h,
+    arg_0,
+    length,
+    arg_2,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -20995,12 +23397,12 @@ pub fn Variant::as_boxed(self : Variant) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Variant with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Variant with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Variant with equal(self, other) {
+pub impl Eq for Variant with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -21008,7 +23410,7 @@ pub impl Eq for Variant with equal(self, other) {
 pub extend Variant with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Variant with hash_combine(self, hasher) {
+pub impl Hash for Variant with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -21016,7 +23418,7 @@ pub impl Hash for Variant with hash_combine(self, hasher) {
 pub extend Variant with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Variant with output(self, logger) {
+pub impl Show for Variant with fn output(self, logger) {
   logger.write_string("Variant@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -21024,7 +23426,7 @@ pub impl Show for Variant with output(self, logger) {
 pub extend Variant with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Variant with to_repr(self) {
+pub impl @debug.Debug for Variant with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -21032,7 +23434,9 @@ pub impl @debug.Debug for Variant with to_repr(self) {
 pub extend Variant with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_g_variant_new_boolean_constructor_Variant(p_0 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_boolean"
+extern "C" fn c_g_variant_new_boolean_constructor_Variant(
+  p_0 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_boolean"
 
 ///|
 /// Creates a new boolean #GVariant instance -- either %TRUE or %FALSE.
@@ -21047,7 +23451,9 @@ pub fn Variant::new_boolean(value : Bool) -> Variant {
 }
 
 ///|
-extern "C" fn c_g_variant_new_byte_constructor_Variant(p_0 : Byte) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_byte"
+extern "C" fn c_g_variant_new_byte_constructor_Variant(
+  p_0 : Byte,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_byte"
 
 ///|
 /// Creates a new byte #GVariant instance.
@@ -21063,7 +23469,9 @@ pub fn Variant::new_byte(value : Byte) -> Variant {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_new_bytestring_array_constructor_Variant(p_0 : FixedArray[String]) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_bytestring_array"
+extern "C" fn c_g_variant_new_bytestring_array_constructor_Variant(
+  p_0 : FixedArray[String],
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_bytestring_array"
 
 ///|
 /// Constructs an array of bytestring #GVariant from the given array of
@@ -21082,7 +23490,10 @@ pub fn Variant::new_bytestring_array(strv : ArrayView[String]) -> Variant {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_variant_new_dict_entry_constructor_Variant(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_dict_entry"
+extern "C" fn c_g_variant_new_dict_entry_constructor_Variant(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_dict_entry"
 
 ///|
 /// Creates a new dictionary entry #GVariant. @key and @value must be
@@ -21102,7 +23513,9 @@ pub fn Variant::new_dict_entry(key : Variant, value : Variant) -> Variant {
 }
 
 ///|
-extern "C" fn c_g_variant_new_double_constructor_Variant(p_0 : Double) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_double"
+extern "C" fn c_g_variant_new_double_constructor_Variant(
+  p_0 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_double"
 
 ///|
 /// Creates a new double #GVariant instance.
@@ -21118,7 +23531,11 @@ pub fn Variant::new_double(value : Double) -> Variant {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_variant_new_from_bytes_constructor_Variant(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_from_bytes"
+extern "C" fn c_g_variant_new_from_bytes_constructor_Variant(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_from_bytes"
 
 ///|
 /// Constructs a new serialized-mode #GVariant instance.  This is the
@@ -21126,10 +23543,16 @@ extern "C" fn c_g_variant_new_from_bytes_constructor_Variant(p_0 : @LinuxRuntime
 /// called from various functions in gvariant.c.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Variant.new_from_bytes.html>
-pub fn Variant::new_from_bytes(type_ : VariantType, bytes : Bytes, trusted : Bool) -> Variant {
+pub fn Variant::new_from_bytes(
+  type_ : VariantType,
+  bytes : Bytes,
+  trusted : Bool,
+) -> Variant {
   let arg_0 = type_.as_boxed()
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(bytes)
-  let raw = c_g_variant_new_from_bytes_constructor_Variant(arg_0, arg_1, trusted)
+  let raw = c_g_variant_new_from_bytes_constructor_Variant(
+    arg_0, arg_1, trusted,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -21139,13 +23562,15 @@ pub fn Variant::new_from_bytes(type_ : VariantType, bytes : Bytes, trusted : Boo
 }
 
 ///|
-extern "C" fn c_g_variant_new_handle_constructor_Variant(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_handle"
+extern "C" fn c_g_variant_new_handle_constructor_Variant(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_handle"
 
 ///|
 /// Creates a new handle #GVariant instance.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Variant.new_handle.html>
-pub fn Variant::new_handle(value : Int) -> Variant {
+pub fn Variant::new_handle(value : Int32) -> Variant {
   let raw = c_g_variant_new_handle_constructor_Variant(value)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Variant::from_boxed(h)
@@ -21154,7 +23579,9 @@ pub fn Variant::new_handle(value : Int) -> Variant {
 }
 
 ///|
-extern "C" fn c_g_variant_new_int16_constructor_Variant(p_0 : Int16) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_int16"
+extern "C" fn c_g_variant_new_int16_constructor_Variant(
+  p_0 : Int16,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_int16"
 
 ///|
 /// Creates a new int16 #GVariant instance.
@@ -21169,13 +23596,15 @@ pub fn Variant::new_int16(value : Int16) -> Variant {
 }
 
 ///|
-extern "C" fn c_g_variant_new_int32_constructor_Variant(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_int32"
+extern "C" fn c_g_variant_new_int32_constructor_Variant(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_int32"
 
 ///|
 /// Creates a new int32 #GVariant instance.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Variant.new_int32.html>
-pub fn Variant::new_int32(value : Int) -> Variant {
+pub fn Variant::new_int32(value : Int32) -> Variant {
   let raw = c_g_variant_new_int32_constructor_Variant(value)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Variant::from_boxed(h)
@@ -21184,7 +23613,9 @@ pub fn Variant::new_int32(value : Int) -> Variant {
 }
 
 ///|
-extern "C" fn c_g_variant_new_int64_constructor_Variant(p_0 : Int64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_int64"
+extern "C" fn c_g_variant_new_int64_constructor_Variant(
+  p_0 : Int64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_int64"
 
 ///|
 /// Creates a new int64 #GVariant instance.
@@ -21200,15 +23631,23 @@ pub fn Variant::new_int64(value : Int64) -> Variant {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_variant_new_maybe_constructor_Variant(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_maybe"
+extern "C" fn c_g_variant_new_maybe_constructor_Variant(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_maybe"
 
 ///|
 /// Depending on if @child is %NULL, either wraps @child inside of a
 /// maybe container or creates a Nothing instance for the given @type.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Variant.new_maybe.html>
-pub fn Variant::new_maybe(child_type : VariantType?, child? : Variant) -> Variant {
-  let arg_0 = @LinuxRuntime.boxed_or_none(child_type.map(fn(x) { x.as_boxed() }))
+pub fn Variant::new_maybe(
+  child_type : VariantType?,
+  child? : Variant,
+) -> Variant {
+  let arg_0 = @LinuxRuntime.boxed_or_none(
+    child_type.map(fn(x) { x.as_boxed() }),
+  )
   let arg_1 = @LinuxRuntime.boxed_or_none(child.map(fn(x) { x.as_boxed() }))
   let raw = c_g_variant_new_maybe_constructor_Variant(arg_0, arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -21221,7 +23660,9 @@ pub fn Variant::new_maybe(child_type : VariantType?, child? : Variant) -> Varian
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_new_object_path_constructor_Variant(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_object_path"
+extern "C" fn c_g_variant_new_object_path_constructor_Variant(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_object_path"
 
 ///|
 /// Creates a D-Bus object path #GVariant with the contents of @object_path.
@@ -21241,7 +23682,9 @@ pub fn Variant::new_object_path(object_path : String) -> Variant {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_new_objv_constructor_Variant(p_0 : FixedArray[String]) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_objv"
+extern "C" fn c_g_variant_new_objv_constructor_Variant(
+  p_0 : FixedArray[String],
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_objv"
 
 ///|
 /// Constructs an array of object paths #GVariant from the given array of
@@ -21260,7 +23703,9 @@ pub fn Variant::new_objv(strv : ArrayView[String]) -> Variant {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_new_signature_constructor_Variant(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_signature"
+extern "C" fn c_g_variant_new_signature_constructor_Variant(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_signature"
 
 ///|
 /// Creates a D-Bus type signature #GVariant with the contents of
@@ -21280,7 +23725,9 @@ pub fn Variant::new_signature(signature : String) -> Variant {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_new_string_constructor_Variant(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_string"
+extern "C" fn c_g_variant_new_string_constructor_Variant(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_string"
 
 ///|
 /// Creates a string #GVariant with the contents of @string.
@@ -21298,7 +23745,9 @@ pub fn Variant::new_string(string : String) -> Variant {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_new_strv_constructor_Variant(p_0 : FixedArray[String]) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_strv"
+extern "C" fn c_g_variant_new_strv_constructor_Variant(
+  p_0 : FixedArray[String],
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_strv"
 
 ///|
 /// Constructs an array of strings #GVariant from the given array of
@@ -21316,7 +23765,9 @@ pub fn Variant::new_strv(strv : ArrayView[String]) -> Variant {
 }
 
 ///|
-extern "C" fn c_g_variant_new_uint16_constructor_Variant(p_0 : UInt16) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_uint16"
+extern "C" fn c_g_variant_new_uint16_constructor_Variant(
+  p_0 : UInt16,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_uint16"
 
 ///|
 /// Creates a new uint16 #GVariant instance.
@@ -21331,13 +23782,15 @@ pub fn Variant::new_uint16(value : UInt16) -> Variant {
 }
 
 ///|
-extern "C" fn c_g_variant_new_uint32_constructor_Variant(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_uint32"
+extern "C" fn c_g_variant_new_uint32_constructor_Variant(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_uint32"
 
 ///|
 /// Creates a new uint32 #GVariant instance.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.Variant.new_uint32.html>
-pub fn Variant::new_uint32(value : UInt) -> Variant {
+pub fn Variant::new_uint32(value : UInt32) -> Variant {
   let raw = c_g_variant_new_uint32_constructor_Variant(value)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Variant::from_boxed(h)
@@ -21346,7 +23799,9 @@ pub fn Variant::new_uint32(value : UInt) -> Variant {
 }
 
 ///|
-extern "C" fn c_g_variant_new_uint64_constructor_Variant(p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_uint64"
+extern "C" fn c_g_variant_new_uint64_constructor_Variant(
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_uint64"
 
 ///|
 /// Creates a new uint64 #GVariant instance.
@@ -21362,7 +23817,9 @@ pub fn Variant::new_uint64(value : UInt64) -> Variant {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_new_variant_constructor_Variant(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_variant"
+extern "C" fn c_g_variant_new_variant_constructor_Variant(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_new_variant"
 
 ///|
 /// Boxes @value.  The result is a #GVariant instance representing a
@@ -21381,7 +23838,9 @@ pub fn Variant::new_variant(value : Variant) -> Variant {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_byteswap_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_byteswap"
+extern "C" fn c_g_variant_byteswap_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_byteswap"
 
 ///|
 /// Performs a byteswapping operation on the contents of @value.  The
@@ -21401,7 +23860,11 @@ pub fn Variant::byteswap(self : Variant) -> Variant {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_check_format_string_method_Variant(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : Bool) -> Bool = "mbt_glib_g_variant_check_format_string"
+extern "C" fn c_g_variant_check_format_string_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : Bool,
+) -> Bool = "mbt_glib_g_variant_check_format_string"
 
 ///|
 /// Checks if calling g_variant_get() with @format_string on @value would
@@ -21409,10 +23872,16 @@ extern "C" fn c_g_variant_check_format_string_method_Variant(self_h : @LinuxRunt
 /// assumed to be a valid format string (from a syntactic standpoint).
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Variant.check_format_string.html>
-pub fn Variant::check_format_string(self : Variant, format_string : String, copy_only : Bool) -> Bool {
+pub fn Variant::check_format_string(
+  self : Variant,
+  format_string : String,
+  copy_only : Bool,
+) -> Bool {
   let self_h = self.0
   let arg_0 = format_string
-  let raw = c_g_variant_check_format_string_method_Variant(self_h, arg_0, copy_only)
+  let raw = c_g_variant_check_format_string_method_Variant(
+    self_h, arg_0, copy_only,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   raw
@@ -21420,7 +23889,9 @@ pub fn Variant::check_format_string(self : Variant, format_string : String, copy
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_classify_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_variant_classify"
+extern "C" fn c_g_variant_classify_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_variant_classify"
 
 ///|
 /// Classifies @value according to its top-level type.
@@ -21435,13 +23906,16 @@ pub fn Variant::classify(self : Variant) -> VariantClass {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_compare_method_Variant(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_variant_compare"
+extern "C" fn c_g_variant_compare_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_variant_compare"
 
 ///|
 /// Compares @one and @two.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Variant.compare.html>
-pub fn Variant::compare(self : Variant, two : Variant) -> Int {
+pub fn Variant::compare(self : Variant, two : Variant) -> Int32 {
   let self_h = self.0
   let arg_0 = two.as_boxed()
   let raw = c_g_variant_compare_method_Variant(self_h, arg_0)
@@ -21452,7 +23926,9 @@ pub fn Variant::compare(self : Variant, two : Variant) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_dup_bytestring_array_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_variant_dup_bytestring_array"
+extern "C" fn c_g_variant_dup_bytestring_array_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_variant_dup_bytestring_array"
 
 ///|
 /// Gets the contents of an array of array of bytes #GVariant.  This call
@@ -21469,7 +23945,9 @@ pub fn Variant::dup_bytestring_array(self : Variant) -> Array[String] {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_dup_objv_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_variant_dup_objv"
+extern "C" fn c_g_variant_dup_objv_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_variant_dup_objv"
 
 ///|
 /// Gets the contents of an array of object paths #GVariant.  This call
@@ -21486,7 +23964,10 @@ pub fn Variant::dup_objv(self : Variant) -> Array[String] {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_g_variant_dup_string_method_Variant(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> String = "mbt_glib_g_variant_dup_string"
+extern "C" fn c_g_variant_dup_string_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> String = "mbt_glib_g_variant_dup_string"
 
 ///|
 /// Similar to g_variant_get_string() except that instead of returning
@@ -21503,7 +23984,9 @@ pub fn Variant::dup_string(self : Variant) -> (String, UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_dup_strv_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_variant_dup_strv"
+extern "C" fn c_g_variant_dup_strv_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_variant_dup_strv"
 
 ///|
 /// Gets the contents of an array of strings #GVariant.  This call
@@ -21520,7 +24003,10 @@ pub fn Variant::dup_strv(self : Variant) -> Array[String] {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_equal_method_Variant(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_equal"
+extern "C" fn c_g_variant_equal_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_equal"
 
 ///|
 /// Checks if @one and @two have the same type and value.
@@ -21537,7 +24023,9 @@ pub fn Variant::equals(self : Variant, two : Variant) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_boolean_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_get_boolean"
+extern "C" fn c_g_variant_get_boolean_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_get_boolean"
 
 ///|
 /// Returns the boolean value of @value.
@@ -21552,7 +24040,9 @@ pub fn Variant::boolean(self : Variant) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_byte_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Byte = "mbt_glib_g_variant_get_byte"
+extern "C" fn c_g_variant_get_byte_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Byte = "mbt_glib_g_variant_get_byte"
 
 ///|
 /// Returns the byte value of @value.
@@ -21567,7 +24057,9 @@ pub fn Variant::byte(self : Variant) -> Byte {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_bytestring_array_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_variant_get_bytestring_array"
+extern "C" fn c_g_variant_get_bytestring_array_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_variant_get_bytestring_array"
 
 ///|
 /// Gets the contents of an array of array of bytes #GVariant.  This call
@@ -21584,7 +24076,10 @@ pub fn Variant::bytestring_array(self : Variant) -> Array[String] {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_child_value_method_Variant(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_child_value"
+extern "C" fn c_g_variant_get_child_value_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_child_value"
 
 ///|
 /// Reads a child item out of a container #GVariant instance.  This
@@ -21604,7 +24099,9 @@ pub fn Variant::get_child_value(self : Variant, index : UInt64) -> Variant {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_data_as_bytes_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_data_as_bytes"
+extern "C" fn c_g_variant_get_data_as_bytes_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_data_as_bytes"
 
 ///|
 /// Returns a pointer to the serialized form of a #GVariant instance.
@@ -21624,7 +24121,9 @@ pub fn Variant::data_as_bytes(self : Variant) -> Bytes {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_double_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Double = "mbt_glib_g_variant_get_double"
+extern "C" fn c_g_variant_get_double_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Double = "mbt_glib_g_variant_get_double"
 
 ///|
 /// Returns the double precision floating point value of @value.
@@ -21639,13 +24138,15 @@ pub fn Variant::double(self : Variant) -> Double {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_handle_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_variant_get_handle"
+extern "C" fn c_g_variant_get_handle_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_variant_get_handle"
 
 ///|
 /// Returns the 32-bit signed integer value of @value.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Variant.get_handle.html>
-pub fn Variant::handle(self : Variant) -> Int {
+pub fn Variant::handle(self : Variant) -> Int32 {
   let self_h = self.0
   let raw = c_g_variant_get_handle_method_Variant(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -21654,7 +24155,9 @@ pub fn Variant::handle(self : Variant) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_int16_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Int16 = "mbt_glib_g_variant_get_int16"
+extern "C" fn c_g_variant_get_int16_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int16 = "mbt_glib_g_variant_get_int16"
 
 ///|
 /// Returns the 16-bit signed integer value of @value.
@@ -21669,13 +24172,15 @@ pub fn Variant::int16(self : Variant) -> Int16 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_int32_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_glib_g_variant_get_int32"
+extern "C" fn c_g_variant_get_int32_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_glib_g_variant_get_int32"
 
 ///|
 /// Returns the 32-bit signed integer value of @value.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Variant.get_int32.html>
-pub fn Variant::int32(self : Variant) -> Int {
+pub fn Variant::int32(self : Variant) -> Int32 {
   let self_h = self.0
   let raw = c_g_variant_get_int32_method_Variant(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -21684,7 +24189,9 @@ pub fn Variant::int32(self : Variant) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_int64_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_glib_g_variant_get_int64"
+extern "C" fn c_g_variant_get_int64_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_glib_g_variant_get_int64"
 
 ///|
 /// Returns the 64-bit signed integer value of @value.
@@ -21699,7 +24206,9 @@ pub fn Variant::int64(self : Variant) -> Int64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_maybe_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_maybe"
+extern "C" fn c_g_variant_get_maybe_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_maybe"
 
 ///|
 /// Given a maybe-typed #GVariant instance, extract its value.  If the
@@ -21715,7 +24224,9 @@ pub fn Variant::maybe(self : Variant) -> Variant? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_normal_form_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_normal_form"
+extern "C" fn c_g_variant_get_normal_form_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_normal_form"
 
 ///|
 /// Gets a #GVariant instance that has the same value as @value and is
@@ -21734,7 +24245,9 @@ pub fn Variant::normal_form(self : Variant) -> Variant {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_objv_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_variant_get_objv"
+extern "C" fn c_g_variant_get_objv_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_variant_get_objv"
 
 ///|
 /// Gets the contents of an array of object paths #GVariant.  This call
@@ -21751,7 +24264,9 @@ pub fn Variant::objv(self : Variant) -> Array[String] {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_size_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_variant_get_size"
+extern "C" fn c_g_variant_get_size_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_variant_get_size"
 
 ///|
 /// Determines the number of bytes that would be required to store @value
@@ -21767,7 +24282,10 @@ pub fn Variant::size(self : Variant) -> UInt64 {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_g_variant_get_string_method_Variant(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> String = "mbt_glib_g_variant_get_string"
+extern "C" fn c_g_variant_get_string_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> String = "mbt_glib_g_variant_get_string"
 
 ///|
 /// Returns the string value of a #GVariant instance with a string
@@ -21785,7 +24303,9 @@ pub fn Variant::string(self : Variant) -> (String, UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_strv_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[String] = "mbt_glib_g_variant_get_strv"
+extern "C" fn c_g_variant_get_strv_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[String] = "mbt_glib_g_variant_get_strv"
 
 ///|
 /// Gets the contents of an array of strings #GVariant.  This call
@@ -21802,7 +24322,9 @@ pub fn Variant::strv(self : Variant) -> Array[String] {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_type_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_type"
+extern "C" fn c_g_variant_get_type_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_type"
 
 ///|
 /// Determines the type of @value.
@@ -21820,7 +24342,9 @@ pub fn Variant::get_type(self : Variant) -> VariantType {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_type_string_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_variant_get_type_string"
+extern "C" fn c_g_variant_get_type_string_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_variant_get_type_string"
 
 ///|
 /// Returns the type string of @value.  Unlike the result of calling
@@ -21837,7 +24361,9 @@ pub fn Variant::type_string(self : Variant) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_uint16_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> UInt16 = "mbt_glib_g_variant_get_uint16"
+extern "C" fn c_g_variant_get_uint16_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt16 = "mbt_glib_g_variant_get_uint16"
 
 ///|
 /// Returns the 16-bit unsigned integer value of @value.
@@ -21852,13 +24378,15 @@ pub fn Variant::uint16(self : Variant) -> UInt16 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_uint32_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_variant_get_uint32"
+extern "C" fn c_g_variant_get_uint32_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_variant_get_uint32"
 
 ///|
 /// Returns the 32-bit unsigned integer value of @value.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Variant.get_uint32.html>
-pub fn Variant::uint32(self : Variant) -> UInt {
+pub fn Variant::uint32(self : Variant) -> UInt32 {
   let self_h = self.0
   let raw = c_g_variant_get_uint32_method_Variant(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -21867,7 +24395,9 @@ pub fn Variant::uint32(self : Variant) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_uint64_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_variant_get_uint64"
+extern "C" fn c_g_variant_get_uint64_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_variant_get_uint64"
 
 ///|
 /// Returns the 64-bit unsigned integer value of @value.
@@ -21882,7 +24412,9 @@ pub fn Variant::uint64(self : Variant) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_get_variant_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_variant"
+extern "C" fn c_g_variant_get_variant_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_get_variant"
 
 ///|
 /// Unboxes @value.  The result is the #GVariant instance that was
@@ -21901,13 +24433,15 @@ pub fn Variant::variant(self : Variant) -> Variant {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_hash_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_variant_hash"
+extern "C" fn c_g_variant_hash_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_variant_hash"
 
 ///|
 /// Generates a hash value for a #GVariant instance.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Variant.hash.html>
-pub fn Variant::hash_code(self : Variant) -> UInt {
+pub fn Variant::hash_code(self : Variant) -> UInt32 {
   let self_h = self.0
   let raw = c_g_variant_hash_method_Variant(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -21916,7 +24450,9 @@ pub fn Variant::hash_code(self : Variant) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_is_container_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_is_container"
+extern "C" fn c_g_variant_is_container_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_is_container"
 
 ///|
 /// Checks if @value is a container.
@@ -21931,7 +24467,9 @@ pub fn Variant::is_container(self : Variant) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_is_floating_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_is_floating"
+extern "C" fn c_g_variant_is_floating_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_is_floating"
 
 ///|
 /// Checks whether @value has a floating reference count.
@@ -21946,7 +24484,9 @@ pub fn Variant::is_floating(self : Variant) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_is_normal_form_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_is_normal_form"
+extern "C" fn c_g_variant_is_normal_form_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_is_normal_form"
 
 ///|
 /// Checks if @value is in normal form.
@@ -21961,7 +24501,10 @@ pub fn Variant::is_normal_form(self : Variant) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_is_of_type_method_Variant(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_is_of_type"
+extern "C" fn c_g_variant_is_of_type_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_is_of_type"
 
 ///|
 /// Checks if a value has a type matching the provided type.
@@ -21978,16 +24521,26 @@ pub fn Variant::is_of_type(self : Variant, type_ : VariantType) -> Bool {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_variant_lookup_value_method_Variant(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_lookup_value"
+extern "C" fn c_g_variant_lookup_value_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_lookup_value"
 
 ///|
 /// Looks up a value in a dictionary #GVariant.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.Variant.lookup_value.html>
-pub fn Variant::lookup_value(self : Variant, key : String, expected_type? : VariantType) -> Variant {
+pub fn Variant::lookup_value(
+  self : Variant,
+  key : String,
+  expected_type? : VariantType,
+) -> Variant {
   let self_h = self.0
   let arg_0 = key
-  let arg_1 = @LinuxRuntime.boxed_or_none(expected_type.map(fn(x) { x.as_boxed() }))
+  let arg_1 = @LinuxRuntime.boxed_or_none(
+    expected_type.map(fn(x) { x.as_boxed() }),
+  )
   let raw = c_g_variant_lookup_value_method_Variant(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -22000,7 +24553,9 @@ pub fn Variant::lookup_value(self : Variant, key : String, expected_type? : Vari
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_n_children_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_variant_n_children"
+extern "C" fn c_g_variant_n_children_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_variant_n_children"
 
 ///|
 /// Determines the number of children in a container #GVariant instance.
@@ -22017,7 +24572,10 @@ pub fn Variant::n_children(self : Variant) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_print_method_Variant(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool) -> String = "mbt_glib_g_variant_print"
+extern "C" fn c_g_variant_print_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+) -> String = "mbt_glib_g_variant_print"
 
 ///|
 /// Pretty-prints @value in the format understood by g_variant_parse().
@@ -22032,7 +24590,9 @@ pub fn Variant::print(self : Variant, type_annotate : Bool) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_ref_sink_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_ref_sink"
+extern "C" fn c_g_variant_ref_sink_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_ref_sink"
 
 ///|
 /// names starting with `g_variant_new_` return floating
@@ -22051,7 +24611,9 @@ pub fn Variant::ref_sink(self : Variant) -> Variant {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_take_ref_method_Variant(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_take_ref"
+extern "C" fn c_g_variant_take_ref_method_Variant(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_take_ref"
 
 ///|
 /// If @value is floating, sink it.  Otherwise, do nothing.
@@ -22103,13 +24665,23 @@ pub fn Variant::is_signature(string : String) -> Bool {
 
 ///|
 #borrow(p_0, p_1, p_2, p_3)
-extern "C" fn c_g_variant_parse_function_Variant(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String, p_2 : String, p_3 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_parse"
+extern "C" fn c_g_variant_parse_function_Variant(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+  p_2 : String,
+  p_3 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_parse"
 
 ///|
 /// Parses a #GVariant from a text representation.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Variant.parse.html>
-pub fn Variant::parse(type_ : VariantType?, text : String, limit? : String, endptr? : String) -> Variant raise @LinuxRuntime.GError {
+pub fn Variant::parse(
+  type_ : VariantType?,
+  text : String,
+  limit? : String,
+  endptr? : String,
+) -> Variant raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.boxed_or_none(type_.map(fn(x) { x.as_boxed() }))
   let arg_1 = text
   let arg_2 = @LinuxRuntime.string_or_null(limit)
@@ -22128,14 +24700,20 @@ pub fn Variant::parse(type_ : VariantType?, text : String, limit? : String, endp
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_variant_parse_error_print_context_function_Variant(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> String = "mbt_glib_g_variant_parse_error_print_context"
+extern "C" fn c_g_variant_parse_error_print_context_function_Variant(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> String = "mbt_glib_g_variant_parse_error_print_context"
 
 ///|
 /// Pretty-prints a message showing the context of a #GVariant parse
 /// error within the string for which parsing was attempted.
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Variant.parse_error_print_context.html>
-pub fn Variant::parse_error_print_context(error : GError, source_str : String) -> String {
+pub fn Variant::parse_error_print_context(
+  error : GError,
+  source_str : String,
+) -> String {
   let arg_0 = error.as_boxed()
   let arg_1 = source_str
   let raw = c_g_variant_parse_error_print_context_function_Variant(arg_0, arg_1)
@@ -22145,23 +24723,23 @@ pub fn Variant::parse_error_print_context(error : GError, source_str : String) -
 }
 
 ///|
-extern "C" fn c_g_variant_parse_error_quark_function_Variant() -> UInt = "mbt_glib_g_variant_parse_error_quark"
+extern "C" fn c_g_variant_parse_error_quark_function_Variant() -> UInt32 = "mbt_glib_g_variant_parse_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.Variant.parse_error_quark.html>
-pub fn Variant::parse_error_quark() -> UInt {
+pub fn Variant::parse_error_quark() -> UInt32 {
   let raw = c_g_variant_parse_error_quark_function_Variant()
   raw
 }
 
 ///|
-extern "C" fn c_g_variant_parser_get_error_quark_function_Variant() -> UInt = "mbt_glib_g_variant_parser_get_error_quark"
+extern "C" fn c_g_variant_parser_get_error_quark_function_Variant() -> UInt32 = "mbt_glib_g_variant_parser_get_error_quark"
 
 ///|
 /// Same as g_variant_error_quark().
 ///
 /// Docs: <https://docs.gtk.org/glib/type_func.Variant.parser_get_error_quark.html>
-pub fn Variant::parser_get_error_quark() -> UInt {
+pub fn Variant::parser_get_error_quark() -> UInt32 {
   let raw = c_g_variant_parser_get_error_quark_function_Variant()
   raw
 }
@@ -22174,23 +24752,27 @@ pub struct VariantBuilder(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GVariantBuilder` handle.
-pub fn VariantBuilder::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VariantBuilder {
+pub fn VariantBuilder::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VariantBuilder {
   VariantBuilder(handle)
 }
 
 ///|
 /// The underlying `GVariantBuilder` handle.
-pub fn VariantBuilder::as_boxed(self : VariantBuilder) -> @LinuxRuntime.BoxedHandle {
+pub fn VariantBuilder::as_boxed(
+  self : VariantBuilder,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VariantBuilder with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VariantBuilder with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VariantBuilder with equal(self, other) {
+pub impl Eq for VariantBuilder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -22198,7 +24780,7 @@ pub impl Eq for VariantBuilder with equal(self, other) {
 pub extend VariantBuilder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VariantBuilder with hash_combine(self, hasher) {
+pub impl Hash for VariantBuilder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -22206,7 +24788,7 @@ pub impl Hash for VariantBuilder with hash_combine(self, hasher) {
 pub extend VariantBuilder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VariantBuilder with output(self, logger) {
+pub impl Show for VariantBuilder with fn output(self, logger) {
   logger.write_string("VariantBuilder@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -22214,7 +24796,7 @@ pub impl Show for VariantBuilder with output(self, logger) {
 pub extend VariantBuilder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VariantBuilder with to_repr(self) {
+pub impl @debug.Debug for VariantBuilder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -22231,18 +24813,20 @@ pub fn VariantBuilder::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VariantBuilder with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VariantBuilder with fn from_boxed(h) {
   VariantBuilder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VariantBuilder with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VariantBuilder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VariantBuilder_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_builder_new_constructor_VariantBuilder(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_builder_new"
+extern "C" fn c_g_variant_builder_new_constructor_VariantBuilder(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_builder_new"
 
 ///|
 /// Allocates and initialises a new #GVariantBuilder.
@@ -22260,13 +24844,19 @@ pub fn VariantBuilder::new(type_ : VariantType) -> VariantBuilder {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_builder_add_value_method_VariantBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_variant_builder_add_value"
+extern "C" fn c_g_variant_builder_add_value_method_VariantBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_variant_builder_add_value"
 
 ///|
 /// Adds @value to @builder.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.VariantBuilder.add_value.html>
-pub fn VariantBuilder::add_value(self : VariantBuilder, value : Variant) -> Unit {
+pub fn VariantBuilder::add_value(
+  self : VariantBuilder,
+  value : Variant,
+) -> Unit {
   let self_h = self.0
   let arg_0 = value.as_boxed()
   c_g_variant_builder_add_value_method_VariantBuilder(self_h, arg_0)
@@ -22276,7 +24866,9 @@ pub fn VariantBuilder::add_value(self : VariantBuilder, value : Variant) -> Unit
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_builder_close_method_VariantBuilder(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_variant_builder_close"
+extern "C" fn c_g_variant_builder_close_method_VariantBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_variant_builder_close"
 
 ///|
 /// Closes the subcontainer inside the given @builder that was opened by
@@ -22291,7 +24883,9 @@ pub fn VariantBuilder::close(self : VariantBuilder) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_builder_end_method_VariantBuilder(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_builder_end"
+extern "C" fn c_g_variant_builder_end_method_VariantBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_builder_end"
 
 ///|
 /// Ends the builder process and returns the constructed value.
@@ -22309,7 +24903,10 @@ pub fn VariantBuilder::end(self : VariantBuilder) -> Variant {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_builder_open_method_VariantBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_variant_builder_open"
+extern "C" fn c_g_variant_builder_open_method_VariantBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_variant_builder_open"
 
 ///|
 /// Opens a subcontainer inside the given @builder.  When done adding
@@ -22317,7 +24914,10 @@ extern "C" fn c_g_variant_builder_open_method_VariantBuilder(self_h : @LinuxRunt
 /// is the type of the container: so to build a tuple of several values, @type
 ///
 /// Docs: <https://docs.gtk.org/glib/method.VariantBuilder.open.html>
-pub fn VariantBuilder::open_(self : VariantBuilder, type_ : VariantType) -> Unit {
+pub fn VariantBuilder::open_(
+  self : VariantBuilder,
+  type_ : VariantType,
+) -> Unit {
   let self_h = self.0
   let arg_0 = type_.as_boxed()
   c_g_variant_builder_open_method_VariantBuilder(self_h, arg_0)
@@ -22335,7 +24935,9 @@ pub struct VariantDict(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GVariantDict` handle.
-pub fn VariantDict::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VariantDict {
+pub fn VariantDict::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VariantDict {
   VariantDict(handle)
 }
 
@@ -22346,12 +24948,12 @@ pub fn VariantDict::as_boxed(self : VariantDict) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VariantDict with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VariantDict with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VariantDict with equal(self, other) {
+pub impl Eq for VariantDict with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -22359,7 +24961,7 @@ pub impl Eq for VariantDict with equal(self, other) {
 pub extend VariantDict with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VariantDict with hash_combine(self, hasher) {
+pub impl Hash for VariantDict with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -22367,7 +24969,7 @@ pub impl Hash for VariantDict with hash_combine(self, hasher) {
 pub extend VariantDict with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VariantDict with output(self, logger) {
+pub impl Show for VariantDict with fn output(self, logger) {
   logger.write_string("VariantDict@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -22375,7 +24977,7 @@ pub impl Show for VariantDict with output(self, logger) {
 pub extend VariantDict with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VariantDict with to_repr(self) {
+pub impl @debug.Debug for VariantDict with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -22392,18 +24994,20 @@ pub fn VariantDict::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VariantDict with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VariantDict with fn from_boxed(h) {
   VariantDict(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VariantDict with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VariantDict with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VariantDict_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_dict_new_constructor_VariantDict(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_dict_new"
+extern "C" fn c_g_variant_dict_new_constructor_VariantDict(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_dict_new"
 
 ///|
 /// Allocates and initialises a new #GVariantDict.
@@ -22421,7 +25025,9 @@ pub fn VariantDict::new(from_asv : Variant?) -> VariantDict {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_dict_clear_method_VariantDict(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_variant_dict_clear"
+extern "C" fn c_g_variant_dict_clear_method_VariantDict(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_variant_dict_clear"
 
 ///|
 /// Releases all memory associated with a #GVariantDict without freeing
@@ -22436,7 +25042,10 @@ pub fn VariantDict::clear(self : VariantDict) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_dict_contains_method_VariantDict(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_variant_dict_contains"
+extern "C" fn c_g_variant_dict_contains_method_VariantDict(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_variant_dict_contains"
 
 ///|
 /// Checks if @key exists in @dict.
@@ -22453,7 +25062,9 @@ pub fn VariantDict::contains(self : VariantDict, key : String) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_dict_end_method_VariantDict(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_dict_end"
+extern "C" fn c_g_variant_dict_end_method_VariantDict(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_dict_end"
 
 ///|
 /// Returns the current value of @dict as a #GVariant of type
@@ -22472,13 +25083,21 @@ pub fn VariantDict::end(self : VariantDict) -> Variant {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_variant_dict_insert_value_method_VariantDict(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_variant_dict_insert_value"
+extern "C" fn c_g_variant_dict_insert_value_method_VariantDict(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_variant_dict_insert_value"
 
 ///|
 /// Inserts (or replaces) a key in a #GVariantDict.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.VariantDict.insert_value.html>
-pub fn VariantDict::insert_value(self : VariantDict, key : String, value : Variant) -> Unit {
+pub fn VariantDict::insert_value(
+  self : VariantDict,
+  key : String,
+  value : Variant,
+) -> Unit {
   let self_h = self.0
   let arg_0 = key
   let arg_1 = value.as_boxed()
@@ -22490,17 +25109,29 @@ pub fn VariantDict::insert_value(self : VariantDict, key : String, value : Varia
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_g_variant_dict_lookup_value_method_VariantDict(self_h : @LinuxRuntime.BoxedHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_dict_lookup_value"
+extern "C" fn c_g_variant_dict_lookup_value_method_VariantDict(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_dict_lookup_value"
 
 ///|
 /// Looks up a value in a #GVariantDict.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.VariantDict.lookup_value.html>
-pub fn VariantDict::lookup_value(self : VariantDict, key : String, expected_type? : VariantType) -> Variant? {
+pub fn VariantDict::lookup_value(
+  self : VariantDict,
+  key : String,
+  expected_type? : VariantType,
+) -> Variant? {
   let self_h = self.0
   let arg_0 = key
-  let arg_1 = @LinuxRuntime.boxed_or_none(expected_type.map(fn(x) { x.as_boxed() }))
-  let raw = c_g_variant_dict_lookup_value_method_VariantDict(self_h, arg_0, arg_1)
+  let arg_1 = @LinuxRuntime.boxed_or_none(
+    expected_type.map(fn(x) { x.as_boxed() }),
+  )
+  let raw = c_g_variant_dict_lookup_value_method_VariantDict(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -22509,7 +25140,10 @@ pub fn VariantDict::lookup_value(self : VariantDict, key : String, expected_type
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_dict_remove_method_VariantDict(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_glib_g_variant_dict_remove"
+extern "C" fn c_g_variant_dict_remove_method_VariantDict(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_glib_g_variant_dict_remove"
 
 ///|
 /// Removes a key and its associated value from a #GVariantDict.
@@ -22532,7 +25166,9 @@ pub struct VariantIter(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GVariantIter` handle.
-pub fn VariantIter::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VariantIter {
+pub fn VariantIter::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VariantIter {
   VariantIter(handle)
 }
 
@@ -22543,12 +25179,12 @@ pub fn VariantIter::as_boxed(self : VariantIter) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VariantIter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VariantIter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VariantIter with equal(self, other) {
+pub impl Eq for VariantIter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -22556,7 +25192,7 @@ pub impl Eq for VariantIter with equal(self, other) {
 pub extend VariantIter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VariantIter with hash_combine(self, hasher) {
+pub impl Hash for VariantIter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -22564,7 +25200,7 @@ pub impl Hash for VariantIter with hash_combine(self, hasher) {
 pub extend VariantIter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VariantIter with output(self, logger) {
+pub impl Show for VariantIter with fn output(self, logger) {
   logger.write_string("VariantIter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -22572,7 +25208,7 @@ pub impl Show for VariantIter with output(self, logger) {
 pub extend VariantIter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VariantIter with to_repr(self) {
+pub impl @debug.Debug for VariantIter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -22581,7 +25217,9 @@ pub extend VariantIter with @debug.Debug::{to_repr}
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_iter_n_children_method_VariantIter(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_variant_iter_n_children"
+extern "C" fn c_g_variant_iter_n_children_method_VariantIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_variant_iter_n_children"
 
 ///|
 /// Queries the number of child items in the container that we are
@@ -22598,7 +25236,9 @@ pub fn VariantIter::n_children(self : VariantIter) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_iter_next_value_method_VariantIter(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_iter_next_value"
+extern "C" fn c_g_variant_iter_next_value_method_VariantIter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_iter_next_value"
 
 ///|
 /// Gets the next item in the container.  If no more items remain then
@@ -22620,7 +25260,9 @@ pub struct VariantType(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GVariantType` handle.
-pub fn VariantType::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VariantType {
+pub fn VariantType::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VariantType {
   VariantType(handle)
 }
 
@@ -22631,12 +25273,12 @@ pub fn VariantType::as_boxed(self : VariantType) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VariantType with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VariantType with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VariantType with equal(self, other) {
+pub impl Eq for VariantType with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -22644,7 +25286,7 @@ pub impl Eq for VariantType with equal(self, other) {
 pub extend VariantType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VariantType with hash_combine(self, hasher) {
+pub impl Hash for VariantType with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -22652,7 +25294,7 @@ pub impl Hash for VariantType with hash_combine(self, hasher) {
 pub extend VariantType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VariantType with output(self, logger) {
+pub impl Show for VariantType with fn output(self, logger) {
   logger.write_string("VariantType@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -22660,7 +25302,7 @@ pub impl Show for VariantType with output(self, logger) {
 pub extend VariantType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VariantType with to_repr(self) {
+pub impl @debug.Debug for VariantType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -22677,18 +25319,20 @@ pub fn VariantType::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VariantType with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VariantType with fn from_boxed(h) {
   VariantType(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VariantType with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VariantType with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VariantType_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_type_new_constructor_VariantType(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_new"
+extern "C" fn c_g_variant_type_new_constructor_VariantType(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_new"
 
 ///|
 /// Creates a new [type@GLib.VariantType] corresponding to the type string given
@@ -22707,7 +25351,9 @@ pub fn VariantType::new(type_string : String) -> VariantType {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_type_new_array_constructor_VariantType(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_new_array"
+extern "C" fn c_g_variant_type_new_array_constructor_VariantType(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_new_array"
 
 ///|
 /// Constructs the type corresponding to an array of elements of the
@@ -22726,17 +25372,25 @@ pub fn VariantType::new_array(element : VariantType) -> VariantType {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_variant_type_new_dict_entry_constructor_VariantType(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_new_dict_entry"
+extern "C" fn c_g_variant_type_new_dict_entry_constructor_VariantType(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_new_dict_entry"
 
 ///|
 /// Constructs the type corresponding to a dictionary entry with a key
 /// of type @key and a value of type @value.
 ///
 /// Docs: <https://docs.gtk.org/glib/ctor.VariantType.new_dict_entry.html>
-pub fn VariantType::new_dict_entry(key : VariantType, value : VariantType) -> VariantType {
+pub fn VariantType::new_dict_entry(
+  key : VariantType,
+  value : VariantType,
+) -> VariantType {
   let arg_0 = key.as_boxed()
   let arg_1 = value.as_boxed()
-  let raw = c_g_variant_type_new_dict_entry_constructor_VariantType(arg_0, arg_1)
+  let raw = c_g_variant_type_new_dict_entry_constructor_VariantType(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -22747,7 +25401,9 @@ pub fn VariantType::new_dict_entry(key : VariantType, value : VariantType) -> Va
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_type_new_maybe_constructor_VariantType(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_new_maybe"
+extern "C" fn c_g_variant_type_new_maybe_constructor_VariantType(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_new_maybe"
 
 ///|
 /// Constructs the type corresponding to a ‘maybe’ instance containing
@@ -22766,7 +25422,9 @@ pub fn VariantType::new_maybe(element : VariantType) -> VariantType {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_copy_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_copy"
+extern "C" fn c_g_variant_type_copy_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_copy"
 
 ///|
 /// Makes a copy of a [type@GLib.VariantType].
@@ -22784,7 +25442,9 @@ pub fn VariantType::copy(self : VariantType) -> VariantType {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_dup_string_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_variant_type_dup_string"
+extern "C" fn c_g_variant_type_dup_string_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_variant_type_dup_string"
 
 ///|
 /// Returns a newly-allocated copy of the type string corresponding to @type.
@@ -22799,7 +25459,9 @@ pub fn VariantType::dup_string(self : VariantType) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_element_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_element"
+extern "C" fn c_g_variant_type_element_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_element"
 
 ///|
 /// Determines the element type of an array or ‘maybe’ type.
@@ -22817,7 +25479,10 @@ pub fn VariantType::element(self : VariantType) -> VariantType {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_type_equal_method_VariantType(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_equal"
+extern "C" fn c_g_variant_type_equal_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_equal"
 
 ///|
 /// Compares @type1 and @type2 for equality.
@@ -22834,7 +25499,9 @@ pub fn VariantType::equals(self : VariantType, type2 : VariantType) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_first_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_first"
+extern "C" fn c_g_variant_type_first_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_first"
 
 ///|
 /// Determines the first item type of a tuple or dictionary entry
@@ -22850,7 +25517,9 @@ pub fn VariantType::first(self : VariantType) -> VariantType? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_get_string_length_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_variant_type_get_string_length"
+extern "C" fn c_g_variant_type_get_string_length_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_variant_type_get_string_length"
 
 ///|
 /// Returns the length of the type string corresponding to the given @type.
@@ -22865,13 +25534,15 @@ pub fn VariantType::string_length(self : VariantType) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_hash_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_glib_g_variant_type_hash"
+extern "C" fn c_g_variant_type_hash_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_glib_g_variant_type_hash"
 
 ///|
 /// Hashes @type.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.VariantType.hash.html>
-pub fn VariantType::hash_code(self : VariantType) -> UInt {
+pub fn VariantType::hash_code(self : VariantType) -> UInt32 {
   let self_h = self.0
   let raw = c_g_variant_type_hash_method_VariantType(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -22880,7 +25551,9 @@ pub fn VariantType::hash_code(self : VariantType) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_is_array_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_array"
+extern "C" fn c_g_variant_type_is_array_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_array"
 
 ///|
 /// Determines if the given @type is an array type.
@@ -22895,7 +25568,9 @@ pub fn VariantType::is_array(self : VariantType) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_is_basic_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_basic"
+extern "C" fn c_g_variant_type_is_basic_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_basic"
 
 ///|
 /// Determines if the given @type is a basic type.
@@ -22910,7 +25585,9 @@ pub fn VariantType::is_basic(self : VariantType) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_is_container_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_container"
+extern "C" fn c_g_variant_type_is_container_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_container"
 
 ///|
 /// Determines if the given @type is a container type.
@@ -22925,7 +25602,9 @@ pub fn VariantType::is_container(self : VariantType) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_is_definite_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_definite"
+extern "C" fn c_g_variant_type_is_definite_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_definite"
 
 ///|
 /// Determines if the given @type is definite (ie: not indefinite).
@@ -22940,7 +25619,9 @@ pub fn VariantType::is_definite(self : VariantType) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_is_dict_entry_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_dict_entry"
+extern "C" fn c_g_variant_type_is_dict_entry_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_dict_entry"
 
 ///|
 /// Determines if the given @type is a dictionary entry type.
@@ -22955,7 +25636,9 @@ pub fn VariantType::is_dict_entry(self : VariantType) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_is_maybe_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_maybe"
+extern "C" fn c_g_variant_type_is_maybe_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_maybe"
 
 ///|
 /// Determines if the given @type is a ‘maybe’ type.
@@ -22970,13 +25653,19 @@ pub fn VariantType::is_maybe(self : VariantType) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_g_variant_type_is_subtype_of_method_VariantType(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_subtype_of"
+extern "C" fn c_g_variant_type_is_subtype_of_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_subtype_of"
 
 ///|
 /// Checks if @type is a subtype of @supertype.
 ///
 /// Docs: <https://docs.gtk.org/glib/method.VariantType.is_subtype_of.html>
-pub fn VariantType::is_subtype_of(self : VariantType, supertype : VariantType) -> Bool {
+pub fn VariantType::is_subtype_of(
+  self : VariantType,
+  supertype : VariantType,
+) -> Bool {
   let self_h = self.0
   let arg_0 = supertype.as_boxed()
   let raw = c_g_variant_type_is_subtype_of_method_VariantType(self_h, arg_0)
@@ -22987,7 +25676,9 @@ pub fn VariantType::is_subtype_of(self : VariantType, supertype : VariantType) -
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_is_tuple_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_tuple"
+extern "C" fn c_g_variant_type_is_tuple_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_tuple"
 
 ///|
 /// Determines if the given @type is a tuple type.
@@ -23002,7 +25693,9 @@ pub fn VariantType::is_tuple(self : VariantType) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_is_variant_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_glib_g_variant_type_is_variant"
+extern "C" fn c_g_variant_type_is_variant_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_glib_g_variant_type_is_variant"
 
 ///|
 /// Determines if the given @type is the variant type.
@@ -23017,7 +25710,9 @@ pub fn VariantType::is_variant(self : VariantType) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_key_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_key"
+extern "C" fn c_g_variant_type_key_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_key"
 
 ///|
 /// Determines the key type of a dictionary entry type.
@@ -23035,7 +25730,9 @@ pub fn VariantType::key(self : VariantType) -> VariantType {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_n_items_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_glib_g_variant_type_n_items"
+extern "C" fn c_g_variant_type_n_items_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_glib_g_variant_type_n_items"
 
 ///|
 /// Determines the number of items contained in a tuple or
@@ -23051,7 +25748,9 @@ pub fn VariantType::n_items(self : VariantType) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_next_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_next"
+extern "C" fn c_g_variant_type_next_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_next"
 
 ///|
 /// Determines the next item type of a tuple or dictionary entry
@@ -23067,7 +25766,9 @@ pub fn VariantType::next(self : VariantType) -> VariantType? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_g_variant_type_value_method_VariantType(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_value"
+extern "C" fn c_g_variant_type_value_method_VariantType(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_value"
 
 ///|
 /// Determines the value type of a dictionary entry type.
@@ -23085,7 +25786,9 @@ pub fn VariantType::value(self : VariantType) -> VariantType {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_type_checked__function_VariantType(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_checked_"
+extern "C" fn c_g_variant_type_checked__function_VariantType(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_variant_type_checked_"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.VariantType.checked_.html>
@@ -23101,7 +25804,9 @@ pub fn VariantType::checked(type_string : String) -> VariantType {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_type_string_get_depth__function_VariantType(p_0 : String) -> UInt64 = "mbt_glib_g_variant_type_string_get_depth_"
+extern "C" fn c_g_variant_type_string_get_depth__function_VariantType(
+  p_0 : String,
+) -> UInt64 = "mbt_glib_g_variant_type_string_get_depth_"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/type_func.VariantType.string_get_depth_.html>
@@ -23114,7 +25819,9 @@ pub fn VariantType::string_get_depth(type_string : String) -> UInt64 {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_variant_type_string_is_valid_function_VariantType(p_0 : String) -> Bool = "mbt_glib_g_variant_type_string_is_valid"
+extern "C" fn c_g_variant_type_string_is_valid_function_VariantType(
+  p_0 : String,
+) -> Bool = "mbt_glib_g_variant_type_string_is_valid"
 
 ///|
 /// Checks if @type_string is a valid
@@ -23130,7 +25837,10 @@ pub fn VariantType::string_is_valid(type_string : String) -> Bool {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_variant_type_string_scan_function_VariantType(p_0 : String, p_1 : String) -> String = "mbt_glib_g_variant_type_string_scan"
+extern "C" fn c_g_variant_type_string_scan_function_VariantType(
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_variant_type_string_scan"
 
 ///|
 /// Scan for a single complete and valid GVariant type string in @string.
@@ -23147,7 +25857,7 @@ pub fn VariantType::string_scan(string : String, limit? : String) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_access_function_(p_0 : String, p_1 : Int) -> Int = "mbt_glib_g_access"
+extern "C" fn c_g_access_function_(p_0 : String, p_1 : Int32) -> Int32 = "mbt_glib_g_access"
 
 ///|
 /// A wrapper for the POSIX access() function. This function is used to
@@ -23155,7 +25865,7 @@ extern "C" fn c_g_access_function_(p_0 : String, p_1 : Int) -> Int = "mbt_glib_g
 /// permissions, or just existence.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.access.html>
-pub fn access(filename : String, mode : Int) -> Int {
+pub fn access(filename : String, mode : Int32) -> Int32 {
   let arg_0 = filename
   let raw = c_g_access_function_(arg_0, mode)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -23164,14 +25874,18 @@ pub fn access(filename : String, mode : Int) -> Int {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_ascii_dtostr_function_(p_0 : String, p_1 : Int, p_2 : Double) -> String = "mbt_glib_g_ascii_dtostr"
+extern "C" fn c_g_ascii_dtostr_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Double,
+) -> String = "mbt_glib_g_ascii_dtostr"
 
 ///|
 /// Converts a `gdouble` to a string, using the '.' as
 /// decimal point.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.ascii_dtostr.html>
-pub fn ascii_dtostr(buffer : String, buf_len : Int, d : Double) -> String {
+pub fn ascii_dtostr(buffer : String, buf_len : Int32, d : Double) -> String {
   let arg_0 = buffer
   let raw = c_g_ascii_dtostr_function_(arg_0, buf_len, d)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -23180,7 +25894,12 @@ pub fn ascii_dtostr(buffer : String, buf_len : Int, d : Double) -> String {
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_g_ascii_formatd_function_(p_0 : String, p_1 : Int, p_2 : String, p_3 : Double) -> String = "mbt_glib_g_ascii_formatd"
+extern "C" fn c_g_ascii_formatd_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : String,
+  p_3 : Double,
+) -> String = "mbt_glib_g_ascii_formatd"
 
 ///|
 /// Converts a `gdouble` to a string, using the '.' as
@@ -23188,7 +25907,12 @@ extern "C" fn c_g_ascii_formatd_function_(p_0 : String, p_1 : Int, p_2 : String,
 /// a `printf()`-style format string. Allowed conversion
 ///
 /// Docs: <https://docs.gtk.org/glib/func.ascii_formatd.html>
-pub fn ascii_formatd(buffer : String, buf_len : Int, format : String, d : Double) -> String {
+pub fn ascii_formatd(
+  buffer : String,
+  buf_len : Int32,
+  format : String,
+  d : Double,
+) -> String {
   let arg_0 = buffer
   let arg_2 = format
   let raw = c_g_ascii_formatd_function_(arg_0, buf_len, arg_2, d)
@@ -23199,13 +25923,16 @@ pub fn ascii_formatd(buffer : String, buf_len : Int, format : String, d : Double
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_ascii_strcasecmp_function_(p_0 : String, p_1 : String) -> Int = "mbt_glib_g_ascii_strcasecmp"
+extern "C" fn c_g_ascii_strcasecmp_function_(
+  p_0 : String,
+  p_1 : String,
+) -> Int32 = "mbt_glib_g_ascii_strcasecmp"
 
 ///|
 /// Compare two strings, ignoring the case of ASCII characters.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.ascii_strcasecmp.html>
-pub fn ascii_strcasecmp(s1 : String, s2 : String) -> Int {
+pub fn ascii_strcasecmp(s1 : String, s2 : String) -> Int32 {
   let arg_0 = s1
   let arg_1 = s2
   let raw = c_g_ascii_strcasecmp_function_(arg_0, arg_1)
@@ -23232,7 +25959,11 @@ pub fn ascii_strdown(str : String, len : Int64) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_ascii_strncasecmp_function_(p_0 : String, p_1 : String, p_2 : UInt64) -> Int = "mbt_glib_g_ascii_strncasecmp"
+extern "C" fn c_g_ascii_strncasecmp_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt64,
+) -> Int32 = "mbt_glib_g_ascii_strncasecmp"
 
 ///|
 /// Compare @s1 and @s2, ignoring the case of ASCII characters and any
@@ -23240,7 +25971,7 @@ extern "C" fn c_g_ascii_strncasecmp_function_(p_0 : String, p_1 : String, p_2 : 
 /// less than @n bytes long, comparison will stop at the first nul byte
 ///
 /// Docs: <https://docs.gtk.org/glib/func.ascii_strncasecmp.html>
-pub fn ascii_strncasecmp(s1 : String, s2 : String, n : UInt64) -> Int {
+pub fn ascii_strncasecmp(s1 : String, s2 : String, n : UInt64) -> Int32 {
   let arg_0 = s1
   let arg_1 = s2
   let raw = c_g_ascii_strncasecmp_function_(arg_0, arg_1, n)
@@ -23251,7 +25982,10 @@ pub fn ascii_strncasecmp(s1 : String, s2 : String, n : UInt64) -> Int {
 
 ///|
 #borrow(p_0, out_ptrs)
-extern "C" fn c_g_ascii_strtod_function_(p_0 : String, out_ptrs : FixedArray[UInt64]) -> Double = "mbt_glib_g_ascii_strtod"
+extern "C" fn c_g_ascii_strtod_function_(
+  p_0 : String,
+  out_ptrs : FixedArray[UInt64],
+) -> Double = "mbt_glib_g_ascii_strtod"
 
 ///|
 /// Converts a string to a floating point value.
@@ -23262,39 +25996,56 @@ pub fn ascii_strtod(nptr : String) -> (Double, String) {
   let out_ptrs : FixedArray[UInt64] = [0UL]
   let raw = c_g_ascii_strtod_function_(arg_0, out_ptrs)
   @LinuxRuntime.keep_alive_string(arg_0)
-  (raw, @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""))
+  (
+    raw,
+    @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""),
+  )
 }
 
 ///|
 #borrow(p_0, out_ptrs)
-extern "C" fn c_g_ascii_strtoll_function_(p_0 : String, p_1 : UInt, out_ptrs : FixedArray[UInt64]) -> Int64 = "mbt_glib_g_ascii_strtoll"
+extern "C" fn c_g_ascii_strtoll_function_(
+  p_0 : String,
+  p_1 : UInt32,
+  out_ptrs : FixedArray[UInt64],
+) -> Int64 = "mbt_glib_g_ascii_strtoll"
 
 ///|
 /// Converts a string to a `gint64` value.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.ascii_strtoll.html>
-pub fn ascii_strtoll(nptr : String, base : UInt) -> (Int64, String) {
+pub fn ascii_strtoll(nptr : String, base : UInt32) -> (Int64, String) {
   let arg_0 = nptr
   let out_ptrs : FixedArray[UInt64] = [0UL]
   let raw = c_g_ascii_strtoll_function_(arg_0, base, out_ptrs)
   @LinuxRuntime.keep_alive_string(arg_0)
-  (raw, @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""))
+  (
+    raw,
+    @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""),
+  )
 }
 
 ///|
 #borrow(p_0, out_ptrs)
-extern "C" fn c_g_ascii_strtoull_function_(p_0 : String, p_1 : UInt, out_ptrs : FixedArray[UInt64]) -> UInt64 = "mbt_glib_g_ascii_strtoull"
+extern "C" fn c_g_ascii_strtoull_function_(
+  p_0 : String,
+  p_1 : UInt32,
+  out_ptrs : FixedArray[UInt64],
+) -> UInt64 = "mbt_glib_g_ascii_strtoull"
 
 ///|
 /// Converts a string to a `guint64` value.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.ascii_strtoull.html>
-pub fn ascii_strtoull(nptr : String, base : UInt) -> (UInt64, String) {
+pub fn ascii_strtoull(nptr : String, base : UInt32) -> (UInt64, String) {
   let arg_0 = nptr
   let out_ptrs : FixedArray[UInt64] = [0UL]
   let raw = c_g_ascii_strtoull_function_(arg_0, base, out_ptrs)
   @LinuxRuntime.keep_alive_string(arg_0)
-  (raw, @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""))
+  (
+    raw,
+    @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""),
+  )
 }
 
 ///|
@@ -23315,11 +26066,23 @@ pub fn ascii_strup(str : String, len : Int64) -> String {
 
 ///|
 #borrow(p_0, p_1, p_3, p_4)
-extern "C" fn c_g_assert_warning_function_(p_0 : String, p_1 : String, p_2 : Int, p_3 : String, p_4 : String) -> Unit = "mbt_glib_g_assert_warning"
+extern "C" fn c_g_assert_warning_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : String,
+) -> Unit = "mbt_glib_g_assert_warning"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.assert_warning.html>
-pub fn assert_warning(log_domain : String, file : String, line : Int, pretty_function : String, expression : String) -> Unit {
+pub fn assert_warning(
+  log_domain : String,
+  file : String,
+  line : Int32,
+  pretty_function : String,
+  expression : String,
+) -> Unit {
   let arg_0 = log_domain
   let arg_1 = file
   let arg_3 = pretty_function
@@ -23333,11 +26096,23 @@ pub fn assert_warning(log_domain : String, file : String, line : Int, pretty_fun
 
 ///|
 #borrow(p_0, p_1, p_3, p_4)
-extern "C" fn c_g_assertion_message_function_(p_0 : String, p_1 : String, p_2 : Int, p_3 : String, p_4 : String) -> Unit = "mbt_glib_g_assertion_message"
+extern "C" fn c_g_assertion_message_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : String,
+) -> Unit = "mbt_glib_g_assertion_message"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.assertion_message.html>
-pub fn assertion_message(domain : String, file : String, line : Int, func : String, message : String) -> Unit {
+pub fn assertion_message(
+  domain : String,
+  file : String,
+  line : Int32,
+  func : String,
+  message : String,
+) -> Unit {
   let arg_0 = domain
   let arg_1 = file
   let arg_3 = func
@@ -23351,11 +26126,29 @@ pub fn assertion_message(domain : String, file : String, line : Int, func : Stri
 
 ///|
 #borrow(p_0, p_1, p_3, p_4, p_5, p_6, p_7)
-extern "C" fn c_g_assertion_message_cmpstr_function_(p_0 : String, p_1 : String, p_2 : Int, p_3 : String, p_4 : String, p_5 : String, p_6 : String, p_7 : String) -> Unit = "mbt_glib_g_assertion_message_cmpstr"
+extern "C" fn c_g_assertion_message_cmpstr_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : String,
+  p_5 : String,
+  p_6 : String,
+  p_7 : String,
+) -> Unit = "mbt_glib_g_assertion_message_cmpstr"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.assertion_message_cmpstr.html>
-pub fn assertion_message_cmpstr(domain : String, file : String, line : Int, func : String, expr : String, arg1 : String, cmp : String, arg2 : String) -> Unit {
+pub fn assertion_message_cmpstr(
+  domain : String,
+  file : String,
+  line : Int32,
+  func : String,
+  expr : String,
+  arg1 : String,
+  cmp : String,
+  arg2 : String,
+) -> Unit {
   let arg_0 = domain
   let arg_1 = file
   let arg_3 = func
@@ -23363,7 +26156,9 @@ pub fn assertion_message_cmpstr(domain : String, file : String, line : Int, func
   let arg_5 = arg1
   let arg_6 = cmp
   let arg_7 = arg2
-  c_g_assertion_message_cmpstr_function_(arg_0, arg_1, line, arg_3, arg_4, arg_5, arg_6, arg_7)
+  c_g_assertion_message_cmpstr_function_(
+    arg_0, arg_1, line, arg_3, arg_4, arg_5, arg_6, arg_7,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -23375,18 +26170,38 @@ pub fn assertion_message_cmpstr(domain : String, file : String, line : Int, func
 
 ///|
 #borrow(p_0, p_1, p_3, p_4, p_5, p_6)
-extern "C" fn c_g_assertion_message_cmpstrv_function_(p_0 : String, p_1 : String, p_2 : Int, p_3 : String, p_4 : String, p_5 : String, p_6 : String, p_7 : UInt64) -> Unit = "mbt_glib_g_assertion_message_cmpstrv"
+extern "C" fn c_g_assertion_message_cmpstrv_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : String,
+  p_5 : String,
+  p_6 : String,
+  p_7 : UInt64,
+) -> Unit = "mbt_glib_g_assertion_message_cmpstrv"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.assertion_message_cmpstrv.html>
-pub fn assertion_message_cmpstrv(domain : String, file : String, line : Int, func : String, expr : String, arg1 : String, arg2 : String, first_wrong_idx : UInt64) -> Unit {
+pub fn assertion_message_cmpstrv(
+  domain : String,
+  file : String,
+  line : Int32,
+  func : String,
+  expr : String,
+  arg1 : String,
+  arg2 : String,
+  first_wrong_idx : UInt64,
+) -> Unit {
   let arg_0 = domain
   let arg_1 = file
   let arg_3 = func
   let arg_4 = expr
   let arg_5 = arg1
   let arg_6 = arg2
-  c_g_assertion_message_cmpstrv_function_(arg_0, arg_1, line, arg_3, arg_4, arg_5, arg_6, first_wrong_idx)
+  c_g_assertion_message_cmpstrv_function_(
+    arg_0, arg_1, line, arg_3, arg_4, arg_5, arg_6, first_wrong_idx,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -23397,17 +26212,37 @@ pub fn assertion_message_cmpstrv(domain : String, file : String, line : Int, fun
 
 ///|
 #borrow(p_0, p_1, p_3, p_4, p_5)
-extern "C" fn c_g_assertion_message_error_function_(p_0 : String, p_1 : String, p_2 : Int, p_3 : String, p_4 : String, p_5 : @LinuxRuntime.BoxedHandle, p_6 : UInt, p_7 : Int) -> Unit = "mbt_glib_g_assertion_message_error"
+extern "C" fn c_g_assertion_message_error_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : String,
+  p_5 : @LinuxRuntime.BoxedHandle,
+  p_6 : UInt32,
+  p_7 : Int32,
+) -> Unit = "mbt_glib_g_assertion_message_error"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.assertion_message_error.html>
-pub fn assertion_message_error(domain : String, file : String, line : Int, func : String, expr : String, error : GError, error_domain : UInt, error_code : Int) -> Unit {
+pub fn assertion_message_error(
+  domain : String,
+  file : String,
+  line : Int32,
+  func : String,
+  expr : String,
+  error : GError,
+  error_domain : UInt32,
+  error_code : Int32,
+) -> Unit {
   let arg_0 = domain
   let arg_1 = file
   let arg_3 = func
   let arg_4 = expr
   let arg_5 = error.as_boxed()
-  c_g_assertion_message_error_function_(arg_0, arg_1, line, arg_3, arg_4, arg_5, error_domain, error_code)
+  c_g_assertion_message_error_function_(
+    arg_0, arg_1, line, arg_3, arg_4, arg_5, error_domain, error_code,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -23416,49 +26251,54 @@ pub fn assertion_message_error(domain : String, file : String, line : Int, func 
 }
 
 ///|
-extern "C" fn c_g_atomic_ref_count_compare_function_(p_0 : Int, p_1 : Int) -> Bool = "mbt_glib_g_atomic_ref_count_compare"
+extern "C" fn c_g_atomic_ref_count_compare_function_(
+  p_0 : Int32,
+  p_1 : Int32,
+) -> Bool = "mbt_glib_g_atomic_ref_count_compare"
 
 ///|
 /// Atomically compares the current value of @arc with @val.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.atomic_ref_count_compare.html>
-pub fn atomic_ref_count_compare(arc : Int, val : Int) -> Bool {
+pub fn atomic_ref_count_compare(arc : Int32, val : Int32) -> Bool {
   let raw = c_g_atomic_ref_count_compare_function_(arc, val)
   raw
 }
 
 ///|
-extern "C" fn c_g_atomic_ref_count_dec_function_(p_0 : Int) -> Bool = "mbt_glib_g_atomic_ref_count_dec"
+extern "C" fn c_g_atomic_ref_count_dec_function_(p_0 : Int32) -> Bool = "mbt_glib_g_atomic_ref_count_dec"
 
 ///|
 /// Atomically decreases the reference count.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.atomic_ref_count_dec.html>
-pub fn atomic_ref_count_dec(arc : Int) -> Bool {
+pub fn atomic_ref_count_dec(arc : Int32) -> Bool {
   let raw = c_g_atomic_ref_count_dec_function_(arc)
   raw
 }
 
 ///|
-extern "C" fn c_g_atomic_ref_count_inc_function_(p_0 : Int) -> Unit = "mbt_glib_g_atomic_ref_count_inc"
+extern "C" fn c_g_atomic_ref_count_inc_function_(p_0 : Int32) -> Unit = "mbt_glib_g_atomic_ref_count_inc"
 
 ///|
 /// Atomically increases the reference count.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.atomic_ref_count_inc.html>
-pub fn atomic_ref_count_inc(arc : Int) -> Unit {
+pub fn atomic_ref_count_inc(arc : Int32) -> Unit {
   c_g_atomic_ref_count_inc_function_(arc)
 }
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_g_atomic_ref_count_init_function_(out_buf : FixedArray[UInt64]) -> Unit = "mbt_glib_g_atomic_ref_count_init"
+extern "C" fn c_g_atomic_ref_count_init_function_(
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_glib_g_atomic_ref_count_init"
 
 ///|
 /// Initializes a reference count variable to 1.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.atomic_ref_count_init.html>
-pub fn atomic_ref_count_init() -> Int {
+pub fn atomic_ref_count_init() -> Int32 {
   let out_buf : FixedArray[UInt64] = [0UL]
   c_g_atomic_ref_count_init_function_(out_buf)
   out_buf[0].to_int()
@@ -23482,7 +26322,7 @@ pub fn basename(file_name : String) -> String {
 }
 
 ///|
-extern "C" fn c_g_bit_nth_lsf_function_(p_0 : UInt64, p_1 : Int) -> Int = "mbt_glib_g_bit_nth_lsf"
+extern "C" fn c_g_bit_nth_lsf_function_(p_0 : UInt64, p_1 : Int32) -> Int32 = "mbt_glib_g_bit_nth_lsf"
 
 ///|
 /// Find the position of the first bit set in @mask, searching
@@ -23490,13 +26330,13 @@ extern "C" fn c_g_bit_nth_lsf_function_(p_0 : UInt64, p_1 : Int) -> Int = "mbt_g
 /// from 0 (least significant) to sizeof(#gulong) * 8 - 1 (31 or 63,
 ///
 /// Docs: <https://docs.gtk.org/glib/func.bit_nth_lsf.html>
-pub fn bit_nth_lsf(mask : UInt64, nth_bit : Int) -> Int {
+pub fn bit_nth_lsf(mask : UInt64, nth_bit : Int32) -> Int32 {
   let raw = c_g_bit_nth_lsf_function_(mask, nth_bit)
   raw
 }
 
 ///|
-extern "C" fn c_g_bit_nth_msf_function_(p_0 : UInt64, p_1 : Int) -> Int = "mbt_glib_g_bit_nth_msf"
+extern "C" fn c_g_bit_nth_msf_function_(p_0 : UInt64, p_1 : Int32) -> Int32 = "mbt_glib_g_bit_nth_msf"
 
 ///|
 /// Find the position of the first bit set in @mask, searching
@@ -23504,20 +26344,20 @@ extern "C" fn c_g_bit_nth_msf_function_(p_0 : UInt64, p_1 : Int) -> Int = "mbt_g
 /// from 0 (least significant) to sizeof(#gulong) * 8 - 1 (31 or 63,
 ///
 /// Docs: <https://docs.gtk.org/glib/func.bit_nth_msf.html>
-pub fn bit_nth_msf(mask : UInt64, nth_bit : Int) -> Int {
+pub fn bit_nth_msf(mask : UInt64, nth_bit : Int32) -> Int32 {
   let raw = c_g_bit_nth_msf_function_(mask, nth_bit)
   raw
 }
 
 ///|
-extern "C" fn c_g_bit_storage_function_(p_0 : UInt64) -> UInt = "mbt_glib_g_bit_storage"
+extern "C" fn c_g_bit_storage_function_(p_0 : UInt64) -> UInt32 = "mbt_glib_g_bit_storage"
 
 ///|
 /// Gets the number of bits used to hold @number,
 /// e.g. if @number is 4, 3 bits are needed.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.bit_storage.html>
-pub fn bit_storage(number : UInt64) -> UInt {
+pub fn bit_storage(number : UInt64) -> UInt32 {
   let raw = c_g_bit_storage_function_(number)
   raw
 }
@@ -23549,7 +26389,10 @@ pub fn build_filenamev(args : ArrayView[String]) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_build_pathv_function_(p_0 : String, p_1 : FixedArray[String]) -> String = "mbt_glib_g_build_pathv"
+extern "C" fn c_g_build_pathv_function_(
+  p_0 : String,
+  p_1 : FixedArray[String],
+) -> String = "mbt_glib_g_build_pathv"
 
 ///|
 /// Behaves exactly like g_build_path(), but takes the path elements
@@ -23567,14 +26410,20 @@ pub fn build_pathv(separator : String, args : ArrayView[String]) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_canonicalize_filename_function_(p_0 : String, p_1 : String) -> String = "mbt_glib_g_canonicalize_filename"
+extern "C" fn c_g_canonicalize_filename_function_(
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_canonicalize_filename"
 
 ///|
 /// Gets the canonical file name from @filename. All triple slashes are turned into
 /// single slashes, and all `..` and `.`s resolved against @relative_to.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.canonicalize_filename.html>
-pub fn canonicalize_filename(filename : String, relative_to? : String) -> String {
+pub fn canonicalize_filename(
+  filename : String,
+  relative_to? : String,
+) -> String {
   let arg_0 = filename
   let arg_1 = @LinuxRuntime.string_or_null(relative_to)
   let raw = c_g_canonicalize_filename_function_(arg_0, arg_1)
@@ -23585,14 +26434,14 @@ pub fn canonicalize_filename(filename : String, relative_to? : String) -> String
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_chdir_function_(p_0 : String) -> Int = "mbt_glib_g_chdir"
+extern "C" fn c_g_chdir_function_(p_0 : String) -> Int32 = "mbt_glib_g_chdir"
 
 ///|
 /// A wrapper for the POSIX chdir() function. The function changes the
 /// current directory of the process to @path.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.chdir.html>
-pub fn chdir(path : String) -> Int {
+pub fn chdir(path : String) -> Int32 {
   let arg_0 = path
   let raw = c_g_chdir_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -23600,41 +26449,69 @@ pub fn chdir(path : String) -> Int {
 }
 
 ///|
-extern "C" fn c_glib_check_version_function_(p_0 : UInt, p_1 : UInt, p_2 : UInt) -> String = "mbt_glib_check_version"
+extern "C" fn c_glib_check_version_function_(
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+) -> String = "mbt_glib_check_version"
 
 ///|
 /// Checks that the GLib library in use is compatible with the
 /// given version.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.check_version.html>
-pub fn check_version(required_major : UInt, required_minor : UInt, required_micro : UInt) -> String? {
-  let raw = c_glib_check_version_function_(required_major, required_minor, required_micro)
+pub fn check_version(
+  required_major : UInt32,
+  required_minor : UInt32,
+  required_micro : UInt32,
+) -> String? {
+  let raw = c_glib_check_version_function_(
+    required_major, required_minor, required_micro,
+  )
   @LinuxRuntime.string_or_none(raw)
 }
 
 ///|
 #borrow(cb_closure)
-extern "C" fn c_g_child_watch_add_full_function_(p_0 : Int, p_1 : Int, cb_has : Bool, cb_invoke : FuncRef[((Int, Int) -> Unit, Int, Int) -> Unit], cb_closure : (Int, Int) -> Unit) -> UInt = "mbt_glib_g_child_watch_add_full"
+extern "C" fn c_g_child_watch_add_full_function_(
+  p_0 : Int32,
+  p_1 : Int32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[((Int32, Int32) -> Unit, Int32, Int32) -> Unit],
+  cb_closure : (Int32, Int32) -> Unit,
+) -> UInt32 = "mbt_glib_g_child_watch_add_full"
 
 ///|
 /// Sets a function to be called when the child indicated by @pid
 /// exits, at the priority @priority.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.child_watch_add_full.html>
-pub fn child_watch_add_full(priority : Int, pid : Int, function : (Int, Int) -> Unit) -> UInt {
-  let cb_wrapped : (Int, Int) -> Unit = fn(w_0, w_1) { (function)(w_0, w_1) }
-  let raw = c_g_child_watch_add_full_function_(priority, pid, true, fn(g, x_0, x_1) { g(x_0, x_1) }, cb_wrapped)
+pub fn child_watch_add_full(
+  priority : Int32,
+  pid : Int32,
+  function : (Int32, Int32) -> Unit,
+) -> UInt32 {
+  let cb_wrapped : (Int32, Int32) -> Unit = fn(w_0, w_1) { function(w_0, w_1) }
+  let raw = c_g_child_watch_add_full_function_(
+    priority,
+    pid,
+    true,
+    fn(g, x_0, x_1) { g(x_0, x_1) },
+    cb_wrapped,
+  )
   raw
 }
 
 ///|
-extern "C" fn c_g_child_watch_source_new_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_child_watch_source_new"
+extern "C" fn c_g_child_watch_source_new_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_child_watch_source_new"
 
 ///|
 /// Creates a new child watch source.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.child_watch_source_new.html>
-pub fn child_watch_source_new(pid : Int) -> Source {
+pub fn child_watch_source_new(pid : Int32) -> Source {
   let raw = c_g_child_watch_source_new_function_(pid)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Source::from_boxed(h)
@@ -23644,14 +26521,14 @@ pub fn child_watch_source_new(pid : Int) -> Source {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_chmod_function_(p_0 : String, p_1 : Int) -> Int = "mbt_glib_g_chmod"
+extern "C" fn c_g_chmod_function_(p_0 : String, p_1 : Int32) -> Int32 = "mbt_glib_g_chmod"
 
 ///|
 /// A wrapper for the POSIX chmod() function. The chmod() function is
 /// used to set the permissions of a file system object.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.chmod.html>
-pub fn chmod(filename : String, mode : Int) -> Int {
+pub fn chmod(filename : String, mode : Int32) -> Int32 {
   let arg_0 = filename
   let raw = c_g_chmod_function_(arg_0, mode)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -23672,7 +26549,7 @@ pub fn clear_error() -> Unit raise @LinuxRuntime.GError {
 }
 
 ///|
-extern "C" fn c_g_close_function_(p_0 : Int) -> Bool = "mbt_glib_g_close"
+extern "C" fn c_g_close_function_(p_0 : Int32) -> Bool = "mbt_glib_g_close"
 
 ///|
 /// This wraps the close() call. In case of error, %errno will be
@@ -23680,7 +26557,7 @@ extern "C" fn c_g_close_function_(p_0 : Int) -> Bool = "mbt_glib_g_close"
 /// In case of success, %errno is undefined.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.close.html>
-pub fn close(fd : Int) -> Bool raise @LinuxRuntime.GError {
+pub fn close(fd : Int32) -> Bool raise @LinuxRuntime.GError {
   let raw = c_g_close_function_(fd)
   @LinuxRuntime.check_gerror()
   raw
@@ -23688,7 +26565,10 @@ pub fn close(fd : Int) -> Bool raise @LinuxRuntime.GError {
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_compute_checksum_for_bytes_function_(p_0 : Int, p_1 : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_compute_checksum_for_bytes"
+extern "C" fn c_g_compute_checksum_for_bytes_function_(
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_compute_checksum_for_bytes"
 
 ///|
 /// Computes the checksum for a binary @data. This is a
@@ -23696,16 +26576,25 @@ extern "C" fn c_g_compute_checksum_for_bytes_function_(p_0 : Int, p_1 : @LinuxRu
 /// and g_checksum_free().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.compute_checksum_for_bytes.html>
-pub fn compute_checksum_for_bytes(checksum_type : ChecksumType, data : Bytes) -> String? {
+pub fn compute_checksum_for_bytes(
+  checksum_type : ChecksumType,
+  data : Bytes,
+) -> String? {
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(data)
-  let raw = c_g_compute_checksum_for_bytes_function_(checksum_type.to_raw(), arg_1)
+  let raw = c_g_compute_checksum_for_bytes_function_(
+    checksum_type.to_raw(),
+    arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.string_or_none(raw)
 }
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_compute_checksum_for_data_function_(p_0 : Int, p_1 : Bytes) -> String = "mbt_glib_g_compute_checksum_for_data"
+extern "C" fn c_g_compute_checksum_for_data_function_(
+  p_0 : Int32,
+  p_1 : Bytes,
+) -> String = "mbt_glib_g_compute_checksum_for_data"
 
 ///|
 /// Computes the checksum for a binary @data of @length. This is a
@@ -23713,31 +26602,53 @@ extern "C" fn c_g_compute_checksum_for_data_function_(p_0 : Int, p_1 : Bytes) ->
 /// and g_checksum_free().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.compute_checksum_for_data.html>
-pub fn compute_checksum_for_data(checksum_type : ChecksumType, data : Bytes) -> String? {
+pub fn compute_checksum_for_data(
+  checksum_type : ChecksumType,
+  data : Bytes,
+) -> String? {
   let arg_1 = data
-  let raw = c_g_compute_checksum_for_data_function_(checksum_type.to_raw(), arg_1)
+  let raw = c_g_compute_checksum_for_data_function_(
+    checksum_type.to_raw(),
+    arg_1,
+  )
   @LinuxRuntime.keep_alive_bytes(arg_1)
   @LinuxRuntime.string_or_none(raw)
 }
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_compute_checksum_for_string_function_(p_0 : Int, p_1 : String, p_2 : Int64) -> String = "mbt_glib_g_compute_checksum_for_string"
+extern "C" fn c_g_compute_checksum_for_string_function_(
+  p_0 : Int32,
+  p_1 : String,
+  p_2 : Int64,
+) -> String = "mbt_glib_g_compute_checksum_for_string"
 
 ///|
 /// Computes the checksum of a string.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.compute_checksum_for_string.html>
-pub fn compute_checksum_for_string(checksum_type : ChecksumType, str : String, length : Int64) -> String? {
+pub fn compute_checksum_for_string(
+  checksum_type : ChecksumType,
+  str : String,
+  length : Int64,
+) -> String? {
   let arg_1 = str
-  let raw = c_g_compute_checksum_for_string_function_(checksum_type.to_raw(), arg_1, length)
+  let raw = c_g_compute_checksum_for_string_function_(
+    checksum_type.to_raw(),
+    arg_1,
+    length,
+  )
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.string_or_none(raw)
 }
 
 ///|
 #borrow(p_1, p_2)
-extern "C" fn c_g_compute_hmac_for_bytes_function_(p_0 : Int, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> String = "mbt_glib_g_compute_hmac_for_bytes"
+extern "C" fn c_g_compute_hmac_for_bytes_function_(
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_glib_g_compute_hmac_for_bytes"
 
 ///|
 /// Computes the HMAC for a binary @data. This is a
@@ -23745,10 +26656,18 @@ extern "C" fn c_g_compute_hmac_for_bytes_function_(p_0 : Int, p_1 : @LinuxRuntim
 /// and g_hmac_unref().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.compute_hmac_for_bytes.html>
-pub fn compute_hmac_for_bytes(digest_type : ChecksumType, key : Bytes, data : Bytes) -> String {
+pub fn compute_hmac_for_bytes(
+  digest_type : ChecksumType,
+  key : Bytes,
+  data : Bytes,
+) -> String {
   let arg_1 = @LinuxRuntime.gbytes_from_bytes(key)
   let arg_2 = @LinuxRuntime.gbytes_from_bytes(data)
-  let raw = c_g_compute_hmac_for_bytes_function_(digest_type.to_raw(), arg_1, arg_2)
+  let raw = c_g_compute_hmac_for_bytes_function_(
+    digest_type.to_raw(),
+    arg_1,
+    arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
   raw
@@ -23756,7 +26675,11 @@ pub fn compute_hmac_for_bytes(digest_type : ChecksumType, key : Bytes, data : By
 
 ///|
 #borrow(p_1, p_2)
-extern "C" fn c_g_compute_hmac_for_data_function_(p_0 : Int, p_1 : Bytes, p_2 : Bytes) -> String = "mbt_glib_g_compute_hmac_for_data"
+extern "C" fn c_g_compute_hmac_for_data_function_(
+  p_0 : Int32,
+  p_1 : Bytes,
+  p_2 : Bytes,
+) -> String = "mbt_glib_g_compute_hmac_for_data"
 
 ///|
 /// Computes the HMAC for a binary @data of @length. This is a
@@ -23764,10 +26687,18 @@ extern "C" fn c_g_compute_hmac_for_data_function_(p_0 : Int, p_1 : Bytes, p_2 : 
 /// and g_hmac_unref().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.compute_hmac_for_data.html>
-pub fn compute_hmac_for_data(digest_type : ChecksumType, key : Bytes, data : Bytes) -> String {
+pub fn compute_hmac_for_data(
+  digest_type : ChecksumType,
+  key : Bytes,
+  data : Bytes,
+) -> String {
   let arg_1 = key
   let arg_2 = data
-  let raw = c_g_compute_hmac_for_data_function_(digest_type.to_raw(), arg_1, arg_2)
+  let raw = c_g_compute_hmac_for_data_function_(
+    digest_type.to_raw(),
+    arg_1,
+    arg_2,
+  )
   @LinuxRuntime.keep_alive_bytes(arg_1)
   @LinuxRuntime.keep_alive_bytes(arg_2)
   raw
@@ -23775,34 +26706,49 @@ pub fn compute_hmac_for_data(digest_type : ChecksumType, key : Bytes, data : Byt
 
 ///|
 #borrow(p_1, p_2)
-extern "C" fn c_g_compute_hmac_for_string_function_(p_0 : Int, p_1 : Bytes, p_2 : String, p_3 : Int64) -> String = "mbt_glib_g_compute_hmac_for_string"
+extern "C" fn c_g_compute_hmac_for_string_function_(
+  p_0 : Int32,
+  p_1 : Bytes,
+  p_2 : String,
+  p_3 : Int64,
+) -> String = "mbt_glib_g_compute_hmac_for_string"
 
 ///|
 /// Computes the HMAC for a string.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.compute_hmac_for_string.html>
-pub fn compute_hmac_for_string(digest_type : ChecksumType, key : Bytes, str : String, length : Int64) -> String {
+pub fn compute_hmac_for_string(
+  digest_type : ChecksumType,
+  key : Bytes,
+  str : String,
+  length : Int64,
+) -> String {
   let arg_1 = key
   let arg_2 = str
-  let raw = c_g_compute_hmac_for_string_function_(digest_type.to_raw(), arg_1, arg_2, length)
+  let raw = c_g_compute_hmac_for_string_function_(
+    digest_type.to_raw(),
+    arg_1,
+    arg_2,
+    length,
+  )
   @LinuxRuntime.keep_alive_bytes(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
   raw
 }
 
 ///|
-extern "C" fn c_g_convert_error_quark_function_() -> UInt = "mbt_glib_g_convert_error_quark"
+extern "C" fn c_g_convert_error_quark_function_() -> UInt32 = "mbt_glib_g_convert_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.convert_error_quark.html>
-pub fn convert_error_quark() -> UInt {
+pub fn convert_error_quark() -> UInt32 {
   let raw = c_g_convert_error_quark_function_()
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_creat_function_(p_0 : String, p_1 : Int) -> Int = "mbt_glib_g_creat"
+extern "C" fn c_g_creat_function_(p_0 : String, p_1 : Int32) -> Int32 = "mbt_glib_g_creat"
 
 ///|
 /// A wrapper for the POSIX creat() function. The creat() function is
@@ -23810,7 +26756,7 @@ extern "C" fn c_g_creat_function_(p_0 : String, p_1 : Int) -> Int = "mbt_glib_g_
 /// if necessary.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.creat.html>
-pub fn creat(filename : String, mode : Int) -> Int {
+pub fn creat(filename : String, mode : Int32) -> Int32 {
   let arg_0 = filename
   let raw = c_g_creat_function_(arg_0, mode)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -23819,7 +26765,11 @@ pub fn creat(filename : String, mode : Int) -> Int {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_dcgettext_function_(p_0 : String, p_1 : String, p_2 : Int) -> String = "mbt_glib_g_dcgettext"
+extern "C" fn c_g_dcgettext_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+) -> String = "mbt_glib_g_dcgettext"
 
 ///|
 /// This is a variant of g_dgettext() that allows specifying a locale
@@ -23827,7 +26777,7 @@ extern "C" fn c_g_dcgettext_function_(p_0 : String, p_1 : String, p_2 : Int) -> 
 /// more information about how this functions differs from calling
 ///
 /// Docs: <https://docs.gtk.org/glib/func.dcgettext.html>
-pub fn dcgettext(domain : String?, msgid : String, category : Int) -> String {
+pub fn dcgettext(domain : String?, msgid : String, category : Int32) -> String {
   let arg_0 = @LinuxRuntime.string_or_null(domain)
   let arg_1 = msgid
   let raw = c_g_dcgettext_function_(arg_0, arg_1, category)
@@ -23857,7 +26807,12 @@ pub fn dgettext(domain : String?, msgid : String) -> String {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_dngettext_function_(p_0 : String, p_1 : String, p_2 : String, p_3 : UInt64) -> String = "mbt_glib_g_dngettext"
+extern "C" fn c_g_dngettext_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt64,
+) -> String = "mbt_glib_g_dngettext"
 
 ///|
 /// This function is a wrapper of dngettext() which does not translate
@@ -23865,7 +26820,12 @@ extern "C" fn c_g_dngettext_function_(p_0 : String, p_1 : String, p_2 : String, 
 /// translations for the current locale.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.dngettext.html>
-pub fn dngettext(domain : String?, msgid : String, msgid_plural : String, n : UInt64) -> String {
+pub fn dngettext(
+  domain : String?,
+  msgid : String,
+  msgid_plural : String,
+  n : UInt64,
+) -> String {
   let arg_0 = @LinuxRuntime.string_or_null(domain)
   let arg_1 = msgid
   let arg_2 = msgid_plural
@@ -23878,7 +26838,11 @@ pub fn dngettext(domain : String?, msgid : String, msgid_plural : String, n : UI
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_dpgettext_function_(p_0 : String, p_1 : String, p_2 : UInt64) -> String = "mbt_glib_g_dpgettext"
+extern "C" fn c_g_dpgettext_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt64,
+) -> String = "mbt_glib_g_dpgettext"
 
 ///|
 /// This function is a variant of g_dgettext() which supports
@@ -23886,7 +26850,11 @@ extern "C" fn c_g_dpgettext_function_(p_0 : String, p_1 : String, p_2 : UInt64) 
 /// '\004' character to separate the message context and
 ///
 /// Docs: <https://docs.gtk.org/glib/func.dpgettext.html>
-pub fn dpgettext(domain : String?, msgctxtid : String, msgidoffset : UInt64) -> String {
+pub fn dpgettext(
+  domain : String?,
+  msgctxtid : String,
+  msgidoffset : UInt64,
+) -> String {
   let arg_0 = @LinuxRuntime.string_or_null(domain)
   let arg_1 = msgctxtid
   let raw = c_g_dpgettext_function_(arg_0, arg_1, msgidoffset)
@@ -23897,7 +26865,11 @@ pub fn dpgettext(domain : String?, msgctxtid : String, msgidoffset : UInt64) -> 
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_g_dpgettext2_function_(p_0 : String, p_1 : String, p_2 : String) -> String = "mbt_glib_g_dpgettext2"
+extern "C" fn c_g_dpgettext2_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : String,
+) -> String = "mbt_glib_g_dpgettext2"
 
 ///|
 /// This function is a variant of g_dgettext() which supports
@@ -23918,7 +26890,10 @@ pub fn dpgettext2(domain : String?, context : String, msgid : String) -> String 
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_environ_getenv_function_(p_0 : FixedArray[String], p_1 : String) -> String = "mbt_glib_g_environ_getenv"
+extern "C" fn c_g_environ_getenv_function_(
+  p_0 : FixedArray[String],
+  p_1 : String,
+) -> String = "mbt_glib_g_environ_getenv"
 
 ///|
 /// Returns the value of the environment variable @variable in the
@@ -23935,23 +26910,23 @@ pub fn environ_getenv(envp : ArrayView[String]?, variable : String) -> String? {
 }
 
 ///|
-extern "C" fn c_g_file_error_from_errno_function_(p_0 : Int) -> Int = "mbt_glib_g_file_error_from_errno"
+extern "C" fn c_g_file_error_from_errno_function_(p_0 : Int32) -> Int32 = "mbt_glib_g_file_error_from_errno"
 
 ///|
 /// Gets a #GFileError constant based on the passed-in @err_no.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.file_error_from_errno.html>
-pub fn file_error_from_errno(err_no : Int) -> FileError {
+pub fn file_error_from_errno(err_no : Int32) -> FileError {
   let raw = c_g_file_error_from_errno_function_(err_no)
   FileError::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_g_file_error_quark_function_() -> UInt = "mbt_glib_g_file_error_quark"
+extern "C" fn c_g_file_error_quark_function_() -> UInt32 = "mbt_glib_g_file_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.file_error_quark.html>
-pub fn file_error_quark() -> UInt {
+pub fn file_error_quark() -> UInt32 {
   let raw = c_g_file_error_quark_function_()
   raw
 }
@@ -23975,7 +26950,10 @@ pub fn file_read_link(filename : String) -> String raise @LinuxRuntime.GError {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_file_set_contents_function_(p_0 : String, p_1 : Bytes) -> Bool = "mbt_glib_g_file_set_contents"
+extern "C" fn c_g_file_set_contents_function_(
+  p_0 : String,
+  p_1 : Bytes,
+) -> Bool = "mbt_glib_g_file_set_contents"
 
 ///|
 /// Writes all of @contents to a file named @filename. This is a convenience
@@ -23983,7 +26961,10 @@ extern "C" fn c_g_file_set_contents_function_(p_0 : String, p_1 : Bytes) -> Bool
 /// `G_FILE_SET_CONTENTS_CONSISTENT | G_FILE_SET_CONTENTS_ONLY_EXISTING` and
 ///
 /// Docs: <https://docs.gtk.org/glib/func.file_set_contents.html>
-pub fn file_set_contents(filename : String, contents : Bytes) -> Bool raise @LinuxRuntime.GError {
+pub fn file_set_contents(
+  filename : String,
+  contents : Bytes,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = filename
   let arg_1 = contents
   let raw = c_g_file_set_contents_function_(arg_0, arg_1)
@@ -23995,14 +26976,24 @@ pub fn file_set_contents(filename : String, contents : Bytes) -> Bool raise @Lin
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_file_set_contents_full_function_(p_0 : String, p_1 : Bytes, p_2 : UInt, p_3 : Int) -> Bool = "mbt_glib_g_file_set_contents_full"
+extern "C" fn c_g_file_set_contents_full_function_(
+  p_0 : String,
+  p_1 : Bytes,
+  p_2 : UInt32,
+  p_3 : Int32,
+) -> Bool = "mbt_glib_g_file_set_contents_full"
 
 ///|
 /// Writes all of @contents to a file named @filename, with good error checking.
 /// If a file called @filename already exists it will be overwritten.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.file_set_contents_full.html>
-pub fn file_set_contents_full(filename : String, contents : Bytes, flags : FileSetContentsFlags, mode : Int) -> Bool raise @LinuxRuntime.GError {
+pub fn file_set_contents_full(
+  filename : String,
+  contents : Bytes,
+  flags : FileSetContentsFlags,
+  mode : Int32,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = filename
   let arg_1 = contents
   let raw = c_g_file_set_contents_full_function_(arg_0, arg_1, flags.raw, mode)
@@ -24014,7 +27005,7 @@ pub fn file_set_contents_full(filename : String, contents : Bytes, flags : FileS
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_file_test_function_(p_0 : String, p_1 : UInt) -> Bool = "mbt_glib_g_file_test"
+extern "C" fn c_g_file_test_function_(p_0 : String, p_1 : UInt32) -> Bool = "mbt_glib_g_file_test"
 
 ///|
 /// Returns %TRUE if any of the tests in the bitfield @test are
@@ -24022,7 +27013,10 @@ extern "C" fn c_g_file_test_function_(p_0 : String, p_1 : UInt) -> Bool = "mbt_g
 /// will return %TRUE if the file exists; the check whether it's a
 ///
 /// Docs: <https://docs.gtk.org/glib/func.file_test.html>
-pub fn file_test(filename : String, test_? : FileTest = FileTest::empty()) -> Bool {
+pub fn file_test(
+  filename : String,
+  test_~ : FileTest = FileTest::empty(),
+) -> Bool {
   let arg_0 = filename
   let raw = c_g_file_test_function_(arg_0, test_.raw)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -24065,14 +27059,20 @@ pub fn filename_display_name(filename : String) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_filename_to_uri_function_(p_0 : String, p_1 : String) -> String = "mbt_glib_g_filename_to_uri"
+extern "C" fn c_g_filename_to_uri_function_(
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_filename_to_uri"
 
 ///|
 /// Converts an absolute filename to an escaped ASCII-encoded URI, with the path
 /// component following Section 3.3. of RFC 2396.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.filename_to_uri.html>
-pub fn filename_to_uri(filename : String, hostname? : String) -> String raise @LinuxRuntime.GError {
+pub fn filename_to_uri(
+  filename : String,
+  hostname? : String,
+) -> String raise @LinuxRuntime.GError {
   let arg_0 = filename
   let arg_1 = @LinuxRuntime.string_or_null(hostname)
   let raw = c_g_filename_to_uri_function_(arg_0, arg_1)
@@ -24128,19 +27128,25 @@ pub fn format_size_for_display(size : Int64) -> String {
 }
 
 ///|
-extern "C" fn c_g_format_size_full_function_(p_0 : UInt64, p_1 : UInt) -> String = "mbt_glib_g_format_size_full"
+extern "C" fn c_g_format_size_full_function_(
+  p_0 : UInt64,
+  p_1 : UInt32,
+) -> String = "mbt_glib_g_format_size_full"
 
 ///|
 /// Formats a size.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.format_size_full.html>
-pub fn format_size_full(size : UInt64, flags? : FormatSizeFlags = FormatSizeFlags::empty()) -> String {
+pub fn format_size_full(
+  size : UInt64,
+  flags~ : FormatSizeFlags = FormatSizeFlags::empty(),
+) -> String {
   let raw = c_g_format_size_full_function_(size, flags.raw)
   raw
 }
 
 ///|
-extern "C" fn c_g_fsync_function_(p_0 : Int) -> Int = "mbt_glib_g_fsync"
+extern "C" fn c_g_fsync_function_(p_0 : Int32) -> Int32 = "mbt_glib_g_fsync"
 
 ///|
 /// A wrapper for the POSIX `fsync()` function. On Windows, `_commit()` will be
@@ -24148,7 +27154,7 @@ extern "C" fn c_g_fsync_function_(p_0 : Int) -> Int = "mbt_glib_g_fsync"
 /// The `fsync()` function is used to synchronize a file's in-core
 ///
 /// Docs: <https://docs.gtk.org/glib/func.fsync.html>
-pub fn fsync(fd : Int) -> Int {
+pub fn fsync(fd : Int32) -> Int32 {
   let raw = c_g_fsync_function_(fd)
   raw
 }
@@ -24217,7 +27223,9 @@ pub fn get_current_dir() -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_get_current_time_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_get_current_time"
+extern "C" fn c_g_get_current_time_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_get_current_time"
 
 ///|
 /// Queries the system wall-clock time.
@@ -24279,13 +27287,17 @@ pub fn get_language_names() -> Array[String] {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_get_language_names_with_category_function_(p_0 : String) -> FixedArray[String] = "mbt_glib_g_get_language_names_with_category"
+extern "C" fn c_g_get_language_names_with_category_function_(
+  p_0 : String,
+) -> FixedArray[String] = "mbt_glib_g_get_language_names_with_category"
 
 ///|
 /// Computes a list of applicable locale names with a locale category name.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.get_language_names_with_category.html>
-pub fn get_language_names_with_category(category_name : String) -> Array[String] {
+pub fn get_language_names_with_category(
+  category_name : String,
+) -> Array[String] {
   let arg_0 = category_name
   let raw = c_g_get_language_names_with_category_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -24294,7 +27306,9 @@ pub fn get_language_names_with_category(category_name : String) -> Array[String]
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_get_locale_variants_function_(p_0 : String) -> FixedArray[String] = "mbt_glib_g_get_locale_variants"
+extern "C" fn c_g_get_locale_variants_function_(
+  p_0 : String,
+) -> FixedArray[String] = "mbt_glib_g_get_locale_variants"
 
 ///|
 /// Gets a list of derived variants of @locale.
@@ -24320,7 +27334,7 @@ pub fn get_monotonic_time() -> Int64 {
 }
 
 ///|
-extern "C" fn c_g_get_num_processors_function_() -> UInt = "mbt_glib_g_get_num_processors"
+extern "C" fn c_g_get_num_processors_function_() -> UInt32 = "mbt_glib_g_get_num_processors"
 
 ///|
 /// Determine the approximate number of threads that the system will
@@ -24328,7 +27342,7 @@ extern "C" fn c_g_get_num_processors_function_() -> UInt = "mbt_glib_g_get_num_p
 /// used as a parameter to g_thread_pool_new() for CPU bound tasks and
 ///
 /// Docs: <https://docs.gtk.org/glib/func.get_num_processors.html>
-pub fn get_num_processors() -> UInt {
+pub fn get_num_processors() -> UInt32 {
   let raw = c_g_get_num_processors_function_()
   raw
 }
@@ -24492,7 +27506,7 @@ pub fn get_user_runtime_dir() -> String {
 }
 
 ///|
-extern "C" fn c_g_get_user_special_dir_function_(p_0 : Int) -> String = "mbt_glib_g_get_user_special_dir"
+extern "C" fn c_g_get_user_special_dir_function_(p_0 : Int32) -> String = "mbt_glib_g_get_user_special_dir"
 
 ///|
 /// Returns the full path of a special directory using its logical id.
@@ -24617,16 +27631,26 @@ pub fn hostname_to_unicode(hostname : String) -> String? {
 
 ///|
 #borrow(cb_closure)
-extern "C" fn c_g_idle_add_full_function_(p_0 : Int, cb_has : Bool, cb_invoke : FuncRef[(() -> Bool) -> Int], cb_closure : () -> Bool) -> UInt = "mbt_glib_g_idle_add_full"
+extern "C" fn c_g_idle_add_full_function_(
+  p_0 : Int32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Bool) -> Int32],
+  cb_closure : () -> Bool,
+) -> UInt32 = "mbt_glib_g_idle_add_full"
 
 ///|
 /// Adds a function to be called whenever there are no higher priority
 /// events pending.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.idle_add_full.html>
-pub fn idle_add_full(priority : Int, function : () -> Bool) -> UInt {
-  let cb_wrapped : () -> Bool = fn() { (function)() }
-  let raw = c_g_idle_add_full_function_(priority, true, fn(g) { if g() { 1 } else { 0 } }, cb_wrapped)
+pub fn idle_add_full(priority : Int32, function : () -> Bool) -> UInt32 {
+  let cb_wrapped : () -> Bool = fn() { function() }
+  let raw = c_g_idle_add_full_function_(
+    priority,
+    true,
+    fn(g) { if g() { 1 } else { 0 } },
+    cb_wrapped,
+  )
   raw
 }
 
@@ -24681,24 +27705,60 @@ pub fn intern_string(string : String?) -> String {
 
 ///|
 #borrow(p_0, cb_closure)
-extern "C" fn c_g_io_add_watch_full_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : UInt, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.BoxedHandle, UInt) -> Bool, @LinuxRuntime.NullableHandle, UInt) -> Int], cb_closure : (@LinuxRuntime.BoxedHandle, UInt) -> Bool) -> UInt = "mbt_glib_g_io_add_watch_full"
+extern "C" fn c_g_io_add_watch_full_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : UInt32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.BoxedHandle, UInt32) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      UInt32,
+    ) -> Int32,
+  ],
+  cb_closure : (@LinuxRuntime.BoxedHandle, UInt32) -> Bool,
+) -> UInt32 = "mbt_glib_g_io_add_watch_full"
 
 ///|
 /// Adds the #GIOChannel into the default main loop context
 /// with the given priority.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.io_add_watch_full.html>
-pub fn io_add_watch_full(channel : IOChannel, priority : Int, condition : IOCondition, func : (IOChannel, IOCondition) -> Bool) -> UInt {
+pub fn io_add_watch_full(
+  channel : IOChannel,
+  priority : Int32,
+  condition : IOCondition,
+  func : (IOChannel, IOCondition) -> Bool,
+) -> UInt32 {
   let arg_0 = channel.as_boxed()
-  let cb_wrapped : (@LinuxRuntime.BoxedHandle, UInt) -> Bool = fn(w_0, w_1) { (func)(IOChannel::from_boxed(w_0), IOCondition::from_raw(w_1)) }
-  let raw = c_g_io_add_watch_full_function_(arg_0, priority, condition.raw, true, fn(g, x_0, x_1) { if g(@LinuxRuntime.adopt_boxed(x_0).unwrap(), x_1) { 1 } else { 0 } }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.BoxedHandle, UInt32) -> Bool = fn(w_0, w_1) {
+    func(IOChannel::from_boxed(w_0), IOCondition::from_raw(w_1))
+  }
+  let raw = c_g_io_add_watch_full_function_(
+    arg_0,
+    priority,
+    condition.raw,
+    true,
+    fn(g, x_0, x_1) {
+      if g(@LinuxRuntime.adopt_boxed(x_0).unwrap(), x_1) {
+        1
+      } else {
+        0
+      }
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_io_create_watch_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_io_create_watch"
+extern "C" fn c_g_io_create_watch_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_io_create_watch"
 
 ///|
 /// Creates a #GSource that's dispatched when @condition is met for the
@@ -24706,7 +27766,10 @@ extern "C" fn c_g_io_create_watch_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1
 /// be dispatched when there's data available for reading.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.io_create_watch.html>
-pub fn io_create_watch(channel : IOChannel, condition? : IOCondition = IOCondition::empty()) -> Source {
+pub fn io_create_watch(
+  channel : IOChannel,
+  condition~ : IOCondition = IOCondition::empty(),
+) -> Source {
   let arg_0 = channel.as_boxed()
   let raw = c_g_io_create_watch_function_(arg_0, condition.raw)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -24742,20 +27805,23 @@ pub fn log_get_debug_enabled() -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_log_remove_handler_function_(p_0 : String, p_1 : UInt) -> Unit = "mbt_glib_g_log_remove_handler"
+extern "C" fn c_g_log_remove_handler_function_(
+  p_0 : String,
+  p_1 : UInt32,
+) -> Unit = "mbt_glib_g_log_remove_handler"
 
 ///|
 /// Removes the log handler.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_remove_handler.html>
-pub fn log_remove_handler(log_domain : String, handler_id : UInt) -> Unit {
+pub fn log_remove_handler(log_domain : String, handler_id : UInt32) -> Unit {
   let arg_0 = log_domain
   c_g_log_remove_handler_function_(arg_0, handler_id)
   @LinuxRuntime.keep_alive_string(arg_0)
 }
 
 ///|
-extern "C" fn c_g_log_set_always_fatal_function_(p_0 : UInt) -> UInt = "mbt_glib_g_log_set_always_fatal"
+extern "C" fn c_g_log_set_always_fatal_function_(p_0 : UInt32) -> UInt32 = "mbt_glib_g_log_set_always_fatal"
 
 ///|
 /// Sets the message levels which are always fatal, in any log domain.
@@ -24779,13 +27845,19 @@ pub fn log_set_debug_enabled(enabled : Bool) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_log_set_fatal_mask_function_(p_0 : String, p_1 : UInt) -> UInt = "mbt_glib_g_log_set_fatal_mask"
+extern "C" fn c_g_log_set_fatal_mask_function_(
+  p_0 : String,
+  p_1 : UInt32,
+) -> UInt32 = "mbt_glib_g_log_set_fatal_mask"
 
 ///|
 /// Sets the log levels which are fatal in the given domain.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_set_fatal_mask.html>
-pub fn log_set_fatal_mask(log_domain : String, fatal_mask : LogLevelFlags) -> LogLevelFlags {
+pub fn log_set_fatal_mask(
+  log_domain : String,
+  fatal_mask : LogLevelFlags,
+) -> LogLevelFlags {
   let arg_0 = log_domain
   let raw = c_g_log_set_fatal_mask_function_(arg_0, fatal_mask.raw)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -24794,43 +27866,81 @@ pub fn log_set_fatal_mask(log_domain : String, fatal_mask : LogLevelFlags) -> Lo
 
 ///|
 #borrow(p_0, cb_closure)
-extern "C" fn c_g_log_set_handler_full_function_(p_0 : String, p_1 : UInt, cb_has : Bool, cb_invoke : FuncRef[((String?, UInt, String) -> Unit, String, UInt, String) -> Unit], cb_closure : (String?, UInt, String) -> Unit) -> UInt = "mbt_glib_g_log_set_handler_full"
+extern "C" fn c_g_log_set_handler_full_function_(
+  p_0 : String,
+  p_1 : UInt32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    ((String?, UInt32, String) -> Unit, String, UInt32, String) -> Unit,
+  ],
+  cb_closure : (String?, UInt32, String) -> Unit,
+) -> UInt32 = "mbt_glib_g_log_set_handler_full"
 
 ///|
 /// Like [func@GLib.log_set_handler], but takes a destroy notify for the @user_data.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_set_handler_full.html>
-pub fn log_set_handler_full(log_domain : String?, log_levels : LogLevelFlags, log_func : (String?, LogLevelFlags, String) -> Unit) -> UInt {
+pub fn log_set_handler_full(
+  log_domain : String?,
+  log_levels : LogLevelFlags,
+  log_func : (String?, LogLevelFlags, String) -> Unit,
+) -> UInt32 {
   let arg_0 = @LinuxRuntime.string_or_null(log_domain)
-  let cb_wrapped : (String?, UInt, String) -> Unit = fn(w_0, w_1, w_2) { (log_func)(w_0, LogLevelFlags::from_raw(w_1), w_2) }
-  let raw = c_g_log_set_handler_full_function_(arg_0, log_levels.raw, true, fn(g, x_0, x_1, x_2) { g(@LinuxRuntime.string_or_none(x_0), x_1, x_2) }, cb_wrapped)
+  let cb_wrapped : (String?, UInt32, String) -> Unit = fn(w_0, w_1, w_2) {
+    log_func(w_0, LogLevelFlags::from_raw(w_1), w_2)
+  }
+  let raw = c_g_log_set_handler_full_function_(
+    arg_0,
+    log_levels.raw,
+    true,
+    fn(g, x_0, x_1, x_2) { g(@LinuxRuntime.string_or_none(x_0), x_1, x_2) },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   raw
 }
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_log_structured_array_function_(p_0 : UInt, p_1 : FixedArray[@LinuxRuntime.BoxedHandle]) -> Unit = "mbt_glib_g_log_structured_array"
+extern "C" fn c_g_log_structured_array_function_(
+  p_0 : UInt32,
+  p_1 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> Unit = "mbt_glib_g_log_structured_array"
 
 ///|
 /// Log a message with structured data.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_structured_array.html>
-pub fn log_structured_array(log_level : LogLevelFlags, fields : ArrayView[LogField]) -> Unit {
-  let arg_1 = FixedArray::makei((fields).length(), fn(idx_) { (fields)[idx_].as_boxed() })
+pub fn log_structured_array(
+  log_level : LogLevelFlags,
+  fields : ArrayView[LogField],
+) -> Unit {
+  let arg_1 = FixedArray::makei(fields.length(), fn(idx_) {
+    fields[idx_].as_boxed()
+  })
   c_g_log_structured_array_function_(log_level.raw, arg_1)
-  for x_ in arg_1 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_1 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
 }
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_g_log_variant_function_(p_0 : String, p_1 : UInt, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_glib_g_log_variant"
+extern "C" fn c_g_log_variant_function_(
+  p_0 : String,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_glib_g_log_variant"
 
 ///|
 /// Log a message with structured data, accepting the data within a [type@GLib.Variant].
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_variant.html>
-pub fn log_variant(log_domain : String?, log_level : LogLevelFlags, fields : Variant) -> Unit {
+pub fn log_variant(
+  log_domain : String?,
+  log_level : LogLevelFlags,
+  fields : Variant,
+) -> Unit {
   let arg_0 = @LinuxRuntime.string_or_null(log_domain)
   let arg_2 = fields.as_boxed()
   c_g_log_variant_function_(arg_0, log_level.raw, arg_2)
@@ -24840,7 +27950,9 @@ pub fn log_variant(log_domain : String?, log_level : LogLevelFlags, fields : Var
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_log_writer_default_set_debug_domains_function_(p_0 : String) -> Unit = "mbt_glib_g_log_writer_default_set_debug_domains"
+extern "C" fn c_g_log_writer_default_set_debug_domains_function_(
+  p_0 : String,
+) -> Unit = "mbt_glib_g_log_writer_default_set_debug_domains"
 
 ///|
 /// Reset the list of domains to be logged, that might be initially set by the
@@ -24854,7 +27966,9 @@ pub fn log_writer_default_set_debug_domains(domains : String?) -> Unit {
 }
 
 ///|
-extern "C" fn c_g_log_writer_default_set_use_stderr_function_(p_0 : Bool) -> Unit = "mbt_glib_g_log_writer_default_set_use_stderr"
+extern "C" fn c_g_log_writer_default_set_use_stderr_function_(
+  p_0 : Bool,
+) -> Unit = "mbt_glib_g_log_writer_default_set_use_stderr"
 
 ///|
 /// Configure whether the built-in log functions will output all log messages to
@@ -24867,14 +27981,20 @@ pub fn log_writer_default_set_use_stderr(use_stderr : Bool) -> Unit {
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_log_writer_default_would_drop_function_(p_0 : UInt, p_1 : String) -> Bool = "mbt_glib_g_log_writer_default_would_drop"
+extern "C" fn c_g_log_writer_default_would_drop_function_(
+  p_0 : UInt32,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_log_writer_default_would_drop"
 
 ///|
 /// Check whether [func@GLib.log_writer_default] and [func@GLib.log_default_handler] would
 /// ignore a message with the given domain and level.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_writer_default_would_drop.html>
-pub fn log_writer_default_would_drop(log_level : LogLevelFlags, log_domain? : String) -> Bool {
+pub fn log_writer_default_would_drop(
+  log_level : LogLevelFlags,
+  log_domain? : String,
+) -> Bool {
   let arg_1 = @LinuxRuntime.string_or_null(log_domain)
   let raw = c_g_log_writer_default_would_drop_function_(log_level.raw, arg_1)
   @LinuxRuntime.keep_alive_string(arg_1)
@@ -24883,22 +28003,38 @@ pub fn log_writer_default_would_drop(log_level : LogLevelFlags, log_domain? : St
 
 ///|
 #borrow(p_1)
-extern "C" fn c_g_log_writer_format_fields_function_(p_0 : UInt, p_1 : FixedArray[@LinuxRuntime.BoxedHandle], p_2 : Bool) -> String = "mbt_glib_g_log_writer_format_fields"
+extern "C" fn c_g_log_writer_format_fields_function_(
+  p_0 : UInt32,
+  p_1 : FixedArray[@LinuxRuntime.BoxedHandle],
+  p_2 : Bool,
+) -> String = "mbt_glib_g_log_writer_format_fields"
 
 ///|
 /// Format a structured log message as a string suitable for outputting to the
 /// terminal (or elsewhere).
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_writer_format_fields.html>
-pub fn log_writer_format_fields(log_level : LogLevelFlags, fields : ArrayView[LogField], use_color : Bool) -> String {
-  let arg_1 = FixedArray::makei((fields).length(), fn(idx_) { (fields)[idx_].as_boxed() })
-  let raw = c_g_log_writer_format_fields_function_(log_level.raw, arg_1, use_color)
-  for x_ in arg_1 { @LinuxRuntime.keep_alive_boxed(x_) }
+pub fn log_writer_format_fields(
+  log_level : LogLevelFlags,
+  fields : ArrayView[LogField],
+  use_color : Bool,
+) -> String {
+  let arg_1 = FixedArray::makei(fields.length(), fn(idx_) {
+    fields[idx_].as_boxed()
+  })
+  let raw = c_g_log_writer_format_fields_function_(
+    log_level.raw,
+    arg_1,
+    use_color,
+  )
+  for x_ in arg_1 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   raw
 }
 
 ///|
-extern "C" fn c_g_log_writer_is_journald_function_(p_0 : Int) -> Bool = "mbt_glib_g_log_writer_is_journald"
+extern "C" fn c_g_log_writer_is_journald_function_(p_0 : Int32) -> Bool = "mbt_glib_g_log_writer_is_journald"
 
 ///|
 /// Check whether the given @output_fd file descriptor is a connection to the
@@ -24906,20 +28042,20 @@ extern "C" fn c_g_log_writer_is_journald_function_(p_0 : Int) -> Bool = "mbt_gli
 /// `stderr`).
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_writer_is_journald.html>
-pub fn log_writer_is_journald(output_fd : Int) -> Bool {
+pub fn log_writer_is_journald(output_fd : Int32) -> Bool {
   let raw = c_g_log_writer_is_journald_function_(output_fd)
   raw
 }
 
 ///|
-extern "C" fn c_g_log_writer_supports_color_function_(p_0 : Int) -> Bool = "mbt_glib_g_log_writer_supports_color"
+extern "C" fn c_g_log_writer_supports_color_function_(p_0 : Int32) -> Bool = "mbt_glib_g_log_writer_supports_color"
 
 ///|
 /// Check whether the given @output_fd file descriptor supports
 /// [ANSI color escape sequences](https://en.wikipedia.org/wiki/ANSI_escape_code).
 ///
 /// Docs: <https://docs.gtk.org/glib/func.log_writer_supports_color.html>
-pub fn log_writer_supports_color(output_fd : Int) -> Bool {
+pub fn log_writer_supports_color(output_fd : Int32) -> Bool {
   let raw = c_g_log_writer_supports_color_function_(output_fd)
   raw
 }
@@ -24937,31 +28073,34 @@ pub fn main_current_source() -> Source? {
 }
 
 ///|
-extern "C" fn c_g_main_depth_function_() -> Int = "mbt_glib_g_main_depth"
+extern "C" fn c_g_main_depth_function_() -> Int32 = "mbt_glib_g_main_depth"
 
 ///|
 /// Returns the depth of the stack of calls to
 /// [method@GLib.MainContext.dispatch] on any #GMainContext in the current thread.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.main_depth.html>
-pub fn main_depth() -> Int {
+pub fn main_depth() -> Int32 {
   let raw = c_g_main_depth_function_()
   raw
 }
 
 ///|
-extern "C" fn c_g_markup_error_quark_function_() -> UInt = "mbt_glib_g_markup_error_quark"
+extern "C" fn c_g_markup_error_quark_function_() -> UInt32 = "mbt_glib_g_markup_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.markup_error_quark.html>
-pub fn markup_error_quark() -> UInt {
+pub fn markup_error_quark() -> UInt32 {
   let raw = c_g_markup_error_quark_function_()
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_markup_escape_text_function_(p_0 : String, p_1 : Int64) -> String = "mbt_glib_g_markup_escape_text"
+extern "C" fn c_g_markup_escape_text_function_(
+  p_0 : String,
+  p_1 : Int64,
+) -> String = "mbt_glib_g_markup_escape_text"
 
 ///|
 /// Escapes text so that the markup parser will parse it verbatim.
@@ -25005,7 +28144,7 @@ pub fn mem_profile() -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_mkdir_function_(p_0 : String, p_1 : Int) -> Int = "mbt_glib_g_mkdir"
+extern "C" fn c_g_mkdir_function_(p_0 : String, p_1 : Int32) -> Int32 = "mbt_glib_g_mkdir"
 
 ///|
 /// A wrapper for the POSIX mkdir() function. The mkdir() function
@@ -25013,7 +28152,7 @@ extern "C" fn c_g_mkdir_function_(p_0 : String, p_1 : Int) -> Int = "mbt_glib_g_
 /// The mode argument is ignored on Windows.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.mkdir.html>
-pub fn mkdir(filename : String, mode : Int) -> Int {
+pub fn mkdir(filename : String, mode : Int32) -> Int32 {
   let arg_0 = filename
   let raw = c_g_mkdir_function_(arg_0, mode)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25022,14 +28161,17 @@ pub fn mkdir(filename : String, mode : Int) -> Int {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_mkdir_with_parents_function_(p_0 : String, p_1 : Int) -> Int = "mbt_glib_g_mkdir_with_parents"
+extern "C" fn c_g_mkdir_with_parents_function_(
+  p_0 : String,
+  p_1 : Int32,
+) -> Int32 = "mbt_glib_g_mkdir_with_parents"
 
 ///|
 /// Create a directory if it doesn't already exist. Create intermediate
 /// parent directories as needed, too.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.mkdir_with_parents.html>
-pub fn mkdir_with_parents(pathname : String, mode : Int) -> Int {
+pub fn mkdir_with_parents(pathname : String, mode : Int32) -> Int32 {
   let arg_0 = pathname
   let raw = c_g_mkdir_with_parents_function_(arg_0, mode)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25037,11 +28179,11 @@ pub fn mkdir_with_parents(pathname : String, mode : Int) -> Int {
 }
 
 ///|
-extern "C" fn c_g_number_parser_error_quark_function_() -> UInt = "mbt_glib_g_number_parser_error_quark"
+extern "C" fn c_g_number_parser_error_quark_function_() -> UInt32 = "mbt_glib_g_number_parser_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.number_parser_error_quark.html>
-pub fn number_parser_error_quark() -> UInt {
+pub fn number_parser_error_quark() -> UInt32 {
   let raw = c_g_number_parser_error_quark_function_()
   raw
 }
@@ -25080,14 +28222,18 @@ pub fn on_error_stack_trace(prg_name : String?) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_open_function_(p_0 : String, p_1 : Int, p_2 : Int) -> Int = "mbt_glib_g_open"
+extern "C" fn c_g_open_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> Int32 = "mbt_glib_g_open"
 
 ///|
 /// A wrapper for the POSIX open() function. The open() function is
 /// used to convert a pathname into a file descriptor.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.open.html>
-pub fn open_(filename : String, flags : Int, mode : Int) -> Int {
+pub fn open_(filename : String, flags : Int32, mode : Int32) -> Int32 {
   let arg_0 = filename
   let raw = c_g_open_function_(arg_0, flags, mode)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25095,18 +28241,21 @@ pub fn open_(filename : String, flags : Int, mode : Int) -> Int {
 }
 
 ///|
-extern "C" fn c_g_option_error_quark_function_() -> UInt = "mbt_glib_g_option_error_quark"
+extern "C" fn c_g_option_error_quark_function_() -> UInt32 = "mbt_glib_g_option_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.option_error_quark.html>
-pub fn option_error_quark() -> UInt {
+pub fn option_error_quark() -> UInt32 {
   let raw = c_g_option_error_quark_function_()
   raw
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_parse_debug_string_function_(p_0 : String, p_1 : FixedArray[@LinuxRuntime.BoxedHandle]) -> UInt = "mbt_glib_g_parse_debug_string"
+extern "C" fn c_g_parse_debug_string_function_(
+  p_0 : String,
+  p_1 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> UInt32 = "mbt_glib_g_parse_debug_string"
 
 ///|
 /// Parses a string containing debugging options
@@ -25114,12 +28263,19 @@ extern "C" fn c_g_parse_debug_string_function_(p_0 : String, p_1 : FixedArray[@L
 /// within GDK and GTK to parse the debug options passed on the
 ///
 /// Docs: <https://docs.gtk.org/glib/func.parse_debug_string.html>
-pub fn parse_debug_string(string : String?, keys : ArrayView[DebugKey]) -> UInt {
+pub fn parse_debug_string(
+  string : String?,
+  keys : ArrayView[DebugKey],
+) -> UInt32 {
   let arg_0 = @LinuxRuntime.string_or_null(string)
-  let arg_1 = FixedArray::makei((keys).length(), fn(idx_) { (keys)[idx_].as_boxed() })
+  let arg_1 = FixedArray::makei(keys.length(), fn(idx_) {
+    keys[idx_].as_boxed()
+  })
   let raw = c_g_parse_debug_string_function_(arg_0, arg_1)
   @LinuxRuntime.keep_alive_string(arg_0)
-  for x_ in arg_1 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_1 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   raw
 }
 
@@ -25190,7 +28346,10 @@ pub fn path_skip_root(file_name : String) -> String? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_pattern_match_simple_function_(p_0 : String, p_1 : String) -> Bool = "mbt_glib_g_pattern_match_simple"
+extern "C" fn c_g_pattern_match_simple_function_(
+  p_0 : String,
+  p_1 : String,
+) -> Bool = "mbt_glib_g_pattern_match_simple"
 
 ///|
 /// Matches a string against a pattern given as a string.
@@ -25207,7 +28366,11 @@ pub fn pattern_match_simple(pattern : String, string : String) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_poll_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt, p_2 : Int) -> Int = "mbt_glib_g_poll"
+extern "C" fn c_g_poll_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+  p_2 : Int32,
+) -> Int32 = "mbt_glib_g_poll"
 
 ///|
 /// Polls @fds, as with the poll() system call, but portably. (On
@@ -25215,7 +28378,7 @@ extern "C" fn c_g_poll_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt, p_
 /// This is used internally by #GMainContext, but it can be called
 ///
 /// Docs: <https://docs.gtk.org/glib/func.poll.html>
-pub fn poll(fds : PollFD, nfds : UInt, timeout : Int) -> Int {
+pub fn poll(fds : PollFD, nfds : UInt32, timeout : Int32) -> Int32 {
   let arg_0 = fds.as_boxed()
   let raw = c_g_poll_function_(arg_0, nfds, timeout)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -25224,7 +28387,9 @@ pub fn poll(fds : PollFD, nfds : UInt, timeout : Int) -> Int {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_propagate_error_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_propagate_error"
+extern "C" fn c_g_propagate_error_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_propagate_error"
 
 ///|
 /// If @dest is %NULL, free @src; otherwise, moves @src into `*dest`.
@@ -25243,7 +28408,7 @@ pub fn propagate_error(src : GError) -> GError {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_quark_from_static_string_function_(p_0 : String) -> UInt = "mbt_glib_g_quark_from_static_string"
+extern "C" fn c_g_quark_from_static_string_function_(p_0 : String) -> UInt32 = "mbt_glib_g_quark_from_static_string"
 
 ///|
 /// Gets the #GQuark identifying the given (static) string. If the
@@ -25251,7 +28416,7 @@ extern "C" fn c_g_quark_from_static_string_function_(p_0 : String) -> UInt = "mb
 /// is created, linked to the given string.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.quark_from_static_string.html>
-pub fn quark_from_static_string(string : String?) -> UInt {
+pub fn quark_from_static_string(string : String?) -> UInt32 {
   let arg_0 = @LinuxRuntime.string_or_null(string)
   let raw = c_g_quark_from_static_string_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25260,7 +28425,7 @@ pub fn quark_from_static_string(string : String?) -> UInt {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_quark_from_string_function_(p_0 : String) -> UInt = "mbt_glib_g_quark_from_string"
+extern "C" fn c_g_quark_from_string_function_(p_0 : String) -> UInt32 = "mbt_glib_g_quark_from_string"
 
 ///|
 /// Gets the #GQuark identifying the given string. If the string does
@@ -25268,7 +28433,7 @@ extern "C" fn c_g_quark_from_string_function_(p_0 : String) -> UInt = "mbt_glib_
 /// using a copy of the string.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.quark_from_string.html>
-pub fn quark_from_string(string : String?) -> UInt {
+pub fn quark_from_string(string : String?) -> UInt32 {
   let arg_0 = @LinuxRuntime.string_or_null(string)
   let raw = c_g_quark_from_string_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25276,27 +28441,27 @@ pub fn quark_from_string(string : String?) -> UInt {
 }
 
 ///|
-extern "C" fn c_g_quark_to_string_function_(p_0 : UInt) -> String = "mbt_glib_g_quark_to_string"
+extern "C" fn c_g_quark_to_string_function_(p_0 : UInt32) -> String = "mbt_glib_g_quark_to_string"
 
 ///|
 /// Gets the string associated with the given #GQuark.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.quark_to_string.html>
-pub fn quark_to_string(quark : UInt) -> String {
+pub fn quark_to_string(quark : UInt32) -> String {
   let raw = c_g_quark_to_string_function_(quark)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_quark_try_string_function_(p_0 : String) -> UInt = "mbt_glib_g_quark_try_string"
+extern "C" fn c_g_quark_try_string_function_(p_0 : String) -> UInt32 = "mbt_glib_g_quark_try_string"
 
 ///|
 /// Gets the #GQuark associated with the given string, or 0 if string is
 /// %NULL or it has no associated #GQuark.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.quark_try_string.html>
-pub fn quark_try_string(string : String?) -> UInt {
+pub fn quark_try_string(string : String?) -> UInt32 {
   let arg_0 = @LinuxRuntime.string_or_null(string)
   let raw = c_g_quark_try_string_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25316,7 +28481,10 @@ pub fn random_double() -> Double {
 }
 
 ///|
-extern "C" fn c_g_random_double_range_function_(p_0 : Double, p_1 : Double) -> Double = "mbt_glib_g_random_double_range"
+extern "C" fn c_g_random_double_range_function_(
+  p_0 : Double,
+  p_1 : Double,
+) -> Double = "mbt_glib_g_random_double_range"
 
 ///|
 /// Returns a random #gdouble equally distributed over the range
@@ -25329,64 +28497,66 @@ pub fn random_double_range(begin : Double, end : Double) -> Double {
 }
 
 ///|
-extern "C" fn c_g_random_int_function_() -> UInt = "mbt_glib_g_random_int"
+extern "C" fn c_g_random_int_function_() -> UInt32 = "mbt_glib_g_random_int"
 
 ///|
 /// Return a random #guint32 equally distributed over the range
 /// [0..2^32-1].
 ///
 /// Docs: <https://docs.gtk.org/glib/func.random_int.html>
-pub fn random_int() -> UInt {
+pub fn random_int() -> UInt32 {
   let raw = c_g_random_int_function_()
   raw
 }
 
 ///|
-extern "C" fn c_g_random_int_range_function_(p_0 : Int, p_1 : Int) -> Int = "mbt_glib_g_random_int_range"
+extern "C" fn c_g_random_int_range_function_(p_0 : Int32, p_1 : Int32) -> Int32 = "mbt_glib_g_random_int_range"
 
 ///|
 /// Returns a random #gint32 equally distributed over the range
 /// [@begin..@end-1].
 ///
 /// Docs: <https://docs.gtk.org/glib/func.random_int_range.html>
-pub fn random_int_range(begin : Int, end : Int) -> Int {
+pub fn random_int_range(begin : Int32, end : Int32) -> Int32 {
   let raw = c_g_random_int_range_function_(begin, end)
   raw
 }
 
 ///|
-extern "C" fn c_g_random_set_seed_function_(p_0 : UInt) -> Unit = "mbt_glib_g_random_set_seed"
+extern "C" fn c_g_random_set_seed_function_(p_0 : UInt32) -> Unit = "mbt_glib_g_random_set_seed"
 
 ///|
 /// Sets the seed for the global random number generator, which is used
 /// by the g_random_* functions, to @seed.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.random_set_seed.html>
-pub fn random_set_seed(seed : UInt) -> Unit {
+pub fn random_set_seed(seed : UInt32) -> Unit {
   c_g_random_set_seed_function_(seed)
 }
 
 ///|
-extern "C" fn c_g_ref_count_compare_function_(p_0 : Int, p_1 : Int) -> Bool = "mbt_glib_g_ref_count_compare"
+extern "C" fn c_g_ref_count_compare_function_(p_0 : Int32, p_1 : Int32) -> Bool = "mbt_glib_g_ref_count_compare"
 
 ///|
 /// Compares the current value of @rc with @val.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.ref_count_compare.html>
-pub fn ref_count_compare(rc : Int, val : Int) -> Bool {
+pub fn ref_count_compare(rc : Int32, val : Int32) -> Bool {
   let raw = c_g_ref_count_compare_function_(rc, val)
   raw
 }
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_g_ref_count_init_function_(out_buf : FixedArray[UInt64]) -> Unit = "mbt_glib_g_ref_count_init"
+extern "C" fn c_g_ref_count_init_function_(
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_glib_g_ref_count_init"
 
 ///|
 /// Initializes a reference count variable to 1.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.ref_count_init.html>
-pub fn ref_count_init() -> Int {
+pub fn ref_count_init() -> Int32 {
   let out_buf : FixedArray[UInt64] = [0UL]
   c_g_ref_count_init_function_(out_buf)
   out_buf[0].to_int()
@@ -25456,7 +28626,10 @@ pub fn ref_string_new_intern(str : String) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_ref_string_new_len_function_(p_0 : String, p_1 : Int64) -> String = "mbt_glib_g_ref_string_new_len"
+extern "C" fn c_g_ref_string_new_len_function_(
+  p_0 : String,
+  p_1 : Int64,
+) -> String = "mbt_glib_g_ref_string_new_len"
 
 ///|
 /// Creates a new reference counted string and copies the contents of @str
@@ -25500,14 +28673,14 @@ pub fn reload_user_special_dirs_cache() -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_remove_function_(p_0 : String) -> Int = "mbt_glib_g_remove"
+extern "C" fn c_g_remove_function_(p_0 : String) -> Int32 = "mbt_glib_g_remove"
 
 ///|
 /// A wrapper for the POSIX remove() function. The remove() function
 /// deletes a name from the filesystem.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.remove.html>
-pub fn remove(filename : String) -> Int {
+pub fn remove(filename : String) -> Int32 {
   let arg_0 = filename
   let raw = c_g_remove_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25516,14 +28689,14 @@ pub fn remove(filename : String) -> Int {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_rename_function_(p_0 : String, p_1 : String) -> Int = "mbt_glib_g_rename"
+extern "C" fn c_g_rename_function_(p_0 : String, p_1 : String) -> Int32 = "mbt_glib_g_rename"
 
 ///|
 /// A wrapper for the POSIX rename() function. The rename() function
 /// renames a file, moving it between directories if required.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.rename.html>
-pub fn rename(oldfilename : String, newfilename : String) -> Int {
+pub fn rename(oldfilename : String, newfilename : String) -> Int32 {
   let arg_0 = oldfilename
   let arg_1 = newfilename
   let raw = c_g_rename_function_(arg_0, arg_1)
@@ -25534,14 +28707,14 @@ pub fn rename(oldfilename : String, newfilename : String) -> Int {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_rmdir_function_(p_0 : String) -> Int = "mbt_glib_g_rmdir"
+extern "C" fn c_g_rmdir_function_(p_0 : String) -> Int32 = "mbt_glib_g_rmdir"
 
 ///|
 /// A wrapper for the POSIX rmdir() function. The rmdir() function
 /// deletes a directory from the filesystem.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.rmdir.html>
-pub fn rmdir(filename : String) -> Int {
+pub fn rmdir(filename : String) -> Int32 {
   let arg_0 = filename
   let raw = c_g_rmdir_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25566,7 +28739,11 @@ pub fn set_application_name(application_name : String) -> Unit {
 
 ///|
 #borrow(p_2)
-extern "C" fn c_g_set_error_literal_function_(p_0 : UInt, p_1 : Int, p_2 : String) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_set_error_literal"
+extern "C" fn c_g_set_error_literal_function_(
+  p_0 : UInt32,
+  p_1 : Int32,
+  p_2 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_set_error_literal"
 
 ///|
 /// Does nothing if @err is %NULL; if @err is non-%NULL, then `*err`
@@ -25574,7 +28751,11 @@ extern "C" fn c_g_set_error_literal_function_(p_0 : UInt, p_1 : Int, p_2 : Strin
 /// Unlike g_set_error(), @message is not a printf()-style format string.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.set_error_literal.html>
-pub fn set_error_literal(domain : UInt, code : Int, message : String) -> GError {
+pub fn set_error_literal(
+  domain : UInt32,
+  code : Int32,
+  message : String,
+) -> GError {
   let arg_2 = message
   let raw = c_g_set_error_literal_function_(domain, code, arg_2)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -25601,7 +28782,11 @@ pub fn set_prgname(prgname : String) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_setenv_function_(p_0 : String, p_1 : String, p_2 : Bool) -> Bool = "mbt_glib_g_setenv"
+extern "C" fn c_g_setenv_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Bool,
+) -> Bool = "mbt_glib_g_setenv"
 
 ///|
 /// Sets an environment variable. On UNIX, both the variable's name and
@@ -25619,11 +28804,11 @@ pub fn setenv(variable : String, value : String, overwrite : Bool) -> Bool {
 }
 
 ///|
-extern "C" fn c_g_shell_error_quark_function_() -> UInt = "mbt_glib_g_shell_error_quark"
+extern "C" fn c_g_shell_error_quark_function_() -> UInt32 = "mbt_glib_g_shell_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.shell_error_quark.html>
-pub fn shell_error_quark() -> UInt {
+pub fn shell_error_quark() -> UInt32 {
   let raw = c_g_shell_error_quark_function_()
   raw
 }
@@ -25652,7 +28837,9 @@ extern "C" fn c_g_shell_unquote_function_(p_0 : String) -> String = "mbt_glib_g_
 /// Unquotes a string as the shell (/bin/sh) would.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.shell_unquote.html>
-pub fn shell_unquote(quoted_string : String) -> String raise @LinuxRuntime.GError {
+pub fn shell_unquote(
+  quoted_string : String,
+) -> String raise @LinuxRuntime.GError {
   let arg_0 = quoted_string
   let raw = c_g_shell_unquote_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25661,7 +28848,7 @@ pub fn shell_unquote(quoted_string : String) -> String raise @LinuxRuntime.GErro
 }
 
 ///|
-extern "C" fn c_g_slice_get_config_function_(p_0 : Int) -> Int64 = "mbt_glib_g_slice_get_config"
+extern "C" fn c_g_slice_get_config_function_(p_0 : Int32) -> Int64 = "mbt_glib_g_slice_get_config"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.slice_get_config.html>
@@ -25671,17 +28858,29 @@ pub fn slice_get_config(ckey : SliceConfig) -> Int64 {
 }
 
 ///|
-extern "C" fn c_g_slice_get_config_state_function_(p_0 : Int, p_1 : Int64, p_2 : UInt) -> Int64 = "mbt_glib_g_slice_get_config_state"
+extern "C" fn c_g_slice_get_config_state_function_(
+  p_0 : Int32,
+  p_1 : Int64,
+  p_2 : UInt32,
+) -> Int64 = "mbt_glib_g_slice_get_config_state"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.slice_get_config_state.html>
-pub fn slice_get_config_state(ckey : SliceConfig, address : Int64, n_values : UInt) -> Int64 {
-  let raw = c_g_slice_get_config_state_function_(ckey.to_raw(), address, n_values)
+pub fn slice_get_config_state(
+  ckey : SliceConfig,
+  address : Int64,
+  n_values : UInt32,
+) -> Int64 {
+  let raw = c_g_slice_get_config_state_function_(
+    ckey.to_raw(),
+    address,
+    n_values,
+  )
   raw
 }
 
 ///|
-extern "C" fn c_g_slice_set_config_function_(p_0 : Int, p_1 : Int64) -> Unit = "mbt_glib_g_slice_set_config"
+extern "C" fn c_g_slice_set_config_function_(p_0 : Int32, p_1 : Int64) -> Unit = "mbt_glib_g_slice_set_config"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.slice_set_config.html>
@@ -25690,7 +28889,7 @@ pub fn slice_set_config(ckey : SliceConfig, value : Int64) -> Unit {
 }
 
 ///|
-extern "C" fn c_g_spaced_primes_closest_function_(p_0 : UInt) -> UInt = "mbt_glib_g_spaced_primes_closest"
+extern "C" fn c_g_spaced_primes_closest_function_(p_0 : UInt32) -> UInt32 = "mbt_glib_g_spaced_primes_closest"
 
 ///|
 /// Gets the smallest prime number from a built-in array of primes which
@@ -25698,41 +28897,45 @@ extern "C" fn c_g_spaced_primes_closest_function_(p_0 : UInt) -> UInt = "mbt_gli
 /// size of a #GHashTable.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.spaced_primes_closest.html>
-pub fn spaced_primes_closest(num : UInt) -> UInt {
+pub fn spaced_primes_closest(num : UInt32) -> UInt32 {
   let raw = c_g_spaced_primes_closest_function_(num)
   raw
 }
 
 ///|
-extern "C" fn c_g_spawn_check_exit_status_function_(p_0 : Int) -> Bool = "mbt_glib_g_spawn_check_exit_status"
+extern "C" fn c_g_spawn_check_exit_status_function_(p_0 : Int32) -> Bool = "mbt_glib_g_spawn_check_exit_status"
 
 ///|
 /// An old name for g_spawn_check_wait_status(), deprecated because its
 /// name is misleading.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.spawn_check_exit_status.html>
-pub fn spawn_check_exit_status(wait_status : Int) -> Bool raise @LinuxRuntime.GError {
+pub fn spawn_check_exit_status(
+  wait_status : Int32,
+) -> Bool raise @LinuxRuntime.GError {
   let raw = c_g_spawn_check_exit_status_function_(wait_status)
   @LinuxRuntime.check_gerror()
   raw
 }
 
 ///|
-extern "C" fn c_g_spawn_check_wait_status_function_(p_0 : Int) -> Bool = "mbt_glib_g_spawn_check_wait_status"
+extern "C" fn c_g_spawn_check_wait_status_function_(p_0 : Int32) -> Bool = "mbt_glib_g_spawn_check_wait_status"
 
 ///|
 /// Set @error if @wait_status indicates the child exited abnormally
 /// (e.g. with a nonzero exit code, or via a fatal signal).
 ///
 /// Docs: <https://docs.gtk.org/glib/func.spawn_check_wait_status.html>
-pub fn spawn_check_wait_status(wait_status : Int) -> Bool raise @LinuxRuntime.GError {
+pub fn spawn_check_wait_status(
+  wait_status : Int32,
+) -> Bool raise @LinuxRuntime.GError {
   let raw = c_g_spawn_check_wait_status_function_(wait_status)
   @LinuxRuntime.check_gerror()
   raw
 }
 
 ///|
-extern "C" fn c_g_spawn_close_pid_function_(p_0 : Int) -> Unit = "mbt_glib_g_spawn_close_pid"
+extern "C" fn c_g_spawn_close_pid_function_(p_0 : Int32) -> Unit = "mbt_glib_g_spawn_close_pid"
 
 ///|
 /// On some platforms, notably Windows, the #GPid type represents a resource
@@ -25740,7 +28943,7 @@ extern "C" fn c_g_spawn_close_pid_function_(p_0 : Int) -> Unit = "mbt_glib_g_spa
 /// is provided for this purpose. It should be used on all platforms, even
 ///
 /// Docs: <https://docs.gtk.org/glib/func.spawn_close_pid.html>
-pub fn spawn_close_pid(pid : Int) -> Unit {
+pub fn spawn_close_pid(pid : Int32) -> Unit {
   c_g_spawn_close_pid_function_(pid)
 }
 
@@ -25753,7 +28956,9 @@ extern "C" fn c_g_spawn_command_line_async_function_(p_0 : String) -> Bool = "mb
 /// g_shell_parse_argv() and passes it to g_spawn_async().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.spawn_command_line_async.html>
-pub fn spawn_command_line_async(command_line : String) -> Bool raise @LinuxRuntime.GError {
+pub fn spawn_command_line_async(
+  command_line : String,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = command_line
   let raw = c_g_spawn_command_line_async_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -25762,21 +28967,21 @@ pub fn spawn_command_line_async(command_line : String) -> Bool raise @LinuxRunti
 }
 
 ///|
-extern "C" fn c_g_spawn_error_quark_function_() -> UInt = "mbt_glib_g_spawn_error_quark"
+extern "C" fn c_g_spawn_error_quark_function_() -> UInt32 = "mbt_glib_g_spawn_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.spawn_error_quark.html>
-pub fn spawn_error_quark() -> UInt {
+pub fn spawn_error_quark() -> UInt32 {
   let raw = c_g_spawn_error_quark_function_()
   raw
 }
 
 ///|
-extern "C" fn c_g_spawn_exit_error_quark_function_() -> UInt = "mbt_glib_g_spawn_exit_error_quark"
+extern "C" fn c_g_spawn_exit_error_quark_function_() -> UInt32 = "mbt_glib_g_spawn_exit_error_quark"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.spawn_exit_error_quark.html>
-pub fn spawn_exit_error_quark() -> UInt {
+pub fn spawn_exit_error_quark() -> UInt32 {
   let raw = c_g_spawn_exit_error_quark_function_()
   raw
 }
@@ -25852,14 +29057,22 @@ pub fn str_is_ascii(str : String) -> Bool {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_str_match_string_function_(p_0 : String, p_1 : String, p_2 : Bool) -> Bool = "mbt_glib_g_str_match_string"
+extern "C" fn c_g_str_match_string_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Bool,
+) -> Bool = "mbt_glib_g_str_match_string"
 
 ///|
 /// Checks if a search conducted for @search_term should match
 /// @potential_hit.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.str_match_string.html>
-pub fn str_match_string(search_term : String, potential_hit : String, accept_alternates : Bool) -> Bool {
+pub fn str_match_string(
+  search_term : String,
+  potential_hit : String,
+  accept_alternates : Bool,
+) -> Bool {
   let arg_0 = search_term
   let arg_1 = potential_hit
   let raw = c_g_str_match_string_function_(arg_0, arg_1, accept_alternates)
@@ -25887,14 +29100,14 @@ pub fn str_to_ascii(str : String, from_locale? : String) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strcasecmp_function_(p_0 : String, p_1 : String) -> Int = "mbt_glib_g_strcasecmp"
+extern "C" fn c_g_strcasecmp_function_(p_0 : String, p_1 : String) -> Int32 = "mbt_glib_g_strcasecmp"
 
 ///|
 /// A case-insensitive string comparison, corresponding to the standard
 /// `strcasecmp()` function on platforms which support it.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strcasecmp.html>
-pub fn strcasecmp(s1 : String, s2 : String) -> Int {
+pub fn strcasecmp(s1 : String, s2 : String) -> Int32 {
   let arg_0 = s1
   let arg_1 = s2
   let raw = c_g_strcasecmp_function_(arg_0, arg_1)
@@ -25936,13 +29149,13 @@ pub fn strchug(string : String) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strcmp0_function_(p_0 : String, p_1 : String) -> Int = "mbt_glib_g_strcmp0"
+extern "C" fn c_g_strcmp0_function_(p_0 : String, p_1 : String) -> Int32 = "mbt_glib_g_strcmp0"
 
 ///|
 /// Compares @str1 and @str2 like `strcmp()`.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strcmp0.html>
-pub fn strcmp0(str1 : String?, str2? : String) -> Int {
+pub fn strcmp0(str1 : String?, str2? : String) -> Int32 {
   let arg_0 = @LinuxRuntime.string_or_null(str1)
   let arg_1 = @LinuxRuntime.string_or_null(str2)
   let raw = c_g_strcmp0_function_(arg_0, arg_1)
@@ -25999,7 +29212,9 @@ pub fn strdup(str : String?) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_strdupv_function_(p_0 : FixedArray[String]) -> FixedArray[String] = "mbt_glib_g_strdupv"
+extern "C" fn c_g_strdupv_function_(
+  p_0 : FixedArray[String],
+) -> FixedArray[String] = "mbt_glib_g_strdupv"
 
 ///|
 /// Copies an array of strings. The copy is a deep copy; each string is also
@@ -26014,14 +29229,14 @@ pub fn strdupv(str_array : ArrayView[String]?) -> Array[String]? {
 }
 
 ///|
-extern "C" fn c_g_strerror_function_(p_0 : Int) -> String = "mbt_glib_g_strerror"
+extern "C" fn c_g_strerror_function_(p_0 : Int32) -> String = "mbt_glib_g_strerror"
 
 ///|
 /// Returns a string corresponding to the given error code, e.g. "no
 /// such process".
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strerror.html>
-pub fn strerror(errnum : Int) -> String {
+pub fn strerror(errnum : Int32) -> String {
   let raw = c_g_strerror_function_(errnum)
   raw
 }
@@ -26063,7 +29278,10 @@ pub fn strip_context(msgid : String, msgval : String) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strjoinv_function_(p_0 : String, p_1 : FixedArray[String]) -> String = "mbt_glib_g_strjoinv"
+extern "C" fn c_g_strjoinv_function_(
+  p_0 : String,
+  p_1 : FixedArray[String],
+) -> String = "mbt_glib_g_strjoinv"
 
 ///|
 /// Joins an array of strings together to form one long string, with the
@@ -26081,7 +29299,11 @@ pub fn strjoinv(separator : String?, str_array : ArrayView[String]) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strlcat_function_(p_0 : String, p_1 : String, p_2 : UInt64) -> UInt64 = "mbt_glib_g_strlcat"
+extern "C" fn c_g_strlcat_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt64,
+) -> UInt64 = "mbt_glib_g_strlcat"
 
 ///|
 /// Portability wrapper that calls `strlcat()` on systems which have it,
@@ -26100,7 +29322,11 @@ pub fn strlcat(dest : String, src : String, dest_size : UInt64) -> UInt64 {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strlcpy_function_(p_0 : String, p_1 : String, p_2 : UInt64) -> UInt64 = "mbt_glib_g_strlcpy"
+extern "C" fn c_g_strlcpy_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt64,
+) -> UInt64 = "mbt_glib_g_strlcpy"
 
 ///|
 /// Portability wrapper that calls `strlcpy()` on systems which have it,
@@ -26119,7 +29345,11 @@ pub fn strlcpy(dest : String, src : String, dest_size : UInt64) -> UInt64 {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strncasecmp_function_(p_0 : String, p_1 : String, p_2 : UInt) -> Int = "mbt_glib_g_strncasecmp"
+extern "C" fn c_g_strncasecmp_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt32,
+) -> Int32 = "mbt_glib_g_strncasecmp"
 
 ///|
 /// A case-insensitive string comparison, corresponding to the standard
@@ -26127,7 +29357,7 @@ extern "C" fn c_g_strncasecmp_function_(p_0 : String, p_1 : String, p_2 : UInt) 
 /// to [func@GLib.strcasecmp] except it only compares the first @n characters of
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strncasecmp.html>
-pub fn strncasecmp(s1 : String, s2 : String, n : UInt) -> Int {
+pub fn strncasecmp(s1 : String, s2 : String, n : UInt32) -> Int32 {
   let arg_0 = s1
   let arg_1 = s2
   let raw = c_g_strncasecmp_function_(arg_0, arg_1, n)
@@ -26189,7 +29419,11 @@ pub fn strrstr(haystack : String, needle : String) -> String? {
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_g_strrstr_len_function_(p_0 : String, p_1 : Int64, p_2 : String) -> String = "mbt_glib_g_strrstr_len"
+extern "C" fn c_g_strrstr_len_function_(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : String,
+) -> String = "mbt_glib_g_strrstr_len"
 
 ///|
 /// Searches the string @haystack for the last occurrence
@@ -26197,7 +29431,11 @@ extern "C" fn c_g_strrstr_len_function_(p_0 : String, p_1 : Int64, p_2 : String)
 /// to @haystack_len.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strrstr_len.html>
-pub fn strrstr_len(haystack : String, haystack_len : Int64, needle : String) -> String? {
+pub fn strrstr_len(
+  haystack : String,
+  haystack_len : Int64,
+  needle : String,
+) -> String? {
   let arg_0 = haystack
   let arg_2 = needle
   let raw = c_g_strrstr_len_function_(arg_0, haystack_len, arg_2)
@@ -26207,21 +29445,25 @@ pub fn strrstr_len(haystack : String, haystack_len : Int64, needle : String) -> 
 }
 
 ///|
-extern "C" fn c_g_strsignal_function_(p_0 : Int) -> String = "mbt_glib_g_strsignal"
+extern "C" fn c_g_strsignal_function_(p_0 : Int32) -> String = "mbt_glib_g_strsignal"
 
 ///|
 /// Returns a string describing the given signal, e.g. "Segmentation fault".
 /// If the signal is unknown, it returns “unknown signal (<signum\>)”.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strsignal.html>
-pub fn strsignal(signum : Int) -> String {
+pub fn strsignal(signum : Int32) -> String {
   let raw = c_g_strsignal_function_(signum)
   raw
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strsplit_function_(p_0 : String, p_1 : String, p_2 : Int) -> FixedArray[String] = "mbt_glib_g_strsplit"
+extern "C" fn c_g_strsplit_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+) -> FixedArray[String] = "mbt_glib_g_strsplit"
 
 ///|
 /// Splits a string into a maximum of @max_tokens pieces, using the given
@@ -26229,7 +29471,11 @@ extern "C" fn c_g_strsplit_function_(p_0 : String, p_1 : String, p_2 : Int) -> F
 /// appended to the last token.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strsplit.html>
-pub fn strsplit(string : String, delimiter : String, max_tokens : Int) -> Array[String] {
+pub fn strsplit(
+  string : String,
+  delimiter : String,
+  max_tokens : Int32,
+) -> Array[String] {
   let arg_0 = string
   let arg_1 = delimiter
   let raw = c_g_strsplit_function_(arg_0, arg_1, max_tokens)
@@ -26240,7 +29486,11 @@ pub fn strsplit(string : String, delimiter : String, max_tokens : Int) -> Array[
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_g_strstr_len_function_(p_0 : String, p_1 : Int64, p_2 : String) -> String = "mbt_glib_g_strstr_len"
+extern "C" fn c_g_strstr_len_function_(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : String,
+) -> String = "mbt_glib_g_strstr_len"
 
 ///|
 /// Searches the string @haystack for the first occurrence
@@ -26248,7 +29498,11 @@ extern "C" fn c_g_strstr_len_function_(p_0 : String, p_1 : Int64, p_2 : String) 
 /// to @haystack_len or a nul terminator byte (whichever is reached first).
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strstr_len.html>
-pub fn strstr_len(haystack : String, haystack_len : Int64, needle : String) -> String? {
+pub fn strstr_len(
+  haystack : String,
+  haystack_len : Int64,
+  needle : String,
+) -> String? {
   let arg_0 = haystack
   let arg_2 = needle
   let raw = c_g_strstr_len_function_(arg_0, haystack_len, arg_2)
@@ -26259,7 +29513,10 @@ pub fn strstr_len(haystack : String, haystack_len : Int64, needle : String) -> S
 
 ///|
 #borrow(p_0, out_ptrs)
-extern "C" fn c_g_strtod_function_(p_0 : String, out_ptrs : FixedArray[UInt64]) -> Double = "mbt_glib_g_strtod"
+extern "C" fn c_g_strtod_function_(
+  p_0 : String,
+  out_ptrs : FixedArray[UInt64],
+) -> Double = "mbt_glib_g_strtod"
 
 ///|
 /// Converts a string to a floating point value.
@@ -26270,7 +29527,10 @@ pub fn strtod(nptr : String) -> (Double, String) {
   let out_ptrs : FixedArray[UInt64] = [0UL]
   let raw = c_g_strtod_function_(arg_0, out_ptrs)
   @LinuxRuntime.keep_alive_string(arg_0)
-  (raw, @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""))
+  (
+    raw,
+    @LinuxRuntime.take_utf8_raw(out_ptrs[0], free_after=false).unwrap_or(""),
+  )
 }
 
 ///|
@@ -26290,7 +29550,10 @@ pub fn strup(string : String) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strv_contains_function_(p_0 : FixedArray[String], p_1 : String) -> Bool = "mbt_glib_g_strv_contains"
+extern "C" fn c_g_strv_contains_function_(
+  p_0 : FixedArray[String],
+  p_1 : String,
+) -> Bool = "mbt_glib_g_strv_contains"
 
 ///|
 /// Checks if an array of strings contains the string @str according to
@@ -26308,7 +29571,10 @@ pub fn strv_contains(strv : ArrayView[String], str : String) -> Bool {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_strv_equal_function_(p_0 : FixedArray[String], p_1 : FixedArray[String]) -> Bool = "mbt_glib_g_strv_equal"
+extern "C" fn c_g_strv_equal_function_(
+  p_0 : FixedArray[String],
+  p_1 : FixedArray[String],
+) -> Bool = "mbt_glib_g_strv_equal"
 
 ///|
 /// Checks if two arrays of strings contain exactly the same elements in
@@ -26336,13 +29602,13 @@ pub fn strv_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_strv_length_function_(p_0 : FixedArray[String]) -> UInt = "mbt_glib_g_strv_length"
+extern "C" fn c_g_strv_length_function_(p_0 : FixedArray[String]) -> UInt32 = "mbt_glib_g_strv_length"
 
 ///|
 /// Returns the length of an array of strings. @str_array must not be `NULL`.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.strv_length.html>
-pub fn strv_length(str_array : ArrayView[String]) -> UInt {
+pub fn strv_length(str_array : ArrayView[String]) -> UInt32 {
   let arg_0 = @LinuxRuntime.strv_from_array(str_array)
   let raw = c_g_strv_length_function_(arg_0)
   @LinuxRuntime.keep_alive_strv(arg_0)
@@ -26351,15 +29617,27 @@ pub fn strv_length(str_array : ArrayView[String]) -> UInt {
 
 ///|
 #borrow(p_0, p_1, p_3)
-extern "C" fn c_g_test_assert_expected_messages_internal_function_(p_0 : String, p_1 : String, p_2 : Int, p_3 : String) -> Unit = "mbt_glib_g_test_assert_expected_messages_internal"
+extern "C" fn c_g_test_assert_expected_messages_internal_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+  p_3 : String,
+) -> Unit = "mbt_glib_g_test_assert_expected_messages_internal"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.test_assert_expected_messages_internal.html>
-pub fn test_assert_expected_messages_internal(domain : String, file : String, line : Int, func : String) -> Unit {
+pub fn test_assert_expected_messages_internal(
+  domain : String,
+  file : String,
+  line : Int32,
+  func : String,
+) -> Unit {
   let arg_0 = domain
   let arg_1 = file
   let arg_3 = func
-  c_g_test_assert_expected_messages_internal_function_(arg_0, arg_1, line, arg_3)
+  c_g_test_assert_expected_messages_internal_function_(
+    arg_0, arg_1, line, arg_3,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -26406,14 +29684,22 @@ pub fn test_disable_crash_reporting() -> Unit {
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_g_test_expect_message_function_(p_0 : String, p_1 : UInt, p_2 : String) -> Unit = "mbt_glib_g_test_expect_message"
+extern "C" fn c_g_test_expect_message_function_(
+  p_0 : String,
+  p_1 : UInt32,
+  p_2 : String,
+) -> Unit = "mbt_glib_g_test_expect_message"
 
 ///|
 /// Indicates that a message with the given @log_domain and @log_level,
 /// with text matching @pattern, is expected to be logged.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.test_expect_message.html>
-pub fn test_expect_message(log_domain : String?, log_level : LogLevelFlags, pattern : String) -> Unit {
+pub fn test_expect_message(
+  log_domain : String?,
+  log_level : LogLevelFlags,
+  pattern : String,
+) -> Unit {
   let arg_0 = @LinuxRuntime.string_or_null(log_domain)
   let arg_2 = pattern
   c_g_test_expect_message_function_(arg_0, log_level.raw, arg_2)
@@ -26445,7 +29731,7 @@ pub fn test_failed() -> Bool {
 }
 
 ///|
-extern "C" fn c_g_test_get_dir_function_(p_0 : Int) -> String = "mbt_glib_g_test_get_dir"
+extern "C" fn c_g_test_get_dir_function_(p_0 : Int32) -> String = "mbt_glib_g_test_get_dir"
 
 ///|
 /// Gets the pathname of the directory containing test files of the type
@@ -26485,7 +29771,7 @@ pub fn test_incomplete(msg : String?) -> Unit {
 }
 
 ///|
-extern "C" fn c_g_test_log_type_name_function_(p_0 : Int) -> String = "mbt_glib_g_test_log_type_name"
+extern "C" fn c_g_test_log_type_name_function_(p_0 : Int32) -> String = "mbt_glib_g_test_log_type_name"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.test_log_type_name.html>
@@ -26507,49 +29793,58 @@ pub fn test_rand_double() -> Double {
 }
 
 ///|
-extern "C" fn c_g_test_rand_double_range_function_(p_0 : Double, p_1 : Double) -> Double = "mbt_glib_g_test_rand_double_range"
+extern "C" fn c_g_test_rand_double_range_function_(
+  p_0 : Double,
+  p_1 : Double,
+) -> Double = "mbt_glib_g_test_rand_double_range"
 
 ///|
 /// Gets a reproducible random floating point number out of a specified range.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.test_rand_double_range.html>
-pub fn test_rand_double_range(range_start : Double, range_end : Double) -> Double {
+pub fn test_rand_double_range(
+  range_start : Double,
+  range_end : Double,
+) -> Double {
   let raw = c_g_test_rand_double_range_function_(range_start, range_end)
   raw
 }
 
 ///|
-extern "C" fn c_g_test_rand_int_function_() -> Int = "mbt_glib_g_test_rand_int"
+extern "C" fn c_g_test_rand_int_function_() -> Int32 = "mbt_glib_g_test_rand_int"
 
 ///|
 /// Gets a reproducible random integer number.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.test_rand_int.html>
-pub fn test_rand_int() -> Int {
+pub fn test_rand_int() -> Int32 {
   let raw = c_g_test_rand_int_function_()
   raw
 }
 
 ///|
-extern "C" fn c_g_test_rand_int_range_function_(p_0 : Int, p_1 : Int) -> Int = "mbt_glib_g_test_rand_int_range"
+extern "C" fn c_g_test_rand_int_range_function_(
+  p_0 : Int32,
+  p_1 : Int32,
+) -> Int32 = "mbt_glib_g_test_rand_int_range"
 
 ///|
 /// Gets a reproducible random integer number out of a specified range.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.test_rand_int_range.html>
-pub fn test_rand_int_range(begin : Int, end : Int) -> Int {
+pub fn test_rand_int_range(begin : Int32, end : Int32) -> Int32 {
   let raw = c_g_test_rand_int_range_function_(begin, end)
   raw
 }
 
 ///|
-extern "C" fn c_g_test_run_function_() -> Int = "mbt_glib_g_test_run"
+extern "C" fn c_g_test_run_function_() -> Int32 = "mbt_glib_g_test_run"
 
 ///|
 /// Runs all tests under the toplevel suite.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.test_run.html>
-pub fn test_run() -> Int {
+pub fn test_run() -> Int32 {
   let raw = c_g_test_run_function_()
   raw
 }
@@ -26643,16 +29938,32 @@ pub fn test_timer_start() -> Unit {
 
 ///|
 #borrow(p_0, p_1, p_3, p_5)
-extern "C" fn c_g_test_trap_assertions_function_(p_0 : String, p_1 : String, p_2 : Int, p_3 : String, p_4 : UInt64, p_5 : String) -> Unit = "mbt_glib_g_test_trap_assertions"
+extern "C" fn c_g_test_trap_assertions_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : Int32,
+  p_3 : String,
+  p_4 : UInt64,
+  p_5 : String,
+) -> Unit = "mbt_glib_g_test_trap_assertions"
 
 ///|
 /// Docs: <https://docs.gtk.org/glib/func.test_trap_assertions.html>
-pub fn test_trap_assertions(domain : String, file : String, line : Int, func : String, assertion_flags : UInt64, pattern : String) -> Unit {
+pub fn test_trap_assertions(
+  domain : String,
+  file : String,
+  line : Int32,
+  func : String,
+  assertion_flags : UInt64,
+  pattern : String,
+) -> Unit {
   let arg_0 = domain
   let arg_1 = file
   let arg_3 = func
   let arg_5 = pattern
-  c_g_test_trap_assertions_function_(arg_0, arg_1, line, arg_3, assertion_flags, arg_5)
+  c_g_test_trap_assertions_function_(
+    arg_0, arg_1, line, arg_3, assertion_flags, arg_5,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_3)
@@ -26660,14 +29971,17 @@ pub fn test_trap_assertions(domain : String, file : String, line : Int, func : S
 }
 
 ///|
-extern "C" fn c_g_test_trap_fork_function_(p_0 : UInt64, p_1 : UInt) -> Bool = "mbt_glib_g_test_trap_fork"
+extern "C" fn c_g_test_trap_fork_function_(p_0 : UInt64, p_1 : UInt32) -> Bool = "mbt_glib_g_test_trap_fork"
 
 ///|
 /// Forks the current test program to execute a test case that might
 /// not return or that might abort.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.test_trap_fork.html>
-pub fn test_trap_fork(usec_timeout : UInt64, test_trap_flags? : TestTrapFlags = TestTrapFlags::empty()) -> Bool {
+pub fn test_trap_fork(
+  usec_timeout : UInt64,
+  test_trap_flags~ : TestTrapFlags = TestTrapFlags::empty(),
+) -> Bool {
   let raw = c_g_test_trap_fork_function_(usec_timeout, test_trap_flags.raw)
   raw
 }
@@ -26698,13 +30012,21 @@ pub fn test_trap_reached_timeout() -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_test_trap_subprocess_function_(p_0 : String, p_1 : UInt64, p_2 : UInt) -> Unit = "mbt_glib_g_test_trap_subprocess"
+extern "C" fn c_g_test_trap_subprocess_function_(
+  p_0 : String,
+  p_1 : UInt64,
+  p_2 : UInt32,
+) -> Unit = "mbt_glib_g_test_trap_subprocess"
 
 ///|
 /// Respawns the test program to run only @test_path in a subprocess.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.test_trap_subprocess.html>
-pub fn test_trap_subprocess(test_path : String?, usec_timeout : UInt64, test_flags? : TestSubprocessFlags = TestSubprocessFlags::empty()) -> Unit {
+pub fn test_trap_subprocess(
+  test_path : String?,
+  usec_timeout : UInt64,
+  test_flags~ : TestSubprocessFlags = TestSubprocessFlags::empty(),
+) -> Unit {
   let arg_0 = @LinuxRuntime.string_or_null(test_path)
   c_g_test_trap_subprocess_function_(arg_0, usec_timeout, test_flags.raw)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -26712,58 +30034,107 @@ pub fn test_trap_subprocess(test_path : String?, usec_timeout : UInt64, test_fla
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_test_trap_subprocess_with_envp_function_(p_0 : String, p_1 : FixedArray[String], p_2 : UInt64, p_3 : UInt) -> Unit = "mbt_glib_g_test_trap_subprocess_with_envp"
+extern "C" fn c_g_test_trap_subprocess_with_envp_function_(
+  p_0 : String,
+  p_1 : FixedArray[String],
+  p_2 : UInt64,
+  p_3 : UInt32,
+) -> Unit = "mbt_glib_g_test_trap_subprocess_with_envp"
 
 ///|
 /// Respawns the test program to run only @test_path in a subprocess with
 /// a given environment.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.test_trap_subprocess_with_envp.html>
-pub fn test_trap_subprocess_with_envp(test_path : String?, envp : ArrayView[String]?, usec_timeout : UInt64, test_flags? : TestSubprocessFlags = TestSubprocessFlags::empty()) -> Unit {
+pub fn test_trap_subprocess_with_envp(
+  test_path : String?,
+  envp : ArrayView[String]?,
+  usec_timeout : UInt64,
+  test_flags~ : TestSubprocessFlags = TestSubprocessFlags::empty(),
+) -> Unit {
   let arg_0 = @LinuxRuntime.string_or_null(test_path)
   let arg_1 = @LinuxRuntime.strv_or_null(envp)
-  c_g_test_trap_subprocess_with_envp_function_(arg_0, arg_1, usec_timeout, test_flags.raw)
+  c_g_test_trap_subprocess_with_envp_function_(
+    arg_0,
+    arg_1,
+    usec_timeout,
+    test_flags.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_strv(arg_1)
 }
 
 ///|
 #borrow(cb_closure)
-extern "C" fn c_g_timeout_add_full_function_(p_0 : Int, p_1 : UInt, cb_has : Bool, cb_invoke : FuncRef[(() -> Bool) -> Int], cb_closure : () -> Bool) -> UInt = "mbt_glib_g_timeout_add_full"
+extern "C" fn c_g_timeout_add_full_function_(
+  p_0 : Int32,
+  p_1 : UInt32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Bool) -> Int32],
+  cb_closure : () -> Bool,
+) -> UInt32 = "mbt_glib_g_timeout_add_full"
 
 ///|
 /// Sets a function to be called at regular intervals, with the given
 /// priority.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.timeout_add_full.html>
-pub fn timeout_add_full(priority : Int, interval : UInt, function : () -> Bool) -> UInt {
-  let cb_wrapped : () -> Bool = fn() { (function)() }
-  let raw = c_g_timeout_add_full_function_(priority, interval, true, fn(g) { if g() { 1 } else { 0 } }, cb_wrapped)
+pub fn timeout_add_full(
+  priority : Int32,
+  interval : UInt32,
+  function : () -> Bool,
+) -> UInt32 {
+  let cb_wrapped : () -> Bool = fn() { function() }
+  let raw = c_g_timeout_add_full_function_(
+    priority,
+    interval,
+    true,
+    fn(g) { if g() { 1 } else { 0 } },
+    cb_wrapped,
+  )
   raw
 }
 
 ///|
 #borrow(cb_closure)
-extern "C" fn c_g_timeout_add_seconds_full_function_(p_0 : Int, p_1 : UInt, cb_has : Bool, cb_invoke : FuncRef[(() -> Bool) -> Int], cb_closure : () -> Bool) -> UInt = "mbt_glib_g_timeout_add_seconds_full"
+extern "C" fn c_g_timeout_add_seconds_full_function_(
+  p_0 : Int32,
+  p_1 : UInt32,
+  cb_has : Bool,
+  cb_invoke : FuncRef[(() -> Bool) -> Int32],
+  cb_closure : () -> Bool,
+) -> UInt32 = "mbt_glib_g_timeout_add_seconds_full"
 
 ///|
 /// Sets a function to be called at regular intervals, with @priority.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.timeout_add_seconds_full.html>
-pub fn timeout_add_seconds_full(priority : Int, interval : UInt, function : () -> Bool) -> UInt {
-  let cb_wrapped : () -> Bool = fn() { (function)() }
-  let raw = c_g_timeout_add_seconds_full_function_(priority, interval, true, fn(g) { if g() { 1 } else { 0 } }, cb_wrapped)
+pub fn timeout_add_seconds_full(
+  priority : Int32,
+  interval : UInt32,
+  function : () -> Bool,
+) -> UInt32 {
+  let cb_wrapped : () -> Bool = fn() { function() }
+  let raw = c_g_timeout_add_seconds_full_function_(
+    priority,
+    interval,
+    true,
+    fn(g) { if g() { 1 } else { 0 } },
+    cb_wrapped,
+  )
   raw
 }
 
 ///|
-extern "C" fn c_g_timeout_source_new_function_(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_timeout_source_new"
+extern "C" fn c_g_timeout_source_new_function_(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_timeout_source_new"
 
 ///|
 /// Creates a new timeout source.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.timeout_source_new.html>
-pub fn timeout_source_new(interval : UInt) -> Source {
+pub fn timeout_source_new(interval : UInt32) -> Source {
   let raw = c_g_timeout_source_new_function_(interval)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Source::from_boxed(h)
@@ -26772,13 +30143,15 @@ pub fn timeout_source_new(interval : UInt) -> Source {
 }
 
 ///|
-extern "C" fn c_g_timeout_source_new_seconds_function_(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_timeout_source_new_seconds"
+extern "C" fn c_g_timeout_source_new_seconds_function_(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_glib_g_timeout_source_new_seconds"
 
 ///|
 /// Creates a new timeout source.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.timeout_source_new_seconds.html>
-pub fn timeout_source_new_seconds(interval : UInt) -> Source {
+pub fn timeout_source_new_seconds(interval : UInt32) -> Source {
   let raw = c_g_timeout_source_new_seconds_function_(interval)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Source::from_boxed(h)
@@ -26787,7 +30160,7 @@ pub fn timeout_source_new_seconds(interval : UInt) -> Source {
 }
 
 ///|
-extern "C" fn c_g_unichar_break_type_function_(p_0 : UInt) -> Int = "mbt_glib_g_unichar_break_type"
+extern "C" fn c_g_unichar_break_type_function_(p_0 : UInt32) -> Int32 = "mbt_glib_g_unichar_break_type"
 
 ///|
 /// Determines the break type of @c. @c should be a Unicode character
@@ -26795,69 +30168,87 @@ extern "C" fn c_g_unichar_break_type_function_(p_0 : UInt) -> Int = "mbt_glib_g_
 /// g_utf8_get_char()). The break type is used to find word and line
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_break_type.html>
-pub fn unichar_break_type(c : UInt) -> UnicodeBreakType {
+pub fn unichar_break_type(c : UInt32) -> UnicodeBreakType {
   let raw = c_g_unichar_break_type_function_(c)
   UnicodeBreakType::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_g_unichar_combining_class_function_(p_0 : UInt) -> Int = "mbt_glib_g_unichar_combining_class"
+extern "C" fn c_g_unichar_combining_class_function_(p_0 : UInt32) -> Int32 = "mbt_glib_g_unichar_combining_class"
 
 ///|
 /// Determines the canonical combining class of a Unicode character.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_combining_class.html>
-pub fn unichar_combining_class(uc : UInt) -> Int {
+pub fn unichar_combining_class(uc : UInt32) -> Int32 {
   let raw = c_g_unichar_combining_class_function_(uc)
   raw
 }
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_g_unichar_compose_function_(p_0 : UInt, p_1 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_glib_g_unichar_compose"
+extern "C" fn c_g_unichar_compose_function_(
+  p_0 : UInt32,
+  p_1 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_glib_g_unichar_compose"
 
 ///|
 /// Performs a single composition step of the
 /// Unicode canonical composition algorithm.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_compose.html>
-pub fn unichar_compose(a : UInt, b : UInt) -> UInt? {
+pub fn unichar_compose(a : UInt32, b : UInt32) -> UInt32? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_g_unichar_compose_function_(a, b, out_buf)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_g_unichar_decompose_function_(p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_glib_g_unichar_decompose"
+extern "C" fn c_g_unichar_decompose_function_(
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_glib_g_unichar_decompose"
 
 ///|
 /// Performs a single decomposition step of the
 /// Unicode canonical decomposition algorithm.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_decompose.html>
-pub fn unichar_decompose(ch : UInt) -> (UInt, UInt)? {
+pub fn unichar_decompose(ch : UInt32) -> (UInt32, UInt32)? {
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let raw = c_g_unichar_decompose_function_(ch, out_buf)
-  if raw { Some((out_buf[0].to_uint(), out_buf[1].to_uint())) } else { None }
+  if raw {
+    Some((out_buf[0].to_uint(), out_buf[1].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
-extern "C" fn c_g_unichar_digit_value_function_(p_0 : UInt) -> Int = "mbt_glib_g_unichar_digit_value"
+extern "C" fn c_g_unichar_digit_value_function_(p_0 : UInt32) -> Int32 = "mbt_glib_g_unichar_digit_value"
 
 ///|
 /// Determines the numeric value of a character as a decimal
 /// digit.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_digit_value.html>
-pub fn unichar_digit_value(c : UInt) -> Int {
+pub fn unichar_digit_value(c : UInt32) -> Int32 {
   let raw = c_g_unichar_digit_value_function_(c)
   raw
 }
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_g_unichar_get_mirror_char_function_(p_0 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_glib_g_unichar_get_mirror_char"
+extern "C" fn c_g_unichar_get_mirror_char_function_(
+  p_0 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_glib_g_unichar_get_mirror_char"
 
 ///|
 /// In Unicode, some characters are "mirrored". This means that their
@@ -26865,14 +30256,18 @@ extern "C" fn c_g_unichar_get_mirror_char_function_(p_0 : UInt, out_buf : FixedA
 /// to left. For instance, "(" would become its mirror image, ")", in
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_get_mirror_char.html>
-pub fn unichar_get_mirror_char(ch : UInt) -> UInt? {
+pub fn unichar_get_mirror_char(ch : UInt32) -> UInt32? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_g_unichar_get_mirror_char_function_(ch, out_buf)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
-extern "C" fn c_g_unichar_get_script_function_(p_0 : UInt) -> Int = "mbt_glib_g_unichar_get_script"
+extern "C" fn c_g_unichar_get_script_function_(p_0 : UInt32) -> Int32 = "mbt_glib_g_unichar_get_script"
 
 ///|
 /// Looks up the #GUnicodeScript for a particular character (as defined
@@ -26880,13 +30275,13 @@ extern "C" fn c_g_unichar_get_script_function_(p_0 : UInt) -> Int = "mbt_glib_g_
 /// valid Unicode character; if you pass in invalid character, the
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_get_script.html>
-pub fn unichar_get_script(ch : UInt) -> UnicodeScript {
+pub fn unichar_get_script(ch : UInt32) -> UnicodeScript {
   let raw = c_g_unichar_get_script_function_(ch)
   UnicodeScript::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_g_unichar_isalnum_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isalnum"
+extern "C" fn c_g_unichar_isalnum_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isalnum"
 
 ///|
 /// Determines whether a character is alphanumeric.
@@ -26894,13 +30289,13 @@ extern "C" fn c_g_unichar_isalnum_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// with g_utf8_get_char().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isalnum.html>
-pub fn unichar_isalnum(c : UInt) -> Bool {
+pub fn unichar_isalnum(c : UInt32) -> Bool {
   let raw = c_g_unichar_isalnum_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_isalpha_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isalpha"
+extern "C" fn c_g_unichar_isalpha_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isalpha"
 
 ///|
 /// Determines whether a character is alphabetic (i.e. a letter).
@@ -26908,13 +30303,13 @@ extern "C" fn c_g_unichar_isalpha_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// g_utf8_get_char().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isalpha.html>
-pub fn unichar_isalpha(c : UInt) -> Bool {
+pub fn unichar_isalpha(c : UInt32) -> Bool {
   let raw = c_g_unichar_isalpha_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_iscntrl_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_iscntrl"
+extern "C" fn c_g_unichar_iscntrl_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_iscntrl"
 
 ///|
 /// Determines whether a character is a control character.
@@ -26922,26 +30317,26 @@ extern "C" fn c_g_unichar_iscntrl_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// g_utf8_get_char().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_iscntrl.html>
-pub fn unichar_iscntrl(c : UInt) -> Bool {
+pub fn unichar_iscntrl(c : UInt32) -> Bool {
   let raw = c_g_unichar_iscntrl_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_isdefined_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isdefined"
+extern "C" fn c_g_unichar_isdefined_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isdefined"
 
 ///|
 /// Determines if a given character is assigned in the Unicode
 /// standard.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isdefined.html>
-pub fn unichar_isdefined(c : UInt) -> Bool {
+pub fn unichar_isdefined(c : UInt32) -> Bool {
   let raw = c_g_unichar_isdefined_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_isdigit_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isdigit"
+extern "C" fn c_g_unichar_isdigit_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isdigit"
 
 ///|
 /// Determines whether a character is numeric (i.e. a digit).  This
@@ -26949,13 +30344,13 @@ extern "C" fn c_g_unichar_isdigit_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// some UTF-8 text, obtain a character value with g_utf8_get_char().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isdigit.html>
-pub fn unichar_isdigit(c : UInt) -> Bool {
+pub fn unichar_isdigit(c : UInt32) -> Bool {
   let raw = c_g_unichar_isdigit_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_isgraph_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isgraph"
+extern "C" fn c_g_unichar_isgraph_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isgraph"
 
 ///|
 /// Determines whether a character is printable and not a space
@@ -26963,13 +30358,13 @@ extern "C" fn c_g_unichar_isgraph_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// spaces). g_unichar_isprint() is similar, but returns %TRUE for
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isgraph.html>
-pub fn unichar_isgraph(c : UInt) -> Bool {
+pub fn unichar_isgraph(c : UInt32) -> Bool {
   let raw = c_g_unichar_isgraph_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_islower_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_islower"
+extern "C" fn c_g_unichar_islower_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_islower"
 
 ///|
 /// Determines whether a character is a lowercase letter.
@@ -26977,13 +30372,13 @@ extern "C" fn c_g_unichar_islower_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// g_utf8_get_char().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_islower.html>
-pub fn unichar_islower(c : UInt) -> Bool {
+pub fn unichar_islower(c : UInt32) -> Bool {
   let raw = c_g_unichar_islower_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_ismark_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_ismark"
+extern "C" fn c_g_unichar_ismark_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_ismark"
 
 ///|
 /// Determines whether a character is a mark (non-spacing mark,
@@ -26991,13 +30386,13 @@ extern "C" fn c_g_unichar_ismark_function_(p_0 : UInt) -> Bool = "mbt_glib_g_uni
 /// Given some UTF-8 text, obtain a character value
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_ismark.html>
-pub fn unichar_ismark(c : UInt) -> Bool {
+pub fn unichar_ismark(c : UInt32) -> Bool {
   let raw = c_g_unichar_ismark_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_isprint_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isprint"
+extern "C" fn c_g_unichar_isprint_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isprint"
 
 ///|
 /// Determines whether a character is printable.
@@ -27005,13 +30400,13 @@ extern "C" fn c_g_unichar_isprint_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// Given some UTF-8 text, obtain a character value with
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isprint.html>
-pub fn unichar_isprint(c : UInt) -> Bool {
+pub fn unichar_isprint(c : UInt32) -> Bool {
   let raw = c_g_unichar_isprint_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_ispunct_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_ispunct"
+extern "C" fn c_g_unichar_ispunct_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_ispunct"
 
 ///|
 /// Determines whether a character is punctuation or a symbol.
@@ -27019,13 +30414,13 @@ extern "C" fn c_g_unichar_ispunct_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// g_utf8_get_char().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_ispunct.html>
-pub fn unichar_ispunct(c : UInt) -> Bool {
+pub fn unichar_ispunct(c : UInt32) -> Bool {
   let raw = c_g_unichar_ispunct_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_isspace_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isspace"
+extern "C" fn c_g_unichar_isspace_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isspace"
 
 ///|
 /// Determines whether a character is a space, tab, or line separator
@@ -27033,13 +30428,13 @@ extern "C" fn c_g_unichar_isspace_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// character value with g_utf8_get_char().
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isspace.html>
-pub fn unichar_isspace(c : UInt) -> Bool {
+pub fn unichar_isspace(c : UInt32) -> Bool {
   let raw = c_g_unichar_isspace_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_istitle_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_istitle"
+extern "C" fn c_g_unichar_istitle_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_istitle"
 
 ///|
 /// Determines if a character is titlecase. Some characters in
@@ -27047,38 +30442,38 @@ extern "C" fn c_g_unichar_istitle_function_(p_0 : UInt) -> Bool = "mbt_glib_g_un
 /// have three case variants instead of just two. The titlecase
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_istitle.html>
-pub fn unichar_istitle(c : UInt) -> Bool {
+pub fn unichar_istitle(c : UInt32) -> Bool {
   let raw = c_g_unichar_istitle_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_isupper_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isupper"
+extern "C" fn c_g_unichar_isupper_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isupper"
 
 ///|
 /// Determines if a character is uppercase.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isupper.html>
-pub fn unichar_isupper(c : UInt) -> Bool {
+pub fn unichar_isupper(c : UInt32) -> Bool {
   let raw = c_g_unichar_isupper_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_iswide_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_iswide"
+extern "C" fn c_g_unichar_iswide_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_iswide"
 
 ///|
 /// Determines if a character is typically rendered in a double-width
 /// cell.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_iswide.html>
-pub fn unichar_iswide(c : UInt) -> Bool {
+pub fn unichar_iswide(c : UInt32) -> Bool {
   let raw = c_g_unichar_iswide_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_iswide_cjk_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_iswide_cjk"
+extern "C" fn c_g_unichar_iswide_cjk_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_iswide_cjk"
 
 ///|
 /// Determines if a character is typically rendered in a double-width
@@ -27086,25 +30481,25 @@ extern "C" fn c_g_unichar_iswide_cjk_function_(p_0 : UInt) -> Bool = "mbt_glib_g
 /// g_unichar_iswide(), then it is also reported wide with this function, but
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_iswide_cjk.html>
-pub fn unichar_iswide_cjk(c : UInt) -> Bool {
+pub fn unichar_iswide_cjk(c : UInt32) -> Bool {
   let raw = c_g_unichar_iswide_cjk_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_isxdigit_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_isxdigit"
+extern "C" fn c_g_unichar_isxdigit_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_isxdigit"
 
 ///|
 /// Determines if a character is a hexadecimal digit.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_isxdigit.html>
-pub fn unichar_isxdigit(c : UInt) -> Bool {
+pub fn unichar_isxdigit(c : UInt32) -> Bool {
   let raw = c_g_unichar_isxdigit_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_iszerowidth_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_iszerowidth"
+extern "C" fn c_g_unichar_iszerowidth_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_iszerowidth"
 
 ///|
 /// Determines if a given character typically takes zero width when rendered.
@@ -27112,99 +30507,107 @@ extern "C" fn c_g_unichar_iszerowidth_function_(p_0 : UInt) -> Bool = "mbt_glib_
 /// (e.g., combining accents), format characters, zero-width
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_iszerowidth.html>
-pub fn unichar_iszerowidth(c : UInt) -> Bool {
+pub fn unichar_iszerowidth(c : UInt32) -> Bool {
   let raw = c_g_unichar_iszerowidth_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_tolower_function_(p_0 : UInt) -> UInt = "mbt_glib_g_unichar_tolower"
+extern "C" fn c_g_unichar_tolower_function_(p_0 : UInt32) -> UInt32 = "mbt_glib_g_unichar_tolower"
 
 ///|
 /// Converts a character to lower case.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_tolower.html>
-pub fn unichar_tolower(c : UInt) -> UInt {
+pub fn unichar_tolower(c : UInt32) -> UInt32 {
   let raw = c_g_unichar_tolower_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_totitle_function_(p_0 : UInt) -> UInt = "mbt_glib_g_unichar_totitle"
+extern "C" fn c_g_unichar_totitle_function_(p_0 : UInt32) -> UInt32 = "mbt_glib_g_unichar_totitle"
 
 ///|
 /// Converts a character to the titlecase.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_totitle.html>
-pub fn unichar_totitle(c : UInt) -> UInt {
+pub fn unichar_totitle(c : UInt32) -> UInt32 {
   let raw = c_g_unichar_totitle_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_toupper_function_(p_0 : UInt) -> UInt = "mbt_glib_g_unichar_toupper"
+extern "C" fn c_g_unichar_toupper_function_(p_0 : UInt32) -> UInt32 = "mbt_glib_g_unichar_toupper"
 
 ///|
 /// Converts a character to uppercase.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_toupper.html>
-pub fn unichar_toupper(c : UInt) -> UInt {
+pub fn unichar_toupper(c : UInt32) -> UInt32 {
   let raw = c_g_unichar_toupper_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_type_function_(p_0 : UInt) -> Int = "mbt_glib_g_unichar_type"
+extern "C" fn c_g_unichar_type_function_(p_0 : UInt32) -> Int32 = "mbt_glib_g_unichar_type"
 
 ///|
 /// Classifies a Unicode character by type.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_type.html>
-pub fn unichar_type(c : UInt) -> UnicodeType {
+pub fn unichar_type(c : UInt32) -> UnicodeType {
   let raw = c_g_unichar_type_function_(c)
   UnicodeType::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_g_unichar_validate_function_(p_0 : UInt) -> Bool = "mbt_glib_g_unichar_validate"
+extern "C" fn c_g_unichar_validate_function_(p_0 : UInt32) -> Bool = "mbt_glib_g_unichar_validate"
 
 ///|
 /// Checks whether @ch is a valid Unicode character.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_validate.html>
-pub fn unichar_validate(ch : UInt) -> Bool {
+pub fn unichar_validate(ch : UInt32) -> Bool {
   let raw = c_g_unichar_validate_function_(ch)
   raw
 }
 
 ///|
-extern "C" fn c_g_unichar_xdigit_value_function_(p_0 : UInt) -> Int = "mbt_glib_g_unichar_xdigit_value"
+extern "C" fn c_g_unichar_xdigit_value_function_(p_0 : UInt32) -> Int32 = "mbt_glib_g_unichar_xdigit_value"
 
 ///|
 /// Determines the numeric value of a character as a hexadecimal
 /// digit.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unichar_xdigit_value.html>
-pub fn unichar_xdigit_value(c : UInt) -> Int {
+pub fn unichar_xdigit_value(c : UInt32) -> Int32 {
   let raw = c_g_unichar_xdigit_value_function_(c)
   raw
 }
 
 ///|
-extern "C" fn c_g_unicode_canonical_decomposition_function_(p_0 : UInt, p_1 : UInt64) -> UInt = "mbt_glib_g_unicode_canonical_decomposition"
+extern "C" fn c_g_unicode_canonical_decomposition_function_(
+  p_0 : UInt32,
+  p_1 : UInt64,
+) -> UInt32 = "mbt_glib_g_unicode_canonical_decomposition"
 
 ///|
 /// Computes the canonical decomposition of a Unicode character.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unicode_canonical_decomposition.html>
-pub fn unicode_canonical_decomposition(ch : UInt, result_len : UInt64) -> UInt {
+pub fn unicode_canonical_decomposition(
+  ch : UInt32,
+  result_len : UInt64,
+) -> UInt32 {
   let raw = c_g_unicode_canonical_decomposition_function_(ch, result_len)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unicode_canonical_ordering_function_(p_0 : FixedArray[UInt]) -> Unit = "mbt_glib_g_unicode_canonical_ordering"
+extern "C" fn c_g_unicode_canonical_ordering_function_(
+  p_0 : FixedArray[UInt32],
+) -> Unit = "mbt_glib_g_unicode_canonical_ordering"
 
 ///|
 /// Computes the canonical ordering of a string in-place.
@@ -27212,14 +30615,14 @@ extern "C" fn c_g_unicode_canonical_ordering_function_(p_0 : FixedArray[UInt]) -
 /// according to their combining classes.  See the Unicode
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unicode_canonical_ordering.html>
-pub fn unicode_canonical_ordering(string : ArrayView[UInt]) -> Unit {
-  let arg_0 = FixedArray::makei((string).length(), fn(idx_) { (string)[idx_] })
+pub fn unicode_canonical_ordering(string : ArrayView[UInt32]) -> Unit {
+  let arg_0 = FixedArray::makei(string.length(), fn(idx_) { string[idx_] })
   c_g_unicode_canonical_ordering_function_(arg_0)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_unlink_function_(p_0 : String) -> Int = "mbt_glib_g_unlink"
+extern "C" fn c_g_unlink_function_(p_0 : String) -> Int32 = "mbt_glib_g_unlink"
 
 ///|
 /// A wrapper for the POSIX unlink() function. The unlink() function
@@ -27227,7 +30630,7 @@ extern "C" fn c_g_unlink_function_(p_0 : String) -> Int = "mbt_glib_g_unlink"
 /// file and no processes have it opened, the diskspace occupied by the
 ///
 /// Docs: <https://docs.gtk.org/glib/func.unlink.html>
-pub fn unlink(filename : String) -> Int {
+pub fn unlink(filename : String) -> Int32 {
   let arg_0 = filename
   let raw = c_g_unlink_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -27278,7 +30681,7 @@ pub fn utf8_casefold(str : String, len : Int64) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_utf8_collate_function_(p_0 : String, p_1 : String) -> Int = "mbt_glib_g_utf8_collate"
+extern "C" fn c_g_utf8_collate_function_(p_0 : String, p_1 : String) -> Int32 = "mbt_glib_g_utf8_collate"
 
 ///|
 /// Compares two strings for ordering using the linguistically
@@ -27286,7 +30689,7 @@ extern "C" fn c_g_utf8_collate_function_(p_0 : String, p_1 : String) -> Int = "m
 /// When sorting a large number of strings, it will be significantly
 ///
 /// Docs: <https://docs.gtk.org/glib/func.utf8_collate.html>
-pub fn utf8_collate(str1 : String, str2 : String) -> Int {
+pub fn utf8_collate(str1 : String, str2 : String) -> Int32 {
   let arg_0 = str1
   let arg_1 = str2
   let raw = c_g_utf8_collate_function_(arg_0, arg_1)
@@ -27297,7 +30700,10 @@ pub fn utf8_collate(str1 : String, str2 : String) -> Int {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_collate_key_function_(p_0 : String, p_1 : Int64) -> String = "mbt_glib_g_utf8_collate_key"
+extern "C" fn c_g_utf8_collate_key_function_(
+  p_0 : String,
+  p_1 : Int64,
+) -> String = "mbt_glib_g_utf8_collate_key"
 
 ///|
 /// Converts a string into a collation key that can be compared
@@ -27314,7 +30720,10 @@ pub fn utf8_collate_key(str : String, len : Int64) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_collate_key_for_filename_function_(p_0 : String, p_1 : Int64) -> String = "mbt_glib_g_utf8_collate_key_for_filename"
+extern "C" fn c_g_utf8_collate_key_for_filename_function_(
+  p_0 : String,
+  p_1 : Int64,
+) -> String = "mbt_glib_g_utf8_collate_key_for_filename"
 
 ///|
 /// Converts a string into a collation key that can be compared
@@ -27330,7 +30739,10 @@ pub fn utf8_collate_key_for_filename(str : String, len : Int64) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_utf8_find_next_char_function_(p_0 : String, p_1 : String) -> String = "mbt_glib_g_utf8_find_next_char"
+extern "C" fn c_g_utf8_find_next_char_function_(
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_utf8_find_next_char"
 
 ///|
 /// Finds the start of the next UTF-8 character in the string after @p.
@@ -27347,7 +30759,10 @@ pub fn utf8_find_next_char(p : String, end? : String) -> String? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_utf8_find_prev_char_function_(p_0 : String, p_1 : String) -> String = "mbt_glib_g_utf8_find_prev_char"
+extern "C" fn c_g_utf8_find_prev_char_function_(
+  p_0 : String,
+  p_1 : String,
+) -> String = "mbt_glib_g_utf8_find_prev_char"
 
 ///|
 /// Given a position @p with a UTF-8 encoded string @str, find the start
@@ -27366,13 +30781,13 @@ pub fn utf8_find_prev_char(str : String, p : String) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_get_char_function_(p_0 : String) -> UInt = "mbt_glib_g_utf8_get_char"
+extern "C" fn c_g_utf8_get_char_function_(p_0 : String) -> UInt32 = "mbt_glib_g_utf8_get_char"
 
 ///|
 /// Converts a sequence of bytes encoded as UTF-8 to a Unicode character.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.utf8_get_char.html>
-pub fn utf8_get_char(p : String) -> UInt {
+pub fn utf8_get_char(p : String) -> UInt32 {
   let arg_0 = p
   let raw = c_g_utf8_get_char_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -27381,13 +30796,16 @@ pub fn utf8_get_char(p : String) -> UInt {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_get_char_validated_function_(p_0 : String, p_1 : Int64) -> UInt = "mbt_glib_g_utf8_get_char_validated"
+extern "C" fn c_g_utf8_get_char_validated_function_(
+  p_0 : String,
+  p_1 : Int64,
+) -> UInt32 = "mbt_glib_g_utf8_get_char_validated"
 
 ///|
 /// Convert a sequence of bytes encoded as UTF-8 to a Unicode character.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.utf8_get_char_validated.html>
-pub fn utf8_get_char_validated(p : String, max_len : Int64) -> UInt {
+pub fn utf8_get_char_validated(p : String, max_len : Int64) -> UInt32 {
   let arg_0 = p
   let raw = c_g_utf8_get_char_validated_function_(arg_0, max_len)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -27396,7 +30814,10 @@ pub fn utf8_get_char_validated(p : String, max_len : Int64) -> UInt {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_make_valid_function_(p_0 : String, p_1 : Int64) -> String = "mbt_glib_g_utf8_make_valid"
+extern "C" fn c_g_utf8_make_valid_function_(
+  p_0 : String,
+  p_1 : Int64,
+) -> String = "mbt_glib_g_utf8_make_valid"
 
 ///|
 /// If the provided string is valid UTF-8, return a copy of it. If not,
@@ -27413,7 +30834,11 @@ pub fn utf8_make_valid(str : String, len : Int64) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_normalize_function_(p_0 : String, p_1 : Int64, p_2 : Int) -> String = "mbt_glib_g_utf8_normalize"
+extern "C" fn c_g_utf8_normalize_function_(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : Int32,
+) -> String = "mbt_glib_g_utf8_normalize"
 
 ///|
 /// Converts a string into canonical form, standardizing
@@ -27421,7 +30846,11 @@ extern "C" fn c_g_utf8_normalize_function_(p_0 : String, p_1 : Int64, p_2 : Int)
 /// is represented as a base character and combining
 ///
 /// Docs: <https://docs.gtk.org/glib/func.utf8_normalize.html>
-pub fn utf8_normalize(str : String, len : Int64, mode : NormalizeMode) -> String? {
+pub fn utf8_normalize(
+  str : String,
+  len : Int64,
+  mode : NormalizeMode,
+) -> String? {
   let arg_0 = str
   let raw = c_g_utf8_normalize_function_(arg_0, len, mode.to_raw())
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -27430,7 +30859,10 @@ pub fn utf8_normalize(str : String, len : Int64, mode : NormalizeMode) -> String
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_offset_to_pointer_function_(p_0 : String, p_1 : Int64) -> String = "mbt_glib_g_utf8_offset_to_pointer"
+extern "C" fn c_g_utf8_offset_to_pointer_function_(
+  p_0 : String,
+  p_1 : Int64,
+) -> String = "mbt_glib_g_utf8_offset_to_pointer"
 
 ///|
 /// Converts from an integer character offset to a pointer to a position
@@ -27446,7 +30878,10 @@ pub fn utf8_offset_to_pointer(str : String, offset : Int64) -> String {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_utf8_pointer_to_offset_function_(p_0 : String, p_1 : String) -> Int64 = "mbt_glib_g_utf8_pointer_to_offset"
+extern "C" fn c_g_utf8_pointer_to_offset_function_(
+  p_0 : String,
+  p_1 : String,
+) -> Int64 = "mbt_glib_g_utf8_pointer_to_offset"
 
 ///|
 /// Converts from a pointer to position within a string to an integer
@@ -27479,14 +30914,18 @@ pub fn utf8_prev_char(p : String) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_strchr_function_(p_0 : String, p_1 : Int64, p_2 : UInt) -> String = "mbt_glib_g_utf8_strchr"
+extern "C" fn c_g_utf8_strchr_function_(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : UInt32,
+) -> String = "mbt_glib_g_utf8_strchr"
 
 ///|
 /// Finds the leftmost occurrence of the given Unicode character
 /// in a UTF-8 encoded string, while limiting the search to @len bytes.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.utf8_strchr.html>
-pub fn utf8_strchr(p : String, len : Int64, c : UInt) -> String? {
+pub fn utf8_strchr(p : String, len : Int64, c : UInt32) -> String? {
   let arg_0 = p
   let raw = c_g_utf8_strchr_function_(arg_0, len, c)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -27529,7 +30968,11 @@ pub fn utf8_strlen(p : String, max : Int64) -> Int64 {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_g_utf8_strncpy_function_(p_0 : String, p_1 : String, p_2 : UInt64) -> String = "mbt_glib_g_utf8_strncpy"
+extern "C" fn c_g_utf8_strncpy_function_(
+  p_0 : String,
+  p_1 : String,
+  p_2 : UInt64,
+) -> String = "mbt_glib_g_utf8_strncpy"
 
 ///|
 /// Like the standard C [`strncpy()`](man:strncpy) function, but copies a given
@@ -27547,14 +30990,18 @@ pub fn utf8_strncpy(dest : String, src : String, n : UInt64) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_strrchr_function_(p_0 : String, p_1 : Int64, p_2 : UInt) -> String = "mbt_glib_g_utf8_strrchr"
+extern "C" fn c_g_utf8_strrchr_function_(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : UInt32,
+) -> String = "mbt_glib_g_utf8_strrchr"
 
 ///|
 /// Find the rightmost occurrence of the given Unicode character
 /// in a UTF-8 encoded string, while limiting the search to @len bytes.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.utf8_strrchr.html>
-pub fn utf8_strrchr(p : String, len : Int64, c : UInt) -> String? {
+pub fn utf8_strrchr(p : String, len : Int64, c : UInt32) -> String? {
   let arg_0 = p
   let raw = c_g_utf8_strrchr_function_(arg_0, len, c)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -27563,7 +31010,10 @@ pub fn utf8_strrchr(p : String, len : Int64, c : UInt) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_strreverse_function_(p_0 : String, p_1 : Int64) -> String = "mbt_glib_g_utf8_strreverse"
+extern "C" fn c_g_utf8_strreverse_function_(
+  p_0 : String,
+  p_1 : Int64,
+) -> String = "mbt_glib_g_utf8_strreverse"
 
 ///|
 /// Reverses a UTF-8 string.
@@ -27595,14 +31045,22 @@ pub fn utf8_strup(str : String, len : Int64) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_substring_function_(p_0 : String, p_1 : Int64, p_2 : Int64) -> String = "mbt_glib_g_utf8_substring"
+extern "C" fn c_g_utf8_substring_function_(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : Int64,
+) -> String = "mbt_glib_g_utf8_substring"
 
 ///|
 /// Copies a substring out of a UTF-8 encoded string.
 /// The substring will contain @end_pos - @start_pos characters.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.utf8_substring.html>
-pub fn utf8_substring(str : String, start_pos : Int64, end_pos : Int64) -> String {
+pub fn utf8_substring(
+  str : String,
+  start_pos : Int64,
+  end_pos : Int64,
+) -> String {
   let arg_0 = str
   let raw = c_g_utf8_substring_function_(arg_0, start_pos, end_pos)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -27611,14 +31069,20 @@ pub fn utf8_substring(str : String, start_pos : Int64, end_pos : Int64) -> Strin
 
 ///|
 #borrow(p_0)
-extern "C" fn c_g_utf8_truncate_middle_function_(p_0 : String, p_1 : UInt64) -> String = "mbt_glib_g_utf8_truncate_middle"
+extern "C" fn c_g_utf8_truncate_middle_function_(
+  p_0 : String,
+  p_1 : UInt64,
+) -> String = "mbt_glib_g_utf8_truncate_middle"
 
 ///|
 /// Cuts off the middle of the string, preserving half of @truncate_length
 /// characters at the beginning and half at the end.
 ///
 /// Docs: <https://docs.gtk.org/glib/func.utf8_truncate_middle.html>
-pub fn utf8_truncate_middle(string : String, truncate_length : UInt64) -> String {
+pub fn utf8_truncate_middle(
+  string : String,
+  truncate_length : UInt64,
+) -> String {
   let arg_0 = string
   let raw = c_g_utf8_truncate_middle_function_(arg_0, truncate_length)
   @LinuxRuntime.keep_alive_string(arg_0)

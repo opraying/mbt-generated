@@ -3,17 +3,17 @@
 ///|
 /// This is a C macro that expands to a number with the major version
 /// of librsvg against which your program is compiled.
-pub const MAJOR_VERSION : Int = 2
+pub const MAJOR_VERSION : Int32 = 2
 
 ///|
 /// This is a C macro that expands to a number with the micro version
 /// of librsvg against which your program is compiled.
-pub const MICRO_VERSION : Int = 0
+pub const MICRO_VERSION : Int32 = 0
 
 ///|
 /// This is a C macro that expands to a number with the minor version
 /// of librsvg against which your program is compiled.
-pub const MINOR_VERSION : Int = 58
+pub const MINOR_VERSION : Int32 = 58
 
 ///|
 /// This is a C macro that expands to a string with the version of
@@ -26,12 +26,12 @@ pub const VERSION : String = "2.58.0"
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/enum.Error.html>
 pub(all) enum GError {
   Failed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `RsvgError` value.
-pub fn GError::to_raw(self : GError) -> Int {
+pub fn GError::to_raw(self : GError) -> Int32 {
   match self {
     Failed => 0
     Unknown(v) => v
@@ -40,7 +40,7 @@ pub fn GError::to_raw(self : GError) -> Int {
 
 ///|
 /// Map a C `RsvgError` value; unknown values become `Unknown(raw)`.
-pub fn GError::from_raw(raw : Int) -> GError {
+pub fn GError::from_raw(raw : Int32) -> GError {
   match raw {
     0 => Failed
     v => Unknown(v)
@@ -48,7 +48,7 @@ pub fn GError::from_raw(raw : Int) -> GError {
 }
 
 ///|
-pub impl Eq for GError with equal(self, other) {
+pub impl Eq for GError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -56,7 +56,7 @@ pub impl Eq for GError with equal(self, other) {
 pub extend GError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GError with hash_combine(self, hasher) {
+pub impl Hash for GError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -64,7 +64,7 @@ pub impl Hash for GError with hash_combine(self, hasher) {
 pub extend GError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GError with output(self, logger) {
+pub impl Show for GError with fn output(self, logger) {
   let name = match self {
     Failed => "GError::Failed"
     Unknown(v) => "GError::Unknown(\{v})"
@@ -76,7 +76,7 @@ pub impl Show for GError with output(self, logger) {
 pub extend GError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GError with to_repr(self) {
+pub impl @debug.Debug for GError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -84,13 +84,13 @@ pub impl @debug.Debug for GError with to_repr(self) {
 pub extend GError with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_rsvg_error_quark_function_GError() -> UInt = "mbt_rsvg_error_quark"
+extern "C" fn c_rsvg_error_quark_function_GError() -> UInt32 = "mbt_rsvg_error_quark"
 
 ///|
 /// The error domain for RSVG
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/type_func.Error.quark.html>
-pub fn GError::quark() -> UInt {
+pub fn GError::quark() -> UInt32 {
   let raw = c_rsvg_error_quark_function_GError()
   raw
 }
@@ -102,19 +102,19 @@ pub fn GError::quark() -> UInt {
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/flags.HandleFlags.html>
 pub(all) struct HandleFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `RsvgHandleFlags` bits.
-pub fn HandleFlags::from_raw(raw : UInt) -> HandleFlags {
+pub fn HandleFlags::from_raw(raw : UInt32) -> HandleFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn HandleFlags::empty() -> HandleFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -137,29 +137,32 @@ pub fn HandleFlags::is_empty(self : HandleFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn HandleFlags::without(self : HandleFlags, flag : HandleFlags) -> HandleFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn HandleFlags::without(
+  self : HandleFlags,
+  flag : HandleFlags,
+) -> HandleFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for HandleFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for HandleFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend HandleFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for HandleFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for HandleFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend HandleFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for HandleFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for HandleFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -168,43 +171,43 @@ pub extend HandleFlags with BitXOr::{lxor}
 ///|
 /// No flags are set.
 pub fn HandleFlags::flags_none() -> HandleFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flags are set.
-pub const HANDLEFLAGS_FLAGS_NONE : UInt = 0U
+pub const HANDLEFLAGS_FLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Disable safety limits in the XML parser.  Libxml2 has
 /// [several limits](https://gitlab.gnome.org/GNOME/libxml2/blob/master/include/libxml/parserInternals.h)
 /// designed to keep malicious XML content from consuming too much memory while parsing.
 pub fn HandleFlags::flag_unlimited() -> HandleFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Disable safety limits in the XML parser.  Libxml2 has
 /// [several limits](https://gitlab.gnome.org/GNOME/libxml2/blob/master/include/libxml/parserInternals.h)
 /// designed to keep malicious XML content from consuming too much memory while parsing.
-pub const HANDLEFLAGS_FLAG_UNLIMITED : UInt = 1U
+pub const HANDLEFLAGS_FLAG_UNLIMITED : UInt32 = 1U
 
 ///|
 /// Use this if the Cairo surface to which you are
 /// rendering is a PDF, PostScript, SVG, or Win32 Printing surface.  This will make librsvg
 /// and Cairo use the original, compressed data for images in the final output, instead of
 pub fn HandleFlags::flag_keep_image_data() -> HandleFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Use this if the Cairo surface to which you are
 /// rendering is a PDF, PostScript, SVG, or Win32 Printing surface.  This will make librsvg
 /// and Cairo use the original, compressed data for images in the final output, instead of
-pub const HANDLEFLAGS_FLAG_KEEP_IMAGE_DATA : UInt = 2U
+pub const HANDLEFLAGS_FLAG_KEEP_IMAGE_DATA : UInt32 = 2U
 
 ///|
-pub impl Eq for HandleFlags with equal(self, other) {
+pub impl Eq for HandleFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -212,7 +215,7 @@ pub impl Eq for HandleFlags with equal(self, other) {
 pub extend HandleFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HandleFlags with hash_combine(self, hasher) {
+pub impl Hash for HandleFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -220,7 +223,7 @@ pub impl Hash for HandleFlags with hash_combine(self, hasher) {
 pub extend HandleFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HandleFlags with output(self, logger) {
+pub impl Show for HandleFlags with fn output(self, logger) {
   logger.write_string("HandleFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -228,7 +231,7 @@ pub impl Show for HandleFlags with output(self, logger) {
 pub extend HandleFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HandleFlags with to_repr(self) {
+pub impl @debug.Debug for HandleFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -251,12 +254,12 @@ pub(all) enum GUnit {
   Pt
   Pc
   Ch
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `RsvgUnit` value.
-pub fn GUnit::to_raw(self : GUnit) -> Int {
+pub fn GUnit::to_raw(self : GUnit) -> Int32 {
   match self {
     Percent => 0
     Px => 1
@@ -274,7 +277,7 @@ pub fn GUnit::to_raw(self : GUnit) -> Int {
 
 ///|
 /// Map a C `RsvgUnit` value; unknown values become `Unknown(raw)`.
-pub fn GUnit::from_raw(raw : Int) -> GUnit {
+pub fn GUnit::from_raw(raw : Int32) -> GUnit {
   match raw {
     0 => Percent
     1 => Px
@@ -291,7 +294,7 @@ pub fn GUnit::from_raw(raw : Int) -> GUnit {
 }
 
 ///|
-pub impl Eq for GUnit with equal(self, other) {
+pub impl Eq for GUnit with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -299,7 +302,7 @@ pub impl Eq for GUnit with equal(self, other) {
 pub extend GUnit with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GUnit with hash_combine(self, hasher) {
+pub impl Hash for GUnit with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -307,7 +310,7 @@ pub impl Hash for GUnit with hash_combine(self, hasher) {
 pub extend GUnit with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GUnit with output(self, logger) {
+pub impl Show for GUnit with fn output(self, logger) {
   let name = match self {
     Percent => "GUnit::Percent"
     Px => "GUnit::Px"
@@ -328,7 +331,7 @@ pub impl Show for GUnit with output(self, logger) {
 pub extend GUnit with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GUnit with to_repr(self) {
+pub impl @debug.Debug for GUnit with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -345,23 +348,27 @@ pub struct DimensionData(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `RsvgDimensionData` handle.
-pub fn DimensionData::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> DimensionData {
+pub fn DimensionData::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> DimensionData {
   DimensionData(handle)
 }
 
 ///|
 /// The underlying `RsvgDimensionData` handle.
-pub fn DimensionData::as_boxed(self : DimensionData) -> @LinuxRuntime.BoxedHandle {
+pub fn DimensionData::as_boxed(
+  self : DimensionData,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for DimensionData with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for DimensionData with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for DimensionData with equal(self, other) {
+pub impl Eq for DimensionData with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -369,7 +376,7 @@ pub impl Eq for DimensionData with equal(self, other) {
 pub extend DimensionData with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DimensionData with hash_combine(self, hasher) {
+pub impl Hash for DimensionData with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -377,7 +384,7 @@ pub impl Hash for DimensionData with hash_combine(self, hasher) {
 pub extend DimensionData with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DimensionData with output(self, logger) {
+pub impl Show for DimensionData with fn output(self, logger) {
   logger.write_string("DimensionData@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -385,7 +392,7 @@ pub impl Show for DimensionData with output(self, logger) {
 pub extend DimensionData with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DimensionData with to_repr(self) {
+pub impl @debug.Debug for DimensionData with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -393,21 +400,31 @@ pub impl @debug.Debug for DimensionData with to_repr(self) {
 pub extend DimensionData with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_DimensionData_new_fields(f_width : Int, f_height : Int, f_em : Double, f_ex : Double) -> @LinuxRuntime.BoxedHandle = "mbt_rsvg_dimension_data_new_fields"
+extern "C" fn c_DimensionData_new_fields(
+  f_width : Int32,
+  f_height : Int32,
+  f_em : Double,
+  f_ex : Double,
+) -> @LinuxRuntime.BoxedHandle = "mbt_rsvg_dimension_data_new_fields"
 
 ///|
 /// A new `mbt_rsvg_rec_DimensionData` from its fields (copied into a boxed value).
-pub fn DimensionData::new(width? : Int = 0, height? : Int = 0, em? : Double = 0.0, ex? : Double = 0.0) -> DimensionData {
+pub fn DimensionData::new(
+  width~ : Int32 = 0,
+  height~ : Int32 = 0,
+  em~ : Double = 0.0,
+  ex~ : Double = 0.0,
+) -> DimensionData {
   DimensionData(c_DimensionData_new_fields(width, height, em, ex))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_DimensionData_get_width(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_rsvg_dimension_data_get_width"
+extern "C" fn c_DimensionData_get_width(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_rsvg_dimension_data_get_width"
 
 ///|
 /// The `width` field of `mbt_rsvg_rec_DimensionData`.
-pub fn DimensionData::width(self : DimensionData) -> Int {
+pub fn DimensionData::width(self : DimensionData) -> Int32 {
   let v = c_DimensionData_get_width(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -415,22 +432,27 @@ pub fn DimensionData::width(self : DimensionData) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_DimensionData_set_width(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_rsvg_dimension_data_set_width"
+extern "C" fn c_DimensionData_set_width(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_rsvg_dimension_data_set_width"
 
 ///|
 /// Set the `width` field of `mbt_rsvg_rec_DimensionData`.
-pub fn DimensionData::set_width(self : DimensionData, val : Int) -> Unit {
+pub fn DimensionData::set_width(self : DimensionData, val : Int32) -> Unit {
   c_DimensionData_set_width(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_DimensionData_get_height(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_rsvg_dimension_data_get_height"
+extern "C" fn c_DimensionData_get_height(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_rsvg_dimension_data_get_height"
 
 ///|
 /// The `height` field of `mbt_rsvg_rec_DimensionData`.
-pub fn DimensionData::height(self : DimensionData) -> Int {
+pub fn DimensionData::height(self : DimensionData) -> Int32 {
   let v = c_DimensionData_get_height(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -438,11 +460,14 @@ pub fn DimensionData::height(self : DimensionData) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_DimensionData_set_height(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_rsvg_dimension_data_set_height"
+extern "C" fn c_DimensionData_set_height(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_rsvg_dimension_data_set_height"
 
 ///|
 /// Set the `height` field of `mbt_rsvg_rec_DimensionData`.
-pub fn DimensionData::set_height(self : DimensionData, val : Int) -> Unit {
+pub fn DimensionData::set_height(self : DimensionData, val : Int32) -> Unit {
   c_DimensionData_set_height(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -461,7 +486,10 @@ pub fn DimensionData::em(self : DimensionData) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_DimensionData_set_em(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_rsvg_dimension_data_set_em"
+extern "C" fn c_DimensionData_set_em(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_rsvg_dimension_data_set_em"
 
 ///|
 /// Set the `em` field of `mbt_rsvg_rec_DimensionData`.
@@ -484,7 +512,10 @@ pub fn DimensionData::ex(self : DimensionData) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_DimensionData_set_ex(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_rsvg_dimension_data_set_ex"
+extern "C" fn c_DimensionData_set_ex(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_rsvg_dimension_data_set_ex"
 
 ///|
 /// Set the `ex` field of `mbt_rsvg_rec_DimensionData`.
@@ -514,12 +545,12 @@ pub fn Length::as_boxed(self : Length) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Length with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Length with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Length with equal(self, other) {
+pub impl Eq for Length with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -527,7 +558,7 @@ pub impl Eq for Length with equal(self, other) {
 pub extend Length with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Length with hash_combine(self, hasher) {
+pub impl Hash for Length with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -535,7 +566,7 @@ pub impl Hash for Length with hash_combine(self, hasher) {
 pub extend Length with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Length with output(self, logger) {
+pub impl Show for Length with fn output(self, logger) {
   logger.write_string("Length@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -543,7 +574,7 @@ pub impl Show for Length with output(self, logger) {
 pub extend Length with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Length with to_repr(self) {
+pub impl @debug.Debug for Length with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -568,7 +599,9 @@ pub struct PositionData(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `RsvgPositionData` handle.
-pub fn PositionData::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> PositionData {
+pub fn PositionData::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> PositionData {
   PositionData(handle)
 }
 
@@ -579,12 +612,12 @@ pub fn PositionData::as_boxed(self : PositionData) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PositionData with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PositionData with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PositionData with equal(self, other) {
+pub impl Eq for PositionData with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -592,7 +625,7 @@ pub impl Eq for PositionData with equal(self, other) {
 pub extend PositionData with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PositionData with hash_combine(self, hasher) {
+pub impl Hash for PositionData with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -600,7 +633,7 @@ pub impl Hash for PositionData with hash_combine(self, hasher) {
 pub extend PositionData with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PositionData with output(self, logger) {
+pub impl Show for PositionData with fn output(self, logger) {
   logger.write_string("PositionData@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -608,7 +641,7 @@ pub impl Show for PositionData with output(self, logger) {
 pub extend PositionData with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PositionData with to_repr(self) {
+pub impl @debug.Debug for PositionData with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -616,21 +649,24 @@ pub impl @debug.Debug for PositionData with to_repr(self) {
 pub extend PositionData with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_PositionData_new_fields(f_x : Int, f_y : Int) -> @LinuxRuntime.BoxedHandle = "mbt_rsvg_position_data_new_fields"
+extern "C" fn c_PositionData_new_fields(
+  f_x : Int32,
+  f_y : Int32,
+) -> @LinuxRuntime.BoxedHandle = "mbt_rsvg_position_data_new_fields"
 
 ///|
 /// A new `mbt_rsvg_rec_PositionData` from its fields (copied into a boxed value).
-pub fn PositionData::new(x? : Int = 0, y? : Int = 0) -> PositionData {
+pub fn PositionData::new(x~ : Int32 = 0, y~ : Int32 = 0) -> PositionData {
   PositionData(c_PositionData_new_fields(x, y))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_PositionData_get_x(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_rsvg_position_data_get_x"
+extern "C" fn c_PositionData_get_x(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_rsvg_position_data_get_x"
 
 ///|
 /// The `x` field of `mbt_rsvg_rec_PositionData`.
-pub fn PositionData::x(self : PositionData) -> Int {
+pub fn PositionData::x(self : PositionData) -> Int32 {
   let v = c_PositionData_get_x(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -638,22 +674,25 @@ pub fn PositionData::x(self : PositionData) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_PositionData_set_x(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_rsvg_position_data_set_x"
+extern "C" fn c_PositionData_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_rsvg_position_data_set_x"
 
 ///|
 /// Set the `x` field of `mbt_rsvg_rec_PositionData`.
-pub fn PositionData::set_x(self : PositionData, val : Int) -> Unit {
+pub fn PositionData::set_x(self : PositionData, val : Int32) -> Unit {
   c_PositionData_set_x(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_PositionData_get_y(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_rsvg_position_data_get_y"
+extern "C" fn c_PositionData_get_y(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_rsvg_position_data_get_y"
 
 ///|
 /// The `y` field of `mbt_rsvg_rec_PositionData`.
-pub fn PositionData::y(self : PositionData) -> Int {
+pub fn PositionData::y(self : PositionData) -> Int32 {
   let v = c_PositionData_get_y(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -661,11 +700,14 @@ pub fn PositionData::y(self : PositionData) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_PositionData_set_y(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_rsvg_position_data_set_y"
+extern "C" fn c_PositionData_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_rsvg_position_data_set_y"
 
 ///|
 /// Set the `y` field of `mbt_rsvg_rec_PositionData`.
-pub fn PositionData::set_y(self : PositionData, val : Int) -> Unit {
+pub fn PositionData::set_y(self : PositionData, val : Int32) -> Unit {
   c_PositionData_set_y(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -689,12 +731,12 @@ pub fn Rectangle::as_boxed(self : Rectangle) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Rectangle with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Rectangle with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Rectangle with equal(self, other) {
+pub impl Eq for Rectangle with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -702,7 +744,7 @@ pub impl Eq for Rectangle with equal(self, other) {
 pub extend Rectangle with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Rectangle with hash_combine(self, hasher) {
+pub impl Hash for Rectangle with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -710,7 +752,7 @@ pub impl Hash for Rectangle with hash_combine(self, hasher) {
 pub extend Rectangle with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Rectangle with output(self, logger) {
+pub impl Show for Rectangle with fn output(self, logger) {
   logger.write_string("Rectangle@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -718,7 +760,7 @@ pub impl Show for Rectangle with output(self, logger) {
 pub extend Rectangle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Rectangle with to_repr(self) {
+pub impl @debug.Debug for Rectangle with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -726,11 +768,21 @@ pub impl @debug.Debug for Rectangle with to_repr(self) {
 pub extend Rectangle with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_Rectangle_new_fields(f_x : Double, f_y : Double, f_width : Double, f_height : Double) -> @LinuxRuntime.BoxedHandle = "mbt_rsvg_rectangle_new_fields"
+extern "C" fn c_Rectangle_new_fields(
+  f_x : Double,
+  f_y : Double,
+  f_width : Double,
+  f_height : Double,
+) -> @LinuxRuntime.BoxedHandle = "mbt_rsvg_rectangle_new_fields"
 
 ///|
 /// A new `mbt_rsvg_rec_Rectangle` from its fields (copied into a boxed value).
-pub fn Rectangle::new(x? : Double = 0.0, y? : Double = 0.0, width? : Double = 0.0, height? : Double = 0.0) -> Rectangle {
+pub fn Rectangle::new(
+  x~ : Double = 0.0,
+  y~ : Double = 0.0,
+  width~ : Double = 0.0,
+  height~ : Double = 0.0,
+) -> Rectangle {
   Rectangle(c_Rectangle_new_fields(x, y, width, height))
 }
 
@@ -748,7 +800,10 @@ pub fn Rectangle::x(self : Rectangle) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_x(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_rsvg_rectangle_set_x"
+extern "C" fn c_Rectangle_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_rsvg_rectangle_set_x"
 
 ///|
 /// Set the `x` field of `mbt_rsvg_rec_Rectangle`.
@@ -771,7 +826,10 @@ pub fn Rectangle::y(self : Rectangle) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_y(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_rsvg_rectangle_set_y"
+extern "C" fn c_Rectangle_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_rsvg_rectangle_set_y"
 
 ///|
 /// Set the `y` field of `mbt_rsvg_rec_Rectangle`.
@@ -794,7 +852,10 @@ pub fn Rectangle::width(self : Rectangle) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_width(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_rsvg_rectangle_set_width"
+extern "C" fn c_Rectangle_set_width(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_rsvg_rectangle_set_width"
 
 ///|
 /// Set the `width` field of `mbt_rsvg_rec_Rectangle`.
@@ -817,7 +878,10 @@ pub fn Rectangle::height(self : Rectangle) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_height(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_rsvg_rectangle_set_height"
+extern "C" fn c_Rectangle_set_height(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_rsvg_rectangle_set_height"
 
 ///|
 /// Set the `height` field of `mbt_rsvg_rec_Rectangle`.
@@ -838,134 +902,140 @@ extern "C" fn c_Handle_get_type() -> UInt64 = "mbt_rsvg_handle_get_type"
 ///|
 /// Methods of `Handle`, available on it and every subtype; `as_rsvg_handle` upcasts.
 pub(open) trait IsHandle: @GObject.IsObject {
-  as_rsvg_handle(Self) -> Handle
+  fn as_rsvg_handle(Self) -> Handle
   /// This is used after calling [method@Rsvg.Handle.write] to indicate that there is no more data
   /// to consume, and to start the actual parsing of the SVG document.  The only reason to
   /// call this function is if you use use [method@Rsvg.Handle.write] to feed data into the @handle;
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.close.html>
-  close(Self) -> Bool raise @LinuxRuntime.GError = _
+  fn close(Self) -> Bool raise @LinuxRuntime.GError = _
   /// Frees @handle.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.free.html>
-  free(Self) -> Unit = _
+  fn free(Self) -> Unit = _
   /// Gets the base uri for this [class@Rsvg.Handle].
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_base_uri.html>
-  base_uri(Self) -> String = _
+  fn base_uri(Self) -> String = _
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_desc.html>
-  desc(Self) -> String? = _
+  fn desc(Self) -> String? = _
   /// Get the SVG's size. Do not call from within the size_func callback, because
   /// an infinite loop will occur.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_dimensions.html>
-  dimensions(Self) -> DimensionData = _
+  fn dimensions(Self) -> DimensionData = _
   /// Get the size of a subelement of the SVG file. Do not call from within the
   /// size_func callback, because an infinite loop will occur.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_dimensions_sub.html>
-  get_dimensions_sub(Self, String?) -> DimensionData? = _
+  fn get_dimensions_sub(Self, String?) -> DimensionData? = _
   /// In simple terms, queries the `width`, `height`, and `viewBox` attributes in an SVG document.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_intrinsic_dimensions.html>
-  intrinsic_dimensions(Self) -> (Bool, Length, Bool, Length, Bool, Rectangle) = _
+  fn intrinsic_dimensions(Self) -> (Bool, Length, Bool, Length, Bool, Rectangle) = _
   /// Converts an SVG document's intrinsic dimensions to pixels, and returns the result.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_intrinsic_size_in_pixels.html>
-  intrinsic_size_in_pixels(Self) -> (Double, Double)? = _
+  fn intrinsic_size_in_pixels(Self) -> (Double, Double)? = _
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_metadata.html>
-  metadata(Self) -> String? = _
+  fn metadata(Self) -> String? = _
   /// Returns the pixbuf loaded by @handle.  The pixbuf returned will be reffed, so
   /// the caller of this function must assume that ref.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_pixbuf.html>
-  pixbuf(Self) -> @GdkPixbuf.Pixbuf? = _
+  fn pixbuf(Self) -> @GdkPixbuf.Pixbuf? = _
   /// Creates a `GdkPixbuf` the same size as the entire SVG loaded into @handle, but
   /// only renders the sub-element that has the specified @id (and all its
   /// sub-sub-elements recursively).  If @id is `NULL`, this function renders the
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_pixbuf_sub.html>
-  get_pixbuf_sub(Self, String?) -> @GdkPixbuf.Pixbuf? = _
+  fn get_pixbuf_sub(Self, String?) -> @GdkPixbuf.Pixbuf? = _
   /// Get the position of a subelement of the SVG file. Do not call from within
   /// the size_func callback, because an infinite loop will occur.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_position_sub.html>
-  get_position_sub(Self, String?) -> PositionData? = _
+  fn get_position_sub(Self, String?) -> PositionData? = _
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.get_title.html>
-  title(Self) -> String? = _
+  fn title(Self) -> String? = _
   /// Checks whether the element @id exists in the SVG document.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.has_sub.html>
-  has_sub(Self, String) -> Bool = _
+  fn has_sub(Self, String) -> Bool = _
   /// Do not call this function.  This is intended for librsvg's internal
   /// test suite only.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.internal_set_testing.html>
-  internal_set_testing(Self, Bool) -> Unit = _
+  fn internal_set_testing(Self, Bool) -> Unit = _
   /// Reads @stream and writes the data from it to @handle.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.read_stream_sync.html>
-  read_stream_sync(Self, &@Gio.IsInputStream, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn read_stream_sync(
+    Self,
+    &@Gio.IsInputStream,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Draws a loaded SVG handle to a Cairo context.  Please try to use
   /// [method@Rsvg.Handle.render_document] instead, which allows you to pick the size
   /// at which the document will be rendered.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.render_cairo.html>
-  render_cairo(Self, @Cairo.Context) -> Bool = _
+  fn render_cairo(Self, @Cairo.Context) -> Bool = _
   /// Renders a single SVG element in the same place as for a whole SVG document (a "subset"
   /// of the document).  Please try to use [method@Rsvg.Handle.render_layer] instead, which allows
   /// you to pick the size at which the document with the layer will be rendered.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.render_cairo_sub.html>
-  render_cairo_sub(Self, @Cairo.Context, id? : String) -> Bool = _
+  fn render_cairo_sub(Self, @Cairo.Context, id? : String) -> Bool = _
   /// Renders the whole SVG document fitted to a viewport.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.render_document.html>
-  render_document(Self, @Cairo.Context, Rectangle) -> Bool raise @LinuxRuntime.GError = _
+  fn render_document(Self, @Cairo.Context, Rectangle) -> Bool raise @LinuxRuntime.GError = _
   /// Renders a single SVG element to a given viewport.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.render_element.html>
-  render_element(Self, @Cairo.Context, String?, Rectangle) -> Bool raise @LinuxRuntime.GError = _
+  fn render_element(Self, @Cairo.Context, String?, Rectangle) -> Bool raise @LinuxRuntime.GError = _
   /// Renders a single SVG element in the same place as for a whole SVG document.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.render_layer.html>
-  render_layer(Self, @Cairo.Context, String?, Rectangle) -> Bool raise @LinuxRuntime.GError = _
+  fn render_layer(Self, @Cairo.Context, String?, Rectangle) -> Bool raise @LinuxRuntime.GError = _
   /// Set the base URI for @handle from @file.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.set_base_gfile.html>
-  set_base_gfile(Self, &@Gio.IsFile) -> Unit = _
+  fn set_base_gfile(Self, &@Gio.IsFile) -> Unit = _
   /// Set the base URI for this SVG.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.set_base_uri.html>
-  set_base_uri(Self, String) -> Unit = _
+  fn set_base_uri(Self, String) -> Unit = _
   /// Sets the DPI at which the @handle will be rendered. Common values are
   /// 75, 90, and 300 DPI.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.set_dpi.html>
-  set_dpi(Self, Double) -> Unit = _
+  fn set_dpi(Self, Double) -> Unit = _
   /// Sets the DPI at which the @handle will be rendered. Common values are
   /// 75, 90, and 300 DPI.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.set_dpi_x_y.html>
-  set_dpi_x_y(Self, Double, Double) -> Unit = _
+  fn set_dpi_x_y(Self, Double, Double) -> Unit = _
   /// Sets a CSS stylesheet to use for an SVG document.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.set_stylesheet.html>
-  set_stylesheet(Self, Bytes) -> Bool raise @LinuxRuntime.GError = _
+  fn set_stylesheet(Self, Bytes) -> Bool raise @LinuxRuntime.GError = _
   /// Loads the next @count bytes of the image.  You can call this function multiple
   /// times until the whole document is consumed; then you must call [method@Rsvg.Handle.close]
   /// to actually parse the document.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/method.Handle.write.html>
-  write(Self, Bytes) -> Bool raise @LinuxRuntime.GError = _
+  fn write(Self, Bytes) -> Bool raise @LinuxRuntime.GError = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_close_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_rsvg_handle_close"
+extern "C" fn c_rsvg_handle_close_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_rsvg_handle_close"
 
 ///|
-impl IsHandle with close(self) {
+impl IsHandle with fn close(self) {
   let self_h = self.as_rsvg_handle().0
   let raw = c_rsvg_handle_close_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -975,10 +1045,12 @@ impl IsHandle with close(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_free_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_rsvg_handle_free"
+extern "C" fn c_rsvg_handle_free_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_rsvg_handle_free"
 
 ///|
-impl IsHandle with free(self) {
+impl IsHandle with fn free(self) {
   let self_h = self.as_rsvg_handle().0
   c_rsvg_handle_free_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -986,10 +1058,12 @@ impl IsHandle with free(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_get_base_uri_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_rsvg_handle_get_base_uri"
+extern "C" fn c_rsvg_handle_get_base_uri_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_rsvg_handle_get_base_uri"
 
 ///|
-impl IsHandle with base_uri(self) {
+impl IsHandle with fn base_uri(self) {
   let self_h = self.as_rsvg_handle().0
   let raw = c_rsvg_handle_get_base_uri_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -998,10 +1072,12 @@ impl IsHandle with base_uri(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_get_desc_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_rsvg_handle_get_desc"
+extern "C" fn c_rsvg_handle_get_desc_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_rsvg_handle_get_desc"
 
 ///|
-impl IsHandle with desc(self) {
+impl IsHandle with fn desc(self) {
   let self_h = self.as_rsvg_handle().0
   let raw = c_rsvg_handle_get_desc_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1010,10 +1086,12 @@ impl IsHandle with desc(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_get_dimensions_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_dimensions"
+extern "C" fn c_rsvg_handle_get_dimensions_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_dimensions"
 
 ///|
-impl IsHandle with dimensions(self) {
+impl IsHandle with fn dimensions(self) {
   let self_h = self.as_rsvg_handle().0
   let raw = c_rsvg_handle_get_dimensions_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1025,10 +1103,13 @@ impl IsHandle with dimensions(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_get_dimensions_sub_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_dimensions_sub"
+extern "C" fn c_rsvg_handle_get_dimensions_sub_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_dimensions_sub"
 
 ///|
-impl IsHandle with get_dimensions_sub(self, id : String?) {
+impl IsHandle with fn get_dimensions_sub(self, id : String?) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = @LinuxRuntime.string_or_null(id)
   let raw = c_rsvg_handle_get_dimensions_sub_method_(self_h, arg_0)
@@ -1038,47 +1119,99 @@ impl IsHandle with get_dimensions_sub(self, id : String?) {
 }
 
 ///|
-extern "C" fn c_wrap_box_Rsvg_Length_rsvg_handle_get_intrinsic_dimensions_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_wrap_box_rsvg_length"
+extern "C" fn c_wrap_box_Rsvg_Length_rsvg_handle_get_intrinsic_dimensions_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_wrap_box_rsvg_length"
 
 ///|
-extern "C" fn c_wrap_box_Rsvg_Length_rsvg_handle_get_intrinsic_dimensions_method__3(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_wrap_box_rsvg_length"
+extern "C" fn c_wrap_box_Rsvg_Length_rsvg_handle_get_intrinsic_dimensions_method__3(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_wrap_box_rsvg_length"
 
 ///|
-extern "C" fn c_wrap_box_Rsvg_Rectangle_rsvg_handle_get_intrinsic_dimensions_method__5(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_wrap_box_rsvg_rectangle"
+extern "C" fn c_wrap_box_Rsvg_Rectangle_rsvg_handle_get_intrinsic_dimensions_method__5(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_wrap_box_rsvg_rectangle"
 
 ///|
 #borrow(self_h, out_buf, out_ptrs)
-extern "C" fn c_rsvg_handle_get_intrinsic_dimensions_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64], out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_rsvg_handle_get_intrinsic_dimensions"
+extern "C" fn c_rsvg_handle_get_intrinsic_dimensions_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_rsvg_handle_get_intrinsic_dimensions"
 
 ///|
-impl IsHandle with intrinsic_dimensions(self) {
+impl IsHandle with fn intrinsic_dimensions(self) {
   let self_h = self.as_rsvg_handle().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   c_rsvg_handle_get_intrinsic_dimensions_method_(self_h, out_buf, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (out_buf[0] != 0UL, @LinuxRuntime.adopt_boxed(c_wrap_box_Rsvg_Length_rsvg_handle_get_intrinsic_dimensions_method__1(out_ptrs[0], 1)).map(Length::from_boxed).unwrap(), out_buf[1] != 0UL, @LinuxRuntime.adopt_boxed(c_wrap_box_Rsvg_Length_rsvg_handle_get_intrinsic_dimensions_method__3(out_ptrs[1], 1)).map(Length::from_boxed).unwrap(), out_buf[2] != 0UL, @LinuxRuntime.adopt_boxed(c_wrap_box_Rsvg_Rectangle_rsvg_handle_get_intrinsic_dimensions_method__5(out_ptrs[2], 1)).map(Rectangle::from_boxed).unwrap())
+  (
+    out_buf[0] != 0UL,
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Rsvg_Length_rsvg_handle_get_intrinsic_dimensions_method__1(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Length::from_boxed)
+    .unwrap(),
+    out_buf[1] != 0UL,
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Rsvg_Length_rsvg_handle_get_intrinsic_dimensions_method__3(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Length::from_boxed)
+    .unwrap(),
+    out_buf[2] != 0UL,
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Rsvg_Rectangle_rsvg_handle_get_intrinsic_dimensions_method__5(
+        out_ptrs[2],
+        1,
+      ),
+    )
+    .map(Rectangle::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_rsvg_handle_get_intrinsic_size_in_pixels_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_rsvg_handle_get_intrinsic_size_in_pixels"
+extern "C" fn c_rsvg_handle_get_intrinsic_size_in_pixels_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_rsvg_handle_get_intrinsic_size_in_pixels"
 
 ///|
-impl IsHandle with intrinsic_size_in_pixels(self) {
+impl IsHandle with fn intrinsic_size_in_pixels(self) {
   let self_h = self.as_rsvg_handle().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let raw = c_rsvg_handle_get_intrinsic_size_in_pixels_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some((out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double())) } else { None }
+  if raw {
+    Some(
+      (out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double()),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_get_metadata_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_rsvg_handle_get_metadata"
+extern "C" fn c_rsvg_handle_get_metadata_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_rsvg_handle_get_metadata"
 
 ///|
-impl IsHandle with metadata(self) {
+impl IsHandle with fn metadata(self) {
   let self_h = self.as_rsvg_handle().0
   let raw = c_rsvg_handle_get_metadata_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1087,10 +1220,12 @@ impl IsHandle with metadata(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_get_pixbuf_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_pixbuf"
+extern "C" fn c_rsvg_handle_get_pixbuf_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_pixbuf"
 
 ///|
-impl IsHandle with pixbuf(self) {
+impl IsHandle with fn pixbuf(self) {
   let self_h = self.as_rsvg_handle().0
   let raw = c_rsvg_handle_get_pixbuf_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1099,10 +1234,13 @@ impl IsHandle with pixbuf(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_get_pixbuf_sub_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_pixbuf_sub"
+extern "C" fn c_rsvg_handle_get_pixbuf_sub_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_pixbuf_sub"
 
 ///|
-impl IsHandle with get_pixbuf_sub(self, id : String?) {
+impl IsHandle with fn get_pixbuf_sub(self, id : String?) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = @LinuxRuntime.string_or_null(id)
   let raw = c_rsvg_handle_get_pixbuf_sub_method_(self_h, arg_0)
@@ -1113,10 +1251,13 @@ impl IsHandle with get_pixbuf_sub(self, id : String?) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_get_position_sub_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_position_sub"
+extern "C" fn c_rsvg_handle_get_position_sub_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_get_position_sub"
 
 ///|
-impl IsHandle with get_position_sub(self, id : String?) {
+impl IsHandle with fn get_position_sub(self, id : String?) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = @LinuxRuntime.string_or_null(id)
   let raw = c_rsvg_handle_get_position_sub_method_(self_h, arg_0)
@@ -1127,10 +1268,12 @@ impl IsHandle with get_position_sub(self, id : String?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_get_title_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_rsvg_handle_get_title"
+extern "C" fn c_rsvg_handle_get_title_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_rsvg_handle_get_title"
 
 ///|
-impl IsHandle with title(self) {
+impl IsHandle with fn title(self) {
   let self_h = self.as_rsvg_handle().0
   let raw = c_rsvg_handle_get_title_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1139,10 +1282,13 @@ impl IsHandle with title(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_has_sub_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_rsvg_handle_has_sub"
+extern "C" fn c_rsvg_handle_has_sub_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_rsvg_handle_has_sub"
 
 ///|
-impl IsHandle with has_sub(self, id : String) {
+impl IsHandle with fn has_sub(self, id : String) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = id
   let raw = c_rsvg_handle_has_sub_method_(self_h, arg_0)
@@ -1153,10 +1299,13 @@ impl IsHandle with has_sub(self, id : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_internal_set_testing_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_rsvg_handle_internal_set_testing"
+extern "C" fn c_rsvg_handle_internal_set_testing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_rsvg_handle_internal_set_testing"
 
 ///|
-impl IsHandle with internal_set_testing(self, testing : Bool) {
+impl IsHandle with fn internal_set_testing(self, testing : Bool) {
   let self_h = self.as_rsvg_handle().0
   c_rsvg_handle_internal_set_testing_method_(self_h, testing)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1164,13 +1313,23 @@ impl IsHandle with internal_set_testing(self, testing : Bool) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_rsvg_handle_read_stream_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_rsvg_handle_read_stream_sync"
+extern "C" fn c_rsvg_handle_read_stream_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_rsvg_handle_read_stream_sync"
 
 ///|
-impl IsHandle with read_stream_sync(self, stream : &@Gio.IsInputStream, cancellable? : &@Gio.IsCancellable) {
+impl IsHandle with fn read_stream_sync(
+  self,
+  stream : &@Gio.IsInputStream,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(stream)
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_rsvg_handle_read_stream_sync_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -1181,10 +1340,13 @@ impl IsHandle with read_stream_sync(self, stream : &@Gio.IsInputStream, cancella
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_render_cairo_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_rsvg_handle_render_cairo"
+extern "C" fn c_rsvg_handle_render_cairo_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_rsvg_handle_render_cairo"
 
 ///|
-impl IsHandle with render_cairo(self, cr : @Cairo.Context) {
+impl IsHandle with fn render_cairo(self, cr : @Cairo.Context) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = cr.as_boxed()
   let raw = c_rsvg_handle_render_cairo_method_(self_h, arg_0)
@@ -1195,10 +1357,14 @@ impl IsHandle with render_cairo(self, cr : @Cairo.Context) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_rsvg_handle_render_cairo_sub_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : String) -> Bool = "mbt_rsvg_handle_render_cairo_sub"
+extern "C" fn c_rsvg_handle_render_cairo_sub_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+) -> Bool = "mbt_rsvg_handle_render_cairo_sub"
 
 ///|
-impl IsHandle with render_cairo_sub(self, cr : @Cairo.Context, id? : String) {
+impl IsHandle with fn render_cairo_sub(self, cr : @Cairo.Context, id? : String) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = cr.as_boxed()
   let arg_1 = @LinuxRuntime.string_or_null(id)
@@ -1211,10 +1377,18 @@ impl IsHandle with render_cairo_sub(self, cr : @Cairo.Context, id? : String) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_rsvg_handle_render_document_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_rsvg_handle_render_document"
+extern "C" fn c_rsvg_handle_render_document_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_rsvg_handle_render_document"
 
 ///|
-impl IsHandle with render_document(self, cr : @Cairo.Context, viewport : Rectangle) {
+impl IsHandle with fn render_document(
+  self,
+  cr : @Cairo.Context,
+  viewport : Rectangle,
+) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = cr.as_boxed()
   let arg_1 = viewport.as_boxed()
@@ -1228,10 +1402,20 @@ impl IsHandle with render_document(self, cr : @Cairo.Context, viewport : Rectang
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_rsvg_handle_render_element_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : String, p_2 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_rsvg_handle_render_element"
+extern "C" fn c_rsvg_handle_render_element_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_rsvg_handle_render_element"
 
 ///|
-impl IsHandle with render_element(self, cr : @Cairo.Context, id : String?, element_viewport : Rectangle) {
+impl IsHandle with fn render_element(
+  self,
+  cr : @Cairo.Context,
+  id : String?,
+  element_viewport : Rectangle,
+) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = cr.as_boxed()
   let arg_1 = @LinuxRuntime.string_or_null(id)
@@ -1247,10 +1431,20 @@ impl IsHandle with render_element(self, cr : @Cairo.Context, id : String?, eleme
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_rsvg_handle_render_layer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : String, p_2 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_rsvg_handle_render_layer"
+extern "C" fn c_rsvg_handle_render_layer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_rsvg_handle_render_layer"
 
 ///|
-impl IsHandle with render_layer(self, cr : @Cairo.Context, id : String?, viewport : Rectangle) {
+impl IsHandle with fn render_layer(
+  self,
+  cr : @Cairo.Context,
+  id : String?,
+  viewport : Rectangle,
+) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = cr.as_boxed()
   let arg_1 = @LinuxRuntime.string_or_null(id)
@@ -1266,10 +1460,13 @@ impl IsHandle with render_layer(self, cr : @Cairo.Context, id : String?, viewpor
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_set_base_gfile_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_rsvg_handle_set_base_gfile"
+extern "C" fn c_rsvg_handle_set_base_gfile_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_rsvg_handle_set_base_gfile"
 
 ///|
-impl IsHandle with set_base_gfile(self, base_file : &@Gio.IsFile) {
+impl IsHandle with fn set_base_gfile(self, base_file : &@Gio.IsFile) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(base_file)
   c_rsvg_handle_set_base_gfile_method_(self_h, arg_0)
@@ -1279,10 +1476,13 @@ impl IsHandle with set_base_gfile(self, base_file : &@Gio.IsFile) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_set_base_uri_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_rsvg_handle_set_base_uri"
+extern "C" fn c_rsvg_handle_set_base_uri_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_rsvg_handle_set_base_uri"
 
 ///|
-impl IsHandle with set_base_uri(self, base_uri : String) {
+impl IsHandle with fn set_base_uri(self, base_uri : String) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = base_uri
   c_rsvg_handle_set_base_uri_method_(self_h, arg_0)
@@ -1292,10 +1492,13 @@ impl IsHandle with set_base_uri(self, base_uri : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_set_dpi_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Double) -> Unit = "mbt_rsvg_handle_set_dpi"
+extern "C" fn c_rsvg_handle_set_dpi_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Double,
+) -> Unit = "mbt_rsvg_handle_set_dpi"
 
 ///|
-impl IsHandle with set_dpi(self, dpi : Double) {
+impl IsHandle with fn set_dpi(self, dpi : Double) {
   let self_h = self.as_rsvg_handle().0
   c_rsvg_handle_set_dpi_method_(self_h, dpi)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1303,10 +1506,14 @@ impl IsHandle with set_dpi(self, dpi : Double) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_rsvg_handle_set_dpi_x_y_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Double, p_1 : Double) -> Unit = "mbt_rsvg_handle_set_dpi_x_y"
+extern "C" fn c_rsvg_handle_set_dpi_x_y_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Double,
+  p_1 : Double,
+) -> Unit = "mbt_rsvg_handle_set_dpi_x_y"
 
 ///|
-impl IsHandle with set_dpi_x_y(self, dpi_x : Double, dpi_y : Double) {
+impl IsHandle with fn set_dpi_x_y(self, dpi_x : Double, dpi_y : Double) {
   let self_h = self.as_rsvg_handle().0
   c_rsvg_handle_set_dpi_x_y_method_(self_h, dpi_x, dpi_y)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1314,10 +1521,13 @@ impl IsHandle with set_dpi_x_y(self, dpi_x : Double, dpi_y : Double) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_set_stylesheet_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bytes) -> Bool = "mbt_rsvg_handle_set_stylesheet"
+extern "C" fn c_rsvg_handle_set_stylesheet_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bytes,
+) -> Bool = "mbt_rsvg_handle_set_stylesheet"
 
 ///|
-impl IsHandle with set_stylesheet(self, css : Bytes) {
+impl IsHandle with fn set_stylesheet(self, css : Bytes) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = css
   let raw = c_rsvg_handle_set_stylesheet_method_(self_h, arg_0)
@@ -1329,10 +1539,13 @@ impl IsHandle with set_stylesheet(self, css : Bytes) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_rsvg_handle_write_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bytes) -> Bool = "mbt_rsvg_handle_write"
+extern "C" fn c_rsvg_handle_write_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bytes,
+) -> Bool = "mbt_rsvg_handle_write"
 
 ///|
-impl IsHandle with write(self, buf : Bytes) {
+impl IsHandle with fn write(self, buf : Bytes) {
   let self_h = self.as_rsvg_handle().0
   let arg_0 = buf
   let raw = c_rsvg_handle_write_method_(self_h, arg_0)
@@ -1360,7 +1573,9 @@ pub fn Handle::new() -> Handle {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_rsvg_handle_new_from_data_constructor_Handle(p_0 : Bytes) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_from_data"
+extern "C" fn c_rsvg_handle_new_from_data_constructor_Handle(
+  p_0 : Bytes,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_from_data"
 
 ///|
 /// Loads the SVG specified by @data.  Note that this function creates an
@@ -1381,7 +1596,9 @@ pub fn Handle::new_from_data(data : Bytes) -> Handle raise @LinuxRuntime.GError 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_rsvg_handle_new_from_file_constructor_Handle(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_from_file"
+extern "C" fn c_rsvg_handle_new_from_file_constructor_Handle(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_from_file"
 
 ///|
 /// Loads the SVG specified by @file_name.  Note that this function, like
@@ -1389,7 +1606,9 @@ extern "C" fn c_rsvg_handle_new_from_file_constructor_Handle(p_0 : String) -> @L
 /// handle.  If you require the use of [flags@Rsvg.HandleFlags], use
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/ctor.Handle.new_from_file.html>
-pub fn Handle::new_from_file(filename : String) -> Handle raise @LinuxRuntime.GError {
+pub fn Handle::new_from_file(
+  filename : String,
+) -> Handle raise @LinuxRuntime.GError {
   let arg_0 = filename
   let raw = c_rsvg_handle_new_from_file_constructor_Handle(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -1402,16 +1621,30 @@ pub fn Handle::new_from_file(filename : String) -> Handle raise @LinuxRuntime.GE
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_rsvg_handle_new_from_gfile_sync_constructor_Handle(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt, p_2 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_from_gfile_sync"
+extern "C" fn c_rsvg_handle_new_from_gfile_sync_constructor_Handle(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_from_gfile_sync"
 
 ///|
 /// Creates a new [class@Rsvg.Handle] for @file.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/ctor.Handle.new_from_gfile_sync.html>
-pub fn Handle::new_from_gfile_sync(file : &@Gio.IsFile, flags? : HandleFlags = HandleFlags::empty(), cancellable? : &@Gio.IsCancellable) -> Handle raise @LinuxRuntime.GError {
+pub fn Handle::new_from_gfile_sync(
+  file : &@Gio.IsFile,
+  flags~ : HandleFlags = HandleFlags::empty(),
+  cancellable? : &@Gio.IsCancellable,
+) -> Handle raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(file)
-  let arg_2 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_rsvg_handle_new_from_gfile_sync_constructor_Handle(arg_0, flags.raw, arg_2)
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_rsvg_handle_new_from_gfile_sync_constructor_Handle(
+    arg_0,
+    flags.raw,
+    arg_2,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_2)
   @LinuxRuntime.check_gerror()
@@ -1423,17 +1656,36 @@ pub fn Handle::new_from_gfile_sync(file : &@Gio.IsFile, flags? : HandleFlags = H
 
 ///|
 #borrow(p_0, p_1, p_3)
-extern "C" fn c_rsvg_handle_new_from_stream_sync_constructor_Handle(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_from_stream_sync"
+extern "C" fn c_rsvg_handle_new_from_stream_sync_constructor_Handle(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_from_stream_sync"
 
 ///|
 /// Creates a new [class@Rsvg.Handle] for @stream.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/ctor.Handle.new_from_stream_sync.html>
-pub fn Handle::new_from_stream_sync(input_stream : &@Gio.IsInputStream, base_file? : &@Gio.IsFile, flags? : HandleFlags = HandleFlags::empty(), cancellable? : &@Gio.IsCancellable) -> Handle raise @LinuxRuntime.GError {
+pub fn Handle::new_from_stream_sync(
+  input_stream : &@Gio.IsInputStream,
+  base_file? : &@Gio.IsFile,
+  flags~ : HandleFlags = HandleFlags::empty(),
+  cancellable? : &@Gio.IsCancellable,
+) -> Handle raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(input_stream)
-  let arg_1 = @LinuxRuntime.gobject_or_none(base_file.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let arg_3 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_rsvg_handle_new_from_stream_sync_constructor_Handle(arg_0, arg_1, flags.raw, arg_3)
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    base_file.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let arg_3 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_rsvg_handle_new_from_stream_sync_constructor_Handle(
+    arg_0,
+    arg_1,
+    flags.raw,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_3)
@@ -1445,7 +1697,9 @@ pub fn Handle::new_from_stream_sync(input_stream : &@Gio.IsInputStream, base_fil
 }
 
 ///|
-extern "C" fn c_rsvg_handle_new_with_flags_constructor_Handle(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_with_flags"
+extern "C" fn c_rsvg_handle_new_with_flags_constructor_Handle(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_handle_new_with_flags"
 
 ///|
 /// Creates a new [class@Rsvg.Handle] with flags @flags.  After calling this function,
@@ -1462,12 +1716,19 @@ pub fn Handle::new_with_flags(flags : HandleFlags) -> Handle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Handle with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Handle with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Handle with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Handle with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -1477,12 +1738,12 @@ pub fn Handle::tap(self : Handle, f : (Handle) -> Unit raise?) -> Handle raise? 
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Handle with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Handle with fn from_gobject(h) {
   Handle(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Handle with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Handle with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Handle_get_type())
 }
 
@@ -1496,7 +1757,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Handle::cast(obj : S) -> Handle? {
 }
 
 ///|
-pub impl Eq for Handle with equal(self, other) {
+pub impl Eq for Handle with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1504,7 +1765,7 @@ pub impl Eq for Handle with equal(self, other) {
 pub extend Handle with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Handle with hash_combine(self, hasher) {
+pub impl Hash for Handle with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1512,7 +1773,7 @@ pub impl Hash for Handle with hash_combine(self, hasher) {
 pub extend Handle with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Handle with output(self, logger) {
+pub impl Show for Handle with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1520,7 +1781,7 @@ pub impl Show for Handle with output(self, logger) {
 pub extend Handle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Handle with to_repr(self) {
+pub impl @debug.Debug for Handle with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1528,15 +1789,44 @@ pub impl @debug.Debug for Handle with to_repr(self) {
 pub extend Handle with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsHandle for Handle with as_rsvg_handle(self) {
+pub impl IsHandle for Handle with fn as_rsvg_handle(self) {
   self
 }
 
 ///|
-pub extend Handle with IsHandle::{as_rsvg_handle, close, free, base_uri, desc, dimensions, get_dimensions_sub, intrinsic_dimensions, intrinsic_size_in_pixels, metadata, pixbuf, get_pixbuf_sub, get_position_sub, title, has_sub, internal_set_testing, read_stream_sync, render_cairo, render_cairo_sub, render_document, render_element, render_layer, set_base_gfile, set_base_uri, set_dpi, set_dpi_x_y, set_stylesheet, write}
+pub extend Handle with IsHandle::{
+  as_rsvg_handle,
+  close,
+  free,
+  base_uri,
+  desc,
+  dimensions,
+  get_dimensions_sub,
+  intrinsic_dimensions,
+  intrinsic_size_in_pixels,
+  metadata,
+  pixbuf,
+  get_pixbuf_sub,
+  get_position_sub,
+  title,
+  has_sub,
+  internal_set_testing,
+  read_stream_sync,
+  render_cairo,
+  render_cairo_sub,
+  render_document,
+  render_element,
+  render_layer,
+  set_base_gfile,
+  set_base_uri,
+  set_dpi,
+  set_dpi_x_y,
+  set_stylesheet,
+  write,
+}
 
 ///|
-pub impl @GObject.IsObject for Handle with as_gobject_object(self) {
+pub impl @GObject.IsObject for Handle with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1545,12 +1835,41 @@ pub impl @GObject.IsObject for Handle with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Handle::connect_notify(self : Handle, f : (Handle, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Handle::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Handle::connect_notify(
+  self : Handle,
+  f : (Handle, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Handle::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Handle with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Handle with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 extern "C" fn c_rsvg_cleanup_function_() -> Unit = "mbt_rsvg_cleanup"
@@ -1576,7 +1895,9 @@ pub fn init_() -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_rsvg_pixbuf_from_file_function_(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file"
+extern "C" fn c_rsvg_pixbuf_from_file_function_(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file"
 
 ///|
 /// Loads a new `GdkPixbuf` from @filename and returns it.  The caller must
@@ -1584,7 +1905,9 @@ extern "C" fn c_rsvg_pixbuf_from_file_function_(p_0 : String) -> @LinuxRuntime.N
 /// set and `NULL` is returned.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/func.pixbuf_from_file.html>
-pub fn pixbuf_from_file(filename : String) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
+pub fn pixbuf_from_file(
+  filename : String,
+) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = filename
   let raw = c_rsvg_pixbuf_from_file_function_(arg_0)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -1597,7 +1920,11 @@ pub fn pixbuf_from_file(filename : String) -> @GdkPixbuf.Pixbuf raise @LinuxRunt
 
 ///|
 #borrow(p_0)
-extern "C" fn c_rsvg_pixbuf_from_file_at_max_size_function_(p_0 : String, p_1 : Int, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file_at_max_size"
+extern "C" fn c_rsvg_pixbuf_from_file_at_max_size_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file_at_max_size"
 
 ///|
 /// Loads a new `GdkPixbuf` from @filename and returns it.  This pixbuf is uniformly
@@ -1605,9 +1932,15 @@ extern "C" fn c_rsvg_pixbuf_from_file_at_max_size_function_(p_0 : String, p_1 : 
 /// caller must assume the reference to the returned pixbuf. If an error occurred,
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/func.pixbuf_from_file_at_max_size.html>
-pub fn pixbuf_from_file_at_max_size(filename : String, max_width : Int, max_height : Int) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
+pub fn pixbuf_from_file_at_max_size(
+  filename : String,
+  max_width : Int32,
+  max_height : Int32,
+) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = filename
-  let raw = c_rsvg_pixbuf_from_file_at_max_size_function_(arg_0, max_width, max_height)
+  let raw = c_rsvg_pixbuf_from_file_at_max_size_function_(
+    arg_0, max_width, max_height,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -1618,7 +1951,11 @@ pub fn pixbuf_from_file_at_max_size(filename : String, max_width : Int, max_heig
 
 ///|
 #borrow(p_0)
-extern "C" fn c_rsvg_pixbuf_from_file_at_size_function_(p_0 : String, p_1 : Int, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file_at_size"
+extern "C" fn c_rsvg_pixbuf_from_file_at_size_function_(
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file_at_size"
 
 ///|
 /// Loads a new `GdkPixbuf` from @filename and returns it.  This pixbuf is scaled
@@ -1626,7 +1963,11 @@ extern "C" fn c_rsvg_pixbuf_from_file_at_size_function_(p_0 : String, p_1 : Int,
 /// both of these are -1, then the default size of the image being loaded is
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/func.pixbuf_from_file_at_size.html>
-pub fn pixbuf_from_file_at_size(filename : String, width : Int, height : Int) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
+pub fn pixbuf_from_file_at_size(
+  filename : String,
+  width : Int32,
+  height : Int32,
+) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = filename
   let raw = c_rsvg_pixbuf_from_file_at_size_function_(arg_0, width, height)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -1639,7 +1980,11 @@ pub fn pixbuf_from_file_at_size(filename : String, width : Int, height : Int) ->
 
 ///|
 #borrow(p_0)
-extern "C" fn c_rsvg_pixbuf_from_file_at_zoom_function_(p_0 : String, p_1 : Double, p_2 : Double) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file_at_zoom"
+extern "C" fn c_rsvg_pixbuf_from_file_at_zoom_function_(
+  p_0 : String,
+  p_1 : Double,
+  p_2 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file_at_zoom"
 
 ///|
 /// Loads a new `GdkPixbuf` from @filename and returns it.  This pixbuf is scaled
@@ -1647,7 +1992,11 @@ extern "C" fn c_rsvg_pixbuf_from_file_at_zoom_function_(p_0 : String, p_1 : Doub
 /// caller must assume the reference to the returned pixbuf. If an error
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/func.pixbuf_from_file_at_zoom.html>
-pub fn pixbuf_from_file_at_zoom(filename : String, x_zoom : Double, y_zoom : Double) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
+pub fn pixbuf_from_file_at_zoom(
+  filename : String,
+  x_zoom : Double,
+  y_zoom : Double,
+) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = filename
   let raw = c_rsvg_pixbuf_from_file_at_zoom_function_(arg_0, x_zoom, y_zoom)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -1660,7 +2009,13 @@ pub fn pixbuf_from_file_at_zoom(filename : String, x_zoom : Double, y_zoom : Dou
 
 ///|
 #borrow(p_0)
-extern "C" fn c_rsvg_pixbuf_from_file_at_zoom_with_max_function_(p_0 : String, p_1 : Double, p_2 : Double, p_3 : Int, p_4 : Int) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file_at_zoom_with_max"
+extern "C" fn c_rsvg_pixbuf_from_file_at_zoom_with_max_function_(
+  p_0 : String,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Int32,
+  p_4 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_rsvg_pixbuf_from_file_at_zoom_with_max"
 
 ///|
 /// Loads a new `GdkPixbuf` from @filename and returns it.  This pixbuf is scaled
@@ -1668,9 +2023,17 @@ extern "C" fn c_rsvg_pixbuf_from_file_at_zoom_with_max_function_(p_0 : String, p
 /// resulting pixbuf would be larger than max_width/max_heigh it is uniformly scaled
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/librsvg/Rsvg-2.0/func.pixbuf_from_file_at_zoom_with_max.html>
-pub fn pixbuf_from_file_at_zoom_with_max(filename : String, x_zoom : Double, y_zoom : Double, max_width : Int, max_height : Int) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
+pub fn pixbuf_from_file_at_zoom_with_max(
+  filename : String,
+  x_zoom : Double,
+  y_zoom : Double,
+  max_width : Int32,
+  max_height : Int32,
+) -> @GdkPixbuf.Pixbuf raise @LinuxRuntime.GError {
   let arg_0 = filename
-  let raw = c_rsvg_pixbuf_from_file_at_zoom_with_max_function_(arg_0, x_zoom, y_zoom, max_width, max_height)
+  let raw = c_rsvg_pixbuf_from_file_at_zoom_with_max_function_(
+    arg_0, x_zoom, y_zoom, max_width, max_height,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_gobject(raw) {
@@ -1692,7 +2055,10 @@ pub fn set_default_dpi(dpi : Double) -> Unit {
 }
 
 ///|
-extern "C" fn c_rsvg_set_default_dpi_x_y_function_(p_0 : Double, p_1 : Double) -> Unit = "mbt_rsvg_set_default_dpi_x_y"
+extern "C" fn c_rsvg_set_default_dpi_x_y_function_(
+  p_0 : Double,
+  p_1 : Double,
+) -> Unit = "mbt_rsvg_set_default_dpi_x_y"
 
 ///|
 /// Do not use this function.  Create an [class@Rsvg.Handle] and call

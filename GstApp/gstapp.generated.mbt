@@ -7,12 +7,12 @@ pub(all) enum AppLeakyType {
   None
   Upstream
   Downstream
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAppLeakyType` value.
-pub fn AppLeakyType::to_raw(self : AppLeakyType) -> Int {
+pub fn AppLeakyType::to_raw(self : AppLeakyType) -> Int32 {
   match self {
     None => 0
     Upstream => 1
@@ -23,7 +23,7 @@ pub fn AppLeakyType::to_raw(self : AppLeakyType) -> Int {
 
 ///|
 /// Map a C `GstAppLeakyType` value; unknown values become `Unknown(raw)`.
-pub fn AppLeakyType::from_raw(raw : Int) -> AppLeakyType {
+pub fn AppLeakyType::from_raw(raw : Int32) -> AppLeakyType {
   match raw {
     0 => None
     1 => Upstream
@@ -33,7 +33,7 @@ pub fn AppLeakyType::from_raw(raw : Int) -> AppLeakyType {
 }
 
 ///|
-pub impl Eq for AppLeakyType with equal(self, other) {
+pub impl Eq for AppLeakyType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -41,7 +41,7 @@ pub impl Eq for AppLeakyType with equal(self, other) {
 pub extend AppLeakyType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AppLeakyType with hash_combine(self, hasher) {
+pub impl Hash for AppLeakyType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -49,7 +49,7 @@ pub impl Hash for AppLeakyType with hash_combine(self, hasher) {
 pub extend AppLeakyType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AppLeakyType with output(self, logger) {
+pub impl Show for AppLeakyType with fn output(self, logger) {
   let name = match self {
     None => "AppLeakyType::None"
     Upstream => "AppLeakyType::Upstream"
@@ -63,7 +63,7 @@ pub impl Show for AppLeakyType with output(self, logger) {
 pub extend AppLeakyType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AppLeakyType with to_repr(self) {
+pub impl @debug.Debug for AppLeakyType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -76,12 +76,12 @@ pub(all) enum AppStreamType {
   Stream
   Seekable
   RandomAccess
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAppStreamType` value.
-pub fn AppStreamType::to_raw(self : AppStreamType) -> Int {
+pub fn AppStreamType::to_raw(self : AppStreamType) -> Int32 {
   match self {
     Stream => 0
     Seekable => 1
@@ -92,7 +92,7 @@ pub fn AppStreamType::to_raw(self : AppStreamType) -> Int {
 
 ///|
 /// Map a C `GstAppStreamType` value; unknown values become `Unknown(raw)`.
-pub fn AppStreamType::from_raw(raw : Int) -> AppStreamType {
+pub fn AppStreamType::from_raw(raw : Int32) -> AppStreamType {
   match raw {
     0 => Stream
     1 => Seekable
@@ -102,7 +102,7 @@ pub fn AppStreamType::from_raw(raw : Int) -> AppStreamType {
 }
 
 ///|
-pub impl Eq for AppStreamType with equal(self, other) {
+pub impl Eq for AppStreamType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -110,7 +110,7 @@ pub impl Eq for AppStreamType with equal(self, other) {
 pub extend AppStreamType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AppStreamType with hash_combine(self, hasher) {
+pub impl Hash for AppStreamType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -118,7 +118,7 @@ pub impl Hash for AppStreamType with hash_combine(self, hasher) {
 pub extend AppStreamType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AppStreamType with output(self, logger) {
+pub impl Show for AppStreamType with fn output(self, logger) {
   let name = match self {
     Stream => "AppStreamType::Stream"
     Seekable => "AppStreamType::Seekable"
@@ -132,7 +132,7 @@ pub impl Show for AppStreamType with output(self, logger) {
 pub extend AppStreamType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AppStreamType with to_repr(self) {
+pub impl @debug.Debug for AppStreamType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -153,163 +153,181 @@ extern "C" fn c_AppSink_get_type() -> UInt64 = "mbt_gstapp_gst_app_sink_get_type
 ///|
 /// Methods of `AppSink`, available on it and every subtype; `as_gstapp_app_sink` upcasts.
 pub(open) trait IsAppSink: @GstBase.IsBaseSink {
-  as_gstapp_app_sink(Self) -> AppSink
+  fn as_gstapp_app_sink(Self) -> AppSink
   /// Check if @appsink supports buffer lists.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_get_buffer_list_support>
-  buffer_list_support(Self) -> Bool = _
+  fn buffer_list_support(Self) -> Bool = _
   /// Get the configured caps on @appsink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_get_caps>
-  caps(Self) -> @Gst.Caps? = _
+  fn caps(Self) -> @Gst.Caps? = _
   /// Check if @appsink will drop old buffers when the maximum amount of queued
   /// data is reached (meaning max buffers, time or bytes limit, whichever is hit first).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_get_drop>
-  drop(Self) -> Bool = _
+  fn drop(Self) -> Bool = _
   /// Check if appsink will emit the "new-preroll" and "new-sample" signals.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_get_emit_signals>
-  emit_signals(Self) -> Bool = _
+  fn emit_signals(Self) -> Bool = _
   /// Get the maximum amount of buffers that can be queued in @appsink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_get_max_buffers>
-  max_buffers(Self) -> UInt = _
+  fn max_buffers(Self) -> UInt32 = _
   /// Get the maximum total size, in bytes, that can be queued in @appsink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_get_max_bytes>
-  max_bytes(Self) -> UInt64 = _
+  fn max_bytes(Self) -> UInt64 = _
   /// Get the maximum total duration that can be queued in @appsink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_get_max_time>
-  max_time(Self) -> UInt64 = _
+  fn max_time(Self) -> UInt64 = _
   /// Check if @appsink will wait for all buffers to be consumed when an EOS is
   /// received.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_get_wait_on_eos>
-  wait_on_eos(Self) -> Bool = _
+  fn wait_on_eos(Self) -> Bool = _
   /// Check if @appsink is EOS, which is when no more samples can be pulled because
   /// an EOS event was received.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_is_eos>
-  is_eos(Self) -> Bool = _
+  fn is_eos(Self) -> Bool = _
   /// Get the last preroll sample in @appsink. This was the sample that caused the
   /// appsink to preroll in the PAUSED state.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_pull_preroll>
-  pull_preroll(Self) -> @Gst.Sample? = _
+  fn pull_preroll(Self) -> @Gst.Sample? = _
   /// This function blocks until a sample or EOS becomes available or the appsink
   /// element is set to the READY/NULL state.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_pull_sample>
-  pull_sample(Self) -> @Gst.Sample? = _
+  fn pull_sample(Self) -> @Gst.Sample? = _
   /// Instruct @appsink to enable or disable buffer list support.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_set_buffer_list_support>
-  set_buffer_list_support(Self, Bool) -> Unit = _
+  fn set_buffer_list_support(Self, Bool) -> Unit = _
   /// Set the capabilities on the appsink element.  This function takes
   /// a copy of the caps structure. After calling this method, the sink will only
   /// accept caps that match @caps. If @caps is non-fixed, or incomplete,
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_set_caps>
-  set_caps(Self, @Gst.Caps?) -> Unit = _
+  fn set_caps(Self, @Gst.Caps?) -> Unit = _
   /// Instruct @appsink to drop old buffers when the maximum amount of queued
   /// data is reached, that is, when any configured limit is hit (max-buffers, max-time or max-bytes).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_set_drop>
-  set_drop(Self, Bool) -> Unit = _
+  fn set_drop(Self, Bool) -> Unit = _
   /// Make appsink emit the "new-preroll" and "new-sample" signals. This option is
   /// by default disabled because signal emission is expensive and unneeded when
   /// the application prefers to operate in pull mode.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_set_emit_signals>
-  set_emit_signals(Self, Bool) -> Unit = _
+  fn set_emit_signals(Self, Bool) -> Unit = _
   /// Set the maximum amount of buffers that can be queued in @appsink. After this
   /// amount of buffers are queued in appsink, any more buffers will block upstream
   /// elements until a sample is pulled from @appsink, unless 'drop' is set, in which
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_set_max_buffers>
-  set_max_buffers(Self, UInt) -> Unit = _
+  fn set_max_buffers(Self, UInt32) -> Unit = _
   /// Set the maximum total size that can be queued in @appsink. After this
   /// amount of buffers are queued in appsink, any more buffers will block upstream
   /// elements until a sample is pulled from @appsink, unless 'drop' is set, in which
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_set_max_bytes>
-  set_max_bytes(Self, UInt64) -> Unit = _
+  fn set_max_bytes(Self, UInt64) -> Unit = _
   /// Set the maximum total duration that can be queued in @appsink. After this
   /// amount of buffers are queued in appsink, any more buffers will block upstream
   /// elements until a sample is pulled from @appsink, unless 'drop' is set, in which
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_set_max_time>
-  set_max_time(Self, UInt64) -> Unit = _
+  fn set_max_time(Self, UInt64) -> Unit = _
   /// Instruct @appsink to wait for all buffers to be consumed when an EOS is received.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_set_wait_on_eos>
-  set_wait_on_eos(Self, Bool) -> Unit = _
+  fn set_wait_on_eos(Self, Bool) -> Unit = _
   /// Get the last preroll sample in @appsink. This was the sample that caused the
   /// appsink to preroll in the PAUSED state.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_try_pull_preroll>
-  try_pull_preroll(Self, UInt64) -> @Gst.Sample? = _
+  fn try_pull_preroll(Self, UInt64) -> @Gst.Sample? = _
   /// This function blocks until a sample or EOS becomes available or the appsink
   /// element is set to the READY/NULL state or the timeout expires.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#gst_app_sink_try_pull_sample>
-  try_pull_sample(Self, UInt64) -> @Gst.Sample? = _
+  fn try_pull_sample(Self, UInt64) -> @Gst.Sample? = _
   /// Signal that the end-of-stream has been reached. This signal is emitted from
   /// the streaming thread.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::eos>
-  connect_eos(Self, (AppSink) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_eos(Self, (AppSink) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Signal that a new preroll sample is available.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::new-preroll>
-  connect_new_preroll(Self, (AppSink) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_new_preroll(Self, (AppSink) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Signal that a new sample is available.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::new-sample>
-  connect_new_sample(Self, (AppSink) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_new_sample(Self, (AppSink) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Signal that a new downstream serialized event is available.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::new-serialized-event>
-  connect_new_serialized_event(Self, (AppSink) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_new_serialized_event(Self, (AppSink) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Signal that a new propose_allocation query is available.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::propose-allocation>
-  connect_propose_allocation(Self, (AppSink, @Gst.Query) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_propose_allocation(
+    Self,
+    (AppSink, @Gst.Query) -> Bool,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Get the last preroll sample in @appsink. This was the sample that caused the
   /// appsink to preroll in the PAUSED state.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::pull-preroll>
-  connect_pull_preroll(Self, (AppSink) -> @Gst.Sample?, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_pull_preroll(Self, (AppSink) -> @Gst.Sample?, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// This function blocks until a sample or EOS becomes available or the appsink
   /// element is set to the READY/NULL state.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::pull-sample>
-  connect_pull_sample(Self, (AppSink) -> @Gst.Sample?, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_pull_sample(Self, (AppSink) -> @Gst.Sample?, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// This function blocks until a sample or an event becomes available or the appsink
   /// element is set to the READY/NULL state or the timeout expires.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::try-pull-object>
-  connect_try_pull_object(Self, (AppSink, UInt64) -> @Gst.MiniObject?, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_try_pull_object(
+    Self,
+    (AppSink, UInt64) -> @Gst.MiniObject?,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Get the last preroll sample in @appsink. This was the sample that caused the
   /// appsink to preroll in the PAUSED state.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::try-pull-preroll>
-  connect_try_pull_preroll(Self, (AppSink, UInt64) -> @Gst.Sample?, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_try_pull_preroll(
+    Self,
+    (AppSink, UInt64) -> @Gst.Sample?,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// This function blocks until a sample or EOS becomes available or the appsink
   /// element is set to the READY/NULL state or the timeout expires.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsink.html#GstAppSink::try-pull-sample>
-  connect_try_pull_sample(Self, (AppSink, UInt64) -> @Gst.Sample?, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_try_pull_sample(
+    Self,
+    (AppSink, UInt64) -> @Gst.Sample?,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_get_buffer_list_support_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstapp_gst_app_sink_get_buffer_list_support"
+extern "C" fn c_gst_app_sink_get_buffer_list_support_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstapp_gst_app_sink_get_buffer_list_support"
 
 ///|
-impl IsAppSink with buffer_list_support(self) {
+impl IsAppSink with fn buffer_list_support(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_get_buffer_list_support_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -318,10 +336,12 @@ impl IsAppSink with buffer_list_support(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_get_caps_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_get_caps"
+extern "C" fn c_gst_app_sink_get_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_get_caps"
 
 ///|
-impl IsAppSink with caps(self) {
+impl IsAppSink with fn caps(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_get_caps_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -330,10 +350,12 @@ impl IsAppSink with caps(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_get_drop_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstapp_gst_app_sink_get_drop"
+extern "C" fn c_gst_app_sink_get_drop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstapp_gst_app_sink_get_drop"
 
 ///|
-impl IsAppSink with drop(self) {
+impl IsAppSink with fn drop(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_get_drop_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -342,10 +364,12 @@ impl IsAppSink with drop(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_get_emit_signals_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstapp_gst_app_sink_get_emit_signals"
+extern "C" fn c_gst_app_sink_get_emit_signals_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstapp_gst_app_sink_get_emit_signals"
 
 ///|
-impl IsAppSink with emit_signals(self) {
+impl IsAppSink with fn emit_signals(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_get_emit_signals_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -354,10 +378,12 @@ impl IsAppSink with emit_signals(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_get_max_buffers_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gstapp_gst_app_sink_get_max_buffers"
+extern "C" fn c_gst_app_sink_get_max_buffers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gstapp_gst_app_sink_get_max_buffers"
 
 ///|
-impl IsAppSink with max_buffers(self) {
+impl IsAppSink with fn max_buffers(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_get_max_buffers_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -366,10 +392,12 @@ impl IsAppSink with max_buffers(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_get_max_bytes_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_sink_get_max_bytes"
+extern "C" fn c_gst_app_sink_get_max_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_sink_get_max_bytes"
 
 ///|
-impl IsAppSink with max_bytes(self) {
+impl IsAppSink with fn max_bytes(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_get_max_bytes_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -378,10 +406,12 @@ impl IsAppSink with max_bytes(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_get_max_time_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_sink_get_max_time"
+extern "C" fn c_gst_app_sink_get_max_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_sink_get_max_time"
 
 ///|
-impl IsAppSink with max_time(self) {
+impl IsAppSink with fn max_time(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_get_max_time_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -390,10 +420,12 @@ impl IsAppSink with max_time(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_get_wait_on_eos_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstapp_gst_app_sink_get_wait_on_eos"
+extern "C" fn c_gst_app_sink_get_wait_on_eos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstapp_gst_app_sink_get_wait_on_eos"
 
 ///|
-impl IsAppSink with wait_on_eos(self) {
+impl IsAppSink with fn wait_on_eos(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_get_wait_on_eos_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -402,10 +434,12 @@ impl IsAppSink with wait_on_eos(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_is_eos_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstapp_gst_app_sink_is_eos"
+extern "C" fn c_gst_app_sink_is_eos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstapp_gst_app_sink_is_eos"
 
 ///|
-impl IsAppSink with is_eos(self) {
+impl IsAppSink with fn is_eos(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_is_eos_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -414,10 +448,12 @@ impl IsAppSink with is_eos(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_pull_preroll_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_pull_preroll"
+extern "C" fn c_gst_app_sink_pull_preroll_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_pull_preroll"
 
 ///|
-impl IsAppSink with pull_preroll(self) {
+impl IsAppSink with fn pull_preroll(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_pull_preroll_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -426,10 +462,12 @@ impl IsAppSink with pull_preroll(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_pull_sample_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_pull_sample"
+extern "C" fn c_gst_app_sink_pull_sample_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_pull_sample"
 
 ///|
-impl IsAppSink with pull_sample(self) {
+impl IsAppSink with fn pull_sample(self) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_pull_sample_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -438,10 +476,13 @@ impl IsAppSink with pull_sample(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_set_buffer_list_support_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstapp_gst_app_sink_set_buffer_list_support"
+extern "C" fn c_gst_app_sink_set_buffer_list_support_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstapp_gst_app_sink_set_buffer_list_support"
 
 ///|
-impl IsAppSink with set_buffer_list_support(self, enable_lists : Bool) {
+impl IsAppSink with fn set_buffer_list_support(self, enable_lists : Bool) {
   let self_h = self.as_gstapp_app_sink().0
   c_gst_app_sink_set_buffer_list_support_method_(self_h, enable_lists)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -449,10 +490,13 @@ impl IsAppSink with set_buffer_list_support(self, enable_lists : Bool) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_app_sink_set_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstapp_gst_app_sink_set_caps"
+extern "C" fn c_gst_app_sink_set_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstapp_gst_app_sink_set_caps"
 
 ///|
-impl IsAppSink with set_caps(self, caps : @Gst.Caps?) {
+impl IsAppSink with fn set_caps(self, caps : @Gst.Caps?) {
   let self_h = self.as_gstapp_app_sink().0
   let arg_0 = @LinuxRuntime.boxed_or_none(caps.map(fn(x) { x.as_boxed() }))
   c_gst_app_sink_set_caps_method_(self_h, arg_0)
@@ -462,10 +506,13 @@ impl IsAppSink with set_caps(self, caps : @Gst.Caps?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_set_drop_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstapp_gst_app_sink_set_drop"
+extern "C" fn c_gst_app_sink_set_drop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstapp_gst_app_sink_set_drop"
 
 ///|
-impl IsAppSink with set_drop(self, drop : Bool) {
+impl IsAppSink with fn set_drop(self, drop : Bool) {
   let self_h = self.as_gstapp_app_sink().0
   c_gst_app_sink_set_drop_method_(self_h, drop)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -473,10 +520,13 @@ impl IsAppSink with set_drop(self, drop : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_set_emit_signals_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstapp_gst_app_sink_set_emit_signals"
+extern "C" fn c_gst_app_sink_set_emit_signals_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstapp_gst_app_sink_set_emit_signals"
 
 ///|
-impl IsAppSink with set_emit_signals(self, emit : Bool) {
+impl IsAppSink with fn set_emit_signals(self, emit : Bool) {
   let self_h = self.as_gstapp_app_sink().0
   c_gst_app_sink_set_emit_signals_method_(self_h, emit)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -484,10 +534,13 @@ impl IsAppSink with set_emit_signals(self, emit : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_set_max_buffers_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gstapp_gst_app_sink_set_max_buffers"
+extern "C" fn c_gst_app_sink_set_max_buffers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gstapp_gst_app_sink_set_max_buffers"
 
 ///|
-impl IsAppSink with set_max_buffers(self, max : UInt) {
+impl IsAppSink with fn set_max_buffers(self, max : UInt32) {
   let self_h = self.as_gstapp_app_sink().0
   c_gst_app_sink_set_max_buffers_method_(self_h, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -495,10 +548,13 @@ impl IsAppSink with set_max_buffers(self, max : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_set_max_bytes_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstapp_gst_app_sink_set_max_bytes"
+extern "C" fn c_gst_app_sink_set_max_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstapp_gst_app_sink_set_max_bytes"
 
 ///|
-impl IsAppSink with set_max_bytes(self, max : UInt64) {
+impl IsAppSink with fn set_max_bytes(self, max : UInt64) {
   let self_h = self.as_gstapp_app_sink().0
   c_gst_app_sink_set_max_bytes_method_(self_h, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -506,10 +562,13 @@ impl IsAppSink with set_max_bytes(self, max : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_set_max_time_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstapp_gst_app_sink_set_max_time"
+extern "C" fn c_gst_app_sink_set_max_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstapp_gst_app_sink_set_max_time"
 
 ///|
-impl IsAppSink with set_max_time(self, max : UInt64) {
+impl IsAppSink with fn set_max_time(self, max : UInt64) {
   let self_h = self.as_gstapp_app_sink().0
   c_gst_app_sink_set_max_time_method_(self_h, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -517,10 +576,13 @@ impl IsAppSink with set_max_time(self, max : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_set_wait_on_eos_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstapp_gst_app_sink_set_wait_on_eos"
+extern "C" fn c_gst_app_sink_set_wait_on_eos_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstapp_gst_app_sink_set_wait_on_eos"
 
 ///|
-impl IsAppSink with set_wait_on_eos(self, wait : Bool) {
+impl IsAppSink with fn set_wait_on_eos(self, wait : Bool) {
   let self_h = self.as_gstapp_app_sink().0
   c_gst_app_sink_set_wait_on_eos_method_(self_h, wait)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -528,10 +590,13 @@ impl IsAppSink with set_wait_on_eos(self, wait : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_try_pull_preroll_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_try_pull_preroll"
+extern "C" fn c_gst_app_sink_try_pull_preroll_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_try_pull_preroll"
 
 ///|
-impl IsAppSink with try_pull_preroll(self, timeout : UInt64) {
+impl IsAppSink with fn try_pull_preroll(self, timeout : UInt64) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_try_pull_preroll_method_(self_h, timeout)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -540,10 +605,13 @@ impl IsAppSink with try_pull_preroll(self, timeout : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_sink_try_pull_sample_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_try_pull_sample"
+extern "C" fn c_gst_app_sink_try_pull_sample_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_sink_try_pull_sample"
 
 ///|
-impl IsAppSink with try_pull_sample(self, timeout : UInt64) {
+impl IsAppSink with fn try_pull_sample(self, timeout : UInt64) {
   let self_h = self.as_gstapp_app_sink().0
   let raw = c_gst_app_sink_try_pull_sample_method_(self_h, timeout)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -555,20 +623,28 @@ impl IsAppSink with try_pull_sample(self, timeout : UInt64) {
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsAppSink with connect_eos(self, f, after?) {
+impl IsAppSink with fn connect_eos(self, f, after?) {
   let sig = "eos"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(AppSink::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(AppSink::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -578,33 +654,47 @@ impl IsAppSink with connect_eos(self, f, after?) {
 extern "C" fn c_connect_sig_enum(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Int, @LinuxRuntime.NullableHandle) -> Int],
-  closure : (@LinuxRuntime.GObjectHandle) -> Int,
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Int32, @LinuxRuntime.NullableHandle) -> Int32,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle) -> Int32,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_enum"
 
 ///|
-impl IsAppSink with connect_new_preroll(self, f, after?) {
+impl IsAppSink with fn connect_new_preroll(self, f, after?) {
   let sig = "new-preroll"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_enum(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(AppSink::from_gobject(w_self)).to_raw() }, aft)
+  let raw_id = c_connect_sig_enum(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(AppSink::from_gobject(w_self)).to_raw() },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsAppSink with connect_new_sample(self, f, after?) {
+impl IsAppSink with fn connect_new_sample(self, f, after?) {
   let sig = "new-sample"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_enum(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(AppSink::from_gobject(w_self)).to_raw() }, aft)
+  let raw_id = c_connect_sig_enum(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(AppSink::from_gobject(w_self)).to_raw() },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -614,20 +704,34 @@ impl IsAppSink with connect_new_sample(self, f, after?) {
 extern "C" fn c_connect_sig_bool(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Bool, @LinuxRuntime.NullableHandle) -> Int],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Bool, @LinuxRuntime.NullableHandle) -> Int32,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Bool,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_bool"
 
 ///|
-impl IsAppSink with connect_new_serialized_event(self, f, after?) {
+impl IsAppSink with fn connect_new_serialized_event(self, f, after?) {
   let sig = "new-serialized-event"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_bool(h, sig, fn(g, x_self) { if g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) { 1 } else { 0 } }, fn(w_self) { f(AppSink::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_bool(
+    h,
+    sig,
+    fn(g, x_self) {
+      if g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) {
+        1
+      } else {
+        0
+      }
+    },
+    fn(w_self) { f(AppSink::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -637,20 +741,43 @@ impl IsAppSink with connect_new_serialized_event(self, f, after?) {
 extern "C" fn c_connect_sig_bool_box_gst_query(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Bool, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Bool,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_bool_box_gst_query"
 
 ///|
-impl IsAppSink with connect_propose_allocation(self, f, after?) {
+impl IsAppSink with fn connect_propose_allocation(self, f, after?) {
   let sig = "propose-allocation"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_bool_box_gst_query(h, sig, fn(g, x_self, x_0) { if g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) { 1 } else { 0 } }, fn(w_self, w_0) { f(AppSink::from_gobject(w_self), @Gst.Query::from_boxed(w_0)) }, aft)
+  let raw_id = c_connect_sig_bool_box_gst_query(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      if g(
+          @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+          @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+        ) {
+        1
+      } else {
+        0
+      }
+    },
+    fn(w_self, w_0) {
+      f(AppSink::from_gobject(w_self), @Gst.Query::from_boxed(w_0))
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -660,33 +787,58 @@ impl IsAppSink with connect_propose_allocation(self, f, after?) {
 extern "C" fn c_connect_sig_box_gst_sample(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> @LinuxRuntime.BoxedHandle, @LinuxRuntime.NullableHandle) -> @LinuxRuntime.BoxedHandle],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle) -> @LinuxRuntime.BoxedHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> @LinuxRuntime.BoxedHandle,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> @LinuxRuntime.BoxedHandle,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_box_gst_sample"
 
 ///|
-impl IsAppSink with connect_pull_preroll(self, f, after?) {
+impl IsAppSink with fn connect_pull_preroll(self, f, after?) {
   let sig = "pull-preroll"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_box_gst_sample(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { @LinuxRuntime.boxed_or_none(f(AppSink::from_gobject(w_self)).map(fn(x) { x.as_boxed() })) }, aft)
+  let raw_id = c_connect_sig_box_gst_sample(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) {
+      @LinuxRuntime.boxed_or_none(
+        f(AppSink::from_gobject(w_self)).map(fn(x) { x.as_boxed() }),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsAppSink with connect_pull_sample(self, f, after?) {
+impl IsAppSink with fn connect_pull_sample(self, f, after?) {
   let sig = "pull-sample"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_box_gst_sample(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { @LinuxRuntime.boxed_or_none(f(AppSink::from_gobject(w_self)).map(fn(x) { x.as_boxed() })) }, aft)
+  let raw_id = c_connect_sig_box_gst_sample(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) {
+      @LinuxRuntime.boxed_or_none(
+        f(AppSink::from_gobject(w_self)).map(fn(x) { x.as_boxed() }),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -696,20 +848,36 @@ impl IsAppSink with connect_pull_sample(self, f, after?) {
 extern "C" fn c_connect_sig_box_gst_mini_object_u64(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, UInt64) -> @LinuxRuntime.BoxedHandle, @LinuxRuntime.NullableHandle, UInt64) -> @LinuxRuntime.BoxedHandle],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, UInt64) -> @LinuxRuntime.BoxedHandle,
+      @LinuxRuntime.NullableHandle,
+      UInt64,
+    ) -> @LinuxRuntime.BoxedHandle,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, UInt64) -> @LinuxRuntime.BoxedHandle,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_box_gst_mini_object_u64"
 
 ///|
-impl IsAppSink with connect_try_pull_object(self, f, after?) {
+impl IsAppSink with fn connect_try_pull_object(self, f, after?) {
   let sig = "try-pull-object"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_box_gst_mini_object_u64(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) }, fn(w_self, w_0) { @LinuxRuntime.boxed_or_none(f(AppSink::from_gobject(w_self), w_0).map(fn(x) { x.as_boxed() })) }, aft)
+  let raw_id = c_connect_sig_box_gst_mini_object_u64(
+    h,
+    sig,
+    fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) },
+    fn(w_self, w_0) {
+      @LinuxRuntime.boxed_or_none(
+        f(AppSink::from_gobject(w_self), w_0).map(fn(x) { x.as_boxed() }),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -719,59 +887,95 @@ impl IsAppSink with connect_try_pull_object(self, f, after?) {
 extern "C" fn c_connect_sig_box_gst_sample_u64(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, UInt64) -> @LinuxRuntime.BoxedHandle, @LinuxRuntime.NullableHandle, UInt64) -> @LinuxRuntime.BoxedHandle],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, UInt64) -> @LinuxRuntime.BoxedHandle,
+      @LinuxRuntime.NullableHandle,
+      UInt64,
+    ) -> @LinuxRuntime.BoxedHandle,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, UInt64) -> @LinuxRuntime.BoxedHandle,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_box_gst_sample_u64"
 
 ///|
-impl IsAppSink with connect_try_pull_preroll(self, f, after?) {
+impl IsAppSink with fn connect_try_pull_preroll(self, f, after?) {
   let sig = "try-pull-preroll"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_box_gst_sample_u64(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) }, fn(w_self, w_0) { @LinuxRuntime.boxed_or_none(f(AppSink::from_gobject(w_self), w_0).map(fn(x) { x.as_boxed() })) }, aft)
+  let raw_id = c_connect_sig_box_gst_sample_u64(
+    h,
+    sig,
+    fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) },
+    fn(w_self, w_0) {
+      @LinuxRuntime.boxed_or_none(
+        f(AppSink::from_gobject(w_self), w_0).map(fn(x) { x.as_boxed() }),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsAppSink with connect_try_pull_sample(self, f, after?) {
+impl IsAppSink with fn connect_try_pull_sample(self, f, after?) {
   let sig = "try-pull-sample"
   let h = self.as_gstapp_app_sink().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_box_gst_sample_u64(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) }, fn(w_self, w_0) { @LinuxRuntime.boxed_or_none(f(AppSink::from_gobject(w_self), w_0).map(fn(x) { x.as_boxed() })) }, aft)
+  let raw_id = c_connect_sig_box_gst_sample_u64(
+    h,
+    sig,
+    fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) },
+    fn(w_self, w_0) {
+      @LinuxRuntime.boxed_or_none(
+        f(AppSink::from_gobject(w_self), w_0).map(fn(x) { x.as_boxed() }),
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AppSink with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AppSink with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AppSink with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AppSink with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AppSink::tap(self : AppSink, f : (AppSink) -> Unit raise?) -> AppSink raise? {
+pub fn AppSink::tap(
+  self : AppSink,
+  f : (AppSink) -> Unit raise?,
+) -> AppSink raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AppSink with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AppSink with fn from_gobject(h) {
   AppSink(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AppSink with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AppSink with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AppSink_get_type())
 }
 
@@ -785,7 +989,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AppSink::cast(obj : S) -> AppSink? {
 }
 
 ///|
-pub impl Eq for AppSink with equal(self, other) {
+pub impl Eq for AppSink with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -793,7 +997,7 @@ pub impl Eq for AppSink with equal(self, other) {
 pub extend AppSink with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AppSink with hash_combine(self, hasher) {
+pub impl Hash for AppSink with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -801,7 +1005,7 @@ pub impl Hash for AppSink with hash_combine(self, hasher) {
 pub extend AppSink with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AppSink with output(self, logger) {
+pub impl Show for AppSink with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -809,7 +1013,7 @@ pub impl Show for AppSink with output(self, logger) {
 pub extend AppSink with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AppSink with to_repr(self) {
+pub impl @debug.Debug for AppSink with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -817,23 +1021,90 @@ pub impl @debug.Debug for AppSink with to_repr(self) {
 pub extend AppSink with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAppSink for AppSink with as_gstapp_app_sink(self) {
+pub impl IsAppSink for AppSink with fn as_gstapp_app_sink(self) {
   self
 }
 
 ///|
-pub extend AppSink with IsAppSink::{as_gstapp_app_sink, buffer_list_support, caps, drop, emit_signals, max_buffers, max_bytes, max_time, wait_on_eos, is_eos, pull_preroll, pull_sample, set_buffer_list_support, set_caps, set_drop, set_emit_signals, set_max_buffers, set_max_bytes, set_max_time, set_wait_on_eos, try_pull_preroll, try_pull_sample, connect_eos, connect_new_preroll, connect_new_sample, connect_new_serialized_event, connect_propose_allocation, connect_pull_preroll, connect_pull_sample, connect_try_pull_object, connect_try_pull_preroll, connect_try_pull_sample}
+pub extend AppSink with IsAppSink::{
+  as_gstapp_app_sink,
+  buffer_list_support,
+  caps,
+  drop,
+  emit_signals,
+  max_buffers,
+  max_bytes,
+  max_time,
+  wait_on_eos,
+  is_eos,
+  pull_preroll,
+  pull_sample,
+  set_buffer_list_support,
+  set_caps,
+  set_drop,
+  set_emit_signals,
+  set_max_buffers,
+  set_max_bytes,
+  set_max_time,
+  set_wait_on_eos,
+  try_pull_preroll,
+  try_pull_sample,
+  connect_eos,
+  connect_new_preroll,
+  connect_new_sample,
+  connect_new_serialized_event,
+  connect_propose_allocation,
+  connect_pull_preroll,
+  connect_pull_sample,
+  connect_try_pull_object,
+  connect_try_pull_preroll,
+  connect_try_pull_sample,
+}
 
 ///|
-pub impl @GstBase.IsBaseSink for AppSink with as_gstbase_base_sink(self) {
+pub impl @GstBase.IsBaseSink for AppSink with fn as_gstbase_base_sink(self) {
   @GstBase.BaseSink::from_gobject(self.0)
 }
 
 ///|
-pub extend AppSink with @GstBase.IsBaseSink::{as_gstbase_base_sink, do_preroll, blocksize, drop_out_of_segment, last_sample, latency, max_bitrate, max_lateness, processing_deadline, render_delay, stats, sync, throttle_time, ts_offset, is_async_enabled, is_last_sample_enabled, is_qos_enabled, query_latency, set_async_enabled, set_blocksize, set_drop_out_of_segment, set_last_sample_enabled, set_max_bitrate, set_max_lateness, set_processing_deadline, set_qos_enabled, set_render_delay, set_sync, set_throttle_time, set_ts_offset, wait, wait_clock, wait_preroll}
+pub extend AppSink with @GstBase.IsBaseSink::{
+  as_gstbase_base_sink,
+  do_preroll,
+  blocksize,
+  drop_out_of_segment,
+  last_sample,
+  latency,
+  max_bitrate,
+  max_lateness,
+  processing_deadline,
+  render_delay,
+  stats,
+  sync,
+  throttle_time,
+  ts_offset,
+  is_async_enabled,
+  is_last_sample_enabled,
+  is_qos_enabled,
+  query_latency,
+  set_async_enabled,
+  set_blocksize,
+  set_drop_out_of_segment,
+  set_last_sample_enabled,
+  set_max_bitrate,
+  set_max_lateness,
+  set_processing_deadline,
+  set_qos_enabled,
+  set_render_delay,
+  set_sync,
+  set_throttle_time,
+  set_ts_offset,
+  wait,
+  wait_clock,
+  wait_preroll,
+}
 
 ///|
-pub impl @Gst.IsElement for AppSink with as_gst_element(self) {
+pub impl @Gst.IsElement for AppSink with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -843,8 +1114,16 @@ pub impl @Gst.IsElement for AppSink with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AppSink::connect_no_more_pads(self : AppSink, f : (AppSink) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AppSink::connect_no_more_pads(
+  self : AppSink,
+  f : (AppSink) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -853,23 +1132,108 @@ pub fn AppSink::connect_no_more_pads(self : AppSink, f : (AppSink) -> Unit, afte
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AppSink::connect_pad_added(self : AppSink, f : (AppSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AppSink::connect_pad_added(
+  self : AppSink,
+  f : (AppSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AppSink::connect_pad_removed(self : AppSink, f : (AppSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AppSink::connect_pad_removed(
+  self : AppSink,
+  f : (AppSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AppSink with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AppSink with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AppSink with as_gst_object(self) {
+pub impl @Gst.IsObject for AppSink with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -879,23 +1243,64 @@ pub impl @Gst.IsObject for AppSink with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AppSink::connect_deep_notify(self : AppSink, f : (AppSink, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AppSink::connect_deep_notify(
+  self : AppSink,
+  f : (AppSink, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AppSink with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AppSink with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AppSink with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AppSink with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AppSink with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AppSink with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AppSink with as_gobject_object(self) {
+pub impl @GObject.IsObject for AppSink with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -904,20 +1309,53 @@ pub impl @GObject.IsObject for AppSink with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AppSink::connect_notify(self : AppSink, f : (AppSink, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AppSink::connect_notify(
+  self : AppSink,
+  f : (AppSink, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AppSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AppSink with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AppSink with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
-pub impl @Gst.IsURIHandler for AppSink with as_gst_uri_handler(self) {
+pub impl @Gst.IsURIHandler for AppSink with fn as_gst_uri_handler(self) {
   @Gst.URIHandler::from_gobject(self.0)
 }
 
 ///|
-pub extend AppSink with @Gst.IsURIHandler::{as_gst_uri_handler, protocols, uri, uri_type, set_uri}
+pub extend AppSink with @Gst.IsURIHandler::{
+  as_gst_uri_handler,
+  protocols,
+  uri,
+  uri_type,
+  set_uri,
+}
 
 ///|
 /// The appsrc element can be used by applications to insert data into a
@@ -933,175 +1371,189 @@ extern "C" fn c_AppSrc_get_type() -> UInt64 = "mbt_gstapp_gst_app_src_get_type"
 ///|
 /// Methods of `AppSrc`, available on it and every subtype; `as_gstapp_app_src` upcasts.
 pub(open) trait IsAppSrc: @GstBase.IsBaseSrc {
-  as_gstapp_app_src(Self) -> AppSrc
+  fn as_gstapp_app_src(Self) -> AppSrc
   /// Indicates to the appsrc element that the last buffer queued in the
   /// element is the last buffer of the stream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_end_of_stream>
-  end_of_stream(Self) -> @Gst.FlowReturn = _
+  fn end_of_stream(Self) -> @Gst.FlowReturn = _
   /// Get the configured caps on @appsrc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_caps>
-  caps(Self) -> @Gst.Caps? = _
+  fn caps(Self) -> @Gst.Caps? = _
   /// Get the number of currently queued buffers inside @appsrc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_current_level_buffers>
-  current_level_buffers(Self) -> UInt64 = _
+  fn current_level_buffers(Self) -> UInt64 = _
   /// Get the number of currently queued bytes inside @appsrc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_current_level_bytes>
-  current_level_bytes(Self) -> UInt64 = _
+  fn current_level_bytes(Self) -> UInt64 = _
   /// Get the amount of currently queued time inside @appsrc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_current_level_time>
-  current_level_time(Self) -> UInt64 = _
+  fn current_level_time(Self) -> UInt64 = _
   /// Get the duration of the stream in nanoseconds. A value of GST_CLOCK_TIME_NONE means that the duration is
   /// not known.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_duration>
-  duration(Self) -> UInt64 = _
+  fn duration(Self) -> UInt64 = _
   /// Check if appsrc will emit the "new-preroll" and "new-buffer" signals.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_emit_signals>
-  emit_signals(Self) -> Bool = _
+  fn emit_signals(Self) -> Bool = _
   /// Retrieve the min and max latencies in @min and @max respectively.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_latency>
-  latency(Self) -> (UInt64, UInt64) = _
+  fn latency(Self) -> (UInt64, UInt64) = _
   /// Returns the currently set #GstAppLeakyType. See gst_app_src_set_leaky_type()
   /// for more details.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_leaky_type>
-  leaky_type(Self) -> AppLeakyType = _
+  fn leaky_type(Self) -> AppLeakyType = _
   /// Get the maximum amount of buffers that can be queued in @appsrc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_max_buffers>
-  max_buffers(Self) -> UInt64 = _
+  fn max_buffers(Self) -> UInt64 = _
   /// Get the maximum amount of bytes that can be queued in @appsrc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_max_bytes>
-  max_bytes(Self) -> UInt64 = _
+  fn max_bytes(Self) -> UInt64 = _
   /// Get the maximum amount of time that can be queued in @appsrc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_max_time>
-  max_time(Self) -> UInt64 = _
+  fn max_time(Self) -> UInt64 = _
   /// Get the size of the stream in bytes. A value of -1 means that the size is
   /// not known.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_size>
-  size(Self) -> Int64 = _
+  fn size(Self) -> Int64 = _
   /// Get the stream type. Control the stream type of @appsrc
   /// with gst_app_src_set_stream_type().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_get_stream_type>
-  stream_type(Self) -> AppStreamType = _
+  fn stream_type(Self) -> AppStreamType = _
   /// Extract a buffer from the provided sample and adds it to the queue of
   /// buffers that the appsrc element will push to its source pad. Any
   /// previous caps that were set on appsrc will be replaced by the caps
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_push_sample>
-  push_sample(Self, @Gst.Sample) -> @Gst.FlowReturn = _
+  fn push_sample(Self, @Gst.Sample) -> @Gst.FlowReturn = _
   /// Set the capabilities on the appsrc element.  This function takes
   /// a copy of the caps structure. After calling this method, the source will
   /// only produce caps that match @caps. @caps must be fixed and the caps on the
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_caps>
-  set_caps(Self, @Gst.Caps?) -> Unit = _
+  fn set_caps(Self, @Gst.Caps?) -> Unit = _
   /// Set the duration of the stream in nanoseconds. A value of GST_CLOCK_TIME_NONE means that the duration is
   /// not known.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_duration>
-  set_duration(Self, UInt64) -> Unit = _
+  fn set_duration(Self, UInt64) -> Unit = _
   /// Make appsrc emit the "new-preroll" and "new-buffer" signals. This option is
   /// by default disabled because signal emission is expensive and unneeded when
   /// the application prefers to operate in pull mode.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_emit_signals>
-  set_emit_signals(Self, Bool) -> Unit = _
+  fn set_emit_signals(Self, Bool) -> Unit = _
   /// Configure the @min and @max latency in @src. If @min is set to -1, the
   /// default latency calculations for pseudo-live sources will be used.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_latency>
-  set_latency(Self, UInt64, UInt64) -> Unit = _
+  fn set_latency(Self, UInt64, UInt64) -> Unit = _
   /// When set to any other value than GST_APP_LEAKY_TYPE_NONE then the appsrc
   /// will drop any buffers that are pushed into it once its internal queue is
   /// full. The selected type defines whether to drop the oldest or new
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_leaky_type>
-  set_leaky_type(Self, AppLeakyType) -> Unit = _
+  fn set_leaky_type(Self, AppLeakyType) -> Unit = _
   /// Set the maximum amount of buffers that can be queued in @appsrc.
   /// After the maximum amount of buffers are queued, @appsrc will emit the
   /// "enough-data" signal.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_max_buffers>
-  set_max_buffers(Self, UInt64) -> Unit = _
+  fn set_max_buffers(Self, UInt64) -> Unit = _
   /// Set the maximum amount of bytes that can be queued in @appsrc.
   /// After the maximum amount of bytes are queued, @appsrc will emit the
   /// "enough-data" signal.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_max_bytes>
-  set_max_bytes(Self, UInt64) -> Unit = _
+  fn set_max_bytes(Self, UInt64) -> Unit = _
   /// Set the maximum amount of time that can be queued in @appsrc.
   /// After the maximum amount of time are queued, @appsrc will emit the
   /// "enough-data" signal.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_max_time>
-  set_max_time(Self, UInt64) -> Unit = _
+  fn set_max_time(Self, UInt64) -> Unit = _
   /// Set the size of the stream in bytes. A value of -1 means that the size is
   /// not known.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_size>
-  set_size(Self, Int64) -> Unit = _
+  fn set_size(Self, Int64) -> Unit = _
   /// Set the stream type on @appsrc. For seekable streams, the "seek" signal must
   /// be connected to.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#gst_app_src_set_stream_type>
-  set_stream_type(Self, AppStreamType) -> Unit = _
+  fn set_stream_type(Self, AppStreamType) -> Unit = _
   /// Notify @appsrc that no more buffer are available.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#GstAppSrc::end-of-stream>
-  connect_end_of_stream(Self, (AppSrc) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_end_of_stream(Self, (AppSrc) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Signal that the source has enough data. It is recommended that the
   /// application stops calling push-buffer until the need-data signal is
   /// emitted again to avoid excessive buffer queueing.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#GstAppSrc::enough-data>
-  connect_enough_data(Self, (AppSrc) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_enough_data(Self, (AppSrc) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Signal that the source needs more data. In the callback or from another
   /// thread you should call push-buffer or end-of-stream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#GstAppSrc::need-data>
-  connect_need_data(Self, (AppSrc, UInt) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_need_data(Self, (AppSrc, UInt32) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
   /// Adds a buffer to the queue of buffers that the appsrc element will
   /// push to its source pad.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#GstAppSrc::push-buffer>
-  connect_push_buffer(Self, (AppSrc, @Gst.Buffer) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_push_buffer(
+    Self,
+    (AppSrc, @Gst.Buffer) -> @Gst.FlowReturn,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Adds a buffer list to the queue of buffers and buffer lists that the
   /// appsrc element will push to its source pad.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#GstAppSrc::push-buffer-list>
-  connect_push_buffer_list(Self, (AppSrc, @Gst.BufferList) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_push_buffer_list(
+    Self,
+    (AppSrc, @Gst.BufferList) -> @Gst.FlowReturn,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Extract a buffer from the provided sample and adds the extracted buffer
   /// to the queue of buffers that the appsrc element will
   /// push to its source pad. This function set the appsrc caps based on the caps
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#GstAppSrc::push-sample>
-  connect_push_sample(Self, (AppSrc, @Gst.Sample) -> @Gst.FlowReturn, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_push_sample(
+    Self,
+    (AppSrc, @Gst.Sample) -> @Gst.FlowReturn,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
   /// Seek to the given offset. The next push-buffer should produce buffers from
   /// the new @offset.
   /// This callback is only called for seekable stream types.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/app/gstappsrc.html#GstAppSrc::seek-data>
-  connect_seek_data(Self, (AppSrc, UInt64) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_seek_data(Self, (AppSrc, UInt64) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_end_of_stream_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstapp_gst_app_src_end_of_stream"
+extern "C" fn c_gst_app_src_end_of_stream_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstapp_gst_app_src_end_of_stream"
 
 ///|
-impl IsAppSrc with end_of_stream(self) {
+impl IsAppSrc with fn end_of_stream(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_end_of_stream_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1110,10 +1562,12 @@ impl IsAppSrc with end_of_stream(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_caps_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_src_get_caps"
+extern "C" fn c_gst_app_src_get_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstapp_gst_app_src_get_caps"
 
 ///|
-impl IsAppSrc with caps(self) {
+impl IsAppSrc with fn caps(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_caps_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1122,10 +1576,12 @@ impl IsAppSrc with caps(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_current_level_buffers_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_src_get_current_level_buffers"
+extern "C" fn c_gst_app_src_get_current_level_buffers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_src_get_current_level_buffers"
 
 ///|
-impl IsAppSrc with current_level_buffers(self) {
+impl IsAppSrc with fn current_level_buffers(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_current_level_buffers_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1134,10 +1590,12 @@ impl IsAppSrc with current_level_buffers(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_current_level_bytes_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_src_get_current_level_bytes"
+extern "C" fn c_gst_app_src_get_current_level_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_src_get_current_level_bytes"
 
 ///|
-impl IsAppSrc with current_level_bytes(self) {
+impl IsAppSrc with fn current_level_bytes(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_current_level_bytes_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1146,10 +1604,12 @@ impl IsAppSrc with current_level_bytes(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_current_level_time_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_src_get_current_level_time"
+extern "C" fn c_gst_app_src_get_current_level_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_src_get_current_level_time"
 
 ///|
-impl IsAppSrc with current_level_time(self) {
+impl IsAppSrc with fn current_level_time(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_current_level_time_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1158,10 +1618,12 @@ impl IsAppSrc with current_level_time(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_duration_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_src_get_duration"
+extern "C" fn c_gst_app_src_get_duration_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_src_get_duration"
 
 ///|
-impl IsAppSrc with duration(self) {
+impl IsAppSrc with fn duration(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_duration_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1170,10 +1632,12 @@ impl IsAppSrc with duration(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_emit_signals_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstapp_gst_app_src_get_emit_signals"
+extern "C" fn c_gst_app_src_get_emit_signals_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstapp_gst_app_src_get_emit_signals"
 
 ///|
-impl IsAppSrc with emit_signals(self) {
+impl IsAppSrc with fn emit_signals(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_emit_signals_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1182,10 +1646,13 @@ impl IsAppSrc with emit_signals(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_app_src_get_latency_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gstapp_gst_app_src_get_latency"
+extern "C" fn c_gst_app_src_get_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gstapp_gst_app_src_get_latency"
 
 ///|
-impl IsAppSrc with latency(self) {
+impl IsAppSrc with fn latency(self) {
   let self_h = self.as_gstapp_app_src().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_app_src_get_latency_method_(self_h, out_buf)
@@ -1195,10 +1662,12 @@ impl IsAppSrc with latency(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_leaky_type_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstapp_gst_app_src_get_leaky_type"
+extern "C" fn c_gst_app_src_get_leaky_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstapp_gst_app_src_get_leaky_type"
 
 ///|
-impl IsAppSrc with leaky_type(self) {
+impl IsAppSrc with fn leaky_type(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_leaky_type_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1207,10 +1676,12 @@ impl IsAppSrc with leaky_type(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_max_buffers_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_src_get_max_buffers"
+extern "C" fn c_gst_app_src_get_max_buffers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_src_get_max_buffers"
 
 ///|
-impl IsAppSrc with max_buffers(self) {
+impl IsAppSrc with fn max_buffers(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_max_buffers_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1219,10 +1690,12 @@ impl IsAppSrc with max_buffers(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_max_bytes_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_src_get_max_bytes"
+extern "C" fn c_gst_app_src_get_max_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_src_get_max_bytes"
 
 ///|
-impl IsAppSrc with max_bytes(self) {
+impl IsAppSrc with fn max_bytes(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_max_bytes_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1231,10 +1704,12 @@ impl IsAppSrc with max_bytes(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_max_time_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstapp_gst_app_src_get_max_time"
+extern "C" fn c_gst_app_src_get_max_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstapp_gst_app_src_get_max_time"
 
 ///|
-impl IsAppSrc with max_time(self) {
+impl IsAppSrc with fn max_time(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_max_time_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1243,10 +1718,12 @@ impl IsAppSrc with max_time(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int64 = "mbt_gstapp_gst_app_src_get_size"
+extern "C" fn c_gst_app_src_get_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int64 = "mbt_gstapp_gst_app_src_get_size"
 
 ///|
-impl IsAppSrc with size(self) {
+impl IsAppSrc with fn size(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1255,10 +1732,12 @@ impl IsAppSrc with size(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_get_stream_type_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstapp_gst_app_src_get_stream_type"
+extern "C" fn c_gst_app_src_get_stream_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstapp_gst_app_src_get_stream_type"
 
 ///|
-impl IsAppSrc with stream_type(self) {
+impl IsAppSrc with fn stream_type(self) {
   let self_h = self.as_gstapp_app_src().0
   let raw = c_gst_app_src_get_stream_type_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1267,10 +1746,13 @@ impl IsAppSrc with stream_type(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_app_src_push_sample_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstapp_gst_app_src_push_sample"
+extern "C" fn c_gst_app_src_push_sample_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstapp_gst_app_src_push_sample"
 
 ///|
-impl IsAppSrc with push_sample(self, sample : @Gst.Sample) {
+impl IsAppSrc with fn push_sample(self, sample : @Gst.Sample) {
   let self_h = self.as_gstapp_app_src().0
   let arg_0 = sample.as_boxed()
   let raw = c_gst_app_src_push_sample_method_(self_h, arg_0)
@@ -1281,10 +1763,13 @@ impl IsAppSrc with push_sample(self, sample : @Gst.Sample) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_app_src_set_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstapp_gst_app_src_set_caps"
+extern "C" fn c_gst_app_src_set_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstapp_gst_app_src_set_caps"
 
 ///|
-impl IsAppSrc with set_caps(self, caps : @Gst.Caps?) {
+impl IsAppSrc with fn set_caps(self, caps : @Gst.Caps?) {
   let self_h = self.as_gstapp_app_src().0
   let arg_0 = @LinuxRuntime.boxed_or_none(caps.map(fn(x) { x.as_boxed() }))
   c_gst_app_src_set_caps_method_(self_h, arg_0)
@@ -1294,10 +1779,13 @@ impl IsAppSrc with set_caps(self, caps : @Gst.Caps?) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_duration_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstapp_gst_app_src_set_duration"
+extern "C" fn c_gst_app_src_set_duration_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstapp_gst_app_src_set_duration"
 
 ///|
-impl IsAppSrc with set_duration(self, duration : UInt64) {
+impl IsAppSrc with fn set_duration(self, duration : UInt64) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_duration_method_(self_h, duration)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1305,10 +1793,13 @@ impl IsAppSrc with set_duration(self, duration : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_emit_signals_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstapp_gst_app_src_set_emit_signals"
+extern "C" fn c_gst_app_src_set_emit_signals_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstapp_gst_app_src_set_emit_signals"
 
 ///|
-impl IsAppSrc with set_emit_signals(self, emit : Bool) {
+impl IsAppSrc with fn set_emit_signals(self, emit : Bool) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_emit_signals_method_(self_h, emit)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1316,10 +1807,14 @@ impl IsAppSrc with set_emit_signals(self, emit : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_latency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gstapp_gst_app_src_set_latency"
+extern "C" fn c_gst_app_src_set_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gstapp_gst_app_src_set_latency"
 
 ///|
-impl IsAppSrc with set_latency(self, min : UInt64, max : UInt64) {
+impl IsAppSrc with fn set_latency(self, min : UInt64, max : UInt64) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_latency_method_(self_h, min, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1327,10 +1822,13 @@ impl IsAppSrc with set_latency(self, min : UInt64, max : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_leaky_type_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstapp_gst_app_src_set_leaky_type"
+extern "C" fn c_gst_app_src_set_leaky_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstapp_gst_app_src_set_leaky_type"
 
 ///|
-impl IsAppSrc with set_leaky_type(self, leaky : AppLeakyType) {
+impl IsAppSrc with fn set_leaky_type(self, leaky : AppLeakyType) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_leaky_type_method_(self_h, leaky.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1338,10 +1836,13 @@ impl IsAppSrc with set_leaky_type(self, leaky : AppLeakyType) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_max_buffers_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstapp_gst_app_src_set_max_buffers"
+extern "C" fn c_gst_app_src_set_max_buffers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstapp_gst_app_src_set_max_buffers"
 
 ///|
-impl IsAppSrc with set_max_buffers(self, max : UInt64) {
+impl IsAppSrc with fn set_max_buffers(self, max : UInt64) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_max_buffers_method_(self_h, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1349,10 +1850,13 @@ impl IsAppSrc with set_max_buffers(self, max : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_max_bytes_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstapp_gst_app_src_set_max_bytes"
+extern "C" fn c_gst_app_src_set_max_bytes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstapp_gst_app_src_set_max_bytes"
 
 ///|
-impl IsAppSrc with set_max_bytes(self, max : UInt64) {
+impl IsAppSrc with fn set_max_bytes(self, max : UInt64) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_max_bytes_method_(self_h, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1360,10 +1864,13 @@ impl IsAppSrc with set_max_bytes(self, max : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_max_time_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstapp_gst_app_src_set_max_time"
+extern "C" fn c_gst_app_src_set_max_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstapp_gst_app_src_set_max_time"
 
 ///|
-impl IsAppSrc with set_max_time(self, max : UInt64) {
+impl IsAppSrc with fn set_max_time(self, max : UInt64) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_max_time_method_(self_h, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1371,10 +1878,13 @@ impl IsAppSrc with set_max_time(self, max : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_size_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int64) -> Unit = "mbt_gstapp_gst_app_src_set_size"
+extern "C" fn c_gst_app_src_set_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_gstapp_gst_app_src_set_size"
 
 ///|
-impl IsAppSrc with set_size(self, size : Int64) {
+impl IsAppSrc with fn set_size(self, size : Int64) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_size_method_(self_h, size)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1382,37 +1892,52 @@ impl IsAppSrc with set_size(self, size : Int64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_app_src_set_stream_type_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstapp_gst_app_src_set_stream_type"
+extern "C" fn c_gst_app_src_set_stream_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstapp_gst_app_src_set_stream_type"
 
 ///|
-impl IsAppSrc with set_stream_type(self, type_ : AppStreamType) {
+impl IsAppSrc with fn set_stream_type(self, type_ : AppStreamType) {
   let self_h = self.as_gstapp_app_src().0
   c_gst_app_src_set_stream_type_method_(self_h, type_.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-impl IsAppSrc with connect_end_of_stream(self, f, after?) {
+impl IsAppSrc with fn connect_end_of_stream(self, f, after?) {
   let sig = "end-of-stream"
   let h = self.as_gstapp_app_src().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_enum(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(AppSrc::from_gobject(w_self)).to_raw() }, aft)
+  let raw_id = c_connect_sig_enum(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(AppSrc::from_gobject(w_self)).to_raw() },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-impl IsAppSrc with connect_enough_data(self, f, after?) {
+impl IsAppSrc with fn connect_enough_data(self, f, after?) {
   let sig = "enough-data"
   let h = self.as_gstapp_app_src().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(AppSrc::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(AppSrc::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -1422,20 +1947,32 @@ impl IsAppSrc with connect_enough_data(self, f, after?) {
 extern "C" fn c_connect_sig_void_u32(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, UInt) -> Unit, @LinuxRuntime.NullableHandle, UInt) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, UInt) -> Unit,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, UInt32) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      UInt32,
+    ) -> Unit,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, UInt32) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void_u32"
 
 ///|
-impl IsAppSrc with connect_need_data(self, f, after?) {
+impl IsAppSrc with fn connect_need_data(self, f, after?) {
   let sig = "need-data"
   let h = self.as_gstapp_app_src().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_u32(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) }, fn(w_self, w_0) { f(AppSrc::from_gobject(w_self), w_0) }, aft)
+  let raw_id = c_connect_sig_void_u32(
+    h,
+    sig,
+    fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) },
+    fn(w_self, w_0) { f(AppSrc::from_gobject(w_self), w_0) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -1445,20 +1982,39 @@ impl IsAppSrc with connect_need_data(self, f, after?) {
 extern "C" fn c_connect_sig_enum_box_gst_buffer(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int],
-  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int32,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int32,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_enum_box_gst_buffer"
 
 ///|
-impl IsAppSrc with connect_push_buffer(self, f, after?) {
+impl IsAppSrc with fn connect_push_buffer(self, f, after?) {
   let sig = "push-buffer"
   let h = self.as_gstapp_app_src().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_enum_box_gst_buffer(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) }, fn(w_self, w_0) { f(AppSrc::from_gobject(w_self), @Gst.Buffer::from_boxed(w_0)).to_raw() }, aft)
+  let raw_id = c_connect_sig_enum_box_gst_buffer(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(AppSrc::from_gobject(w_self), @Gst.Buffer::from_boxed(w_0)).to_raw()
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -1468,20 +2024,39 @@ impl IsAppSrc with connect_push_buffer(self, f, after?) {
 extern "C" fn c_connect_sig_enum_box_gst_buffer_list(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int],
-  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int32,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int32,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_enum_box_gst_buffer_list"
 
 ///|
-impl IsAppSrc with connect_push_buffer_list(self, f, after?) {
+impl IsAppSrc with fn connect_push_buffer_list(self, f, after?) {
   let sig = "push-buffer-list"
   let h = self.as_gstapp_app_src().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_enum_box_gst_buffer_list(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) }, fn(w_self, w_0) { f(AppSrc::from_gobject(w_self), @Gst.BufferList::from_boxed(w_0)).to_raw() }, aft)
+  let raw_id = c_connect_sig_enum_box_gst_buffer_list(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(AppSrc::from_gobject(w_self), @Gst.BufferList::from_boxed(w_0)).to_raw()
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -1491,20 +2066,39 @@ impl IsAppSrc with connect_push_buffer_list(self, f, after?) {
 extern "C" fn c_connect_sig_enum_box_gst_sample(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Int],
-  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int32,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Int32,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.BoxedHandle) -> Int32,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_enum_box_gst_sample"
 
 ///|
-impl IsAppSrc with connect_push_sample(self, f, after?) {
+impl IsAppSrc with fn connect_push_sample(self, f, after?) {
   let sig = "push-sample"
   let h = self.as_gstapp_app_src().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_enum_box_gst_sample(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_boxed(x_0).unwrap()) }, fn(w_self, w_0) { f(AppSrc::from_gobject(w_self), @Gst.Sample::from_boxed(w_0)).to_raw() }, aft)
+  let raw_id = c_connect_sig_enum_box_gst_sample(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+      )
+    },
+    fn(w_self, w_0) {
+      f(AppSrc::from_gobject(w_self), @Gst.Sample::from_boxed(w_0)).to_raw()
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
@@ -1514,31 +2108,56 @@ impl IsAppSrc with connect_push_sample(self, f, after?) {
 extern "C" fn c_connect_sig_bool_u64(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, UInt64) -> Bool, @LinuxRuntime.NullableHandle, UInt64) -> Int],
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, UInt64) -> Bool,
+      @LinuxRuntime.NullableHandle,
+      UInt64,
+    ) -> Int32,
+  ],
   closure : (@LinuxRuntime.GObjectHandle, UInt64) -> Bool,
   after : Bool,
 ) -> UInt64 = "mbt_gstapp_connect_bool_u64"
 
 ///|
-impl IsAppSrc with connect_seek_data(self, f, after?) {
+impl IsAppSrc with fn connect_seek_data(self, f, after?) {
   let sig = "seek-data"
   let h = self.as_gstapp_app_src().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_bool_u64(h, sig, fn(g, x_self, x_0) { if g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) { 1 } else { 0 } }, fn(w_self, w_0) { f(AppSrc::from_gobject(w_self), w_0) }, aft)
+  let raw_id = c_connect_sig_bool_u64(
+    h,
+    sig,
+    fn(g, x_self, x_0) {
+      if g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) {
+        1
+      } else {
+        0
+      }
+    },
+    fn(w_self, w_0) { f(AppSrc::from_gobject(w_self), w_0) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AppSrc with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AppSrc with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AppSrc with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AppSrc with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -1548,12 +2167,12 @@ pub fn AppSrc::tap(self : AppSrc, f : (AppSrc) -> Unit raise?) -> AppSrc raise? 
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AppSrc with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AppSrc with fn from_gobject(h) {
   AppSrc(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AppSrc with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AppSrc with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AppSrc_get_type())
 }
 
@@ -1567,7 +2186,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AppSrc::cast(obj : S) -> AppSrc? {
 }
 
 ///|
-pub impl Eq for AppSrc with equal(self, other) {
+pub impl Eq for AppSrc with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1575,7 +2194,7 @@ pub impl Eq for AppSrc with equal(self, other) {
 pub extend AppSrc with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AppSrc with hash_combine(self, hasher) {
+pub impl Hash for AppSrc with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1583,7 +2202,7 @@ pub impl Hash for AppSrc with hash_combine(self, hasher) {
 pub extend AppSrc with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AppSrc with output(self, logger) {
+pub impl Show for AppSrc with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1591,7 +2210,7 @@ pub impl Show for AppSrc with output(self, logger) {
 pub extend AppSrc with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AppSrc with to_repr(self) {
+pub impl @debug.Debug for AppSrc with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1599,23 +2218,80 @@ pub impl @debug.Debug for AppSrc with to_repr(self) {
 pub extend AppSrc with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAppSrc for AppSrc with as_gstapp_app_src(self) {
+pub impl IsAppSrc for AppSrc with fn as_gstapp_app_src(self) {
   self
 }
 
 ///|
-pub extend AppSrc with IsAppSrc::{as_gstapp_app_src, end_of_stream, caps, current_level_buffers, current_level_bytes, current_level_time, duration, emit_signals, latency, leaky_type, max_buffers, max_bytes, max_time, size, stream_type, push_sample, set_caps, set_duration, set_emit_signals, set_latency, set_leaky_type, set_max_buffers, set_max_bytes, set_max_time, set_size, set_stream_type, connect_end_of_stream, connect_enough_data, connect_need_data, connect_push_buffer, connect_push_buffer_list, connect_push_sample, connect_seek_data}
+pub extend AppSrc with IsAppSrc::{
+  as_gstapp_app_src,
+  end_of_stream,
+  caps,
+  current_level_buffers,
+  current_level_bytes,
+  current_level_time,
+  duration,
+  emit_signals,
+  latency,
+  leaky_type,
+  max_buffers,
+  max_bytes,
+  max_time,
+  size,
+  stream_type,
+  push_sample,
+  set_caps,
+  set_duration,
+  set_emit_signals,
+  set_latency,
+  set_leaky_type,
+  set_max_buffers,
+  set_max_bytes,
+  set_max_time,
+  set_size,
+  set_stream_type,
+  connect_end_of_stream,
+  connect_enough_data,
+  connect_need_data,
+  connect_push_buffer,
+  connect_push_buffer_list,
+  connect_push_sample,
+  connect_seek_data,
+}
 
 ///|
-pub impl @GstBase.IsBaseSrc for AppSrc with as_gstbase_base_src(self) {
+pub impl @GstBase.IsBaseSrc for AppSrc with fn as_gstbase_base_src(self) {
   @GstBase.BaseSrc::from_gobject(self.0)
 }
 
 ///|
-pub extend AppSrc with @GstBase.IsBaseSrc::{as_gstbase_base_src, allocator, blocksize, buffer_pool, do_timestamp, is_async, is_live, negotiate, new_seamless_segment, new_segment, push_segment, query_latency, set_async, set_automatic_eos, set_blocksize, set_do_timestamp, set_dynamic_size, set_format, set_live, start_complete, start_wait, wait_playing}
+pub extend AppSrc with @GstBase.IsBaseSrc::{
+  as_gstbase_base_src,
+  allocator,
+  blocksize,
+  buffer_pool,
+  do_timestamp,
+  is_async,
+  is_live,
+  negotiate,
+  new_seamless_segment,
+  new_segment,
+  push_segment,
+  query_latency,
+  set_async,
+  set_automatic_eos,
+  set_blocksize,
+  set_do_timestamp,
+  set_dynamic_size,
+  set_format,
+  set_live,
+  start_complete,
+  start_wait,
+  wait_playing,
+}
 
 ///|
-pub impl @Gst.IsElement for AppSrc with as_gst_element(self) {
+pub impl @Gst.IsElement for AppSrc with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -1625,8 +2301,16 @@ pub impl @Gst.IsElement for AppSrc with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AppSrc::connect_no_more_pads(self : AppSrc, f : (AppSrc) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AppSrc::connect_no_more_pads(
+  self : AppSrc,
+  f : (AppSrc) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -1635,23 +2319,108 @@ pub fn AppSrc::connect_no_more_pads(self : AppSrc, f : (AppSrc) -> Unit, after? 
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AppSrc::connect_pad_added(self : AppSrc, f : (AppSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AppSrc::connect_pad_added(
+  self : AppSrc,
+  f : (AppSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AppSrc::connect_pad_removed(self : AppSrc, f : (AppSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AppSrc::connect_pad_removed(
+  self : AppSrc,
+  f : (AppSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AppSrc with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AppSrc with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AppSrc with as_gst_object(self) {
+pub impl @Gst.IsObject for AppSrc with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -1661,23 +2430,64 @@ pub impl @Gst.IsObject for AppSrc with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AppSrc::connect_deep_notify(self : AppSrc, f : (AppSrc, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AppSrc::connect_deep_notify(
+  self : AppSrc,
+  f : (AppSrc, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AppSrc with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AppSrc with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AppSrc with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AppSrc with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AppSrc with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AppSrc with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AppSrc with as_gobject_object(self) {
+pub impl @GObject.IsObject for AppSrc with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1686,20 +2496,53 @@ pub impl @GObject.IsObject for AppSrc with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AppSrc::connect_notify(self : AppSrc, f : (AppSrc, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AppSrc::connect_notify(
+  self : AppSrc,
+  f : (AppSrc, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AppSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AppSrc with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AppSrc with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
-pub impl @Gst.IsURIHandler for AppSrc with as_gst_uri_handler(self) {
+pub impl @Gst.IsURIHandler for AppSrc with fn as_gst_uri_handler(self) {
   @Gst.URIHandler::from_gobject(self.0)
 }
 
 ///|
-pub extend AppSrc with @Gst.IsURIHandler::{as_gst_uri_handler, protocols, uri, uri_type, set_uri}
+pub extend AppSrc with @Gst.IsURIHandler::{
+  as_gst_uri_handler,
+  protocols,
+  uri,
+  uri_type,
+  set_uri,
+}
 
 // Skipped GIR items (6 total):
 // skip AppSink::pull_object: not introspectable

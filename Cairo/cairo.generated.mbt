@@ -41,12 +41,12 @@ pub(all) enum Status {
   InvalidMeshConstruction
   DeviceFinished
   Jbig2GlobalMissing
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_status_t` value.
-pub fn Status::to_raw(self : Status) -> Int {
+pub fn Status::to_raw(self : Status) -> Int32 {
   match self {
     Success => 0
     NoMemory => 1
@@ -93,7 +93,7 @@ pub fn Status::to_raw(self : Status) -> Int {
 
 ///|
 /// Map a C `cairo_status_t` value; unknown values become `Unknown(raw)`.
-pub fn Status::from_raw(raw : Int) -> Status {
+pub fn Status::from_raw(raw : Int32) -> Status {
   match raw {
     0 => Success
     1 => NoMemory
@@ -139,7 +139,7 @@ pub fn Status::from_raw(raw : Int) -> Status {
 }
 
 ///|
-pub impl Eq for Status with equal(self, other) {
+pub impl Eq for Status with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -147,7 +147,7 @@ pub impl Eq for Status with equal(self, other) {
 pub extend Status with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Status with hash_combine(self, hasher) {
+pub impl Hash for Status with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -155,7 +155,7 @@ pub impl Hash for Status with hash_combine(self, hasher) {
 pub extend Status with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Status with output(self, logger) {
+pub impl Show for Status with fn output(self, logger) {
   let name = match self {
     Success => "Status::Success"
     NoMemory => "Status::NoMemory"
@@ -205,7 +205,7 @@ pub impl Show for Status with output(self, logger) {
 pub extend Status with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Status with to_repr(self) {
+pub impl @debug.Debug for Status with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -217,12 +217,12 @@ pub(all) enum Content {
   Color
   Alpha
   ColorAlpha
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_content_t` value.
-pub fn Content::to_raw(self : Content) -> Int {
+pub fn Content::to_raw(self : Content) -> Int32 {
   match self {
     Color => 4096
     Alpha => 8192
@@ -233,7 +233,7 @@ pub fn Content::to_raw(self : Content) -> Int {
 
 ///|
 /// Map a C `cairo_content_t` value; unknown values become `Unknown(raw)`.
-pub fn Content::from_raw(raw : Int) -> Content {
+pub fn Content::from_raw(raw : Int32) -> Content {
   match raw {
     4096 => Color
     8192 => Alpha
@@ -243,7 +243,7 @@ pub fn Content::from_raw(raw : Int) -> Content {
 }
 
 ///|
-pub impl Eq for Content with equal(self, other) {
+pub impl Eq for Content with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -251,7 +251,7 @@ pub impl Eq for Content with equal(self, other) {
 pub extend Content with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Content with hash_combine(self, hasher) {
+pub impl Hash for Content with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -259,7 +259,7 @@ pub impl Hash for Content with hash_combine(self, hasher) {
 pub extend Content with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Content with output(self, logger) {
+pub impl Show for Content with fn output(self, logger) {
   let name = match self {
     Color => "Content::Color"
     Alpha => "Content::Alpha"
@@ -273,7 +273,7 @@ pub impl Show for Content with output(self, logger) {
 pub extend Content with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Content with to_repr(self) {
+pub impl @debug.Debug for Content with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -311,12 +311,12 @@ pub(all) enum Operator {
   HslSaturation
   HslColor
   HslLuminosity
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_operator_t` value.
-pub fn Operator::to_raw(self : Operator) -> Int {
+pub fn Operator::to_raw(self : Operator) -> Int32 {
   match self {
     Clear => 0
     Source => 1
@@ -353,7 +353,7 @@ pub fn Operator::to_raw(self : Operator) -> Int {
 
 ///|
 /// Map a C `cairo_operator_t` value; unknown values become `Unknown(raw)`.
-pub fn Operator::from_raw(raw : Int) -> Operator {
+pub fn Operator::from_raw(raw : Int32) -> Operator {
   match raw {
     0 => Clear
     1 => Source
@@ -389,7 +389,7 @@ pub fn Operator::from_raw(raw : Int) -> Operator {
 }
 
 ///|
-pub impl Eq for Operator with equal(self, other) {
+pub impl Eq for Operator with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -397,7 +397,7 @@ pub impl Eq for Operator with equal(self, other) {
 pub extend Operator with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Operator with hash_combine(self, hasher) {
+pub impl Hash for Operator with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -405,7 +405,7 @@ pub impl Hash for Operator with hash_combine(self, hasher) {
 pub extend Operator with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Operator with output(self, logger) {
+pub impl Show for Operator with fn output(self, logger) {
   let name = match self {
     Clear => "Operator::Clear"
     Source => "Operator::Source"
@@ -445,7 +445,7 @@ pub impl Show for Operator with output(self, logger) {
 pub extend Operator with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Operator with to_repr(self) {
+pub impl @debug.Debug for Operator with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -461,12 +461,12 @@ pub(all) enum Antialias {
   Fast
   Good
   Best
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_antialias_t` value.
-pub fn Antialias::to_raw(self : Antialias) -> Int {
+pub fn Antialias::to_raw(self : Antialias) -> Int32 {
   match self {
     Default => 0
     None => 1
@@ -481,7 +481,7 @@ pub fn Antialias::to_raw(self : Antialias) -> Int {
 
 ///|
 /// Map a C `cairo_antialias_t` value; unknown values become `Unknown(raw)`.
-pub fn Antialias::from_raw(raw : Int) -> Antialias {
+pub fn Antialias::from_raw(raw : Int32) -> Antialias {
   match raw {
     0 => Default
     1 => None
@@ -495,7 +495,7 @@ pub fn Antialias::from_raw(raw : Int) -> Antialias {
 }
 
 ///|
-pub impl Eq for Antialias with equal(self, other) {
+pub impl Eq for Antialias with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -503,7 +503,7 @@ pub impl Eq for Antialias with equal(self, other) {
 pub extend Antialias with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Antialias with hash_combine(self, hasher) {
+pub impl Hash for Antialias with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -511,7 +511,7 @@ pub impl Hash for Antialias with hash_combine(self, hasher) {
 pub extend Antialias with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Antialias with output(self, logger) {
+pub impl Show for Antialias with fn output(self, logger) {
   let name = match self {
     Default => "Antialias::Default"
     None => "Antialias::None"
@@ -529,7 +529,7 @@ pub impl Show for Antialias with output(self, logger) {
 pub extend Antialias with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Antialias with to_repr(self) {
+pub impl @debug.Debug for Antialias with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -540,12 +540,12 @@ pub extend Antialias with @debug.Debug::{to_repr}
 pub(all) enum FillRule {
   Winding
   EvenOdd
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_fill_rule_t` value.
-pub fn FillRule::to_raw(self : FillRule) -> Int {
+pub fn FillRule::to_raw(self : FillRule) -> Int32 {
   match self {
     Winding => 0
     EvenOdd => 1
@@ -555,7 +555,7 @@ pub fn FillRule::to_raw(self : FillRule) -> Int {
 
 ///|
 /// Map a C `cairo_fill_rule_t` value; unknown values become `Unknown(raw)`.
-pub fn FillRule::from_raw(raw : Int) -> FillRule {
+pub fn FillRule::from_raw(raw : Int32) -> FillRule {
   match raw {
     0 => Winding
     1 => EvenOdd
@@ -564,7 +564,7 @@ pub fn FillRule::from_raw(raw : Int) -> FillRule {
 }
 
 ///|
-pub impl Eq for FillRule with equal(self, other) {
+pub impl Eq for FillRule with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -572,7 +572,7 @@ pub impl Eq for FillRule with equal(self, other) {
 pub extend FillRule with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FillRule with hash_combine(self, hasher) {
+pub impl Hash for FillRule with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -580,7 +580,7 @@ pub impl Hash for FillRule with hash_combine(self, hasher) {
 pub extend FillRule with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FillRule with output(self, logger) {
+pub impl Show for FillRule with fn output(self, logger) {
   let name = match self {
     Winding => "FillRule::Winding"
     EvenOdd => "FillRule::EvenOdd"
@@ -593,7 +593,7 @@ pub impl Show for FillRule with output(self, logger) {
 pub extend FillRule with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FillRule with to_repr(self) {
+pub impl @debug.Debug for FillRule with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -605,12 +605,12 @@ pub(all) enum LineCap {
   Butt
   Round
   Square
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_line_cap_t` value.
-pub fn LineCap::to_raw(self : LineCap) -> Int {
+pub fn LineCap::to_raw(self : LineCap) -> Int32 {
   match self {
     Butt => 0
     Round => 1
@@ -621,7 +621,7 @@ pub fn LineCap::to_raw(self : LineCap) -> Int {
 
 ///|
 /// Map a C `cairo_line_cap_t` value; unknown values become `Unknown(raw)`.
-pub fn LineCap::from_raw(raw : Int) -> LineCap {
+pub fn LineCap::from_raw(raw : Int32) -> LineCap {
   match raw {
     0 => Butt
     1 => Round
@@ -631,7 +631,7 @@ pub fn LineCap::from_raw(raw : Int) -> LineCap {
 }
 
 ///|
-pub impl Eq for LineCap with equal(self, other) {
+pub impl Eq for LineCap with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -639,7 +639,7 @@ pub impl Eq for LineCap with equal(self, other) {
 pub extend LineCap with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LineCap with hash_combine(self, hasher) {
+pub impl Hash for LineCap with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -647,7 +647,7 @@ pub impl Hash for LineCap with hash_combine(self, hasher) {
 pub extend LineCap with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LineCap with output(self, logger) {
+pub impl Show for LineCap with fn output(self, logger) {
   let name = match self {
     Butt => "LineCap::Butt"
     Round => "LineCap::Round"
@@ -661,7 +661,7 @@ pub impl Show for LineCap with output(self, logger) {
 pub extend LineCap with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LineCap with to_repr(self) {
+pub impl @debug.Debug for LineCap with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -673,12 +673,12 @@ pub(all) enum LineJoin {
   Miter
   Round
   Bevel
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_line_join_t` value.
-pub fn LineJoin::to_raw(self : LineJoin) -> Int {
+pub fn LineJoin::to_raw(self : LineJoin) -> Int32 {
   match self {
     Miter => 0
     Round => 1
@@ -689,7 +689,7 @@ pub fn LineJoin::to_raw(self : LineJoin) -> Int {
 
 ///|
 /// Map a C `cairo_line_join_t` value; unknown values become `Unknown(raw)`.
-pub fn LineJoin::from_raw(raw : Int) -> LineJoin {
+pub fn LineJoin::from_raw(raw : Int32) -> LineJoin {
   match raw {
     0 => Miter
     1 => Round
@@ -699,7 +699,7 @@ pub fn LineJoin::from_raw(raw : Int) -> LineJoin {
 }
 
 ///|
-pub impl Eq for LineJoin with equal(self, other) {
+pub impl Eq for LineJoin with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -707,7 +707,7 @@ pub impl Eq for LineJoin with equal(self, other) {
 pub extend LineJoin with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LineJoin with hash_combine(self, hasher) {
+pub impl Hash for LineJoin with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -715,7 +715,7 @@ pub impl Hash for LineJoin with hash_combine(self, hasher) {
 pub extend LineJoin with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LineJoin with output(self, logger) {
+pub impl Show for LineJoin with fn output(self, logger) {
   let name = match self {
     Miter => "LineJoin::Miter"
     Round => "LineJoin::Round"
@@ -729,7 +729,7 @@ pub impl Show for LineJoin with output(self, logger) {
 pub extend LineJoin with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LineJoin with to_repr(self) {
+pub impl @debug.Debug for LineJoin with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -739,12 +739,12 @@ pub extend LineJoin with @debug.Debug::{to_repr}
 ///|
 pub(all) enum TextClusterFlags {
   Backward
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_text_cluster_flags_t` value.
-pub fn TextClusterFlags::to_raw(self : TextClusterFlags) -> Int {
+pub fn TextClusterFlags::to_raw(self : TextClusterFlags) -> Int32 {
   match self {
     Backward => 1
     Unknown(v) => v
@@ -753,7 +753,7 @@ pub fn TextClusterFlags::to_raw(self : TextClusterFlags) -> Int {
 
 ///|
 /// Map a C `cairo_text_cluster_flags_t` value; unknown values become `Unknown(raw)`.
-pub fn TextClusterFlags::from_raw(raw : Int) -> TextClusterFlags {
+pub fn TextClusterFlags::from_raw(raw : Int32) -> TextClusterFlags {
   match raw {
     1 => Backward
     v => Unknown(v)
@@ -761,7 +761,7 @@ pub fn TextClusterFlags::from_raw(raw : Int) -> TextClusterFlags {
 }
 
 ///|
-pub impl Eq for TextClusterFlags with equal(self, other) {
+pub impl Eq for TextClusterFlags with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -769,7 +769,7 @@ pub impl Eq for TextClusterFlags with equal(self, other) {
 pub extend TextClusterFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TextClusterFlags with hash_combine(self, hasher) {
+pub impl Hash for TextClusterFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -777,7 +777,7 @@ pub impl Hash for TextClusterFlags with hash_combine(self, hasher) {
 pub extend TextClusterFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TextClusterFlags with output(self, logger) {
+pub impl Show for TextClusterFlags with fn output(self, logger) {
   let name = match self {
     Backward => "TextClusterFlags::Backward"
     Unknown(v) => "TextClusterFlags::Unknown(\{v})"
@@ -789,7 +789,7 @@ pub impl Show for TextClusterFlags with output(self, logger) {
 pub extend TextClusterFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TextClusterFlags with to_repr(self) {
+pub impl @debug.Debug for TextClusterFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -801,12 +801,12 @@ pub(all) enum FontSlant {
   Normal
   Italic
   Oblique
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_font_slant_t` value.
-pub fn FontSlant::to_raw(self : FontSlant) -> Int {
+pub fn FontSlant::to_raw(self : FontSlant) -> Int32 {
   match self {
     Normal => 0
     Italic => 1
@@ -817,7 +817,7 @@ pub fn FontSlant::to_raw(self : FontSlant) -> Int {
 
 ///|
 /// Map a C `cairo_font_slant_t` value; unknown values become `Unknown(raw)`.
-pub fn FontSlant::from_raw(raw : Int) -> FontSlant {
+pub fn FontSlant::from_raw(raw : Int32) -> FontSlant {
   match raw {
     0 => Normal
     1 => Italic
@@ -827,7 +827,7 @@ pub fn FontSlant::from_raw(raw : Int) -> FontSlant {
 }
 
 ///|
-pub impl Eq for FontSlant with equal(self, other) {
+pub impl Eq for FontSlant with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -835,7 +835,7 @@ pub impl Eq for FontSlant with equal(self, other) {
 pub extend FontSlant with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontSlant with hash_combine(self, hasher) {
+pub impl Hash for FontSlant with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -843,7 +843,7 @@ pub impl Hash for FontSlant with hash_combine(self, hasher) {
 pub extend FontSlant with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontSlant with output(self, logger) {
+pub impl Show for FontSlant with fn output(self, logger) {
   let name = match self {
     Normal => "FontSlant::Normal"
     Italic => "FontSlant::Italic"
@@ -857,7 +857,7 @@ pub impl Show for FontSlant with output(self, logger) {
 pub extend FontSlant with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontSlant with to_repr(self) {
+pub impl @debug.Debug for FontSlant with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -868,12 +868,12 @@ pub extend FontSlant with @debug.Debug::{to_repr}
 pub(all) enum FontWeight {
   Normal
   Bold
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_font_weight_t` value.
-pub fn FontWeight::to_raw(self : FontWeight) -> Int {
+pub fn FontWeight::to_raw(self : FontWeight) -> Int32 {
   match self {
     Normal => 0
     Bold => 1
@@ -883,7 +883,7 @@ pub fn FontWeight::to_raw(self : FontWeight) -> Int {
 
 ///|
 /// Map a C `cairo_font_weight_t` value; unknown values become `Unknown(raw)`.
-pub fn FontWeight::from_raw(raw : Int) -> FontWeight {
+pub fn FontWeight::from_raw(raw : Int32) -> FontWeight {
   match raw {
     0 => Normal
     1 => Bold
@@ -892,7 +892,7 @@ pub fn FontWeight::from_raw(raw : Int) -> FontWeight {
 }
 
 ///|
-pub impl Eq for FontWeight with equal(self, other) {
+pub impl Eq for FontWeight with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -900,7 +900,7 @@ pub impl Eq for FontWeight with equal(self, other) {
 pub extend FontWeight with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontWeight with hash_combine(self, hasher) {
+pub impl Hash for FontWeight with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -908,7 +908,7 @@ pub impl Hash for FontWeight with hash_combine(self, hasher) {
 pub extend FontWeight with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontWeight with output(self, logger) {
+pub impl Show for FontWeight with fn output(self, logger) {
   let name = match self {
     Normal => "FontWeight::Normal"
     Bold => "FontWeight::Bold"
@@ -921,7 +921,7 @@ pub impl Show for FontWeight with output(self, logger) {
 pub extend FontWeight with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontWeight with to_repr(self) {
+pub impl @debug.Debug for FontWeight with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -935,12 +935,12 @@ pub(all) enum SubpixelOrder {
   Bgr
   Vrgb
   Vbgr
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_subpixel_order_t` value.
-pub fn SubpixelOrder::to_raw(self : SubpixelOrder) -> Int {
+pub fn SubpixelOrder::to_raw(self : SubpixelOrder) -> Int32 {
   match self {
     Default => 0
     Rgb => 1
@@ -953,7 +953,7 @@ pub fn SubpixelOrder::to_raw(self : SubpixelOrder) -> Int {
 
 ///|
 /// Map a C `cairo_subpixel_order_t` value; unknown values become `Unknown(raw)`.
-pub fn SubpixelOrder::from_raw(raw : Int) -> SubpixelOrder {
+pub fn SubpixelOrder::from_raw(raw : Int32) -> SubpixelOrder {
   match raw {
     0 => Default
     1 => Rgb
@@ -965,7 +965,7 @@ pub fn SubpixelOrder::from_raw(raw : Int) -> SubpixelOrder {
 }
 
 ///|
-pub impl Eq for SubpixelOrder with equal(self, other) {
+pub impl Eq for SubpixelOrder with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -973,7 +973,7 @@ pub impl Eq for SubpixelOrder with equal(self, other) {
 pub extend SubpixelOrder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SubpixelOrder with hash_combine(self, hasher) {
+pub impl Hash for SubpixelOrder with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -981,7 +981,7 @@ pub impl Hash for SubpixelOrder with hash_combine(self, hasher) {
 pub extend SubpixelOrder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SubpixelOrder with output(self, logger) {
+pub impl Show for SubpixelOrder with fn output(self, logger) {
   let name = match self {
     Default => "SubpixelOrder::Default"
     Rgb => "SubpixelOrder::Rgb"
@@ -997,7 +997,7 @@ pub impl Show for SubpixelOrder with output(self, logger) {
 pub extend SubpixelOrder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SubpixelOrder with to_repr(self) {
+pub impl @debug.Debug for SubpixelOrder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1011,12 +1011,12 @@ pub(all) enum HintStyle {
   Slight
   Medium
   Full
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_hint_style_t` value.
-pub fn HintStyle::to_raw(self : HintStyle) -> Int {
+pub fn HintStyle::to_raw(self : HintStyle) -> Int32 {
   match self {
     Default => 0
     None => 1
@@ -1029,7 +1029,7 @@ pub fn HintStyle::to_raw(self : HintStyle) -> Int {
 
 ///|
 /// Map a C `cairo_hint_style_t` value; unknown values become `Unknown(raw)`.
-pub fn HintStyle::from_raw(raw : Int) -> HintStyle {
+pub fn HintStyle::from_raw(raw : Int32) -> HintStyle {
   match raw {
     0 => Default
     1 => None
@@ -1041,7 +1041,7 @@ pub fn HintStyle::from_raw(raw : Int) -> HintStyle {
 }
 
 ///|
-pub impl Eq for HintStyle with equal(self, other) {
+pub impl Eq for HintStyle with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1049,7 +1049,7 @@ pub impl Eq for HintStyle with equal(self, other) {
 pub extend HintStyle with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HintStyle with hash_combine(self, hasher) {
+pub impl Hash for HintStyle with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1057,7 +1057,7 @@ pub impl Hash for HintStyle with hash_combine(self, hasher) {
 pub extend HintStyle with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HintStyle with output(self, logger) {
+pub impl Show for HintStyle with fn output(self, logger) {
   let name = match self {
     Default => "HintStyle::Default"
     None => "HintStyle::None"
@@ -1073,7 +1073,7 @@ pub impl Show for HintStyle with output(self, logger) {
 pub extend HintStyle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HintStyle with to_repr(self) {
+pub impl @debug.Debug for HintStyle with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1085,12 +1085,12 @@ pub(all) enum HintMetrics {
   Default
   Off
   On
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_hint_metrics_t` value.
-pub fn HintMetrics::to_raw(self : HintMetrics) -> Int {
+pub fn HintMetrics::to_raw(self : HintMetrics) -> Int32 {
   match self {
     Default => 0
     Off => 1
@@ -1101,7 +1101,7 @@ pub fn HintMetrics::to_raw(self : HintMetrics) -> Int {
 
 ///|
 /// Map a C `cairo_hint_metrics_t` value; unknown values become `Unknown(raw)`.
-pub fn HintMetrics::from_raw(raw : Int) -> HintMetrics {
+pub fn HintMetrics::from_raw(raw : Int32) -> HintMetrics {
   match raw {
     0 => Default
     1 => Off
@@ -1111,7 +1111,7 @@ pub fn HintMetrics::from_raw(raw : Int) -> HintMetrics {
 }
 
 ///|
-pub impl Eq for HintMetrics with equal(self, other) {
+pub impl Eq for HintMetrics with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1119,7 +1119,7 @@ pub impl Eq for HintMetrics with equal(self, other) {
 pub extend HintMetrics with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for HintMetrics with hash_combine(self, hasher) {
+pub impl Hash for HintMetrics with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1127,7 +1127,7 @@ pub impl Hash for HintMetrics with hash_combine(self, hasher) {
 pub extend HintMetrics with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for HintMetrics with output(self, logger) {
+pub impl Show for HintMetrics with fn output(self, logger) {
   let name = match self {
     Default => "HintMetrics::Default"
     Off => "HintMetrics::Off"
@@ -1141,7 +1141,7 @@ pub impl Show for HintMetrics with output(self, logger) {
 pub extend HintMetrics with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for HintMetrics with to_repr(self) {
+pub impl @debug.Debug for HintMetrics with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1155,12 +1155,12 @@ pub(all) enum FontType {
   Win32
   Quartz
   User
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_font_type_t` value.
-pub fn FontType::to_raw(self : FontType) -> Int {
+pub fn FontType::to_raw(self : FontType) -> Int32 {
   match self {
     Toy => 0
     Ft => 1
@@ -1173,7 +1173,7 @@ pub fn FontType::to_raw(self : FontType) -> Int {
 
 ///|
 /// Map a C `cairo_font_type_t` value; unknown values become `Unknown(raw)`.
-pub fn FontType::from_raw(raw : Int) -> FontType {
+pub fn FontType::from_raw(raw : Int32) -> FontType {
   match raw {
     0 => Toy
     1 => Ft
@@ -1185,7 +1185,7 @@ pub fn FontType::from_raw(raw : Int) -> FontType {
 }
 
 ///|
-pub impl Eq for FontType with equal(self, other) {
+pub impl Eq for FontType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1193,7 +1193,7 @@ pub impl Eq for FontType with equal(self, other) {
 pub extend FontType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontType with hash_combine(self, hasher) {
+pub impl Hash for FontType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1201,7 +1201,7 @@ pub impl Hash for FontType with hash_combine(self, hasher) {
 pub extend FontType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontType with output(self, logger) {
+pub impl Show for FontType with fn output(self, logger) {
   let name = match self {
     Toy => "FontType::Toy"
     Ft => "FontType::Ft"
@@ -1217,7 +1217,7 @@ pub impl Show for FontType with output(self, logger) {
 pub extend FontType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontType with to_repr(self) {
+pub impl @debug.Debug for FontType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1230,12 +1230,12 @@ pub(all) enum PathDataType {
   LineTo
   CurveTo
   ClosePath
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_path_data_type_t` value.
-pub fn PathDataType::to_raw(self : PathDataType) -> Int {
+pub fn PathDataType::to_raw(self : PathDataType) -> Int32 {
   match self {
     MoveTo => 0
     LineTo => 1
@@ -1247,7 +1247,7 @@ pub fn PathDataType::to_raw(self : PathDataType) -> Int {
 
 ///|
 /// Map a C `cairo_path_data_type_t` value; unknown values become `Unknown(raw)`.
-pub fn PathDataType::from_raw(raw : Int) -> PathDataType {
+pub fn PathDataType::from_raw(raw : Int32) -> PathDataType {
   match raw {
     0 => MoveTo
     1 => LineTo
@@ -1258,7 +1258,7 @@ pub fn PathDataType::from_raw(raw : Int) -> PathDataType {
 }
 
 ///|
-pub impl Eq for PathDataType with equal(self, other) {
+pub impl Eq for PathDataType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1266,7 +1266,7 @@ pub impl Eq for PathDataType with equal(self, other) {
 pub extend PathDataType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PathDataType with hash_combine(self, hasher) {
+pub impl Hash for PathDataType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1274,7 +1274,7 @@ pub impl Hash for PathDataType with hash_combine(self, hasher) {
 pub extend PathDataType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PathDataType with output(self, logger) {
+pub impl Show for PathDataType with fn output(self, logger) {
   let name = match self {
     MoveTo => "PathDataType::MoveTo"
     LineTo => "PathDataType::LineTo"
@@ -1289,7 +1289,7 @@ pub impl Show for PathDataType with output(self, logger) {
 pub extend PathDataType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PathDataType with to_repr(self) {
+pub impl @debug.Debug for PathDataType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1307,12 +1307,12 @@ pub(all) enum DeviceType {
   Cogl
   Win32
   Invalid
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_device_type_t` value.
-pub fn DeviceType::to_raw(self : DeviceType) -> Int {
+pub fn DeviceType::to_raw(self : DeviceType) -> Int32 {
   match self {
     Drm => 0
     Gl => 1
@@ -1329,7 +1329,7 @@ pub fn DeviceType::to_raw(self : DeviceType) -> Int {
 
 ///|
 /// Map a C `cairo_device_type_t` value; unknown values become `Unknown(raw)`.
-pub fn DeviceType::from_raw(raw : Int) -> DeviceType {
+pub fn DeviceType::from_raw(raw : Int32) -> DeviceType {
   match raw {
     0 => Drm
     1 => Gl
@@ -1345,7 +1345,7 @@ pub fn DeviceType::from_raw(raw : Int) -> DeviceType {
 }
 
 ///|
-pub impl Eq for DeviceType with equal(self, other) {
+pub impl Eq for DeviceType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1353,7 +1353,7 @@ pub impl Eq for DeviceType with equal(self, other) {
 pub extend DeviceType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DeviceType with hash_combine(self, hasher) {
+pub impl Hash for DeviceType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1361,7 +1361,7 @@ pub impl Hash for DeviceType with hash_combine(self, hasher) {
 pub extend DeviceType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DeviceType with output(self, logger) {
+pub impl Show for DeviceType with fn output(self, logger) {
   let name = match self {
     Drm => "DeviceType::Drm"
     Gl => "DeviceType::Gl"
@@ -1381,7 +1381,7 @@ pub impl Show for DeviceType with output(self, logger) {
 pub extend DeviceType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DeviceType with to_repr(self) {
+pub impl @debug.Debug for DeviceType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1415,12 +1415,12 @@ pub(all) enum SurfaceType {
   Skia
   Subsurface
   Cogl
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_surface_type_t` value.
-pub fn SurfaceType::to_raw(self : SurfaceType) -> Int {
+pub fn SurfaceType::to_raw(self : SurfaceType) -> Int32 {
   match self {
     Image => 0
     Pdf => 1
@@ -1453,7 +1453,7 @@ pub fn SurfaceType::to_raw(self : SurfaceType) -> Int {
 
 ///|
 /// Map a C `cairo_surface_type_t` value; unknown values become `Unknown(raw)`.
-pub fn SurfaceType::from_raw(raw : Int) -> SurfaceType {
+pub fn SurfaceType::from_raw(raw : Int32) -> SurfaceType {
   match raw {
     0 => Image
     1 => Pdf
@@ -1485,7 +1485,7 @@ pub fn SurfaceType::from_raw(raw : Int) -> SurfaceType {
 }
 
 ///|
-pub impl Eq for SurfaceType with equal(self, other) {
+pub impl Eq for SurfaceType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1493,7 +1493,7 @@ pub impl Eq for SurfaceType with equal(self, other) {
 pub extend SurfaceType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SurfaceType with hash_combine(self, hasher) {
+pub impl Hash for SurfaceType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1501,7 +1501,7 @@ pub impl Hash for SurfaceType with hash_combine(self, hasher) {
 pub extend SurfaceType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SurfaceType with output(self, logger) {
+pub impl Show for SurfaceType with fn output(self, logger) {
   let name = match self {
     Image => "SurfaceType::Image"
     Pdf => "SurfaceType::Pdf"
@@ -1537,7 +1537,7 @@ pub impl Show for SurfaceType with output(self, logger) {
 pub extend SurfaceType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SurfaceType with to_repr(self) {
+pub impl @debug.Debug for SurfaceType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1553,12 +1553,12 @@ pub(all) enum Format {
   A1
   Rgb16565
   Rgb30
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_format_t` value.
-pub fn Format::to_raw(self : Format) -> Int {
+pub fn Format::to_raw(self : Format) -> Int32 {
   match self {
     Invalid => -1
     Argb32 => 0
@@ -1573,7 +1573,7 @@ pub fn Format::to_raw(self : Format) -> Int {
 
 ///|
 /// Map a C `cairo_format_t` value; unknown values become `Unknown(raw)`.
-pub fn Format::from_raw(raw : Int) -> Format {
+pub fn Format::from_raw(raw : Int32) -> Format {
   match raw {
     -1 => Invalid
     0 => Argb32
@@ -1587,7 +1587,7 @@ pub fn Format::from_raw(raw : Int) -> Format {
 }
 
 ///|
-pub impl Eq for Format with equal(self, other) {
+pub impl Eq for Format with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1595,7 +1595,7 @@ pub impl Eq for Format with equal(self, other) {
 pub extend Format with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Format with hash_combine(self, hasher) {
+pub impl Hash for Format with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1603,7 +1603,7 @@ pub impl Hash for Format with hash_combine(self, hasher) {
 pub extend Format with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Format with output(self, logger) {
+pub impl Show for Format with fn output(self, logger) {
   let name = match self {
     Invalid => "Format::Invalid"
     Argb32 => "Format::Argb32"
@@ -1621,7 +1621,7 @@ pub impl Show for Format with output(self, logger) {
 pub extend Format with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Format with to_repr(self) {
+pub impl @debug.Debug for Format with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1636,12 +1636,12 @@ pub(all) enum PatternType {
   Radial
   Mesh
   RasterSource
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_pattern_type_t` value.
-pub fn PatternType::to_raw(self : PatternType) -> Int {
+pub fn PatternType::to_raw(self : PatternType) -> Int32 {
   match self {
     Solid => 0
     Surface => 1
@@ -1655,7 +1655,7 @@ pub fn PatternType::to_raw(self : PatternType) -> Int {
 
 ///|
 /// Map a C `cairo_pattern_type_t` value; unknown values become `Unknown(raw)`.
-pub fn PatternType::from_raw(raw : Int) -> PatternType {
+pub fn PatternType::from_raw(raw : Int32) -> PatternType {
   match raw {
     0 => Solid
     1 => Surface
@@ -1668,7 +1668,7 @@ pub fn PatternType::from_raw(raw : Int) -> PatternType {
 }
 
 ///|
-pub impl Eq for PatternType with equal(self, other) {
+pub impl Eq for PatternType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1676,7 +1676,7 @@ pub impl Eq for PatternType with equal(self, other) {
 pub extend PatternType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PatternType with hash_combine(self, hasher) {
+pub impl Hash for PatternType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1684,7 +1684,7 @@ pub impl Hash for PatternType with hash_combine(self, hasher) {
 pub extend PatternType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PatternType with output(self, logger) {
+pub impl Show for PatternType with fn output(self, logger) {
   let name = match self {
     Solid => "PatternType::Solid"
     Surface => "PatternType::Surface"
@@ -1701,7 +1701,7 @@ pub impl Show for PatternType with output(self, logger) {
 pub extend PatternType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PatternType with to_repr(self) {
+pub impl @debug.Debug for PatternType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1714,12 +1714,12 @@ pub(all) enum Extend {
   Repeat
   Reflect
   Pad
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_extend_t` value.
-pub fn Extend::to_raw(self : Extend) -> Int {
+pub fn Extend::to_raw(self : Extend) -> Int32 {
   match self {
     None => 0
     Repeat => 1
@@ -1731,7 +1731,7 @@ pub fn Extend::to_raw(self : Extend) -> Int {
 
 ///|
 /// Map a C `cairo_extend_t` value; unknown values become `Unknown(raw)`.
-pub fn Extend::from_raw(raw : Int) -> Extend {
+pub fn Extend::from_raw(raw : Int32) -> Extend {
   match raw {
     0 => None
     1 => Repeat
@@ -1742,7 +1742,7 @@ pub fn Extend::from_raw(raw : Int) -> Extend {
 }
 
 ///|
-pub impl Eq for Extend with equal(self, other) {
+pub impl Eq for Extend with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1750,7 +1750,7 @@ pub impl Eq for Extend with equal(self, other) {
 pub extend Extend with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Extend with hash_combine(self, hasher) {
+pub impl Hash for Extend with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1758,7 +1758,7 @@ pub impl Hash for Extend with hash_combine(self, hasher) {
 pub extend Extend with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Extend with output(self, logger) {
+pub impl Show for Extend with fn output(self, logger) {
   let name = match self {
     None => "Extend::None"
     Repeat => "Extend::Repeat"
@@ -1773,7 +1773,7 @@ pub impl Show for Extend with output(self, logger) {
 pub extend Extend with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Extend with to_repr(self) {
+pub impl @debug.Debug for Extend with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1788,12 +1788,12 @@ pub(all) enum Filter {
   Nearest
   Bilinear
   Gaussian
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_filter_t` value.
-pub fn Filter::to_raw(self : Filter) -> Int {
+pub fn Filter::to_raw(self : Filter) -> Int32 {
   match self {
     Fast => 0
     Good => 1
@@ -1807,7 +1807,7 @@ pub fn Filter::to_raw(self : Filter) -> Int {
 
 ///|
 /// Map a C `cairo_filter_t` value; unknown values become `Unknown(raw)`.
-pub fn Filter::from_raw(raw : Int) -> Filter {
+pub fn Filter::from_raw(raw : Int32) -> Filter {
   match raw {
     0 => Fast
     1 => Good
@@ -1820,7 +1820,7 @@ pub fn Filter::from_raw(raw : Int) -> Filter {
 }
 
 ///|
-pub impl Eq for Filter with equal(self, other) {
+pub impl Eq for Filter with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1828,7 +1828,7 @@ pub impl Eq for Filter with equal(self, other) {
 pub extend Filter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Filter with hash_combine(self, hasher) {
+pub impl Hash for Filter with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1836,7 +1836,7 @@ pub impl Hash for Filter with hash_combine(self, hasher) {
 pub extend Filter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Filter with output(self, logger) {
+pub impl Show for Filter with fn output(self, logger) {
   let name = match self {
     Fast => "Filter::Fast"
     Good => "Filter::Good"
@@ -1853,7 +1853,7 @@ pub impl Show for Filter with output(self, logger) {
 pub extend Filter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Filter with to_repr(self) {
+pub impl @debug.Debug for Filter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1865,12 +1865,12 @@ pub(all) enum RegionOverlap {
   In
   Out
   Part
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `cairo_region_overlap_t` value.
-pub fn RegionOverlap::to_raw(self : RegionOverlap) -> Int {
+pub fn RegionOverlap::to_raw(self : RegionOverlap) -> Int32 {
   match self {
     In => 0
     Out => 1
@@ -1881,7 +1881,7 @@ pub fn RegionOverlap::to_raw(self : RegionOverlap) -> Int {
 
 ///|
 /// Map a C `cairo_region_overlap_t` value; unknown values become `Unknown(raw)`.
-pub fn RegionOverlap::from_raw(raw : Int) -> RegionOverlap {
+pub fn RegionOverlap::from_raw(raw : Int32) -> RegionOverlap {
   match raw {
     0 => In
     1 => Out
@@ -1891,7 +1891,7 @@ pub fn RegionOverlap::from_raw(raw : Int) -> RegionOverlap {
 }
 
 ///|
-pub impl Eq for RegionOverlap with equal(self, other) {
+pub impl Eq for RegionOverlap with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1899,7 +1899,7 @@ pub impl Eq for RegionOverlap with equal(self, other) {
 pub extend RegionOverlap with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RegionOverlap with hash_combine(self, hasher) {
+pub impl Hash for RegionOverlap with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1907,7 +1907,7 @@ pub impl Hash for RegionOverlap with hash_combine(self, hasher) {
 pub extend RegionOverlap with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RegionOverlap with output(self, logger) {
+pub impl Show for RegionOverlap with fn output(self, logger) {
   let name = match self {
     In => "RegionOverlap::In"
     Out => "RegionOverlap::Out"
@@ -1921,7 +1921,7 @@ pub impl Show for RegionOverlap with output(self, logger) {
 pub extend RegionOverlap with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RegionOverlap with to_repr(self) {
+pub impl @debug.Debug for RegionOverlap with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1944,12 +1944,12 @@ pub fn Context::as_boxed(self : Context) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Context with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Context with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Context with equal(self, other) {
+pub impl Eq for Context with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1957,7 +1957,7 @@ pub impl Eq for Context with equal(self, other) {
 pub extend Context with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Context with hash_combine(self, hasher) {
+pub impl Hash for Context with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1965,7 +1965,7 @@ pub impl Hash for Context with hash_combine(self, hasher) {
 pub extend Context with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Context with output(self, logger) {
+pub impl Show for Context with fn output(self, logger) {
   logger.write_string("Context@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1973,7 +1973,7 @@ pub impl Show for Context with output(self, logger) {
 pub extend Context with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Context with to_repr(self) {
+pub impl @debug.Debug for Context with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1990,12 +1990,12 @@ pub fn Context::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Context with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Context with fn from_boxed(h) {
   Context(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Context with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Context with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Context_get_type())
 }
 
@@ -2015,12 +2015,12 @@ pub fn Device::as_boxed(self : Device) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Device with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Device with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Device with equal(self, other) {
+pub impl Eq for Device with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2028,7 +2028,7 @@ pub impl Eq for Device with equal(self, other) {
 pub extend Device with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Device with hash_combine(self, hasher) {
+pub impl Hash for Device with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2036,7 +2036,7 @@ pub impl Hash for Device with hash_combine(self, hasher) {
 pub extend Device with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Device with output(self, logger) {
+pub impl Show for Device with fn output(self, logger) {
   logger.write_string("Device@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2044,7 +2044,7 @@ pub impl Show for Device with output(self, logger) {
 pub extend Device with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Device with to_repr(self) {
+pub impl @debug.Debug for Device with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2061,12 +2061,12 @@ pub fn Device::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Device with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Device with fn from_boxed(h) {
   Device(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Device with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Device with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Device_get_type())
 }
 
@@ -2086,12 +2086,12 @@ pub fn Surface::as_boxed(self : Surface) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Surface with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Surface with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Surface with equal(self, other) {
+pub impl Eq for Surface with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2099,7 +2099,7 @@ pub impl Eq for Surface with equal(self, other) {
 pub extend Surface with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Surface with hash_combine(self, hasher) {
+pub impl Hash for Surface with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2107,7 +2107,7 @@ pub impl Hash for Surface with hash_combine(self, hasher) {
 pub extend Surface with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Surface with output(self, logger) {
+pub impl Show for Surface with fn output(self, logger) {
   logger.write_string("Surface@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2115,7 +2115,7 @@ pub impl Show for Surface with output(self, logger) {
 pub extend Surface with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Surface with to_repr(self) {
+pub impl @debug.Debug for Surface with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2132,12 +2132,12 @@ pub fn Surface::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Surface with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Surface with fn from_boxed(h) {
   Surface(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Surface with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Surface with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Surface_get_type())
 }
 
@@ -2157,12 +2157,12 @@ pub fn Pattern::as_boxed(self : Pattern) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Pattern with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Pattern with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Pattern with equal(self, other) {
+pub impl Eq for Pattern with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2170,7 +2170,7 @@ pub impl Eq for Pattern with equal(self, other) {
 pub extend Pattern with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Pattern with hash_combine(self, hasher) {
+pub impl Hash for Pattern with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2178,7 +2178,7 @@ pub impl Hash for Pattern with hash_combine(self, hasher) {
 pub extend Pattern with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Pattern with output(self, logger) {
+pub impl Show for Pattern with fn output(self, logger) {
   logger.write_string("Pattern@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2186,7 +2186,7 @@ pub impl Show for Pattern with output(self, logger) {
 pub extend Pattern with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Pattern with to_repr(self) {
+pub impl @debug.Debug for Pattern with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2203,12 +2203,12 @@ pub fn Pattern::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Pattern with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Pattern with fn from_boxed(h) {
   Pattern(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Pattern with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Pattern with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Pattern_get_type())
 }
 
@@ -2228,12 +2228,12 @@ pub fn Region::as_boxed(self : Region) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Region with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Region with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Region with equal(self, other) {
+pub impl Eq for Region with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2241,7 +2241,7 @@ pub impl Eq for Region with equal(self, other) {
 pub extend Region with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Region with hash_combine(self, hasher) {
+pub impl Hash for Region with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2249,7 +2249,7 @@ pub impl Hash for Region with hash_combine(self, hasher) {
 pub extend Region with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Region with output(self, logger) {
+pub impl Show for Region with fn output(self, logger) {
   logger.write_string("Region@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2257,7 +2257,7 @@ pub impl Show for Region with output(self, logger) {
 pub extend Region with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Region with to_repr(self) {
+pub impl @debug.Debug for Region with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2274,12 +2274,12 @@ pub fn Region::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Region with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Region with fn from_boxed(h) {
   Region(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Region with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Region with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Region_get_type())
 }
 
@@ -2288,7 +2288,9 @@ pub struct FontOptions(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `cairo_font_options_t` handle.
-pub fn FontOptions::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> FontOptions {
+pub fn FontOptions::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> FontOptions {
   FontOptions(handle)
 }
 
@@ -2299,12 +2301,12 @@ pub fn FontOptions::as_boxed(self : FontOptions) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for FontOptions with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for FontOptions with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for FontOptions with equal(self, other) {
+pub impl Eq for FontOptions with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2312,7 +2314,7 @@ pub impl Eq for FontOptions with equal(self, other) {
 pub extend FontOptions with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontOptions with hash_combine(self, hasher) {
+pub impl Hash for FontOptions with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2320,7 +2322,7 @@ pub impl Hash for FontOptions with hash_combine(self, hasher) {
 pub extend FontOptions with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontOptions with output(self, logger) {
+pub impl Show for FontOptions with fn output(self, logger) {
   logger.write_string("FontOptions@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2328,7 +2330,7 @@ pub impl Show for FontOptions with output(self, logger) {
 pub extend FontOptions with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontOptions with to_repr(self) {
+pub impl @debug.Debug for FontOptions with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2345,12 +2347,12 @@ pub fn FontOptions::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FontOptions with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for FontOptions with fn from_boxed(h) {
   FontOptions(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FontOptions with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for FontOptions with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontOptions_get_type())
 }
 
@@ -2370,12 +2372,12 @@ pub fn FontFace::as_boxed(self : FontFace) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for FontFace with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for FontFace with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for FontFace with equal(self, other) {
+pub impl Eq for FontFace with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2383,7 +2385,7 @@ pub impl Eq for FontFace with equal(self, other) {
 pub extend FontFace with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontFace with hash_combine(self, hasher) {
+pub impl Hash for FontFace with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2391,7 +2393,7 @@ pub impl Hash for FontFace with hash_combine(self, hasher) {
 pub extend FontFace with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontFace with output(self, logger) {
+pub impl Show for FontFace with fn output(self, logger) {
   logger.write_string("FontFace@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2399,7 +2401,7 @@ pub impl Show for FontFace with output(self, logger) {
 pub extend FontFace with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontFace with to_repr(self) {
+pub impl @debug.Debug for FontFace with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2416,12 +2418,12 @@ pub fn FontFace::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FontFace with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for FontFace with fn from_boxed(h) {
   FontFace(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FontFace with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for FontFace with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontFace_get_type())
 }
 
@@ -2441,12 +2443,12 @@ pub fn ScaledFont::as_boxed(self : ScaledFont) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ScaledFont with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ScaledFont with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ScaledFont with equal(self, other) {
+pub impl Eq for ScaledFont with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2454,7 +2456,7 @@ pub impl Eq for ScaledFont with equal(self, other) {
 pub extend ScaledFont with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ScaledFont with hash_combine(self, hasher) {
+pub impl Hash for ScaledFont with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2462,7 +2464,7 @@ pub impl Hash for ScaledFont with hash_combine(self, hasher) {
 pub extend ScaledFont with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ScaledFont with output(self, logger) {
+pub impl Show for ScaledFont with fn output(self, logger) {
   logger.write_string("ScaledFont@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2470,7 +2472,7 @@ pub impl Show for ScaledFont with output(self, logger) {
 pub extend ScaledFont with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ScaledFont with to_repr(self) {
+pub impl @debug.Debug for ScaledFont with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2487,12 +2489,12 @@ pub fn ScaledFont::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ScaledFont with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ScaledFont with fn from_boxed(h) {
   ScaledFont(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ScaledFont with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ScaledFont with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ScaledFont_get_type())
 }
 
@@ -2512,12 +2514,12 @@ pub fn Rectangle::as_boxed(self : Rectangle) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Rectangle with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Rectangle with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Rectangle with equal(self, other) {
+pub impl Eq for Rectangle with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2525,7 +2527,7 @@ pub impl Eq for Rectangle with equal(self, other) {
 pub extend Rectangle with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Rectangle with hash_combine(self, hasher) {
+pub impl Hash for Rectangle with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2533,7 +2535,7 @@ pub impl Hash for Rectangle with hash_combine(self, hasher) {
 pub extend Rectangle with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Rectangle with output(self, logger) {
+pub impl Show for Rectangle with fn output(self, logger) {
   logger.write_string("Rectangle@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2541,7 +2543,7 @@ pub impl Show for Rectangle with output(self, logger) {
 pub extend Rectangle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Rectangle with to_repr(self) {
+pub impl @debug.Debug for Rectangle with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2558,21 +2560,31 @@ pub fn Rectangle::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Rectangle with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Rectangle with fn from_boxed(h) {
   Rectangle(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Rectangle with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Rectangle with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Rectangle_get_type())
 }
 
 ///|
-extern "C" fn c_Rectangle_new_fields(f_x : Double, f_y : Double, f_width : Double, f_height : Double) -> @LinuxRuntime.BoxedHandle = "mbt_cairo_rectangle_new_fields"
+extern "C" fn c_Rectangle_new_fields(
+  f_x : Double,
+  f_y : Double,
+  f_width : Double,
+  f_height : Double,
+) -> @LinuxRuntime.BoxedHandle = "mbt_cairo_rectangle_new_fields"
 
 ///|
 /// A new `mbt_cairo_rec_Rectangle` from its fields (copied into a boxed value).
-pub fn Rectangle::new(x? : Double = 0.0, y? : Double = 0.0, width? : Double = 0.0, height? : Double = 0.0) -> Rectangle {
+pub fn Rectangle::new(
+  x~ : Double = 0.0,
+  y~ : Double = 0.0,
+  width~ : Double = 0.0,
+  height~ : Double = 0.0,
+) -> Rectangle {
   Rectangle(c_Rectangle_new_fields(x, y, width, height))
 }
 
@@ -2590,7 +2602,10 @@ pub fn Rectangle::x(self : Rectangle) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_x(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_cairo_rectangle_set_x"
+extern "C" fn c_Rectangle_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_cairo_rectangle_set_x"
 
 ///|
 /// Set the `x` field of `mbt_cairo_rec_Rectangle`.
@@ -2613,7 +2628,10 @@ pub fn Rectangle::y(self : Rectangle) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_y(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_cairo_rectangle_set_y"
+extern "C" fn c_Rectangle_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_cairo_rectangle_set_y"
 
 ///|
 /// Set the `y` field of `mbt_cairo_rec_Rectangle`.
@@ -2636,7 +2654,10 @@ pub fn Rectangle::width(self : Rectangle) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_width(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_cairo_rectangle_set_width"
+extern "C" fn c_Rectangle_set_width(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_cairo_rectangle_set_width"
 
 ///|
 /// Set the `width` field of `mbt_cairo_rec_Rectangle`.
@@ -2659,7 +2680,10 @@ pub fn Rectangle::height(self : Rectangle) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Rectangle_set_height(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_cairo_rectangle_set_height"
+extern "C" fn c_Rectangle_set_height(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_cairo_rectangle_set_height"
 
 ///|
 /// Set the `height` field of `mbt_cairo_rec_Rectangle`.
@@ -2673,7 +2697,9 @@ pub struct RectangleInt(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `cairo_rectangle_int_t` handle.
-pub fn RectangleInt::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> RectangleInt {
+pub fn RectangleInt::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> RectangleInt {
   RectangleInt(handle)
 }
 
@@ -2684,12 +2710,12 @@ pub fn RectangleInt::as_boxed(self : RectangleInt) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for RectangleInt with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for RectangleInt with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for RectangleInt with equal(self, other) {
+pub impl Eq for RectangleInt with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2697,7 +2723,7 @@ pub impl Eq for RectangleInt with equal(self, other) {
 pub extend RectangleInt with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RectangleInt with hash_combine(self, hasher) {
+pub impl Hash for RectangleInt with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2705,7 +2731,7 @@ pub impl Hash for RectangleInt with hash_combine(self, hasher) {
 pub extend RectangleInt with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RectangleInt with output(self, logger) {
+pub impl Show for RectangleInt with fn output(self, logger) {
   logger.write_string("RectangleInt@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2713,7 +2739,7 @@ pub impl Show for RectangleInt with output(self, logger) {
 pub extend RectangleInt with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RectangleInt with to_repr(self) {
+pub impl @debug.Debug for RectangleInt with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2730,31 +2756,41 @@ pub fn RectangleInt::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RectangleInt with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for RectangleInt with fn from_boxed(h) {
   RectangleInt(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RectangleInt with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for RectangleInt with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_RectangleInt_get_type())
 }
 
 ///|
-extern "C" fn c_RectangleInt_new_fields(f_x : Int, f_y : Int, f_width : Int, f_height : Int) -> @LinuxRuntime.BoxedHandle = "mbt_cairo_rectangle_int_new_fields"
+extern "C" fn c_RectangleInt_new_fields(
+  f_x : Int32,
+  f_y : Int32,
+  f_width : Int32,
+  f_height : Int32,
+) -> @LinuxRuntime.BoxedHandle = "mbt_cairo_rectangle_int_new_fields"
 
 ///|
 /// A new `mbt_cairo_rec_RectangleInt` from its fields (copied into a boxed value).
-pub fn RectangleInt::new(x? : Int = 0, y? : Int = 0, width? : Int = 0, height? : Int = 0) -> RectangleInt {
+pub fn RectangleInt::new(
+  x~ : Int32 = 0,
+  y~ : Int32 = 0,
+  width~ : Int32 = 0,
+  height~ : Int32 = 0,
+) -> RectangleInt {
   RectangleInt(c_RectangleInt_new_fields(x, y, width, height))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_RectangleInt_get_x(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_cairo_rectangle_int_get_x"
+extern "C" fn c_RectangleInt_get_x(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_cairo_rectangle_int_get_x"
 
 ///|
 /// The `x` field of `mbt_cairo_rec_RectangleInt`.
-pub fn RectangleInt::x(self : RectangleInt) -> Int {
+pub fn RectangleInt::x(self : RectangleInt) -> Int32 {
   let v = c_RectangleInt_get_x(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -2762,22 +2798,25 @@ pub fn RectangleInt::x(self : RectangleInt) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_RectangleInt_set_x(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_cairo_rectangle_int_set_x"
+extern "C" fn c_RectangleInt_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_cairo_rectangle_int_set_x"
 
 ///|
 /// Set the `x` field of `mbt_cairo_rec_RectangleInt`.
-pub fn RectangleInt::set_x(self : RectangleInt, val : Int) -> Unit {
+pub fn RectangleInt::set_x(self : RectangleInt, val : Int32) -> Unit {
   c_RectangleInt_set_x(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_RectangleInt_get_y(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_cairo_rectangle_int_get_y"
+extern "C" fn c_RectangleInt_get_y(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_cairo_rectangle_int_get_y"
 
 ///|
 /// The `y` field of `mbt_cairo_rec_RectangleInt`.
-pub fn RectangleInt::y(self : RectangleInt) -> Int {
+pub fn RectangleInt::y(self : RectangleInt) -> Int32 {
   let v = c_RectangleInt_get_y(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -2785,22 +2824,25 @@ pub fn RectangleInt::y(self : RectangleInt) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_RectangleInt_set_y(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_cairo_rectangle_int_set_y"
+extern "C" fn c_RectangleInt_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_cairo_rectangle_int_set_y"
 
 ///|
 /// Set the `y` field of `mbt_cairo_rec_RectangleInt`.
-pub fn RectangleInt::set_y(self : RectangleInt, val : Int) -> Unit {
+pub fn RectangleInt::set_y(self : RectangleInt, val : Int32) -> Unit {
   c_RectangleInt_set_y(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_RectangleInt_get_width(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_cairo_rectangle_int_get_width"
+extern "C" fn c_RectangleInt_get_width(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_cairo_rectangle_int_get_width"
 
 ///|
 /// The `width` field of `mbt_cairo_rec_RectangleInt`.
-pub fn RectangleInt::width(self : RectangleInt) -> Int {
+pub fn RectangleInt::width(self : RectangleInt) -> Int32 {
   let v = c_RectangleInt_get_width(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -2808,22 +2850,25 @@ pub fn RectangleInt::width(self : RectangleInt) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_RectangleInt_set_width(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_cairo_rectangle_int_set_width"
+extern "C" fn c_RectangleInt_set_width(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_cairo_rectangle_int_set_width"
 
 ///|
 /// Set the `width` field of `mbt_cairo_rec_RectangleInt`.
-pub fn RectangleInt::set_width(self : RectangleInt, val : Int) -> Unit {
+pub fn RectangleInt::set_width(self : RectangleInt, val : Int32) -> Unit {
   c_RectangleInt_set_width(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_RectangleInt_get_height(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_cairo_rectangle_int_get_height"
+extern "C" fn c_RectangleInt_get_height(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_cairo_rectangle_int_get_height"
 
 ///|
 /// The `height` field of `mbt_cairo_rec_RectangleInt`.
-pub fn RectangleInt::height(self : RectangleInt) -> Int {
+pub fn RectangleInt::height(self : RectangleInt) -> Int32 {
   let v = c_RectangleInt_get_height(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -2831,11 +2876,14 @@ pub fn RectangleInt::height(self : RectangleInt) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_RectangleInt_set_height(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_cairo_rectangle_int_set_height"
+extern "C" fn c_RectangleInt_set_height(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_cairo_rectangle_int_set_height"
 
 ///|
 /// Set the `height` field of `mbt_cairo_rec_RectangleInt`.
-pub fn RectangleInt::set_height(self : RectangleInt, val : Int) -> Unit {
+pub fn RectangleInt::set_height(self : RectangleInt, val : Int32) -> Unit {
   c_RectangleInt_set_height(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -2856,12 +2904,12 @@ pub fn Glyph::as_boxed(self : Glyph) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Glyph with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Glyph with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Glyph with equal(self, other) {
+pub impl Eq for Glyph with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2869,7 +2917,7 @@ pub impl Eq for Glyph with equal(self, other) {
 pub extend Glyph with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Glyph with hash_combine(self, hasher) {
+pub impl Hash for Glyph with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2877,7 +2925,7 @@ pub impl Hash for Glyph with hash_combine(self, hasher) {
 pub extend Glyph with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Glyph with output(self, logger) {
+pub impl Show for Glyph with fn output(self, logger) {
   logger.write_string("Glyph@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2885,7 +2933,7 @@ pub impl Show for Glyph with output(self, logger) {
 pub extend Glyph with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Glyph with to_repr(self) {
+pub impl @debug.Debug for Glyph with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2902,21 +2950,29 @@ pub fn Glyph::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Glyph with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Glyph with fn from_boxed(h) {
   Glyph(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Glyph with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Glyph with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Glyph_get_type())
 }
 
 ///|
-extern "C" fn c_Glyph_new_fields(f_index : UInt64, f_x : Double, f_y : Double) -> @LinuxRuntime.BoxedHandle = "mbt_cairo_glyph_new_fields"
+extern "C" fn c_Glyph_new_fields(
+  f_index : UInt64,
+  f_x : Double,
+  f_y : Double,
+) -> @LinuxRuntime.BoxedHandle = "mbt_cairo_glyph_new_fields"
 
 ///|
 /// A new `mbt_cairo_rec_Glyph` from its fields (copied into a boxed value).
-pub fn Glyph::new(index? : UInt64 = 0, x? : Double = 0.0, y? : Double = 0.0) -> Glyph {
+pub fn Glyph::new(
+  index~ : UInt64 = 0,
+  x~ : Double = 0.0,
+  y~ : Double = 0.0,
+) -> Glyph {
   Glyph(c_Glyph_new_fields(index, x, y))
 }
 
@@ -2934,7 +2990,10 @@ pub fn Glyph::index(self : Glyph) -> UInt64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_Glyph_set_index(h : @LinuxRuntime.BoxedHandle, val : UInt64) -> Unit = "mbt_cairo_glyph_set_index"
+extern "C" fn c_Glyph_set_index(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt64,
+) -> Unit = "mbt_cairo_glyph_set_index"
 
 ///|
 /// Set the `index` field of `mbt_cairo_rec_Glyph`.
@@ -2957,7 +3016,10 @@ pub fn Glyph::x(self : Glyph) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Glyph_set_x(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_cairo_glyph_set_x"
+extern "C" fn c_Glyph_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_cairo_glyph_set_x"
 
 ///|
 /// Set the `x` field of `mbt_cairo_rec_Glyph`.
@@ -2980,7 +3042,10 @@ pub fn Glyph::y(self : Glyph) -> Double {
 
 ///|
 #borrow(h)
-extern "C" fn c_Glyph_set_y(h : @LinuxRuntime.BoxedHandle, val : Double) -> Unit = "mbt_cairo_glyph_set_y"
+extern "C" fn c_Glyph_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Double,
+) -> Unit = "mbt_cairo_glyph_set_y"
 
 ///|
 /// Set the `y` field of `mbt_cairo_rec_Glyph`.
@@ -2994,7 +3059,9 @@ pub struct TextCluster(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `cairo_text_cluster_t` handle.
-pub fn TextCluster::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> TextCluster {
+pub fn TextCluster::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> TextCluster {
   TextCluster(handle)
 }
 
@@ -3005,12 +3072,12 @@ pub fn TextCluster::as_boxed(self : TextCluster) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TextCluster with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TextCluster with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TextCluster with equal(self, other) {
+pub impl Eq for TextCluster with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3018,7 +3085,7 @@ pub impl Eq for TextCluster with equal(self, other) {
 pub extend TextCluster with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TextCluster with hash_combine(self, hasher) {
+pub impl Hash for TextCluster with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3026,7 +3093,7 @@ pub impl Hash for TextCluster with hash_combine(self, hasher) {
 pub extend TextCluster with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TextCluster with output(self, logger) {
+pub impl Show for TextCluster with fn output(self, logger) {
   logger.write_string("TextCluster@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3034,7 +3101,7 @@ pub impl Show for TextCluster with output(self, logger) {
 pub extend TextCluster with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TextCluster with to_repr(self) {
+pub impl @debug.Debug for TextCluster with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3051,31 +3118,39 @@ pub fn TextCluster::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TextCluster with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for TextCluster with fn from_boxed(h) {
   TextCluster(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TextCluster with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for TextCluster with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TextCluster_get_type())
 }
 
 ///|
-extern "C" fn c_TextCluster_new_fields(f_num_bytes : Int, f_num_glyphs : Int) -> @LinuxRuntime.BoxedHandle = "mbt_cairo_text_cluster_new_fields"
+extern "C" fn c_TextCluster_new_fields(
+  f_num_bytes : Int32,
+  f_num_glyphs : Int32,
+) -> @LinuxRuntime.BoxedHandle = "mbt_cairo_text_cluster_new_fields"
 
 ///|
 /// A new `mbt_cairo_rec_TextCluster` from its fields (copied into a boxed value).
-pub fn TextCluster::new(num_bytes? : Int = 0, num_glyphs? : Int = 0) -> TextCluster {
+pub fn TextCluster::new(
+  num_bytes~ : Int32 = 0,
+  num_glyphs~ : Int32 = 0,
+) -> TextCluster {
   TextCluster(c_TextCluster_new_fields(num_bytes, num_glyphs))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_TextCluster_get_num_bytes(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_cairo_text_cluster_get_num_bytes"
+extern "C" fn c_TextCluster_get_num_bytes(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_cairo_text_cluster_get_num_bytes"
 
 ///|
 /// The `num_bytes` field of `mbt_cairo_rec_TextCluster`.
-pub fn TextCluster::num_bytes(self : TextCluster) -> Int {
+pub fn TextCluster::num_bytes(self : TextCluster) -> Int32 {
   let v = c_TextCluster_get_num_bytes(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -3083,22 +3158,27 @@ pub fn TextCluster::num_bytes(self : TextCluster) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_TextCluster_set_num_bytes(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_cairo_text_cluster_set_num_bytes"
+extern "C" fn c_TextCluster_set_num_bytes(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_cairo_text_cluster_set_num_bytes"
 
 ///|
 /// Set the `num_bytes` field of `mbt_cairo_rec_TextCluster`.
-pub fn TextCluster::set_num_bytes(self : TextCluster, val : Int) -> Unit {
+pub fn TextCluster::set_num_bytes(self : TextCluster, val : Int32) -> Unit {
   c_TextCluster_set_num_bytes(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_TextCluster_get_num_glyphs(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_cairo_text_cluster_get_num_glyphs"
+extern "C" fn c_TextCluster_get_num_glyphs(
+  h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_cairo_text_cluster_get_num_glyphs"
 
 ///|
 /// The `num_glyphs` field of `mbt_cairo_rec_TextCluster`.
-pub fn TextCluster::num_glyphs(self : TextCluster) -> Int {
+pub fn TextCluster::num_glyphs(self : TextCluster) -> Int32 {
   let v = c_TextCluster_get_num_glyphs(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -3106,11 +3186,14 @@ pub fn TextCluster::num_glyphs(self : TextCluster) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_TextCluster_set_num_glyphs(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_cairo_text_cluster_set_num_glyphs"
+extern "C" fn c_TextCluster_set_num_glyphs(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_cairo_text_cluster_set_num_glyphs"
 
 ///|
 /// Set the `num_glyphs` field of `mbt_cairo_rec_TextCluster`.
-pub fn TextCluster::set_num_glyphs(self : TextCluster, val : Int) -> Unit {
+pub fn TextCluster::set_num_glyphs(self : TextCluster, val : Int32) -> Unit {
   c_TextCluster_set_num_glyphs(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }

@@ -12,19 +12,21 @@ extern "C" fn c_WaylandDevice_get_type() -> UInt64 = "mbt_gdkwayland_gdk_wayland
 ///|
 /// Methods of `WaylandDevice`, available on it and every subtype; `as_gdkwayland_wayland_device` upcasts.
 pub(open) trait IsWaylandDevice: @Gdk.IsDevice {
-  as_gdkwayland_wayland_device(Self) -> WaylandDevice
+  fn as_gdkwayland_wayland_device(Self) -> WaylandDevice
   /// Returns the `/dev/input/event*` path of this device.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandDevice.get_node_path.html>
-  node_path(Self) -> String? = _
+  fn node_path(Self) -> String? = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_wayland_device_get_node_path_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_gdkwayland_gdk_wayland_device_get_node_path"
+extern "C" fn c_gdk_wayland_device_get_node_path_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_gdkwayland_gdk_wayland_device_get_node_path"
 
 ///|
-impl IsWaylandDevice with node_path(self) {
+impl IsWaylandDevice with fn node_path(self) {
   let self_h = self.as_gdkwayland_wayland_device().0
   let raw = c_gdk_wayland_device_get_node_path_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -32,41 +34,56 @@ impl IsWaylandDevice with node_path(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WaylandDevice with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WaylandDevice with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WaylandDevice with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WaylandDevice with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WaylandDevice::tap(self : WaylandDevice, f : (WaylandDevice) -> Unit raise?) -> WaylandDevice raise? {
+pub fn WaylandDevice::tap(
+  self : WaylandDevice,
+  f : (WaylandDevice) -> Unit raise?,
+) -> WaylandDevice raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandDevice with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WaylandDevice with fn from_gobject(h) {
   WaylandDevice(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandDevice with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WaylandDevice with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WaylandDevice_get_type())
 }
 
 ///|
-pub extend WaylandDevice with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WaylandDevice with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WaylandDevice` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WaylandDevice::cast(obj : S) -> WaylandDevice? {
+pub fn[S : @LinuxRuntime.IsGObject] WaylandDevice::cast(
+  obj : S,
+) -> WaylandDevice? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WaylandDevice with equal(self, other) {
+pub impl Eq for WaylandDevice with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -74,7 +91,7 @@ pub impl Eq for WaylandDevice with equal(self, other) {
 pub extend WaylandDevice with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WaylandDevice with hash_combine(self, hasher) {
+pub impl Hash for WaylandDevice with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -82,7 +99,7 @@ pub impl Hash for WaylandDevice with hash_combine(self, hasher) {
 pub extend WaylandDevice with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WaylandDevice with output(self, logger) {
+pub impl Show for WaylandDevice with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -90,7 +107,7 @@ pub impl Show for WaylandDevice with output(self, logger) {
 pub extend WaylandDevice with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WaylandDevice with to_repr(self) {
+pub impl @debug.Debug for WaylandDevice with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -98,15 +115,20 @@ pub impl @debug.Debug for WaylandDevice with to_repr(self) {
 pub extend WaylandDevice with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWaylandDevice for WaylandDevice with as_gdkwayland_wayland_device(self) {
+pub impl IsWaylandDevice for WaylandDevice with fn as_gdkwayland_wayland_device(
+  self,
+) {
   self
 }
 
 ///|
-pub extend WaylandDevice with IsWaylandDevice::{as_gdkwayland_wayland_device, node_path}
+pub extend WaylandDevice with IsWaylandDevice::{
+  as_gdkwayland_wayland_device,
+  node_path,
+}
 
 ///|
-pub impl @Gdk.IsDevice for WaylandDevice with as_gdk_device(self) {
+pub impl @Gdk.IsDevice for WaylandDevice with fn as_gdk_device(self) {
   @Gdk.Device::from_gobject(self.0)
 }
 
@@ -114,23 +136,65 @@ pub impl @Gdk.IsDevice for WaylandDevice with as_gdk_device(self) {
 /// Emitted either when the number of either axes or keys changes.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Device.changed.html>
-pub fn WaylandDevice::connect_changed(self : WaylandDevice, f : (WaylandDevice) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDevice::connect_changed(self, fn(s) { f(WaylandDevice::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn WaylandDevice::connect_changed(
+  self : WaylandDevice,
+  f : (WaylandDevice) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDevice::connect_changed(
+    self,
+    fn(s) {
+      f(WaylandDevice::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted on pen/eraser devices whenever tools enter or leave proximity.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Device.tool-changed.html>
-pub fn WaylandDevice::connect_tool_changed(self : WaylandDevice, f : (WaylandDevice, @Gdk.DeviceTool) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDevice::connect_tool_changed(self, fn(s, a_0) { f(WaylandDevice::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandDevice::connect_tool_changed(
+  self : WaylandDevice,
+  f : (WaylandDevice, @Gdk.DeviceTool) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDevice::connect_tool_changed(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandDevice::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandDevice with @Gdk.IsDevice::{as_gdk_device, caps_lock_state, device_tool, direction, display, has_cursor, modifier_state, name, num_lock_state, num_touches, product_id, scroll_lock_state, seat, source, surface_at_position, timestamp, vendor_id, has_bidi_layouts}
+pub extend WaylandDevice with @Gdk.IsDevice::{
+  as_gdk_device,
+  caps_lock_state,
+  device_tool,
+  direction,
+  display,
+  has_cursor,
+  modifier_state,
+  name,
+  num_lock_state,
+  num_touches,
+  product_id,
+  scroll_lock_state,
+  seat,
+  source,
+  surface_at_position,
+  timestamp,
+  vendor_id,
+  has_bidi_layouts,
+}
 
 ///|
-pub impl @GObject.IsObject for WaylandDevice with as_gobject_object(self) {
+pub impl @GObject.IsObject for WaylandDevice with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -139,12 +203,44 @@ pub impl @GObject.IsObject for WaylandDevice with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WaylandDevice::connect_notify(self : WaylandDevice, f : (WaylandDevice, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WaylandDevice::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WaylandDevice::connect_notify(
+  self : WaylandDevice,
+  f : (WaylandDevice, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandDevice::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandDevice with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WaylandDevice with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// The Wayland implementation of `GdkDisplay`.
@@ -158,33 +254,35 @@ extern "C" fn c_WaylandDisplay_get_type() -> UInt64 = "mbt_gdkwayland_gdk_waylan
 ///|
 /// Methods of `WaylandDisplay`, available on it and every subtype; `as_gdkwayland_wayland_display` upcasts.
 pub(open) trait IsWaylandDisplay: @Gdk.IsDisplay {
-  as_gdkwayland_wayland_display(Self) -> WaylandDisplay
+  fn as_gdkwayland_wayland_display(Self) -> WaylandDisplay
   /// Gets the startup notification ID for a Wayland display, or `NULL`
   /// if no ID has been defined.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandDisplay.get_startup_notification_id.html>
-  startup_notification_id(Self) -> String? = _
+  fn startup_notification_id(Self) -> String? = _
   /// Returns true if the interface was found in the display
   /// `wl_registry.global` handler.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandDisplay.query_registry.html>
-  query_registry(Self, String) -> Bool = _
+  fn query_registry(Self, String) -> Bool = _
   /// Sets the cursor theme for the given @display.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandDisplay.set_cursor_theme.html>
-  set_cursor_theme(Self, String, Int) -> Unit = _
+  fn set_cursor_theme(Self, String, Int32) -> Unit = _
   /// Sets the startup notification ID for a display.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandDisplay.set_startup_notification_id.html>
-  set_startup_notification_id(Self, String) -> Unit = _
+  fn set_startup_notification_id(Self, String) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_wayland_display_get_startup_notification_id_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_gdkwayland_gdk_wayland_display_get_startup_notification_id"
+extern "C" fn c_gdk_wayland_display_get_startup_notification_id_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_gdkwayland_gdk_wayland_display_get_startup_notification_id"
 
 ///|
-impl IsWaylandDisplay with startup_notification_id(self) {
+impl IsWaylandDisplay with fn startup_notification_id(self) {
   let self_h = self.as_gdkwayland_wayland_display().0
   let raw = c_gdk_wayland_display_get_startup_notification_id_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -193,10 +291,13 @@ impl IsWaylandDisplay with startup_notification_id(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_wayland_display_query_registry_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_gdkwayland_gdk_wayland_display_query_registry"
+extern "C" fn c_gdk_wayland_display_query_registry_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_gdkwayland_gdk_wayland_display_query_registry"
 
 ///|
-impl IsWaylandDisplay with query_registry(self, global : String) {
+impl IsWaylandDisplay with fn query_registry(self, global : String) {
   let self_h = self.as_gdkwayland_wayland_display().0
   let arg_0 = global
   let raw = c_gdk_wayland_display_query_registry_method_(self_h, arg_0)
@@ -207,10 +308,18 @@ impl IsWaylandDisplay with query_registry(self, global : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_wayland_display_set_cursor_theme_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int) -> Unit = "mbt_gdkwayland_gdk_wayland_display_set_cursor_theme"
+extern "C" fn c_gdk_wayland_display_set_cursor_theme_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int32,
+) -> Unit = "mbt_gdkwayland_gdk_wayland_display_set_cursor_theme"
 
 ///|
-impl IsWaylandDisplay with set_cursor_theme(self, name : String, size : Int) {
+impl IsWaylandDisplay with fn set_cursor_theme(
+  self,
+  name : String,
+  size : Int32,
+) {
   let self_h = self.as_gdkwayland_wayland_display().0
   let arg_0 = name
   c_gdk_wayland_display_set_cursor_theme_method_(self_h, arg_0, size)
@@ -220,10 +329,16 @@ impl IsWaylandDisplay with set_cursor_theme(self, name : String, size : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_wayland_display_set_startup_notification_id_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_gdkwayland_gdk_wayland_display_set_startup_notification_id"
+extern "C" fn c_gdk_wayland_display_set_startup_notification_id_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_gdkwayland_gdk_wayland_display_set_startup_notification_id"
 
 ///|
-impl IsWaylandDisplay with set_startup_notification_id(self, startup_id : String) {
+impl IsWaylandDisplay with fn set_startup_notification_id(
+  self,
+  startup_id : String,
+) {
   let self_h = self.as_gdkwayland_wayland_display().0
   let arg_0 = startup_id
   c_gdk_wayland_display_set_startup_notification_id_method_(self_h, arg_0)
@@ -232,41 +347,56 @@ impl IsWaylandDisplay with set_startup_notification_id(self, startup_id : String
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WaylandDisplay with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WaylandDisplay with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WaylandDisplay with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WaylandDisplay with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WaylandDisplay::tap(self : WaylandDisplay, f : (WaylandDisplay) -> Unit raise?) -> WaylandDisplay raise? {
+pub fn WaylandDisplay::tap(
+  self : WaylandDisplay,
+  f : (WaylandDisplay) -> Unit raise?,
+) -> WaylandDisplay raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandDisplay with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WaylandDisplay with fn from_gobject(h) {
   WaylandDisplay(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandDisplay with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WaylandDisplay with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WaylandDisplay_get_type())
 }
 
 ///|
-pub extend WaylandDisplay with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WaylandDisplay with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WaylandDisplay` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WaylandDisplay::cast(obj : S) -> WaylandDisplay? {
+pub fn[S : @LinuxRuntime.IsGObject] WaylandDisplay::cast(
+  obj : S,
+) -> WaylandDisplay? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WaylandDisplay with equal(self, other) {
+pub impl Eq for WaylandDisplay with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -274,7 +404,7 @@ pub impl Eq for WaylandDisplay with equal(self, other) {
 pub extend WaylandDisplay with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WaylandDisplay with hash_combine(self, hasher) {
+pub impl Hash for WaylandDisplay with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -282,7 +412,7 @@ pub impl Hash for WaylandDisplay with hash_combine(self, hasher) {
 pub extend WaylandDisplay with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WaylandDisplay with output(self, logger) {
+pub impl Show for WaylandDisplay with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -290,7 +420,7 @@ pub impl Show for WaylandDisplay with output(self, logger) {
 pub extend WaylandDisplay with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WaylandDisplay with to_repr(self) {
+pub impl @debug.Debug for WaylandDisplay with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -298,15 +428,23 @@ pub impl @debug.Debug for WaylandDisplay with to_repr(self) {
 pub extend WaylandDisplay with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWaylandDisplay for WaylandDisplay with as_gdkwayland_wayland_display(self) {
+pub impl IsWaylandDisplay for WaylandDisplay with fn as_gdkwayland_wayland_display(
+  self,
+) {
   self
 }
 
 ///|
-pub extend WaylandDisplay with IsWaylandDisplay::{as_gdkwayland_wayland_display, startup_notification_id, query_registry, set_cursor_theme, set_startup_notification_id}
+pub extend WaylandDisplay with IsWaylandDisplay::{
+  as_gdkwayland_wayland_display,
+  startup_notification_id,
+  query_registry,
+  set_cursor_theme,
+  set_startup_notification_id,
+}
 
 ///|
-pub impl @Gdk.IsDisplay for WaylandDisplay with as_gdk_display(self) {
+pub impl @Gdk.IsDisplay for WaylandDisplay with fn as_gdk_display(self) {
   @Gdk.Display::from_gobject(self.0)
 }
 
@@ -314,47 +452,136 @@ pub impl @Gdk.IsDisplay for WaylandDisplay with as_gdk_display(self) {
 /// Emitted when the connection to the windowing system for @display is closed.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.closed.html>
-pub fn WaylandDisplay::connect_closed(self : WaylandDisplay, f : (WaylandDisplay, Bool) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_closed(self, fn(s, a_0) { f(WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandDisplay::connect_closed(
+  self : WaylandDisplay,
+  f : (WaylandDisplay, Bool) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_closed(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when the connection to the windowing system for @display is opened.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.opened.html>
-pub fn WaylandDisplay::connect_opened(self : WaylandDisplay, f : (WaylandDisplay) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_opened(self, fn(s) { f(WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn WaylandDisplay::connect_opened(
+  self : WaylandDisplay,
+  f : (WaylandDisplay) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_opened(
+    self,
+    fn(s) {
+      f(WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted whenever a new seat is made known to the windowing system.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.seat-added.html>
-pub fn WaylandDisplay::connect_seat_added(self : WaylandDisplay, f : (WaylandDisplay, @Gdk.Seat) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_seat_added(self, fn(s, a_0) { f(WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandDisplay::connect_seat_added(
+  self : WaylandDisplay,
+  f : (WaylandDisplay, @Gdk.Seat) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_seat_added(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted whenever a seat is removed by the windowing system.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.seat-removed.html>
-pub fn WaylandDisplay::connect_seat_removed(self : WaylandDisplay, f : (WaylandDisplay, @Gdk.Seat) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_seat_removed(self, fn(s, a_0) { f(WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandDisplay::connect_seat_removed(
+  self : WaylandDisplay,
+  f : (WaylandDisplay, @Gdk.Seat) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_seat_removed(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted whenever a setting changes its value.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.setting-changed.html>
-pub fn WaylandDisplay::connect_setting_changed(self : WaylandDisplay, f : (WaylandDisplay, String) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_setting_changed(self, fn(s, a_0) { f(WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandDisplay::connect_setting_changed(
+  self : WaylandDisplay,
+  f : (WaylandDisplay, String) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_setting_changed(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandDisplay with @Gdk.IsDisplay::{as_gdk_display, beep, close, create_gl_context, device_is_grabbed, flush, app_launch_context, clipboard, default_seat, dmabuf_formats, get_monitor_at_surface, monitors, name, primary_clipboard, get_setting, is_closed, is_composited, is_rgba, list_seats, notify_startup_complete, prepare_gl, put_event, supports_input_shapes, supports_shadow_width, sync, translate_key}
+pub extend WaylandDisplay with @Gdk.IsDisplay::{
+  as_gdk_display,
+  beep,
+  close,
+  create_gl_context,
+  device_is_grabbed,
+  flush,
+  app_launch_context,
+  clipboard,
+  default_seat,
+  dmabuf_formats,
+  get_monitor_at_surface,
+  monitors,
+  name,
+  primary_clipboard,
+  get_setting,
+  is_closed,
+  is_composited,
+  is_rgba,
+  list_seats,
+  notify_startup_complete,
+  prepare_gl,
+  put_event,
+  supports_input_shapes,
+  supports_shadow_width,
+  sync,
+  translate_key,
+}
 
 ///|
-pub impl @GObject.IsObject for WaylandDisplay with as_gobject_object(self) {
+pub impl @GObject.IsObject for WaylandDisplay with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -363,12 +590,44 @@ pub impl @GObject.IsObject for WaylandDisplay with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WaylandDisplay::connect_notify(self : WaylandDisplay, f : (WaylandDisplay, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WaylandDisplay::connect_notify(
+  self : WaylandDisplay,
+  f : (WaylandDisplay, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandDisplay::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandDisplay with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WaylandDisplay with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// The Wayland implementation of `GdkGLContext`.
@@ -382,45 +641,60 @@ extern "C" fn c_WaylandGLContext_get_type() -> UInt64 = "mbt_gdkwayland_gdk_wayl
 ///|
 /// Methods of `WaylandGLContext`, available on it and every subtype; `as_gdkwayland_wayland_gl_context` upcasts.
 pub(open) trait IsWaylandGLContext: @Gdk.IsGLContext {
-  as_gdkwayland_wayland_gl_context(Self) -> WaylandGLContext
+  fn as_gdkwayland_wayland_gl_context(Self) -> WaylandGLContext
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WaylandGLContext with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WaylandGLContext with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WaylandGLContext with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WaylandGLContext with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WaylandGLContext::tap(self : WaylandGLContext, f : (WaylandGLContext) -> Unit raise?) -> WaylandGLContext raise? {
+pub fn WaylandGLContext::tap(
+  self : WaylandGLContext,
+  f : (WaylandGLContext) -> Unit raise?,
+) -> WaylandGLContext raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandGLContext with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WaylandGLContext with fn from_gobject(h) {
   WaylandGLContext(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandGLContext with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WaylandGLContext with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WaylandGLContext_get_type())
 }
 
 ///|
-pub extend WaylandGLContext with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WaylandGLContext with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WaylandGLContext` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WaylandGLContext::cast(obj : S) -> WaylandGLContext? {
+pub fn[S : @LinuxRuntime.IsGObject] WaylandGLContext::cast(
+  obj : S,
+) -> WaylandGLContext? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WaylandGLContext with equal(self, other) {
+pub impl Eq for WaylandGLContext with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -428,7 +702,7 @@ pub impl Eq for WaylandGLContext with equal(self, other) {
 pub extend WaylandGLContext with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WaylandGLContext with hash_combine(self, hasher) {
+pub impl Hash for WaylandGLContext with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -436,7 +710,7 @@ pub impl Hash for WaylandGLContext with hash_combine(self, hasher) {
 pub extend WaylandGLContext with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WaylandGLContext with output(self, logger) {
+pub impl Show for WaylandGLContext with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -444,7 +718,7 @@ pub impl Show for WaylandGLContext with output(self, logger) {
 pub extend WaylandGLContext with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WaylandGLContext with to_repr(self) {
+pub impl @debug.Debug for WaylandGLContext with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -452,31 +726,64 @@ pub impl @debug.Debug for WaylandGLContext with to_repr(self) {
 pub extend WaylandGLContext with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWaylandGLContext for WaylandGLContext with as_gdkwayland_wayland_gl_context(self) {
+pub impl IsWaylandGLContext for WaylandGLContext with fn as_gdkwayland_wayland_gl_context(
+  self,
+) {
   self
 }
 
 ///|
-pub extend WaylandGLContext with IsWaylandGLContext::{as_gdkwayland_wayland_gl_context}
+pub extend WaylandGLContext with IsWaylandGLContext::{
+  as_gdkwayland_wayland_gl_context,
+}
 
 ///|
-pub impl @Gdk.IsGLContext for WaylandGLContext with as_gdk_gl_context(self) {
+pub impl @Gdk.IsGLContext for WaylandGLContext with fn as_gdk_gl_context(self) {
   @Gdk.GLContext::from_gobject(self.0)
 }
 
 ///|
-pub extend WaylandGLContext with @Gdk.IsGLContext::{as_gdk_gl_context, allowed_apis, api, debug_enabled, display, forward_compatible, required_version, shared_context, surface, use_es, version, is_legacy, is_shared, make_current, realize, set_allowed_apis, set_debug_enabled, set_forward_compatible, set_required_version, set_use_es}
+pub extend WaylandGLContext with @Gdk.IsGLContext::{
+  as_gdk_gl_context,
+  allowed_apis,
+  api,
+  debug_enabled,
+  display,
+  forward_compatible,
+  required_version,
+  shared_context,
+  surface,
+  use_es,
+  version,
+  is_legacy,
+  is_shared,
+  make_current,
+  realize,
+  set_allowed_apis,
+  set_debug_enabled,
+  set_forward_compatible,
+  set_required_version,
+  set_use_es,
+}
 
 ///|
-pub impl @Gdk.IsDrawContext for WaylandGLContext with as_gdk_draw_context(self) {
+pub impl @Gdk.IsDrawContext for WaylandGLContext with fn as_gdk_draw_context(
+  self,
+) {
   @Gdk.DrawContext::from_gobject(self.0)
 }
 
 ///|
-pub extend WaylandGLContext with @Gdk.IsDrawContext::{as_gdk_draw_context, begin_frame, end_frame, frame_region, is_in_frame}
+pub extend WaylandGLContext with @Gdk.IsDrawContext::{
+  as_gdk_draw_context,
+  begin_frame,
+  end_frame,
+  frame_region,
+  is_in_frame,
+}
 
 ///|
-pub impl @GObject.IsObject for WaylandGLContext with as_gobject_object(self) {
+pub impl @GObject.IsObject for WaylandGLContext with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -485,12 +792,44 @@ pub impl @GObject.IsObject for WaylandGLContext with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WaylandGLContext::connect_notify(self : WaylandGLContext, f : (WaylandGLContext, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WaylandGLContext::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WaylandGLContext::connect_notify(
+  self : WaylandGLContext,
+  f : (WaylandGLContext, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandGLContext::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandGLContext with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WaylandGLContext with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// The Wayland implementation of `GdkMonitor`.
@@ -504,45 +843,60 @@ extern "C" fn c_WaylandMonitor_get_type() -> UInt64 = "mbt_gdkwayland_gdk_waylan
 ///|
 /// Methods of `WaylandMonitor`, available on it and every subtype; `as_gdkwayland_wayland_monitor` upcasts.
 pub(open) trait IsWaylandMonitor: @Gdk.IsMonitor {
-  as_gdkwayland_wayland_monitor(Self) -> WaylandMonitor
+  fn as_gdkwayland_wayland_monitor(Self) -> WaylandMonitor
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WaylandMonitor with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WaylandMonitor with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WaylandMonitor with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WaylandMonitor with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WaylandMonitor::tap(self : WaylandMonitor, f : (WaylandMonitor) -> Unit raise?) -> WaylandMonitor raise? {
+pub fn WaylandMonitor::tap(
+  self : WaylandMonitor,
+  f : (WaylandMonitor) -> Unit raise?,
+) -> WaylandMonitor raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandMonitor with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WaylandMonitor with fn from_gobject(h) {
   WaylandMonitor(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandMonitor with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WaylandMonitor with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WaylandMonitor_get_type())
 }
 
 ///|
-pub extend WaylandMonitor with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WaylandMonitor with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WaylandMonitor` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WaylandMonitor::cast(obj : S) -> WaylandMonitor? {
+pub fn[S : @LinuxRuntime.IsGObject] WaylandMonitor::cast(
+  obj : S,
+) -> WaylandMonitor? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WaylandMonitor with equal(self, other) {
+pub impl Eq for WaylandMonitor with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -550,7 +904,7 @@ pub impl Eq for WaylandMonitor with equal(self, other) {
 pub extend WaylandMonitor with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WaylandMonitor with hash_combine(self, hasher) {
+pub impl Hash for WaylandMonitor with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -558,7 +912,7 @@ pub impl Hash for WaylandMonitor with hash_combine(self, hasher) {
 pub extend WaylandMonitor with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WaylandMonitor with output(self, logger) {
+pub impl Show for WaylandMonitor with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -566,7 +920,7 @@ pub impl Show for WaylandMonitor with output(self, logger) {
 pub extend WaylandMonitor with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WaylandMonitor with to_repr(self) {
+pub impl @debug.Debug for WaylandMonitor with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -574,7 +928,9 @@ pub impl @debug.Debug for WaylandMonitor with to_repr(self) {
 pub extend WaylandMonitor with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWaylandMonitor for WaylandMonitor with as_gdkwayland_wayland_monitor(self) {
+pub impl IsWaylandMonitor for WaylandMonitor with fn as_gdkwayland_wayland_monitor(
+  self,
+) {
   self
 }
 
@@ -582,7 +938,7 @@ pub impl IsWaylandMonitor for WaylandMonitor with as_gdkwayland_wayland_monitor(
 pub extend WaylandMonitor with IsWaylandMonitor::{as_gdkwayland_wayland_monitor}
 
 ///|
-pub impl @Gdk.IsMonitor for WaylandMonitor with as_gdk_monitor(self) {
+pub impl @Gdk.IsMonitor for WaylandMonitor with fn as_gdk_monitor(self) {
   @Gdk.Monitor::from_gobject(self.0)
 }
 
@@ -590,15 +946,40 @@ pub impl @Gdk.IsMonitor for WaylandMonitor with as_gdk_monitor(self) {
 /// Emitted when the output represented by @monitor gets disconnected.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Monitor.invalidate.html>
-pub fn WaylandMonitor::connect_invalidate(self : WaylandMonitor, f : (WaylandMonitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsMonitor::connect_invalidate(self, fn(s) { f(WaylandMonitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn WaylandMonitor::connect_invalidate(
+  self : WaylandMonitor,
+  f : (WaylandMonitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsMonitor::connect_invalidate(
+    self,
+    fn(s) {
+      f(WaylandMonitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandMonitor with @Gdk.IsMonitor::{as_gdk_monitor, connector, description, display, geometry, height_mm, manufacturer, model, refresh_rate, scale, scale_factor, subpixel_layout, width_mm, is_valid}
+pub extend WaylandMonitor with @Gdk.IsMonitor::{
+  as_gdk_monitor,
+  connector,
+  description,
+  display,
+  geometry,
+  height_mm,
+  manufacturer,
+  model,
+  refresh_rate,
+  scale,
+  scale_factor,
+  subpixel_layout,
+  width_mm,
+  is_valid,
+}
 
 ///|
-pub impl @GObject.IsObject for WaylandMonitor with as_gobject_object(self) {
+pub impl @GObject.IsObject for WaylandMonitor with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -607,12 +988,44 @@ pub impl @GObject.IsObject for WaylandMonitor with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WaylandMonitor::connect_notify(self : WaylandMonitor, f : (WaylandMonitor, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WaylandMonitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WaylandMonitor::connect_notify(
+  self : WaylandMonitor,
+  f : (WaylandMonitor, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandMonitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandMonitor with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WaylandMonitor with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// The Wayland implementation of `GdkPopup`.
@@ -626,45 +1039,60 @@ extern "C" fn c_WaylandPopup_get_type() -> UInt64 = "mbt_gdkwayland_gdk_wayland_
 ///|
 /// Methods of `WaylandPopup`, available on it and every subtype; `as_gdkwayland_wayland_popup` upcasts.
 pub(open) trait IsWaylandPopup: IsWaylandSurface {
-  as_gdkwayland_wayland_popup(Self) -> WaylandPopup
+  fn as_gdkwayland_wayland_popup(Self) -> WaylandPopup
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WaylandPopup with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WaylandPopup with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WaylandPopup with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WaylandPopup with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WaylandPopup::tap(self : WaylandPopup, f : (WaylandPopup) -> Unit raise?) -> WaylandPopup raise? {
+pub fn WaylandPopup::tap(
+  self : WaylandPopup,
+  f : (WaylandPopup) -> Unit raise?,
+) -> WaylandPopup raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandPopup with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WaylandPopup with fn from_gobject(h) {
   WaylandPopup(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandPopup with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WaylandPopup with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WaylandPopup_get_type())
 }
 
 ///|
-pub extend WaylandPopup with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WaylandPopup with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WaylandPopup` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WaylandPopup::cast(obj : S) -> WaylandPopup? {
+pub fn[S : @LinuxRuntime.IsGObject] WaylandPopup::cast(
+  obj : S,
+) -> WaylandPopup? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WaylandPopup with equal(self, other) {
+pub impl Eq for WaylandPopup with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -672,7 +1100,7 @@ pub impl Eq for WaylandPopup with equal(self, other) {
 pub extend WaylandPopup with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WaylandPopup with hash_combine(self, hasher) {
+pub impl Hash for WaylandPopup with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -680,7 +1108,7 @@ pub impl Hash for WaylandPopup with hash_combine(self, hasher) {
 pub extend WaylandPopup with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WaylandPopup with output(self, logger) {
+pub impl Show for WaylandPopup with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -688,7 +1116,7 @@ pub impl Show for WaylandPopup with output(self, logger) {
 pub extend WaylandPopup with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WaylandPopup with to_repr(self) {
+pub impl @debug.Debug for WaylandPopup with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -696,7 +1124,9 @@ pub impl @debug.Debug for WaylandPopup with to_repr(self) {
 pub extend WaylandPopup with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWaylandPopup for WaylandPopup with as_gdkwayland_wayland_popup(self) {
+pub impl IsWaylandPopup for WaylandPopup with fn as_gdkwayland_wayland_popup(
+  self,
+) {
   self
 }
 
@@ -704,7 +1134,9 @@ pub impl IsWaylandPopup for WaylandPopup with as_gdkwayland_wayland_popup(self) 
 pub extend WaylandPopup with IsWaylandPopup::{as_gdkwayland_wayland_popup}
 
 ///|
-pub impl IsWaylandSurface for WaylandPopup with as_gdkwayland_wayland_surface(self) {
+pub impl IsWaylandSurface for WaylandPopup with fn as_gdkwayland_wayland_surface(
+  self,
+) {
   WaylandSurface::from_gobject(self.0)
 }
 
@@ -712,7 +1144,7 @@ pub impl IsWaylandSurface for WaylandPopup with as_gdkwayland_wayland_surface(se
 pub extend WaylandPopup with IsWaylandSurface::{as_gdkwayland_wayland_surface}
 
 ///|
-pub impl @Gdk.IsSurface for WaylandPopup with as_gdk_surface(self) {
+pub impl @Gdk.IsSurface for WaylandPopup with fn as_gdk_surface(self) {
   @Gdk.Surface::from_gobject(self.0)
 }
 
@@ -720,16 +1152,36 @@ pub impl @Gdk.IsSurface for WaylandPopup with as_gdk_surface(self) {
 /// Emitted when @surface starts being present on the monitor.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.enter-monitor.html>
-pub fn WaylandPopup::connect_enter_monitor(self : WaylandPopup, f : (WaylandPopup, @Gdk.Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_enter_monitor(self, fn(s, a_0) { f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandPopup::connect_enter_monitor(
+  self : WaylandPopup,
+  f : (WaylandPopup, @Gdk.Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_enter_monitor(
+    self,
+    fn(s, a_0) {
+      f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when GDK receives an input event for @surface.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.event.html>
-pub fn WaylandPopup::connect_event(self : WaylandPopup, f : (WaylandPopup, @Gdk.Event) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_event(self, fn(s, a_0) { f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandPopup::connect_event(
+  self : WaylandPopup,
+  f : (WaylandPopup, @Gdk.Event) -> Bool,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_event(
+    self,
+    fn(s, a_0) {
+      f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
@@ -737,23 +1189,74 @@ pub fn WaylandPopup::connect_event(self : WaylandPopup, f : (WaylandPopup, @Gdk.
 /// be performed.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.layout.html>
-pub fn WaylandPopup::connect_layout(self : WaylandPopup, f : (WaylandPopup, Int, Int) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_layout(self, fn(s, a_0, a_1) { f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn WaylandPopup::connect_layout(
+  self : WaylandPopup,
+  f : (WaylandPopup, Int32, Int32) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_layout(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when @surface stops being present on the monitor.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.leave-monitor.html>
-pub fn WaylandPopup::connect_leave_monitor(self : WaylandPopup, f : (WaylandPopup, @Gdk.Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_leave_monitor(self, fn(s, a_0) { f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandPopup::connect_leave_monitor(
+  self : WaylandPopup,
+  f : (WaylandPopup, @Gdk.Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_leave_monitor(
+    self,
+    fn(s, a_0) {
+      f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandPopup with @Gdk.IsSurface::{as_gdk_surface, beep, create_cairo_context, create_gl_context, create_similar_surface, create_vulkan_context, destroy, cursor, get_device_cursor, get_device_position, display, frame_clock, height, mapped, scale, scale_factor, width, hide, is_destroyed, queue_render, request_layout, set_cursor, set_device_cursor, set_input_region, set_opaque_region, connect_render}
+pub extend WaylandPopup with @Gdk.IsSurface::{
+  as_gdk_surface,
+  beep,
+  create_cairo_context,
+  create_gl_context,
+  create_similar_surface,
+  create_vulkan_context,
+  destroy,
+  cursor,
+  get_device_cursor,
+  get_device_position,
+  display,
+  frame_clock,
+  height,
+  mapped,
+  scale,
+  scale_factor,
+  width,
+  hide,
+  is_destroyed,
+  queue_render,
+  request_layout,
+  set_cursor,
+  set_device_cursor,
+  set_input_region,
+  set_opaque_region,
+  connect_render,
+}
 
 ///|
-pub impl @GObject.IsObject for WaylandPopup with as_gobject_object(self) {
+pub impl @GObject.IsObject for WaylandPopup with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -762,20 +1265,58 @@ pub impl @GObject.IsObject for WaylandPopup with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WaylandPopup::connect_notify(self : WaylandPopup, f : (WaylandPopup, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WaylandPopup::connect_notify(
+  self : WaylandPopup,
+  f : (WaylandPopup, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(WaylandPopup::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandPopup with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WaylandPopup with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gdk.IsPopup for WaylandPopup with as_gdk_popup(self) {
+pub impl @Gdk.IsPopup for WaylandPopup with fn as_gdk_popup(self) {
   @Gdk.Popup::from_gobject(self.0)
 }
 
 ///|
-pub extend WaylandPopup with @Gdk.IsPopup::{as_gdk_popup, autohide, parent, position_x, position_y, rect_anchor, surface_anchor, present}
+pub extend WaylandPopup with @Gdk.IsPopup::{
+  as_gdk_popup,
+  autohide,
+  parent,
+  position_x,
+  position_y,
+  rect_anchor,
+  surface_anchor,
+  present,
+}
 
 ///|
 /// The Wayland implementation of `GdkSeat`.
@@ -789,36 +1330,49 @@ extern "C" fn c_WaylandSeat_get_type() -> UInt64 = "mbt_gdkwayland_gdk_wayland_s
 ///|
 /// Methods of `WaylandSeat`, available on it and every subtype; `as_gdkwayland_wayland_seat` upcasts.
 pub(open) trait IsWaylandSeat: @Gdk.IsSeat {
-  as_gdkwayland_wayland_seat(Self) -> WaylandSeat
+  fn as_gdkwayland_wayland_seat(Self) -> WaylandSeat
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WaylandSeat with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WaylandSeat with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WaylandSeat with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WaylandSeat with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WaylandSeat::tap(self : WaylandSeat, f : (WaylandSeat) -> Unit raise?) -> WaylandSeat raise? {
+pub fn WaylandSeat::tap(
+  self : WaylandSeat,
+  f : (WaylandSeat) -> Unit raise?,
+) -> WaylandSeat raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandSeat with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WaylandSeat with fn from_gobject(h) {
   WaylandSeat(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandSeat with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WaylandSeat with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WaylandSeat_get_type())
 }
 
 ///|
-pub extend WaylandSeat with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WaylandSeat with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WaylandSeat` or a subtype (implements it, for interfaces).
@@ -827,7 +1381,7 @@ pub fn[S : @LinuxRuntime.IsGObject] WaylandSeat::cast(obj : S) -> WaylandSeat? {
 }
 
 ///|
-pub impl Eq for WaylandSeat with equal(self, other) {
+pub impl Eq for WaylandSeat with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -835,7 +1389,7 @@ pub impl Eq for WaylandSeat with equal(self, other) {
 pub extend WaylandSeat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WaylandSeat with hash_combine(self, hasher) {
+pub impl Hash for WaylandSeat with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -843,7 +1397,7 @@ pub impl Hash for WaylandSeat with hash_combine(self, hasher) {
 pub extend WaylandSeat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WaylandSeat with output(self, logger) {
+pub impl Show for WaylandSeat with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -851,7 +1405,7 @@ pub impl Show for WaylandSeat with output(self, logger) {
 pub extend WaylandSeat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WaylandSeat with to_repr(self) {
+pub impl @debug.Debug for WaylandSeat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -859,7 +1413,7 @@ pub impl @debug.Debug for WaylandSeat with to_repr(self) {
 pub extend WaylandSeat with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWaylandSeat for WaylandSeat with as_gdkwayland_wayland_seat(self) {
+pub impl IsWaylandSeat for WaylandSeat with fn as_gdkwayland_wayland_seat(self) {
   self
 }
 
@@ -867,7 +1421,7 @@ pub impl IsWaylandSeat for WaylandSeat with as_gdkwayland_wayland_seat(self) {
 pub extend WaylandSeat with IsWaylandSeat::{as_gdkwayland_wayland_seat}
 
 ///|
-pub impl @Gdk.IsSeat for WaylandSeat with as_gdk_seat(self) {
+pub impl @Gdk.IsSeat for WaylandSeat with fn as_gdk_seat(self) {
   @Gdk.Seat::from_gobject(self.0)
 }
 
@@ -875,39 +1429,87 @@ pub impl @Gdk.IsSeat for WaylandSeat with as_gdk_seat(self) {
 /// Emitted when a new input device is related to this seat.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Seat.device-added.html>
-pub fn WaylandSeat::connect_device_added(self : WaylandSeat, f : (WaylandSeat, @Gdk.Device) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSeat::connect_device_added(self, fn(s, a_0) { f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandSeat::connect_device_added(
+  self : WaylandSeat,
+  f : (WaylandSeat, @Gdk.Device) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSeat::connect_device_added(
+    self,
+    fn(s, a_0) {
+      f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when an input device is removed (e.g. unplugged).
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Seat.device-removed.html>
-pub fn WaylandSeat::connect_device_removed(self : WaylandSeat, f : (WaylandSeat, @Gdk.Device) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSeat::connect_device_removed(self, fn(s, a_0) { f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandSeat::connect_device_removed(
+  self : WaylandSeat,
+  f : (WaylandSeat, @Gdk.Device) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSeat::connect_device_removed(
+    self,
+    fn(s, a_0) {
+      f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted whenever a new tool is made known to the seat.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Seat.tool-added.html>
-pub fn WaylandSeat::connect_tool_added(self : WaylandSeat, f : (WaylandSeat, @Gdk.DeviceTool) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSeat::connect_tool_added(self, fn(s, a_0) { f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandSeat::connect_tool_added(
+  self : WaylandSeat,
+  f : (WaylandSeat, @Gdk.DeviceTool) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSeat::connect_tool_added(
+    self,
+    fn(s, a_0) {
+      f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted whenever a tool is no longer known to this @seat.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Seat.tool-removed.html>
-pub fn WaylandSeat::connect_tool_removed(self : WaylandSeat, f : (WaylandSeat, @Gdk.DeviceTool) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSeat::connect_tool_removed(self, fn(s, a_0) { f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandSeat::connect_tool_removed(
+  self : WaylandSeat,
+  f : (WaylandSeat, @Gdk.DeviceTool) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSeat::connect_tool_removed(
+    self,
+    fn(s, a_0) {
+      f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandSeat with @Gdk.IsSeat::{as_gdk_seat, capabilities, get_devices, display, keyboard, pointer, tools}
+pub extend WaylandSeat with @Gdk.IsSeat::{
+  as_gdk_seat,
+  capabilities,
+  get_devices,
+  display,
+  keyboard,
+  pointer,
+  tools,
+}
 
 ///|
-pub impl @GObject.IsObject for WaylandSeat with as_gobject_object(self) {
+pub impl @GObject.IsObject for WaylandSeat with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -916,12 +1518,41 @@ pub impl @GObject.IsObject for WaylandSeat with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WaylandSeat::connect_notify(self : WaylandSeat, f : (WaylandSeat, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WaylandSeat::connect_notify(
+  self : WaylandSeat,
+  f : (WaylandSeat, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(WaylandSeat::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandSeat with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WaylandSeat with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// The Wayland implementation of `GdkSurface`.
@@ -935,45 +1566,60 @@ extern "C" fn c_WaylandSurface_get_type() -> UInt64 = "mbt_gdkwayland_gdk_waylan
 ///|
 /// Methods of `WaylandSurface`, available on it and every subtype; `as_gdkwayland_wayland_surface` upcasts.
 pub(open) trait IsWaylandSurface: @Gdk.IsSurface {
-  as_gdkwayland_wayland_surface(Self) -> WaylandSurface
+  fn as_gdkwayland_wayland_surface(Self) -> WaylandSurface
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WaylandSurface with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WaylandSurface with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WaylandSurface with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WaylandSurface with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WaylandSurface::tap(self : WaylandSurface, f : (WaylandSurface) -> Unit raise?) -> WaylandSurface raise? {
+pub fn WaylandSurface::tap(
+  self : WaylandSurface,
+  f : (WaylandSurface) -> Unit raise?,
+) -> WaylandSurface raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandSurface with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WaylandSurface with fn from_gobject(h) {
   WaylandSurface(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandSurface with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WaylandSurface with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WaylandSurface_get_type())
 }
 
 ///|
-pub extend WaylandSurface with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WaylandSurface with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WaylandSurface` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WaylandSurface::cast(obj : S) -> WaylandSurface? {
+pub fn[S : @LinuxRuntime.IsGObject] WaylandSurface::cast(
+  obj : S,
+) -> WaylandSurface? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WaylandSurface with equal(self, other) {
+pub impl Eq for WaylandSurface with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -981,7 +1627,7 @@ pub impl Eq for WaylandSurface with equal(self, other) {
 pub extend WaylandSurface with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WaylandSurface with hash_combine(self, hasher) {
+pub impl Hash for WaylandSurface with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -989,7 +1635,7 @@ pub impl Hash for WaylandSurface with hash_combine(self, hasher) {
 pub extend WaylandSurface with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WaylandSurface with output(self, logger) {
+pub impl Show for WaylandSurface with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -997,7 +1643,7 @@ pub impl Show for WaylandSurface with output(self, logger) {
 pub extend WaylandSurface with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WaylandSurface with to_repr(self) {
+pub impl @debug.Debug for WaylandSurface with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1005,7 +1651,9 @@ pub impl @debug.Debug for WaylandSurface with to_repr(self) {
 pub extend WaylandSurface with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWaylandSurface for WaylandSurface with as_gdkwayland_wayland_surface(self) {
+pub impl IsWaylandSurface for WaylandSurface with fn as_gdkwayland_wayland_surface(
+  self,
+) {
   self
 }
 
@@ -1013,7 +1661,7 @@ pub impl IsWaylandSurface for WaylandSurface with as_gdkwayland_wayland_surface(
 pub extend WaylandSurface with IsWaylandSurface::{as_gdkwayland_wayland_surface}
 
 ///|
-pub impl @Gdk.IsSurface for WaylandSurface with as_gdk_surface(self) {
+pub impl @Gdk.IsSurface for WaylandSurface with fn as_gdk_surface(self) {
   @Gdk.Surface::from_gobject(self.0)
 }
 
@@ -1021,16 +1669,42 @@ pub impl @Gdk.IsSurface for WaylandSurface with as_gdk_surface(self) {
 /// Emitted when @surface starts being present on the monitor.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.enter-monitor.html>
-pub fn WaylandSurface::connect_enter_monitor(self : WaylandSurface, f : (WaylandSurface, @Gdk.Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_enter_monitor(self, fn(s, a_0) { f(WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandSurface::connect_enter_monitor(
+  self : WaylandSurface,
+  f : (WaylandSurface, @Gdk.Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_enter_monitor(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when GDK receives an input event for @surface.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.event.html>
-pub fn WaylandSurface::connect_event(self : WaylandSurface, f : (WaylandSurface, @Gdk.Event) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_event(self, fn(s, a_0) { f(WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandSurface::connect_event(
+  self : WaylandSurface,
+  f : (WaylandSurface, @Gdk.Event) -> Bool,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_event(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
@@ -1038,23 +1712,77 @@ pub fn WaylandSurface::connect_event(self : WaylandSurface, f : (WaylandSurface,
 /// be performed.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.layout.html>
-pub fn WaylandSurface::connect_layout(self : WaylandSurface, f : (WaylandSurface, Int, Int) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_layout(self, fn(s, a_0, a_1) { f(WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn WaylandSurface::connect_layout(
+  self : WaylandSurface,
+  f : (WaylandSurface, Int32, Int32) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_layout(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when @surface stops being present on the monitor.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.leave-monitor.html>
-pub fn WaylandSurface::connect_leave_monitor(self : WaylandSurface, f : (WaylandSurface, @Gdk.Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_leave_monitor(self, fn(s, a_0) { f(WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandSurface::connect_leave_monitor(
+  self : WaylandSurface,
+  f : (WaylandSurface, @Gdk.Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_leave_monitor(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandSurface with @Gdk.IsSurface::{as_gdk_surface, beep, create_cairo_context, create_gl_context, create_similar_surface, create_vulkan_context, destroy, cursor, get_device_cursor, get_device_position, display, frame_clock, height, mapped, scale, scale_factor, width, hide, is_destroyed, queue_render, request_layout, set_cursor, set_device_cursor, set_input_region, set_opaque_region, connect_render}
+pub extend WaylandSurface with @Gdk.IsSurface::{
+  as_gdk_surface,
+  beep,
+  create_cairo_context,
+  create_gl_context,
+  create_similar_surface,
+  create_vulkan_context,
+  destroy,
+  cursor,
+  get_device_cursor,
+  get_device_position,
+  display,
+  frame_clock,
+  height,
+  mapped,
+  scale,
+  scale_factor,
+  width,
+  hide,
+  is_destroyed,
+  queue_render,
+  request_layout,
+  set_cursor,
+  set_device_cursor,
+  set_input_region,
+  set_opaque_region,
+  connect_render,
+}
 
 ///|
-pub impl @GObject.IsObject for WaylandSurface with as_gobject_object(self) {
+pub impl @GObject.IsObject for WaylandSurface with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1063,12 +1791,44 @@ pub impl @GObject.IsObject for WaylandSurface with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WaylandSurface::connect_notify(self : WaylandSurface, f : (WaylandSurface, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WaylandSurface::connect_notify(
+  self : WaylandSurface,
+  f : (WaylandSurface, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandSurface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandSurface with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WaylandSurface with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// The Wayland implementation of `GdkToplevel`.
@@ -1082,38 +1842,41 @@ extern "C" fn c_WaylandToplevel_get_type() -> UInt64 = "mbt_gdkwayland_gdk_wayla
 ///|
 /// Methods of `WaylandToplevel`, available on it and every subtype; `as_gdkwayland_wayland_toplevel` upcasts.
 pub(open) trait IsWaylandToplevel: IsWaylandSurface {
-  as_gdkwayland_wayland_toplevel(Self) -> WaylandToplevel
+  fn as_gdkwayland_wayland_toplevel(Self) -> WaylandToplevel
   /// Destroy a handle that was obtained with gdk_wayland_toplevel_export_handle().
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandToplevel.drop_exported_handle.html>
-  drop_exported_handle(Self, String) -> Unit = _
+  fn drop_exported_handle(Self, String) -> Unit = _
   /// Asynchronously obtains a handle for a surface that can be passed
   /// to other processes.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandToplevel.export_handle.html>
-  export_handle(Self, (WaylandToplevel, String) -> Unit) -> Bool = _
+  fn export_handle(Self, (WaylandToplevel, String) -> Unit) -> Bool = _
   /// Sets the application id on a `GdkToplevel`.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandToplevel.set_application_id.html>
-  set_application_id(Self, String) -> Unit = _
+  fn set_application_id(Self, String) -> Unit = _
   /// Marks @toplevel as transient for the surface to which the given
   /// @parent_handle_str refers.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandToplevel.set_transient_for_exported.html>
-  set_transient_for_exported(Self, String) -> Bool = _
+  fn set_transient_for_exported(Self, String) -> Bool = _
   /// Destroys the handle that was obtained with
   /// gdk_wayland_toplevel_export_handle().
   ///
   /// Docs: <https://docs.gtk.org/gdk4-wayland/method.WaylandToplevel.unexport_handle.html>
-  unexport_handle(Self) -> Unit = _
+  fn unexport_handle(Self) -> Unit = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_wayland_toplevel_drop_exported_handle_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_gdkwayland_gdk_wayland_toplevel_drop_exported_handle"
+extern "C" fn c_gdk_wayland_toplevel_drop_exported_handle_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_gdkwayland_gdk_wayland_toplevel_drop_exported_handle"
 
 ///|
-impl IsWaylandToplevel with drop_exported_handle(self, handle : String) {
+impl IsWaylandToplevel with fn drop_exported_handle(self, handle : String) {
   let self_h = self.as_gdkwayland_wayland_toplevel().0
   let arg_0 = handle
   c_gdk_wayland_toplevel_drop_exported_handle_method_(self_h, arg_0)
@@ -1123,23 +1886,47 @@ impl IsWaylandToplevel with drop_exported_handle(self, handle : String) {
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_gdk_wayland_toplevel_export_handle_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, String) -> Unit, @LinuxRuntime.NullableHandle, String) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle, String) -> Unit) -> Bool = "mbt_gdkwayland_gdk_wayland_toplevel_export_handle"
+extern "C" fn c_gdk_wayland_toplevel_export_handle_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, String) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      String,
+    ) -> Unit,
+  ],
+  cb_closure : (@LinuxRuntime.GObjectHandle, String) -> Unit,
+) -> Bool = "mbt_gdkwayland_gdk_wayland_toplevel_export_handle"
 
 ///|
-impl IsWaylandToplevel with export_handle(self, callback) {
+impl IsWaylandToplevel with fn export_handle(self, callback) {
   let self_h = self.as_gdkwayland_wayland_toplevel().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, String) -> Unit = fn(w_0, w_1) { (callback)(WaylandToplevel::from_gobject(w_0), w_1) }
-  let raw = c_gdk_wayland_toplevel_export_handle_method_(self_h, true, fn(g, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1) }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.GObjectHandle, String) -> Unit = fn(
+    w_0,
+    w_1,
+  ) {
+    callback(WaylandToplevel::from_gobject(w_0), w_1)
+  }
+  let raw = c_gdk_wayland_toplevel_export_handle_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1) },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   raw
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_wayland_toplevel_set_application_id_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_gdkwayland_gdk_wayland_toplevel_set_application_id"
+extern "C" fn c_gdk_wayland_toplevel_set_application_id_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_gdkwayland_gdk_wayland_toplevel_set_application_id"
 
 ///|
-impl IsWaylandToplevel with set_application_id(self, application_id : String) {
+impl IsWaylandToplevel with fn set_application_id(self, application_id : String) {
   let self_h = self.as_gdkwayland_wayland_toplevel().0
   let arg_0 = application_id
   c_gdk_wayland_toplevel_set_application_id_method_(self_h, arg_0)
@@ -1149,13 +1936,21 @@ impl IsWaylandToplevel with set_application_id(self, application_id : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_wayland_toplevel_set_transient_for_exported_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_gdkwayland_gdk_wayland_toplevel_set_transient_for_exported"
+extern "C" fn c_gdk_wayland_toplevel_set_transient_for_exported_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_gdkwayland_gdk_wayland_toplevel_set_transient_for_exported"
 
 ///|
-impl IsWaylandToplevel with set_transient_for_exported(self, parent_handle_str : String) {
+impl IsWaylandToplevel with fn set_transient_for_exported(
+  self,
+  parent_handle_str : String,
+) {
   let self_h = self.as_gdkwayland_wayland_toplevel().0
   let arg_0 = parent_handle_str
-  let raw = c_gdk_wayland_toplevel_set_transient_for_exported_method_(self_h, arg_0)
+  let raw = c_gdk_wayland_toplevel_set_transient_for_exported_method_(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   raw
@@ -1163,51 +1958,68 @@ impl IsWaylandToplevel with set_transient_for_exported(self, parent_handle_str :
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_wayland_toplevel_unexport_handle_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gdkwayland_gdk_wayland_toplevel_unexport_handle"
+extern "C" fn c_gdk_wayland_toplevel_unexport_handle_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gdkwayland_gdk_wayland_toplevel_unexport_handle"
 
 ///|
-impl IsWaylandToplevel with unexport_handle(self) {
+impl IsWaylandToplevel with fn unexport_handle(self) {
   let self_h = self.as_gdkwayland_wayland_toplevel().0
   c_gdk_wayland_toplevel_unexport_handle_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for WaylandToplevel with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for WaylandToplevel with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend WaylandToplevel with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend WaylandToplevel with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn WaylandToplevel::tap(self : WaylandToplevel, f : (WaylandToplevel) -> Unit raise?) -> WaylandToplevel raise? {
+pub fn WaylandToplevel::tap(
+  self : WaylandToplevel,
+  f : (WaylandToplevel) -> Unit raise?,
+) -> WaylandToplevel raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandToplevel with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for WaylandToplevel with fn from_gobject(h) {
   WaylandToplevel(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for WaylandToplevel with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for WaylandToplevel with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_WaylandToplevel_get_type())
 }
 
 ///|
-pub extend WaylandToplevel with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend WaylandToplevel with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `WaylandToplevel` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] WaylandToplevel::cast(obj : S) -> WaylandToplevel? {
+pub fn[S : @LinuxRuntime.IsGObject] WaylandToplevel::cast(
+  obj : S,
+) -> WaylandToplevel? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for WaylandToplevel with equal(self, other) {
+pub impl Eq for WaylandToplevel with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1215,7 +2027,7 @@ pub impl Eq for WaylandToplevel with equal(self, other) {
 pub extend WaylandToplevel with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for WaylandToplevel with hash_combine(self, hasher) {
+pub impl Hash for WaylandToplevel with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1223,7 +2035,7 @@ pub impl Hash for WaylandToplevel with hash_combine(self, hasher) {
 pub extend WaylandToplevel with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for WaylandToplevel with output(self, logger) {
+pub impl Show for WaylandToplevel with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1231,7 +2043,7 @@ pub impl Show for WaylandToplevel with output(self, logger) {
 pub extend WaylandToplevel with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for WaylandToplevel with to_repr(self) {
+pub impl @debug.Debug for WaylandToplevel with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1239,23 +2051,36 @@ pub impl @debug.Debug for WaylandToplevel with to_repr(self) {
 pub extend WaylandToplevel with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsWaylandToplevel for WaylandToplevel with as_gdkwayland_wayland_toplevel(self) {
+pub impl IsWaylandToplevel for WaylandToplevel with fn as_gdkwayland_wayland_toplevel(
+  self,
+) {
   self
 }
 
 ///|
-pub extend WaylandToplevel with IsWaylandToplevel::{as_gdkwayland_wayland_toplevel, drop_exported_handle, export_handle, set_application_id, set_transient_for_exported, unexport_handle}
+pub extend WaylandToplevel with IsWaylandToplevel::{
+  as_gdkwayland_wayland_toplevel,
+  drop_exported_handle,
+  export_handle,
+  set_application_id,
+  set_transient_for_exported,
+  unexport_handle,
+}
 
 ///|
-pub impl IsWaylandSurface for WaylandToplevel with as_gdkwayland_wayland_surface(self) {
+pub impl IsWaylandSurface for WaylandToplevel with fn as_gdkwayland_wayland_surface(
+  self,
+) {
   WaylandSurface::from_gobject(self.0)
 }
 
 ///|
-pub extend WaylandToplevel with IsWaylandSurface::{as_gdkwayland_wayland_surface}
+pub extend WaylandToplevel with IsWaylandSurface::{
+  as_gdkwayland_wayland_surface,
+}
 
 ///|
-pub impl @Gdk.IsSurface for WaylandToplevel with as_gdk_surface(self) {
+pub impl @Gdk.IsSurface for WaylandToplevel with fn as_gdk_surface(self) {
   @Gdk.Surface::from_gobject(self.0)
 }
 
@@ -1263,16 +2088,42 @@ pub impl @Gdk.IsSurface for WaylandToplevel with as_gdk_surface(self) {
 /// Emitted when @surface starts being present on the monitor.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.enter-monitor.html>
-pub fn WaylandToplevel::connect_enter_monitor(self : WaylandToplevel, f : (WaylandToplevel, @Gdk.Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_enter_monitor(self, fn(s, a_0) { f(WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandToplevel::connect_enter_monitor(
+  self : WaylandToplevel,
+  f : (WaylandToplevel, @Gdk.Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_enter_monitor(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when GDK receives an input event for @surface.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.event.html>
-pub fn WaylandToplevel::connect_event(self : WaylandToplevel, f : (WaylandToplevel, @Gdk.Event) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_event(self, fn(s, a_0) { f(WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandToplevel::connect_event(
+  self : WaylandToplevel,
+  f : (WaylandToplevel, @Gdk.Event) -> Bool,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_event(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
@@ -1280,23 +2131,77 @@ pub fn WaylandToplevel::connect_event(self : WaylandToplevel, f : (WaylandToplev
 /// be performed.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.layout.html>
-pub fn WaylandToplevel::connect_layout(self : WaylandToplevel, f : (WaylandToplevel, Int, Int) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_layout(self, fn(s, a_0, a_1) { f(WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn WaylandToplevel::connect_layout(
+  self : WaylandToplevel,
+  f : (WaylandToplevel, Int32, Int32) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_layout(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when @surface stops being present on the monitor.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.leave-monitor.html>
-pub fn WaylandToplevel::connect_leave_monitor(self : WaylandToplevel, f : (WaylandToplevel, @Gdk.Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_leave_monitor(self, fn(s, a_0) { f(WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandToplevel::connect_leave_monitor(
+  self : WaylandToplevel,
+  f : (WaylandToplevel, @Gdk.Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_leave_monitor(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandToplevel with @Gdk.IsSurface::{as_gdk_surface, beep, create_cairo_context, create_gl_context, create_similar_surface, create_vulkan_context, destroy, cursor, get_device_cursor, get_device_position, display, frame_clock, height, mapped, scale, scale_factor, width, hide, is_destroyed, queue_render, request_layout, set_cursor, set_device_cursor, set_input_region, set_opaque_region, connect_render}
+pub extend WaylandToplevel with @Gdk.IsSurface::{
+  as_gdk_surface,
+  beep,
+  create_cairo_context,
+  create_gl_context,
+  create_similar_surface,
+  create_vulkan_context,
+  destroy,
+  cursor,
+  get_device_cursor,
+  get_device_position,
+  display,
+  frame_clock,
+  height,
+  mapped,
+  scale,
+  scale_factor,
+  width,
+  hide,
+  is_destroyed,
+  queue_render,
+  request_layout,
+  set_cursor,
+  set_device_cursor,
+  set_input_region,
+  set_opaque_region,
+  connect_render,
+}
 
 ///|
-pub impl @GObject.IsObject for WaylandToplevel with as_gobject_object(self) {
+pub impl @GObject.IsObject for WaylandToplevel with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1305,15 +2210,47 @@ pub impl @GObject.IsObject for WaylandToplevel with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn WaylandToplevel::connect_notify(self : WaylandToplevel, f : (WaylandToplevel, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn WaylandToplevel::connect_notify(
+  self : WaylandToplevel,
+  f : (WaylandToplevel, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandToplevel with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend WaylandToplevel with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gdk.IsToplevel for WaylandToplevel with as_gdk_toplevel(self) {
+pub impl @Gdk.IsToplevel for WaylandToplevel with fn as_gdk_toplevel(self) {
   @Gdk.Toplevel::from_gobject(self.0)
 }
 
@@ -1322,12 +2259,46 @@ pub impl @Gdk.IsToplevel for WaylandToplevel with as_gdk_toplevel(self) {
 /// it is present.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Toplevel.compute-size.html>
-pub fn WaylandToplevel::connect_compute_size(self : WaylandToplevel, f : (WaylandToplevel, @Gdk.ToplevelSize) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsToplevel::connect_compute_size(self, fn(s, a_0) { f(WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn WaylandToplevel::connect_compute_size(
+  self : WaylandToplevel,
+  f : (WaylandToplevel, @Gdk.ToplevelSize) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsToplevel::connect_compute_size(
+    self,
+    fn(s, a_0) {
+      f(
+        WaylandToplevel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend WaylandToplevel with @Gdk.IsToplevel::{as_gdk_toplevel, begin_move, begin_resize, focus, state, inhibit_system_shortcuts, lower, minimize, present, restore_system_shortcuts, set_decorated, set_deletable, set_icon_list, set_modal, set_startup_id, set_title, set_transient_for, show_window_menu, supports_edge_constraints, titlebar_gesture}
+pub extend WaylandToplevel with @Gdk.IsToplevel::{
+  as_gdk_toplevel,
+  begin_move,
+  begin_resize,
+  focus,
+  state,
+  inhibit_system_shortcuts,
+  lower,
+  minimize,
+  present,
+  restore_system_shortcuts,
+  set_decorated,
+  set_deletable,
+  set_icon_list,
+  set_modal,
+  set_startup_id,
+  set_title,
+  set_transient_for,
+  show_window_menu,
+  supports_edge_constraints,
+  titlebar_gesture,
+}
 
 // Skipped GIR items (11 total):
 // skip WaylandDevice::get_wl_keyboard: not introspectable

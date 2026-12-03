@@ -21,12 +21,12 @@ pub(all) enum BlendMode {
   Hue
   Saturation
   Luminosity
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskBlendMode` value.
-pub fn BlendMode::to_raw(self : BlendMode) -> Int {
+pub fn BlendMode::to_raw(self : BlendMode) -> Int32 {
   match self {
     Default => 0
     Multiply => 1
@@ -50,7 +50,7 @@ pub fn BlendMode::to_raw(self : BlendMode) -> Int {
 
 ///|
 /// Map a C `GskBlendMode` value; unknown values become `Unknown(raw)`.
-pub fn BlendMode::from_raw(raw : Int) -> BlendMode {
+pub fn BlendMode::from_raw(raw : Int32) -> BlendMode {
   match raw {
     0 => Default
     1 => Multiply
@@ -73,7 +73,7 @@ pub fn BlendMode::from_raw(raw : Int) -> BlendMode {
 }
 
 ///|
-pub impl Eq for BlendMode with equal(self, other) {
+pub impl Eq for BlendMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -81,7 +81,7 @@ pub impl Eq for BlendMode with equal(self, other) {
 pub extend BlendMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BlendMode with hash_combine(self, hasher) {
+pub impl Hash for BlendMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -89,7 +89,7 @@ pub impl Hash for BlendMode with hash_combine(self, hasher) {
 pub extend BlendMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BlendMode with output(self, logger) {
+pub impl Show for BlendMode with fn output(self, logger) {
   let name = match self {
     Default => "BlendMode::Default"
     Multiply => "BlendMode::Multiply"
@@ -116,7 +116,7 @@ pub impl Show for BlendMode with output(self, logger) {
 pub extend BlendMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BlendMode with to_repr(self) {
+pub impl @debug.Debug for BlendMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -132,12 +132,12 @@ pub(all) enum Corner {
   TopRight
   BottomRight
   BottomLeft
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskCorner` value.
-pub fn Corner::to_raw(self : Corner) -> Int {
+pub fn Corner::to_raw(self : Corner) -> Int32 {
   match self {
     TopLeft => 0
     TopRight => 1
@@ -149,7 +149,7 @@ pub fn Corner::to_raw(self : Corner) -> Int {
 
 ///|
 /// Map a C `GskCorner` value; unknown values become `Unknown(raw)`.
-pub fn Corner::from_raw(raw : Int) -> Corner {
+pub fn Corner::from_raw(raw : Int32) -> Corner {
   match raw {
     0 => TopLeft
     1 => TopRight
@@ -160,7 +160,7 @@ pub fn Corner::from_raw(raw : Int) -> Corner {
 }
 
 ///|
-pub impl Eq for Corner with equal(self, other) {
+pub impl Eq for Corner with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -168,7 +168,7 @@ pub impl Eq for Corner with equal(self, other) {
 pub extend Corner with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Corner with hash_combine(self, hasher) {
+pub impl Hash for Corner with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -176,7 +176,7 @@ pub impl Hash for Corner with hash_combine(self, hasher) {
 pub extend Corner with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Corner with output(self, logger) {
+pub impl Show for Corner with fn output(self, logger) {
   let name = match self {
     TopLeft => "Corner::TopLeft"
     TopRight => "Corner::TopRight"
@@ -191,7 +191,7 @@ pub impl Show for Corner with output(self, logger) {
 pub extend Corner with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Corner with to_repr(self) {
+pub impl @debug.Debug for Corner with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -205,12 +205,12 @@ pub extend Corner with @debug.Debug::{to_repr}
 pub(all) enum FillRule {
   Winding
   EvenOdd
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskFillRule` value.
-pub fn FillRule::to_raw(self : FillRule) -> Int {
+pub fn FillRule::to_raw(self : FillRule) -> Int32 {
   match self {
     Winding => 0
     EvenOdd => 1
@@ -220,7 +220,7 @@ pub fn FillRule::to_raw(self : FillRule) -> Int {
 
 ///|
 /// Map a C `GskFillRule` value; unknown values become `Unknown(raw)`.
-pub fn FillRule::from_raw(raw : Int) -> FillRule {
+pub fn FillRule::from_raw(raw : Int32) -> FillRule {
   match raw {
     0 => Winding
     1 => EvenOdd
@@ -229,7 +229,7 @@ pub fn FillRule::from_raw(raw : Int) -> FillRule {
 }
 
 ///|
-pub impl Eq for FillRule with equal(self, other) {
+pub impl Eq for FillRule with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -237,7 +237,7 @@ pub impl Eq for FillRule with equal(self, other) {
 pub extend FillRule with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FillRule with hash_combine(self, hasher) {
+pub impl Hash for FillRule with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -245,7 +245,7 @@ pub impl Hash for FillRule with hash_combine(self, hasher) {
 pub extend FillRule with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FillRule with output(self, logger) {
+pub impl Show for FillRule with fn output(self, logger) {
   let name = match self {
     Winding => "FillRule::Winding"
     EvenOdd => "FillRule::EvenOdd"
@@ -258,7 +258,7 @@ pub impl Show for FillRule with output(self, logger) {
 pub extend FillRule with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FillRule with to_repr(self) {
+pub impl @debug.Debug for FillRule with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -278,12 +278,12 @@ pub(all) enum GLUniformType {
   Vec2
   Vec3
   Vec4
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskGLUniformType` value.
-pub fn GLUniformType::to_raw(self : GLUniformType) -> Int {
+pub fn GLUniformType::to_raw(self : GLUniformType) -> Int32 {
   match self {
     None => 0
     GFloat => 1
@@ -299,7 +299,7 @@ pub fn GLUniformType::to_raw(self : GLUniformType) -> Int {
 
 ///|
 /// Map a C `GskGLUniformType` value; unknown values become `Unknown(raw)`.
-pub fn GLUniformType::from_raw(raw : Int) -> GLUniformType {
+pub fn GLUniformType::from_raw(raw : Int32) -> GLUniformType {
   match raw {
     0 => None
     1 => GFloat
@@ -314,7 +314,7 @@ pub fn GLUniformType::from_raw(raw : Int) -> GLUniformType {
 }
 
 ///|
-pub impl Eq for GLUniformType with equal(self, other) {
+pub impl Eq for GLUniformType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -322,7 +322,7 @@ pub impl Eq for GLUniformType with equal(self, other) {
 pub extend GLUniformType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GLUniformType with hash_combine(self, hasher) {
+pub impl Hash for GLUniformType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -330,7 +330,7 @@ pub impl Hash for GLUniformType with hash_combine(self, hasher) {
 pub extend GLUniformType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GLUniformType with output(self, logger) {
+pub impl Show for GLUniformType with fn output(self, logger) {
   let name = match self {
     None => "GLUniformType::None"
     GFloat => "GLUniformType::GFloat"
@@ -349,7 +349,7 @@ pub impl Show for GLUniformType with output(self, logger) {
 pub extend GLUniformType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GLUniformType with to_repr(self) {
+pub impl @debug.Debug for GLUniformType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -365,12 +365,12 @@ pub(all) enum LineCap {
   Butt
   Round
   Square
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskLineCap` value.
-pub fn LineCap::to_raw(self : LineCap) -> Int {
+pub fn LineCap::to_raw(self : LineCap) -> Int32 {
   match self {
     Butt => 0
     Round => 1
@@ -381,7 +381,7 @@ pub fn LineCap::to_raw(self : LineCap) -> Int {
 
 ///|
 /// Map a C `GskLineCap` value; unknown values become `Unknown(raw)`.
-pub fn LineCap::from_raw(raw : Int) -> LineCap {
+pub fn LineCap::from_raw(raw : Int32) -> LineCap {
   match raw {
     0 => Butt
     1 => Round
@@ -391,7 +391,7 @@ pub fn LineCap::from_raw(raw : Int) -> LineCap {
 }
 
 ///|
-pub impl Eq for LineCap with equal(self, other) {
+pub impl Eq for LineCap with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -399,7 +399,7 @@ pub impl Eq for LineCap with equal(self, other) {
 pub extend LineCap with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LineCap with hash_combine(self, hasher) {
+pub impl Hash for LineCap with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -407,7 +407,7 @@ pub impl Hash for LineCap with hash_combine(self, hasher) {
 pub extend LineCap with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LineCap with output(self, logger) {
+pub impl Show for LineCap with fn output(self, logger) {
   let name = match self {
     Butt => "LineCap::Butt"
     Round => "LineCap::Round"
@@ -421,7 +421,7 @@ pub impl Show for LineCap with output(self, logger) {
 pub extend LineCap with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LineCap with to_repr(self) {
+pub impl @debug.Debug for LineCap with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -436,12 +436,12 @@ pub(all) enum LineJoin {
   Miter
   Round
   Bevel
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskLineJoin` value.
-pub fn LineJoin::to_raw(self : LineJoin) -> Int {
+pub fn LineJoin::to_raw(self : LineJoin) -> Int32 {
   match self {
     Miter => 0
     Round => 1
@@ -452,7 +452,7 @@ pub fn LineJoin::to_raw(self : LineJoin) -> Int {
 
 ///|
 /// Map a C `GskLineJoin` value; unknown values become `Unknown(raw)`.
-pub fn LineJoin::from_raw(raw : Int) -> LineJoin {
+pub fn LineJoin::from_raw(raw : Int32) -> LineJoin {
   match raw {
     0 => Miter
     1 => Round
@@ -462,7 +462,7 @@ pub fn LineJoin::from_raw(raw : Int) -> LineJoin {
 }
 
 ///|
-pub impl Eq for LineJoin with equal(self, other) {
+pub impl Eq for LineJoin with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -470,7 +470,7 @@ pub impl Eq for LineJoin with equal(self, other) {
 pub extend LineJoin with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LineJoin with hash_combine(self, hasher) {
+pub impl Hash for LineJoin with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -478,7 +478,7 @@ pub impl Hash for LineJoin with hash_combine(self, hasher) {
 pub extend LineJoin with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LineJoin with output(self, logger) {
+pub impl Show for LineJoin with fn output(self, logger) {
   let name = match self {
     Miter => "LineJoin::Miter"
     Round => "LineJoin::Round"
@@ -492,7 +492,7 @@ pub impl Show for LineJoin with output(self, logger) {
 pub extend LineJoin with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LineJoin with to_repr(self) {
+pub impl @debug.Debug for LineJoin with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -508,12 +508,12 @@ pub(all) enum MaskMode {
   InvertedAlpha
   Luminance
   InvertedLuminance
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskMaskMode` value.
-pub fn MaskMode::to_raw(self : MaskMode) -> Int {
+pub fn MaskMode::to_raw(self : MaskMode) -> Int32 {
   match self {
     Alpha => 0
     InvertedAlpha => 1
@@ -525,7 +525,7 @@ pub fn MaskMode::to_raw(self : MaskMode) -> Int {
 
 ///|
 /// Map a C `GskMaskMode` value; unknown values become `Unknown(raw)`.
-pub fn MaskMode::from_raw(raw : Int) -> MaskMode {
+pub fn MaskMode::from_raw(raw : Int32) -> MaskMode {
   match raw {
     0 => Alpha
     1 => InvertedAlpha
@@ -536,7 +536,7 @@ pub fn MaskMode::from_raw(raw : Int) -> MaskMode {
 }
 
 ///|
-pub impl Eq for MaskMode with equal(self, other) {
+pub impl Eq for MaskMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -544,7 +544,7 @@ pub impl Eq for MaskMode with equal(self, other) {
 pub extend MaskMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MaskMode with hash_combine(self, hasher) {
+pub impl Hash for MaskMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -552,7 +552,7 @@ pub impl Hash for MaskMode with hash_combine(self, hasher) {
 pub extend MaskMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MaskMode with output(self, logger) {
+pub impl Show for MaskMode with fn output(self, logger) {
   let name = match self {
     Alpha => "MaskMode::Alpha"
     InvertedAlpha => "MaskMode::InvertedAlpha"
@@ -567,7 +567,7 @@ pub impl Show for MaskMode with output(self, logger) {
 pub extend MaskMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MaskMode with to_repr(self) {
+pub impl @debug.Debug for MaskMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -583,12 +583,12 @@ pub(all) enum PathDirection {
   ToStart
   ToEnd
   FromEnd
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskPathDirection` value.
-pub fn PathDirection::to_raw(self : PathDirection) -> Int {
+pub fn PathDirection::to_raw(self : PathDirection) -> Int32 {
   match self {
     FromStart => 0
     ToStart => 1
@@ -600,7 +600,7 @@ pub fn PathDirection::to_raw(self : PathDirection) -> Int {
 
 ///|
 /// Map a C `GskPathDirection` value; unknown values become `Unknown(raw)`.
-pub fn PathDirection::from_raw(raw : Int) -> PathDirection {
+pub fn PathDirection::from_raw(raw : Int32) -> PathDirection {
   match raw {
     0 => FromStart
     1 => ToStart
@@ -611,7 +611,7 @@ pub fn PathDirection::from_raw(raw : Int) -> PathDirection {
 }
 
 ///|
-pub impl Eq for PathDirection with equal(self, other) {
+pub impl Eq for PathDirection with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -619,7 +619,7 @@ pub impl Eq for PathDirection with equal(self, other) {
 pub extend PathDirection with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PathDirection with hash_combine(self, hasher) {
+pub impl Hash for PathDirection with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -627,7 +627,7 @@ pub impl Hash for PathDirection with hash_combine(self, hasher) {
 pub extend PathDirection with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PathDirection with output(self, logger) {
+pub impl Show for PathDirection with fn output(self, logger) {
   let name = match self {
     FromStart => "PathDirection::FromStart"
     ToStart => "PathDirection::ToStart"
@@ -642,7 +642,7 @@ pub impl Show for PathDirection with output(self, logger) {
 pub extend PathDirection with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PathDirection with to_repr(self) {
+pub impl @debug.Debug for PathDirection with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -655,30 +655,36 @@ pub extend PathDirection with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://docs.gtk.org/gsk4/flags.PathForeachFlags.html>
 pub(all) struct PathForeachFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GskPathForeachFlags` bits.
-pub fn PathForeachFlags::from_raw(raw : UInt) -> PathForeachFlags {
+pub fn PathForeachFlags::from_raw(raw : UInt32) -> PathForeachFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn PathForeachFlags::empty() -> PathForeachFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn PathForeachFlags::contains(self : PathForeachFlags, flag : PathForeachFlags) -> Bool {
+pub fn PathForeachFlags::contains(
+  self : PathForeachFlags,
+  flag : PathForeachFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn PathForeachFlags::intersects(self : PathForeachFlags, flag : PathForeachFlags) -> Bool {
+pub fn PathForeachFlags::intersects(
+  self : PathForeachFlags,
+  flag : PathForeachFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -690,29 +696,32 @@ pub fn PathForeachFlags::is_empty(self : PathForeachFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn PathForeachFlags::without(self : PathForeachFlags, flag : PathForeachFlags) -> PathForeachFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn PathForeachFlags::without(
+  self : PathForeachFlags,
+  flag : PathForeachFlags,
+) -> PathForeachFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for PathForeachFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for PathForeachFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend PathForeachFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for PathForeachFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for PathForeachFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend PathForeachFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for PathForeachFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for PathForeachFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -721,45 +730,45 @@ pub extend PathForeachFlags with BitXOr::{lxor}
 ///|
 /// The default behavior, only allow lines.
 pub fn PathForeachFlags::only_lines() -> PathForeachFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// The default behavior, only allow lines.
-pub const PATHFOREACHFLAGS_ONLY_LINES : UInt = 0U
+pub const PATHFOREACHFLAGS_ONLY_LINES : UInt32 = 0U
 
 ///|
 /// Allow emission of `GSK_PATH_QUAD` operations
 pub fn PathForeachFlags::quad() -> PathForeachFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Allow emission of `GSK_PATH_QUAD` operations
-pub const PATHFOREACHFLAGS_QUAD : UInt = 1U
+pub const PATHFOREACHFLAGS_QUAD : UInt32 = 1U
 
 ///|
 /// Allow emission of `GSK_PATH_CUBIC` operations.
 pub fn PathForeachFlags::cubic() -> PathForeachFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Allow emission of `GSK_PATH_CUBIC` operations.
-pub const PATHFOREACHFLAGS_CUBIC : UInt = 2U
+pub const PATHFOREACHFLAGS_CUBIC : UInt32 = 2U
 
 ///|
 /// Allow emission of `GSK_PATH_CONIC` operations.
 pub fn PathForeachFlags::conic() -> PathForeachFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// Allow emission of `GSK_PATH_CONIC` operations.
-pub const PATHFOREACHFLAGS_CONIC : UInt = 4U
+pub const PATHFOREACHFLAGS_CONIC : UInt32 = 4U
 
 ///|
-pub impl Eq for PathForeachFlags with equal(self, other) {
+pub impl Eq for PathForeachFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -767,7 +776,7 @@ pub impl Eq for PathForeachFlags with equal(self, other) {
 pub extend PathForeachFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PathForeachFlags with hash_combine(self, hasher) {
+pub impl Hash for PathForeachFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -775,7 +784,7 @@ pub impl Hash for PathForeachFlags with hash_combine(self, hasher) {
 pub extend PathForeachFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PathForeachFlags with output(self, logger) {
+pub impl Show for PathForeachFlags with fn output(self, logger) {
   logger.write_string("PathForeachFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -783,7 +792,7 @@ pub impl Show for PathForeachFlags with output(self, logger) {
 pub extend PathForeachFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PathForeachFlags with to_repr(self) {
+pub impl @debug.Debug for PathForeachFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -801,12 +810,12 @@ pub(all) enum PathOperation {
   Quad
   Cubic
   Conic
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskPathOperation` value.
-pub fn PathOperation::to_raw(self : PathOperation) -> Int {
+pub fn PathOperation::to_raw(self : PathOperation) -> Int32 {
   match self {
     Move => 0
     Close => 1
@@ -820,7 +829,7 @@ pub fn PathOperation::to_raw(self : PathOperation) -> Int {
 
 ///|
 /// Map a C `GskPathOperation` value; unknown values become `Unknown(raw)`.
-pub fn PathOperation::from_raw(raw : Int) -> PathOperation {
+pub fn PathOperation::from_raw(raw : Int32) -> PathOperation {
   match raw {
     0 => Move
     1 => Close
@@ -833,7 +842,7 @@ pub fn PathOperation::from_raw(raw : Int) -> PathOperation {
 }
 
 ///|
-pub impl Eq for PathOperation with equal(self, other) {
+pub impl Eq for PathOperation with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -841,7 +850,7 @@ pub impl Eq for PathOperation with equal(self, other) {
 pub extend PathOperation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PathOperation with hash_combine(self, hasher) {
+pub impl Hash for PathOperation with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -849,7 +858,7 @@ pub impl Hash for PathOperation with hash_combine(self, hasher) {
 pub extend PathOperation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PathOperation with output(self, logger) {
+pub impl Show for PathOperation with fn output(self, logger) {
   let name = match self {
     Move => "PathOperation::Move"
     Close => "PathOperation::Close"
@@ -866,7 +875,7 @@ pub impl Show for PathOperation with output(self, logger) {
 pub extend PathOperation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PathOperation with to_repr(self) {
+pub impl @debug.Debug for PathOperation with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -909,12 +918,12 @@ pub(all) enum RenderNodeType {
   FillNode
   StrokeNode
   SubsurfaceNode
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskRenderNodeType` value.
-pub fn RenderNodeType::to_raw(self : RenderNodeType) -> Int {
+pub fn RenderNodeType::to_raw(self : RenderNodeType) -> Int32 {
   match self {
     NotARenderNode => 0
     ContainerNode => 1
@@ -953,7 +962,7 @@ pub fn RenderNodeType::to_raw(self : RenderNodeType) -> Int {
 
 ///|
 /// Map a C `GskRenderNodeType` value; unknown values become `Unknown(raw)`.
-pub fn RenderNodeType::from_raw(raw : Int) -> RenderNodeType {
+pub fn RenderNodeType::from_raw(raw : Int32) -> RenderNodeType {
   match raw {
     0 => NotARenderNode
     1 => ContainerNode
@@ -991,7 +1000,7 @@ pub fn RenderNodeType::from_raw(raw : Int) -> RenderNodeType {
 }
 
 ///|
-pub impl Eq for RenderNodeType with equal(self, other) {
+pub impl Eq for RenderNodeType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -999,7 +1008,7 @@ pub impl Eq for RenderNodeType with equal(self, other) {
 pub extend RenderNodeType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RenderNodeType with hash_combine(self, hasher) {
+pub impl Hash for RenderNodeType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1007,7 +1016,7 @@ pub impl Hash for RenderNodeType with hash_combine(self, hasher) {
 pub extend RenderNodeType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RenderNodeType with output(self, logger) {
+pub impl Show for RenderNodeType with fn output(self, logger) {
   let name = match self {
     NotARenderNode => "RenderNodeType::NotARenderNode"
     ContainerNode => "RenderNodeType::ContainerNode"
@@ -1049,7 +1058,7 @@ pub impl Show for RenderNodeType with output(self, logger) {
 pub extend RenderNodeType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RenderNodeType with to_repr(self) {
+pub impl @debug.Debug for RenderNodeType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1064,12 +1073,12 @@ pub(all) enum ScalingFilter {
   Linear
   Nearest
   Trilinear
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskScalingFilter` value.
-pub fn ScalingFilter::to_raw(self : ScalingFilter) -> Int {
+pub fn ScalingFilter::to_raw(self : ScalingFilter) -> Int32 {
   match self {
     Linear => 0
     Nearest => 1
@@ -1080,7 +1089,7 @@ pub fn ScalingFilter::to_raw(self : ScalingFilter) -> Int {
 
 ///|
 /// Map a C `GskScalingFilter` value; unknown values become `Unknown(raw)`.
-pub fn ScalingFilter::from_raw(raw : Int) -> ScalingFilter {
+pub fn ScalingFilter::from_raw(raw : Int32) -> ScalingFilter {
   match raw {
     0 => Linear
     1 => Nearest
@@ -1090,7 +1099,7 @@ pub fn ScalingFilter::from_raw(raw : Int) -> ScalingFilter {
 }
 
 ///|
-pub impl Eq for ScalingFilter with equal(self, other) {
+pub impl Eq for ScalingFilter with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1098,7 +1107,7 @@ pub impl Eq for ScalingFilter with equal(self, other) {
 pub extend ScalingFilter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ScalingFilter with hash_combine(self, hasher) {
+pub impl Hash for ScalingFilter with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1106,7 +1115,7 @@ pub impl Hash for ScalingFilter with hash_combine(self, hasher) {
 pub extend ScalingFilter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ScalingFilter with output(self, logger) {
+pub impl Show for ScalingFilter with fn output(self, logger) {
   let name = match self {
     Linear => "ScalingFilter::Linear"
     Nearest => "ScalingFilter::Nearest"
@@ -1120,7 +1129,7 @@ pub impl Show for ScalingFilter with output(self, logger) {
 pub extend ScalingFilter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ScalingFilter with to_repr(self) {
+pub impl @debug.Debug for ScalingFilter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1135,12 +1144,12 @@ pub(all) enum SerializationError {
   UnsupportedFormat
   UnsupportedVersion
   InvalidData
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskSerializationError` value.
-pub fn SerializationError::to_raw(self : SerializationError) -> Int {
+pub fn SerializationError::to_raw(self : SerializationError) -> Int32 {
   match self {
     UnsupportedFormat => 0
     UnsupportedVersion => 1
@@ -1151,7 +1160,7 @@ pub fn SerializationError::to_raw(self : SerializationError) -> Int {
 
 ///|
 /// Map a C `GskSerializationError` value; unknown values become `Unknown(raw)`.
-pub fn SerializationError::from_raw(raw : Int) -> SerializationError {
+pub fn SerializationError::from_raw(raw : Int32) -> SerializationError {
   match raw {
     0 => UnsupportedFormat
     1 => UnsupportedVersion
@@ -1161,7 +1170,7 @@ pub fn SerializationError::from_raw(raw : Int) -> SerializationError {
 }
 
 ///|
-pub impl Eq for SerializationError with equal(self, other) {
+pub impl Eq for SerializationError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1169,7 +1178,7 @@ pub impl Eq for SerializationError with equal(self, other) {
 pub extend SerializationError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SerializationError with hash_combine(self, hasher) {
+pub impl Hash for SerializationError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1177,7 +1186,7 @@ pub impl Hash for SerializationError with hash_combine(self, hasher) {
 pub extend SerializationError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SerializationError with output(self, logger) {
+pub impl Show for SerializationError with fn output(self, logger) {
   let name = match self {
     UnsupportedFormat => "SerializationError::UnsupportedFormat"
     UnsupportedVersion => "SerializationError::UnsupportedVersion"
@@ -1191,7 +1200,7 @@ pub impl Show for SerializationError with output(self, logger) {
 pub extend SerializationError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SerializationError with to_repr(self) {
+pub impl @debug.Debug for SerializationError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1199,13 +1208,13 @@ pub impl @debug.Debug for SerializationError with to_repr(self) {
 pub extend SerializationError with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_gsk_serialization_error_quark_function_SerializationError() -> UInt = "mbt_gsk_serialization_error_quark"
+extern "C" fn c_gsk_serialization_error_quark_function_SerializationError() -> UInt32 = "mbt_gsk_serialization_error_quark"
 
 ///|
 /// Registers an error quark for [class@Gsk.RenderNode] errors.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/type_func.SerializationError.quark.html>
-pub fn SerializationError::quark() -> UInt {
+pub fn SerializationError::quark() -> UInt32 {
   let raw = c_gsk_serialization_error_quark_function_SerializationError()
   raw
 }
@@ -1222,12 +1231,12 @@ pub(all) enum TransformCategory {
   V2dAffine
   V2dTranslate
   Identity
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GskTransformCategory` value.
-pub fn TransformCategory::to_raw(self : TransformCategory) -> Int {
+pub fn TransformCategory::to_raw(self : TransformCategory) -> Int32 {
   match self {
     UnknownValue => 0
     Any => 1
@@ -1242,7 +1251,7 @@ pub fn TransformCategory::to_raw(self : TransformCategory) -> Int {
 
 ///|
 /// Map a C `GskTransformCategory` value; unknown values become `Unknown(raw)`.
-pub fn TransformCategory::from_raw(raw : Int) -> TransformCategory {
+pub fn TransformCategory::from_raw(raw : Int32) -> TransformCategory {
   match raw {
     0 => UnknownValue
     1 => Any
@@ -1256,7 +1265,7 @@ pub fn TransformCategory::from_raw(raw : Int) -> TransformCategory {
 }
 
 ///|
-pub impl Eq for TransformCategory with equal(self, other) {
+pub impl Eq for TransformCategory with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1264,7 +1273,7 @@ pub impl Eq for TransformCategory with equal(self, other) {
 pub extend TransformCategory with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TransformCategory with hash_combine(self, hasher) {
+pub impl Hash for TransformCategory with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1272,7 +1281,7 @@ pub impl Hash for TransformCategory with hash_combine(self, hasher) {
 pub extend TransformCategory with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TransformCategory with output(self, logger) {
+pub impl Show for TransformCategory with fn output(self, logger) {
   let name = match self {
     UnknownValue => "TransformCategory::UnknownValue"
     Any => "TransformCategory::Any"
@@ -1290,7 +1299,7 @@ pub impl Show for TransformCategory with output(self, logger) {
 pub extend TransformCategory with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TransformCategory with to_repr(self) {
+pub impl @debug.Debug for TransformCategory with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1316,12 +1325,12 @@ pub fn BlendNode::as_boxed(self : BlendNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for BlendNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for BlendNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for BlendNode with equal(self, other) {
+pub impl Eq for BlendNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1329,7 +1338,7 @@ pub impl Eq for BlendNode with equal(self, other) {
 pub extend BlendNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BlendNode with hash_combine(self, hasher) {
+pub impl Hash for BlendNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1337,7 +1346,7 @@ pub impl Hash for BlendNode with hash_combine(self, hasher) {
 pub extend BlendNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BlendNode with output(self, logger) {
+pub impl Show for BlendNode with fn output(self, logger) {
   logger.write_string("BlendNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1345,7 +1354,7 @@ pub impl Show for BlendNode with output(self, logger) {
 pub extend BlendNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BlendNode with to_repr(self) {
+pub impl @debug.Debug for BlendNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1362,21 +1371,22 @@ pub fn BlendNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BlendNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for BlendNode with fn from_boxed(h) {
   BlendNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BlendNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for BlendNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BlendNode_get_type())
 }
 
+///|
 pub(open) trait IsBlendNode: IsRenderNode {
-  as_gsk_blend_node(Self) -> BlendNode
+  fn as_gsk_blend_node(Self) -> BlendNode
 }
 
 ///|
-pub impl IsBlendNode for BlendNode with as_gsk_blend_node(self) {
+pub impl IsBlendNode for BlendNode with fn as_gsk_blend_node(self) {
   self
 }
 
@@ -1384,7 +1394,7 @@ pub impl IsBlendNode for BlendNode with as_gsk_blend_node(self) {
 pub extend BlendNode with IsBlendNode::{as_gsk_blend_node}
 
 ///|
-pub impl IsRenderNode for BlendNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for BlendNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -1404,17 +1414,29 @@ pub fn[S : IsRenderNode] BlendNode::cast(obj : S) -> BlendNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_blend_node_new_constructor_BlendNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blend_node_new"
+extern "C" fn c_gsk_blend_node_new_constructor_BlendNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blend_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will use @blend_mode to blend the @top
 /// node onto the @bottom node.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.BlendNode.new.html>
-pub fn BlendNode::new(bottom : RenderNode, top : RenderNode, blend_mode : BlendMode) -> BlendNode {
+pub fn BlendNode::new(
+  bottom : RenderNode,
+  top : RenderNode,
+  blend_mode : BlendMode,
+) -> BlendNode {
   let arg_0 = bottom.as_boxed()
   let arg_1 = top.as_boxed()
-  let raw = c_gsk_blend_node_new_constructor_BlendNode(arg_0, arg_1, blend_mode.to_raw())
+  let raw = c_gsk_blend_node_new_constructor_BlendNode(
+    arg_0,
+    arg_1,
+    blend_mode.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -1425,7 +1447,9 @@ pub fn BlendNode::new(bottom : RenderNode, top : RenderNode, blend_mode : BlendM
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_blend_node_get_blend_mode_method_BlendNode(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_blend_node_get_blend_mode"
+extern "C" fn c_gsk_blend_node_get_blend_mode_method_BlendNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_blend_node_get_blend_mode"
 
 ///|
 /// Retrieves the blend mode used by @node.
@@ -1440,7 +1464,9 @@ pub fn BlendNode::blend_mode(self : BlendNode) -> BlendMode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_blend_node_get_bottom_child_method_BlendNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blend_node_get_bottom_child"
+extern "C" fn c_gsk_blend_node_get_bottom_child_method_BlendNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blend_node_get_bottom_child"
 
 ///|
 /// Retrieves the bottom `GskRenderNode` child of the @node.
@@ -1458,7 +1484,9 @@ pub fn BlendNode::bottom_child(self : BlendNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_blend_node_get_top_child_method_BlendNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blend_node_get_top_child"
+extern "C" fn c_gsk_blend_node_get_top_child_method_BlendNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blend_node_get_top_child"
 
 ///|
 /// Retrieves the top `GskRenderNode` child of the @node.
@@ -1493,12 +1521,12 @@ pub fn BlurNode::as_boxed(self : BlurNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for BlurNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for BlurNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for BlurNode with equal(self, other) {
+pub impl Eq for BlurNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1506,7 +1534,7 @@ pub impl Eq for BlurNode with equal(self, other) {
 pub extend BlurNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BlurNode with hash_combine(self, hasher) {
+pub impl Hash for BlurNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1514,7 +1542,7 @@ pub impl Hash for BlurNode with hash_combine(self, hasher) {
 pub extend BlurNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BlurNode with output(self, logger) {
+pub impl Show for BlurNode with fn output(self, logger) {
   logger.write_string("BlurNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1522,7 +1550,7 @@ pub impl Show for BlurNode with output(self, logger) {
 pub extend BlurNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BlurNode with to_repr(self) {
+pub impl @debug.Debug for BlurNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1539,21 +1567,22 @@ pub fn BlurNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BlurNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for BlurNode with fn from_boxed(h) {
   BlurNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BlurNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for BlurNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BlurNode_get_type())
 }
 
+///|
 pub(open) trait IsBlurNode: IsRenderNode {
-  as_gsk_blur_node(Self) -> BlurNode
+  fn as_gsk_blur_node(Self) -> BlurNode
 }
 
 ///|
-pub impl IsBlurNode for BlurNode with as_gsk_blur_node(self) {
+pub impl IsBlurNode for BlurNode with fn as_gsk_blur_node(self) {
   self
 }
 
@@ -1561,7 +1590,7 @@ pub impl IsBlurNode for BlurNode with as_gsk_blur_node(self) {
 pub extend BlurNode with IsBlurNode::{as_gsk_blur_node}
 
 ///|
-pub impl IsRenderNode for BlurNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for BlurNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -1581,7 +1610,10 @@ pub fn[S : IsRenderNode] BlurNode::cast(obj : S) -> BlurNode? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_blur_node_new_constructor_BlurNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blur_node_new"
+extern "C" fn c_gsk_blur_node_new_constructor_BlurNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blur_node_new"
 
 ///|
 /// Creates a render node that blurs the child.
@@ -1599,7 +1631,9 @@ pub fn BlurNode::new(child : RenderNode, radius : Float) -> BlurNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_blur_node_get_child_method_BlurNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blur_node_get_child"
+extern "C" fn c_gsk_blur_node_get_child_method_BlurNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_blur_node_get_child"
 
 ///|
 /// Retrieves the child `GskRenderNode` of the blur @node.
@@ -1617,7 +1651,9 @@ pub fn BlurNode::child(self : BlurNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_blur_node_get_radius_method_BlurNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_blur_node_get_radius"
+extern "C" fn c_gsk_blur_node_get_radius_method_BlurNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_blur_node_get_radius"
 
 ///|
 /// Retrieves the blur radius of the @node.
@@ -1649,12 +1685,12 @@ pub fn BorderNode::as_boxed(self : BorderNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for BorderNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for BorderNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for BorderNode with equal(self, other) {
+pub impl Eq for BorderNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1662,7 +1698,7 @@ pub impl Eq for BorderNode with equal(self, other) {
 pub extend BorderNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BorderNode with hash_combine(self, hasher) {
+pub impl Hash for BorderNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1670,7 +1706,7 @@ pub impl Hash for BorderNode with hash_combine(self, hasher) {
 pub extend BorderNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BorderNode with output(self, logger) {
+pub impl Show for BorderNode with fn output(self, logger) {
   logger.write_string("BorderNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1678,7 +1714,7 @@ pub impl Show for BorderNode with output(self, logger) {
 pub extend BorderNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BorderNode with to_repr(self) {
+pub impl @debug.Debug for BorderNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1695,21 +1731,22 @@ pub fn BorderNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BorderNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for BorderNode with fn from_boxed(h) {
   BorderNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for BorderNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for BorderNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BorderNode_get_type())
 }
 
+///|
 pub(open) trait IsBorderNode: IsRenderNode {
-  as_gsk_border_node(Self) -> BorderNode
+  fn as_gsk_border_node(Self) -> BorderNode
 }
 
 ///|
-pub impl IsBorderNode for BorderNode with as_gsk_border_node(self) {
+pub impl IsBorderNode for BorderNode with fn as_gsk_border_node(self) {
   self
 }
 
@@ -1717,7 +1754,7 @@ pub impl IsBorderNode for BorderNode with as_gsk_border_node(self) {
 pub extend BorderNode with IsBorderNode::{as_gsk_border_node}
 
 ///|
-pub impl IsRenderNode for BorderNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for BorderNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -1737,20 +1774,34 @@ pub fn[S : IsRenderNode] BorderNode::cast(obj : S) -> BorderNode? {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_gsk_border_node_new_constructor_BorderNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : FixedArray[Float], p_2 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_gsk_border_node_new"
+extern "C" fn c_gsk_border_node_new_constructor_BorderNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : FixedArray[Float],
+  p_2 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_border_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will stroke a border rectangle inside the
 /// given @outline.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.BorderNode.new.html>
-pub fn BorderNode::new(outline : RoundedRect, border_width : ArrayView[Float], border_color : ArrayView[@Gdk.RGBA]) -> BorderNode {
+pub fn BorderNode::new(
+  outline : RoundedRect,
+  border_width : ArrayView[Float],
+  border_color : ArrayView[@Gdk.RGBA],
+) -> BorderNode {
   let arg_0 = outline.as_boxed()
-  let arg_1 = FixedArray::makei((border_width).length(), fn(idx_) { (border_width)[idx_] })
-  let arg_2 = FixedArray::makei((border_color).length(), fn(idx_) { (border_color)[idx_].as_boxed() })
+  let arg_1 = FixedArray::makei(border_width.length(), fn(idx_) {
+    border_width[idx_]
+  })
+  let arg_2 = FixedArray::makei(border_color.length(), fn(idx_) {
+    border_color[idx_].as_boxed()
+  })
   let raw = c_gsk_border_node_new_constructor_BorderNode(arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  for x_ in arg_2 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_2 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => BorderNode::from_boxed(h)
     None => abort("unexpected NULL from gsk_border_node_new")
@@ -1759,7 +1810,9 @@ pub fn BorderNode::new(outline : RoundedRect, border_width : ArrayView[Float], b
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_border_node_get_outline_method_BorderNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_border_node_get_outline"
+extern "C" fn c_gsk_border_node_get_outline_method_BorderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_border_node_get_outline"
 
 ///|
 /// Retrieves the outline of the border.
@@ -1794,12 +1847,12 @@ pub fn CairoNode::as_boxed(self : CairoNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for CairoNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for CairoNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for CairoNode with equal(self, other) {
+pub impl Eq for CairoNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1807,7 +1860,7 @@ pub impl Eq for CairoNode with equal(self, other) {
 pub extend CairoNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CairoNode with hash_combine(self, hasher) {
+pub impl Hash for CairoNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1815,7 +1868,7 @@ pub impl Hash for CairoNode with hash_combine(self, hasher) {
 pub extend CairoNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CairoNode with output(self, logger) {
+pub impl Show for CairoNode with fn output(self, logger) {
   logger.write_string("CairoNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1823,7 +1876,7 @@ pub impl Show for CairoNode with output(self, logger) {
 pub extend CairoNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CairoNode with to_repr(self) {
+pub impl @debug.Debug for CairoNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1840,21 +1893,22 @@ pub fn CairoNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for CairoNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for CairoNode with fn from_boxed(h) {
   CairoNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for CairoNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for CairoNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_CairoNode_get_type())
 }
 
+///|
 pub(open) trait IsCairoNode: IsRenderNode {
-  as_gsk_cairo_node(Self) -> CairoNode
+  fn as_gsk_cairo_node(Self) -> CairoNode
 }
 
 ///|
-pub impl IsCairoNode for CairoNode with as_gsk_cairo_node(self) {
+pub impl IsCairoNode for CairoNode with fn as_gsk_cairo_node(self) {
   self
 }
 
@@ -1862,7 +1916,7 @@ pub impl IsCairoNode for CairoNode with as_gsk_cairo_node(self) {
 pub extend CairoNode with IsCairoNode::{as_gsk_cairo_node}
 
 ///|
-pub impl IsRenderNode for CairoNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for CairoNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -1882,7 +1936,9 @@ pub fn[S : IsRenderNode] CairoNode::cast(obj : S) -> CairoNode? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_cairo_node_new_constructor_CairoNode(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cairo_node_new"
+extern "C" fn c_gsk_cairo_node_new_constructor_CairoNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cairo_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will render a cairo surface
@@ -1901,7 +1957,9 @@ pub fn CairoNode::new(bounds : @Graphene.Rect) -> CairoNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_cairo_node_get_draw_context_method_CairoNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cairo_node_get_draw_context"
+extern "C" fn c_gsk_cairo_node_get_draw_context_method_CairoNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cairo_node_get_draw_context"
 
 ///|
 /// Creates a Cairo context for drawing using the surface associated
@@ -1920,7 +1978,9 @@ pub fn CairoNode::draw_context(self : CairoNode) -> @Cairo.Context {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_cairo_node_get_surface_method_CairoNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cairo_node_get_surface"
+extern "C" fn c_gsk_cairo_node_get_surface_method_CairoNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cairo_node_get_surface"
 
 ///|
 /// Retrieves the Cairo surface used by the render node.
@@ -1955,12 +2015,12 @@ pub fn ClipNode::as_boxed(self : ClipNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ClipNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ClipNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ClipNode with equal(self, other) {
+pub impl Eq for ClipNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1968,7 +2028,7 @@ pub impl Eq for ClipNode with equal(self, other) {
 pub extend ClipNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ClipNode with hash_combine(self, hasher) {
+pub impl Hash for ClipNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1976,7 +2036,7 @@ pub impl Hash for ClipNode with hash_combine(self, hasher) {
 pub extend ClipNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ClipNode with output(self, logger) {
+pub impl Show for ClipNode with fn output(self, logger) {
   logger.write_string("ClipNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1984,7 +2044,7 @@ pub impl Show for ClipNode with output(self, logger) {
 pub extend ClipNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ClipNode with to_repr(self) {
+pub impl @debug.Debug for ClipNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2001,21 +2061,22 @@ pub fn ClipNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ClipNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ClipNode with fn from_boxed(h) {
   ClipNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ClipNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ClipNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ClipNode_get_type())
 }
 
+///|
 pub(open) trait IsClipNode: IsRenderNode {
-  as_gsk_clip_node(Self) -> ClipNode
+  fn as_gsk_clip_node(Self) -> ClipNode
 }
 
 ///|
-pub impl IsClipNode for ClipNode with as_gsk_clip_node(self) {
+pub impl IsClipNode for ClipNode with fn as_gsk_clip_node(self) {
   self
 }
 
@@ -2023,7 +2084,7 @@ pub impl IsClipNode for ClipNode with as_gsk_clip_node(self) {
 pub extend ClipNode with IsClipNode::{as_gsk_clip_node}
 
 ///|
-pub impl IsRenderNode for ClipNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for ClipNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -2043,7 +2104,10 @@ pub fn[S : IsRenderNode] ClipNode::cast(obj : S) -> ClipNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_clip_node_new_constructor_ClipNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_clip_node_new"
+extern "C" fn c_gsk_clip_node_new_constructor_ClipNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_clip_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will clip the @child to the area
@@ -2064,7 +2128,9 @@ pub fn ClipNode::new(child : RenderNode, clip : @Graphene.Rect) -> ClipNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_clip_node_get_child_method_ClipNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_clip_node_get_child"
+extern "C" fn c_gsk_clip_node_get_child_method_ClipNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_clip_node_get_child"
 
 ///|
 /// Gets the child node that is getting clipped by the given @node.
@@ -2082,7 +2148,9 @@ pub fn ClipNode::child(self : ClipNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_clip_node_get_clip_method_ClipNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_clip_node_get_clip"
+extern "C" fn c_gsk_clip_node_get_clip_method_ClipNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_clip_node_get_clip"
 
 ///|
 /// Retrieves the clip rectangle for @node.
@@ -2106,23 +2174,27 @@ pub struct ColorMatrixNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskColorMatrixNode` handle.
-pub fn ColorMatrixNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ColorMatrixNode {
+pub fn ColorMatrixNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ColorMatrixNode {
   ColorMatrixNode(handle)
 }
 
 ///|
 /// The underlying `GskColorMatrixNode` handle.
-pub fn ColorMatrixNode::as_boxed(self : ColorMatrixNode) -> @LinuxRuntime.BoxedHandle {
+pub fn ColorMatrixNode::as_boxed(
+  self : ColorMatrixNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ColorMatrixNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ColorMatrixNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ColorMatrixNode with equal(self, other) {
+pub impl Eq for ColorMatrixNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2130,7 +2202,7 @@ pub impl Eq for ColorMatrixNode with equal(self, other) {
 pub extend ColorMatrixNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ColorMatrixNode with hash_combine(self, hasher) {
+pub impl Hash for ColorMatrixNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2138,7 +2210,7 @@ pub impl Hash for ColorMatrixNode with hash_combine(self, hasher) {
 pub extend ColorMatrixNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ColorMatrixNode with output(self, logger) {
+pub impl Show for ColorMatrixNode with fn output(self, logger) {
   logger.write_string("ColorMatrixNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2146,7 +2218,7 @@ pub impl Show for ColorMatrixNode with output(self, logger) {
 pub extend ColorMatrixNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ColorMatrixNode with to_repr(self) {
+pub impl @debug.Debug for ColorMatrixNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2163,21 +2235,24 @@ pub fn ColorMatrixNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ColorMatrixNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ColorMatrixNode with fn from_boxed(h) {
   ColorMatrixNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ColorMatrixNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ColorMatrixNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ColorMatrixNode_get_type())
 }
 
+///|
 pub(open) trait IsColorMatrixNode: IsRenderNode {
-  as_gsk_color_matrix_node(Self) -> ColorMatrixNode
+  fn as_gsk_color_matrix_node(Self) -> ColorMatrixNode
 }
 
 ///|
-pub impl IsColorMatrixNode for ColorMatrixNode with as_gsk_color_matrix_node(self) {
+pub impl IsColorMatrixNode for ColorMatrixNode with fn as_gsk_color_matrix_node(
+  self,
+) {
   self
 }
 
@@ -2185,7 +2260,7 @@ pub impl IsColorMatrixNode for ColorMatrixNode with as_gsk_color_matrix_node(sel
 pub extend ColorMatrixNode with IsColorMatrixNode::{as_gsk_color_matrix_node}
 
 ///|
-pub impl IsRenderNode for ColorMatrixNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for ColorMatrixNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -2205,18 +2280,28 @@ pub fn[S : IsRenderNode] ColorMatrixNode::cast(obj : S) -> ColorMatrixNode? {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_gsk_color_matrix_node_new_constructor_ColorMatrixNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_matrix_node_new"
+extern "C" fn c_gsk_color_matrix_node_new_constructor_ColorMatrixNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_matrix_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will drawn the @child with
 /// @color_matrix.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.ColorMatrixNode.new.html>
-pub fn ColorMatrixNode::new(child : RenderNode, color_matrix : @Graphene.Matrix, color_offset : @Graphene.Vec4) -> ColorMatrixNode {
+pub fn ColorMatrixNode::new(
+  child : RenderNode,
+  color_matrix : @Graphene.Matrix,
+  color_offset : @Graphene.Vec4,
+) -> ColorMatrixNode {
   let arg_0 = child.as_boxed()
   let arg_1 = color_matrix.as_boxed()
   let arg_2 = color_offset.as_boxed()
-  let raw = c_gsk_color_matrix_node_new_constructor_ColorMatrixNode(arg_0, arg_1, arg_2)
+  let raw = c_gsk_color_matrix_node_new_constructor_ColorMatrixNode(
+    arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
@@ -2228,7 +2313,9 @@ pub fn ColorMatrixNode::new(child : RenderNode, color_matrix : @Graphene.Matrix,
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_color_matrix_node_get_child_method_ColorMatrixNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_matrix_node_get_child"
+extern "C" fn c_gsk_color_matrix_node_get_child_method_ColorMatrixNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_matrix_node_get_child"
 
 ///|
 /// Gets the child node that is getting its colors modified by the given @node.
@@ -2246,15 +2333,21 @@ pub fn ColorMatrixNode::child(self : ColorMatrixNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_color_matrix_node_get_color_matrix_method_ColorMatrixNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_matrix_node_get_color_matrix"
+extern "C" fn c_gsk_color_matrix_node_get_color_matrix_method_ColorMatrixNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_matrix_node_get_color_matrix"
 
 ///|
 /// Retrieves the color matrix used by the @node.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ColorMatrixNode.get_color_matrix.html>
-pub fn ColorMatrixNode::color_matrix(self : ColorMatrixNode) -> @Graphene.Matrix {
+pub fn ColorMatrixNode::color_matrix(
+  self : ColorMatrixNode,
+) -> @Graphene.Matrix {
   let self_h = self.0
-  let raw = c_gsk_color_matrix_node_get_color_matrix_method_ColorMatrixNode(self_h)
+  let raw = c_gsk_color_matrix_node_get_color_matrix_method_ColorMatrixNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Graphene.Matrix::from_boxed(h)
@@ -2264,7 +2357,9 @@ pub fn ColorMatrixNode::color_matrix(self : ColorMatrixNode) -> @Graphene.Matrix
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_color_matrix_node_get_color_offset_method_ColorMatrixNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_matrix_node_get_color_offset"
+extern "C" fn c_gsk_color_matrix_node_get_color_offset_method_ColorMatrixNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_matrix_node_get_color_offset"
 
 ///|
 /// Retrieves the color offset used by the @node.
@@ -2272,7 +2367,9 @@ extern "C" fn c_gsk_color_matrix_node_get_color_offset_method_ColorMatrixNode(se
 /// Docs: <https://docs.gtk.org/gsk4/method.ColorMatrixNode.get_color_offset.html>
 pub fn ColorMatrixNode::color_offset(self : ColorMatrixNode) -> @Graphene.Vec4 {
   let self_h = self.0
-  let raw = c_gsk_color_matrix_node_get_color_offset_method_ColorMatrixNode(self_h)
+  let raw = c_gsk_color_matrix_node_get_color_offset_method_ColorMatrixNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Graphene.Vec4::from_boxed(h)
@@ -2299,12 +2396,12 @@ pub fn ColorNode::as_boxed(self : ColorNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ColorNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ColorNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ColorNode with equal(self, other) {
+pub impl Eq for ColorNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2312,7 +2409,7 @@ pub impl Eq for ColorNode with equal(self, other) {
 pub extend ColorNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ColorNode with hash_combine(self, hasher) {
+pub impl Hash for ColorNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2320,7 +2417,7 @@ pub impl Hash for ColorNode with hash_combine(self, hasher) {
 pub extend ColorNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ColorNode with output(self, logger) {
+pub impl Show for ColorNode with fn output(self, logger) {
   logger.write_string("ColorNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2328,7 +2425,7 @@ pub impl Show for ColorNode with output(self, logger) {
 pub extend ColorNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ColorNode with to_repr(self) {
+pub impl @debug.Debug for ColorNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2345,21 +2442,22 @@ pub fn ColorNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ColorNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ColorNode with fn from_boxed(h) {
   ColorNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ColorNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ColorNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ColorNode_get_type())
 }
 
+///|
 pub(open) trait IsColorNode: IsRenderNode {
-  as_gsk_color_node(Self) -> ColorNode
+  fn as_gsk_color_node(Self) -> ColorNode
 }
 
 ///|
-pub impl IsColorNode for ColorNode with as_gsk_color_node(self) {
+pub impl IsColorNode for ColorNode with fn as_gsk_color_node(self) {
   self
 }
 
@@ -2367,7 +2465,7 @@ pub impl IsColorNode for ColorNode with as_gsk_color_node(self) {
 pub extend ColorNode with IsColorNode::{as_gsk_color_node}
 
 ///|
-pub impl IsRenderNode for ColorNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for ColorNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -2387,7 +2485,10 @@ pub fn[S : IsRenderNode] ColorNode::cast(obj : S) -> ColorNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_color_node_new_constructor_ColorNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_node_new"
+extern "C" fn c_gsk_color_node_new_constructor_ColorNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will render the color specified by @rgba into
@@ -2408,7 +2509,9 @@ pub fn ColorNode::new(rgba : @Gdk.RGBA, bounds : @Graphene.Rect) -> ColorNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_color_node_get_color_method_ColorNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_node_get_color"
+extern "C" fn c_gsk_color_node_get_color_method_ColorNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_color_node_get_color"
 
 ///|
 /// Retrieves the color of the given @node.
@@ -2432,23 +2535,27 @@ pub struct ConicGradientNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskConicGradientNode` handle.
-pub fn ConicGradientNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ConicGradientNode {
+pub fn ConicGradientNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ConicGradientNode {
   ConicGradientNode(handle)
 }
 
 ///|
 /// The underlying `GskConicGradientNode` handle.
-pub fn ConicGradientNode::as_boxed(self : ConicGradientNode) -> @LinuxRuntime.BoxedHandle {
+pub fn ConicGradientNode::as_boxed(
+  self : ConicGradientNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ConicGradientNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ConicGradientNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ConicGradientNode with equal(self, other) {
+pub impl Eq for ConicGradientNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2456,7 +2563,7 @@ pub impl Eq for ConicGradientNode with equal(self, other) {
 pub extend ConicGradientNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ConicGradientNode with hash_combine(self, hasher) {
+pub impl Hash for ConicGradientNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2464,15 +2571,17 @@ pub impl Hash for ConicGradientNode with hash_combine(self, hasher) {
 pub extend ConicGradientNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ConicGradientNode with output(self, logger) {
-  logger.write_string("ConicGradientNode@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for ConicGradientNode with fn output(self, logger) {
+  logger.write_string(
+    "ConicGradientNode@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend ConicGradientNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ConicGradientNode with to_repr(self) {
+pub impl @debug.Debug for ConicGradientNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2489,29 +2598,34 @@ pub fn ConicGradientNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ConicGradientNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ConicGradientNode with fn from_boxed(h) {
   ConicGradientNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ConicGradientNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ConicGradientNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ConicGradientNode_get_type())
 }
 
+///|
 pub(open) trait IsConicGradientNode: IsRenderNode {
-  as_gsk_conic_gradient_node(Self) -> ConicGradientNode
+  fn as_gsk_conic_gradient_node(Self) -> ConicGradientNode
 }
 
 ///|
-pub impl IsConicGradientNode for ConicGradientNode with as_gsk_conic_gradient_node(self) {
+pub impl IsConicGradientNode for ConicGradientNode with fn as_gsk_conic_gradient_node(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ConicGradientNode with IsConicGradientNode::{as_gsk_conic_gradient_node}
+pub extend ConicGradientNode with IsConicGradientNode::{
+  as_gsk_conic_gradient_node,
+}
 
 ///|
-pub impl IsRenderNode for ConicGradientNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for ConicGradientNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -2531,20 +2645,36 @@ pub fn[S : IsRenderNode] ConicGradientNode::cast(obj : S) -> ConicGradientNode? 
 
 ///|
 #borrow(p_0, p_1, p_3)
-extern "C" fn c_gsk_conic_gradient_node_new_constructor_ConicGradientNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Float, p_3 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_gsk_conic_gradient_node_new"
+extern "C" fn c_gsk_conic_gradient_node_new_constructor_ConicGradientNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Float,
+  p_3 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_conic_gradient_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that draws a conic gradient.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.ConicGradientNode.new.html>
-pub fn ConicGradientNode::new(bounds : @Graphene.Rect, center : @Graphene.Point, rotation : Float, color_stops : ArrayView[ColorStop]) -> ConicGradientNode {
+pub fn ConicGradientNode::new(
+  bounds : @Graphene.Rect,
+  center : @Graphene.Point,
+  rotation : Float,
+  color_stops : ArrayView[ColorStop],
+) -> ConicGradientNode {
   let arg_0 = bounds.as_boxed()
   let arg_1 = center.as_boxed()
-  let arg_3 = FixedArray::makei((color_stops).length(), fn(idx_) { (color_stops)[idx_].as_boxed() })
-  let raw = c_gsk_conic_gradient_node_new_constructor_ConicGradientNode(arg_0, arg_1, rotation, arg_3)
+  let arg_3 = FixedArray::makei(color_stops.length(), fn(idx_) {
+    color_stops[idx_].as_boxed()
+  })
+  let raw = c_gsk_conic_gradient_node_new_constructor_ConicGradientNode(
+    arg_0, arg_1, rotation, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
-  for x_ in arg_3 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_3 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => ConicGradientNode::from_boxed(h)
     None => abort("unexpected NULL from gsk_conic_gradient_node_new")
@@ -2553,7 +2683,9 @@ pub fn ConicGradientNode::new(bounds : @Graphene.Rect, center : @Graphene.Point,
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_conic_gradient_node_get_angle_method_ConicGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_conic_gradient_node_get_angle"
+extern "C" fn c_gsk_conic_gradient_node_get_angle_method_ConicGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_conic_gradient_node_get_angle"
 
 ///|
 /// Retrieves the angle for the gradient in radians, normalized in [0, 2 * PI].
@@ -2568,7 +2700,9 @@ pub fn ConicGradientNode::angle(self : ConicGradientNode) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_conic_gradient_node_get_center_method_ConicGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_conic_gradient_node_get_center"
+extern "C" fn c_gsk_conic_gradient_node_get_center_method_ConicGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_conic_gradient_node_get_center"
 
 ///|
 /// Retrieves the center pointer for the gradient.
@@ -2576,7 +2710,9 @@ extern "C" fn c_gsk_conic_gradient_node_get_center_method_ConicGradientNode(self
 /// Docs: <https://docs.gtk.org/gsk4/method.ConicGradientNode.get_center.html>
 pub fn ConicGradientNode::center(self : ConicGradientNode) -> @Graphene.Point {
   let self_h = self.0
-  let raw = c_gsk_conic_gradient_node_get_center_method_ConicGradientNode(self_h)
+  let raw = c_gsk_conic_gradient_node_get_center_method_ConicGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Graphene.Point::from_boxed(h)
@@ -2586,7 +2722,9 @@ pub fn ConicGradientNode::center(self : ConicGradientNode) -> @Graphene.Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_conic_gradient_node_get_n_color_stops_method_ConicGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_conic_gradient_node_get_n_color_stops"
+extern "C" fn c_gsk_conic_gradient_node_get_n_color_stops_method_ConicGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_conic_gradient_node_get_n_color_stops"
 
 ///|
 /// Retrieves the number of color stops in the gradient.
@@ -2594,14 +2732,18 @@ extern "C" fn c_gsk_conic_gradient_node_get_n_color_stops_method_ConicGradientNo
 /// Docs: <https://docs.gtk.org/gsk4/method.ConicGradientNode.get_n_color_stops.html>
 pub fn ConicGradientNode::n_color_stops(self : ConicGradientNode) -> UInt64 {
   let self_h = self.0
-  let raw = c_gsk_conic_gradient_node_get_n_color_stops_method_ConicGradientNode(self_h)
+  let raw = c_gsk_conic_gradient_node_get_n_color_stops_method_ConicGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_conic_gradient_node_get_rotation_method_ConicGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_conic_gradient_node_get_rotation"
+extern "C" fn c_gsk_conic_gradient_node_get_rotation_method_ConicGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_conic_gradient_node_get_rotation"
 
 ///|
 /// Retrieves the rotation for the gradient in degrees.
@@ -2609,7 +2751,9 @@ extern "C" fn c_gsk_conic_gradient_node_get_rotation_method_ConicGradientNode(se
 /// Docs: <https://docs.gtk.org/gsk4/method.ConicGradientNode.get_rotation.html>
 pub fn ConicGradientNode::rotation(self : ConicGradientNode) -> Float {
   let self_h = self.0
-  let raw = c_gsk_conic_gradient_node_get_rotation_method_ConicGradientNode(self_h)
+  let raw = c_gsk_conic_gradient_node_get_rotation_method_ConicGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
@@ -2622,23 +2766,27 @@ pub struct ContainerNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskContainerNode` handle.
-pub fn ContainerNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ContainerNode {
+pub fn ContainerNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ContainerNode {
   ContainerNode(handle)
 }
 
 ///|
 /// The underlying `GskContainerNode` handle.
-pub fn ContainerNode::as_boxed(self : ContainerNode) -> @LinuxRuntime.BoxedHandle {
+pub fn ContainerNode::as_boxed(
+  self : ContainerNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ContainerNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ContainerNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ContainerNode with equal(self, other) {
+pub impl Eq for ContainerNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2646,7 +2794,7 @@ pub impl Eq for ContainerNode with equal(self, other) {
 pub extend ContainerNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ContainerNode with hash_combine(self, hasher) {
+pub impl Hash for ContainerNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2654,7 +2802,7 @@ pub impl Hash for ContainerNode with hash_combine(self, hasher) {
 pub extend ContainerNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ContainerNode with output(self, logger) {
+pub impl Show for ContainerNode with fn output(self, logger) {
   logger.write_string("ContainerNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2662,7 +2810,7 @@ pub impl Show for ContainerNode with output(self, logger) {
 pub extend ContainerNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ContainerNode with to_repr(self) {
+pub impl @debug.Debug for ContainerNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2679,21 +2827,22 @@ pub fn ContainerNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ContainerNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ContainerNode with fn from_boxed(h) {
   ContainerNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ContainerNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ContainerNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ContainerNode_get_type())
 }
 
+///|
 pub(open) trait IsContainerNode: IsRenderNode {
-  as_gsk_container_node(Self) -> ContainerNode
+  fn as_gsk_container_node(Self) -> ContainerNode
 }
 
 ///|
-pub impl IsContainerNode for ContainerNode with as_gsk_container_node(self) {
+pub impl IsContainerNode for ContainerNode with fn as_gsk_container_node(self) {
   self
 }
 
@@ -2701,7 +2850,7 @@ pub impl IsContainerNode for ContainerNode with as_gsk_container_node(self) {
 pub extend ContainerNode with IsContainerNode::{as_gsk_container_node}
 
 ///|
-pub impl IsRenderNode for ContainerNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for ContainerNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -2721,13 +2870,19 @@ pub fn[S : IsRenderNode] ContainerNode::cast(obj : S) -> ContainerNode? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_container_node_get_child_method_ContainerNode(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gsk_container_node_get_child"
+extern "C" fn c_gsk_container_node_get_child_method_ContainerNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_container_node_get_child"
 
 ///|
 /// Gets one of the children of @container.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ContainerNode.get_child.html>
-pub fn ContainerNode::get_child(self : ContainerNode, idx : UInt) -> RenderNode {
+pub fn ContainerNode::get_child(
+  self : ContainerNode,
+  idx : UInt32,
+) -> RenderNode {
   let self_h = self.0
   let raw = c_gsk_container_node_get_child_method_ContainerNode(self_h, idx)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2739,13 +2894,15 @@ pub fn ContainerNode::get_child(self : ContainerNode, idx : UInt) -> RenderNode 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_container_node_get_n_children_method_ContainerNode(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gsk_container_node_get_n_children"
+extern "C" fn c_gsk_container_node_get_n_children_method_ContainerNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gsk_container_node_get_n_children"
 
 ///|
 /// Retrieves the number of direct children of @node.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ContainerNode.get_n_children.html>
-pub fn ContainerNode::n_children(self : ContainerNode) -> UInt {
+pub fn ContainerNode::n_children(self : ContainerNode) -> UInt32 {
   let self_h = self.0
   let raw = c_gsk_container_node_get_n_children_method_ContainerNode(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2760,23 +2917,27 @@ pub struct CrossFadeNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskCrossFadeNode` handle.
-pub fn CrossFadeNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> CrossFadeNode {
+pub fn CrossFadeNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> CrossFadeNode {
   CrossFadeNode(handle)
 }
 
 ///|
 /// The underlying `GskCrossFadeNode` handle.
-pub fn CrossFadeNode::as_boxed(self : CrossFadeNode) -> @LinuxRuntime.BoxedHandle {
+pub fn CrossFadeNode::as_boxed(
+  self : CrossFadeNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for CrossFadeNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for CrossFadeNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for CrossFadeNode with equal(self, other) {
+pub impl Eq for CrossFadeNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2784,7 +2945,7 @@ pub impl Eq for CrossFadeNode with equal(self, other) {
 pub extend CrossFadeNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CrossFadeNode with hash_combine(self, hasher) {
+pub impl Hash for CrossFadeNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2792,7 +2953,7 @@ pub impl Hash for CrossFadeNode with hash_combine(self, hasher) {
 pub extend CrossFadeNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CrossFadeNode with output(self, logger) {
+pub impl Show for CrossFadeNode with fn output(self, logger) {
   logger.write_string("CrossFadeNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2800,7 +2961,7 @@ pub impl Show for CrossFadeNode with output(self, logger) {
 pub extend CrossFadeNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CrossFadeNode with to_repr(self) {
+pub impl @debug.Debug for CrossFadeNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2817,21 +2978,22 @@ pub fn CrossFadeNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for CrossFadeNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for CrossFadeNode with fn from_boxed(h) {
   CrossFadeNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for CrossFadeNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for CrossFadeNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_CrossFadeNode_get_type())
 }
 
+///|
 pub(open) trait IsCrossFadeNode: IsRenderNode {
-  as_gsk_cross_fade_node(Self) -> CrossFadeNode
+  fn as_gsk_cross_fade_node(Self) -> CrossFadeNode
 }
 
 ///|
-pub impl IsCrossFadeNode for CrossFadeNode with as_gsk_cross_fade_node(self) {
+pub impl IsCrossFadeNode for CrossFadeNode with fn as_gsk_cross_fade_node(self) {
   self
 }
 
@@ -2839,7 +3001,7 @@ pub impl IsCrossFadeNode for CrossFadeNode with as_gsk_cross_fade_node(self) {
 pub extend CrossFadeNode with IsCrossFadeNode::{as_gsk_cross_fade_node}
 
 ///|
-pub impl IsRenderNode for CrossFadeNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for CrossFadeNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -2859,16 +3021,26 @@ pub fn[S : IsRenderNode] CrossFadeNode::cast(obj : S) -> CrossFadeNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_cross_fade_node_new_constructor_CrossFadeNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cross_fade_node_new"
+extern "C" fn c_gsk_cross_fade_node_new_constructor_CrossFadeNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cross_fade_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will do a cross-fade between @start and @end.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.CrossFadeNode.new.html>
-pub fn CrossFadeNode::new(start : RenderNode, end : RenderNode, progress : Float) -> CrossFadeNode {
+pub fn CrossFadeNode::new(
+  start : RenderNode,
+  end : RenderNode,
+  progress : Float,
+) -> CrossFadeNode {
   let arg_0 = start.as_boxed()
   let arg_1 = end.as_boxed()
-  let raw = c_gsk_cross_fade_node_new_constructor_CrossFadeNode(arg_0, arg_1, progress)
+  let raw = c_gsk_cross_fade_node_new_constructor_CrossFadeNode(
+    arg_0, arg_1, progress,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -2879,7 +3051,9 @@ pub fn CrossFadeNode::new(start : RenderNode, end : RenderNode, progress : Float
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_cross_fade_node_get_end_child_method_CrossFadeNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cross_fade_node_get_end_child"
+extern "C" fn c_gsk_cross_fade_node_get_end_child_method_CrossFadeNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cross_fade_node_get_end_child"
 
 ///|
 /// Retrieves the child `GskRenderNode` at the end of the cross-fade.
@@ -2897,7 +3071,9 @@ pub fn CrossFadeNode::end_child(self : CrossFadeNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_cross_fade_node_get_progress_method_CrossFadeNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_cross_fade_node_get_progress"
+extern "C" fn c_gsk_cross_fade_node_get_progress_method_CrossFadeNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_cross_fade_node_get_progress"
 
 ///|
 /// Retrieves the progress value of the cross fade.
@@ -2912,7 +3088,9 @@ pub fn CrossFadeNode::progress(self : CrossFadeNode) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_cross_fade_node_get_start_child_method_CrossFadeNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cross_fade_node_get_start_child"
+extern "C" fn c_gsk_cross_fade_node_get_start_child_method_CrossFadeNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_cross_fade_node_get_start_child"
 
 ///|
 /// Retrieves the child `GskRenderNode` at the beginning of the cross-fade.
@@ -2948,12 +3126,12 @@ pub fn DebugNode::as_boxed(self : DebugNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for DebugNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for DebugNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for DebugNode with equal(self, other) {
+pub impl Eq for DebugNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2961,7 +3139,7 @@ pub impl Eq for DebugNode with equal(self, other) {
 pub extend DebugNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DebugNode with hash_combine(self, hasher) {
+pub impl Hash for DebugNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2969,7 +3147,7 @@ pub impl Hash for DebugNode with hash_combine(self, hasher) {
 pub extend DebugNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DebugNode with output(self, logger) {
+pub impl Show for DebugNode with fn output(self, logger) {
   logger.write_string("DebugNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2977,7 +3155,7 @@ pub impl Show for DebugNode with output(self, logger) {
 pub extend DebugNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DebugNode with to_repr(self) {
+pub impl @debug.Debug for DebugNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2994,21 +3172,22 @@ pub fn DebugNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for DebugNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for DebugNode with fn from_boxed(h) {
   DebugNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for DebugNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for DebugNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_DebugNode_get_type())
 }
 
+///|
 pub(open) trait IsDebugNode: IsRenderNode {
-  as_gsk_debug_node(Self) -> DebugNode
+  fn as_gsk_debug_node(Self) -> DebugNode
 }
 
 ///|
-pub impl IsDebugNode for DebugNode with as_gsk_debug_node(self) {
+pub impl IsDebugNode for DebugNode with fn as_gsk_debug_node(self) {
   self
 }
 
@@ -3016,7 +3195,7 @@ pub impl IsDebugNode for DebugNode with as_gsk_debug_node(self) {
 pub extend DebugNode with IsDebugNode::{as_gsk_debug_node}
 
 ///|
-pub impl IsRenderNode for DebugNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for DebugNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -3036,7 +3215,9 @@ pub fn[S : IsRenderNode] DebugNode::cast(obj : S) -> DebugNode? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_debug_node_get_child_method_DebugNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_debug_node_get_child"
+extern "C" fn c_gsk_debug_node_get_child_method_DebugNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_debug_node_get_child"
 
 ///|
 /// Gets the child node that is getting drawn by the given @node.
@@ -3054,7 +3235,9 @@ pub fn DebugNode::child(self : DebugNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_debug_node_get_message_method_DebugNode(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gsk_debug_node_get_message"
+extern "C" fn c_gsk_debug_node_get_message_method_DebugNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gsk_debug_node_get_message"
 
 ///|
 /// Gets the debug message that was set on this node
@@ -3087,12 +3270,12 @@ pub fn FillNode::as_boxed(self : FillNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for FillNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for FillNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for FillNode with equal(self, other) {
+pub impl Eq for FillNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3100,7 +3283,7 @@ pub impl Eq for FillNode with equal(self, other) {
 pub extend FillNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FillNode with hash_combine(self, hasher) {
+pub impl Hash for FillNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3108,7 +3291,7 @@ pub impl Hash for FillNode with hash_combine(self, hasher) {
 pub extend FillNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FillNode with output(self, logger) {
+pub impl Show for FillNode with fn output(self, logger) {
   logger.write_string("FillNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3116,7 +3299,7 @@ pub impl Show for FillNode with output(self, logger) {
 pub extend FillNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FillNode with to_repr(self) {
+pub impl @debug.Debug for FillNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3133,21 +3316,22 @@ pub fn FillNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FillNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for FillNode with fn from_boxed(h) {
   FillNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for FillNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for FillNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FillNode_get_type())
 }
 
+///|
 pub(open) trait IsFillNode: IsRenderNode {
-  as_gsk_fill_node(Self) -> FillNode
+  fn as_gsk_fill_node(Self) -> FillNode
 }
 
 ///|
-pub impl IsFillNode for FillNode with as_gsk_fill_node(self) {
+pub impl IsFillNode for FillNode with fn as_gsk_fill_node(self) {
   self
 }
 
@@ -3155,7 +3339,7 @@ pub impl IsFillNode for FillNode with as_gsk_fill_node(self) {
 pub extend FillNode with IsFillNode::{as_gsk_fill_node}
 
 ///|
-pub impl IsRenderNode for FillNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for FillNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -3175,17 +3359,29 @@ pub fn[S : IsRenderNode] FillNode::cast(obj : S) -> FillNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_fill_node_new_constructor_FillNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gsk_fill_node_new"
+extern "C" fn c_gsk_fill_node_new_constructor_FillNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_fill_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will fill the @child in the area
 /// given by @path and @fill_rule.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.FillNode.new.html>
-pub fn FillNode::new(child : RenderNode, path : Path, fill_rule : FillRule) -> FillNode {
+pub fn FillNode::new(
+  child : RenderNode,
+  path : Path,
+  fill_rule : FillRule,
+) -> FillNode {
   let arg_0 = child.as_boxed()
   let arg_1 = path.as_boxed()
-  let raw = c_gsk_fill_node_new_constructor_FillNode(arg_0, arg_1, fill_rule.to_raw())
+  let raw = c_gsk_fill_node_new_constructor_FillNode(
+    arg_0,
+    arg_1,
+    fill_rule.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -3196,7 +3392,9 @@ pub fn FillNode::new(child : RenderNode, path : Path, fill_rule : FillRule) -> F
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_fill_node_get_child_method_FillNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_fill_node_get_child"
+extern "C" fn c_gsk_fill_node_get_child_method_FillNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_fill_node_get_child"
 
 ///|
 /// Gets the child node that is getting drawn by the given @node.
@@ -3214,7 +3412,9 @@ pub fn FillNode::child(self : FillNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_fill_node_get_fill_rule_method_FillNode(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_fill_node_get_fill_rule"
+extern "C" fn c_gsk_fill_node_get_fill_rule_method_FillNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_fill_node_get_fill_rule"
 
 ///|
 /// Retrieves the fill rule used to determine how the path is filled.
@@ -3229,7 +3429,9 @@ pub fn FillNode::fill_rule(self : FillNode) -> FillRule {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_fill_node_get_path_method_FillNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_fill_node_get_path"
+extern "C" fn c_gsk_fill_node_get_path_method_FillNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_fill_node_get_path"
 
 ///|
 /// Retrieves the path used to describe the area filled with the contents of
@@ -3254,7 +3456,9 @@ pub struct GLShaderNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskGLShaderNode` handle.
-pub fn GLShaderNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> GLShaderNode {
+pub fn GLShaderNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> GLShaderNode {
   GLShaderNode(handle)
 }
 
@@ -3265,12 +3469,12 @@ pub fn GLShaderNode::as_boxed(self : GLShaderNode) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for GLShaderNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for GLShaderNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for GLShaderNode with equal(self, other) {
+pub impl Eq for GLShaderNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3278,7 +3482,7 @@ pub impl Eq for GLShaderNode with equal(self, other) {
 pub extend GLShaderNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GLShaderNode with hash_combine(self, hasher) {
+pub impl Hash for GLShaderNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3286,7 +3490,7 @@ pub impl Hash for GLShaderNode with hash_combine(self, hasher) {
 pub extend GLShaderNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GLShaderNode with output(self, logger) {
+pub impl Show for GLShaderNode with fn output(self, logger) {
   logger.write_string("GLShaderNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3294,7 +3498,7 @@ pub impl Show for GLShaderNode with output(self, logger) {
 pub extend GLShaderNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GLShaderNode with to_repr(self) {
+pub impl @debug.Debug for GLShaderNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3311,21 +3515,22 @@ pub fn GLShaderNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GLShaderNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for GLShaderNode with fn from_boxed(h) {
   GLShaderNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for GLShaderNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for GLShaderNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GLShaderNode_get_type())
 }
 
+///|
 pub(open) trait IsGLShaderNode: IsRenderNode {
-  as_gsk_gl_shader_node(Self) -> GLShaderNode
+  fn as_gsk_gl_shader_node(Self) -> GLShaderNode
 }
 
 ///|
-pub impl IsGLShaderNode for GLShaderNode with as_gsk_gl_shader_node(self) {
+pub impl IsGLShaderNode for GLShaderNode with fn as_gsk_gl_shader_node(self) {
   self
 }
 
@@ -3333,7 +3538,7 @@ pub impl IsGLShaderNode for GLShaderNode with as_gsk_gl_shader_node(self) {
 pub extend GLShaderNode with IsGLShaderNode::{as_gsk_gl_shader_node}
 
 ///|
-pub impl IsRenderNode for GLShaderNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for GLShaderNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -3353,7 +3558,9 @@ pub fn[S : IsRenderNode] GLShaderNode::cast(obj : S) -> GLShaderNode? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_node_get_args_method_GLShaderNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_node_get_args"
+extern "C" fn c_gsk_gl_shader_node_get_args_method_GLShaderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_node_get_args"
 
 ///|
 /// Gets args for the node.
@@ -3371,13 +3578,16 @@ pub fn GLShaderNode::args(self : GLShaderNode) -> Bytes {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_node_get_child_method_GLShaderNode(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_node_get_child"
+extern "C" fn c_gsk_gl_shader_node_get_child_method_GLShaderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_node_get_child"
 
 ///|
 /// Gets one of the children.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.GLShaderNode.get_child.html>
-pub fn GLShaderNode::get_child(self : GLShaderNode, idx : UInt) -> RenderNode {
+pub fn GLShaderNode::get_child(self : GLShaderNode, idx : UInt32) -> RenderNode {
   let self_h = self.0
   let raw = c_gsk_gl_shader_node_get_child_method_GLShaderNode(self_h, idx)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -3389,13 +3599,15 @@ pub fn GLShaderNode::get_child(self : GLShaderNode, idx : UInt) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_node_get_n_children_method_GLShaderNode(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gsk_gl_shader_node_get_n_children"
+extern "C" fn c_gsk_gl_shader_node_get_n_children_method_GLShaderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gsk_gl_shader_node_get_n_children"
 
 ///|
 /// Returns the number of children
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.GLShaderNode.get_n_children.html>
-pub fn GLShaderNode::n_children(self : GLShaderNode) -> UInt {
+pub fn GLShaderNode::n_children(self : GLShaderNode) -> UInt32 {
   let self_h = self.0
   let raw = c_gsk_gl_shader_node_get_n_children_method_GLShaderNode(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -3404,7 +3616,9 @@ pub fn GLShaderNode::n_children(self : GLShaderNode) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_node_get_shader_method_GLShaderNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_node_get_shader"
+extern "C" fn c_gsk_gl_shader_node_get_shader_method_GLShaderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_node_get_shader"
 
 ///|
 /// Gets shader code for the node.
@@ -3428,23 +3642,27 @@ pub struct InsetShadowNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskInsetShadowNode` handle.
-pub fn InsetShadowNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> InsetShadowNode {
+pub fn InsetShadowNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> InsetShadowNode {
   InsetShadowNode(handle)
 }
 
 ///|
 /// The underlying `GskInsetShadowNode` handle.
-pub fn InsetShadowNode::as_boxed(self : InsetShadowNode) -> @LinuxRuntime.BoxedHandle {
+pub fn InsetShadowNode::as_boxed(
+  self : InsetShadowNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for InsetShadowNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for InsetShadowNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for InsetShadowNode with equal(self, other) {
+pub impl Eq for InsetShadowNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3452,7 +3670,7 @@ pub impl Eq for InsetShadowNode with equal(self, other) {
 pub extend InsetShadowNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for InsetShadowNode with hash_combine(self, hasher) {
+pub impl Hash for InsetShadowNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3460,7 +3678,7 @@ pub impl Hash for InsetShadowNode with hash_combine(self, hasher) {
 pub extend InsetShadowNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for InsetShadowNode with output(self, logger) {
+pub impl Show for InsetShadowNode with fn output(self, logger) {
   logger.write_string("InsetShadowNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3468,7 +3686,7 @@ pub impl Show for InsetShadowNode with output(self, logger) {
 pub extend InsetShadowNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for InsetShadowNode with to_repr(self) {
+pub impl @debug.Debug for InsetShadowNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3485,21 +3703,24 @@ pub fn InsetShadowNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for InsetShadowNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for InsetShadowNode with fn from_boxed(h) {
   InsetShadowNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for InsetShadowNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for InsetShadowNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_InsetShadowNode_get_type())
 }
 
+///|
 pub(open) trait IsInsetShadowNode: IsRenderNode {
-  as_gsk_inset_shadow_node(Self) -> InsetShadowNode
+  fn as_gsk_inset_shadow_node(Self) -> InsetShadowNode
 }
 
 ///|
-pub impl IsInsetShadowNode for InsetShadowNode with as_gsk_inset_shadow_node(self) {
+pub impl IsInsetShadowNode for InsetShadowNode with fn as_gsk_inset_shadow_node(
+  self,
+) {
   self
 }
 
@@ -3507,7 +3728,7 @@ pub impl IsInsetShadowNode for InsetShadowNode with as_gsk_inset_shadow_node(sel
 pub extend InsetShadowNode with IsInsetShadowNode::{as_gsk_inset_shadow_node}
 
 ///|
-pub impl IsRenderNode for InsetShadowNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for InsetShadowNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -3527,17 +3748,33 @@ pub fn[S : IsRenderNode] InsetShadowNode::cast(obj : S) -> InsetShadowNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_inset_shadow_node_new_constructor_InsetShadowNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Float, p_3 : Float, p_4 : Float, p_5 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_inset_shadow_node_new"
+extern "C" fn c_gsk_inset_shadow_node_new_constructor_InsetShadowNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_inset_shadow_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will render an inset shadow
 /// into the box given by @outline.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.InsetShadowNode.new.html>
-pub fn InsetShadowNode::new(outline : RoundedRect, color : @Gdk.RGBA, dx : Float, dy : Float, spread : Float, blur_radius : Float) -> InsetShadowNode {
+pub fn InsetShadowNode::new(
+  outline : RoundedRect,
+  color : @Gdk.RGBA,
+  dx : Float,
+  dy : Float,
+  spread : Float,
+  blur_radius : Float,
+) -> InsetShadowNode {
   let arg_0 = outline.as_boxed()
   let arg_1 = color.as_boxed()
-  let raw = c_gsk_inset_shadow_node_new_constructor_InsetShadowNode(arg_0, arg_1, dx, dy, spread, blur_radius)
+  let raw = c_gsk_inset_shadow_node_new_constructor_InsetShadowNode(
+    arg_0, arg_1, dx, dy, spread, blur_radius,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -3548,7 +3785,9 @@ pub fn InsetShadowNode::new(outline : RoundedRect, color : @Gdk.RGBA, dx : Float
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_inset_shadow_node_get_blur_radius_method_InsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_inset_shadow_node_get_blur_radius"
+extern "C" fn c_gsk_inset_shadow_node_get_blur_radius_method_InsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_inset_shadow_node_get_blur_radius"
 
 ///|
 /// Retrieves the blur radius to apply to the shadow.
@@ -3556,14 +3795,18 @@ extern "C" fn c_gsk_inset_shadow_node_get_blur_radius_method_InsetShadowNode(sel
 /// Docs: <https://docs.gtk.org/gsk4/method.InsetShadowNode.get_blur_radius.html>
 pub fn InsetShadowNode::blur_radius(self : InsetShadowNode) -> Float {
   let self_h = self.0
-  let raw = c_gsk_inset_shadow_node_get_blur_radius_method_InsetShadowNode(self_h)
+  let raw = c_gsk_inset_shadow_node_get_blur_radius_method_InsetShadowNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_inset_shadow_node_get_color_method_InsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_inset_shadow_node_get_color"
+extern "C" fn c_gsk_inset_shadow_node_get_color_method_InsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_inset_shadow_node_get_color"
 
 ///|
 /// Retrieves the color of the inset shadow.
@@ -3581,7 +3824,9 @@ pub fn InsetShadowNode::color(self : InsetShadowNode) -> @Gdk.RGBA {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_inset_shadow_node_get_dx_method_InsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_inset_shadow_node_get_dx"
+extern "C" fn c_gsk_inset_shadow_node_get_dx_method_InsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_inset_shadow_node_get_dx"
 
 ///|
 /// Retrieves the horizontal offset of the inset shadow.
@@ -3596,7 +3841,9 @@ pub fn InsetShadowNode::dx(self : InsetShadowNode) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_inset_shadow_node_get_dy_method_InsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_inset_shadow_node_get_dy"
+extern "C" fn c_gsk_inset_shadow_node_get_dy_method_InsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_inset_shadow_node_get_dy"
 
 ///|
 /// Retrieves the vertical offset of the inset shadow.
@@ -3611,7 +3858,9 @@ pub fn InsetShadowNode::dy(self : InsetShadowNode) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_inset_shadow_node_get_outline_method_InsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_inset_shadow_node_get_outline"
+extern "C" fn c_gsk_inset_shadow_node_get_outline_method_InsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_inset_shadow_node_get_outline"
 
 ///|
 /// Retrieves the outline rectangle of the inset shadow.
@@ -3629,7 +3878,9 @@ pub fn InsetShadowNode::outline(self : InsetShadowNode) -> RoundedRect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_inset_shadow_node_get_spread_method_InsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_inset_shadow_node_get_spread"
+extern "C" fn c_gsk_inset_shadow_node_get_spread_method_InsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_inset_shadow_node_get_spread"
 
 ///|
 /// Retrieves how much the shadow spreads inwards.
@@ -3650,23 +3901,27 @@ pub struct LinearGradientNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskLinearGradientNode` handle.
-pub fn LinearGradientNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> LinearGradientNode {
+pub fn LinearGradientNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> LinearGradientNode {
   LinearGradientNode(handle)
 }
 
 ///|
 /// The underlying `GskLinearGradientNode` handle.
-pub fn LinearGradientNode::as_boxed(self : LinearGradientNode) -> @LinuxRuntime.BoxedHandle {
+pub fn LinearGradientNode::as_boxed(
+  self : LinearGradientNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for LinearGradientNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for LinearGradientNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for LinearGradientNode with equal(self, other) {
+pub impl Eq for LinearGradientNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3674,7 +3929,7 @@ pub impl Eq for LinearGradientNode with equal(self, other) {
 pub extend LinearGradientNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for LinearGradientNode with hash_combine(self, hasher) {
+pub impl Hash for LinearGradientNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3682,15 +3937,17 @@ pub impl Hash for LinearGradientNode with hash_combine(self, hasher) {
 pub extend LinearGradientNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for LinearGradientNode with output(self, logger) {
-  logger.write_string("LinearGradientNode@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for LinearGradientNode with fn output(self, logger) {
+  logger.write_string(
+    "LinearGradientNode@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend LinearGradientNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for LinearGradientNode with to_repr(self) {
+pub impl @debug.Debug for LinearGradientNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3707,29 +3964,34 @@ pub fn LinearGradientNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for LinearGradientNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for LinearGradientNode with fn from_boxed(h) {
   LinearGradientNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for LinearGradientNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for LinearGradientNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_LinearGradientNode_get_type())
 }
 
+///|
 pub(open) trait IsLinearGradientNode: IsRenderNode {
-  as_gsk_linear_gradient_node(Self) -> LinearGradientNode
+  fn as_gsk_linear_gradient_node(Self) -> LinearGradientNode
 }
 
 ///|
-pub impl IsLinearGradientNode for LinearGradientNode with as_gsk_linear_gradient_node(self) {
+pub impl IsLinearGradientNode for LinearGradientNode with fn as_gsk_linear_gradient_node(
+  self,
+) {
   self
 }
 
 ///|
-pub extend LinearGradientNode with IsLinearGradientNode::{as_gsk_linear_gradient_node}
+pub extend LinearGradientNode with IsLinearGradientNode::{
+  as_gsk_linear_gradient_node,
+}
 
 ///|
-pub impl IsRenderNode for LinearGradientNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for LinearGradientNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -3738,7 +4000,9 @@ pub extend LinearGradientNode with IsRenderNode::{as_gsk_render_node}
 
 ///|
 /// Checked downcast to `LinearGradientNode`.
-pub fn[S : IsRenderNode] LinearGradientNode::cast(obj : S) -> LinearGradientNode? {
+pub fn[S : IsRenderNode] LinearGradientNode::cast(
+  obj : S,
+) -> LinearGradientNode? {
   let h = obj.as_gsk_render_node().as_boxed()
   if @LinuxRuntime.boxed_is_a(h, LinearGradientNode::static_gtype()) {
     Some(LinearGradientNode::from_boxed(h))
@@ -3749,23 +4013,39 @@ pub fn[S : IsRenderNode] LinearGradientNode::cast(obj : S) -> LinearGradientNode
 
 ///|
 #borrow(p_0, p_1, p_2, p_3)
-extern "C" fn c_gsk_linear_gradient_node_new_constructor_LinearGradientNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_gsk_linear_gradient_node_new"
+extern "C" fn c_gsk_linear_gradient_node_new_constructor_LinearGradientNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_linear_gradient_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will create a linear gradient from the given
 /// points and color stops, and render that into the area given by @bounds.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.LinearGradientNode.new.html>
-pub fn LinearGradientNode::new(bounds : @Graphene.Rect, start : @Graphene.Point, end : @Graphene.Point, color_stops : ArrayView[ColorStop]) -> LinearGradientNode {
+pub fn LinearGradientNode::new(
+  bounds : @Graphene.Rect,
+  start : @Graphene.Point,
+  end : @Graphene.Point,
+  color_stops : ArrayView[ColorStop],
+) -> LinearGradientNode {
   let arg_0 = bounds.as_boxed()
   let arg_1 = start.as_boxed()
   let arg_2 = end.as_boxed()
-  let arg_3 = FixedArray::makei((color_stops).length(), fn(idx_) { (color_stops)[idx_].as_boxed() })
-  let raw = c_gsk_linear_gradient_node_new_constructor_LinearGradientNode(arg_0, arg_1, arg_2, arg_3)
+  let arg_3 = FixedArray::makei(color_stops.length(), fn(idx_) {
+    color_stops[idx_].as_boxed()
+  })
+  let raw = c_gsk_linear_gradient_node_new_constructor_LinearGradientNode(
+    arg_0, arg_1, arg_2, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
-  for x_ in arg_3 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_3 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => LinearGradientNode::from_boxed(h)
     None => abort("unexpected NULL from gsk_linear_gradient_node_new")
@@ -3774,7 +4054,9 @@ pub fn LinearGradientNode::new(bounds : @Graphene.Rect, start : @Graphene.Point,
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_linear_gradient_node_get_end_method_LinearGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_linear_gradient_node_get_end"
+extern "C" fn c_gsk_linear_gradient_node_get_end_method_LinearGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_linear_gradient_node_get_end"
 
 ///|
 /// Retrieves the final point of the linear gradient.
@@ -3792,7 +4074,9 @@ pub fn LinearGradientNode::end(self : LinearGradientNode) -> @Graphene.Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_linear_gradient_node_get_n_color_stops_method_LinearGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_linear_gradient_node_get_n_color_stops"
+extern "C" fn c_gsk_linear_gradient_node_get_n_color_stops_method_LinearGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_linear_gradient_node_get_n_color_stops"
 
 ///|
 /// Retrieves the number of color stops in the gradient.
@@ -3800,14 +4084,18 @@ extern "C" fn c_gsk_linear_gradient_node_get_n_color_stops_method_LinearGradient
 /// Docs: <https://docs.gtk.org/gsk4/method.LinearGradientNode.get_n_color_stops.html>
 pub fn LinearGradientNode::n_color_stops(self : LinearGradientNode) -> UInt64 {
   let self_h = self.0
-  let raw = c_gsk_linear_gradient_node_get_n_color_stops_method_LinearGradientNode(self_h)
+  let raw = c_gsk_linear_gradient_node_get_n_color_stops_method_LinearGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_linear_gradient_node_get_start_method_LinearGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_linear_gradient_node_get_start"
+extern "C" fn c_gsk_linear_gradient_node_get_start_method_LinearGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_linear_gradient_node_get_start"
 
 ///|
 /// Retrieves the initial point of the linear gradient.
@@ -3815,7 +4103,9 @@ extern "C" fn c_gsk_linear_gradient_node_get_start_method_LinearGradientNode(sel
 /// Docs: <https://docs.gtk.org/gsk4/method.LinearGradientNode.get_start.html>
 pub fn LinearGradientNode::start(self : LinearGradientNode) -> @Graphene.Point {
   let self_h = self.0
-  let raw = c_gsk_linear_gradient_node_get_start_method_LinearGradientNode(self_h)
+  let raw = c_gsk_linear_gradient_node_get_start_method_LinearGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Graphene.Point::from_boxed(h)
@@ -3842,12 +4132,12 @@ pub fn MaskNode::as_boxed(self : MaskNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for MaskNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for MaskNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for MaskNode with equal(self, other) {
+pub impl Eq for MaskNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3855,7 +4145,7 @@ pub impl Eq for MaskNode with equal(self, other) {
 pub extend MaskNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for MaskNode with hash_combine(self, hasher) {
+pub impl Hash for MaskNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3863,7 +4153,7 @@ pub impl Hash for MaskNode with hash_combine(self, hasher) {
 pub extend MaskNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for MaskNode with output(self, logger) {
+pub impl Show for MaskNode with fn output(self, logger) {
   logger.write_string("MaskNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3871,7 +4161,7 @@ pub impl Show for MaskNode with output(self, logger) {
 pub extend MaskNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for MaskNode with to_repr(self) {
+pub impl @debug.Debug for MaskNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3888,21 +4178,22 @@ pub fn MaskNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MaskNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for MaskNode with fn from_boxed(h) {
   MaskNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for MaskNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for MaskNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_MaskNode_get_type())
 }
 
+///|
 pub(open) trait IsMaskNode: IsRenderNode {
-  as_gsk_mask_node(Self) -> MaskNode
+  fn as_gsk_mask_node(Self) -> MaskNode
 }
 
 ///|
-pub impl IsMaskNode for MaskNode with as_gsk_mask_node(self) {
+pub impl IsMaskNode for MaskNode with fn as_gsk_mask_node(self) {
   self
 }
 
@@ -3910,7 +4201,7 @@ pub impl IsMaskNode for MaskNode with as_gsk_mask_node(self) {
 pub extend MaskNode with IsMaskNode::{as_gsk_mask_node}
 
 ///|
-pub impl IsRenderNode for MaskNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for MaskNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -3930,16 +4221,28 @@ pub fn[S : IsRenderNode] MaskNode::cast(obj : S) -> MaskNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_mask_node_new_constructor_MaskNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gsk_mask_node_new"
+extern "C" fn c_gsk_mask_node_new_constructor_MaskNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_mask_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will mask a given node by another.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.MaskNode.new.html>
-pub fn MaskNode::new(source : RenderNode, mask : RenderNode, mask_mode : MaskMode) -> MaskNode {
+pub fn MaskNode::new(
+  source : RenderNode,
+  mask : RenderNode,
+  mask_mode : MaskMode,
+) -> MaskNode {
   let arg_0 = source.as_boxed()
   let arg_1 = mask.as_boxed()
-  let raw = c_gsk_mask_node_new_constructor_MaskNode(arg_0, arg_1, mask_mode.to_raw())
+  let raw = c_gsk_mask_node_new_constructor_MaskNode(
+    arg_0,
+    arg_1,
+    mask_mode.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -3950,7 +4253,9 @@ pub fn MaskNode::new(source : RenderNode, mask : RenderNode, mask_mode : MaskMod
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_mask_node_get_mask_method_MaskNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_mask_node_get_mask"
+extern "C" fn c_gsk_mask_node_get_mask_method_MaskNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_mask_node_get_mask"
 
 ///|
 /// Retrieves the mask `GskRenderNode` child of the @node.
@@ -3968,7 +4273,9 @@ pub fn MaskNode::mask(self : MaskNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_mask_node_get_mask_mode_method_MaskNode(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_mask_node_get_mask_mode"
+extern "C" fn c_gsk_mask_node_get_mask_mode_method_MaskNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_mask_node_get_mask_mode"
 
 ///|
 /// Retrieves the mask mode used by @node.
@@ -3983,7 +4290,9 @@ pub fn MaskNode::mask_mode(self : MaskNode) -> MaskMode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_mask_node_get_source_method_MaskNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_mask_node_get_source"
+extern "C" fn c_gsk_mask_node_get_source_method_MaskNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_mask_node_get_source"
 
 ///|
 /// Retrieves the source `GskRenderNode` child of the @node.
@@ -4007,7 +4316,9 @@ pub struct OpacityNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskOpacityNode` handle.
-pub fn OpacityNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> OpacityNode {
+pub fn OpacityNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> OpacityNode {
   OpacityNode(handle)
 }
 
@@ -4018,12 +4329,12 @@ pub fn OpacityNode::as_boxed(self : OpacityNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for OpacityNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for OpacityNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for OpacityNode with equal(self, other) {
+pub impl Eq for OpacityNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4031,7 +4342,7 @@ pub impl Eq for OpacityNode with equal(self, other) {
 pub extend OpacityNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OpacityNode with hash_combine(self, hasher) {
+pub impl Hash for OpacityNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4039,7 +4350,7 @@ pub impl Hash for OpacityNode with hash_combine(self, hasher) {
 pub extend OpacityNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OpacityNode with output(self, logger) {
+pub impl Show for OpacityNode with fn output(self, logger) {
   logger.write_string("OpacityNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4047,7 +4358,7 @@ pub impl Show for OpacityNode with output(self, logger) {
 pub extend OpacityNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OpacityNode with to_repr(self) {
+pub impl @debug.Debug for OpacityNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4064,21 +4375,22 @@ pub fn OpacityNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for OpacityNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for OpacityNode with fn from_boxed(h) {
   OpacityNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for OpacityNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for OpacityNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_OpacityNode_get_type())
 }
 
+///|
 pub(open) trait IsOpacityNode: IsRenderNode {
-  as_gsk_opacity_node(Self) -> OpacityNode
+  fn as_gsk_opacity_node(Self) -> OpacityNode
 }
 
 ///|
-pub impl IsOpacityNode for OpacityNode with as_gsk_opacity_node(self) {
+pub impl IsOpacityNode for OpacityNode with fn as_gsk_opacity_node(self) {
   self
 }
 
@@ -4086,7 +4398,7 @@ pub impl IsOpacityNode for OpacityNode with as_gsk_opacity_node(self) {
 pub extend OpacityNode with IsOpacityNode::{as_gsk_opacity_node}
 
 ///|
-pub impl IsRenderNode for OpacityNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for OpacityNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -4106,7 +4418,10 @@ pub fn[S : IsRenderNode] OpacityNode::cast(obj : S) -> OpacityNode? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_opacity_node_new_constructor_OpacityNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_opacity_node_new"
+extern "C" fn c_gsk_opacity_node_new_constructor_OpacityNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_opacity_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will drawn the @child with reduced
@@ -4125,7 +4440,9 @@ pub fn OpacityNode::new(child : RenderNode, opacity : Float) -> OpacityNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_opacity_node_get_child_method_OpacityNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_opacity_node_get_child"
+extern "C" fn c_gsk_opacity_node_get_child_method_OpacityNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_opacity_node_get_child"
 
 ///|
 /// Gets the child node that is getting opacityed by the given @node.
@@ -4143,7 +4460,9 @@ pub fn OpacityNode::child(self : OpacityNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_opacity_node_get_opacity_method_OpacityNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_opacity_node_get_opacity"
+extern "C" fn c_gsk_opacity_node_get_opacity_method_OpacityNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_opacity_node_get_opacity"
 
 ///|
 /// Gets the transparency factor for an opacity node.
@@ -4164,23 +4483,27 @@ pub struct OutsetShadowNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskOutsetShadowNode` handle.
-pub fn OutsetShadowNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> OutsetShadowNode {
+pub fn OutsetShadowNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> OutsetShadowNode {
   OutsetShadowNode(handle)
 }
 
 ///|
 /// The underlying `GskOutsetShadowNode` handle.
-pub fn OutsetShadowNode::as_boxed(self : OutsetShadowNode) -> @LinuxRuntime.BoxedHandle {
+pub fn OutsetShadowNode::as_boxed(
+  self : OutsetShadowNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for OutsetShadowNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for OutsetShadowNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for OutsetShadowNode with equal(self, other) {
+pub impl Eq for OutsetShadowNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4188,7 +4511,7 @@ pub impl Eq for OutsetShadowNode with equal(self, other) {
 pub extend OutsetShadowNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for OutsetShadowNode with hash_combine(self, hasher) {
+pub impl Hash for OutsetShadowNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4196,7 +4519,7 @@ pub impl Hash for OutsetShadowNode with hash_combine(self, hasher) {
 pub extend OutsetShadowNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for OutsetShadowNode with output(self, logger) {
+pub impl Show for OutsetShadowNode with fn output(self, logger) {
   logger.write_string("OutsetShadowNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4204,7 +4527,7 @@ pub impl Show for OutsetShadowNode with output(self, logger) {
 pub extend OutsetShadowNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for OutsetShadowNode with to_repr(self) {
+pub impl @debug.Debug for OutsetShadowNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4221,21 +4544,24 @@ pub fn OutsetShadowNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for OutsetShadowNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for OutsetShadowNode with fn from_boxed(h) {
   OutsetShadowNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for OutsetShadowNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for OutsetShadowNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_OutsetShadowNode_get_type())
 }
 
+///|
 pub(open) trait IsOutsetShadowNode: IsRenderNode {
-  as_gsk_outset_shadow_node(Self) -> OutsetShadowNode
+  fn as_gsk_outset_shadow_node(Self) -> OutsetShadowNode
 }
 
 ///|
-pub impl IsOutsetShadowNode for OutsetShadowNode with as_gsk_outset_shadow_node(self) {
+pub impl IsOutsetShadowNode for OutsetShadowNode with fn as_gsk_outset_shadow_node(
+  self,
+) {
   self
 }
 
@@ -4243,7 +4569,7 @@ pub impl IsOutsetShadowNode for OutsetShadowNode with as_gsk_outset_shadow_node(
 pub extend OutsetShadowNode with IsOutsetShadowNode::{as_gsk_outset_shadow_node}
 
 ///|
-pub impl IsRenderNode for OutsetShadowNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for OutsetShadowNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -4263,17 +4589,33 @@ pub fn[S : IsRenderNode] OutsetShadowNode::cast(obj : S) -> OutsetShadowNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_outset_shadow_node_new_constructor_OutsetShadowNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Float, p_3 : Float, p_4 : Float, p_5 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_outset_shadow_node_new"
+extern "C" fn c_gsk_outset_shadow_node_new_constructor_OutsetShadowNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_outset_shadow_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will render an outset shadow
 /// around the box given by @outline.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.OutsetShadowNode.new.html>
-pub fn OutsetShadowNode::new(outline : RoundedRect, color : @Gdk.RGBA, dx : Float, dy : Float, spread : Float, blur_radius : Float) -> OutsetShadowNode {
+pub fn OutsetShadowNode::new(
+  outline : RoundedRect,
+  color : @Gdk.RGBA,
+  dx : Float,
+  dy : Float,
+  spread : Float,
+  blur_radius : Float,
+) -> OutsetShadowNode {
   let arg_0 = outline.as_boxed()
   let arg_1 = color.as_boxed()
-  let raw = c_gsk_outset_shadow_node_new_constructor_OutsetShadowNode(arg_0, arg_1, dx, dy, spread, blur_radius)
+  let raw = c_gsk_outset_shadow_node_new_constructor_OutsetShadowNode(
+    arg_0, arg_1, dx, dy, spread, blur_radius,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -4284,7 +4626,9 @@ pub fn OutsetShadowNode::new(outline : RoundedRect, color : @Gdk.RGBA, dx : Floa
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_outset_shadow_node_get_blur_radius_method_OutsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_outset_shadow_node_get_blur_radius"
+extern "C" fn c_gsk_outset_shadow_node_get_blur_radius_method_OutsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_outset_shadow_node_get_blur_radius"
 
 ///|
 /// Retrieves the blur radius of the shadow.
@@ -4292,14 +4636,18 @@ extern "C" fn c_gsk_outset_shadow_node_get_blur_radius_method_OutsetShadowNode(s
 /// Docs: <https://docs.gtk.org/gsk4/method.OutsetShadowNode.get_blur_radius.html>
 pub fn OutsetShadowNode::blur_radius(self : OutsetShadowNode) -> Float {
   let self_h = self.0
-  let raw = c_gsk_outset_shadow_node_get_blur_radius_method_OutsetShadowNode(self_h)
+  let raw = c_gsk_outset_shadow_node_get_blur_radius_method_OutsetShadowNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_outset_shadow_node_get_color_method_OutsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_outset_shadow_node_get_color"
+extern "C" fn c_gsk_outset_shadow_node_get_color_method_OutsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_outset_shadow_node_get_color"
 
 ///|
 /// Retrieves the color of the outset shadow.
@@ -4317,7 +4665,9 @@ pub fn OutsetShadowNode::color(self : OutsetShadowNode) -> @Gdk.RGBA {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_outset_shadow_node_get_dx_method_OutsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_outset_shadow_node_get_dx"
+extern "C" fn c_gsk_outset_shadow_node_get_dx_method_OutsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_outset_shadow_node_get_dx"
 
 ///|
 /// Retrieves the horizontal offset of the outset shadow.
@@ -4332,7 +4682,9 @@ pub fn OutsetShadowNode::dx(self : OutsetShadowNode) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_outset_shadow_node_get_dy_method_OutsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_outset_shadow_node_get_dy"
+extern "C" fn c_gsk_outset_shadow_node_get_dy_method_OutsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_outset_shadow_node_get_dy"
 
 ///|
 /// Retrieves the vertical offset of the outset shadow.
@@ -4347,7 +4699,9 @@ pub fn OutsetShadowNode::dy(self : OutsetShadowNode) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_outset_shadow_node_get_outline_method_OutsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_outset_shadow_node_get_outline"
+extern "C" fn c_gsk_outset_shadow_node_get_outline_method_OutsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_outset_shadow_node_get_outline"
 
 ///|
 /// Retrieves the outline rectangle of the outset shadow.
@@ -4365,7 +4719,9 @@ pub fn OutsetShadowNode::outline(self : OutsetShadowNode) -> RoundedRect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_outset_shadow_node_get_spread_method_OutsetShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_outset_shadow_node_get_spread"
+extern "C" fn c_gsk_outset_shadow_node_get_spread_method_OutsetShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_outset_shadow_node_get_spread"
 
 ///|
 /// Retrieves how much the shadow spreads outwards.
@@ -4386,23 +4742,27 @@ pub struct RadialGradientNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskRadialGradientNode` handle.
-pub fn RadialGradientNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> RadialGradientNode {
+pub fn RadialGradientNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> RadialGradientNode {
   RadialGradientNode(handle)
 }
 
 ///|
 /// The underlying `GskRadialGradientNode` handle.
-pub fn RadialGradientNode::as_boxed(self : RadialGradientNode) -> @LinuxRuntime.BoxedHandle {
+pub fn RadialGradientNode::as_boxed(
+  self : RadialGradientNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for RadialGradientNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for RadialGradientNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for RadialGradientNode with equal(self, other) {
+pub impl Eq for RadialGradientNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4410,7 +4770,7 @@ pub impl Eq for RadialGradientNode with equal(self, other) {
 pub extend RadialGradientNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RadialGradientNode with hash_combine(self, hasher) {
+pub impl Hash for RadialGradientNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4418,15 +4778,17 @@ pub impl Hash for RadialGradientNode with hash_combine(self, hasher) {
 pub extend RadialGradientNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RadialGradientNode with output(self, logger) {
-  logger.write_string("RadialGradientNode@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for RadialGradientNode with fn output(self, logger) {
+  logger.write_string(
+    "RadialGradientNode@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend RadialGradientNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RadialGradientNode with to_repr(self) {
+pub impl @debug.Debug for RadialGradientNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4443,29 +4805,34 @@ pub fn RadialGradientNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RadialGradientNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for RadialGradientNode with fn from_boxed(h) {
   RadialGradientNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RadialGradientNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for RadialGradientNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_RadialGradientNode_get_type())
 }
 
+///|
 pub(open) trait IsRadialGradientNode: IsRenderNode {
-  as_gsk_radial_gradient_node(Self) -> RadialGradientNode
+  fn as_gsk_radial_gradient_node(Self) -> RadialGradientNode
 }
 
 ///|
-pub impl IsRadialGradientNode for RadialGradientNode with as_gsk_radial_gradient_node(self) {
+pub impl IsRadialGradientNode for RadialGradientNode with fn as_gsk_radial_gradient_node(
+  self,
+) {
   self
 }
 
 ///|
-pub extend RadialGradientNode with IsRadialGradientNode::{as_gsk_radial_gradient_node}
+pub extend RadialGradientNode with IsRadialGradientNode::{
+  as_gsk_radial_gradient_node,
+}
 
 ///|
-pub impl IsRenderNode for RadialGradientNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for RadialGradientNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -4474,7 +4841,9 @@ pub extend RadialGradientNode with IsRenderNode::{as_gsk_render_node}
 
 ///|
 /// Checked downcast to `RadialGradientNode`.
-pub fn[S : IsRenderNode] RadialGradientNode::cast(obj : S) -> RadialGradientNode? {
+pub fn[S : IsRenderNode] RadialGradientNode::cast(
+  obj : S,
+) -> RadialGradientNode? {
   let h = obj.as_gsk_render_node().as_boxed()
   if @LinuxRuntime.boxed_is_a(h, RadialGradientNode::static_gtype()) {
     Some(RadialGradientNode::from_boxed(h))
@@ -4485,20 +4854,42 @@ pub fn[S : IsRenderNode] RadialGradientNode::cast(obj : S) -> RadialGradientNode
 
 ///|
 #borrow(p_0, p_1, p_6)
-extern "C" fn c_gsk_radial_gradient_node_new_constructor_RadialGradientNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Float, p_3 : Float, p_4 : Float, p_5 : Float, p_6 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_gsk_radial_gradient_node_new"
+extern "C" fn c_gsk_radial_gradient_node_new_constructor_RadialGradientNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+  p_6 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_radial_gradient_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that draws a radial gradient.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.RadialGradientNode.new.html>
-pub fn RadialGradientNode::new(bounds : @Graphene.Rect, center : @Graphene.Point, hradius : Float, vradius : Float, start : Float, end : Float, color_stops : ArrayView[ColorStop]) -> RadialGradientNode {
+pub fn RadialGradientNode::new(
+  bounds : @Graphene.Rect,
+  center : @Graphene.Point,
+  hradius : Float,
+  vradius : Float,
+  start : Float,
+  end : Float,
+  color_stops : ArrayView[ColorStop],
+) -> RadialGradientNode {
   let arg_0 = bounds.as_boxed()
   let arg_1 = center.as_boxed()
-  let arg_6 = FixedArray::makei((color_stops).length(), fn(idx_) { (color_stops)[idx_].as_boxed() })
-  let raw = c_gsk_radial_gradient_node_new_constructor_RadialGradientNode(arg_0, arg_1, hradius, vradius, start, end, arg_6)
+  let arg_6 = FixedArray::makei(color_stops.length(), fn(idx_) {
+    color_stops[idx_].as_boxed()
+  })
+  let raw = c_gsk_radial_gradient_node_new_constructor_RadialGradientNode(
+    arg_0, arg_1, hradius, vradius, start, end, arg_6,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
-  for x_ in arg_6 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_6 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => RadialGradientNode::from_boxed(h)
     None => abort("unexpected NULL from gsk_radial_gradient_node_new")
@@ -4507,7 +4898,9 @@ pub fn RadialGradientNode::new(bounds : @Graphene.Rect, center : @Graphene.Point
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_radial_gradient_node_get_center_method_RadialGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_radial_gradient_node_get_center"
+extern "C" fn c_gsk_radial_gradient_node_get_center_method_RadialGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_radial_gradient_node_get_center"
 
 ///|
 /// Retrieves the center pointer for the gradient.
@@ -4515,7 +4908,9 @@ extern "C" fn c_gsk_radial_gradient_node_get_center_method_RadialGradientNode(se
 /// Docs: <https://docs.gtk.org/gsk4/method.RadialGradientNode.get_center.html>
 pub fn RadialGradientNode::center(self : RadialGradientNode) -> @Graphene.Point {
   let self_h = self.0
-  let raw = c_gsk_radial_gradient_node_get_center_method_RadialGradientNode(self_h)
+  let raw = c_gsk_radial_gradient_node_get_center_method_RadialGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Graphene.Point::from_boxed(h)
@@ -4525,7 +4920,9 @@ pub fn RadialGradientNode::center(self : RadialGradientNode) -> @Graphene.Point 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_radial_gradient_node_get_end_method_RadialGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_radial_gradient_node_get_end"
+extern "C" fn c_gsk_radial_gradient_node_get_end_method_RadialGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_radial_gradient_node_get_end"
 
 ///|
 /// Retrieves the end value for the gradient.
@@ -4540,7 +4937,9 @@ pub fn RadialGradientNode::end(self : RadialGradientNode) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_radial_gradient_node_get_hradius_method_RadialGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_radial_gradient_node_get_hradius"
+extern "C" fn c_gsk_radial_gradient_node_get_hradius_method_RadialGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_radial_gradient_node_get_hradius"
 
 ///|
 /// Retrieves the horizontal radius for the gradient.
@@ -4548,14 +4947,18 @@ extern "C" fn c_gsk_radial_gradient_node_get_hradius_method_RadialGradientNode(s
 /// Docs: <https://docs.gtk.org/gsk4/method.RadialGradientNode.get_hradius.html>
 pub fn RadialGradientNode::hradius(self : RadialGradientNode) -> Float {
   let self_h = self.0
-  let raw = c_gsk_radial_gradient_node_get_hradius_method_RadialGradientNode(self_h)
+  let raw = c_gsk_radial_gradient_node_get_hradius_method_RadialGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_radial_gradient_node_get_n_color_stops_method_RadialGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_radial_gradient_node_get_n_color_stops"
+extern "C" fn c_gsk_radial_gradient_node_get_n_color_stops_method_RadialGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_radial_gradient_node_get_n_color_stops"
 
 ///|
 /// Retrieves the number of color stops in the gradient.
@@ -4563,14 +4966,18 @@ extern "C" fn c_gsk_radial_gradient_node_get_n_color_stops_method_RadialGradient
 /// Docs: <https://docs.gtk.org/gsk4/method.RadialGradientNode.get_n_color_stops.html>
 pub fn RadialGradientNode::n_color_stops(self : RadialGradientNode) -> UInt64 {
   let self_h = self.0
-  let raw = c_gsk_radial_gradient_node_get_n_color_stops_method_RadialGradientNode(self_h)
+  let raw = c_gsk_radial_gradient_node_get_n_color_stops_method_RadialGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_radial_gradient_node_get_start_method_RadialGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_radial_gradient_node_get_start"
+extern "C" fn c_gsk_radial_gradient_node_get_start_method_RadialGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_radial_gradient_node_get_start"
 
 ///|
 /// Retrieves the start value for the gradient.
@@ -4578,14 +4985,18 @@ extern "C" fn c_gsk_radial_gradient_node_get_start_method_RadialGradientNode(sel
 /// Docs: <https://docs.gtk.org/gsk4/method.RadialGradientNode.get_start.html>
 pub fn RadialGradientNode::start(self : RadialGradientNode) -> Float {
   let self_h = self.0
-  let raw = c_gsk_radial_gradient_node_get_start_method_RadialGradientNode(self_h)
+  let raw = c_gsk_radial_gradient_node_get_start_method_RadialGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_radial_gradient_node_get_vradius_method_RadialGradientNode(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_radial_gradient_node_get_vradius"
+extern "C" fn c_gsk_radial_gradient_node_get_vradius_method_RadialGradientNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_radial_gradient_node_get_vradius"
 
 ///|
 /// Retrieves the vertical radius for the gradient.
@@ -4593,7 +5004,9 @@ extern "C" fn c_gsk_radial_gradient_node_get_vradius_method_RadialGradientNode(s
 /// Docs: <https://docs.gtk.org/gsk4/method.RadialGradientNode.get_vradius.html>
 pub fn RadialGradientNode::vradius(self : RadialGradientNode) -> Float {
   let self_h = self.0
-  let raw = c_gsk_radial_gradient_node_get_vradius_method_RadialGradientNode(self_h)
+  let raw = c_gsk_radial_gradient_node_get_vradius_method_RadialGradientNode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
@@ -4617,12 +5030,12 @@ pub fn RenderNode::as_boxed(self : RenderNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for RenderNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for RenderNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for RenderNode with equal(self, other) {
+pub impl Eq for RenderNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4630,7 +5043,7 @@ pub impl Eq for RenderNode with equal(self, other) {
 pub extend RenderNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RenderNode with hash_combine(self, hasher) {
+pub impl Hash for RenderNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4638,7 +5051,7 @@ pub impl Hash for RenderNode with hash_combine(self, hasher) {
 pub extend RenderNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RenderNode with output(self, logger) {
+pub impl Show for RenderNode with fn output(self, logger) {
   logger.write_string("RenderNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4646,7 +5059,7 @@ pub impl Show for RenderNode with output(self, logger) {
 pub extend RenderNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RenderNode with to_repr(self) {
+pub impl @debug.Debug for RenderNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4663,21 +5076,22 @@ pub fn RenderNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RenderNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for RenderNode with fn from_boxed(h) {
   RenderNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RenderNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for RenderNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_RenderNode_get_type())
 }
 
+///|
 pub(open) trait IsRenderNode {
-  as_gsk_render_node(Self) -> RenderNode
+  fn as_gsk_render_node(Self) -> RenderNode
 }
 
 ///|
-pub impl IsRenderNode for RenderNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for RenderNode with fn as_gsk_render_node(self) {
   self
 }
 
@@ -4697,7 +5111,10 @@ pub fn[S : IsRenderNode] RenderNode::cast(obj : S) -> RenderNode? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_render_node_draw_method_RenderNode(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_render_node_draw"
+extern "C" fn c_gsk_render_node_draw_method_RenderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_render_node_draw"
 
 ///|
 /// Draws the contents of a render node on a cairo context.
@@ -4713,7 +5130,9 @@ pub fn RenderNode::draw(self : RenderNode, cr : @Cairo.Context) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_render_node_get_bounds_method_RenderNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_render_node_get_bounds"
+extern "C" fn c_gsk_render_node_get_bounds_method_RenderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_render_node_get_bounds"
 
 ///|
 /// Retrieves the boundaries of the @node.
@@ -4731,7 +5150,9 @@ pub fn RenderNode::bounds(self : RenderNode) -> @Graphene.Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_render_node_get_node_type_method_RenderNode(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_render_node_get_node_type"
+extern "C" fn c_gsk_render_node_get_node_type_method_RenderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_render_node_get_node_type"
 
 ///|
 /// Returns the type of the render node.
@@ -4746,7 +5167,9 @@ pub fn RenderNode::node_type(self : RenderNode) -> RenderNodeType {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_render_node_serialize_method_RenderNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_render_node_serialize"
+extern "C" fn c_gsk_render_node_serialize_method_RenderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_render_node_serialize"
 
 ///|
 /// Serializes the @node for later deserialization via
@@ -4766,14 +5189,20 @@ pub fn RenderNode::serialize(self : RenderNode) -> Bytes {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_render_node_write_to_file_method_RenderNode(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_gsk_render_node_write_to_file"
+extern "C" fn c_gsk_render_node_write_to_file_method_RenderNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_gsk_render_node_write_to_file"
 
 ///|
 /// This function is equivalent to calling [method@Gsk.RenderNode.serialize]
 /// followed by [func@GLib.file_set_contents].
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RenderNode.write_to_file.html>
-pub fn RenderNode::write_to_file(self : RenderNode, filename : String) -> Bool raise @LinuxRuntime.GError {
+pub fn RenderNode::write_to_file(
+  self : RenderNode,
+  filename : String,
+) -> Bool raise @LinuxRuntime.GError {
   let self_h = self.0
   let arg_0 = filename
   let raw = c_gsk_render_node_write_to_file_method_RenderNode(self_h, arg_0)
@@ -4785,21 +5214,66 @@ pub fn RenderNode::write_to_file(self : RenderNode, filename : String) -> Bool r
 
 ///|
 #borrow(p_0, cb_closure)
-extern "C" fn c_gsk_render_node_deserialize_function_RenderNode(p_0 : @LinuxRuntime.BoxedHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit) -> @LinuxRuntime.NullableHandle = "mbt_gsk_render_node_deserialize"
+extern "C" fn c_gsk_render_node_deserialize_function_RenderNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (
+        @LinuxRuntime.BoxedHandle,
+        @LinuxRuntime.BoxedHandle,
+        @LinuxRuntime.BoxedHandle,
+      ) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  cb_closure : (
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+  ) -> Unit,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_render_node_deserialize"
 
 ///|
 /// Loads data previously created via [method@Gsk.RenderNode.serialize].
 ///
 /// Docs: <https://docs.gtk.org/gsk4/type_func.RenderNode.deserialize.html>
-pub fn RenderNode::deserialize(bytes : Bytes, error_func? : (ParseLocation, ParseLocation, @GLib.GError) -> Unit) -> RenderNode? {
+pub fn RenderNode::deserialize(
+  bytes : Bytes,
+  error_func? : (ParseLocation, ParseLocation, @GLib.GError) -> Unit,
+) -> RenderNode? {
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(bytes)
   let cb_has = error_func is Some(_)
-  let cb_fn : (ParseLocation, ParseLocation, @GLib.GError) -> Unit = match error_func {
+  let cb_fn : (ParseLocation, ParseLocation, @GLib.GError) -> Unit = match
+    error_func {
     Some(f) => f
     None => fn(_d_0, _d_1, _d_2) { () }
   }
-  let cb_wrapped : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit = fn(w_0, w_1, w_2) { cb_fn(ParseLocation::from_boxed(w_0), ParseLocation::from_boxed(w_1), @GLib.GError::from_boxed(w_2)) }
-  let raw = c_gsk_render_node_deserialize_function_RenderNode(arg_0, cb_has, fn(g, x_0, x_1, x_2) { g(@LinuxRuntime.adopt_boxed(x_0).unwrap(), @LinuxRuntime.adopt_boxed(x_1).unwrap(), @LinuxRuntime.adopt_boxed(x_2).unwrap()) }, cb_wrapped)
+  let cb_wrapped : (
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+    @LinuxRuntime.BoxedHandle,
+  ) -> Unit = fn(w_0, w_1, w_2) {
+    cb_fn(
+      ParseLocation::from_boxed(w_0),
+      ParseLocation::from_boxed(w_1),
+      @GLib.GError::from_boxed(w_2),
+    )
+  }
+  let raw = c_gsk_render_node_deserialize_function_RenderNode(
+    arg_0,
+    cb_has,
+    fn(g, x_0, x_1, x_2) {
+      g(
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_2).unwrap(),
+      )
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(RenderNode::from_boxed)
 }
@@ -4823,12 +5297,12 @@ pub fn RepeatNode::as_boxed(self : RepeatNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for RepeatNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for RepeatNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for RepeatNode with equal(self, other) {
+pub impl Eq for RepeatNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4836,7 +5310,7 @@ pub impl Eq for RepeatNode with equal(self, other) {
 pub extend RepeatNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RepeatNode with hash_combine(self, hasher) {
+pub impl Hash for RepeatNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4844,7 +5318,7 @@ pub impl Hash for RepeatNode with hash_combine(self, hasher) {
 pub extend RepeatNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RepeatNode with output(self, logger) {
+pub impl Show for RepeatNode with fn output(self, logger) {
   logger.write_string("RepeatNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4852,7 +5326,7 @@ pub impl Show for RepeatNode with output(self, logger) {
 pub extend RepeatNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RepeatNode with to_repr(self) {
+pub impl @debug.Debug for RepeatNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4869,21 +5343,22 @@ pub fn RepeatNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RepeatNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for RepeatNode with fn from_boxed(h) {
   RepeatNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RepeatNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for RepeatNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_RepeatNode_get_type())
 }
 
+///|
 pub(open) trait IsRepeatNode: IsRenderNode {
-  as_gsk_repeat_node(Self) -> RepeatNode
+  fn as_gsk_repeat_node(Self) -> RepeatNode
 }
 
 ///|
-pub impl IsRepeatNode for RepeatNode with as_gsk_repeat_node(self) {
+pub impl IsRepeatNode for RepeatNode with fn as_gsk_repeat_node(self) {
   self
 }
 
@@ -4891,7 +5366,7 @@ pub impl IsRepeatNode for RepeatNode with as_gsk_repeat_node(self) {
 pub extend RepeatNode with IsRepeatNode::{as_gsk_repeat_node}
 
 ///|
-pub impl IsRenderNode for RepeatNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for RepeatNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -4911,17 +5386,27 @@ pub fn[S : IsRenderNode] RepeatNode::cast(obj : S) -> RepeatNode? {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_gsk_repeat_node_new_constructor_RepeatNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeat_node_new"
+extern "C" fn c_gsk_repeat_node_new_constructor_RepeatNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeat_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will repeat the drawing of @child across
 /// the given @bounds.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.RepeatNode.new.html>
-pub fn RepeatNode::new(bounds : @Graphene.Rect, child : RenderNode, child_bounds? : @Graphene.Rect) -> RepeatNode {
+pub fn RepeatNode::new(
+  bounds : @Graphene.Rect,
+  child : RenderNode,
+  child_bounds? : @Graphene.Rect,
+) -> RepeatNode {
   let arg_0 = bounds.as_boxed()
   let arg_1 = child.as_boxed()
-  let arg_2 = @LinuxRuntime.boxed_or_none(child_bounds.map(fn(x) { x.as_boxed() }))
+  let arg_2 = @LinuxRuntime.boxed_or_none(
+    child_bounds.map(fn(x) { x.as_boxed() }),
+  )
   let raw = c_gsk_repeat_node_new_constructor_RepeatNode(arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -4934,7 +5419,9 @@ pub fn RepeatNode::new(bounds : @Graphene.Rect, child : RenderNode, child_bounds
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_repeat_node_get_child_method_RepeatNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeat_node_get_child"
+extern "C" fn c_gsk_repeat_node_get_child_method_RepeatNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeat_node_get_child"
 
 ///|
 /// Retrieves the child of @node.
@@ -4952,7 +5439,9 @@ pub fn RepeatNode::child(self : RepeatNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_repeat_node_get_child_bounds_method_RepeatNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeat_node_get_child_bounds"
+extern "C" fn c_gsk_repeat_node_get_child_bounds_method_RepeatNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeat_node_get_child_bounds"
 
 ///|
 /// Retrieves the bounding rectangle of the child of @node.
@@ -4976,23 +5465,29 @@ pub struct RepeatingLinearGradientNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskRepeatingLinearGradientNode` handle.
-pub fn RepeatingLinearGradientNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> RepeatingLinearGradientNode {
+pub fn RepeatingLinearGradientNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> RepeatingLinearGradientNode {
   RepeatingLinearGradientNode(handle)
 }
 
 ///|
 /// The underlying `GskRepeatingLinearGradientNode` handle.
-pub fn RepeatingLinearGradientNode::as_boxed(self : RepeatingLinearGradientNode) -> @LinuxRuntime.BoxedHandle {
+pub fn RepeatingLinearGradientNode::as_boxed(
+  self : RepeatingLinearGradientNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for RepeatingLinearGradientNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for RepeatingLinearGradientNode with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for RepeatingLinearGradientNode with equal(self, other) {
+pub impl Eq for RepeatingLinearGradientNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5000,7 +5495,7 @@ pub impl Eq for RepeatingLinearGradientNode with equal(self, other) {
 pub extend RepeatingLinearGradientNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RepeatingLinearGradientNode with hash_combine(self, hasher) {
+pub impl Hash for RepeatingLinearGradientNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5008,15 +5503,17 @@ pub impl Hash for RepeatingLinearGradientNode with hash_combine(self, hasher) {
 pub extend RepeatingLinearGradientNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RepeatingLinearGradientNode with output(self, logger) {
-  logger.write_string("RepeatingLinearGradientNode@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for RepeatingLinearGradientNode with fn output(self, logger) {
+  logger.write_string(
+    "RepeatingLinearGradientNode@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend RepeatingLinearGradientNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RepeatingLinearGradientNode with to_repr(self) {
+pub impl @debug.Debug for RepeatingLinearGradientNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5033,29 +5530,38 @@ pub fn RepeatingLinearGradientNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RepeatingLinearGradientNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for RepeatingLinearGradientNode with fn from_boxed(
+  h,
+) {
   RepeatingLinearGradientNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RepeatingLinearGradientNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for RepeatingLinearGradientNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_RepeatingLinearGradientNode_get_type())
 }
 
+///|
 pub(open) trait IsRepeatingLinearGradientNode: IsRenderNode {
-  as_gsk_repeating_linear_gradient_node(Self) -> RepeatingLinearGradientNode
+  fn as_gsk_repeating_linear_gradient_node(Self) -> RepeatingLinearGradientNode
 }
 
 ///|
-pub impl IsRepeatingLinearGradientNode for RepeatingLinearGradientNode with as_gsk_repeating_linear_gradient_node(self) {
+pub impl IsRepeatingLinearGradientNode for RepeatingLinearGradientNode with fn as_gsk_repeating_linear_gradient_node(
+  self,
+) {
   self
 }
 
 ///|
-pub extend RepeatingLinearGradientNode with IsRepeatingLinearGradientNode::{as_gsk_repeating_linear_gradient_node}
+pub extend RepeatingLinearGradientNode with IsRepeatingLinearGradientNode::{
+  as_gsk_repeating_linear_gradient_node,
+}
 
 ///|
-pub impl IsRenderNode for RepeatingLinearGradientNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for RepeatingLinearGradientNode with fn as_gsk_render_node(
+  self,
+) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -5064,7 +5570,9 @@ pub extend RepeatingLinearGradientNode with IsRenderNode::{as_gsk_render_node}
 
 ///|
 /// Checked downcast to `RepeatingLinearGradientNode`.
-pub fn[S : IsRenderNode] RepeatingLinearGradientNode::cast(obj : S) -> RepeatingLinearGradientNode? {
+pub fn[S : IsRenderNode] RepeatingLinearGradientNode::cast(
+  obj : S,
+) -> RepeatingLinearGradientNode? {
   let h = obj.as_gsk_render_node().as_boxed()
   if @LinuxRuntime.boxed_is_a(h, RepeatingLinearGradientNode::static_gtype()) {
     Some(RepeatingLinearGradientNode::from_boxed(h))
@@ -5075,7 +5583,12 @@ pub fn[S : IsRenderNode] RepeatingLinearGradientNode::cast(obj : S) -> Repeating
 
 ///|
 #borrow(p_0, p_1, p_2, p_3)
-extern "C" fn c_gsk_repeating_linear_gradient_node_new_constructor_RepeatingLinearGradientNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeating_linear_gradient_node_new"
+extern "C" fn c_gsk_repeating_linear_gradient_node_new_constructor_RepeatingLinearGradientNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeating_linear_gradient_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will create a repeating linear gradient
@@ -5083,16 +5596,27 @@ extern "C" fn c_gsk_repeating_linear_gradient_node_new_constructor_RepeatingLine
 /// given by @bounds.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.RepeatingLinearGradientNode.new.html>
-pub fn RepeatingLinearGradientNode::new(bounds : @Graphene.Rect, start : @Graphene.Point, end : @Graphene.Point, color_stops : ArrayView[ColorStop]) -> RepeatingLinearGradientNode {
+pub fn RepeatingLinearGradientNode::new(
+  bounds : @Graphene.Rect,
+  start : @Graphene.Point,
+  end : @Graphene.Point,
+  color_stops : ArrayView[ColorStop],
+) -> RepeatingLinearGradientNode {
   let arg_0 = bounds.as_boxed()
   let arg_1 = start.as_boxed()
   let arg_2 = end.as_boxed()
-  let arg_3 = FixedArray::makei((color_stops).length(), fn(idx_) { (color_stops)[idx_].as_boxed() })
-  let raw = c_gsk_repeating_linear_gradient_node_new_constructor_RepeatingLinearGradientNode(arg_0, arg_1, arg_2, arg_3)
+  let arg_3 = FixedArray::makei(color_stops.length(), fn(idx_) {
+    color_stops[idx_].as_boxed()
+  })
+  let raw = c_gsk_repeating_linear_gradient_node_new_constructor_RepeatingLinearGradientNode(
+    arg_0, arg_1, arg_2, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
-  for x_ in arg_3 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_3 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => RepeatingLinearGradientNode::from_boxed(h)
     None => abort("unexpected NULL from gsk_repeating_linear_gradient_node_new")
@@ -5107,23 +5631,29 @@ pub struct RepeatingRadialGradientNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskRepeatingRadialGradientNode` handle.
-pub fn RepeatingRadialGradientNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> RepeatingRadialGradientNode {
+pub fn RepeatingRadialGradientNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> RepeatingRadialGradientNode {
   RepeatingRadialGradientNode(handle)
 }
 
 ///|
 /// The underlying `GskRepeatingRadialGradientNode` handle.
-pub fn RepeatingRadialGradientNode::as_boxed(self : RepeatingRadialGradientNode) -> @LinuxRuntime.BoxedHandle {
+pub fn RepeatingRadialGradientNode::as_boxed(
+  self : RepeatingRadialGradientNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for RepeatingRadialGradientNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for RepeatingRadialGradientNode with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for RepeatingRadialGradientNode with equal(self, other) {
+pub impl Eq for RepeatingRadialGradientNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5131,7 +5661,7 @@ pub impl Eq for RepeatingRadialGradientNode with equal(self, other) {
 pub extend RepeatingRadialGradientNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RepeatingRadialGradientNode with hash_combine(self, hasher) {
+pub impl Hash for RepeatingRadialGradientNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5139,15 +5669,17 @@ pub impl Hash for RepeatingRadialGradientNode with hash_combine(self, hasher) {
 pub extend RepeatingRadialGradientNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RepeatingRadialGradientNode with output(self, logger) {
-  logger.write_string("RepeatingRadialGradientNode@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for RepeatingRadialGradientNode with fn output(self, logger) {
+  logger.write_string(
+    "RepeatingRadialGradientNode@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend RepeatingRadialGradientNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RepeatingRadialGradientNode with to_repr(self) {
+pub impl @debug.Debug for RepeatingRadialGradientNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5164,29 +5696,38 @@ pub fn RepeatingRadialGradientNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RepeatingRadialGradientNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for RepeatingRadialGradientNode with fn from_boxed(
+  h,
+) {
   RepeatingRadialGradientNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RepeatingRadialGradientNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for RepeatingRadialGradientNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_RepeatingRadialGradientNode_get_type())
 }
 
+///|
 pub(open) trait IsRepeatingRadialGradientNode: IsRenderNode {
-  as_gsk_repeating_radial_gradient_node(Self) -> RepeatingRadialGradientNode
+  fn as_gsk_repeating_radial_gradient_node(Self) -> RepeatingRadialGradientNode
 }
 
 ///|
-pub impl IsRepeatingRadialGradientNode for RepeatingRadialGradientNode with as_gsk_repeating_radial_gradient_node(self) {
+pub impl IsRepeatingRadialGradientNode for RepeatingRadialGradientNode with fn as_gsk_repeating_radial_gradient_node(
+  self,
+) {
   self
 }
 
 ///|
-pub extend RepeatingRadialGradientNode with IsRepeatingRadialGradientNode::{as_gsk_repeating_radial_gradient_node}
+pub extend RepeatingRadialGradientNode with IsRepeatingRadialGradientNode::{
+  as_gsk_repeating_radial_gradient_node,
+}
 
 ///|
-pub impl IsRenderNode for RepeatingRadialGradientNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for RepeatingRadialGradientNode with fn as_gsk_render_node(
+  self,
+) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -5195,7 +5736,9 @@ pub extend RepeatingRadialGradientNode with IsRenderNode::{as_gsk_render_node}
 
 ///|
 /// Checked downcast to `RepeatingRadialGradientNode`.
-pub fn[S : IsRenderNode] RepeatingRadialGradientNode::cast(obj : S) -> RepeatingRadialGradientNode? {
+pub fn[S : IsRenderNode] RepeatingRadialGradientNode::cast(
+  obj : S,
+) -> RepeatingRadialGradientNode? {
   let h = obj.as_gsk_render_node().as_boxed()
   if @LinuxRuntime.boxed_is_a(h, RepeatingRadialGradientNode::static_gtype()) {
     Some(RepeatingRadialGradientNode::from_boxed(h))
@@ -5206,20 +5749,42 @@ pub fn[S : IsRenderNode] RepeatingRadialGradientNode::cast(obj : S) -> Repeating
 
 ///|
 #borrow(p_0, p_1, p_6)
-extern "C" fn c_gsk_repeating_radial_gradient_node_new_constructor_RepeatingRadialGradientNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Float, p_3 : Float, p_4 : Float, p_5 : Float, p_6 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeating_radial_gradient_node_new"
+extern "C" fn c_gsk_repeating_radial_gradient_node_new_constructor_RepeatingRadialGradientNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+  p_6 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_repeating_radial_gradient_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that draws a repeating radial gradient.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.RepeatingRadialGradientNode.new.html>
-pub fn RepeatingRadialGradientNode::new(bounds : @Graphene.Rect, center : @Graphene.Point, hradius : Float, vradius : Float, start : Float, end : Float, color_stops : ArrayView[ColorStop]) -> RepeatingRadialGradientNode {
+pub fn RepeatingRadialGradientNode::new(
+  bounds : @Graphene.Rect,
+  center : @Graphene.Point,
+  hradius : Float,
+  vradius : Float,
+  start : Float,
+  end : Float,
+  color_stops : ArrayView[ColorStop],
+) -> RepeatingRadialGradientNode {
   let arg_0 = bounds.as_boxed()
   let arg_1 = center.as_boxed()
-  let arg_6 = FixedArray::makei((color_stops).length(), fn(idx_) { (color_stops)[idx_].as_boxed() })
-  let raw = c_gsk_repeating_radial_gradient_node_new_constructor_RepeatingRadialGradientNode(arg_0, arg_1, hradius, vradius, start, end, arg_6)
+  let arg_6 = FixedArray::makei(color_stops.length(), fn(idx_) {
+    color_stops[idx_].as_boxed()
+  })
+  let raw = c_gsk_repeating_radial_gradient_node_new_constructor_RepeatingRadialGradientNode(
+    arg_0, arg_1, hradius, vradius, start, end, arg_6,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
-  for x_ in arg_6 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_6 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => RepeatingRadialGradientNode::from_boxed(h)
     None => abort("unexpected NULL from gsk_repeating_radial_gradient_node_new")
@@ -5234,23 +5799,27 @@ pub struct RoundedClipNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskRoundedClipNode` handle.
-pub fn RoundedClipNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> RoundedClipNode {
+pub fn RoundedClipNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> RoundedClipNode {
   RoundedClipNode(handle)
 }
 
 ///|
 /// The underlying `GskRoundedClipNode` handle.
-pub fn RoundedClipNode::as_boxed(self : RoundedClipNode) -> @LinuxRuntime.BoxedHandle {
+pub fn RoundedClipNode::as_boxed(
+  self : RoundedClipNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for RoundedClipNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for RoundedClipNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for RoundedClipNode with equal(self, other) {
+pub impl Eq for RoundedClipNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5258,7 +5827,7 @@ pub impl Eq for RoundedClipNode with equal(self, other) {
 pub extend RoundedClipNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RoundedClipNode with hash_combine(self, hasher) {
+pub impl Hash for RoundedClipNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5266,7 +5835,7 @@ pub impl Hash for RoundedClipNode with hash_combine(self, hasher) {
 pub extend RoundedClipNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RoundedClipNode with output(self, logger) {
+pub impl Show for RoundedClipNode with fn output(self, logger) {
   logger.write_string("RoundedClipNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5274,7 +5843,7 @@ pub impl Show for RoundedClipNode with output(self, logger) {
 pub extend RoundedClipNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RoundedClipNode with to_repr(self) {
+pub impl @debug.Debug for RoundedClipNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5291,21 +5860,24 @@ pub fn RoundedClipNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RoundedClipNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for RoundedClipNode with fn from_boxed(h) {
   RoundedClipNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for RoundedClipNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for RoundedClipNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_RoundedClipNode_get_type())
 }
 
+///|
 pub(open) trait IsRoundedClipNode: IsRenderNode {
-  as_gsk_rounded_clip_node(Self) -> RoundedClipNode
+  fn as_gsk_rounded_clip_node(Self) -> RoundedClipNode
 }
 
 ///|
-pub impl IsRoundedClipNode for RoundedClipNode with as_gsk_rounded_clip_node(self) {
+pub impl IsRoundedClipNode for RoundedClipNode with fn as_gsk_rounded_clip_node(
+  self,
+) {
   self
 }
 
@@ -5313,7 +5885,7 @@ pub impl IsRoundedClipNode for RoundedClipNode with as_gsk_rounded_clip_node(sel
 pub extend RoundedClipNode with IsRoundedClipNode::{as_gsk_rounded_clip_node}
 
 ///|
-pub impl IsRenderNode for RoundedClipNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for RoundedClipNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -5333,17 +5905,25 @@ pub fn[S : IsRenderNode] RoundedClipNode::cast(obj : S) -> RoundedClipNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_rounded_clip_node_new_constructor_RoundedClipNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_clip_node_new"
+extern "C" fn c_gsk_rounded_clip_node_new_constructor_RoundedClipNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_clip_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will clip the @child to the area
 /// given by @clip.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.RoundedClipNode.new.html>
-pub fn RoundedClipNode::new(child : RenderNode, clip : RoundedRect) -> RoundedClipNode {
+pub fn RoundedClipNode::new(
+  child : RenderNode,
+  clip : RoundedRect,
+) -> RoundedClipNode {
   let arg_0 = child.as_boxed()
   let arg_1 = clip.as_boxed()
-  let raw = c_gsk_rounded_clip_node_new_constructor_RoundedClipNode(arg_0, arg_1)
+  let raw = c_gsk_rounded_clip_node_new_constructor_RoundedClipNode(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -5354,7 +5934,9 @@ pub fn RoundedClipNode::new(child : RenderNode, clip : RoundedRect) -> RoundedCl
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_rounded_clip_node_get_child_method_RoundedClipNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_clip_node_get_child"
+extern "C" fn c_gsk_rounded_clip_node_get_child_method_RoundedClipNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_clip_node_get_child"
 
 ///|
 /// Gets the child node that is getting clipped by the given @node.
@@ -5372,7 +5954,9 @@ pub fn RoundedClipNode::child(self : RoundedClipNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_rounded_clip_node_get_clip_method_RoundedClipNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_clip_node_get_clip"
+extern "C" fn c_gsk_rounded_clip_node_get_clip_method_RoundedClipNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_clip_node_get_clip"
 
 ///|
 /// Retrieves the rounded rectangle used to clip the contents of the @node.
@@ -5407,12 +5991,12 @@ pub fn ShadowNode::as_boxed(self : ShadowNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ShadowNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ShadowNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ShadowNode with equal(self, other) {
+pub impl Eq for ShadowNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5420,7 +6004,7 @@ pub impl Eq for ShadowNode with equal(self, other) {
 pub extend ShadowNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ShadowNode with hash_combine(self, hasher) {
+pub impl Hash for ShadowNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5428,7 +6012,7 @@ pub impl Hash for ShadowNode with hash_combine(self, hasher) {
 pub extend ShadowNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ShadowNode with output(self, logger) {
+pub impl Show for ShadowNode with fn output(self, logger) {
   logger.write_string("ShadowNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5436,7 +6020,7 @@ pub impl Show for ShadowNode with output(self, logger) {
 pub extend ShadowNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ShadowNode with to_repr(self) {
+pub impl @debug.Debug for ShadowNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5453,21 +6037,22 @@ pub fn ShadowNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ShadowNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ShadowNode with fn from_boxed(h) {
   ShadowNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ShadowNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ShadowNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ShadowNode_get_type())
 }
 
+///|
 pub(open) trait IsShadowNode: IsRenderNode {
-  as_gsk_shadow_node(Self) -> ShadowNode
+  fn as_gsk_shadow_node(Self) -> ShadowNode
 }
 
 ///|
-pub impl IsShadowNode for ShadowNode with as_gsk_shadow_node(self) {
+pub impl IsShadowNode for ShadowNode with fn as_gsk_shadow_node(self) {
   self
 }
 
@@ -5475,7 +6060,7 @@ pub impl IsShadowNode for ShadowNode with as_gsk_shadow_node(self) {
 pub extend ShadowNode with IsShadowNode::{as_gsk_shadow_node}
 
 ///|
-pub impl IsRenderNode for ShadowNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for ShadowNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -5495,19 +6080,29 @@ pub fn[S : IsRenderNode] ShadowNode::cast(obj : S) -> ShadowNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_shadow_node_new_constructor_ShadowNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shadow_node_new"
+extern "C" fn c_gsk_shadow_node_new_constructor_ShadowNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shadow_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will draw a @child with the given
 /// @shadows below it.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.ShadowNode.new.html>
-pub fn ShadowNode::new(child : RenderNode, shadows : ArrayView[Shadow]) -> ShadowNode {
+pub fn ShadowNode::new(
+  child : RenderNode,
+  shadows : ArrayView[Shadow],
+) -> ShadowNode {
   let arg_0 = child.as_boxed()
-  let arg_1 = FixedArray::makei((shadows).length(), fn(idx_) { (shadows)[idx_].as_boxed() })
+  let arg_1 = FixedArray::makei(shadows.length(), fn(idx_) {
+    shadows[idx_].as_boxed()
+  })
   let raw = c_gsk_shadow_node_new_constructor_ShadowNode(arg_0, arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  for x_ in arg_1 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_1 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => ShadowNode::from_boxed(h)
     None => abort("unexpected NULL from gsk_shadow_node_new")
@@ -5516,7 +6111,9 @@ pub fn ShadowNode::new(child : RenderNode, shadows : ArrayView[Shadow]) -> Shado
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_shadow_node_get_child_method_ShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shadow_node_get_child"
+extern "C" fn c_gsk_shadow_node_get_child_method_ShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shadow_node_get_child"
 
 ///|
 /// Retrieves the child `GskRenderNode` of the shadow @node.
@@ -5534,7 +6131,9 @@ pub fn ShadowNode::child(self : ShadowNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_shadow_node_get_n_shadows_method_ShadowNode(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_shadow_node_get_n_shadows"
+extern "C" fn c_gsk_shadow_node_get_n_shadows_method_ShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_shadow_node_get_n_shadows"
 
 ///|
 /// Retrieves the number of shadows in the @node.
@@ -5549,7 +6148,10 @@ pub fn ShadowNode::n_shadows(self : ShadowNode) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_shadow_node_get_shadow_method_ShadowNode(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shadow_node_get_shadow"
+extern "C" fn c_gsk_shadow_node_get_shadow_method_ShadowNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shadow_node_get_shadow"
 
 ///|
 /// Retrieves the shadow data at the given index @i.
@@ -5585,12 +6187,12 @@ pub fn StrokeNode::as_boxed(self : StrokeNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for StrokeNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for StrokeNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for StrokeNode with equal(self, other) {
+pub impl Eq for StrokeNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5598,7 +6200,7 @@ pub impl Eq for StrokeNode with equal(self, other) {
 pub extend StrokeNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for StrokeNode with hash_combine(self, hasher) {
+pub impl Hash for StrokeNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5606,7 +6208,7 @@ pub impl Hash for StrokeNode with hash_combine(self, hasher) {
 pub extend StrokeNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for StrokeNode with output(self, logger) {
+pub impl Show for StrokeNode with fn output(self, logger) {
   logger.write_string("StrokeNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5614,7 +6216,7 @@ pub impl Show for StrokeNode with output(self, logger) {
 pub extend StrokeNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for StrokeNode with to_repr(self) {
+pub impl @debug.Debug for StrokeNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5631,21 +6233,22 @@ pub fn StrokeNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for StrokeNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for StrokeNode with fn from_boxed(h) {
   StrokeNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for StrokeNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for StrokeNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_StrokeNode_get_type())
 }
 
+///|
 pub(open) trait IsStrokeNode: IsRenderNode {
-  as_gsk_stroke_node(Self) -> StrokeNode
+  fn as_gsk_stroke_node(Self) -> StrokeNode
 }
 
 ///|
-pub impl IsStrokeNode for StrokeNode with as_gsk_stroke_node(self) {
+pub impl IsStrokeNode for StrokeNode with fn as_gsk_stroke_node(self) {
   self
 }
 
@@ -5653,7 +6256,7 @@ pub impl IsStrokeNode for StrokeNode with as_gsk_stroke_node(self) {
 pub extend StrokeNode with IsStrokeNode::{as_gsk_stroke_node}
 
 ///|
-pub impl IsRenderNode for StrokeNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for StrokeNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -5673,14 +6276,22 @@ pub fn[S : IsRenderNode] StrokeNode::cast(obj : S) -> StrokeNode? {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_gsk_stroke_node_new_constructor_StrokeNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_node_new"
+extern "C" fn c_gsk_stroke_node_new_constructor_StrokeNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_node_new"
 
 ///|
 /// Creates a #GskRenderNode that will fill the outline generated by stroking
 /// the given @path using the attributes defined in @stroke.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.StrokeNode.new.html>
-pub fn StrokeNode::new(child : RenderNode, path : Path, stroke : Stroke) -> StrokeNode {
+pub fn StrokeNode::new(
+  child : RenderNode,
+  path : Path,
+  stroke : Stroke,
+) -> StrokeNode {
   let arg_0 = child.as_boxed()
   let arg_1 = path.as_boxed()
   let arg_2 = stroke.as_boxed()
@@ -5696,7 +6307,9 @@ pub fn StrokeNode::new(child : RenderNode, path : Path, stroke : Stroke) -> Stro
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_node_get_child_method_StrokeNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_node_get_child"
+extern "C" fn c_gsk_stroke_node_get_child_method_StrokeNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_node_get_child"
 
 ///|
 /// Gets the child node that is getting drawn by the given @node.
@@ -5714,7 +6327,9 @@ pub fn StrokeNode::child(self : StrokeNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_node_get_path_method_StrokeNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_node_get_path"
+extern "C" fn c_gsk_stroke_node_get_path_method_StrokeNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_node_get_path"
 
 ///|
 /// Retrieves the path that will be stroked with the contents of
@@ -5733,7 +6348,9 @@ pub fn StrokeNode::path(self : StrokeNode) -> Path {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_node_get_stroke_method_StrokeNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_node_get_stroke"
+extern "C" fn c_gsk_stroke_node_get_stroke_method_StrokeNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_node_get_stroke"
 
 ///|
 /// Retrieves the stroke attributes used in this @node.
@@ -5757,23 +6374,27 @@ pub struct SubsurfaceNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskSubsurfaceNode` handle.
-pub fn SubsurfaceNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> SubsurfaceNode {
+pub fn SubsurfaceNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> SubsurfaceNode {
   SubsurfaceNode(handle)
 }
 
 ///|
 /// The underlying `GskSubsurfaceNode` handle.
-pub fn SubsurfaceNode::as_boxed(self : SubsurfaceNode) -> @LinuxRuntime.BoxedHandle {
+pub fn SubsurfaceNode::as_boxed(
+  self : SubsurfaceNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for SubsurfaceNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for SubsurfaceNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for SubsurfaceNode with equal(self, other) {
+pub impl Eq for SubsurfaceNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5781,7 +6402,7 @@ pub impl Eq for SubsurfaceNode with equal(self, other) {
 pub extend SubsurfaceNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SubsurfaceNode with hash_combine(self, hasher) {
+pub impl Hash for SubsurfaceNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5789,7 +6410,7 @@ pub impl Hash for SubsurfaceNode with hash_combine(self, hasher) {
 pub extend SubsurfaceNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SubsurfaceNode with output(self, logger) {
+pub impl Show for SubsurfaceNode with fn output(self, logger) {
   logger.write_string("SubsurfaceNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5797,7 +6418,7 @@ pub impl Show for SubsurfaceNode with output(self, logger) {
 pub extend SubsurfaceNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SubsurfaceNode with to_repr(self) {
+pub impl @debug.Debug for SubsurfaceNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5814,21 +6435,24 @@ pub fn SubsurfaceNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for SubsurfaceNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for SubsurfaceNode with fn from_boxed(h) {
   SubsurfaceNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for SubsurfaceNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for SubsurfaceNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_SubsurfaceNode_get_type())
 }
 
+///|
 pub(open) trait IsSubsurfaceNode: IsRenderNode {
-  as_gsk_subsurface_node(Self) -> SubsurfaceNode
+  fn as_gsk_subsurface_node(Self) -> SubsurfaceNode
 }
 
 ///|
-pub impl IsSubsurfaceNode for SubsurfaceNode with as_gsk_subsurface_node(self) {
+pub impl IsSubsurfaceNode for SubsurfaceNode with fn as_gsk_subsurface_node(
+  self,
+) {
   self
 }
 
@@ -5836,7 +6460,7 @@ pub impl IsSubsurfaceNode for SubsurfaceNode with as_gsk_subsurface_node(self) {
 pub extend SubsurfaceNode with IsSubsurfaceNode::{as_gsk_subsurface_node}
 
 ///|
-pub impl IsRenderNode for SubsurfaceNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for SubsurfaceNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -5856,7 +6480,9 @@ pub fn[S : IsRenderNode] SubsurfaceNode::cast(obj : S) -> SubsurfaceNode? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_subsurface_node_get_child_method_SubsurfaceNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_subsurface_node_get_child"
+extern "C" fn c_gsk_subsurface_node_get_child_method_SubsurfaceNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_subsurface_node_get_child"
 
 ///|
 /// Gets the child node that is getting drawn by the given @node.
@@ -5891,12 +6517,12 @@ pub fn TextNode::as_boxed(self : TextNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TextNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TextNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TextNode with equal(self, other) {
+pub impl Eq for TextNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5904,7 +6530,7 @@ pub impl Eq for TextNode with equal(self, other) {
 pub extend TextNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TextNode with hash_combine(self, hasher) {
+pub impl Hash for TextNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5912,7 +6538,7 @@ pub impl Hash for TextNode with hash_combine(self, hasher) {
 pub extend TextNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TextNode with output(self, logger) {
+pub impl Show for TextNode with fn output(self, logger) {
   logger.write_string("TextNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5920,7 +6546,7 @@ pub impl Show for TextNode with output(self, logger) {
 pub extend TextNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TextNode with to_repr(self) {
+pub impl @debug.Debug for TextNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5937,21 +6563,22 @@ pub fn TextNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TextNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for TextNode with fn from_boxed(h) {
   TextNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TextNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for TextNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TextNode_get_type())
 }
 
+///|
 pub(open) trait IsTextNode: IsRenderNode {
-  as_gsk_text_node(Self) -> TextNode
+  fn as_gsk_text_node(Self) -> TextNode
 }
 
 ///|
-pub impl IsTextNode for TextNode with as_gsk_text_node(self) {
+pub impl IsTextNode for TextNode with fn as_gsk_text_node(self) {
   self
 }
 
@@ -5959,7 +6586,7 @@ pub impl IsTextNode for TextNode with as_gsk_text_node(self) {
 pub extend TextNode with IsTextNode::{as_gsk_text_node}
 
 ///|
-pub impl IsRenderNode for TextNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for TextNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -5979,13 +6606,23 @@ pub fn[S : IsRenderNode] TextNode::cast(obj : S) -> TextNode? {
 
 ///|
 #borrow(p_0, p_1, p_2, p_3)
-extern "C" fn c_gsk_text_node_new_constructor_TextNode(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_text_node_new"
+extern "C" fn c_gsk_text_node_new_constructor_TextNode(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_text_node_new"
 
 ///|
 /// Creates a render node that renders the given glyphs.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.TextNode.new.html>
-pub fn TextNode::new(font : &@Pango.IsFont, glyphs : @Pango.GlyphString, color : @Gdk.RGBA, offset : @Graphene.Point) -> TextNode? {
+pub fn TextNode::new(
+  font : &@Pango.IsFont,
+  glyphs : @Pango.GlyphString,
+  color : @Gdk.RGBA,
+  offset : @Graphene.Point,
+) -> TextNode? {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(font)
   let arg_1 = glyphs.as_boxed()
   let arg_2 = color.as_boxed()
@@ -6000,7 +6637,9 @@ pub fn TextNode::new(font : &@Pango.IsFont, glyphs : @Pango.GlyphString, color :
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_text_node_get_color_method_TextNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_text_node_get_color"
+extern "C" fn c_gsk_text_node_get_color_method_TextNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_text_node_get_color"
 
 ///|
 /// Retrieves the color used by the text @node.
@@ -6018,7 +6657,9 @@ pub fn TextNode::color(self : TextNode) -> @Gdk.RGBA {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_text_node_get_font_method_TextNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_text_node_get_font"
+extern "C" fn c_gsk_text_node_get_font_method_TextNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_text_node_get_font"
 
 ///|
 /// Returns the font used by the text @node.
@@ -6036,13 +6677,15 @@ pub fn TextNode::font(self : TextNode) -> @Pango.Font {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_text_node_get_num_glyphs_method_TextNode(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gsk_text_node_get_num_glyphs"
+extern "C" fn c_gsk_text_node_get_num_glyphs_method_TextNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gsk_text_node_get_num_glyphs"
 
 ///|
 /// Retrieves the number of glyphs in the text node.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.TextNode.get_num_glyphs.html>
-pub fn TextNode::num_glyphs(self : TextNode) -> UInt {
+pub fn TextNode::num_glyphs(self : TextNode) -> UInt32 {
   let self_h = self.0
   let raw = c_gsk_text_node_get_num_glyphs_method_TextNode(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -6051,7 +6694,9 @@ pub fn TextNode::num_glyphs(self : TextNode) -> UInt {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_text_node_get_offset_method_TextNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_text_node_get_offset"
+extern "C" fn c_gsk_text_node_get_offset_method_TextNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_text_node_get_offset"
 
 ///|
 /// Retrieves the offset applied to the text.
@@ -6069,7 +6714,9 @@ pub fn TextNode::offset(self : TextNode) -> @Graphene.Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_text_node_has_color_glyphs_method_TextNode(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_text_node_has_color_glyphs"
+extern "C" fn c_gsk_text_node_has_color_glyphs_method_TextNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_text_node_has_color_glyphs"
 
 ///|
 /// Checks whether the text @node has color glyphs.
@@ -6090,7 +6737,9 @@ pub struct TextureNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskTextureNode` handle.
-pub fn TextureNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> TextureNode {
+pub fn TextureNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> TextureNode {
   TextureNode(handle)
 }
 
@@ -6101,12 +6750,12 @@ pub fn TextureNode::as_boxed(self : TextureNode) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TextureNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TextureNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TextureNode with equal(self, other) {
+pub impl Eq for TextureNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6114,7 +6763,7 @@ pub impl Eq for TextureNode with equal(self, other) {
 pub extend TextureNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TextureNode with hash_combine(self, hasher) {
+pub impl Hash for TextureNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6122,7 +6771,7 @@ pub impl Hash for TextureNode with hash_combine(self, hasher) {
 pub extend TextureNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TextureNode with output(self, logger) {
+pub impl Show for TextureNode with fn output(self, logger) {
   logger.write_string("TextureNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6130,7 +6779,7 @@ pub impl Show for TextureNode with output(self, logger) {
 pub extend TextureNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TextureNode with to_repr(self) {
+pub impl @debug.Debug for TextureNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6147,21 +6796,22 @@ pub fn TextureNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TextureNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for TextureNode with fn from_boxed(h) {
   TextureNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TextureNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for TextureNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TextureNode_get_type())
 }
 
+///|
 pub(open) trait IsTextureNode: IsRenderNode {
-  as_gsk_texture_node(Self) -> TextureNode
+  fn as_gsk_texture_node(Self) -> TextureNode
 }
 
 ///|
-pub impl IsTextureNode for TextureNode with as_gsk_texture_node(self) {
+pub impl IsTextureNode for TextureNode with fn as_gsk_texture_node(self) {
   self
 }
 
@@ -6169,7 +6819,7 @@ pub impl IsTextureNode for TextureNode with as_gsk_texture_node(self) {
 pub extend TextureNode with IsTextureNode::{as_gsk_texture_node}
 
 ///|
-pub impl IsRenderNode for TextureNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for TextureNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -6189,14 +6839,20 @@ pub fn[S : IsRenderNode] TextureNode::cast(obj : S) -> TextureNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_texture_node_new_constructor_TextureNode(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_texture_node_new"
+extern "C" fn c_gsk_texture_node_new_constructor_TextureNode(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_texture_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will render the given
 /// @texture into the area given by @bounds.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.TextureNode.new.html>
-pub fn TextureNode::new(texture : &@Gdk.IsTexture, bounds : @Graphene.Rect) -> TextureNode {
+pub fn TextureNode::new(
+  texture : &@Gdk.IsTexture,
+  bounds : @Graphene.Rect,
+) -> TextureNode {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(texture)
   let arg_1 = bounds.as_boxed()
   let raw = c_gsk_texture_node_new_constructor_TextureNode(arg_0, arg_1)
@@ -6210,7 +6866,9 @@ pub fn TextureNode::new(texture : &@Gdk.IsTexture, bounds : @Graphene.Rect) -> T
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_texture_node_get_texture_method_TextureNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_texture_node_get_texture"
+extern "C" fn c_gsk_texture_node_get_texture_method_TextureNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_texture_node_get_texture"
 
 ///|
 /// Retrieves the `GdkTexture` used when creating this `GskRenderNode`.
@@ -6234,23 +6892,27 @@ pub struct TextureScaleNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskTextureScaleNode` handle.
-pub fn TextureScaleNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> TextureScaleNode {
+pub fn TextureScaleNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> TextureScaleNode {
   TextureScaleNode(handle)
 }
 
 ///|
 /// The underlying `GskTextureScaleNode` handle.
-pub fn TextureScaleNode::as_boxed(self : TextureScaleNode) -> @LinuxRuntime.BoxedHandle {
+pub fn TextureScaleNode::as_boxed(
+  self : TextureScaleNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TextureScaleNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TextureScaleNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TextureScaleNode with equal(self, other) {
+pub impl Eq for TextureScaleNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6258,7 +6920,7 @@ pub impl Eq for TextureScaleNode with equal(self, other) {
 pub extend TextureScaleNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TextureScaleNode with hash_combine(self, hasher) {
+pub impl Hash for TextureScaleNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6266,7 +6928,7 @@ pub impl Hash for TextureScaleNode with hash_combine(self, hasher) {
 pub extend TextureScaleNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TextureScaleNode with output(self, logger) {
+pub impl Show for TextureScaleNode with fn output(self, logger) {
   logger.write_string("TextureScaleNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6274,7 +6936,7 @@ pub impl Show for TextureScaleNode with output(self, logger) {
 pub extend TextureScaleNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TextureScaleNode with to_repr(self) {
+pub impl @debug.Debug for TextureScaleNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6291,21 +6953,24 @@ pub fn TextureScaleNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TextureScaleNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for TextureScaleNode with fn from_boxed(h) {
   TextureScaleNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TextureScaleNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for TextureScaleNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TextureScaleNode_get_type())
 }
 
+///|
 pub(open) trait IsTextureScaleNode: IsRenderNode {
-  as_gsk_texture_scale_node(Self) -> TextureScaleNode
+  fn as_gsk_texture_scale_node(Self) -> TextureScaleNode
 }
 
 ///|
-pub impl IsTextureScaleNode for TextureScaleNode with as_gsk_texture_scale_node(self) {
+pub impl IsTextureScaleNode for TextureScaleNode with fn as_gsk_texture_scale_node(
+  self,
+) {
   self
 }
 
@@ -6313,7 +6978,7 @@ pub impl IsTextureScaleNode for TextureScaleNode with as_gsk_texture_scale_node(
 pub extend TextureScaleNode with IsTextureScaleNode::{as_gsk_texture_scale_node}
 
 ///|
-pub impl IsRenderNode for TextureScaleNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for TextureScaleNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -6333,17 +6998,29 @@ pub fn[S : IsRenderNode] TextureScaleNode::cast(obj : S) -> TextureScaleNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_texture_scale_node_new_constructor_TextureScaleNode(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gsk_texture_scale_node_new"
+extern "C" fn c_gsk_texture_scale_node_new_constructor_TextureScaleNode(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_texture_scale_node_new"
 
 ///|
 /// Creates a node that scales the texture to the size given by the
 /// bounds using the filter and then places it at the bounds' position.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.TextureScaleNode.new.html>
-pub fn TextureScaleNode::new(texture : &@Gdk.IsTexture, bounds : @Graphene.Rect, filter : ScalingFilter) -> TextureScaleNode {
+pub fn TextureScaleNode::new(
+  texture : &@Gdk.IsTexture,
+  bounds : @Graphene.Rect,
+  filter : ScalingFilter,
+) -> TextureScaleNode {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(texture)
   let arg_1 = bounds.as_boxed()
-  let raw = c_gsk_texture_scale_node_new_constructor_TextureScaleNode(arg_0, arg_1, filter.to_raw())
+  let raw = c_gsk_texture_scale_node_new_constructor_TextureScaleNode(
+    arg_0,
+    arg_1,
+    filter.to_raw(),
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -6354,7 +7031,9 @@ pub fn TextureScaleNode::new(texture : &@Gdk.IsTexture, bounds : @Graphene.Rect,
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_texture_scale_node_get_filter_method_TextureScaleNode(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_texture_scale_node_get_filter"
+extern "C" fn c_gsk_texture_scale_node_get_filter_method_TextureScaleNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_texture_scale_node_get_filter"
 
 ///|
 /// Retrieves the `GskScalingFilter` used when creating this `GskRenderNode`.
@@ -6369,7 +7048,9 @@ pub fn TextureScaleNode::filter(self : TextureScaleNode) -> ScalingFilter {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_texture_scale_node_get_texture_method_TextureScaleNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_texture_scale_node_get_texture"
+extern "C" fn c_gsk_texture_scale_node_get_texture_method_TextureScaleNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_texture_scale_node_get_texture"
 
 ///|
 /// Retrieves the `GdkTexture` used when creating this `GskRenderNode`.
@@ -6393,23 +7074,27 @@ pub struct TransformNode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskTransformNode` handle.
-pub fn TransformNode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> TransformNode {
+pub fn TransformNode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> TransformNode {
   TransformNode(handle)
 }
 
 ///|
 /// The underlying `GskTransformNode` handle.
-pub fn TransformNode::as_boxed(self : TransformNode) -> @LinuxRuntime.BoxedHandle {
+pub fn TransformNode::as_boxed(
+  self : TransformNode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for TransformNode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for TransformNode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for TransformNode with equal(self, other) {
+pub impl Eq for TransformNode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6417,7 +7102,7 @@ pub impl Eq for TransformNode with equal(self, other) {
 pub extend TransformNode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for TransformNode with hash_combine(self, hasher) {
+pub impl Hash for TransformNode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6425,7 +7110,7 @@ pub impl Hash for TransformNode with hash_combine(self, hasher) {
 pub extend TransformNode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for TransformNode with output(self, logger) {
+pub impl Show for TransformNode with fn output(self, logger) {
   logger.write_string("TransformNode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6433,7 +7118,7 @@ pub impl Show for TransformNode with output(self, logger) {
 pub extend TransformNode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for TransformNode with to_repr(self) {
+pub impl @debug.Debug for TransformNode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6450,21 +7135,22 @@ pub fn TransformNode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TransformNode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for TransformNode with fn from_boxed(h) {
   TransformNode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for TransformNode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for TransformNode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_TransformNode_get_type())
 }
 
+///|
 pub(open) trait IsTransformNode: IsRenderNode {
-  as_gsk_transform_node(Self) -> TransformNode
+  fn as_gsk_transform_node(Self) -> TransformNode
 }
 
 ///|
-pub impl IsTransformNode for TransformNode with as_gsk_transform_node(self) {
+pub impl IsTransformNode for TransformNode with fn as_gsk_transform_node(self) {
   self
 }
 
@@ -6472,7 +7158,7 @@ pub impl IsTransformNode for TransformNode with as_gsk_transform_node(self) {
 pub extend TransformNode with IsTransformNode::{as_gsk_transform_node}
 
 ///|
-pub impl IsRenderNode for TransformNode with as_gsk_render_node(self) {
+pub impl IsRenderNode for TransformNode with fn as_gsk_render_node(self) {
   RenderNode::from_boxed(self.0)
 }
 
@@ -6492,14 +7178,20 @@ pub fn[S : IsRenderNode] TransformNode::cast(obj : S) -> TransformNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_transform_node_new_constructor_TransformNode(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_node_new"
+extern "C" fn c_gsk_transform_node_new_constructor_TransformNode(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_node_new"
 
 ///|
 /// Creates a `GskRenderNode` that will transform the given @child
 /// with the given @transform.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.TransformNode.new.html>
-pub fn TransformNode::new(child : RenderNode, transform? : Transform) -> TransformNode {
+pub fn TransformNode::new(
+  child : RenderNode,
+  transform? : Transform,
+) -> TransformNode {
   let arg_0 = child.as_boxed()
   let arg_1 = @LinuxRuntime.boxed_or_none(transform.map(fn(x) { x.as_boxed() }))
   let raw = c_gsk_transform_node_new_constructor_TransformNode(arg_0, arg_1)
@@ -6513,7 +7205,9 @@ pub fn TransformNode::new(child : RenderNode, transform? : Transform) -> Transfo
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_node_get_child_method_TransformNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_node_get_child"
+extern "C" fn c_gsk_transform_node_get_child_method_TransformNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_node_get_child"
 
 ///|
 /// Gets the child node that is getting transformed by the given @node.
@@ -6531,7 +7225,9 @@ pub fn TransformNode::child(self : TransformNode) -> RenderNode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_node_get_transform_method_TransformNode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_node_get_transform"
+extern "C" fn c_gsk_transform_node_get_transform_method_TransformNode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_node_get_transform"
 
 ///|
 /// Retrieves the `GskTransform` used by the @node.
@@ -6566,12 +7262,12 @@ pub fn ColorStop::as_boxed(self : ColorStop) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ColorStop with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ColorStop with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ColorStop with equal(self, other) {
+pub impl Eq for ColorStop with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6579,7 +7275,7 @@ pub impl Eq for ColorStop with equal(self, other) {
 pub extend ColorStop with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ColorStop with hash_combine(self, hasher) {
+pub impl Hash for ColorStop with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6587,7 +7283,7 @@ pub impl Hash for ColorStop with hash_combine(self, hasher) {
 pub extend ColorStop with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ColorStop with output(self, logger) {
+pub impl Show for ColorStop with fn output(self, logger) {
   logger.write_string("ColorStop@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6595,7 +7291,7 @@ pub impl Show for ColorStop with output(self, logger) {
 pub extend ColorStop with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ColorStop with to_repr(self) {
+pub impl @debug.Debug for ColorStop with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6619,23 +7315,27 @@ pub struct ParseLocation(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskParseLocation` handle.
-pub fn ParseLocation::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ParseLocation {
+pub fn ParseLocation::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ParseLocation {
   ParseLocation(handle)
 }
 
 ///|
 /// The underlying `GskParseLocation` handle.
-pub fn ParseLocation::as_boxed(self : ParseLocation) -> @LinuxRuntime.BoxedHandle {
+pub fn ParseLocation::as_boxed(
+  self : ParseLocation,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ParseLocation with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ParseLocation with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ParseLocation with equal(self, other) {
+pub impl Eq for ParseLocation with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6643,7 +7343,7 @@ pub impl Eq for ParseLocation with equal(self, other) {
 pub extend ParseLocation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ParseLocation with hash_combine(self, hasher) {
+pub impl Hash for ParseLocation with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6651,7 +7351,7 @@ pub impl Hash for ParseLocation with hash_combine(self, hasher) {
 pub extend ParseLocation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ParseLocation with output(self, logger) {
+pub impl Show for ParseLocation with fn output(self, logger) {
   logger.write_string("ParseLocation@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6659,7 +7359,7 @@ pub impl Show for ParseLocation with output(self, logger) {
 pub extend ParseLocation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ParseLocation with to_repr(self) {
+pub impl @debug.Debug for ParseLocation with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6667,17 +7367,33 @@ pub impl @debug.Debug for ParseLocation with to_repr(self) {
 pub extend ParseLocation with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_ParseLocation_new_fields(f_bytes : UInt64, f_chars : UInt64, f_lines : UInt64, f_line_bytes : UInt64, f_line_chars : UInt64) -> @LinuxRuntime.BoxedHandle = "mbt_gsk_parse_location_new_fields"
+extern "C" fn c_ParseLocation_new_fields(
+  f_bytes : UInt64,
+  f_chars : UInt64,
+  f_lines : UInt64,
+  f_line_bytes : UInt64,
+  f_line_chars : UInt64,
+) -> @LinuxRuntime.BoxedHandle = "mbt_gsk_parse_location_new_fields"
 
 ///|
 /// A new `mbt_gsk_rec_ParseLocation` from its fields (copied into a boxed value).
-pub fn ParseLocation::new(bytes? : UInt64 = 0, chars? : UInt64 = 0, lines? : UInt64 = 0, line_bytes? : UInt64 = 0, line_chars? : UInt64 = 0) -> ParseLocation {
-  ParseLocation(c_ParseLocation_new_fields(bytes, chars, lines, line_bytes, line_chars))
+pub fn ParseLocation::new(
+  bytes~ : UInt64 = 0,
+  chars~ : UInt64 = 0,
+  lines~ : UInt64 = 0,
+  line_bytes~ : UInt64 = 0,
+  line_chars~ : UInt64 = 0,
+) -> ParseLocation {
+  ParseLocation(
+    c_ParseLocation_new_fields(bytes, chars, lines, line_bytes, line_chars),
+  )
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_get_bytes(h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_parse_location_get_bytes"
+extern "C" fn c_ParseLocation_get_bytes(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_parse_location_get_bytes"
 
 ///|
 /// The `bytes` field of `mbt_gsk_rec_ParseLocation`.
@@ -6689,7 +7405,10 @@ pub fn ParseLocation::bytes(self : ParseLocation) -> UInt64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_set_bytes(h : @LinuxRuntime.BoxedHandle, val : UInt64) -> Unit = "mbt_gsk_parse_location_set_bytes"
+extern "C" fn c_ParseLocation_set_bytes(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt64,
+) -> Unit = "mbt_gsk_parse_location_set_bytes"
 
 ///|
 /// Set the `bytes` field of `mbt_gsk_rec_ParseLocation`.
@@ -6700,7 +7419,9 @@ pub fn ParseLocation::set_bytes(self : ParseLocation, val : UInt64) -> Unit {
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_get_chars(h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_parse_location_get_chars"
+extern "C" fn c_ParseLocation_get_chars(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_parse_location_get_chars"
 
 ///|
 /// The `chars` field of `mbt_gsk_rec_ParseLocation`.
@@ -6712,7 +7433,10 @@ pub fn ParseLocation::chars(self : ParseLocation) -> UInt64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_set_chars(h : @LinuxRuntime.BoxedHandle, val : UInt64) -> Unit = "mbt_gsk_parse_location_set_chars"
+extern "C" fn c_ParseLocation_set_chars(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt64,
+) -> Unit = "mbt_gsk_parse_location_set_chars"
 
 ///|
 /// Set the `chars` field of `mbt_gsk_rec_ParseLocation`.
@@ -6723,7 +7447,9 @@ pub fn ParseLocation::set_chars(self : ParseLocation, val : UInt64) -> Unit {
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_get_lines(h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_parse_location_get_lines"
+extern "C" fn c_ParseLocation_get_lines(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_parse_location_get_lines"
 
 ///|
 /// The `lines` field of `mbt_gsk_rec_ParseLocation`.
@@ -6735,7 +7461,10 @@ pub fn ParseLocation::lines(self : ParseLocation) -> UInt64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_set_lines(h : @LinuxRuntime.BoxedHandle, val : UInt64) -> Unit = "mbt_gsk_parse_location_set_lines"
+extern "C" fn c_ParseLocation_set_lines(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt64,
+) -> Unit = "mbt_gsk_parse_location_set_lines"
 
 ///|
 /// Set the `lines` field of `mbt_gsk_rec_ParseLocation`.
@@ -6746,7 +7475,9 @@ pub fn ParseLocation::set_lines(self : ParseLocation, val : UInt64) -> Unit {
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_get_line_bytes(h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_parse_location_get_line_bytes"
+extern "C" fn c_ParseLocation_get_line_bytes(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_parse_location_get_line_bytes"
 
 ///|
 /// The `line_bytes` field of `mbt_gsk_rec_ParseLocation`.
@@ -6758,18 +7489,26 @@ pub fn ParseLocation::line_bytes(self : ParseLocation) -> UInt64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_set_line_bytes(h : @LinuxRuntime.BoxedHandle, val : UInt64) -> Unit = "mbt_gsk_parse_location_set_line_bytes"
+extern "C" fn c_ParseLocation_set_line_bytes(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt64,
+) -> Unit = "mbt_gsk_parse_location_set_line_bytes"
 
 ///|
 /// Set the `line_bytes` field of `mbt_gsk_rec_ParseLocation`.
-pub fn ParseLocation::set_line_bytes(self : ParseLocation, val : UInt64) -> Unit {
+pub fn ParseLocation::set_line_bytes(
+  self : ParseLocation,
+  val : UInt64,
+) -> Unit {
   c_ParseLocation_set_line_bytes(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_get_line_chars(h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gsk_parse_location_get_line_chars"
+extern "C" fn c_ParseLocation_get_line_chars(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gsk_parse_location_get_line_chars"
 
 ///|
 /// The `line_chars` field of `mbt_gsk_rec_ParseLocation`.
@@ -6781,11 +7520,17 @@ pub fn ParseLocation::line_chars(self : ParseLocation) -> UInt64 {
 
 ///|
 #borrow(h)
-extern "C" fn c_ParseLocation_set_line_chars(h : @LinuxRuntime.BoxedHandle, val : UInt64) -> Unit = "mbt_gsk_parse_location_set_line_chars"
+extern "C" fn c_ParseLocation_set_line_chars(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt64,
+) -> Unit = "mbt_gsk_parse_location_set_line_chars"
 
 ///|
 /// Set the `line_chars` field of `mbt_gsk_rec_ParseLocation`.
-pub fn ParseLocation::set_line_chars(self : ParseLocation, val : UInt64) -> Unit {
+pub fn ParseLocation::set_line_chars(
+  self : ParseLocation,
+  val : UInt64,
+) -> Unit {
   c_ParseLocation_set_line_chars(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -6809,12 +7554,12 @@ pub fn Path::as_boxed(self : Path) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Path with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Path with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Path with equal(self, other) {
+pub impl Eq for Path with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6822,7 +7567,7 @@ pub impl Eq for Path with equal(self, other) {
 pub extend Path with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Path with hash_combine(self, hasher) {
+pub impl Hash for Path with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6830,7 +7575,7 @@ pub impl Hash for Path with hash_combine(self, hasher) {
 pub extend Path with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Path with output(self, logger) {
+pub impl Show for Path with fn output(self, logger) {
   logger.write_string("Path@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6838,7 +7583,7 @@ pub impl Show for Path with output(self, logger) {
 pub extend Path with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Path with to_repr(self) {
+pub impl @debug.Debug for Path with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6855,18 +7600,20 @@ pub fn Path::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Path with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Path with fn from_boxed(h) {
   Path(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Path with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Path with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Path_get_type())
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_get_bounds_method_Path(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_get_bounds"
+extern "C" fn c_gsk_path_get_bounds_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_get_bounds"
 
 ///|
 /// Computes the bounds of the given path.
@@ -6880,30 +7627,63 @@ pub fn Path::bounds(self : Path) -> @Graphene.Rect? {
 }
 
 ///|
-extern "C" fn c_wrap_box_Gsk_PathPoint_gsk_path_get_closest_point_method_Path_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gsk_wrap_box_gsk_path_point"
+extern "C" fn c_wrap_box_Gsk_PathPoint_gsk_path_get_closest_point_method_Path_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_wrap_box_gsk_path_point"
 
 ///|
 #borrow(self_h, p_0, out_buf, out_ptrs)
-extern "C" fn c_gsk_path_get_closest_point_method_Path(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float, out_buf : FixedArray[UInt64], out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_gsk_path_get_closest_point"
+extern "C" fn c_gsk_path_get_closest_point_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+  out_buf : FixedArray[UInt64],
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_gsk_path_get_closest_point"
 
 ///|
 /// Computes the closest point on the path to the given point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Path.get_closest_point.html>
-pub fn Path::get_closest_point(self : Path, point : @Graphene.Point, threshold : Float) -> (PathPoint, Float)? {
+pub fn Path::get_closest_point(
+  self : Path,
+  point : @Graphene.Point,
+  threshold : Float,
+) -> (PathPoint, Float)? {
   let self_h = self.0
   let arg_0 = point.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
   let out_ptrs : FixedArray[UInt64] = [0UL]
-  let raw = c_gsk_path_get_closest_point_method_Path(self_h, arg_0, threshold, out_buf, out_ptrs)
+  let raw = c_gsk_path_get_closest_point_method_Path(
+    self_h, arg_0, threshold, out_buf, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((@LinuxRuntime.adopt_boxed(c_wrap_box_Gsk_PathPoint_gsk_path_get_closest_point_method_Path_0(out_ptrs[0], 1)).map(PathPoint::from_boxed).unwrap(), Float::reinterpret_from_uint(out_buf[0].to_uint()))) } else { None }
+  if raw {
+    Some(
+      (
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_Gsk_PathPoint_gsk_path_get_closest_point_method_Path_0(
+            out_ptrs[0],
+            1,
+          ),
+        )
+        .map(PathPoint::from_boxed)
+        .unwrap(),
+        Float::reinterpret_from_uint(out_buf[0].to_uint()),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_get_end_point_method_Path(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_get_end_point"
+extern "C" fn c_gsk_path_get_end_point_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_get_end_point"
 
 ///|
 /// Gets the end point of the path.
@@ -6918,7 +7698,9 @@ pub fn Path::end_point(self : Path) -> PathPoint? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_get_start_point_method_Path(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_get_start_point"
+extern "C" fn c_gsk_path_get_start_point_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_get_start_point"
 
 ///|
 /// Gets the start point of the path.
@@ -6933,7 +7715,10 @@ pub fn Path::start_point(self : Path) -> PathPoint? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_get_stroke_bounds_method_Path(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_get_stroke_bounds"
+extern "C" fn c_gsk_path_get_stroke_bounds_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_get_stroke_bounds"
 
 ///|
 /// Computes the bounds for stroking the given path with the
@@ -6951,13 +7736,21 @@ pub fn Path::get_stroke_bounds(self : Path, stroke : Stroke) -> @Graphene.Rect? 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_in_fill_method_Path(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Bool = "mbt_gsk_path_in_fill"
+extern "C" fn c_gsk_path_in_fill_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Bool = "mbt_gsk_path_in_fill"
 
 ///|
 /// Returns whether a point is inside the fill area of a path.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Path.in_fill.html>
-pub fn Path::in_fill(self : Path, point : @Graphene.Point, fill_rule : FillRule) -> Bool {
+pub fn Path::in_fill(
+  self : Path,
+  point : @Graphene.Point,
+  fill_rule : FillRule,
+) -> Bool {
   let self_h = self.0
   let arg_0 = point.as_boxed()
   let raw = c_gsk_path_in_fill_method_Path(self_h, arg_0, fill_rule.to_raw())
@@ -6968,7 +7761,9 @@ pub fn Path::in_fill(self : Path, point : @Graphene.Point, fill_rule : FillRule)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_is_closed_method_Path(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_path_is_closed"
+extern "C" fn c_gsk_path_is_closed_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_path_is_closed"
 
 ///|
 /// Returns if the path represents a single closed contour.
@@ -6983,7 +7778,9 @@ pub fn Path::is_closed(self : Path) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_is_empty_method_Path(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_path_is_empty"
+extern "C" fn c_gsk_path_is_empty_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_path_is_empty"
 
 ///|
 /// Checks if the path is empty, i.e. contains no lines or curves.
@@ -6998,7 +7795,10 @@ pub fn Path::is_empty(self : Path) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_print_method_Path(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_path_print"
+extern "C" fn c_gsk_path_print_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_path_print"
 
 ///|
 /// Converts the path into a human-readable representation.
@@ -7014,7 +7814,10 @@ pub fn Path::print(self : Path, string : @GLib.GString) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_to_cairo_method_Path(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_path_to_cairo"
+extern "C" fn c_gsk_path_to_cairo_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_path_to_cairo"
 
 ///|
 /// Appends the path to a cairo context for drawing with Cairo.
@@ -7030,7 +7833,9 @@ pub fn Path::to_cairo(self : Path, cr : @Cairo.Context) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_to_string_method_Path(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gsk_path_to_string"
+extern "C" fn c_gsk_path_to_string_method_Path(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gsk_path_to_string"
 
 ///|
 /// Converts the path into a human-readable string.
@@ -7045,7 +7850,9 @@ pub fn Path::to_str(self : Path) -> String {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_path_parse_function_Path(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_parse"
+extern "C" fn c_gsk_path_parse_function_Path(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_parse"
 
 ///|
 /// Constructs a path from a serialized form.
@@ -7066,7 +7873,9 @@ pub struct PathBuilder(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskPathBuilder` handle.
-pub fn PathBuilder::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> PathBuilder {
+pub fn PathBuilder::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> PathBuilder {
   PathBuilder(handle)
 }
 
@@ -7077,12 +7886,12 @@ pub fn PathBuilder::as_boxed(self : PathBuilder) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PathBuilder with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PathBuilder with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PathBuilder with equal(self, other) {
+pub impl Eq for PathBuilder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7090,7 +7899,7 @@ pub impl Eq for PathBuilder with equal(self, other) {
 pub extend PathBuilder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PathBuilder with hash_combine(self, hasher) {
+pub impl Hash for PathBuilder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7098,7 +7907,7 @@ pub impl Hash for PathBuilder with hash_combine(self, hasher) {
 pub extend PathBuilder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PathBuilder with output(self, logger) {
+pub impl Show for PathBuilder with fn output(self, logger) {
   logger.write_string("PathBuilder@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7106,7 +7915,7 @@ pub impl Show for PathBuilder with output(self, logger) {
 pub extend PathBuilder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PathBuilder with to_repr(self) {
+pub impl @debug.Debug for PathBuilder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7123,12 +7932,12 @@ pub fn PathBuilder::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PathBuilder with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for PathBuilder with fn from_boxed(h) {
   PathBuilder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PathBuilder with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for PathBuilder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PathBuilder_get_type())
 }
 
@@ -7149,13 +7958,21 @@ pub fn PathBuilder::new() -> PathBuilder {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_builder_add_circle_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> Unit = "mbt_gsk_path_builder_add_circle"
+extern "C" fn c_gsk_path_builder_add_circle_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> Unit = "mbt_gsk_path_builder_add_circle"
 
 ///|
 /// Adds a circle as a new contour.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.add_circle.html>
-pub fn PathBuilder::add_circle(self : PathBuilder, center : @Graphene.Point, radius : Float) -> Unit {
+pub fn PathBuilder::add_circle(
+  self : PathBuilder,
+  center : @Graphene.Point,
+  radius : Float,
+) -> Unit {
   let self_h = self.0
   let arg_0 = center.as_boxed()
   c_gsk_path_builder_add_circle_method_PathBuilder(self_h, arg_0, radius)
@@ -7165,13 +7982,19 @@ pub fn PathBuilder::add_circle(self : PathBuilder, center : @Graphene.Point, rad
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_builder_add_layout_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gsk_path_builder_add_layout"
+extern "C" fn c_gsk_path_builder_add_layout_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gsk_path_builder_add_layout"
 
 ///|
 /// Adds the outlines for the glyphs in @layout to the builder.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.add_layout.html>
-pub fn PathBuilder::add_layout(self : PathBuilder, layout : &@Pango.IsLayout) -> Unit {
+pub fn PathBuilder::add_layout(
+  self : PathBuilder,
+  layout : &@Pango.IsLayout,
+) -> Unit {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(layout)
   c_gsk_path_builder_add_layout_method_PathBuilder(self_h, arg_0)
@@ -7181,7 +8004,10 @@ pub fn PathBuilder::add_layout(self : PathBuilder, layout : &@Pango.IsLayout) ->
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_builder_add_path_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_path_builder_add_path"
+extern "C" fn c_gsk_path_builder_add_path_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_path_builder_add_path"
 
 ///|
 /// Appends all of @path to the builder.
@@ -7197,7 +8023,10 @@ pub fn PathBuilder::add_path(self : PathBuilder, path : Path) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_builder_add_rect_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_path_builder_add_rect"
+extern "C" fn c_gsk_path_builder_add_rect_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_path_builder_add_rect"
 
 ///|
 /// Adds a rectangle as a new contour.
@@ -7213,7 +8042,10 @@ pub fn PathBuilder::add_rect(self : PathBuilder, rect : @Graphene.Rect) -> Unit 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_builder_add_reverse_path_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_path_builder_add_reverse_path"
+extern "C" fn c_gsk_path_builder_add_reverse_path_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_path_builder_add_reverse_path"
 
 ///|
 /// Appends all of @path to the builder, in reverse order.
@@ -7229,13 +8061,19 @@ pub fn PathBuilder::add_reverse_path(self : PathBuilder, path : Path) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_builder_add_rounded_rect_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_path_builder_add_rounded_rect"
+extern "C" fn c_gsk_path_builder_add_rounded_rect_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_path_builder_add_rounded_rect"
 
 ///|
 /// Adds a rounded rectangle as a new contour.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.add_rounded_rect.html>
-pub fn PathBuilder::add_rounded_rect(self : PathBuilder, rect : RoundedRect) -> Unit {
+pub fn PathBuilder::add_rounded_rect(
+  self : PathBuilder,
+  rect : RoundedRect,
+) -> Unit {
   let self_h = self.0
   let arg_0 = rect.as_boxed()
   c_gsk_path_builder_add_rounded_rect_method_PathBuilder(self_h, arg_0)
@@ -7245,13 +8083,23 @@ pub fn PathBuilder::add_rounded_rect(self : PathBuilder, rect : RoundedRect) -> 
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_gsk_path_builder_add_segment_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_path_builder_add_segment"
+extern "C" fn c_gsk_path_builder_add_segment_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_path_builder_add_segment"
 
 ///|
 /// Adds a segment of a path to the builder.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.add_segment.html>
-pub fn PathBuilder::add_segment(self : PathBuilder, path : Path, start : PathPoint, end : PathPoint) -> Unit {
+pub fn PathBuilder::add_segment(
+  self : PathBuilder,
+  path : Path,
+  start : PathPoint,
+  end : PathPoint,
+) -> Unit {
   let self_h = self.0
   let arg_0 = path.as_boxed()
   let arg_1 = start.as_boxed()
@@ -7265,14 +8113,26 @@ pub fn PathBuilder::add_segment(self : PathBuilder, path : Path, start : PathPoi
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_arc_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> Unit = "mbt_gsk_path_builder_arc_to"
+extern "C" fn c_gsk_path_builder_arc_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> Unit = "mbt_gsk_path_builder_arc_to"
 
 ///|
 /// Adds an elliptical arc from the current point to @x2, @y2
 /// with @x1, @y1 determining the tangent directions.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.arc_to.html>
-pub fn PathBuilder::arc_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float) -> Unit {
+pub fn PathBuilder::arc_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+) -> Unit {
   let self_h = self.0
   c_gsk_path_builder_arc_to_method_PathBuilder(self_h, x1, y1, x2, y2)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7280,7 +8140,9 @@ pub fn PathBuilder::arc_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Floa
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_close_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_path_builder_close"
+extern "C" fn c_gsk_path_builder_close_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_path_builder_close"
 
 ///|
 /// Ends the current contour with a line back to the start point.
@@ -7294,7 +8156,14 @@ pub fn PathBuilder::close(self : PathBuilder) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_conic_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float, p_4 : Float) -> Unit = "mbt_gsk_path_builder_conic_to"
+extern "C" fn c_gsk_path_builder_conic_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+) -> Unit = "mbt_gsk_path_builder_conic_to"
 
 ///|
 /// Adds a [conic curve](https://en.wikipedia.org/wiki/Non-uniform_rational_B-spline)
@@ -7302,7 +8171,14 @@ extern "C" fn c_gsk_path_builder_conic_to_method_PathBuilder(self_h : @LinuxRunt
 /// control point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.conic_to.html>
-pub fn PathBuilder::conic_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float, weight : Float) -> Unit {
+pub fn PathBuilder::conic_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+  weight : Float,
+) -> Unit {
   let self_h = self.0
   c_gsk_path_builder_conic_to_method_PathBuilder(self_h, x1, y1, x2, y2, weight)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7310,7 +8186,15 @@ pub fn PathBuilder::conic_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Fl
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_cubic_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float, p_4 : Float, p_5 : Float) -> Unit = "mbt_gsk_path_builder_cubic_to"
+extern "C" fn c_gsk_path_builder_cubic_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+) -> Unit = "mbt_gsk_path_builder_cubic_to"
 
 ///|
 /// Adds a [cubic Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve)
@@ -7318,7 +8202,15 @@ extern "C" fn c_gsk_path_builder_cubic_to_method_PathBuilder(self_h : @LinuxRunt
 /// points.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.cubic_to.html>
-pub fn PathBuilder::cubic_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float, x3 : Float, y3 : Float) -> Unit {
+pub fn PathBuilder::cubic_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+  x3 : Float,
+  y3 : Float,
+) -> Unit {
   let self_h = self.0
   c_gsk_path_builder_cubic_to_method_PathBuilder(self_h, x1, y1, x2, y2, x3, y3)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7326,7 +8218,9 @@ pub fn PathBuilder::cubic_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Fl
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_get_current_point_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_builder_get_current_point"
+extern "C" fn c_gsk_path_builder_get_current_point_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_builder_get_current_point"
 
 ///|
 /// Gets the current point.
@@ -7344,21 +8238,41 @@ pub fn PathBuilder::current_point(self : PathBuilder) -> @Graphene.Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_html_arc_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float, p_4 : Float) -> Unit = "mbt_gsk_path_builder_html_arc_to"
+extern "C" fn c_gsk_path_builder_html_arc_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+) -> Unit = "mbt_gsk_path_builder_html_arc_to"
 
 ///|
 /// Implements arc-to according to the HTML Canvas spec.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.html_arc_to.html>
-pub fn PathBuilder::html_arc_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float, radius : Float) -> Unit {
+pub fn PathBuilder::html_arc_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+  radius : Float,
+) -> Unit {
   let self_h = self.0
-  c_gsk_path_builder_html_arc_to_method_PathBuilder(self_h, x1, y1, x2, y2, radius)
+  c_gsk_path_builder_html_arc_to_method_PathBuilder(
+    self_h, x1, y1, x2, y2, radius,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_line_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> Unit = "mbt_gsk_path_builder_line_to"
+extern "C" fn c_gsk_path_builder_line_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> Unit = "mbt_gsk_path_builder_line_to"
 
 ///|
 /// Draws a line from the current point to @x, @y and makes it
@@ -7373,7 +8287,11 @@ pub fn PathBuilder::line_to(self : PathBuilder, x : Float, y : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_move_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> Unit = "mbt_gsk_path_builder_move_to"
+extern "C" fn c_gsk_path_builder_move_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> Unit = "mbt_gsk_path_builder_move_to"
 
 ///|
 /// Starts a new contour by placing the pen at @x, @y.
@@ -7387,14 +8305,26 @@ pub fn PathBuilder::move_to(self : PathBuilder, x : Float, y : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_quad_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> Unit = "mbt_gsk_path_builder_quad_to"
+extern "C" fn c_gsk_path_builder_quad_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> Unit = "mbt_gsk_path_builder_quad_to"
 
 ///|
 /// Adds a [quadratic Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve)
 /// from the current point to @x2, @y2 with @x1, @y1 as the control point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.quad_to.html>
-pub fn PathBuilder::quad_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float) -> Unit {
+pub fn PathBuilder::quad_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+) -> Unit {
   let self_h = self.0
   c_gsk_path_builder_quad_to_method_PathBuilder(self_h, x1, y1, x2, y2)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7402,14 +8332,26 @@ pub fn PathBuilder::quad_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Flo
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_rel_arc_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> Unit = "mbt_gsk_path_builder_rel_arc_to"
+extern "C" fn c_gsk_path_builder_rel_arc_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> Unit = "mbt_gsk_path_builder_rel_arc_to"
 
 ///|
 /// Adds an elliptical arc from the current point to @x2, @y2
 /// with @x1, @y1 determining the tangent directions.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.rel_arc_to.html>
-pub fn PathBuilder::rel_arc_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float) -> Unit {
+pub fn PathBuilder::rel_arc_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+) -> Unit {
   let self_h = self.0
   c_gsk_path_builder_rel_arc_to_method_PathBuilder(self_h, x1, y1, x2, y2)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7417,7 +8359,14 @@ pub fn PathBuilder::rel_arc_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_rel_conic_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float, p_4 : Float) -> Unit = "mbt_gsk_path_builder_rel_conic_to"
+extern "C" fn c_gsk_path_builder_rel_conic_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+) -> Unit = "mbt_gsk_path_builder_rel_conic_to"
 
 ///|
 /// Adds a [conic curve](https://en.wikipedia.org/wiki/Non-uniform_rational_B-spline)
@@ -7425,15 +8374,32 @@ extern "C" fn c_gsk_path_builder_rel_conic_to_method_PathBuilder(self_h : @Linux
 /// control point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.rel_conic_to.html>
-pub fn PathBuilder::rel_conic_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float, weight : Float) -> Unit {
+pub fn PathBuilder::rel_conic_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+  weight : Float,
+) -> Unit {
   let self_h = self.0
-  c_gsk_path_builder_rel_conic_to_method_PathBuilder(self_h, x1, y1, x2, y2, weight)
+  c_gsk_path_builder_rel_conic_to_method_PathBuilder(
+    self_h, x1, y1, x2, y2, weight,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_rel_cubic_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float, p_4 : Float, p_5 : Float) -> Unit = "mbt_gsk_path_builder_rel_cubic_to"
+extern "C" fn c_gsk_path_builder_rel_cubic_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+) -> Unit = "mbt_gsk_path_builder_rel_cubic_to"
 
 ///|
 /// Adds a [cubic Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve)
@@ -7441,36 +8407,70 @@ extern "C" fn c_gsk_path_builder_rel_cubic_to_method_PathBuilder(self_h : @Linux
 /// points.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.rel_cubic_to.html>
-pub fn PathBuilder::rel_cubic_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float, x3 : Float, y3 : Float) -> Unit {
+pub fn PathBuilder::rel_cubic_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+  x3 : Float,
+  y3 : Float,
+) -> Unit {
   let self_h = self.0
-  c_gsk_path_builder_rel_cubic_to_method_PathBuilder(self_h, x1, y1, x2, y2, x3, y3)
+  c_gsk_path_builder_rel_cubic_to_method_PathBuilder(
+    self_h, x1, y1, x2, y2, x3, y3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_rel_html_arc_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float, p_4 : Float) -> Unit = "mbt_gsk_path_builder_rel_html_arc_to"
+extern "C" fn c_gsk_path_builder_rel_html_arc_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+) -> Unit = "mbt_gsk_path_builder_rel_html_arc_to"
 
 ///|
 /// Implements arc-to according to the HTML Canvas spec.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.rel_html_arc_to.html>
-pub fn PathBuilder::rel_html_arc_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float, radius : Float) -> Unit {
+pub fn PathBuilder::rel_html_arc_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+  radius : Float,
+) -> Unit {
   let self_h = self.0
-  c_gsk_path_builder_rel_html_arc_to_method_PathBuilder(self_h, x1, y1, x2, y2, radius)
+  c_gsk_path_builder_rel_html_arc_to_method_PathBuilder(
+    self_h, x1, y1, x2, y2, radius,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_rel_line_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> Unit = "mbt_gsk_path_builder_rel_line_to"
+extern "C" fn c_gsk_path_builder_rel_line_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> Unit = "mbt_gsk_path_builder_rel_line_to"
 
 ///|
 /// Draws a line from the current point to a point offset from it
 /// by @x, @y and makes it the new current point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.rel_line_to.html>
-pub fn PathBuilder::rel_line_to(self : PathBuilder, x : Float, y : Float) -> Unit {
+pub fn PathBuilder::rel_line_to(
+  self : PathBuilder,
+  x : Float,
+  y : Float,
+) -> Unit {
   let self_h = self.0
   c_gsk_path_builder_rel_line_to_method_PathBuilder(self_h, x, y)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7478,14 +8478,22 @@ pub fn PathBuilder::rel_line_to(self : PathBuilder, x : Float, y : Float) -> Uni
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_rel_move_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> Unit = "mbt_gsk_path_builder_rel_move_to"
+extern "C" fn c_gsk_path_builder_rel_move_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> Unit = "mbt_gsk_path_builder_rel_move_to"
 
 ///|
 /// Starts a new contour by placing the pen at @x, @y
 /// relative to the current point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.rel_move_to.html>
-pub fn PathBuilder::rel_move_to(self : PathBuilder, x : Float, y : Float) -> Unit {
+pub fn PathBuilder::rel_move_to(
+  self : PathBuilder,
+  x : Float,
+  y : Float,
+) -> Unit {
   let self_h = self.0
   c_gsk_path_builder_rel_move_to_method_PathBuilder(self_h, x, y)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7493,14 +8501,26 @@ pub fn PathBuilder::rel_move_to(self : PathBuilder, x : Float, y : Float) -> Uni
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_rel_quad_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> Unit = "mbt_gsk_path_builder_rel_quad_to"
+extern "C" fn c_gsk_path_builder_rel_quad_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> Unit = "mbt_gsk_path_builder_rel_quad_to"
 
 ///|
 /// Adds a [quadratic Bézier curve](https://en.wikipedia.org/wiki/B%C3%A9zier_curve)
 /// from the current point to @x2, @y2 with @x1, @y1 the control point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.rel_quad_to.html>
-pub fn PathBuilder::rel_quad_to(self : PathBuilder, x1 : Float, y1 : Float, x2 : Float, y2 : Float) -> Unit {
+pub fn PathBuilder::rel_quad_to(
+  self : PathBuilder,
+  x1 : Float,
+  y1 : Float,
+  x2 : Float,
+  y2 : Float,
+) -> Unit {
   let self_h = self.0
   c_gsk_path_builder_rel_quad_to_method_PathBuilder(self_h, x1, y1, x2, y2)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7508,35 +8528,77 @@ pub fn PathBuilder::rel_quad_to(self : PathBuilder, x1 : Float, y1 : Float, x2 :
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_rel_svg_arc_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Bool, p_4 : Bool, p_5 : Float, p_6 : Float) -> Unit = "mbt_gsk_path_builder_rel_svg_arc_to"
+extern "C" fn c_gsk_path_builder_rel_svg_arc_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Bool,
+  p_4 : Bool,
+  p_5 : Float,
+  p_6 : Float,
+) -> Unit = "mbt_gsk_path_builder_rel_svg_arc_to"
 
 ///|
 /// Implements arc-to according to the SVG spec.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.rel_svg_arc_to.html>
-pub fn PathBuilder::rel_svg_arc_to(self : PathBuilder, rx : Float, ry : Float, x_axis_rotation : Float, large_arc : Bool, positive_sweep : Bool, x : Float, y : Float) -> Unit {
+pub fn PathBuilder::rel_svg_arc_to(
+  self : PathBuilder,
+  rx : Float,
+  ry : Float,
+  x_axis_rotation : Float,
+  large_arc : Bool,
+  positive_sweep : Bool,
+  x : Float,
+  y : Float,
+) -> Unit {
   let self_h = self.0
-  c_gsk_path_builder_rel_svg_arc_to_method_PathBuilder(self_h, rx, ry, x_axis_rotation, large_arc, positive_sweep, x, y)
+  c_gsk_path_builder_rel_svg_arc_to_method_PathBuilder(
+    self_h, rx, ry, x_axis_rotation, large_arc, positive_sweep, x, y,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_svg_arc_to_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Bool, p_4 : Bool, p_5 : Float, p_6 : Float) -> Unit = "mbt_gsk_path_builder_svg_arc_to"
+extern "C" fn c_gsk_path_builder_svg_arc_to_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Bool,
+  p_4 : Bool,
+  p_5 : Float,
+  p_6 : Float,
+) -> Unit = "mbt_gsk_path_builder_svg_arc_to"
 
 ///|
 /// Implements arc-to according to the SVG spec.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathBuilder.svg_arc_to.html>
-pub fn PathBuilder::svg_arc_to(self : PathBuilder, rx : Float, ry : Float, x_axis_rotation : Float, large_arc : Bool, positive_sweep : Bool, x : Float, y : Float) -> Unit {
+pub fn PathBuilder::svg_arc_to(
+  self : PathBuilder,
+  rx : Float,
+  ry : Float,
+  x_axis_rotation : Float,
+  large_arc : Bool,
+  positive_sweep : Bool,
+  x : Float,
+  y : Float,
+) -> Unit {
   let self_h = self.0
-  c_gsk_path_builder_svg_arc_to_method_PathBuilder(self_h, rx, ry, x_axis_rotation, large_arc, positive_sweep, x, y)
+  c_gsk_path_builder_svg_arc_to_method_PathBuilder(
+    self_h, rx, ry, x_axis_rotation, large_arc, positive_sweep, x, y,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_builder_to_path_method_PathBuilder(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_builder_to_path"
+extern "C" fn c_gsk_path_builder_to_path_method_PathBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_builder_to_path"
 
 ///|
 /// Creates a new path from the given builder.
@@ -7560,7 +8622,9 @@ pub struct PathMeasure(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskPathMeasure` handle.
-pub fn PathMeasure::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> PathMeasure {
+pub fn PathMeasure::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> PathMeasure {
   PathMeasure(handle)
 }
 
@@ -7571,12 +8635,12 @@ pub fn PathMeasure::as_boxed(self : PathMeasure) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PathMeasure with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PathMeasure with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PathMeasure with equal(self, other) {
+pub impl Eq for PathMeasure with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7584,7 +8648,7 @@ pub impl Eq for PathMeasure with equal(self, other) {
 pub extend PathMeasure with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PathMeasure with hash_combine(self, hasher) {
+pub impl Hash for PathMeasure with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7592,7 +8656,7 @@ pub impl Hash for PathMeasure with hash_combine(self, hasher) {
 pub extend PathMeasure with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PathMeasure with output(self, logger) {
+pub impl Show for PathMeasure with fn output(self, logger) {
   logger.write_string("PathMeasure@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7600,7 +8664,7 @@ pub impl Show for PathMeasure with output(self, logger) {
 pub extend PathMeasure with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PathMeasure with to_repr(self) {
+pub impl @debug.Debug for PathMeasure with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7617,18 +8681,20 @@ pub fn PathMeasure::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PathMeasure with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for PathMeasure with fn from_boxed(h) {
   PathMeasure(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PathMeasure with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for PathMeasure with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PathMeasure_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_path_measure_new_constructor_PathMeasure(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_measure_new"
+extern "C" fn c_gsk_path_measure_new_constructor_PathMeasure(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_measure_new"
 
 ///|
 /// Creates a measure object for the given @path with the
@@ -7647,15 +8713,23 @@ pub fn PathMeasure::new(path : Path) -> PathMeasure {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_path_measure_new_with_tolerance_constructor_PathMeasure(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_measure_new_with_tolerance"
+extern "C" fn c_gsk_path_measure_new_with_tolerance_constructor_PathMeasure(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_measure_new_with_tolerance"
 
 ///|
 /// Creates a measure object for the given @path and @tolerance.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.PathMeasure.new_with_tolerance.html>
-pub fn PathMeasure::new_with_tolerance(path : Path, tolerance : Float) -> PathMeasure {
+pub fn PathMeasure::new_with_tolerance(
+  path : Path,
+  tolerance : Float,
+) -> PathMeasure {
   let arg_0 = path.as_boxed()
-  let raw = c_gsk_path_measure_new_with_tolerance_constructor_PathMeasure(arg_0, tolerance)
+  let raw = c_gsk_path_measure_new_with_tolerance_constructor_PathMeasure(
+    arg_0, tolerance,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => PathMeasure::from_boxed(h)
@@ -7665,7 +8739,9 @@ pub fn PathMeasure::new_with_tolerance(path : Path, tolerance : Float) -> PathMe
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_measure_get_length_method_PathMeasure(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_path_measure_get_length"
+extern "C" fn c_gsk_path_measure_get_length_method_PathMeasure(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_path_measure_get_length"
 
 ///|
 /// Gets the length of the path being measured.
@@ -7680,7 +8756,9 @@ pub fn PathMeasure::length(self : PathMeasure) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_measure_get_path_method_PathMeasure(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_measure_get_path"
+extern "C" fn c_gsk_path_measure_get_path_method_PathMeasure(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_measure_get_path"
 
 ///|
 /// Returns the path that the measure was created for.
@@ -7698,13 +8776,19 @@ pub fn PathMeasure::path(self : PathMeasure) -> Path {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_measure_get_point_method_PathMeasure(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_measure_get_point"
+extern "C" fn c_gsk_path_measure_get_point_method_PathMeasure(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_measure_get_point"
 
 ///|
 /// Gets the point at the given distance into the path.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathMeasure.get_point.html>
-pub fn PathMeasure::get_point(self : PathMeasure, distance : Float) -> PathPoint? {
+pub fn PathMeasure::get_point(
+  self : PathMeasure,
+  distance : Float,
+) -> PathPoint? {
   let self_h = self.0
   let raw = c_gsk_path_measure_get_point_method_PathMeasure(self_h, distance)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -7713,7 +8797,9 @@ pub fn PathMeasure::get_point(self : PathMeasure, distance : Float) -> PathPoint
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_measure_get_tolerance_method_PathMeasure(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_path_measure_get_tolerance"
+extern "C" fn c_gsk_path_measure_get_tolerance_method_PathMeasure(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_path_measure_get_tolerance"
 
 ///|
 /// Returns the tolerance that the measure was created with.
@@ -7745,12 +8831,12 @@ pub fn PathPoint::as_boxed(self : PathPoint) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for PathPoint with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for PathPoint with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for PathPoint with equal(self, other) {
+pub impl Eq for PathPoint with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7758,7 +8844,7 @@ pub impl Eq for PathPoint with equal(self, other) {
 pub extend PathPoint with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for PathPoint with hash_combine(self, hasher) {
+pub impl Hash for PathPoint with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7766,7 +8852,7 @@ pub impl Hash for PathPoint with hash_combine(self, hasher) {
 pub extend PathPoint with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for PathPoint with output(self, logger) {
+pub impl Show for PathPoint with fn output(self, logger) {
   logger.write_string("PathPoint@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7774,7 +8860,7 @@ pub impl Show for PathPoint with output(self, logger) {
 pub extend PathPoint with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for PathPoint with to_repr(self) {
+pub impl @debug.Debug for PathPoint with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7791,12 +8877,12 @@ pub fn PathPoint::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PathPoint with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for PathPoint with fn from_boxed(h) {
   PathPoint(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for PathPoint with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for PathPoint with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_PathPoint_get_type())
 }
 
@@ -7811,13 +8897,16 @@ pub fn PathPoint::new() -> PathPoint {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_point_compare_method_PathPoint(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_path_point_compare"
+extern "C" fn c_gsk_path_point_compare_method_PathPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_path_point_compare"
 
 ///|
 /// Returns whether @point1 is before or after @point2.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathPoint.compare.html>
-pub fn PathPoint::compare(self : PathPoint, point2 : PathPoint) -> Int {
+pub fn PathPoint::compare(self : PathPoint, point2 : PathPoint) -> Int32 {
   let self_h = self.0
   let arg_0 = point2.as_boxed()
   let raw = c_gsk_path_point_compare_method_PathPoint(self_h, arg_0)
@@ -7828,7 +8917,9 @@ pub fn PathPoint::compare(self : PathPoint, point2 : PathPoint) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_path_point_copy_method_PathPoint(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_point_copy"
+extern "C" fn c_gsk_path_point_copy_method_PathPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_point_copy"
 
 ///|
 /// Copies a path point.
@@ -7846,7 +8937,10 @@ pub fn PathPoint::copy(self : PathPoint) -> PathPoint {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_point_equal_method_PathPoint(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_path_point_equal"
+extern "C" fn c_gsk_path_point_equal_method_PathPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_path_point_equal"
 
 ///|
 /// Returns whether the two path points refer to the same
@@ -7863,36 +8957,69 @@ pub fn PathPoint::equals(self : PathPoint, point2 : PathPoint) -> Bool {
 }
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Point_gsk_path_point_get_curvature_method_PathPoint_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gsk_wrap_box_graphene_point"
+extern "C" fn c_wrap_box_Graphene_Point_gsk_path_point_get_curvature_method_PathPoint_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_wrap_box_graphene_point"
 
 ///|
 #borrow(self_h, p_0, out_ptrs)
-extern "C" fn c_gsk_path_point_get_curvature_method_PathPoint(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, out_ptrs : FixedArray[UInt64]) -> Float = "mbt_gsk_path_point_get_curvature"
+extern "C" fn c_gsk_path_point_get_curvature_method_PathPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  out_ptrs : FixedArray[UInt64],
+) -> Float = "mbt_gsk_path_point_get_curvature"
 
 ///|
 /// Calculates the curvature of the path at the point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathPoint.get_curvature.html>
-pub fn PathPoint::get_curvature(self : PathPoint, path : Path, direction : PathDirection) -> (Float, @Graphene.Point) {
+pub fn PathPoint::get_curvature(
+  self : PathPoint,
+  path : Path,
+  direction : PathDirection,
+) -> (Float, @Graphene.Point) {
   let self_h = self.0
   let arg_0 = path.as_boxed()
   let out_ptrs : FixedArray[UInt64] = [0UL]
-  let raw = c_gsk_path_point_get_curvature_method_PathPoint(self_h, arg_0, direction.to_raw(), out_ptrs)
+  let raw = c_gsk_path_point_get_curvature_method_PathPoint(
+    self_h,
+    arg_0,
+    direction.to_raw(),
+    out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  (raw, @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Point_gsk_path_point_get_curvature_method_PathPoint_0(out_ptrs[0], 1)).map(@Graphene.Point::from_boxed).unwrap())
+  (
+    raw,
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Point_gsk_path_point_get_curvature_method_PathPoint_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(@Graphene.Point::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_point_get_distance_method_PathPoint(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_path_point_get_distance"
+extern "C" fn c_gsk_path_point_get_distance_method_PathPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_path_point_get_distance"
 
 ///|
 /// Returns the distance from the beginning of the path
 /// to the point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathPoint.get_distance.html>
-pub fn PathPoint::get_distance(self : PathPoint, measure : PathMeasure) -> Float {
+pub fn PathPoint::get_distance(
+  self : PathPoint,
+  measure : PathMeasure,
+) -> Float {
   let self_h = self.0
   let arg_0 = measure.as_boxed()
   let raw = c_gsk_path_point_get_distance_method_PathPoint(self_h, arg_0)
@@ -7903,13 +9030,19 @@ pub fn PathPoint::get_distance(self : PathPoint, measure : PathMeasure) -> Float
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_point_get_position_method_PathPoint(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_point_get_position"
+extern "C" fn c_gsk_path_point_get_position_method_PathPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_point_get_position"
 
 ///|
 /// Gets the position of the point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathPoint.get_position.html>
-pub fn PathPoint::get_position(self : PathPoint, path : Path) -> @Graphene.Point {
+pub fn PathPoint::get_position(
+  self : PathPoint,
+  path : Path,
+) -> @Graphene.Point {
   let self_h = self.0
   let arg_0 = path.as_boxed()
   let raw = c_gsk_path_point_get_position_method_PathPoint(self_h, arg_0)
@@ -7923,16 +9056,28 @@ pub fn PathPoint::get_position(self : PathPoint, path : Path) -> @Graphene.Point
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_point_get_rotation_method_PathPoint(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Float = "mbt_gsk_path_point_get_rotation"
+extern "C" fn c_gsk_path_point_get_rotation_method_PathPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Float = "mbt_gsk_path_point_get_rotation"
 
 ///|
 /// Gets the direction of the tangent at a given point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathPoint.get_rotation.html>
-pub fn PathPoint::get_rotation(self : PathPoint, path : Path, direction : PathDirection) -> Float {
+pub fn PathPoint::get_rotation(
+  self : PathPoint,
+  path : Path,
+  direction : PathDirection,
+) -> Float {
   let self_h = self.0
   let arg_0 = path.as_boxed()
-  let raw = c_gsk_path_point_get_rotation_method_PathPoint(self_h, arg_0, direction.to_raw())
+  let raw = c_gsk_path_point_get_rotation_method_PathPoint(
+    self_h,
+    arg_0,
+    direction.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -7940,16 +9085,28 @@ pub fn PathPoint::get_rotation(self : PathPoint, path : Path, direction : PathDi
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_path_point_get_tangent_method_PathPoint(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_point_get_tangent"
+extern "C" fn c_gsk_path_point_get_tangent_method_PathPoint(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_path_point_get_tangent"
 
 ///|
 /// Gets the tangent of the path at the point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.PathPoint.get_tangent.html>
-pub fn PathPoint::get_tangent(self : PathPoint, path : Path, direction : PathDirection) -> @Graphene.Vec2 {
+pub fn PathPoint::get_tangent(
+  self : PathPoint,
+  path : Path,
+  direction : PathDirection,
+) -> @Graphene.Vec2 {
   let self_h = self.0
   let arg_0 = path.as_boxed()
-  let raw = c_gsk_path_point_get_tangent_method_PathPoint(self_h, arg_0, direction.to_raw())
+  let raw = c_gsk_path_point_get_tangent_method_PathPoint(
+    self_h,
+    arg_0,
+    direction.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -7966,7 +9123,9 @@ pub struct RoundedRect(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskRoundedRect` handle.
-pub fn RoundedRect::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> RoundedRect {
+pub fn RoundedRect::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> RoundedRect {
   RoundedRect(handle)
 }
 
@@ -7977,12 +9136,12 @@ pub fn RoundedRect::as_boxed(self : RoundedRect) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for RoundedRect with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for RoundedRect with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for RoundedRect with equal(self, other) {
+pub impl Eq for RoundedRect with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7990,7 +9149,7 @@ pub impl Eq for RoundedRect with equal(self, other) {
 pub extend RoundedRect with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RoundedRect with hash_combine(self, hasher) {
+pub impl Hash for RoundedRect with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7998,7 +9157,7 @@ pub impl Hash for RoundedRect with hash_combine(self, hasher) {
 pub extend RoundedRect with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RoundedRect with output(self, logger) {
+pub impl Show for RoundedRect with fn output(self, logger) {
   logger.write_string("RoundedRect@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -8006,7 +9165,7 @@ pub impl Show for RoundedRect with output(self, logger) {
 pub extend RoundedRect with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RoundedRect with to_repr(self) {
+pub impl @debug.Debug for RoundedRect with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8024,13 +9183,19 @@ pub fn RoundedRect::new() -> RoundedRect {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_rounded_rect_contains_point_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_rounded_rect_contains_point"
+extern "C" fn c_gsk_rounded_rect_contains_point_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_rounded_rect_contains_point"
 
 ///|
 /// Checks if the given point is inside the rounded rectangle.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RoundedRect.contains_point.html>
-pub fn RoundedRect::contains_point(self : RoundedRect, point : @Graphene.Point) -> Bool {
+pub fn RoundedRect::contains_point(
+  self : RoundedRect,
+  point : @Graphene.Point,
+) -> Bool {
   let self_h = self.0
   let arg_0 = point.as_boxed()
   let raw = c_gsk_rounded_rect_contains_point_method_RoundedRect(self_h, arg_0)
@@ -8041,13 +9206,19 @@ pub fn RoundedRect::contains_point(self : RoundedRect, point : @Graphene.Point) 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_rounded_rect_contains_rect_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_rounded_rect_contains_rect"
+extern "C" fn c_gsk_rounded_rect_contains_rect_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_rounded_rect_contains_rect"
 
 ///|
 /// Checks if the given rectangle is contained inside the rounded rectangle.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RoundedRect.contains_rect.html>
-pub fn RoundedRect::contains_rect(self : RoundedRect, rect : @Graphene.Rect) -> Bool {
+pub fn RoundedRect::contains_rect(
+  self : RoundedRect,
+  rect : @Graphene.Rect,
+) -> Bool {
   let self_h = self.0
   let arg_0 = rect.as_boxed()
   let raw = c_gsk_rounded_rect_contains_rect_method_RoundedRect(self_h, arg_0)
@@ -8058,20 +9229,36 @@ pub fn RoundedRect::contains_rect(self : RoundedRect, rect : @Graphene.Rect) -> 
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3, p_4)
-extern "C" fn c_gsk_rounded_rect_init_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : @LinuxRuntime.BoxedHandle, p_4 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_init"
+extern "C" fn c_gsk_rounded_rect_init_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : @LinuxRuntime.BoxedHandle,
+  p_4 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_init"
 
 ///|
 /// Initializes a rounded rectangle with the given values.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RoundedRect.init.html>
-pub fn RoundedRect::init_(self : RoundedRect, bounds : @Graphene.Rect, top_left : @Graphene.Size, top_right : @Graphene.Size, bottom_right : @Graphene.Size, bottom_left : @Graphene.Size) -> RoundedRect {
+pub fn RoundedRect::init_(
+  self : RoundedRect,
+  bounds : @Graphene.Rect,
+  top_left : @Graphene.Size,
+  top_right : @Graphene.Size,
+  bottom_right : @Graphene.Size,
+  bottom_left : @Graphene.Size,
+) -> RoundedRect {
   let self_h = self.0
   let arg_0 = bounds.as_boxed()
   let arg_1 = top_left.as_boxed()
   let arg_2 = top_right.as_boxed()
   let arg_3 = bottom_right.as_boxed()
   let arg_4 = bottom_left.as_boxed()
-  let raw = c_gsk_rounded_rect_init_method_RoundedRect(self_h, arg_0, arg_1, arg_2, arg_3, arg_4)
+  let raw = c_gsk_rounded_rect_init_method_RoundedRect(
+    self_h, arg_0, arg_1, arg_2, arg_3, arg_4,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -8086,13 +9273,19 @@ pub fn RoundedRect::init_(self : RoundedRect, bounds : @Graphene.Rect, top_left 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_rounded_rect_init_copy_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_init_copy"
+extern "C" fn c_gsk_rounded_rect_init_copy_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_init_copy"
 
 ///|
 /// Initializes a rounded rectangle with a copy.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RoundedRect.init_copy.html>
-pub fn RoundedRect::init_copy(self : RoundedRect, src : RoundedRect) -> RoundedRect {
+pub fn RoundedRect::init_copy(
+  self : RoundedRect,
+  src : RoundedRect,
+) -> RoundedRect {
   let self_h = self.0
   let arg_0 = src.as_boxed()
   let raw = c_gsk_rounded_rect_init_copy_method_RoundedRect(self_h, arg_0)
@@ -8106,17 +9299,27 @@ pub fn RoundedRect::init_copy(self : RoundedRect, src : RoundedRect) -> RoundedR
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_rounded_rect_init_from_rect_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_init_from_rect"
+extern "C" fn c_gsk_rounded_rect_init_from_rect_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_init_from_rect"
 
 ///|
 /// Initializes a rounded rectangle to the given bounds
 /// and sets the radius of all four corners equally.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RoundedRect.init_from_rect.html>
-pub fn RoundedRect::init_from_rect(self : RoundedRect, bounds : @Graphene.Rect, radius : Float) -> RoundedRect {
+pub fn RoundedRect::init_from_rect(
+  self : RoundedRect,
+  bounds : @Graphene.Rect,
+  radius : Float,
+) -> RoundedRect {
   let self_h = self.0
   let arg_0 = bounds.as_boxed()
-  let raw = c_gsk_rounded_rect_init_from_rect_method_RoundedRect(self_h, arg_0, radius)
+  let raw = c_gsk_rounded_rect_init_from_rect_method_RoundedRect(
+    self_h, arg_0, radius,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -8127,14 +9330,20 @@ pub fn RoundedRect::init_from_rect(self : RoundedRect, bounds : @Graphene.Rect, 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_rounded_rect_intersects_rect_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_rounded_rect_intersects_rect"
+extern "C" fn c_gsk_rounded_rect_intersects_rect_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_rounded_rect_intersects_rect"
 
 ///|
 /// Checks if part a rectangle is contained
 /// inside the rounded rectangle.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RoundedRect.intersects_rect.html>
-pub fn RoundedRect::intersects_rect(self : RoundedRect, rect : @Graphene.Rect) -> Bool {
+pub fn RoundedRect::intersects_rect(
+  self : RoundedRect,
+  rect : @Graphene.Rect,
+) -> Bool {
   let self_h = self.0
   let arg_0 = rect.as_boxed()
   let raw = c_gsk_rounded_rect_intersects_rect_method_RoundedRect(self_h, arg_0)
@@ -8145,7 +9354,9 @@ pub fn RoundedRect::intersects_rect(self : RoundedRect, rect : @Graphene.Rect) -
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_rounded_rect_is_rectilinear_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_rounded_rect_is_rectilinear"
+extern "C" fn c_gsk_rounded_rect_is_rectilinear_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_rounded_rect_is_rectilinear"
 
 ///|
 /// Checks if all corners of a rounded rectangle are right angles
@@ -8161,7 +9372,9 @@ pub fn RoundedRect::is_rectilinear(self : RoundedRect) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_rounded_rect_normalize_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_normalize"
+extern "C" fn c_gsk_rounded_rect_normalize_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_normalize"
 
 ///|
 /// Normalizes a rounded rectangle.
@@ -8179,13 +9392,21 @@ pub fn RoundedRect::normalize(self : RoundedRect) -> RoundedRect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_rounded_rect_offset_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_offset"
+extern "C" fn c_gsk_rounded_rect_offset_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_offset"
 
 ///|
 /// Offsets the rounded rectangle's origin by @dx and @dy.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RoundedRect.offset.html>
-pub fn RoundedRect::offset(self : RoundedRect, dx : Float, dy : Float) -> RoundedRect {
+pub fn RoundedRect::offset(
+  self : RoundedRect,
+  dx : Float,
+  dy : Float,
+) -> RoundedRect {
   let self_h = self.0
   let raw = c_gsk_rounded_rect_offset_method_RoundedRect(self_h, dx, dy)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -8197,16 +9418,30 @@ pub fn RoundedRect::offset(self : RoundedRect, dx : Float, dy : Float) -> Rounde
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_rounded_rect_shrink_method_RoundedRect(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_shrink"
+extern "C" fn c_gsk_rounded_rect_shrink_method_RoundedRect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_rounded_rect_shrink"
 
 ///|
 /// Shrinks (or grows) a rounded rectangle by moving the 4 sides
 /// according to the offsets given.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.RoundedRect.shrink.html>
-pub fn RoundedRect::shrink(self : RoundedRect, top : Float, right : Float, bottom : Float, left : Float) -> RoundedRect {
+pub fn RoundedRect::shrink(
+  self : RoundedRect,
+  top : Float,
+  right : Float,
+  bottom : Float,
+  left : Float,
+) -> RoundedRect {
   let self_h = self.0
-  let raw = c_gsk_rounded_rect_shrink_method_RoundedRect(self_h, top, right, bottom, left)
+  let raw = c_gsk_rounded_rect_shrink_method_RoundedRect(
+    self_h, top, right, bottom, left,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => RoundedRect::from_boxed(h)
@@ -8222,23 +9457,27 @@ pub struct ShaderArgsBuilder(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GskShaderArgsBuilder` handle.
-pub fn ShaderArgsBuilder::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> ShaderArgsBuilder {
+pub fn ShaderArgsBuilder::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> ShaderArgsBuilder {
   ShaderArgsBuilder(handle)
 }
 
 ///|
 /// The underlying `GskShaderArgsBuilder` handle.
-pub fn ShaderArgsBuilder::as_boxed(self : ShaderArgsBuilder) -> @LinuxRuntime.BoxedHandle {
+pub fn ShaderArgsBuilder::as_boxed(
+  self : ShaderArgsBuilder,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for ShaderArgsBuilder with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for ShaderArgsBuilder with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for ShaderArgsBuilder with equal(self, other) {
+pub impl Eq for ShaderArgsBuilder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8246,7 +9485,7 @@ pub impl Eq for ShaderArgsBuilder with equal(self, other) {
 pub extend ShaderArgsBuilder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ShaderArgsBuilder with hash_combine(self, hasher) {
+pub impl Hash for ShaderArgsBuilder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8254,15 +9493,17 @@ pub impl Hash for ShaderArgsBuilder with hash_combine(self, hasher) {
 pub extend ShaderArgsBuilder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ShaderArgsBuilder with output(self, logger) {
-  logger.write_string("ShaderArgsBuilder@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for ShaderArgsBuilder with fn output(self, logger) {
+  logger.write_string(
+    "ShaderArgsBuilder@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend ShaderArgsBuilder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ShaderArgsBuilder with to_repr(self) {
+pub impl @debug.Debug for ShaderArgsBuilder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8279,28 +9520,38 @@ pub fn ShaderArgsBuilder::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ShaderArgsBuilder with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for ShaderArgsBuilder with fn from_boxed(h) {
   ShaderArgsBuilder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for ShaderArgsBuilder with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for ShaderArgsBuilder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ShaderArgsBuilder_get_type())
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_shader_args_builder_new_constructor_ShaderArgsBuilder(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shader_args_builder_new"
+extern "C" fn c_gsk_shader_args_builder_new_constructor_ShaderArgsBuilder(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shader_args_builder_new"
 
 ///|
 /// Allocates a builder that can be used to construct a new uniform data
 /// chunk.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/ctor.ShaderArgsBuilder.new.html>
-pub fn ShaderArgsBuilder::new(shader : &IsGLShader, initial_values? : Bytes) -> ShaderArgsBuilder {
+pub fn ShaderArgsBuilder::new(
+  shader : &IsGLShader,
+  initial_values? : Bytes,
+) -> ShaderArgsBuilder {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(shader)
-  let arg_1 = @LinuxRuntime.boxed_or_none(initial_values.map(@LinuxRuntime.gbytes_from_bytes))
-  let raw = c_gsk_shader_args_builder_new_constructor_ShaderArgsBuilder(arg_0, arg_1)
+  let arg_1 = @LinuxRuntime.boxed_or_none(
+    initial_values.map(@LinuxRuntime.gbytes_from_bytes),
+  )
+  let raw = c_gsk_shader_args_builder_new_constructor_ShaderArgsBuilder(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -8311,41 +9562,69 @@ pub fn ShaderArgsBuilder::new(shader : &IsGLShader, initial_values? : Bytes) -> 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_shader_args_builder_set_bool_method_ShaderArgsBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Bool) -> Unit = "mbt_gsk_shader_args_builder_set_bool"
+extern "C" fn c_gsk_shader_args_builder_set_bool_method_ShaderArgsBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Bool,
+) -> Unit = "mbt_gsk_shader_args_builder_set_bool"
 
 ///|
 /// Sets the value of the uniform @idx.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ShaderArgsBuilder.set_bool.html>
-pub fn ShaderArgsBuilder::set_bool(self : ShaderArgsBuilder, idx : Int, value : Bool) -> Unit {
+pub fn ShaderArgsBuilder::set_bool(
+  self : ShaderArgsBuilder,
+  idx : Int32,
+  value : Bool,
+) -> Unit {
   let self_h = self.0
-  c_gsk_shader_args_builder_set_bool_method_ShaderArgsBuilder(self_h, idx, value)
+  c_gsk_shader_args_builder_set_bool_method_ShaderArgsBuilder(
+    self_h, idx, value,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_shader_args_builder_set_float_method_ShaderArgsBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Float) -> Unit = "mbt_gsk_shader_args_builder_set_float"
+extern "C" fn c_gsk_shader_args_builder_set_float_method_ShaderArgsBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Float,
+) -> Unit = "mbt_gsk_shader_args_builder_set_float"
 
 ///|
 /// Sets the value of the uniform @idx.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ShaderArgsBuilder.set_float.html>
-pub fn ShaderArgsBuilder::set_float(self : ShaderArgsBuilder, idx : Int, value : Float) -> Unit {
+pub fn ShaderArgsBuilder::set_float(
+  self : ShaderArgsBuilder,
+  idx : Int32,
+  value : Float,
+) -> Unit {
   let self_h = self.0
-  c_gsk_shader_args_builder_set_float_method_ShaderArgsBuilder(self_h, idx, value)
+  c_gsk_shader_args_builder_set_float_method_ShaderArgsBuilder(
+    self_h, idx, value,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_shader_args_builder_set_int_method_ShaderArgsBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int) -> Unit = "mbt_gsk_shader_args_builder_set_int"
+extern "C" fn c_gsk_shader_args_builder_set_int_method_ShaderArgsBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+) -> Unit = "mbt_gsk_shader_args_builder_set_int"
 
 ///|
 /// Sets the value of the uniform @idx.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ShaderArgsBuilder.set_int.html>
-pub fn ShaderArgsBuilder::set_int(self : ShaderArgsBuilder, idx : Int, value : Int) -> Unit {
+pub fn ShaderArgsBuilder::set_int(
+  self : ShaderArgsBuilder,
+  idx : Int32,
+  value : Int32,
+) -> Unit {
   let self_h = self.0
   c_gsk_shader_args_builder_set_int_method_ShaderArgsBuilder(self_h, idx, value)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -8353,69 +9632,111 @@ pub fn ShaderArgsBuilder::set_int(self : ShaderArgsBuilder, idx : Int, value : I
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_shader_args_builder_set_uint_method_ShaderArgsBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : UInt) -> Unit = "mbt_gsk_shader_args_builder_set_uint"
+extern "C" fn c_gsk_shader_args_builder_set_uint_method_ShaderArgsBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : UInt32,
+) -> Unit = "mbt_gsk_shader_args_builder_set_uint"
 
 ///|
 /// Sets the value of the uniform @idx.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ShaderArgsBuilder.set_uint.html>
-pub fn ShaderArgsBuilder::set_uint(self : ShaderArgsBuilder, idx : Int, value : UInt) -> Unit {
+pub fn ShaderArgsBuilder::set_uint(
+  self : ShaderArgsBuilder,
+  idx : Int32,
+  value : UInt32,
+) -> Unit {
   let self_h = self.0
-  c_gsk_shader_args_builder_set_uint_method_ShaderArgsBuilder(self_h, idx, value)
+  c_gsk_shader_args_builder_set_uint_method_ShaderArgsBuilder(
+    self_h, idx, value,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_gsk_shader_args_builder_set_vec2_method_ShaderArgsBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_shader_args_builder_set_vec2"
+extern "C" fn c_gsk_shader_args_builder_set_vec2_method_ShaderArgsBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_shader_args_builder_set_vec2"
 
 ///|
 /// Sets the value of the uniform @idx.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ShaderArgsBuilder.set_vec2.html>
-pub fn ShaderArgsBuilder::set_vec2(self : ShaderArgsBuilder, idx : Int, value : @Graphene.Vec2) -> Unit {
+pub fn ShaderArgsBuilder::set_vec2(
+  self : ShaderArgsBuilder,
+  idx : Int32,
+  value : @Graphene.Vec2,
+) -> Unit {
   let self_h = self.0
   let arg_1 = value.as_boxed()
-  c_gsk_shader_args_builder_set_vec2_method_ShaderArgsBuilder(self_h, idx, arg_1)
+  c_gsk_shader_args_builder_set_vec2_method_ShaderArgsBuilder(
+    self_h, idx, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_1)
 }
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_gsk_shader_args_builder_set_vec3_method_ShaderArgsBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_shader_args_builder_set_vec3"
+extern "C" fn c_gsk_shader_args_builder_set_vec3_method_ShaderArgsBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_shader_args_builder_set_vec3"
 
 ///|
 /// Sets the value of the uniform @idx.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ShaderArgsBuilder.set_vec3.html>
-pub fn ShaderArgsBuilder::set_vec3(self : ShaderArgsBuilder, idx : Int, value : @Graphene.Vec3) -> Unit {
+pub fn ShaderArgsBuilder::set_vec3(
+  self : ShaderArgsBuilder,
+  idx : Int32,
+  value : @Graphene.Vec3,
+) -> Unit {
   let self_h = self.0
   let arg_1 = value.as_boxed()
-  c_gsk_shader_args_builder_set_vec3_method_ShaderArgsBuilder(self_h, idx, arg_1)
+  c_gsk_shader_args_builder_set_vec3_method_ShaderArgsBuilder(
+    self_h, idx, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_1)
 }
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_gsk_shader_args_builder_set_vec4_method_ShaderArgsBuilder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_shader_args_builder_set_vec4"
+extern "C" fn c_gsk_shader_args_builder_set_vec4_method_ShaderArgsBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_shader_args_builder_set_vec4"
 
 ///|
 /// Sets the value of the uniform @idx.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.ShaderArgsBuilder.set_vec4.html>
-pub fn ShaderArgsBuilder::set_vec4(self : ShaderArgsBuilder, idx : Int, value : @Graphene.Vec4) -> Unit {
+pub fn ShaderArgsBuilder::set_vec4(
+  self : ShaderArgsBuilder,
+  idx : Int32,
+  value : @Graphene.Vec4,
+) -> Unit {
   let self_h = self.0
   let arg_1 = value.as_boxed()
-  c_gsk_shader_args_builder_set_vec4_method_ShaderArgsBuilder(self_h, idx, arg_1)
+  c_gsk_shader_args_builder_set_vec4_method_ShaderArgsBuilder(
+    self_h, idx, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_1)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_shader_args_builder_to_args_method_ShaderArgsBuilder(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shader_args_builder_to_args"
+extern "C" fn c_gsk_shader_args_builder_to_args_method_ShaderArgsBuilder(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_shader_args_builder_to_args"
 
 ///|
 /// Creates a new `GBytes` args from the current state of the
@@ -8451,12 +9772,12 @@ pub fn Shadow::as_boxed(self : Shadow) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Shadow with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Shadow with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Shadow with equal(self, other) {
+pub impl Eq for Shadow with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8464,7 +9785,7 @@ pub impl Eq for Shadow with equal(self, other) {
 pub extend Shadow with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Shadow with hash_combine(self, hasher) {
+pub impl Hash for Shadow with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8472,7 +9793,7 @@ pub impl Hash for Shadow with hash_combine(self, hasher) {
 pub extend Shadow with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Shadow with output(self, logger) {
+pub impl Show for Shadow with fn output(self, logger) {
   logger.write_string("Shadow@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -8480,7 +9801,7 @@ pub impl Show for Shadow with output(self, logger) {
 pub extend Shadow with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Shadow with to_repr(self) {
+pub impl @debug.Debug for Shadow with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8515,12 +9836,12 @@ pub fn Stroke::as_boxed(self : Stroke) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Stroke with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Stroke with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Stroke with equal(self, other) {
+pub impl Eq for Stroke with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8528,7 +9849,7 @@ pub impl Eq for Stroke with equal(self, other) {
 pub extend Stroke with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Stroke with hash_combine(self, hasher) {
+pub impl Hash for Stroke with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8536,7 +9857,7 @@ pub impl Hash for Stroke with hash_combine(self, hasher) {
 pub extend Stroke with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Stroke with output(self, logger) {
+pub impl Show for Stroke with fn output(self, logger) {
   logger.write_string("Stroke@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -8544,7 +9865,7 @@ pub impl Show for Stroke with output(self, logger) {
 pub extend Stroke with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Stroke with to_repr(self) {
+pub impl @debug.Debug for Stroke with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8561,17 +9882,19 @@ pub fn Stroke::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Stroke with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Stroke with fn from_boxed(h) {
   Stroke(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Stroke with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Stroke with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Stroke_get_type())
 }
 
 ///|
-extern "C" fn c_gsk_stroke_new_constructor_Stroke(p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_new"
+extern "C" fn c_gsk_stroke_new_constructor_Stroke(
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_new"
 
 ///|
 /// Creates a new `GskStroke` with the given @line_width.
@@ -8587,7 +9910,9 @@ pub fn Stroke::new(line_width : Float) -> Stroke {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_copy_method_Stroke(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_copy"
+extern "C" fn c_gsk_stroke_copy_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_stroke_copy"
 
 ///|
 /// Creates a copy of a `GskStroke`.
@@ -8605,7 +9930,9 @@ pub fn Stroke::copy(self : Stroke) -> Stroke {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_get_dash_method_Stroke(self_h : @LinuxRuntime.BoxedHandle) -> FixedArray[Float] = "mbt_gsk_stroke_get_dash"
+extern "C" fn c_gsk_stroke_get_dash_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> FixedArray[Float] = "mbt_gsk_stroke_get_dash"
 
 ///|
 /// Gets the dash array in use.
@@ -8620,7 +9947,9 @@ pub fn Stroke::dash(self : Stroke) -> Array[Float] {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_get_dash_offset_method_Stroke(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_stroke_get_dash_offset"
+extern "C" fn c_gsk_stroke_get_dash_offset_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_stroke_get_dash_offset"
 
 ///|
 /// Gets the dash offset.
@@ -8635,7 +9964,9 @@ pub fn Stroke::dash_offset(self : Stroke) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_get_line_cap_method_Stroke(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_stroke_get_line_cap"
+extern "C" fn c_gsk_stroke_get_line_cap_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_stroke_get_line_cap"
 
 ///|
 /// Gets the line cap used.
@@ -8650,7 +9981,9 @@ pub fn Stroke::line_cap(self : Stroke) -> LineCap {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_get_line_join_method_Stroke(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_stroke_get_line_join"
+extern "C" fn c_gsk_stroke_get_line_join_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_stroke_get_line_join"
 
 ///|
 /// Gets the line join used.
@@ -8665,7 +9998,9 @@ pub fn Stroke::line_join(self : Stroke) -> LineJoin {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_get_line_width_method_Stroke(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_stroke_get_line_width"
+extern "C" fn c_gsk_stroke_get_line_width_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_stroke_get_line_width"
 
 ///|
 /// Gets the line width used.
@@ -8680,7 +10015,9 @@ pub fn Stroke::line_width(self : Stroke) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_get_miter_limit_method_Stroke(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gsk_stroke_get_miter_limit"
+extern "C" fn c_gsk_stroke_get_miter_limit_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gsk_stroke_get_miter_limit"
 
 ///|
 /// Gets the miter limit.
@@ -8695,7 +10032,10 @@ pub fn Stroke::miter_limit(self : Stroke) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_stroke_set_dash_method_Stroke(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[Float]) -> Unit = "mbt_gsk_stroke_set_dash"
+extern "C" fn c_gsk_stroke_set_dash_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[Float],
+) -> Unit = "mbt_gsk_stroke_set_dash"
 
 ///|
 /// Sets the dash pattern to use.
@@ -8704,7 +10044,7 @@ extern "C" fn c_gsk_stroke_set_dash_method_Stroke(self_h : @LinuxRuntime.BoxedHa
 pub fn Stroke::set_dash(self : Stroke, dash : ArrayView[Float]?) -> Unit {
   let self_h = self.0
   let arg_0 = match dash {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_] })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_] })
     None => []
   }
   c_gsk_stroke_set_dash_method_Stroke(self_h, arg_0)
@@ -8713,7 +10053,10 @@ pub fn Stroke::set_dash(self : Stroke, dash : ArrayView[Float]?) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_set_dash_offset_method_Stroke(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_gsk_stroke_set_dash_offset"
+extern "C" fn c_gsk_stroke_set_dash_offset_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_gsk_stroke_set_dash_offset"
 
 ///|
 /// Sets the offset into the dash pattern where dashing should begin.
@@ -8727,7 +10070,10 @@ pub fn Stroke::set_dash_offset(self : Stroke, offset : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_set_line_cap_method_Stroke(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_gsk_stroke_set_line_cap"
+extern "C" fn c_gsk_stroke_set_line_cap_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gsk_stroke_set_line_cap"
 
 ///|
 /// Sets the line cap to be used when stroking.
@@ -8741,7 +10087,10 @@ pub fn Stroke::set_line_cap(self : Stroke, line_cap : LineCap) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_set_line_join_method_Stroke(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_gsk_stroke_set_line_join"
+extern "C" fn c_gsk_stroke_set_line_join_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gsk_stroke_set_line_join"
 
 ///|
 /// Sets the line join to be used when stroking.
@@ -8755,7 +10104,10 @@ pub fn Stroke::set_line_join(self : Stroke, line_join : LineJoin) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_set_line_width_method_Stroke(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_gsk_stroke_set_line_width"
+extern "C" fn c_gsk_stroke_set_line_width_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_gsk_stroke_set_line_width"
 
 ///|
 /// Sets the line width to be used when stroking.
@@ -8769,7 +10121,10 @@ pub fn Stroke::set_line_width(self : Stroke, line_width : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_stroke_set_miter_limit_method_Stroke(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_gsk_stroke_set_miter_limit"
+extern "C" fn c_gsk_stroke_set_miter_limit_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_gsk_stroke_set_miter_limit"
 
 ///|
 /// Sets the miter limit to be used when stroking.
@@ -8783,7 +10138,10 @@ pub fn Stroke::set_miter_limit(self : Stroke, limit : Float) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_stroke_to_cairo_method_Stroke(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_stroke_to_cairo"
+extern "C" fn c_gsk_stroke_to_cairo_method_Stroke(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_stroke_to_cairo"
 
 ///|
 /// A helper function that sets the stroke parameters
@@ -8817,12 +10175,12 @@ pub fn Transform::as_boxed(self : Transform) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Transform with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Transform with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Transform with equal(self, other) {
+pub impl Eq for Transform with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8830,7 +10188,7 @@ pub impl Eq for Transform with equal(self, other) {
 pub extend Transform with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Transform with hash_combine(self, hasher) {
+pub impl Hash for Transform with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8838,7 +10196,7 @@ pub impl Hash for Transform with hash_combine(self, hasher) {
 pub extend Transform with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Transform with output(self, logger) {
+pub impl Show for Transform with fn output(self, logger) {
   logger.write_string("Transform@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -8846,7 +10204,7 @@ pub impl Show for Transform with output(self, logger) {
 pub extend Transform with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Transform with to_repr(self) {
+pub impl @debug.Debug for Transform with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8863,12 +10221,12 @@ pub fn Transform::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Transform with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Transform with fn from_boxed(h) {
   Transform(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Transform with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Transform with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Transform_get_type())
 }
 
@@ -8889,7 +10247,10 @@ pub fn Transform::new() -> Transform {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_transform_equal_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gsk_transform_equal"
+extern "C" fn c_gsk_transform_equal_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gsk_transform_equal"
 
 ///|
 /// Checks two transforms for equality.
@@ -8906,7 +10267,9 @@ pub fn Transform::equals(self : Transform, second : Transform?) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_get_category_method_Transform(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gsk_transform_get_category"
+extern "C" fn c_gsk_transform_get_category_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gsk_transform_get_category"
 
 ///|
 /// Returns the category this transform belongs to.
@@ -8921,7 +10284,9 @@ pub fn Transform::category(self : Transform) -> TransformCategory {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_invert_method_Transform(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_invert"
+extern "C" fn c_gsk_transform_invert_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_invert"
 
 ///|
 /// Inverts the given transform.
@@ -8936,13 +10301,19 @@ pub fn Transform::invert(self : Transform) -> Transform? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_transform_matrix_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_matrix"
+extern "C" fn c_gsk_transform_matrix_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_matrix"
 
 ///|
 /// Multiplies @next with the given @matrix.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.matrix.html>
-pub fn Transform::matrix(self : Transform, matrix : @Graphene.Matrix) -> Transform {
+pub fn Transform::matrix(
+  self : Transform,
+  matrix : @Graphene.Matrix,
+) -> Transform {
   let self_h = self.0
   let arg_0 = matrix.as_boxed()
   let raw = c_gsk_transform_matrix_method_Transform(self_h, arg_0)
@@ -8956,7 +10327,10 @@ pub fn Transform::matrix(self : Transform, matrix : @Graphene.Matrix) -> Transfo
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_perspective_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_perspective"
+extern "C" fn c_gsk_transform_perspective_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_perspective"
 
 ///|
 /// Applies a perspective projection transform.
@@ -8974,7 +10348,10 @@ pub fn Transform::perspective(self : Transform, depth : Float) -> Transform {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_transform_print_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_transform_print"
+extern "C" fn c_gsk_transform_print_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_transform_print"
 
 ///|
 /// Converts the transform into a human-readable representation.
@@ -8990,7 +10367,10 @@ pub fn Transform::print(self : Transform, string : @GLib.GString) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_rotate_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_rotate"
+extern "C" fn c_gsk_transform_rotate_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_rotate"
 
 ///|
 /// Rotates @next by an angle around the Z axis.
@@ -9005,13 +10385,21 @@ pub fn Transform::rotate(self : Transform, angle : Float) -> Transform? {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_gsk_transform_rotate_3d_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_rotate_3d"
+extern "C" fn c_gsk_transform_rotate_3d_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_rotate_3d"
 
 ///|
 /// Rotates @next @angle degrees around @axis.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.rotate_3d.html>
-pub fn Transform::rotate_3d(self : Transform, angle : Float, axis : @Graphene.Vec3) -> Transform? {
+pub fn Transform::rotate_3d(
+  self : Transform,
+  angle : Float,
+  axis : @Graphene.Vec3,
+) -> Transform? {
   let self_h = self.0
   let arg_1 = axis.as_boxed()
   let raw = c_gsk_transform_rotate_3d_method_Transform(self_h, angle, arg_1)
@@ -9022,13 +10410,21 @@ pub fn Transform::rotate_3d(self : Transform, angle : Float, axis : @Graphene.Ve
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_scale_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_scale"
+extern "C" fn c_gsk_transform_scale_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_scale"
 
 ///|
 /// Scales @next in 2-dimensional space by the given factors.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.scale.html>
-pub fn Transform::scale(self : Transform, factor_x : Float, factor_y : Float) -> Transform? {
+pub fn Transform::scale(
+  self : Transform,
+  factor_x : Float,
+  factor_y : Float,
+) -> Transform? {
   let self_h = self.0
   let raw = c_gsk_transform_scale_method_Transform(self_h, factor_x, factor_y)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -9037,28 +10433,48 @@ pub fn Transform::scale(self : Transform, factor_x : Float, factor_y : Float) ->
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_scale_3d_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_scale_3d"
+extern "C" fn c_gsk_transform_scale_3d_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_scale_3d"
 
 ///|
 /// Scales @next by the given factors.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.scale_3d.html>
-pub fn Transform::scale_3d(self : Transform, factor_x : Float, factor_y : Float, factor_z : Float) -> Transform? {
+pub fn Transform::scale_3d(
+  self : Transform,
+  factor_x : Float,
+  factor_y : Float,
+  factor_z : Float,
+) -> Transform? {
   let self_h = self.0
-  let raw = c_gsk_transform_scale_3d_method_Transform(self_h, factor_x, factor_y, factor_z)
+  let raw = c_gsk_transform_scale_3d_method_Transform(
+    self_h, factor_x, factor_y, factor_z,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.adopt_boxed(raw).map(Transform::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_skew_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_skew"
+extern "C" fn c_gsk_transform_skew_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_skew"
 
 ///|
 /// Applies a skew transform.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.skew.html>
-pub fn Transform::skew(self : Transform, skew_x : Float, skew_y : Float) -> Transform? {
+pub fn Transform::skew(
+  self : Transform,
+  skew_x : Float,
+  skew_y : Float,
+) -> Transform? {
   let self_h = self.0
   let raw = c_gsk_transform_skew_method_Transform(self_h, skew_x, skew_y)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -9067,39 +10483,67 @@ pub fn Transform::skew(self : Transform, skew_x : Float, skew_y : Float) -> Tran
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gsk_transform_to_2d_method_Transform(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gsk_transform_to_2d"
+extern "C" fn c_gsk_transform_to_2d_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gsk_transform_to_2d"
 
 ///|
 /// Converts a transform to a 2D transformation matrix.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.to_2d.html>
-pub fn Transform::to_2d(self : Transform) -> (Float, Float, Float, Float, Float, Float) {
+pub fn Transform::to_2d(
+  self : Transform,
+) -> (Float, Float, Float, Float, Float, Float) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL, 0UL, 0UL]
   c_gsk_transform_to_2d_method_Transform(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (Float::reinterpret_from_uint(out_buf[0].to_uint()), Float::reinterpret_from_uint(out_buf[1].to_uint()), Float::reinterpret_from_uint(out_buf[2].to_uint()), Float::reinterpret_from_uint(out_buf[3].to_uint()), Float::reinterpret_from_uint(out_buf[4].to_uint()), Float::reinterpret_from_uint(out_buf[5].to_uint()))
+  (
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+    Float::reinterpret_from_uint(out_buf[1].to_uint()),
+    Float::reinterpret_from_uint(out_buf[2].to_uint()),
+    Float::reinterpret_from_uint(out_buf[3].to_uint()),
+    Float::reinterpret_from_uint(out_buf[4].to_uint()),
+    Float::reinterpret_from_uint(out_buf[5].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gsk_transform_to_2d_components_method_Transform(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gsk_transform_to_2d_components"
+extern "C" fn c_gsk_transform_to_2d_components_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gsk_transform_to_2d_components"
 
 ///|
 /// Converts a transform to 2D transformation factors.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.to_2d_components.html>
-pub fn Transform::to_2d_components(self : Transform) -> (Float, Float, Float, Float, Float, Float, Float) {
+pub fn Transform::to_2d_components(
+  self : Transform,
+) -> (Float, Float, Float, Float, Float, Float, Float) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL, 0UL, 0UL, 0UL]
   c_gsk_transform_to_2d_components_method_Transform(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (Float::reinterpret_from_uint(out_buf[0].to_uint()), Float::reinterpret_from_uint(out_buf[1].to_uint()), Float::reinterpret_from_uint(out_buf[2].to_uint()), Float::reinterpret_from_uint(out_buf[3].to_uint()), Float::reinterpret_from_uint(out_buf[4].to_uint()), Float::reinterpret_from_uint(out_buf[5].to_uint()), Float::reinterpret_from_uint(out_buf[6].to_uint()))
+  (
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+    Float::reinterpret_from_uint(out_buf[1].to_uint()),
+    Float::reinterpret_from_uint(out_buf[2].to_uint()),
+    Float::reinterpret_from_uint(out_buf[3].to_uint()),
+    Float::reinterpret_from_uint(out_buf[4].to_uint()),
+    Float::reinterpret_from_uint(out_buf[5].to_uint()),
+    Float::reinterpret_from_uint(out_buf[6].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gsk_transform_to_affine_method_Transform(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gsk_transform_to_affine"
+extern "C" fn c_gsk_transform_to_affine_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gsk_transform_to_affine"
 
 ///|
 /// Converts a transform to 2D affine transformation factors.
@@ -9110,12 +10554,19 @@ pub fn Transform::to_affine(self : Transform) -> (Float, Float, Float, Float) {
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL]
   c_gsk_transform_to_affine_method_Transform(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (Float::reinterpret_from_uint(out_buf[0].to_uint()), Float::reinterpret_from_uint(out_buf[1].to_uint()), Float::reinterpret_from_uint(out_buf[2].to_uint()), Float::reinterpret_from_uint(out_buf[3].to_uint()))
+  (
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+    Float::reinterpret_from_uint(out_buf[1].to_uint()),
+    Float::reinterpret_from_uint(out_buf[2].to_uint()),
+    Float::reinterpret_from_uint(out_buf[3].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_to_matrix_method_Transform(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_to_matrix"
+extern "C" fn c_gsk_transform_to_matrix_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_to_matrix"
 
 ///|
 /// Computes the 4x4 matrix for the transform.
@@ -9133,7 +10584,9 @@ pub fn Transform::to_matrix(self : Transform) -> @Graphene.Matrix {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_transform_to_string_method_Transform(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gsk_transform_to_string"
+extern "C" fn c_gsk_transform_to_string_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gsk_transform_to_string"
 
 ///|
 /// Converts the transform into a human-readable string.
@@ -9148,7 +10601,10 @@ pub fn Transform::to_str(self : Transform) -> String {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gsk_transform_to_translate_method_Transform(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gsk_transform_to_translate"
+extern "C" fn c_gsk_transform_to_translate_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gsk_transform_to_translate"
 
 ///|
 /// Converts a transform to a translation operation.
@@ -9159,12 +10615,18 @@ pub fn Transform::to_translate(self : Transform) -> (Float, Float) {
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_gsk_transform_to_translate_method_Transform(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (Float::reinterpret_from_uint(out_buf[0].to_uint()), Float::reinterpret_from_uint(out_buf[1].to_uint()))
+  (
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+    Float::reinterpret_from_uint(out_buf[1].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_transform_transform_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_transform"
+extern "C" fn c_gsk_transform_transform_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_transform"
 
 ///|
 /// Applies all the operations from @other to @next.
@@ -9181,13 +10643,19 @@ pub fn Transform::transform(self : Transform, other : Transform?) -> Transform? 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_transform_transform_bounds_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_transform_bounds"
+extern "C" fn c_gsk_transform_transform_bounds_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_transform_bounds"
 
 ///|
 /// Transforms a rectangle using the given transform.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.transform_bounds.html>
-pub fn Transform::transform_bounds(self : Transform, rect : @Graphene.Rect) -> @Graphene.Rect {
+pub fn Transform::transform_bounds(
+  self : Transform,
+  rect : @Graphene.Rect,
+) -> @Graphene.Rect {
   let self_h = self.0
   let arg_0 = rect.as_boxed()
   let raw = c_gsk_transform_transform_bounds_method_Transform(self_h, arg_0)
@@ -9201,13 +10669,19 @@ pub fn Transform::transform_bounds(self : Transform, rect : @Graphene.Rect) -> @
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_transform_transform_point_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_transform_point"
+extern "C" fn c_gsk_transform_transform_point_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_transform_point"
 
 ///|
 /// Transforms a point using the given transform.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.transform_point.html>
-pub fn Transform::transform_point(self : Transform, point : @Graphene.Point) -> @Graphene.Point {
+pub fn Transform::transform_point(
+  self : Transform,
+  point : @Graphene.Point,
+) -> @Graphene.Point {
   let self_h = self.0
   let arg_0 = point.as_boxed()
   let raw = c_gsk_transform_transform_point_method_Transform(self_h, arg_0)
@@ -9221,13 +10695,19 @@ pub fn Transform::transform_point(self : Transform, point : @Graphene.Point) -> 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_transform_translate_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_translate"
+extern "C" fn c_gsk_transform_translate_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_translate"
 
 ///|
 /// Translates @next in 2-dimensional space by @point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.translate.html>
-pub fn Transform::translate(self : Transform, point : @Graphene.Point) -> Transform? {
+pub fn Transform::translate(
+  self : Transform,
+  point : @Graphene.Point,
+) -> Transform? {
   let self_h = self.0
   let arg_0 = point.as_boxed()
   let raw = c_gsk_transform_translate_method_Transform(self_h, arg_0)
@@ -9238,13 +10718,19 @@ pub fn Transform::translate(self : Transform, point : @Graphene.Point) -> Transf
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_transform_translate_3d_method_Transform(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_translate_3d"
+extern "C" fn c_gsk_transform_translate_3d_method_Transform(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_translate_3d"
 
 ///|
 /// Translates @next by @point.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/method.Transform.translate_3d.html>
-pub fn Transform::translate_3d(self : Transform, point : @Graphene.Point3D) -> Transform? {
+pub fn Transform::translate_3d(
+  self : Transform,
+  point : @Graphene.Point3D,
+) -> Transform? {
   let self_h = self.0
   let arg_0 = point.as_boxed()
   let raw = c_gsk_transform_translate_3d_method_Transform(self_h, arg_0)
@@ -9255,7 +10741,9 @@ pub fn Transform::translate_3d(self : Transform, point : @Graphene.Point3D) -> T
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_transform_parse_function_Transform(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_parse"
+extern "C" fn c_gsk_transform_parse_function_Transform(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_transform_parse"
 
 ///|
 /// Parses a given into a transform.
@@ -9280,7 +10768,7 @@ extern "C" fn c_BroadwayRenderer_get_type() -> UInt64 = "mbt_gsk_broadway_render
 ///|
 /// Methods of `BroadwayRenderer`, available on it and every subtype; `as_gsk_broadway_renderer` upcasts.
 pub(open) trait IsBroadwayRenderer: IsRenderer {
-  as_gsk_broadway_renderer(Self) -> BroadwayRenderer
+  fn as_gsk_broadway_renderer(Self) -> BroadwayRenderer
 }
 
 ///|
@@ -9299,41 +10787,56 @@ pub fn BroadwayRenderer::new() -> BroadwayRenderer {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for BroadwayRenderer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for BroadwayRenderer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend BroadwayRenderer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend BroadwayRenderer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn BroadwayRenderer::tap(self : BroadwayRenderer, f : (BroadwayRenderer) -> Unit raise?) -> BroadwayRenderer raise? {
+pub fn BroadwayRenderer::tap(
+  self : BroadwayRenderer,
+  f : (BroadwayRenderer) -> Unit raise?,
+) -> BroadwayRenderer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BroadwayRenderer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for BroadwayRenderer with fn from_gobject(h) {
   BroadwayRenderer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for BroadwayRenderer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for BroadwayRenderer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_BroadwayRenderer_get_type())
 }
 
 ///|
-pub extend BroadwayRenderer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend BroadwayRenderer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `BroadwayRenderer` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] BroadwayRenderer::cast(obj : S) -> BroadwayRenderer? {
+pub fn[S : @LinuxRuntime.IsGObject] BroadwayRenderer::cast(
+  obj : S,
+) -> BroadwayRenderer? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for BroadwayRenderer with equal(self, other) {
+pub impl Eq for BroadwayRenderer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9341,7 +10844,7 @@ pub impl Eq for BroadwayRenderer with equal(self, other) {
 pub extend BroadwayRenderer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BroadwayRenderer with hash_combine(self, hasher) {
+pub impl Hash for BroadwayRenderer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9349,7 +10852,7 @@ pub impl Hash for BroadwayRenderer with hash_combine(self, hasher) {
 pub extend BroadwayRenderer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BroadwayRenderer with output(self, logger) {
+pub impl Show for BroadwayRenderer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9357,7 +10860,7 @@ pub impl Show for BroadwayRenderer with output(self, logger) {
 pub extend BroadwayRenderer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BroadwayRenderer with to_repr(self) {
+pub impl @debug.Debug for BroadwayRenderer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9365,7 +10868,9 @@ pub impl @debug.Debug for BroadwayRenderer with to_repr(self) {
 pub extend BroadwayRenderer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsBroadwayRenderer for BroadwayRenderer with as_gsk_broadway_renderer(self) {
+pub impl IsBroadwayRenderer for BroadwayRenderer with fn as_gsk_broadway_renderer(
+  self,
+) {
   self
 }
 
@@ -9373,15 +10878,24 @@ pub impl IsBroadwayRenderer for BroadwayRenderer with as_gsk_broadway_renderer(s
 pub extend BroadwayRenderer with IsBroadwayRenderer::{as_gsk_broadway_renderer}
 
 ///|
-pub impl IsRenderer for BroadwayRenderer with as_gsk_renderer(self) {
+pub impl IsRenderer for BroadwayRenderer with fn as_gsk_renderer(self) {
   Renderer::from_gobject(self.0)
 }
 
 ///|
-pub extend BroadwayRenderer with IsRenderer::{as_gsk_renderer, surface, is_realized, realize, realize_for_display, render, render_texture, unrealize}
+pub extend BroadwayRenderer with IsRenderer::{
+  as_gsk_renderer,
+  surface,
+  is_realized,
+  realize,
+  realize_for_display,
+  render,
+  render_texture,
+  unrealize,
+}
 
 ///|
-pub impl @GObject.IsObject for BroadwayRenderer with as_gobject_object(self) {
+pub impl @GObject.IsObject for BroadwayRenderer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9390,12 +10904,44 @@ pub impl @GObject.IsObject for BroadwayRenderer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn BroadwayRenderer::connect_notify(self : BroadwayRenderer, f : (BroadwayRenderer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(BroadwayRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn BroadwayRenderer::connect_notify(
+  self : BroadwayRenderer,
+  f : (BroadwayRenderer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        BroadwayRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend BroadwayRenderer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend BroadwayRenderer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Renders a GSK rendernode tree with cairo.
@@ -9409,7 +10955,7 @@ extern "C" fn c_CairoRenderer_get_type() -> UInt64 = "mbt_gsk_cairo_renderer_get
 ///|
 /// Methods of `CairoRenderer`, available on it and every subtype; `as_gsk_cairo_renderer` upcasts.
 pub(open) trait IsCairoRenderer: IsRenderer {
-  as_gsk_cairo_renderer(Self) -> CairoRenderer
+  fn as_gsk_cairo_renderer(Self) -> CairoRenderer
 }
 
 ///|
@@ -9428,41 +10974,56 @@ pub fn CairoRenderer::new() -> CairoRenderer {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for CairoRenderer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for CairoRenderer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend CairoRenderer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend CairoRenderer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn CairoRenderer::tap(self : CairoRenderer, f : (CairoRenderer) -> Unit raise?) -> CairoRenderer raise? {
+pub fn CairoRenderer::tap(
+  self : CairoRenderer,
+  f : (CairoRenderer) -> Unit raise?,
+) -> CairoRenderer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CairoRenderer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for CairoRenderer with fn from_gobject(h) {
   CairoRenderer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for CairoRenderer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for CairoRenderer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_CairoRenderer_get_type())
 }
 
 ///|
-pub extend CairoRenderer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend CairoRenderer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `CairoRenderer` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] CairoRenderer::cast(obj : S) -> CairoRenderer? {
+pub fn[S : @LinuxRuntime.IsGObject] CairoRenderer::cast(
+  obj : S,
+) -> CairoRenderer? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for CairoRenderer with equal(self, other) {
+pub impl Eq for CairoRenderer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9470,7 +11031,7 @@ pub impl Eq for CairoRenderer with equal(self, other) {
 pub extend CairoRenderer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CairoRenderer with hash_combine(self, hasher) {
+pub impl Hash for CairoRenderer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9478,7 +11039,7 @@ pub impl Hash for CairoRenderer with hash_combine(self, hasher) {
 pub extend CairoRenderer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CairoRenderer with output(self, logger) {
+pub impl Show for CairoRenderer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9486,7 +11047,7 @@ pub impl Show for CairoRenderer with output(self, logger) {
 pub extend CairoRenderer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CairoRenderer with to_repr(self) {
+pub impl @debug.Debug for CairoRenderer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9494,7 +11055,7 @@ pub impl @debug.Debug for CairoRenderer with to_repr(self) {
 pub extend CairoRenderer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsCairoRenderer for CairoRenderer with as_gsk_cairo_renderer(self) {
+pub impl IsCairoRenderer for CairoRenderer with fn as_gsk_cairo_renderer(self) {
   self
 }
 
@@ -9502,15 +11063,24 @@ pub impl IsCairoRenderer for CairoRenderer with as_gsk_cairo_renderer(self) {
 pub extend CairoRenderer with IsCairoRenderer::{as_gsk_cairo_renderer}
 
 ///|
-pub impl IsRenderer for CairoRenderer with as_gsk_renderer(self) {
+pub impl IsRenderer for CairoRenderer with fn as_gsk_renderer(self) {
   Renderer::from_gobject(self.0)
 }
 
 ///|
-pub extend CairoRenderer with IsRenderer::{as_gsk_renderer, surface, is_realized, realize, realize_for_display, render, render_texture, unrealize}
+pub extend CairoRenderer with IsRenderer::{
+  as_gsk_renderer,
+  surface,
+  is_realized,
+  realize,
+  realize_for_display,
+  render,
+  render_texture,
+  unrealize,
+}
 
 ///|
-pub impl @GObject.IsObject for CairoRenderer with as_gobject_object(self) {
+pub impl @GObject.IsObject for CairoRenderer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9519,12 +11089,44 @@ pub impl @GObject.IsObject for CairoRenderer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn CairoRenderer::connect_notify(self : CairoRenderer, f : (CairoRenderer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(CairoRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn CairoRenderer::connect_notify(
+  self : CairoRenderer,
+  f : (CairoRenderer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        CairoRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend CairoRenderer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend CairoRenderer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Renders a GSK rendernode tree with OpenGL.
@@ -9538,7 +11140,7 @@ extern "C" fn c_GLRenderer_get_type() -> UInt64 = "mbt_gsk_gl_renderer_get_type"
 ///|
 /// Methods of `GLRenderer`, available on it and every subtype; `as_gsk_gl_renderer` upcasts.
 pub(open) trait IsGLRenderer: IsRenderer {
-  as_gsk_gl_renderer(Self) -> GLRenderer
+  fn as_gsk_gl_renderer(Self) -> GLRenderer
 }
 
 ///|
@@ -9557,32 +11159,45 @@ pub fn GLRenderer::new() -> GLRenderer {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for GLRenderer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for GLRenderer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend GLRenderer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend GLRenderer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn GLRenderer::tap(self : GLRenderer, f : (GLRenderer) -> Unit raise?) -> GLRenderer raise? {
+pub fn GLRenderer::tap(
+  self : GLRenderer,
+  f : (GLRenderer) -> Unit raise?,
+) -> GLRenderer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for GLRenderer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for GLRenderer with fn from_gobject(h) {
   GLRenderer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for GLRenderer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for GLRenderer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GLRenderer_get_type())
 }
 
 ///|
-pub extend GLRenderer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend GLRenderer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `GLRenderer` or a subtype (implements it, for interfaces).
@@ -9591,7 +11206,7 @@ pub fn[S : @LinuxRuntime.IsGObject] GLRenderer::cast(obj : S) -> GLRenderer? {
 }
 
 ///|
-pub impl Eq for GLRenderer with equal(self, other) {
+pub impl Eq for GLRenderer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9599,7 +11214,7 @@ pub impl Eq for GLRenderer with equal(self, other) {
 pub extend GLRenderer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GLRenderer with hash_combine(self, hasher) {
+pub impl Hash for GLRenderer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9607,7 +11222,7 @@ pub impl Hash for GLRenderer with hash_combine(self, hasher) {
 pub extend GLRenderer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GLRenderer with output(self, logger) {
+pub impl Show for GLRenderer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -9615,7 +11230,7 @@ pub impl Show for GLRenderer with output(self, logger) {
 pub extend GLRenderer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GLRenderer with to_repr(self) {
+pub impl @debug.Debug for GLRenderer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9623,7 +11238,7 @@ pub impl @debug.Debug for GLRenderer with to_repr(self) {
 pub extend GLRenderer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsGLRenderer for GLRenderer with as_gsk_gl_renderer(self) {
+pub impl IsGLRenderer for GLRenderer with fn as_gsk_gl_renderer(self) {
   self
 }
 
@@ -9631,15 +11246,24 @@ pub impl IsGLRenderer for GLRenderer with as_gsk_gl_renderer(self) {
 pub extend GLRenderer with IsGLRenderer::{as_gsk_gl_renderer}
 
 ///|
-pub impl IsRenderer for GLRenderer with as_gsk_renderer(self) {
+pub impl IsRenderer for GLRenderer with fn as_gsk_renderer(self) {
   Renderer::from_gobject(self.0)
 }
 
 ///|
-pub extend GLRenderer with IsRenderer::{as_gsk_renderer, surface, is_realized, realize, realize_for_display, render, render_texture, unrealize}
+pub extend GLRenderer with IsRenderer::{
+  as_gsk_renderer,
+  surface,
+  is_realized,
+  realize,
+  realize_for_display,
+  render,
+  render_texture,
+  unrealize,
+}
 
 ///|
-pub impl @GObject.IsObject for GLRenderer with as_gobject_object(self) {
+pub impl @GObject.IsObject for GLRenderer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -9648,12 +11272,41 @@ pub impl @GObject.IsObject for GLRenderer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn GLRenderer::connect_notify(self : GLRenderer, f : (GLRenderer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(GLRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn GLRenderer::connect_notify(
+  self : GLRenderer,
+  f : (GLRenderer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(GLRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend GLRenderer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend GLRenderer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Implements a fragment shader using GLSL.
@@ -9667,85 +11320,88 @@ extern "C" fn c_GLShader_get_type() -> UInt64 = "mbt_gsk_gl_shader_get_type"
 ///|
 /// Methods of `GLShader`, available on it and every subtype; `as_gsk_gl_shader` upcasts.
 pub(open) trait IsGLShader: @GObject.IsObject {
-  as_gsk_gl_shader(Self) -> GLShader
+  fn as_gsk_gl_shader(Self) -> GLShader
   /// Tries to compile the @shader for the given @renderer.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.compile.html>
-  compile(Self, &IsRenderer) -> Bool raise @LinuxRuntime.GError = _
+  fn compile(Self, &IsRenderer) -> Bool raise @LinuxRuntime.GError = _
   /// Looks for a uniform by the name @name, and returns the index
   /// of the uniform, or -1 if it was not found.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.find_uniform_by_name.html>
-  find_uniform_by_name(Self, String) -> Int = _
+  fn find_uniform_by_name(Self, String) -> Int32 = _
   /// Gets the value of the uniform @idx in the @args block.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_arg_bool.html>
-  get_arg_bool(Self, Bytes, Int) -> Bool = _
+  fn get_arg_bool(Self, Bytes, Int32) -> Bool = _
   /// Gets the value of the uniform @idx in the @args block.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_arg_float.html>
-  get_arg_float(Self, Bytes, Int) -> Float = _
+  fn get_arg_float(Self, Bytes, Int32) -> Float = _
   /// Gets the value of the uniform @idx in the @args block.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_arg_int.html>
-  get_arg_int(Self, Bytes, Int) -> Int = _
+  fn get_arg_int(Self, Bytes, Int32) -> Int32 = _
   /// Gets the value of the uniform @idx in the @args block.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_arg_uint.html>
-  get_arg_uint(Self, Bytes, Int) -> UInt = _
+  fn get_arg_uint(Self, Bytes, Int32) -> UInt32 = _
   /// Gets the value of the uniform @idx in the @args block.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_arg_vec2.html>
-  get_arg_vec2(Self, Bytes, Int, @Graphene.Vec2) -> Unit = _
+  fn get_arg_vec2(Self, Bytes, Int32, @Graphene.Vec2) -> Unit = _
   /// Gets the value of the uniform @idx in the @args block.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_arg_vec3.html>
-  get_arg_vec3(Self, Bytes, Int, @Graphene.Vec3) -> Unit = _
+  fn get_arg_vec3(Self, Bytes, Int32, @Graphene.Vec3) -> Unit = _
   /// Gets the value of the uniform @idx in the @args block.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_arg_vec4.html>
-  get_arg_vec4(Self, Bytes, Int, @Graphene.Vec4) -> Unit = _
+  fn get_arg_vec4(Self, Bytes, Int32, @Graphene.Vec4) -> Unit = _
   /// Get the size of the data block used to specify arguments for this shader.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_args_size.html>
-  args_size(Self) -> UInt64 = _
+  fn args_size(Self) -> UInt64 = _
   /// Returns the number of textures that the shader requires.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_n_textures.html>
-  n_textures(Self) -> Int = _
+  fn n_textures(Self) -> Int32 = _
   /// Get the number of declared uniforms for this shader.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_n_uniforms.html>
-  n_uniforms(Self) -> Int = _
+  fn n_uniforms(Self) -> Int32 = _
   /// Gets the resource path for the GLSL sourcecode being used
   /// to render this shader.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_resource.html>
-  resource(Self) -> String? = _
+  fn resource(Self) -> String? = _
   /// Gets the GLSL sourcecode being used to render this shader.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_source.html>
-  source(Self) -> Bytes = _
+  fn source(Self) -> Bytes = _
   /// Get the name of the declared uniform for this shader at index @idx.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_uniform_name.html>
-  get_uniform_name(Self, Int) -> String = _
+  fn get_uniform_name(Self, Int32) -> String = _
   /// Get the offset into the data block where data for this uniforms is stored.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_uniform_offset.html>
-  get_uniform_offset(Self, Int) -> Int = _
+  fn get_uniform_offset(Self, Int32) -> Int32 = _
   /// Get the type of the declared uniform for this shader at index @idx.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.GLShader.get_uniform_type.html>
-  get_uniform_type(Self, Int) -> GLUniformType = _
+  fn get_uniform_type(Self, Int32) -> GLUniformType = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_gl_shader_compile_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gsk_gl_shader_compile"
+extern "C" fn c_gsk_gl_shader_compile_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gsk_gl_shader_compile"
 
 ///|
-impl IsGLShader with compile(self, renderer : &IsRenderer) {
+impl IsGLShader with fn compile(self, renderer : &IsRenderer) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(renderer)
   let raw = c_gsk_gl_shader_compile_method_(self_h, arg_0)
@@ -9757,10 +11413,13 @@ impl IsGLShader with compile(self, renderer : &IsRenderer) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_gl_shader_find_uniform_by_name_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Int = "mbt_gsk_gl_shader_find_uniform_by_name"
+extern "C" fn c_gsk_gl_shader_find_uniform_by_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Int32 = "mbt_gsk_gl_shader_find_uniform_by_name"
 
 ///|
-impl IsGLShader with find_uniform_by_name(self, name : String) {
+impl IsGLShader with fn find_uniform_by_name(self, name : String) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = name
   let raw = c_gsk_gl_shader_find_uniform_by_name_method_(self_h, arg_0)
@@ -9771,10 +11430,14 @@ impl IsGLShader with find_uniform_by_name(self, name : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_gl_shader_get_arg_bool_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Bool = "mbt_gsk_gl_shader_get_arg_bool"
+extern "C" fn c_gsk_gl_shader_get_arg_bool_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Bool = "mbt_gsk_gl_shader_get_arg_bool"
 
 ///|
-impl IsGLShader with get_arg_bool(self, args : Bytes, idx : Int) {
+impl IsGLShader with fn get_arg_bool(self, args : Bytes, idx : Int32) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(args)
   let raw = c_gsk_gl_shader_get_arg_bool_method_(self_h, arg_0, idx)
@@ -9785,10 +11448,14 @@ impl IsGLShader with get_arg_bool(self, args : Bytes, idx : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_gl_shader_get_arg_float_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Float = "mbt_gsk_gl_shader_get_arg_float"
+extern "C" fn c_gsk_gl_shader_get_arg_float_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Float = "mbt_gsk_gl_shader_get_arg_float"
 
 ///|
-impl IsGLShader with get_arg_float(self, args : Bytes, idx : Int) {
+impl IsGLShader with fn get_arg_float(self, args : Bytes, idx : Int32) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(args)
   let raw = c_gsk_gl_shader_get_arg_float_method_(self_h, arg_0, idx)
@@ -9799,10 +11466,14 @@ impl IsGLShader with get_arg_float(self, args : Bytes, idx : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_gl_shader_get_arg_int_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Int = "mbt_gsk_gl_shader_get_arg_int"
+extern "C" fn c_gsk_gl_shader_get_arg_int_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Int32 = "mbt_gsk_gl_shader_get_arg_int"
 
 ///|
-impl IsGLShader with get_arg_int(self, args : Bytes, idx : Int) {
+impl IsGLShader with fn get_arg_int(self, args : Bytes, idx : Int32) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(args)
   let raw = c_gsk_gl_shader_get_arg_int_method_(self_h, arg_0, idx)
@@ -9813,10 +11484,14 @@ impl IsGLShader with get_arg_int(self, args : Bytes, idx : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_gl_shader_get_arg_uint_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> UInt = "mbt_gsk_gl_shader_get_arg_uint"
+extern "C" fn c_gsk_gl_shader_get_arg_uint_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> UInt32 = "mbt_gsk_gl_shader_get_arg_uint"
 
 ///|
-impl IsGLShader with get_arg_uint(self, args : Bytes, idx : Int) {
+impl IsGLShader with fn get_arg_uint(self, args : Bytes, idx : Int32) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(args)
   let raw = c_gsk_gl_shader_get_arg_uint_method_(self_h, arg_0, idx)
@@ -9827,10 +11502,20 @@ impl IsGLShader with get_arg_uint(self, args : Bytes, idx : Int) {
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_gsk_gl_shader_get_arg_vec2_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_gl_shader_get_arg_vec2"
+extern "C" fn c_gsk_gl_shader_get_arg_vec2_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_gl_shader_get_arg_vec2"
 
 ///|
-impl IsGLShader with get_arg_vec2(self, args : Bytes, idx : Int, out_value : @Graphene.Vec2) {
+impl IsGLShader with fn get_arg_vec2(
+  self,
+  args : Bytes,
+  idx : Int32,
+  out_value : @Graphene.Vec2,
+) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(args)
   let arg_2 = out_value.as_boxed()
@@ -9842,10 +11527,20 @@ impl IsGLShader with get_arg_vec2(self, args : Bytes, idx : Int, out_value : @Gr
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_gsk_gl_shader_get_arg_vec3_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_gl_shader_get_arg_vec3"
+extern "C" fn c_gsk_gl_shader_get_arg_vec3_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_gl_shader_get_arg_vec3"
 
 ///|
-impl IsGLShader with get_arg_vec3(self, args : Bytes, idx : Int, out_value : @Graphene.Vec3) {
+impl IsGLShader with fn get_arg_vec3(
+  self,
+  args : Bytes,
+  idx : Int32,
+  out_value : @Graphene.Vec3,
+) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(args)
   let arg_2 = out_value.as_boxed()
@@ -9857,10 +11552,20 @@ impl IsGLShader with get_arg_vec3(self, args : Bytes, idx : Int, out_value : @Gr
 
 ///|
 #borrow(self_h, p_0, p_2)
-extern "C" fn c_gsk_gl_shader_get_arg_vec4_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_gl_shader_get_arg_vec4"
+extern "C" fn c_gsk_gl_shader_get_arg_vec4_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_gl_shader_get_arg_vec4"
 
 ///|
-impl IsGLShader with get_arg_vec4(self, args : Bytes, idx : Int, out_value : @Graphene.Vec4) {
+impl IsGLShader with fn get_arg_vec4(
+  self,
+  args : Bytes,
+  idx : Int32,
+  out_value : @Graphene.Vec4,
+) {
   let self_h = self.as_gsk_gl_shader().0
   let arg_0 = @LinuxRuntime.gbytes_from_bytes(args)
   let arg_2 = out_value.as_boxed()
@@ -9872,10 +11577,12 @@ impl IsGLShader with get_arg_vec4(self, args : Bytes, idx : Int, out_value : @Gr
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_get_args_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gsk_gl_shader_get_args_size"
+extern "C" fn c_gsk_gl_shader_get_args_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gsk_gl_shader_get_args_size"
 
 ///|
-impl IsGLShader with args_size(self) {
+impl IsGLShader with fn args_size(self) {
   let self_h = self.as_gsk_gl_shader().0
   let raw = c_gsk_gl_shader_get_args_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9884,10 +11591,12 @@ impl IsGLShader with args_size(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_get_n_textures_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gsk_gl_shader_get_n_textures"
+extern "C" fn c_gsk_gl_shader_get_n_textures_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gsk_gl_shader_get_n_textures"
 
 ///|
-impl IsGLShader with n_textures(self) {
+impl IsGLShader with fn n_textures(self) {
   let self_h = self.as_gsk_gl_shader().0
   let raw = c_gsk_gl_shader_get_n_textures_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9896,10 +11605,12 @@ impl IsGLShader with n_textures(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_get_n_uniforms_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gsk_gl_shader_get_n_uniforms"
+extern "C" fn c_gsk_gl_shader_get_n_uniforms_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gsk_gl_shader_get_n_uniforms"
 
 ///|
-impl IsGLShader with n_uniforms(self) {
+impl IsGLShader with fn n_uniforms(self) {
   let self_h = self.as_gsk_gl_shader().0
   let raw = c_gsk_gl_shader_get_n_uniforms_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9908,10 +11619,12 @@ impl IsGLShader with n_uniforms(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_get_resource_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_gsk_gl_shader_get_resource"
+extern "C" fn c_gsk_gl_shader_get_resource_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_gsk_gl_shader_get_resource"
 
 ///|
-impl IsGLShader with resource(self) {
+impl IsGLShader with fn resource(self) {
   let self_h = self.as_gsk_gl_shader().0
   let raw = c_gsk_gl_shader_get_resource_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9920,10 +11633,12 @@ impl IsGLShader with resource(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_get_source_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_get_source"
+extern "C" fn c_gsk_gl_shader_get_source_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_get_source"
 
 ///|
-impl IsGLShader with source(self) {
+impl IsGLShader with fn source(self) {
   let self_h = self.as_gsk_gl_shader().0
   let raw = c_gsk_gl_shader_get_source_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9935,10 +11650,13 @@ impl IsGLShader with source(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_get_uniform_name_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> String = "mbt_gsk_gl_shader_get_uniform_name"
+extern "C" fn c_gsk_gl_shader_get_uniform_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> String = "mbt_gsk_gl_shader_get_uniform_name"
 
 ///|
-impl IsGLShader with get_uniform_name(self, idx : Int) {
+impl IsGLShader with fn get_uniform_name(self, idx : Int32) {
   let self_h = self.as_gsk_gl_shader().0
   let raw = c_gsk_gl_shader_get_uniform_name_method_(self_h, idx)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9947,10 +11665,13 @@ impl IsGLShader with get_uniform_name(self, idx : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_get_uniform_offset_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Int = "mbt_gsk_gl_shader_get_uniform_offset"
+extern "C" fn c_gsk_gl_shader_get_uniform_offset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Int32 = "mbt_gsk_gl_shader_get_uniform_offset"
 
 ///|
-impl IsGLShader with get_uniform_offset(self, idx : Int) {
+impl IsGLShader with fn get_uniform_offset(self, idx : Int32) {
   let self_h = self.as_gsk_gl_shader().0
   let raw = c_gsk_gl_shader_get_uniform_offset_method_(self_h, idx)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9959,10 +11680,13 @@ impl IsGLShader with get_uniform_offset(self, idx : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_gl_shader_get_uniform_type_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Int = "mbt_gsk_gl_shader_get_uniform_type"
+extern "C" fn c_gsk_gl_shader_get_uniform_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Int32 = "mbt_gsk_gl_shader_get_uniform_type"
 
 ///|
-impl IsGLShader with get_uniform_type(self, idx : Int) {
+impl IsGLShader with fn get_uniform_type(self, idx : Int32) {
   let self_h = self.as_gsk_gl_shader().0
   let raw = c_gsk_gl_shader_get_uniform_type_method_(self_h, idx)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -9971,7 +11695,9 @@ impl IsGLShader with get_uniform_type(self, idx : Int) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_gl_shader_new_from_bytes_constructor_GLShader(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_new_from_bytes"
+extern "C" fn c_gsk_gl_shader_new_from_bytes_constructor_GLShader(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_new_from_bytes"
 
 ///|
 /// Creates a `GskGLShader` that will render pixels using the specified code.
@@ -9989,7 +11715,9 @@ pub fn GLShader::new_from_bytes(sourcecode : Bytes) -> GLShader {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_gl_shader_new_from_resource_constructor_GLShader(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_new_from_resource"
+extern "C" fn c_gsk_gl_shader_new_from_resource_constructor_GLShader(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_gl_shader_new_from_resource"
 
 ///|
 /// Creates a `GskGLShader` that will render pixels using the specified code.
@@ -10006,32 +11734,45 @@ pub fn GLShader::new_from_resource(resource_path : String) -> GLShader {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for GLShader with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for GLShader with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend GLShader with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend GLShader with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn GLShader::tap(self : GLShader, f : (GLShader) -> Unit raise?) -> GLShader raise? {
+pub fn GLShader::tap(
+  self : GLShader,
+  f : (GLShader) -> Unit raise?,
+) -> GLShader raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for GLShader with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for GLShader with fn from_gobject(h) {
   GLShader(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for GLShader with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for GLShader with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_GLShader_get_type())
 }
 
 ///|
-pub extend GLShader with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend GLShader with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `GLShader` or a subtype (implements it, for interfaces).
@@ -10040,7 +11781,7 @@ pub fn[S : @LinuxRuntime.IsGObject] GLShader::cast(obj : S) -> GLShader? {
 }
 
 ///|
-pub impl Eq for GLShader with equal(self, other) {
+pub impl Eq for GLShader with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10048,7 +11789,7 @@ pub impl Eq for GLShader with equal(self, other) {
 pub extend GLShader with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GLShader with hash_combine(self, hasher) {
+pub impl Hash for GLShader with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10056,7 +11797,7 @@ pub impl Hash for GLShader with hash_combine(self, hasher) {
 pub extend GLShader with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GLShader with output(self, logger) {
+pub impl Show for GLShader with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -10064,7 +11805,7 @@ pub impl Show for GLShader with output(self, logger) {
 pub extend GLShader with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GLShader with to_repr(self) {
+pub impl @debug.Debug for GLShader with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10072,15 +11813,34 @@ pub impl @debug.Debug for GLShader with to_repr(self) {
 pub extend GLShader with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsGLShader for GLShader with as_gsk_gl_shader(self) {
+pub impl IsGLShader for GLShader with fn as_gsk_gl_shader(self) {
   self
 }
 
 ///|
-pub extend GLShader with IsGLShader::{as_gsk_gl_shader, compile, find_uniform_by_name, get_arg_bool, get_arg_float, get_arg_int, get_arg_uint, get_arg_vec2, get_arg_vec3, get_arg_vec4, args_size, n_textures, n_uniforms, resource, source, get_uniform_name, get_uniform_offset, get_uniform_type}
+pub extend GLShader with IsGLShader::{
+  as_gsk_gl_shader,
+  compile,
+  find_uniform_by_name,
+  get_arg_bool,
+  get_arg_float,
+  get_arg_int,
+  get_arg_uint,
+  get_arg_vec2,
+  get_arg_vec3,
+  get_arg_vec4,
+  args_size,
+  n_textures,
+  n_uniforms,
+  resource,
+  source,
+  get_uniform_name,
+  get_uniform_offset,
+  get_uniform_type,
+}
 
 ///|
-pub impl @GObject.IsObject for GLShader with as_gobject_object(self) {
+pub impl @GObject.IsObject for GLShader with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -10089,12 +11849,41 @@ pub impl @GObject.IsObject for GLShader with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn GLShader::connect_notify(self : GLShader, f : (GLShader, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(GLShader::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn GLShader::connect_notify(
+  self : GLShader,
+  f : (GLShader, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(GLShader::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend GLShader with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend GLShader with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// A GL based renderer.
@@ -10108,7 +11897,7 @@ extern "C" fn c_NglRenderer_get_type() -> UInt64 = "mbt_gsk_ngl_renderer_get_typ
 ///|
 /// Methods of `NglRenderer`, available on it and every subtype; `as_gsk_ngl_renderer` upcasts.
 pub(open) trait IsNglRenderer: IsRenderer {
-  as_gsk_ngl_renderer(Self) -> NglRenderer
+  fn as_gsk_ngl_renderer(Self) -> NglRenderer
 }
 
 ///|
@@ -10127,32 +11916,45 @@ pub fn NglRenderer::new() -> NglRenderer {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for NglRenderer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for NglRenderer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend NglRenderer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend NglRenderer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn NglRenderer::tap(self : NglRenderer, f : (NglRenderer) -> Unit raise?) -> NglRenderer raise? {
+pub fn NglRenderer::tap(
+  self : NglRenderer,
+  f : (NglRenderer) -> Unit raise?,
+) -> NglRenderer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for NglRenderer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for NglRenderer with fn from_gobject(h) {
   NglRenderer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for NglRenderer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for NglRenderer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_NglRenderer_get_type())
 }
 
 ///|
-pub extend NglRenderer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend NglRenderer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `NglRenderer` or a subtype (implements it, for interfaces).
@@ -10161,7 +11963,7 @@ pub fn[S : @LinuxRuntime.IsGObject] NglRenderer::cast(obj : S) -> NglRenderer? {
 }
 
 ///|
-pub impl Eq for NglRenderer with equal(self, other) {
+pub impl Eq for NglRenderer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10169,7 +11971,7 @@ pub impl Eq for NglRenderer with equal(self, other) {
 pub extend NglRenderer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for NglRenderer with hash_combine(self, hasher) {
+pub impl Hash for NglRenderer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10177,7 +11979,7 @@ pub impl Hash for NglRenderer with hash_combine(self, hasher) {
 pub extend NglRenderer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for NglRenderer with output(self, logger) {
+pub impl Show for NglRenderer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -10185,7 +11987,7 @@ pub impl Show for NglRenderer with output(self, logger) {
 pub extend NglRenderer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for NglRenderer with to_repr(self) {
+pub impl @debug.Debug for NglRenderer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10193,7 +11995,7 @@ pub impl @debug.Debug for NglRenderer with to_repr(self) {
 pub extend NglRenderer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsNglRenderer for NglRenderer with as_gsk_ngl_renderer(self) {
+pub impl IsNglRenderer for NglRenderer with fn as_gsk_ngl_renderer(self) {
   self
 }
 
@@ -10201,15 +12003,24 @@ pub impl IsNglRenderer for NglRenderer with as_gsk_ngl_renderer(self) {
 pub extend NglRenderer with IsNglRenderer::{as_gsk_ngl_renderer}
 
 ///|
-pub impl IsRenderer for NglRenderer with as_gsk_renderer(self) {
+pub impl IsRenderer for NglRenderer with fn as_gsk_renderer(self) {
   Renderer::from_gobject(self.0)
 }
 
 ///|
-pub extend NglRenderer with IsRenderer::{as_gsk_renderer, surface, is_realized, realize, realize_for_display, render, render_texture, unrealize}
+pub extend NglRenderer with IsRenderer::{
+  as_gsk_renderer,
+  surface,
+  is_realized,
+  realize,
+  realize_for_display,
+  render,
+  render_texture,
+  unrealize,
+}
 
 ///|
-pub impl @GObject.IsObject for NglRenderer with as_gobject_object(self) {
+pub impl @GObject.IsObject for NglRenderer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -10218,12 +12029,41 @@ pub impl @GObject.IsObject for NglRenderer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn NglRenderer::connect_notify(self : NglRenderer, f : (NglRenderer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(NglRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn NglRenderer::connect_notify(
+  self : NglRenderer,
+  f : (NglRenderer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(NglRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend NglRenderer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend NglRenderer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Renders a scene graph defined via a tree of [class@Gsk.RenderNode] instances.
@@ -10237,45 +12077,47 @@ extern "C" fn c_Renderer_get_type() -> UInt64 = "mbt_gsk_renderer_get_type"
 ///|
 /// Methods of `Renderer`, available on it and every subtype; `as_gsk_renderer` upcasts.
 pub(open) trait IsRenderer: @GObject.IsObject {
-  as_gsk_renderer(Self) -> Renderer
+  fn as_gsk_renderer(Self) -> Renderer
   /// Retrieves the surface that the renderer is associated with.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.Renderer.get_surface.html>
-  surface(Self) -> @Gdk.Surface? = _
+  fn surface(Self) -> @Gdk.Surface? = _
   /// Checks whether the renderer is realized or not.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.Renderer.is_realized.html>
-  is_realized(Self) -> Bool = _
+  fn is_realized(Self) -> Bool = _
   /// Creates the resources needed by the renderer.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.Renderer.realize.html>
-  realize(Self, &@Gdk.IsSurface?) -> Bool raise @LinuxRuntime.GError = _
+  fn realize(Self, &@Gdk.IsSurface?) -> Bool raise @LinuxRuntime.GError = _
   /// Creates the resources needed by the renderer.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.Renderer.realize_for_display.html>
-  realize_for_display(Self, &@Gdk.IsDisplay) -> Bool raise @LinuxRuntime.GError = _
+  fn realize_for_display(Self, &@Gdk.IsDisplay) -> Bool raise @LinuxRuntime.GError = _
   /// Renders the scene graph, described by a tree of `GskRenderNode` instances
   /// to the renderer's surface, ensuring that the given region gets redrawn.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.Renderer.render.html>
-  render(Self, RenderNode, region? : @Cairo.Region) -> Unit = _
+  fn render(Self, RenderNode, region? : @Cairo.Region) -> Unit = _
   /// Renders a scene graph, described by a tree of `GskRenderNode` instances,
   /// to a texture.
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.Renderer.render_texture.html>
-  render_texture(Self, RenderNode, viewport? : @Graphene.Rect) -> @Gdk.Texture = _
+  fn render_texture(Self, RenderNode, viewport? : @Graphene.Rect) -> @Gdk.Texture = _
   /// Releases all the resources created by [method@Gsk.Renderer.realize].
   ///
   /// Docs: <https://docs.gtk.org/gsk4/method.Renderer.unrealize.html>
-  unrealize(Self) -> Unit = _
+  fn unrealize(Self) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_renderer_get_surface_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_renderer_get_surface"
+extern "C" fn c_gsk_renderer_get_surface_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_renderer_get_surface"
 
 ///|
-impl IsRenderer with surface(self) {
+impl IsRenderer with fn surface(self) {
   let self_h = self.as_gsk_renderer().0
   let raw = c_gsk_renderer_get_surface_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10284,10 +12126,12 @@ impl IsRenderer with surface(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_renderer_is_realized_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gsk_renderer_is_realized"
+extern "C" fn c_gsk_renderer_is_realized_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gsk_renderer_is_realized"
 
 ///|
-impl IsRenderer with is_realized(self) {
+impl IsRenderer with fn is_realized(self) {
   let self_h = self.as_gsk_renderer().0
   let raw = c_gsk_renderer_is_realized_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10296,12 +12140,17 @@ impl IsRenderer with is_realized(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_renderer_realize_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gsk_renderer_realize"
+extern "C" fn c_gsk_renderer_realize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gsk_renderer_realize"
 
 ///|
-impl IsRenderer with realize(self, surface : &@Gdk.IsSurface?) {
+impl IsRenderer with fn realize(self, surface : &@Gdk.IsSurface?) {
   let self_h = self.as_gsk_renderer().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(surface.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    surface.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_gsk_renderer_realize_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -10311,10 +12160,13 @@ impl IsRenderer with realize(self, surface : &@Gdk.IsSurface?) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gsk_renderer_realize_for_display_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gsk_renderer_realize_for_display"
+extern "C" fn c_gsk_renderer_realize_for_display_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gsk_renderer_realize_for_display"
 
 ///|
-impl IsRenderer with realize_for_display(self, display : &@Gdk.IsDisplay) {
+impl IsRenderer with fn realize_for_display(self, display : &@Gdk.IsDisplay) {
   let self_h = self.as_gsk_renderer().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(display)
   let raw = c_gsk_renderer_realize_for_display_method_(self_h, arg_0)
@@ -10326,10 +12178,14 @@ impl IsRenderer with realize_for_display(self, display : &@Gdk.IsDisplay) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gsk_renderer_render_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_renderer_render"
+extern "C" fn c_gsk_renderer_render_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_renderer_render"
 
 ///|
-impl IsRenderer with render(self, root : RenderNode, region? : @Cairo.Region) {
+impl IsRenderer with fn render(self, root : RenderNode, region? : @Cairo.Region) {
   let self_h = self.as_gsk_renderer().0
   let arg_0 = root.as_boxed()
   let arg_1 = @LinuxRuntime.boxed_or_none(region.map(fn(x) { x.as_boxed() }))
@@ -10341,10 +12197,18 @@ impl IsRenderer with render(self, root : RenderNode, region? : @Cairo.Region) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gsk_renderer_render_texture_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_renderer_render_texture"
+extern "C" fn c_gsk_renderer_render_texture_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_renderer_render_texture"
 
 ///|
-impl IsRenderer with render_texture(self, root : RenderNode, viewport? : @Graphene.Rect) {
+impl IsRenderer with fn render_texture(
+  self,
+  root : RenderNode,
+  viewport? : @Graphene.Rect,
+) {
   let self_h = self.as_gsk_renderer().0
   let arg_0 = root.as_boxed()
   let arg_1 = @LinuxRuntime.boxed_or_none(viewport.map(fn(x) { x.as_boxed() }))
@@ -10360,10 +12224,12 @@ impl IsRenderer with render_texture(self, root : RenderNode, viewport? : @Graphe
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gsk_renderer_unrealize_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gsk_renderer_unrealize"
+extern "C" fn c_gsk_renderer_unrealize_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gsk_renderer_unrealize"
 
 ///|
-impl IsRenderer with unrealize(self) {
+impl IsRenderer with fn unrealize(self) {
   let self_h = self.as_gsk_renderer().0
   c_gsk_renderer_unrealize_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10371,7 +12237,9 @@ impl IsRenderer with unrealize(self) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_renderer_new_for_surface_constructor_Renderer(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_renderer_new_for_surface"
+extern "C" fn c_gsk_renderer_new_for_surface_constructor_Renderer(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_renderer_new_for_surface"
 
 ///|
 /// Creates an appropriate `GskRenderer` instance for the given surface.
@@ -10385,32 +12253,45 @@ pub fn Renderer::new_for_surface(surface : &@Gdk.IsSurface) -> Renderer? {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Renderer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Renderer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Renderer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Renderer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Renderer::tap(self : Renderer, f : (Renderer) -> Unit raise?) -> Renderer raise? {
+pub fn Renderer::tap(
+  self : Renderer,
+  f : (Renderer) -> Unit raise?,
+) -> Renderer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Renderer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Renderer with fn from_gobject(h) {
   Renderer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Renderer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Renderer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Renderer_get_type())
 }
 
 ///|
-pub extend Renderer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Renderer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Renderer` or a subtype (implements it, for interfaces).
@@ -10419,7 +12300,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Renderer::cast(obj : S) -> Renderer? {
 }
 
 ///|
-pub impl Eq for Renderer with equal(self, other) {
+pub impl Eq for Renderer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10427,7 +12308,7 @@ pub impl Eq for Renderer with equal(self, other) {
 pub extend Renderer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Renderer with hash_combine(self, hasher) {
+pub impl Hash for Renderer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10435,7 +12316,7 @@ pub impl Hash for Renderer with hash_combine(self, hasher) {
 pub extend Renderer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Renderer with output(self, logger) {
+pub impl Show for Renderer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -10443,7 +12324,7 @@ pub impl Show for Renderer with output(self, logger) {
 pub extend Renderer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Renderer with to_repr(self) {
+pub impl @debug.Debug for Renderer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10451,15 +12332,24 @@ pub impl @debug.Debug for Renderer with to_repr(self) {
 pub extend Renderer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsRenderer for Renderer with as_gsk_renderer(self) {
+pub impl IsRenderer for Renderer with fn as_gsk_renderer(self) {
   self
 }
 
 ///|
-pub extend Renderer with IsRenderer::{as_gsk_renderer, surface, is_realized, realize, realize_for_display, render, render_texture, unrealize}
+pub extend Renderer with IsRenderer::{
+  as_gsk_renderer,
+  surface,
+  is_realized,
+  realize,
+  realize_for_display,
+  render,
+  render_texture,
+  unrealize,
+}
 
 ///|
-pub impl @GObject.IsObject for Renderer with as_gobject_object(self) {
+pub impl @GObject.IsObject for Renderer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -10468,12 +12358,41 @@ pub impl @GObject.IsObject for Renderer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Renderer::connect_notify(self : Renderer, f : (Renderer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Renderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Renderer::connect_notify(
+  self : Renderer,
+  f : (Renderer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Renderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Renderer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Renderer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Renders a GSK rendernode tree with Vulkan.
@@ -10487,7 +12406,7 @@ extern "C" fn c_VulkanRenderer_get_type() -> UInt64 = "mbt_gsk_vulkan_renderer_g
 ///|
 /// Methods of `VulkanRenderer`, available on it and every subtype; `as_gsk_vulkan_renderer` upcasts.
 pub(open) trait IsVulkanRenderer: IsRenderer {
-  as_gsk_vulkan_renderer(Self) -> VulkanRenderer
+  fn as_gsk_vulkan_renderer(Self) -> VulkanRenderer
 }
 
 ///|
@@ -10506,41 +12425,56 @@ pub fn VulkanRenderer::new() -> VulkanRenderer {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VulkanRenderer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VulkanRenderer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VulkanRenderer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VulkanRenderer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VulkanRenderer::tap(self : VulkanRenderer, f : (VulkanRenderer) -> Unit raise?) -> VulkanRenderer raise? {
+pub fn VulkanRenderer::tap(
+  self : VulkanRenderer,
+  f : (VulkanRenderer) -> Unit raise?,
+) -> VulkanRenderer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VulkanRenderer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VulkanRenderer with fn from_gobject(h) {
   VulkanRenderer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VulkanRenderer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VulkanRenderer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VulkanRenderer_get_type())
 }
 
 ///|
-pub extend VulkanRenderer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VulkanRenderer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VulkanRenderer` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VulkanRenderer::cast(obj : S) -> VulkanRenderer? {
+pub fn[S : @LinuxRuntime.IsGObject] VulkanRenderer::cast(
+  obj : S,
+) -> VulkanRenderer? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VulkanRenderer with equal(self, other) {
+pub impl Eq for VulkanRenderer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10548,7 +12482,7 @@ pub impl Eq for VulkanRenderer with equal(self, other) {
 pub extend VulkanRenderer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VulkanRenderer with hash_combine(self, hasher) {
+pub impl Hash for VulkanRenderer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10556,7 +12490,7 @@ pub impl Hash for VulkanRenderer with hash_combine(self, hasher) {
 pub extend VulkanRenderer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VulkanRenderer with output(self, logger) {
+pub impl Show for VulkanRenderer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -10564,7 +12498,7 @@ pub impl Show for VulkanRenderer with output(self, logger) {
 pub extend VulkanRenderer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VulkanRenderer with to_repr(self) {
+pub impl @debug.Debug for VulkanRenderer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10572,7 +12506,9 @@ pub impl @debug.Debug for VulkanRenderer with to_repr(self) {
 pub extend VulkanRenderer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVulkanRenderer for VulkanRenderer with as_gsk_vulkan_renderer(self) {
+pub impl IsVulkanRenderer for VulkanRenderer with fn as_gsk_vulkan_renderer(
+  self,
+) {
   self
 }
 
@@ -10580,15 +12516,24 @@ pub impl IsVulkanRenderer for VulkanRenderer with as_gsk_vulkan_renderer(self) {
 pub extend VulkanRenderer with IsVulkanRenderer::{as_gsk_vulkan_renderer}
 
 ///|
-pub impl IsRenderer for VulkanRenderer with as_gsk_renderer(self) {
+pub impl IsRenderer for VulkanRenderer with fn as_gsk_renderer(self) {
   Renderer::from_gobject(self.0)
 }
 
 ///|
-pub extend VulkanRenderer with IsRenderer::{as_gsk_renderer, surface, is_realized, realize, realize_for_display, render, render_texture, unrealize}
+pub extend VulkanRenderer with IsRenderer::{
+  as_gsk_renderer,
+  surface,
+  is_realized,
+  realize,
+  realize_for_display,
+  render,
+  render_texture,
+  unrealize,
+}
 
 ///|
-pub impl @GObject.IsObject for VulkanRenderer with as_gobject_object(self) {
+pub impl @GObject.IsObject for VulkanRenderer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -10597,16 +12542,50 @@ pub impl @GObject.IsObject for VulkanRenderer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VulkanRenderer::connect_notify(self : VulkanRenderer, f : (VulkanRenderer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VulkanRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VulkanRenderer::connect_notify(
+  self : VulkanRenderer,
+  f : (VulkanRenderer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        VulkanRenderer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VulkanRenderer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend VulkanRenderer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_value_dup_render_node_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_value_dup_render_node"
+extern "C" fn c_gsk_value_dup_render_node_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_value_dup_render_node"
 
 ///|
 /// Retrieves the render node stored inside a `GValue`,
@@ -10622,7 +12601,9 @@ pub fn value_dup_render_node(value : @GObject.Value) -> RenderNode? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gsk_value_get_render_node_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gsk_value_get_render_node"
+extern "C" fn c_gsk_value_get_render_node_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gsk_value_get_render_node"
 
 ///|
 /// Retrieves the render node stored inside a `GValue`.
@@ -10637,7 +12618,10 @@ pub fn value_get_render_node(value : @GObject.Value) -> RenderNode? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_value_set_render_node_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_value_set_render_node"
+extern "C" fn c_gsk_value_set_render_node_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_value_set_render_node"
 
 ///|
 /// Stores the given render node inside a `GValue`.
@@ -10653,13 +12637,19 @@ pub fn value_set_render_node(value : @GObject.Value, node : RenderNode) -> Unit 
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gsk_value_take_render_node_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gsk_value_take_render_node"
+extern "C" fn c_gsk_value_take_render_node_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gsk_value_take_render_node"
 
 ///|
 /// Stores the given render node inside a `GValue`.
 ///
 /// Docs: <https://docs.gtk.org/gsk4/func.value_take_render_node.html>
-pub fn value_take_render_node(value : @GObject.Value, node? : RenderNode) -> Unit {
+pub fn value_take_render_node(
+  value : @GObject.Value,
+  node? : RenderNode,
+) -> Unit {
   let arg_0 = value.as_boxed()
   let arg_1 = @LinuxRuntime.boxed_or_none(node.map(fn(x) { x.as_boxed() }))
   c_gsk_value_take_render_node_function_(arg_0, arg_1)

@@ -15,15 +15,15 @@ pub const COLLECTION_SESSION : String = "session"
 
 ///|
 /// The major version of libsecret.
-pub const MAJOR_VERSION : Int = 0
+pub const MAJOR_VERSION : Int32 = 0
 
 ///|
 /// The micro version of libsecret.
-pub const MICRO_VERSION : Int = 4
+pub const MICRO_VERSION : Int32 = 4
 
 ///|
 /// The minor version of libsecret.
-pub const MINOR_VERSION : Int = 21
+pub const MINOR_VERSION : Int32 = 21
 
 ///|
 /// Flags which determine which parts of the #SecretBackend are initialized.
@@ -33,12 +33,12 @@ pub(all) enum BackendFlags {
   None
   OpenSession
   LoadCollections
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SecretBackendFlags` value.
-pub fn BackendFlags::to_raw(self : BackendFlags) -> Int {
+pub fn BackendFlags::to_raw(self : BackendFlags) -> Int32 {
   match self {
     None => 0
     OpenSession => 2
@@ -49,7 +49,7 @@ pub fn BackendFlags::to_raw(self : BackendFlags) -> Int {
 
 ///|
 /// Map a C `SecretBackendFlags` value; unknown values become `Unknown(raw)`.
-pub fn BackendFlags::from_raw(raw : Int) -> BackendFlags {
+pub fn BackendFlags::from_raw(raw : Int32) -> BackendFlags {
   match raw {
     0 => None
     2 => OpenSession
@@ -59,7 +59,7 @@ pub fn BackendFlags::from_raw(raw : Int) -> BackendFlags {
 }
 
 ///|
-pub impl Eq for BackendFlags with equal(self, other) {
+pub impl Eq for BackendFlags with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -67,7 +67,7 @@ pub impl Eq for BackendFlags with equal(self, other) {
 pub extend BackendFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for BackendFlags with hash_combine(self, hasher) {
+pub impl Hash for BackendFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -75,7 +75,7 @@ pub impl Hash for BackendFlags with hash_combine(self, hasher) {
 pub extend BackendFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for BackendFlags with output(self, logger) {
+pub impl Show for BackendFlags with fn output(self, logger) {
   let name = match self {
     None => "BackendFlags::None"
     OpenSession => "BackendFlags::OpenSession"
@@ -89,7 +89,7 @@ pub impl Show for BackendFlags with output(self, logger) {
 pub extend BackendFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for BackendFlags with to_repr(self) {
+pub impl @debug.Debug for BackendFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -101,30 +101,36 @@ pub extend BackendFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/flags.CollectionCreateFlags.html>
 pub(all) struct CollectionCreateFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SecretCollectionCreateFlags` bits.
-pub fn CollectionCreateFlags::from_raw(raw : UInt) -> CollectionCreateFlags {
+pub fn CollectionCreateFlags::from_raw(raw : UInt32) -> CollectionCreateFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn CollectionCreateFlags::empty() -> CollectionCreateFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn CollectionCreateFlags::contains(self : CollectionCreateFlags, flag : CollectionCreateFlags) -> Bool {
+pub fn CollectionCreateFlags::contains(
+  self : CollectionCreateFlags,
+  flag : CollectionCreateFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn CollectionCreateFlags::intersects(self : CollectionCreateFlags, flag : CollectionCreateFlags) -> Bool {
+pub fn CollectionCreateFlags::intersects(
+  self : CollectionCreateFlags,
+  flag : CollectionCreateFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -136,29 +142,32 @@ pub fn CollectionCreateFlags::is_empty(self : CollectionCreateFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn CollectionCreateFlags::without(self : CollectionCreateFlags, flag : CollectionCreateFlags) -> CollectionCreateFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn CollectionCreateFlags::without(
+  self : CollectionCreateFlags,
+  flag : CollectionCreateFlags,
+) -> CollectionCreateFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for CollectionCreateFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for CollectionCreateFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend CollectionCreateFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for CollectionCreateFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for CollectionCreateFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend CollectionCreateFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for CollectionCreateFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for CollectionCreateFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -167,15 +176,15 @@ pub extend CollectionCreateFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn CollectionCreateFlags::none() -> CollectionCreateFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const COLLECTIONCREATEFLAGS_NONE : UInt = 0U
+pub const COLLECTIONCREATEFLAGS_NONE : UInt32 = 0U
 
 ///|
-pub impl Eq for CollectionCreateFlags with equal(self, other) {
+pub impl Eq for CollectionCreateFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -183,7 +192,7 @@ pub impl Eq for CollectionCreateFlags with equal(self, other) {
 pub extend CollectionCreateFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CollectionCreateFlags with hash_combine(self, hasher) {
+pub impl Hash for CollectionCreateFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -191,15 +200,17 @@ pub impl Hash for CollectionCreateFlags with hash_combine(self, hasher) {
 pub extend CollectionCreateFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CollectionCreateFlags with output(self, logger) {
-  logger.write_string("CollectionCreateFlags(0x\{self.raw.to_string(radix=16)})")
+pub impl Show for CollectionCreateFlags with fn output(self, logger) {
+  logger.write_string(
+    "CollectionCreateFlags(0x\{self.raw.to_string(radix=16)})",
+  )
 }
 
 ///|
 pub extend CollectionCreateFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CollectionCreateFlags with to_repr(self) {
+pub impl @debug.Debug for CollectionCreateFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -211,30 +222,36 @@ pub extend CollectionCreateFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/flags.CollectionFlags.html>
 pub(all) struct CollectionFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SecretCollectionFlags` bits.
-pub fn CollectionFlags::from_raw(raw : UInt) -> CollectionFlags {
+pub fn CollectionFlags::from_raw(raw : UInt32) -> CollectionFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn CollectionFlags::empty() -> CollectionFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn CollectionFlags::contains(self : CollectionFlags, flag : CollectionFlags) -> Bool {
+pub fn CollectionFlags::contains(
+  self : CollectionFlags,
+  flag : CollectionFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn CollectionFlags::intersects(self : CollectionFlags, flag : CollectionFlags) -> Bool {
+pub fn CollectionFlags::intersects(
+  self : CollectionFlags,
+  flag : CollectionFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -246,29 +263,32 @@ pub fn CollectionFlags::is_empty(self : CollectionFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn CollectionFlags::without(self : CollectionFlags, flag : CollectionFlags) -> CollectionFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn CollectionFlags::without(
+  self : CollectionFlags,
+  flag : CollectionFlags,
+) -> CollectionFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for CollectionFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for CollectionFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend CollectionFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for CollectionFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for CollectionFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend CollectionFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for CollectionFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for CollectionFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -277,25 +297,25 @@ pub extend CollectionFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn CollectionFlags::none() -> CollectionFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const COLLECTIONFLAGS_NONE : UInt = 0U
+pub const COLLECTIONFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// items have or should be loaded
 pub fn CollectionFlags::load_items() -> CollectionFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// items have or should be loaded
-pub const COLLECTIONFLAGS_LOAD_ITEMS : UInt = 2U
+pub const COLLECTIONFLAGS_LOAD_ITEMS : UInt32 = 2U
 
 ///|
-pub impl Eq for CollectionFlags with equal(self, other) {
+pub impl Eq for CollectionFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -303,7 +323,7 @@ pub impl Eq for CollectionFlags with equal(self, other) {
 pub extend CollectionFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for CollectionFlags with hash_combine(self, hasher) {
+pub impl Hash for CollectionFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -311,7 +331,7 @@ pub impl Hash for CollectionFlags with hash_combine(self, hasher) {
 pub extend CollectionFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for CollectionFlags with output(self, logger) {
+pub impl Show for CollectionFlags with fn output(self, logger) {
   logger.write_string("CollectionFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -319,7 +339,7 @@ pub impl Show for CollectionFlags with output(self, logger) {
 pub extend CollectionFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for CollectionFlags with to_repr(self) {
+pub impl @debug.Debug for CollectionFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -340,12 +360,12 @@ pub(all) enum GError {
   NoMatchingAttribute
   WrongType
   EmptyTable
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SecretError` value.
-pub fn GError::to_raw(self : GError) -> Int {
+pub fn GError::to_raw(self : GError) -> Int32 {
   match self {
     Protocol => 1
     IsLocked => 2
@@ -362,7 +382,7 @@ pub fn GError::to_raw(self : GError) -> Int {
 
 ///|
 /// Map a C `SecretError` value; unknown values become `Unknown(raw)`.
-pub fn GError::from_raw(raw : Int) -> GError {
+pub fn GError::from_raw(raw : Int32) -> GError {
   match raw {
     1 => Protocol
     2 => IsLocked
@@ -378,7 +398,7 @@ pub fn GError::from_raw(raw : Int) -> GError {
 }
 
 ///|
-pub impl Eq for GError with equal(self, other) {
+pub impl Eq for GError with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -386,7 +406,7 @@ pub impl Eq for GError with equal(self, other) {
 pub extend GError with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for GError with hash_combine(self, hasher) {
+pub impl Hash for GError with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -394,7 +414,7 @@ pub impl Hash for GError with hash_combine(self, hasher) {
 pub extend GError with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for GError with output(self, logger) {
+pub impl Show for GError with fn output(self, logger) {
   let name = match self {
     Protocol => "GError::Protocol"
     IsLocked => "GError::IsLocked"
@@ -414,7 +434,7 @@ pub impl Show for GError with output(self, logger) {
 pub extend GError with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for GError with to_repr(self) {
+pub impl @debug.Debug for GError with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -422,13 +442,13 @@ pub impl @debug.Debug for GError with to_repr(self) {
 pub extend GError with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_secret_error_get_quark_function_GError() -> UInt = "mbt_secret_error_get_quark"
+extern "C" fn c_secret_error_get_quark_function_GError() -> UInt32 = "mbt_secret_error_get_quark"
 
 ///|
 /// Get the error quark.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Error.get_quark.html>
-pub fn GError::get_quark() -> UInt {
+pub fn GError::get_quark() -> UInt32 {
   let raw = c_secret_error_get_quark_function_GError()
   raw
 }
@@ -438,30 +458,36 @@ pub fn GError::get_quark() -> UInt {
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/flags.ItemCreateFlags.html>
 pub(all) struct ItemCreateFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SecretItemCreateFlags` bits.
-pub fn ItemCreateFlags::from_raw(raw : UInt) -> ItemCreateFlags {
+pub fn ItemCreateFlags::from_raw(raw : UInt32) -> ItemCreateFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ItemCreateFlags::empty() -> ItemCreateFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn ItemCreateFlags::contains(self : ItemCreateFlags, flag : ItemCreateFlags) -> Bool {
+pub fn ItemCreateFlags::contains(
+  self : ItemCreateFlags,
+  flag : ItemCreateFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn ItemCreateFlags::intersects(self : ItemCreateFlags, flag : ItemCreateFlags) -> Bool {
+pub fn ItemCreateFlags::intersects(
+  self : ItemCreateFlags,
+  flag : ItemCreateFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -473,29 +499,32 @@ pub fn ItemCreateFlags::is_empty(self : ItemCreateFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn ItemCreateFlags::without(self : ItemCreateFlags, flag : ItemCreateFlags) -> ItemCreateFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn ItemCreateFlags::without(
+  self : ItemCreateFlags,
+  flag : ItemCreateFlags,
+) -> ItemCreateFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ItemCreateFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ItemCreateFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ItemCreateFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ItemCreateFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ItemCreateFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ItemCreateFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ItemCreateFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ItemCreateFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -504,25 +533,25 @@ pub extend ItemCreateFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn ItemCreateFlags::none() -> ItemCreateFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const ITEMCREATEFLAGS_NONE : UInt = 0U
+pub const ITEMCREATEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// replace an item with the same attributes.
 pub fn ItemCreateFlags::replace() -> ItemCreateFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// replace an item with the same attributes.
-pub const ITEMCREATEFLAGS_REPLACE : UInt = 2U
+pub const ITEMCREATEFLAGS_REPLACE : UInt32 = 2U
 
 ///|
-pub impl Eq for ItemCreateFlags with equal(self, other) {
+pub impl Eq for ItemCreateFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -530,7 +559,7 @@ pub impl Eq for ItemCreateFlags with equal(self, other) {
 pub extend ItemCreateFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ItemCreateFlags with hash_combine(self, hasher) {
+pub impl Hash for ItemCreateFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -538,7 +567,7 @@ pub impl Hash for ItemCreateFlags with hash_combine(self, hasher) {
 pub extend ItemCreateFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ItemCreateFlags with output(self, logger) {
+pub impl Show for ItemCreateFlags with fn output(self, logger) {
   logger.write_string("ItemCreateFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -546,7 +575,7 @@ pub impl Show for ItemCreateFlags with output(self, logger) {
 pub extend ItemCreateFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ItemCreateFlags with to_repr(self) {
+pub impl @debug.Debug for ItemCreateFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -558,19 +587,19 @@ pub extend ItemCreateFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/flags.ItemFlags.html>
 pub(all) struct ItemFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SecretItemFlags` bits.
-pub fn ItemFlags::from_raw(raw : UInt) -> ItemFlags {
+pub fn ItemFlags::from_raw(raw : UInt32) -> ItemFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ItemFlags::empty() -> ItemFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -594,28 +623,28 @@ pub fn ItemFlags::is_empty(self : ItemFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn ItemFlags::without(self : ItemFlags, flag : ItemFlags) -> ItemFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ItemFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ItemFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ItemFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ItemFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ItemFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ItemFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ItemFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ItemFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -624,25 +653,25 @@ pub extend ItemFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn ItemFlags::none() -> ItemFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const ITEMFLAGS_NONE : UInt = 0U
+pub const ITEMFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// a secret has been (or should be) loaded for #SecretItem
 pub fn ItemFlags::load_secret() -> ItemFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// a secret has been (or should be) loaded for #SecretItem
-pub const ITEMFLAGS_LOAD_SECRET : UInt = 2U
+pub const ITEMFLAGS_LOAD_SECRET : UInt32 = 2U
 
 ///|
-pub impl Eq for ItemFlags with equal(self, other) {
+pub impl Eq for ItemFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -650,7 +679,7 @@ pub impl Eq for ItemFlags with equal(self, other) {
 pub extend ItemFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ItemFlags with hash_combine(self, hasher) {
+pub impl Hash for ItemFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -658,7 +687,7 @@ pub impl Hash for ItemFlags with hash_combine(self, hasher) {
 pub extend ItemFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ItemFlags with output(self, logger) {
+pub impl Show for ItemFlags with fn output(self, logger) {
   logger.write_string("ItemFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -666,7 +695,7 @@ pub impl Show for ItemFlags with output(self, logger) {
 pub extend ItemFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ItemFlags with to_repr(self) {
+pub impl @debug.Debug for ItemFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -681,12 +710,12 @@ pub(all) enum SchemaAttributeType {
   GString
   Integer
   Boolean
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SecretSchemaAttributeType` value.
-pub fn SchemaAttributeType::to_raw(self : SchemaAttributeType) -> Int {
+pub fn SchemaAttributeType::to_raw(self : SchemaAttributeType) -> Int32 {
   match self {
     GString => 0
     Integer => 1
@@ -697,7 +726,7 @@ pub fn SchemaAttributeType::to_raw(self : SchemaAttributeType) -> Int {
 
 ///|
 /// Map a C `SecretSchemaAttributeType` value; unknown values become `Unknown(raw)`.
-pub fn SchemaAttributeType::from_raw(raw : Int) -> SchemaAttributeType {
+pub fn SchemaAttributeType::from_raw(raw : Int32) -> SchemaAttributeType {
   match raw {
     0 => GString
     1 => Integer
@@ -707,7 +736,7 @@ pub fn SchemaAttributeType::from_raw(raw : Int) -> SchemaAttributeType {
 }
 
 ///|
-pub impl Eq for SchemaAttributeType with equal(self, other) {
+pub impl Eq for SchemaAttributeType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -715,7 +744,7 @@ pub impl Eq for SchemaAttributeType with equal(self, other) {
 pub extend SchemaAttributeType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SchemaAttributeType with hash_combine(self, hasher) {
+pub impl Hash for SchemaAttributeType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -723,7 +752,7 @@ pub impl Hash for SchemaAttributeType with hash_combine(self, hasher) {
 pub extend SchemaAttributeType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SchemaAttributeType with output(self, logger) {
+pub impl Show for SchemaAttributeType with fn output(self, logger) {
   let name = match self {
     GString => "SchemaAttributeType::GString"
     Integer => "SchemaAttributeType::Integer"
@@ -737,7 +766,7 @@ pub impl Show for SchemaAttributeType with output(self, logger) {
 pub extend SchemaAttributeType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SchemaAttributeType with to_repr(self) {
+pub impl @debug.Debug for SchemaAttributeType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -749,19 +778,19 @@ pub extend SchemaAttributeType with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/flags.SchemaFlags.html>
 pub(all) struct SchemaFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SecretSchemaFlags` bits.
-pub fn SchemaFlags::from_raw(raw : UInt) -> SchemaFlags {
+pub fn SchemaFlags::from_raw(raw : UInt32) -> SchemaFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn SchemaFlags::empty() -> SchemaFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -784,29 +813,32 @@ pub fn SchemaFlags::is_empty(self : SchemaFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn SchemaFlags::without(self : SchemaFlags, flag : SchemaFlags) -> SchemaFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn SchemaFlags::without(
+  self : SchemaFlags,
+  flag : SchemaFlags,
+) -> SchemaFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for SchemaFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for SchemaFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend SchemaFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for SchemaFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for SchemaFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend SchemaFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for SchemaFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for SchemaFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -815,27 +847,27 @@ pub extend SchemaFlags with BitXOr::{lxor}
 ///|
 /// no flags for the schema
 pub fn SchemaFlags::none() -> SchemaFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags for the schema
-pub const SCHEMAFLAGS_NONE : UInt = 0U
+pub const SCHEMAFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// don't match the schema name when looking up or
 /// removing passwords
 pub fn SchemaFlags::dont_match_name() -> SchemaFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// don't match the schema name when looking up or
 /// removing passwords
-pub const SCHEMAFLAGS_DONT_MATCH_NAME : UInt = 2U
+pub const SCHEMAFLAGS_DONT_MATCH_NAME : UInt32 = 2U
 
 ///|
-pub impl Eq for SchemaFlags with equal(self, other) {
+pub impl Eq for SchemaFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -843,7 +875,7 @@ pub impl Eq for SchemaFlags with equal(self, other) {
 pub extend SchemaFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SchemaFlags with hash_combine(self, hasher) {
+pub impl Hash for SchemaFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -851,7 +883,7 @@ pub impl Hash for SchemaFlags with hash_combine(self, hasher) {
 pub extend SchemaFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SchemaFlags with output(self, logger) {
+pub impl Show for SchemaFlags with fn output(self, logger) {
   logger.write_string("SchemaFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -859,7 +891,7 @@ pub impl Show for SchemaFlags with output(self, logger) {
 pub extend SchemaFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SchemaFlags with to_repr(self) {
+pub impl @debug.Debug for SchemaFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -874,12 +906,12 @@ pub extend SchemaFlags with @debug.Debug::{to_repr}
 pub(all) enum SchemaType {
   Note
   CompatNetwork
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `SecretSchemaType` value.
-pub fn SchemaType::to_raw(self : SchemaType) -> Int {
+pub fn SchemaType::to_raw(self : SchemaType) -> Int32 {
   match self {
     Note => 0
     CompatNetwork => 1
@@ -889,7 +921,7 @@ pub fn SchemaType::to_raw(self : SchemaType) -> Int {
 
 ///|
 /// Map a C `SecretSchemaType` value; unknown values become `Unknown(raw)`.
-pub fn SchemaType::from_raw(raw : Int) -> SchemaType {
+pub fn SchemaType::from_raw(raw : Int32) -> SchemaType {
   match raw {
     0 => Note
     1 => CompatNetwork
@@ -898,7 +930,7 @@ pub fn SchemaType::from_raw(raw : Int) -> SchemaType {
 }
 
 ///|
-pub impl Eq for SchemaType with equal(self, other) {
+pub impl Eq for SchemaType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -906,7 +938,7 @@ pub impl Eq for SchemaType with equal(self, other) {
 pub extend SchemaType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SchemaType with hash_combine(self, hasher) {
+pub impl Hash for SchemaType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -914,7 +946,7 @@ pub impl Hash for SchemaType with hash_combine(self, hasher) {
 pub extend SchemaType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SchemaType with output(self, logger) {
+pub impl Show for SchemaType with fn output(self, logger) {
   let name = match self {
     Note => "SchemaType::Note"
     CompatNetwork => "SchemaType::CompatNetwork"
@@ -927,7 +959,7 @@ pub impl Show for SchemaType with output(self, logger) {
 pub extend SchemaType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SchemaType with to_repr(self) {
+pub impl @debug.Debug for SchemaType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -939,19 +971,19 @@ pub extend SchemaType with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/flags.SearchFlags.html>
 pub(all) struct SearchFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SecretSearchFlags` bits.
-pub fn SearchFlags::from_raw(raw : UInt) -> SearchFlags {
+pub fn SearchFlags::from_raw(raw : UInt32) -> SearchFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn SearchFlags::empty() -> SearchFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -974,29 +1006,32 @@ pub fn SearchFlags::is_empty(self : SearchFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn SearchFlags::without(self : SearchFlags, flag : SearchFlags) -> SearchFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn SearchFlags::without(
+  self : SearchFlags,
+  flag : SearchFlags,
+) -> SearchFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for SearchFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for SearchFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend SearchFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for SearchFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for SearchFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend SearchFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for SearchFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for SearchFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1005,45 +1040,45 @@ pub extend SearchFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn SearchFlags::none() -> SearchFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const SEARCHFLAGS_NONE : UInt = 0U
+pub const SEARCHFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// all the items matching the search will be returned, instead of just the first one
 pub fn SearchFlags::all() -> SearchFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// all the items matching the search will be returned, instead of just the first one
-pub const SEARCHFLAGS_ALL : UInt = 2U
+pub const SEARCHFLAGS_ALL : UInt32 = 2U
 
 ///|
 /// unlock locked items while searching
 pub fn SearchFlags::unlock() -> SearchFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// unlock locked items while searching
-pub const SEARCHFLAGS_UNLOCK : UInt = 4U
+pub const SEARCHFLAGS_UNLOCK : UInt32 = 4U
 
 ///|
 /// while searching load secrets for items that are not locked
 pub fn SearchFlags::load_secrets() -> SearchFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// while searching load secrets for items that are not locked
-pub const SEARCHFLAGS_LOAD_SECRETS : UInt = 8U
+pub const SEARCHFLAGS_LOAD_SECRETS : UInt32 = 8U
 
 ///|
-pub impl Eq for SearchFlags with equal(self, other) {
+pub impl Eq for SearchFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1051,7 +1086,7 @@ pub impl Eq for SearchFlags with equal(self, other) {
 pub extend SearchFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SearchFlags with hash_combine(self, hasher) {
+pub impl Hash for SearchFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1059,7 +1094,7 @@ pub impl Hash for SearchFlags with hash_combine(self, hasher) {
 pub extend SearchFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SearchFlags with output(self, logger) {
+pub impl Show for SearchFlags with fn output(self, logger) {
   logger.write_string("SearchFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1067,7 +1102,7 @@ pub impl Show for SearchFlags with output(self, logger) {
 pub extend SearchFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SearchFlags with to_repr(self) {
+pub impl @debug.Debug for SearchFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1080,19 +1115,19 @@ pub extend SearchFlags with @debug.Debug::{to_repr}
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/flags.ServiceFlags.html>
 pub(all) struct ServiceFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `SecretServiceFlags` bits.
-pub fn ServiceFlags::from_raw(raw : UInt) -> ServiceFlags {
+pub fn ServiceFlags::from_raw(raw : UInt32) -> ServiceFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn ServiceFlags::empty() -> ServiceFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -1103,7 +1138,10 @@ pub fn ServiceFlags::contains(self : ServiceFlags, flag : ServiceFlags) -> Bool 
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn ServiceFlags::intersects(self : ServiceFlags, flag : ServiceFlags) -> Bool {
+pub fn ServiceFlags::intersects(
+  self : ServiceFlags,
+  flag : ServiceFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1115,29 +1153,32 @@ pub fn ServiceFlags::is_empty(self : ServiceFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn ServiceFlags::without(self : ServiceFlags, flag : ServiceFlags) -> ServiceFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn ServiceFlags::without(
+  self : ServiceFlags,
+  flag : ServiceFlags,
+) -> ServiceFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for ServiceFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for ServiceFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend ServiceFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for ServiceFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for ServiceFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend ServiceFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for ServiceFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for ServiceFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1146,37 +1187,37 @@ pub extend ServiceFlags with BitXOr::{lxor}
 ///|
 /// no flags for initializing the #SecretService
 pub fn ServiceFlags::none() -> ServiceFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags for initializing the #SecretService
-pub const SERVICEFLAGS_NONE : UInt = 0U
+pub const SERVICEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// establish a session for transfer of secrets
 /// while initializing the #SecretService
 pub fn ServiceFlags::open_session() -> ServiceFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// establish a session for transfer of secrets
 /// while initializing the #SecretService
-pub const SERVICEFLAGS_OPEN_SESSION : UInt = 2U
+pub const SERVICEFLAGS_OPEN_SESSION : UInt32 = 2U
 
 ///|
 /// load collections while initializing the
 pub fn ServiceFlags::load_collections() -> ServiceFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// load collections while initializing the
-pub const SERVICEFLAGS_LOAD_COLLECTIONS : UInt = 4U
+pub const SERVICEFLAGS_LOAD_COLLECTIONS : UInt32 = 4U
 
 ///|
-pub impl Eq for ServiceFlags with equal(self, other) {
+pub impl Eq for ServiceFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1184,7 +1225,7 @@ pub impl Eq for ServiceFlags with equal(self, other) {
 pub extend ServiceFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ServiceFlags with hash_combine(self, hasher) {
+pub impl Hash for ServiceFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1192,7 +1233,7 @@ pub impl Hash for ServiceFlags with hash_combine(self, hasher) {
 pub extend ServiceFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ServiceFlags with output(self, logger) {
+pub impl Show for ServiceFlags with fn output(self, logger) {
   logger.write_string("ServiceFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1200,7 +1241,7 @@ pub impl Show for ServiceFlags with output(self, logger) {
 pub extend ServiceFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ServiceFlags with to_repr(self) {
+pub impl @debug.Debug for ServiceFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1226,12 +1267,12 @@ pub fn Schema::as_boxed(self : Schema) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Schema with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Schema with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Schema with equal(self, other) {
+pub impl Eq for Schema with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1239,7 +1280,7 @@ pub impl Eq for Schema with equal(self, other) {
 pub extend Schema with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Schema with hash_combine(self, hasher) {
+pub impl Hash for Schema with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1247,7 +1288,7 @@ pub impl Hash for Schema with hash_combine(self, hasher) {
 pub extend Schema with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Schema with output(self, logger) {
+pub impl Show for Schema with fn output(self, logger) {
   logger.write_string("Schema@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1255,7 +1296,7 @@ pub impl Show for Schema with output(self, logger) {
 pub extend Schema with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Schema with to_repr(self) {
+pub impl @debug.Debug for Schema with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1272,12 +1313,12 @@ pub fn Schema::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Schema with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Schema with fn from_boxed(h) {
   Schema(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Schema with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Schema with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Schema_get_type())
 }
 
@@ -1292,14 +1333,22 @@ pub fn Schema::new() -> Schema {
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_secret_schema_newv_constructor_Schema(p_0 : String, p_1 : UInt, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_schema_newv"
+extern "C" fn c_secret_schema_newv_constructor_Schema(
+  p_0 : String,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_schema_newv"
 
 ///|
 /// Using this function is not normally necessary from C code. This is useful
 /// for constructing #SecretSchema structures in bindings.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/ctor.Schema.newv.html>
-pub fn Schema::newv(name : String, flags : SchemaFlags, attribute_names_and_types : @GLib.HashTable) -> Schema {
+pub fn Schema::newv(
+  name : String,
+  flags : SchemaFlags,
+  attribute_names_and_types : @GLib.HashTable,
+) -> Schema {
   let arg_0 = name
   let arg_2 = attribute_names_and_types.as_boxed()
   let raw = c_secret_schema_newv_constructor_Schema(arg_0, flags.raw, arg_2)
@@ -1319,23 +1368,27 @@ pub struct SchemaAttribute(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `SecretSchemaAttribute` handle.
-pub fn SchemaAttribute::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> SchemaAttribute {
+pub fn SchemaAttribute::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> SchemaAttribute {
   SchemaAttribute(handle)
 }
 
 ///|
 /// The underlying `SecretSchemaAttribute` handle.
-pub fn SchemaAttribute::as_boxed(self : SchemaAttribute) -> @LinuxRuntime.BoxedHandle {
+pub fn SchemaAttribute::as_boxed(
+  self : SchemaAttribute,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for SchemaAttribute with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for SchemaAttribute with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for SchemaAttribute with equal(self, other) {
+pub impl Eq for SchemaAttribute with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1343,7 +1396,7 @@ pub impl Eq for SchemaAttribute with equal(self, other) {
 pub extend SchemaAttribute with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for SchemaAttribute with hash_combine(self, hasher) {
+pub impl Hash for SchemaAttribute with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1351,7 +1404,7 @@ pub impl Hash for SchemaAttribute with hash_combine(self, hasher) {
 pub extend SchemaAttribute with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for SchemaAttribute with output(self, logger) {
+pub impl Show for SchemaAttribute with fn output(self, logger) {
   logger.write_string("SchemaAttribute@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1359,7 +1412,7 @@ pub impl Show for SchemaAttribute with output(self, logger) {
 pub extend SchemaAttribute with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for SchemaAttribute with to_repr(self) {
+pub impl @debug.Debug for SchemaAttribute with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1376,12 +1429,12 @@ pub fn SchemaAttribute::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for SchemaAttribute with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for SchemaAttribute with fn from_boxed(h) {
   SchemaAttribute(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for SchemaAttribute with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for SchemaAttribute with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_SchemaAttribute_get_type())
 }
 
@@ -1413,12 +1466,12 @@ pub fn Value::as_boxed(self : Value) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Value with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Value with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Value with equal(self, other) {
+pub impl Eq for Value with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1426,7 +1479,7 @@ pub impl Eq for Value with equal(self, other) {
 pub extend Value with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Value with hash_combine(self, hasher) {
+pub impl Hash for Value with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1434,7 +1487,7 @@ pub impl Hash for Value with hash_combine(self, hasher) {
 pub extend Value with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Value with output(self, logger) {
+pub impl Show for Value with fn output(self, logger) {
   logger.write_string("Value@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1442,7 +1495,7 @@ pub impl Show for Value with output(self, logger) {
 pub extend Value with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Value with to_repr(self) {
+pub impl @debug.Debug for Value with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1459,24 +1512,32 @@ pub fn Value::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Value with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Value with fn from_boxed(h) {
   Value(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Value with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Value with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Value_get_type())
 }
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_secret_value_new_constructor_Value(p_0 : String, p_1 : Int64, p_2 : String) -> @LinuxRuntime.NullableHandle = "mbt_secret_value_new"
+extern "C" fn c_secret_value_new_constructor_Value(
+  p_0 : String,
+  p_1 : Int64,
+  p_2 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_value_new"
 
 ///|
 /// Create a #SecretValue for the secret data passed in.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/ctor.Value.new.html>
-pub fn Value::new(secret : String, length : Int64, content_type : String) -> Value {
+pub fn Value::new(
+  secret : String,
+  length : Int64,
+  content_type : String,
+) -> Value {
   let arg_0 = secret
   let arg_2 = content_type
   let raw = c_secret_value_new_constructor_Value(arg_0, length, arg_2)
@@ -1490,7 +1551,9 @@ pub fn Value::new(secret : String, length : Int64, content_type : String) -> Val
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_value_get_content_type_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_secret_value_get_content_type"
+extern "C" fn c_secret_value_get_content_type_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_secret_value_get_content_type"
 
 ///|
 /// Get the content type of the secret value, such as
@@ -1506,7 +1569,9 @@ pub fn Value::content_type(self : Value) -> String {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_value_get_text_method_Value(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_secret_value_get_text"
+extern "C" fn c_secret_value_get_text_method_Value(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_secret_value_get_text"
 
 ///|
 /// Get the secret data in the #SecretValue if it contains a textual
@@ -1532,18 +1597,22 @@ extern "C" fn c_Backend_get_type() -> UInt64 = "mbt_secret_backend_get_type"
 ///|
 /// Methods of `Backend`, available on it and every subtype; `as_secret_backend` upcasts.
 pub(open) trait IsBackend: @LinuxRuntime.IsGObject {
-  as_secret_backend(Self) -> Backend
+  fn as_secret_backend(Self) -> Backend
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_backend_get_finish_function_Backend(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_backend_get_finish"
+extern "C" fn c_secret_backend_get_finish_function_Backend(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_backend_get_finish"
 
 ///|
 /// Complete an asynchronous operation to get a #SecretBackend.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Backend.get_finish.html>
-pub fn Backend::get_finish(result : &@Gio.IsAsyncResult) -> Backend raise @LinuxRuntime.GError {
+pub fn Backend::get_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Backend raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_backend_get_finish_function_Backend(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -1555,27 +1624,37 @@ pub fn Backend::get_finish(result : &@Gio.IsAsyncResult) -> Backend raise @Linux
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Backend with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Backend with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Backend with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Backend with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Backend::tap(self : Backend, f : (Backend) -> Unit raise?) -> Backend raise? {
+pub fn Backend::tap(
+  self : Backend,
+  f : (Backend) -> Unit raise?,
+) -> Backend raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Backend with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Backend with fn from_gobject(h) {
   Backend(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Backend with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Backend with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Backend_get_type())
 }
 
@@ -1589,7 +1668,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Backend::cast(obj : S) -> Backend? {
 }
 
 ///|
-pub impl Eq for Backend with equal(self, other) {
+pub impl Eq for Backend with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1597,7 +1676,7 @@ pub impl Eq for Backend with equal(self, other) {
 pub extend Backend with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Backend with hash_combine(self, hasher) {
+pub impl Hash for Backend with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1605,7 +1684,7 @@ pub impl Hash for Backend with hash_combine(self, hasher) {
 pub extend Backend with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Backend with output(self, logger) {
+pub impl Show for Backend with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1613,7 +1692,7 @@ pub impl Show for Backend with output(self, logger) {
 pub extend Backend with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Backend with to_repr(self) {
+pub impl @debug.Debug for Backend with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1621,7 +1700,7 @@ pub impl @debug.Debug for Backend with to_repr(self) {
 pub extend Backend with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsBackend for Backend with as_secret_backend(self) {
+pub impl IsBackend for Backend with fn as_secret_backend(self) {
   self
 }
 
@@ -1640,39 +1719,41 @@ extern "C" fn c_Retrievable_get_type() -> UInt64 = "mbt_secret_retrievable_get_t
 ///|
 /// Methods of `Retrievable`, available on it and every subtype; `as_secret_retrievable` upcasts.
 pub(open) trait IsRetrievable: @LinuxRuntime.IsGObject {
-  as_secret_retrievable(Self) -> Retrievable
+  fn as_secret_retrievable(Self) -> Retrievable
   /// Get the attributes of this object.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Retrievable.get_attributes.html>
-  attributes(Self) -> @GLib.HashTable = _
+  fn attributes(Self) -> @GLib.HashTable = _
   /// Get the created date and time of the object.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Retrievable.get_created.html>
-  created(Self) -> UInt64 = _
+  fn created(Self) -> UInt64 = _
   /// Get the label of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Retrievable.get_label.html>
-  label(Self) -> String = _
+  fn label(Self) -> String = _
   /// Get the modified date and time of the object.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Retrievable.get_modified.html>
-  modified(Self) -> UInt64 = _
+  fn modified(Self) -> UInt64 = _
   /// Retrieve the secret value of this object synchronously.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Retrievable.retrieve_secret_sync.html>
-  retrieve_secret_sync(Self, cancellable? : &@Gio.IsCancellable) -> Value raise @LinuxRuntime.GError = _
+  fn retrieve_secret_sync(Self, cancellable? : &@Gio.IsCancellable) -> Value raise @LinuxRuntime.GError = _
   /// Retrieve the secret value of this object.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Retrievable.retrieve_secret_async.html>
-  async retrieve_secret_async(Self, cancellable? : &@Gio.IsCancellable) -> Value raise @LinuxRuntime.GError = _
+  async fn retrieve_secret_async(Self, cancellable? : &@Gio.IsCancellable) -> Value raise @LinuxRuntime.GError = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_retrievable_get_attributes_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_retrievable_get_attributes"
+extern "C" fn c_secret_retrievable_get_attributes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_retrievable_get_attributes"
 
 ///|
-impl IsRetrievable with attributes(self) {
+impl IsRetrievable with fn attributes(self) {
   let self_h = self.as_secret_retrievable().0
   let raw = c_secret_retrievable_get_attributes_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1684,10 +1765,12 @@ impl IsRetrievable with attributes(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_retrievable_get_created_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_secret_retrievable_get_created"
+extern "C" fn c_secret_retrievable_get_created_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_secret_retrievable_get_created"
 
 ///|
-impl IsRetrievable with created(self) {
+impl IsRetrievable with fn created(self) {
   let self_h = self.as_secret_retrievable().0
   let raw = c_secret_retrievable_get_created_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1696,10 +1779,12 @@ impl IsRetrievable with created(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_retrievable_get_label_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_retrievable_get_label"
+extern "C" fn c_secret_retrievable_get_label_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_retrievable_get_label"
 
 ///|
-impl IsRetrievable with label(self) {
+impl IsRetrievable with fn label(self) {
   let self_h = self.as_secret_retrievable().0
   let raw = c_secret_retrievable_get_label_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1708,10 +1793,12 @@ impl IsRetrievable with label(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_retrievable_get_modified_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_secret_retrievable_get_modified"
+extern "C" fn c_secret_retrievable_get_modified_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_secret_retrievable_get_modified"
 
 ///|
-impl IsRetrievable with modified(self) {
+impl IsRetrievable with fn modified(self) {
   let self_h = self.as_secret_retrievable().0
   let raw = c_secret_retrievable_get_modified_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1720,79 +1807,120 @@ impl IsRetrievable with modified(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_retrievable_retrieve_secret_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_retrievable_retrieve_secret_sync"
+extern "C" fn c_secret_retrievable_retrieve_secret_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_retrievable_retrieve_secret_sync"
 
 ///|
-impl IsRetrievable with retrieve_secret_sync(self, cancellable? : &@Gio.IsCancellable) {
+impl IsRetrievable with fn retrieve_secret_sync(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_retrievable().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_retrievable_retrieve_secret_sync_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Value::from_boxed(h)
-    None => abort("unexpected NULL from secret_retrievable_retrieve_secret_sync")
+    None =>
+      abort("unexpected NULL from secret_retrievable_retrieve_secret_sync")
   }
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_retrievable_retrieve_secret_async_start_Retrievable(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_retrievable_retrieve_secret__async_start"
+extern "C" fn c_secret_retrievable_retrieve_secret_async_start_Retrievable(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_retrievable_retrieve_secret__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_retrievable_retrieve_secret_finish_async_finish_Retrievable(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_retrievable_retrieve_secret_finish__async_finish"
+extern "C" fn c_secret_retrievable_retrieve_secret_finish_async_finish_Retrievable(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_retrievable_retrieve_secret_finish__async_finish"
 
 ///|
-impl IsRetrievable with retrieve_secret_async(self, cancellable? : &@Gio.IsCancellable) {
+impl IsRetrievable with fn retrieve_secret_async(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_retrievable().0
   let arg_0 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_retrievable_retrieve_secret_async_start_Retrievable(self_h, arg_0, box_.callback_addr(), box_.retain_userdata())
+  c_secret_retrievable_retrieve_secret_async_start_Retrievable(
+    self_h,
+    arg_0,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   let res = box_.wait(cancellable=arg_0)
-  let raw = c_secret_retrievable_retrieve_secret_finish_async_finish_Retrievable(self_h, res)
+  let raw = c_secret_retrievable_retrieve_secret_finish_async_finish_Retrievable(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Value::from_boxed(h)
-    None => abort("unexpected NULL from secret_retrievable_retrieve_secret_finish")
+    None =>
+      abort("unexpected NULL from secret_retrievable_retrieve_secret_finish")
   }
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Retrievable with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Retrievable with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Retrievable with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Retrievable with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Retrievable::tap(self : Retrievable, f : (Retrievable) -> Unit raise?) -> Retrievable raise? {
+pub fn Retrievable::tap(
+  self : Retrievable,
+  f : (Retrievable) -> Unit raise?,
+) -> Retrievable raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Retrievable with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Retrievable with fn from_gobject(h) {
   Retrievable(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Retrievable with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Retrievable with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Retrievable_get_type())
 }
 
 ///|
-pub extend Retrievable with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Retrievable with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Retrievable` or a subtype (implements it, for interfaces).
@@ -1801,7 +1929,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Retrievable::cast(obj : S) -> Retrievable? {
 }
 
 ///|
-pub impl Eq for Retrievable with equal(self, other) {
+pub impl Eq for Retrievable with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1809,7 +1937,7 @@ pub impl Eq for Retrievable with equal(self, other) {
 pub extend Retrievable with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Retrievable with hash_combine(self, hasher) {
+pub impl Hash for Retrievable with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1817,7 +1945,7 @@ pub impl Hash for Retrievable with hash_combine(self, hasher) {
 pub extend Retrievable with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Retrievable with output(self, logger) {
+pub impl Show for Retrievable with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1825,7 +1953,7 @@ pub impl Show for Retrievable with output(self, logger) {
 pub extend Retrievable with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Retrievable with to_repr(self) {
+pub impl @debug.Debug for Retrievable with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1833,12 +1961,20 @@ pub impl @debug.Debug for Retrievable with to_repr(self) {
 pub extend Retrievable with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsRetrievable for Retrievable with as_secret_retrievable(self) {
+pub impl IsRetrievable for Retrievable with fn as_secret_retrievable(self) {
   self
 }
 
 ///|
-pub extend Retrievable with IsRetrievable::{as_secret_retrievable, attributes, created, label, modified, retrieve_secret_sync, retrieve_secret_async}
+pub extend Retrievable with IsRetrievable::{
+  as_secret_retrievable,
+  attributes,
+  created,
+  label,
+  modified,
+  retrieve_secret_sync,
+  retrieve_secret_async,
+}
 
 ///|
 /// A proxy object representing a collection of secrets in the Secret Service.
@@ -1852,88 +1988,105 @@ extern "C" fn c_Collection_get_type() -> UInt64 = "mbt_secret_collection_get_typ
 ///|
 /// Methods of `Collection`, available on it and every subtype; `as_secret_collection` upcasts.
 pub(open) trait IsCollection: @Gio.IsDBusProxy {
-  as_secret_collection(Self) -> Collection
+  fn as_secret_collection(Self) -> Collection
   /// Delete this collection.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.delete_sync.html>
-  delete_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn delete_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Get the created date and time of the collection.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.get_created.html>
-  created(Self) -> UInt64 = _
+  fn created(Self) -> UInt64 = _
   /// Get the flags representing what features of the #SecretCollection proxy
   /// have been initialized.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.get_flags.html>
-  flags(Self) -> CollectionFlags = _
+  fn flags(Self) -> CollectionFlags = _
   /// Get the list of items in this collection.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.get_items.html>
-  items(Self) -> Array[Item] = _
+  fn items(Self) -> Array[Item] = _
   /// Get the label of this collection.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.get_label.html>
-  label(Self) -> String = _
+  fn label(Self) -> String = _
   /// Get whether the collection is locked or not.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.get_locked.html>
-  locked(Self) -> Bool = _
+  fn locked(Self) -> Bool = _
   /// Get the modified date and time of the collection.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.get_modified.html>
-  modified(Self) -> UInt64 = _
+  fn modified(Self) -> UInt64 = _
   /// Get the Secret Service object that this collection was created with.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.get_service.html>
-  service(Self) -> Service = _
+  fn service(Self) -> Service = _
   /// Ensure that the #SecretCollection proxy has loaded all the items present
   /// in the Secret Service. This affects the result of
   /// [method@Collection.get_items].
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.load_items_sync.html>
-  load_items_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn load_items_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Refresh the properties on this collection. This fires off a request to
   /// refresh, and the properties will be updated later.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.refresh.html>
-  refresh(Self) -> Unit = _
+  fn refresh(Self) -> Unit = _
   /// Search for items matching the @attributes in the @collection.
   /// The @attributes should be a table of string keys and string values.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.search_sync.html>
-  search_sync(Self, Schema?, @GLib.HashTable, flags? : SearchFlags, cancellable? : &@Gio.IsCancellable) -> Array[Item] raise @LinuxRuntime.GError = _
+  fn search_sync(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    flags? : SearchFlags,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Array[Item] raise @LinuxRuntime.GError = _
   /// Set the label of this collection.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.set_label_sync.html>
-  set_label_sync(Self, String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn set_label_sync(Self, String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Delete this collection.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.delete_async.html>
-  async delete_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn delete_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Ensure that the #SecretCollection proxy has loaded all the items present
   /// in the Secret Service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.load_items_async.html>
-  async load_items_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn load_items_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Search for items matching the @attributes in the @collection.
   /// The @attributes should be a table of string keys and string values.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.search_async.html>
-  async search_async(Self, Schema?, @GLib.HashTable, flags? : SearchFlags, cancellable? : &@Gio.IsCancellable) -> Array[Item] raise @LinuxRuntime.GError = _
+  async fn search_async(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    flags? : SearchFlags,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Array[Item] raise @LinuxRuntime.GError = _
   /// Set the label of this collection.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Collection.set_label_async.html>
-  async set_label_async(Self, String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn set_label_async(Self, String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_collection_delete_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_collection_delete_sync"
+extern "C" fn c_secret_collection_delete_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_collection_delete_sync"
 
 ///|
-impl IsCollection with delete_sync(self, cancellable? : &@Gio.IsCancellable) {
+impl IsCollection with fn delete_sync(self, cancellable? : &@Gio.IsCancellable) {
   let self_h = self.as_secret_collection().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_collection_delete_sync_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -1943,10 +2096,12 @@ impl IsCollection with delete_sync(self, cancellable? : &@Gio.IsCancellable) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_collection_get_created_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_secret_collection_get_created"
+extern "C" fn c_secret_collection_get_created_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_secret_collection_get_created"
 
 ///|
-impl IsCollection with created(self) {
+impl IsCollection with fn created(self) {
   let self_h = self.as_secret_collection().0
   let raw = c_secret_collection_get_created_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1955,10 +2110,12 @@ impl IsCollection with created(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_collection_get_flags_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_secret_collection_get_flags"
+extern "C" fn c_secret_collection_get_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_secret_collection_get_flags"
 
 ///|
-impl IsCollection with flags(self) {
+impl IsCollection with fn flags(self) {
   let self_h = self.as_secret_collection().0
   let raw = c_secret_collection_get_flags_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1967,10 +2124,12 @@ impl IsCollection with flags(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_collection_get_items_method_(self_h : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_collection_get_items"
+extern "C" fn c_secret_collection_get_items_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_collection_get_items"
 
 ///|
-impl IsCollection with items(self) {
+impl IsCollection with fn items(self) {
   let self_h = self.as_secret_collection().0
   let raw = c_secret_collection_get_items_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1979,10 +2138,12 @@ impl IsCollection with items(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_collection_get_label_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_collection_get_label"
+extern "C" fn c_secret_collection_get_label_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_collection_get_label"
 
 ///|
-impl IsCollection with label(self) {
+impl IsCollection with fn label(self) {
   let self_h = self.as_secret_collection().0
   let raw = c_secret_collection_get_label_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1991,10 +2152,12 @@ impl IsCollection with label(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_collection_get_locked_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_collection_get_locked"
+extern "C" fn c_secret_collection_get_locked_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_collection_get_locked"
 
 ///|
-impl IsCollection with locked(self) {
+impl IsCollection with fn locked(self) {
   let self_h = self.as_secret_collection().0
   let raw = c_secret_collection_get_locked_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2003,10 +2166,12 @@ impl IsCollection with locked(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_collection_get_modified_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_secret_collection_get_modified"
+extern "C" fn c_secret_collection_get_modified_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_secret_collection_get_modified"
 
 ///|
-impl IsCollection with modified(self) {
+impl IsCollection with fn modified(self) {
   let self_h = self.as_secret_collection().0
   let raw = c_secret_collection_get_modified_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2015,10 +2180,12 @@ impl IsCollection with modified(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_collection_get_service_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_get_service"
+extern "C" fn c_secret_collection_get_service_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_get_service"
 
 ///|
-impl IsCollection with service(self) {
+impl IsCollection with fn service(self) {
   let self_h = self.as_secret_collection().0
   let raw = c_secret_collection_get_service_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2030,12 +2197,20 @@ impl IsCollection with service(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_collection_load_items_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_collection_load_items_sync"
+extern "C" fn c_secret_collection_load_items_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_collection_load_items_sync"
 
 ///|
-impl IsCollection with load_items_sync(self, cancellable? : &@Gio.IsCancellable) {
+impl IsCollection with fn load_items_sync(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_collection().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_collection_load_items_sync_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -2045,10 +2220,12 @@ impl IsCollection with load_items_sync(self, cancellable? : &@Gio.IsCancellable)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_collection_refresh_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_secret_collection_refresh"
+extern "C" fn c_secret_collection_refresh_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_secret_collection_refresh"
 
 ///|
-impl IsCollection with refresh(self) {
+impl IsCollection with fn refresh(self) {
   let self_h = self.as_secret_collection().0
   c_secret_collection_refresh_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2056,15 +2233,38 @@ impl IsCollection with refresh(self) {
 
 ///|
 #borrow(self_h, p_0, p_1, p_3)
-extern "C" fn c_secret_collection_search_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_collection_search_sync"
+extern "C" fn c_secret_collection_search_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_collection_search_sync"
 
 ///|
-impl IsCollection with search_sync(self, schema : Schema?, attributes : @GLib.HashTable, flags? : SearchFlags, cancellable? : &@Gio.IsCancellable) {
+impl IsCollection with fn search_sync(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  flags? : SearchFlags,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_collection().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
-  let arg_3 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_collection_search_sync_method_(self_h, arg_0, arg_1, match flags { Some(f) => f.raw; None => 0U }, arg_3)
+  let arg_3 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_collection_search_sync_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -2075,13 +2275,23 @@ impl IsCollection with search_sync(self, schema : Schema?, attributes : @GLib.Ha
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_secret_collection_set_label_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_collection_set_label_sync"
+extern "C" fn c_secret_collection_set_label_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_collection_set_label_sync"
 
 ///|
-impl IsCollection with set_label_sync(self, label : String, cancellable? : &@Gio.IsCancellable) {
+impl IsCollection with fn set_label_sync(
+  self,
+  label : String,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_collection().0
   let arg_0 = label
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_collection_set_label_sync_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -2092,25 +2302,40 @@ impl IsCollection with set_label_sync(self, label : String, cancellable? : &@Gio
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_collection_delete_async_start_Collection(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_collection_delete__async_start"
+extern "C" fn c_secret_collection_delete_async_start_Collection(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_collection_delete__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_collection_delete_finish_async_finish_Collection(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_collection_delete_finish__async_finish"
+extern "C" fn c_secret_collection_delete_finish_async_finish_Collection(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_collection_delete_finish__async_finish"
 
 ///|
-impl IsCollection with delete_async(self, cancellable? : &@Gio.IsCancellable) {
+impl IsCollection with fn delete_async(self, cancellable? : &@Gio.IsCancellable) {
   let self_h = self.as_secret_collection().0
   let arg_0 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_collection_delete_async_start_Collection(self_h, arg_0, box_.callback_addr(), box_.retain_userdata())
+  c_secret_collection_delete_async_start_Collection(
+    self_h,
+    arg_0,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   let res = box_.wait(cancellable=arg_0)
-  let raw = c_secret_collection_delete_finish_async_finish_Collection(self_h, res)
+  let raw = c_secret_collection_delete_finish_async_finish_Collection(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -2119,25 +2344,43 @@ impl IsCollection with delete_async(self, cancellable? : &@Gio.IsCancellable) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_collection_load_items_async_start_Collection(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_collection_load_items__async_start"
+extern "C" fn c_secret_collection_load_items_async_start_Collection(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_collection_load_items__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_collection_load_items_finish_async_finish_Collection(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_collection_load_items_finish__async_finish"
+extern "C" fn c_secret_collection_load_items_finish_async_finish_Collection(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_collection_load_items_finish__async_finish"
 
 ///|
-impl IsCollection with load_items_async(self, cancellable? : &@Gio.IsCancellable) {
+impl IsCollection with fn load_items_async(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_collection().0
   let arg_0 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_collection_load_items_async_start_Collection(self_h, arg_0, box_.callback_addr(), box_.retain_userdata())
+  c_secret_collection_load_items_async_start_Collection(
+    self_h,
+    arg_0,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   let res = box_.wait(cancellable=arg_0)
-  let raw = c_secret_collection_load_items_finish_async_finish_Collection(self_h, res)
+  let raw = c_secret_collection_load_items_finish_async_finish_Collection(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -2146,14 +2389,31 @@ impl IsCollection with load_items_async(self, cancellable? : &@Gio.IsCancellable
 
 ///|
 #borrow(self_h, p_0, p_1, p_3)
-extern "C" fn c_secret_collection_search_async_start_Collection(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_collection_search__async_start"
+extern "C" fn c_secret_collection_search_async_start_Collection(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_collection_search__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_collection_search_finish_async_finish_Collection(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_collection_search_finish__async_finish"
+extern "C" fn c_secret_collection_search_finish_async_finish_Collection(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_collection_search_finish__async_finish"
 
 ///|
-impl IsCollection with search_async(self, schema : Schema?, attributes : @GLib.HashTable, flags? : SearchFlags, cancellable? : &@Gio.IsCancellable) {
+impl IsCollection with fn search_async(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  flags? : SearchFlags,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_collection().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
@@ -2162,13 +2422,26 @@ impl IsCollection with search_async(self, schema : Schema?, attributes : @GLib.H
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_collection_search_async_start_Collection(self_h, arg_0, arg_1, match flags { Some(f) => f.raw; None => 0U }, arg_3, box_.callback_addr(), box_.retain_userdata())
+  c_secret_collection_search_async_start_Collection(
+    self_h,
+    arg_0,
+    arg_1,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    arg_3,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_3)
   let res = box_.wait(cancellable=arg_3)
-  let raw = c_secret_collection_search_finish_async_finish_Collection(self_h, res)
+  let raw = c_secret_collection_search_finish_async_finish_Collection(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -2177,14 +2450,27 @@ impl IsCollection with search_async(self, schema : Schema?, attributes : @GLib.H
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_secret_collection_set_label_async_start_Collection(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_collection_set_label__async_start"
+extern "C" fn c_secret_collection_set_label_async_start_Collection(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_collection_set_label__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_collection_set_label_finish_async_finish_Collection(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_collection_set_label_finish__async_finish"
+extern "C" fn c_secret_collection_set_label_finish_async_finish_Collection(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_collection_set_label_finish__async_finish"
 
 ///|
-impl IsCollection with set_label_async(self, label : String, cancellable? : &@Gio.IsCancellable) {
+impl IsCollection with fn set_label_async(
+  self,
+  label : String,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_collection().0
   let arg_0 = label
   let arg_1 = match cancellable {
@@ -2192,12 +2478,20 @@ impl IsCollection with set_label_async(self, label : String, cancellable? : &@Gi
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_collection_set_label_async_start_Collection(self_h, arg_0, arg_1, box_.callback_addr(), box_.retain_userdata())
+  c_secret_collection_set_label_async_start_Collection(
+    self_h,
+    arg_0,
+    arg_1,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
   let res = box_.wait(cancellable=arg_1)
-  let raw = c_secret_collection_set_label_finish_async_finish_Collection(self_h, res)
+  let raw = c_secret_collection_set_label_finish_async_finish_Collection(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -2206,13 +2500,17 @@ impl IsCollection with set_label_async(self, label : String, cancellable? : &@Gi
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_collection_create_finish_function_Collection(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_create_finish"
+extern "C" fn c_secret_collection_create_finish_function_Collection(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_create_finish"
 
 ///|
 /// Finish operation to create a new collection in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Collection.create_finish.html>
-pub fn Collection::create_finish(result : &@Gio.IsAsyncResult) -> Collection raise @LinuxRuntime.GError {
+pub fn Collection::create_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Collection raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_collection_create_finish_function_Collection(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -2225,18 +2523,40 @@ pub fn Collection::create_finish(result : &@Gio.IsAsyncResult) -> Collection rai
 
 ///|
 #borrow(p_0, p_1, p_2, p_4)
-extern "C" fn c_secret_collection_create_sync_function_Collection(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : String, p_3 : UInt, p_4 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_create_sync"
+extern "C" fn c_secret_collection_create_sync_function_Collection(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : String,
+  p_3 : UInt32,
+  p_4 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_create_sync"
 
 ///|
 /// Create a new collection in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Collection.create_sync.html>
-pub fn Collection::create_sync(service : &IsService?, label : String, alias_? : String, flags? : CollectionCreateFlags = CollectionCreateFlags::empty(), cancellable? : &@Gio.IsCancellable) -> Collection raise @LinuxRuntime.GError {
-  let arg_0 = @LinuxRuntime.gobject_or_none(service.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn Collection::create_sync(
+  service : &IsService?,
+  label : String,
+  alias_? : String,
+  flags~ : CollectionCreateFlags = CollectionCreateFlags::empty(),
+  cancellable? : &@Gio.IsCancellable,
+) -> Collection raise @LinuxRuntime.GError {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    service.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = label
   let arg_2 = @LinuxRuntime.string_or_null(alias_)
-  let arg_4 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_collection_create_sync_function_Collection(arg_0, arg_1, arg_2, flags.raw, arg_4)
+  let arg_4 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_collection_create_sync_function_Collection(
+    arg_0,
+    arg_1,
+    arg_2,
+    flags.raw,
+    arg_4,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -2250,14 +2570,18 @@ pub fn Collection::create_sync(service : &IsService?, label : String, alias_? : 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_collection_for_alias_finish_function_Collection(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_for_alias_finish"
+extern "C" fn c_secret_collection_for_alias_finish_function_Collection(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_for_alias_finish"
 
 ///|
 /// Finish an asynchronous operation to lookup which collection is assigned
 /// to an alias.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Collection.for_alias_finish.html>
-pub fn Collection::for_alias_finish(result : &@Gio.IsAsyncResult) -> Collection raise @LinuxRuntime.GError {
+pub fn Collection::for_alias_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Collection raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_collection_for_alias_finish_function_Collection(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -2270,18 +2594,37 @@ pub fn Collection::for_alias_finish(result : &@Gio.IsAsyncResult) -> Collection 
 
 ///|
 #borrow(p_0, p_1, p_3)
-extern "C" fn c_secret_collection_for_alias_sync_function_Collection(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_for_alias_sync"
+extern "C" fn c_secret_collection_for_alias_sync_function_Collection(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_collection_for_alias_sync"
 
 ///|
 /// Lookup which collection is assigned to this alias. Aliases help determine
 /// well known collections, such as `default`.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Collection.for_alias_sync.html>
-pub fn Collection::for_alias_sync(service : &IsService?, alias_ : String, flags? : CollectionFlags = CollectionFlags::empty(), cancellable? : &@Gio.IsCancellable) -> Collection raise @LinuxRuntime.GError {
-  let arg_0 = @LinuxRuntime.gobject_or_none(service.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn Collection::for_alias_sync(
+  service : &IsService?,
+  alias_ : String,
+  flags~ : CollectionFlags = CollectionFlags::empty(),
+  cancellable? : &@Gio.IsCancellable,
+) -> Collection raise @LinuxRuntime.GError {
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    service.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_1 = alias_
-  let arg_3 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_collection_for_alias_sync_function_Collection(arg_0, arg_1, flags.raw, arg_3)
+  let arg_3 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_collection_for_alias_sync_function_Collection(
+    arg_0,
+    arg_1,
+    flags.raw,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_3)
@@ -2293,32 +2636,45 @@ pub fn Collection::for_alias_sync(service : &IsService?, alias_ : String, flags?
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Collection with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Collection with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Collection with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Collection with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Collection::tap(self : Collection, f : (Collection) -> Unit raise?) -> Collection raise? {
+pub fn Collection::tap(
+  self : Collection,
+  f : (Collection) -> Unit raise?,
+) -> Collection raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Collection with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Collection with fn from_gobject(h) {
   Collection(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Collection with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Collection with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Collection_get_type())
 }
 
 ///|
-pub extend Collection with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Collection with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Collection` or a subtype (implements it, for interfaces).
@@ -2327,7 +2683,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Collection::cast(obj : S) -> Collection? {
 }
 
 ///|
-pub impl Eq for Collection with equal(self, other) {
+pub impl Eq for Collection with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2335,7 +2691,7 @@ pub impl Eq for Collection with equal(self, other) {
 pub extend Collection with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Collection with hash_combine(self, hasher) {
+pub impl Hash for Collection with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2343,7 +2699,7 @@ pub impl Hash for Collection with hash_combine(self, hasher) {
 pub extend Collection with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Collection with output(self, logger) {
+pub impl Show for Collection with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -2351,7 +2707,7 @@ pub impl Show for Collection with output(self, logger) {
 pub extend Collection with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Collection with to_repr(self) {
+pub impl @debug.Debug for Collection with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2359,15 +2715,33 @@ pub impl @debug.Debug for Collection with to_repr(self) {
 pub extend Collection with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsCollection for Collection with as_secret_collection(self) {
+pub impl IsCollection for Collection with fn as_secret_collection(self) {
   self
 }
 
 ///|
-pub extend Collection with IsCollection::{as_secret_collection, delete_sync, created, flags, items, label, locked, modified, service, load_items_sync, refresh, search_sync, set_label_sync, delete_async, load_items_async, search_async, set_label_async}
+pub extend Collection with IsCollection::{
+  as_secret_collection,
+  delete_sync,
+  created,
+  flags,
+  items,
+  label,
+  locked,
+  modified,
+  service,
+  load_items_sync,
+  refresh,
+  search_sync,
+  set_label_sync,
+  delete_async,
+  load_items_async,
+  search_async,
+  set_label_async,
+}
 
 ///|
-pub impl @Gio.IsDBusProxy for Collection with as_gio_d_bus_proxy(self) {
+pub impl @Gio.IsDBusProxy for Collection with fn as_gio_d_bus_proxy(self) {
   @Gio.DBusProxy::from_gobject(self.0)
 }
 
@@ -2377,23 +2751,70 @@ pub impl @Gio.IsDBusProxy for Collection with as_gio_d_bus_proxy(self) {
 /// that both @changed_properties and @invalidated_properties are
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.DBusProxy.g-properties-changed.html>
-pub fn Collection::connect_g_properties_changed(self : Collection, f : (Collection, @GLib.Variant, Array[String]) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsDBusProxy::connect_g_properties_changed(self, fn(s, a_0, a_1) { f(Collection::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn Collection::connect_g_properties_changed(
+  self : Collection,
+  f : (Collection, @GLib.Variant, Array[String]) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsDBusProxy::connect_g_properties_changed(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        Collection::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when a signal from the remote object and interface that @proxy is for, has been received.
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.DBusProxy.g-signal.html>
-pub fn Collection::connect_g_signal(self : Collection, f : (Collection, String?, String, @GLib.Variant) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsDBusProxy::connect_g_signal(self, fn(s, a_0, a_1, a_2) { f(Collection::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1, a_2) }, detail?, after?)
+pub fn Collection::connect_g_signal(
+  self : Collection,
+  f : (Collection, String?, String, @GLib.Variant) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsDBusProxy::connect_g_signal(
+    self,
+    fn(s, a_0, a_1, a_2) {
+      f(
+        Collection::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+        a_2,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Collection with @Gio.IsDBusProxy::{as_gio_d_bus_proxy, call_sync, get_cached_property, cached_property_names, connection, default_timeout, interface_info, interface_name, name, name_owner, object_path, set_cached_property, set_default_timeout, set_interface_info, call_async}
+pub extend Collection with @Gio.IsDBusProxy::{
+  as_gio_d_bus_proxy,
+  call_sync,
+  get_cached_property,
+  cached_property_names,
+  connection,
+  default_timeout,
+  interface_info,
+  interface_name,
+  name,
+  name_owner,
+  object_path,
+  set_cached_property,
+  set_default_timeout,
+  set_interface_info,
+  call_async,
+}
 
 ///|
-pub impl @GObject.IsObject for Collection with as_gobject_object(self) {
+pub impl @GObject.IsObject for Collection with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -2402,15 +2823,44 @@ pub impl @GObject.IsObject for Collection with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Collection::connect_notify(self : Collection, f : (Collection, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Collection::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Collection::connect_notify(
+  self : Collection,
+  f : (Collection, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Collection::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Collection with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Collection with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsInitable for Collection with as_gio_initable(self) {
+pub impl @Gio.IsInitable for Collection with fn as_gio_initable(self) {
   @Gio.Initable::from_gobject(self.0)
 }
 
@@ -2418,20 +2868,31 @@ pub impl @Gio.IsInitable for Collection with as_gio_initable(self) {
 pub extend Collection with @Gio.IsInitable::{as_gio_initable, init_}
 
 ///|
-pub impl @Gio.IsAsyncInitable for Collection with as_gio_async_initable(self) {
+pub impl @Gio.IsAsyncInitable for Collection with fn as_gio_async_initable(self) {
   @Gio.AsyncInitable::from_gobject(self.0)
 }
 
 ///|
-pub extend Collection with @Gio.IsAsyncInitable::{as_gio_async_initable, new_finish, init_async}
+pub extend Collection with @Gio.IsAsyncInitable::{
+  as_gio_async_initable,
+  new_finish,
+  init_async,
+}
 
 ///|
-pub impl @Gio.IsDBusInterface for Collection with as_gio_d_bus_interface(self) {
+pub impl @Gio.IsDBusInterface for Collection with fn as_gio_d_bus_interface(
+  self,
+) {
   @Gio.DBusInterface::from_gobject(self.0)
 }
 
 ///|
-pub extend Collection with @Gio.IsDBusInterface::{as_gio_d_bus_interface, dup_object, info, set_object}
+pub extend Collection with @Gio.IsDBusInterface::{
+  as_gio_d_bus_interface,
+  dup_object,
+  info,
+  set_object,
+}
 
 ///|
 /// A secret item
@@ -2445,99 +2906,114 @@ extern "C" fn c_Item_get_type() -> UInt64 = "mbt_secret_item_get_type"
 ///|
 /// Methods of `Item`, available on it and every subtype; `as_secret_item` upcasts.
 pub(open) trait IsItem: @Gio.IsDBusProxy {
-  as_secret_item(Self) -> Item
+  fn as_secret_item(Self) -> Item
   /// Delete this secret item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.delete_sync.html>
-  delete_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn delete_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Set the attributes of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_attributes.html>
-  attributes(Self) -> @GLib.HashTable = _
+  fn attributes(Self) -> @GLib.HashTable = _
   /// Get the created date and time of the item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_created.html>
-  created(Self) -> UInt64 = _
+  fn created(Self) -> UInt64 = _
   /// Get the flags representing what features of the #SecretItem proxy
   /// have been initialized.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_flags.html>
-  flags(Self) -> ItemFlags = _
+  fn flags(Self) -> ItemFlags = _
   /// Get the label of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_label.html>
-  label(Self) -> String = _
+  fn label(Self) -> String = _
   /// Get whether the item is locked or not.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_locked.html>
-  locked(Self) -> Bool = _
+  fn locked(Self) -> Bool = _
   /// Get the modified date and time of the item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_modified.html>
-  modified(Self) -> UInt64 = _
+  fn modified(Self) -> UInt64 = _
   /// Gets the name of the schema that this item was stored with. This is also
   /// available at the `xdg:schema` attribute.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_schema_name.html>
-  schema_name(Self) -> String? = _
+  fn schema_name(Self) -> String? = _
   /// Get the secret value of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_secret.html>
-  secret(Self) -> Value? = _
+  fn secret(Self) -> Value? = _
   /// Get the Secret Service object that this item was created with.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.get_service.html>
-  service(Self) -> Service = _
+  fn service(Self) -> Service = _
   /// Load the secret value of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.load_secret_sync.html>
-  load_secret_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn load_secret_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Refresh the properties on this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.refresh.html>
-  refresh(Self) -> Unit = _
+  fn refresh(Self) -> Unit = _
   /// Set the attributes of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.set_attributes_sync.html>
-  set_attributes_sync(Self, Schema?, @GLib.HashTable, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn set_attributes_sync(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Set the label of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.set_label_sync.html>
-  set_label_sync(Self, String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn set_label_sync(Self, String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Set the secret value of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.set_secret_sync.html>
-  set_secret_sync(Self, Value, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn set_secret_sync(Self, Value, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Delete this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.delete_async.html>
-  async delete_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn delete_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Load the secret value of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.load_secret_async.html>
-  async load_secret_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn load_secret_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Set the attributes of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.set_attributes_async.html>
-  async set_attributes_async(Self, Schema?, @GLib.HashTable, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn set_attributes_async(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Set the label of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.set_label_async.html>
-  async set_label_async(Self, String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn set_label_async(Self, String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Set the secret value of this item.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Item.set_secret_async.html>
-  async set_secret_async(Self, Value, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn set_secret_async(Self, Value, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_item_delete_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_delete_sync"
+extern "C" fn c_secret_item_delete_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_delete_sync"
 
 ///|
-impl IsItem with delete_sync(self, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn delete_sync(self, cancellable? : &@Gio.IsCancellable) {
   let self_h = self.as_secret_item().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_item_delete_sync_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -2547,10 +3023,12 @@ impl IsItem with delete_sync(self, cancellable? : &@Gio.IsCancellable) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_attributes_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_get_attributes"
+extern "C" fn c_secret_item_get_attributes_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_get_attributes"
 
 ///|
-impl IsItem with attributes(self) {
+impl IsItem with fn attributes(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_attributes_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2562,10 +3040,12 @@ impl IsItem with attributes(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_created_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_secret_item_get_created"
+extern "C" fn c_secret_item_get_created_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_secret_item_get_created"
 
 ///|
-impl IsItem with created(self) {
+impl IsItem with fn created(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_created_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2574,10 +3054,12 @@ impl IsItem with created(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_flags_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_secret_item_get_flags"
+extern "C" fn c_secret_item_get_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_secret_item_get_flags"
 
 ///|
-impl IsItem with flags(self) {
+impl IsItem with fn flags(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_flags_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2586,10 +3068,12 @@ impl IsItem with flags(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_label_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_item_get_label"
+extern "C" fn c_secret_item_get_label_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_item_get_label"
 
 ///|
-impl IsItem with label(self) {
+impl IsItem with fn label(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_label_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2598,10 +3082,12 @@ impl IsItem with label(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_locked_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_get_locked"
+extern "C" fn c_secret_item_get_locked_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_get_locked"
 
 ///|
-impl IsItem with locked(self) {
+impl IsItem with fn locked(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_locked_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2610,10 +3096,12 @@ impl IsItem with locked(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_modified_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_secret_item_get_modified"
+extern "C" fn c_secret_item_get_modified_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_secret_item_get_modified"
 
 ///|
-impl IsItem with modified(self) {
+impl IsItem with fn modified(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_modified_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2622,10 +3110,12 @@ impl IsItem with modified(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_schema_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_item_get_schema_name"
+extern "C" fn c_secret_item_get_schema_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_item_get_schema_name"
 
 ///|
-impl IsItem with schema_name(self) {
+impl IsItem with fn schema_name(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_schema_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2634,10 +3124,12 @@ impl IsItem with schema_name(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_secret_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_get_secret"
+extern "C" fn c_secret_item_get_secret_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_get_secret"
 
 ///|
-impl IsItem with secret(self) {
+impl IsItem with fn secret(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_secret_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2646,10 +3138,12 @@ impl IsItem with secret(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_get_service_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_get_service"
+extern "C" fn c_secret_item_get_service_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_get_service"
 
 ///|
-impl IsItem with service(self) {
+impl IsItem with fn service(self) {
   let self_h = self.as_secret_item().0
   let raw = c_secret_item_get_service_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2661,12 +3155,17 @@ impl IsItem with service(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_item_load_secret_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_load_secret_sync"
+extern "C" fn c_secret_item_load_secret_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_load_secret_sync"
 
 ///|
-impl IsItem with load_secret_sync(self, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn load_secret_sync(self, cancellable? : &@Gio.IsCancellable) {
   let self_h = self.as_secret_item().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_item_load_secret_sync_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -2676,10 +3175,12 @@ impl IsItem with load_secret_sync(self, cancellable? : &@Gio.IsCancellable) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_item_refresh_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_secret_item_refresh"
+extern "C" fn c_secret_item_refresh_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_secret_item_refresh"
 
 ///|
-impl IsItem with refresh(self) {
+impl IsItem with fn refresh(self) {
   let self_h = self.as_secret_item().0
   c_secret_item_refresh_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -2687,15 +3188,29 @@ impl IsItem with refresh(self) {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_item_set_attributes_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_set_attributes_sync"
+extern "C" fn c_secret_item_set_attributes_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_set_attributes_sync"
 
 ///|
-impl IsItem with set_attributes_sync(self, schema : Schema?, attributes : @GLib.HashTable, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn set_attributes_sync(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_item().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
-  let arg_2 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_item_set_attributes_sync_method_(self_h, arg_0, arg_1, arg_2)
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_item_set_attributes_sync_method_(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -2706,13 +3221,23 @@ impl IsItem with set_attributes_sync(self, schema : Schema?, attributes : @GLib.
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_secret_item_set_label_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_set_label_sync"
+extern "C" fn c_secret_item_set_label_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_set_label_sync"
 
 ///|
-impl IsItem with set_label_sync(self, label : String, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn set_label_sync(
+  self,
+  label : String,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_item().0
   let arg_0 = label
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_item_set_label_sync_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -2723,13 +3248,23 @@ impl IsItem with set_label_sync(self, label : String, cancellable? : &@Gio.IsCan
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_secret_item_set_secret_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_set_secret_sync"
+extern "C" fn c_secret_item_set_secret_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_set_secret_sync"
 
 ///|
-impl IsItem with set_secret_sync(self, value : Value, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn set_secret_sync(
+  self,
+  value : Value,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_item().0
   let arg_0 = value.as_boxed()
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_item_set_secret_sync_method_(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -2740,21 +3275,34 @@ impl IsItem with set_secret_sync(self, value : Value, cancellable? : &@Gio.IsCan
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_item_delete_async_start_Item(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_item_delete__async_start"
+extern "C" fn c_secret_item_delete_async_start_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_item_delete__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_item_delete_finish_async_finish_Item(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_delete_finish__async_finish"
+extern "C" fn c_secret_item_delete_finish_async_finish_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_delete_finish__async_finish"
 
 ///|
-impl IsItem with delete_async(self, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn delete_async(self, cancellable? : &@Gio.IsCancellable) {
   let self_h = self.as_secret_item().0
   let arg_0 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_item_delete_async_start_Item(self_h, arg_0, box_.callback_addr(), box_.retain_userdata())
+  c_secret_item_delete_async_start_Item(
+    self_h,
+    arg_0,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   let res = box_.wait(cancellable=arg_0)
@@ -2767,21 +3315,34 @@ impl IsItem with delete_async(self, cancellable? : &@Gio.IsCancellable) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_item_load_secret_async_start_Item(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_item_load_secret__async_start"
+extern "C" fn c_secret_item_load_secret_async_start_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_item_load_secret__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_item_load_secret_finish_async_finish_Item(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_load_secret_finish__async_finish"
+extern "C" fn c_secret_item_load_secret_finish_async_finish_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_load_secret_finish__async_finish"
 
 ///|
-impl IsItem with load_secret_async(self, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn load_secret_async(self, cancellable? : &@Gio.IsCancellable) {
   let self_h = self.as_secret_item().0
   let arg_0 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_item_load_secret_async_start_Item(self_h, arg_0, box_.callback_addr(), box_.retain_userdata())
+  c_secret_item_load_secret_async_start_Item(
+    self_h,
+    arg_0,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   let res = box_.wait(cancellable=arg_0)
@@ -2794,14 +3355,29 @@ impl IsItem with load_secret_async(self, cancellable? : &@Gio.IsCancellable) {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_item_set_attributes_async_start_Item(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_item_set_attributes__async_start"
+extern "C" fn c_secret_item_set_attributes_async_start_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_item_set_attributes__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_item_set_attributes_finish_async_finish_Item(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_set_attributes_finish__async_finish"
+extern "C" fn c_secret_item_set_attributes_finish_async_finish_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_set_attributes_finish__async_finish"
 
 ///|
-impl IsItem with set_attributes_async(self, schema : Schema?, attributes : @GLib.HashTable, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn set_attributes_async(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_item().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
@@ -2810,7 +3386,14 @@ impl IsItem with set_attributes_async(self, schema : Schema?, attributes : @GLib
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_item_set_attributes_async_start_Item(self_h, arg_0, arg_1, arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_secret_item_set_attributes_async_start_Item(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -2825,14 +3408,27 @@ impl IsItem with set_attributes_async(self, schema : Schema?, attributes : @GLib
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_secret_item_set_label_async_start_Item(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_item_set_label__async_start"
+extern "C" fn c_secret_item_set_label_async_start_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_item_set_label__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_item_set_label_finish_async_finish_Item(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_set_label_finish__async_finish"
+extern "C" fn c_secret_item_set_label_finish_async_finish_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_set_label_finish__async_finish"
 
 ///|
-impl IsItem with set_label_async(self, label : String, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn set_label_async(
+  self,
+  label : String,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_item().0
   let arg_0 = label
   let arg_1 = match cancellable {
@@ -2840,7 +3436,13 @@ impl IsItem with set_label_async(self, label : String, cancellable? : &@Gio.IsCa
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_item_set_label_async_start_Item(self_h, arg_0, arg_1, box_.callback_addr(), box_.retain_userdata())
+  c_secret_item_set_label_async_start_Item(
+    self_h,
+    arg_0,
+    arg_1,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -2854,14 +3456,27 @@ impl IsItem with set_label_async(self, label : String, cancellable? : &@Gio.IsCa
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_secret_item_set_secret_async_start_Item(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_item_set_secret__async_start"
+extern "C" fn c_secret_item_set_secret_async_start_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_item_set_secret__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_item_set_secret_finish_async_finish_Item(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_set_secret_finish__async_finish"
+extern "C" fn c_secret_item_set_secret_finish_async_finish_Item(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_set_secret_finish__async_finish"
 
 ///|
-impl IsItem with set_secret_async(self, value : Value, cancellable? : &@Gio.IsCancellable) {
+impl IsItem with fn set_secret_async(
+  self,
+  value : Value,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_item().0
   let arg_0 = value.as_boxed()
   let arg_1 = match cancellable {
@@ -2869,7 +3484,13 @@ impl IsItem with set_secret_async(self, value : Value, cancellable? : &@Gio.IsCa
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_item_set_secret_async_start_Item(self_h, arg_0, arg_1, box_.callback_addr(), box_.retain_userdata())
+  c_secret_item_set_secret_async_start_Item(
+    self_h,
+    arg_0,
+    arg_1,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -2883,13 +3504,17 @@ impl IsItem with set_secret_async(self, value : Value, cancellable? : &@Gio.IsCa
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_item_create_finish_function_Item(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_create_finish"
+extern "C" fn c_secret_item_create_finish_function_Item(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_create_finish"
 
 ///|
 /// Finish operation to create a new item in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Item.create_finish.html>
-pub fn Item::create_finish(result : &@Gio.IsAsyncResult) -> Item raise @LinuxRuntime.GError {
+pub fn Item::create_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Item raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_item_create_finish_function_Item(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -2902,20 +3527,46 @@ pub fn Item::create_finish(result : &@Gio.IsAsyncResult) -> Item raise @LinuxRun
 
 ///|
 #borrow(p_0, p_1, p_2, p_3, p_4, p_6)
-extern "C" fn c_secret_item_create_sync_function_Item(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : String, p_4 : @LinuxRuntime.BoxedHandle, p_5 : UInt, p_6 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_create_sync"
+extern "C" fn c_secret_item_create_sync_function_Item(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : String,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : UInt32,
+  p_6 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_item_create_sync"
 
 ///|
 /// Create a new item in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Item.create_sync.html>
-pub fn Item::create_sync(collection : &IsCollection, schema : Schema?, attributes : @GLib.HashTable, label : String, value : Value, flags? : ItemCreateFlags = ItemCreateFlags::empty(), cancellable? : &@Gio.IsCancellable) -> Item raise @LinuxRuntime.GError {
+pub fn Item::create_sync(
+  collection : &IsCollection,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  label : String,
+  value : Value,
+  flags~ : ItemCreateFlags = ItemCreateFlags::empty(),
+  cancellable? : &@Gio.IsCancellable,
+) -> Item raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(collection)
   let arg_1 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_2 = attributes.as_boxed()
   let arg_3 = label
   let arg_4 = value.as_boxed()
-  let arg_6 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_item_create_sync_function_Item(arg_0, arg_1, arg_2, arg_3, arg_4, flags.raw, arg_6)
+  let arg_6 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_item_create_sync_function_Item(
+    arg_0,
+    arg_1,
+    arg_2,
+    arg_3,
+    arg_4,
+    flags.raw,
+    arg_6,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
@@ -2931,14 +3582,18 @@ pub fn Item::create_sync(collection : &IsCollection, schema : Schema?, attribute
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_item_load_secrets_finish_function_Item(p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_load_secrets_finish"
+extern "C" fn c_secret_item_load_secrets_finish_function_Item(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_load_secrets_finish"
 
 ///|
 /// Complete asynchronous operation to load the secret values for
 /// secret items stored in the service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Item.load_secrets_finish.html>
-pub fn Item::load_secrets_finish(result : &@Gio.IsAsyncResult) -> Bool raise @LinuxRuntime.GError {
+pub fn Item::load_secrets_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_item_load_secrets_finish_function_Item(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -2948,15 +3603,23 @@ pub fn Item::load_secrets_finish(result : &@Gio.IsAsyncResult) -> Bool raise @Li
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_secret_item_load_secrets_sync_function_Item(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_item_load_secrets_sync"
+extern "C" fn c_secret_item_load_secrets_sync_function_Item(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_item_load_secrets_sync"
 
 ///|
 /// Load the secret values for a secret item stored in the service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Item.load_secrets_sync.html>
-pub fn Item::load_secrets_sync(items : @GLib.List, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError {
+pub fn Item::load_secrets_sync(
+  items : @GLib.List,
+  cancellable? : &@Gio.IsCancellable,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = items.as_boxed()
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_item_load_secrets_sync_function_Item(arg_0, arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -2965,12 +3628,19 @@ pub fn Item::load_secrets_sync(items : @GLib.List, cancellable? : &@Gio.IsCancel
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Item with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Item with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Item with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Item with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -2980,12 +3650,12 @@ pub fn Item::tap(self : Item, f : (Item) -> Unit raise?) -> Item raise? {
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Item with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Item with fn from_gobject(h) {
   Item(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Item with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Item with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Item_get_type())
 }
 
@@ -2999,7 +3669,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Item::cast(obj : S) -> Item? {
 }
 
 ///|
-pub impl Eq for Item with equal(self, other) {
+pub impl Eq for Item with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3007,7 +3677,7 @@ pub impl Eq for Item with equal(self, other) {
 pub extend Item with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Item with hash_combine(self, hasher) {
+pub impl Hash for Item with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3015,7 +3685,7 @@ pub impl Hash for Item with hash_combine(self, hasher) {
 pub extend Item with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Item with output(self, logger) {
+pub impl Show for Item with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -3023,7 +3693,7 @@ pub impl Show for Item with output(self, logger) {
 pub extend Item with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Item with to_repr(self) {
+pub impl @debug.Debug for Item with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3031,15 +3701,37 @@ pub impl @debug.Debug for Item with to_repr(self) {
 pub extend Item with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsItem for Item with as_secret_item(self) {
+pub impl IsItem for Item with fn as_secret_item(self) {
   self
 }
 
 ///|
-pub extend Item with IsItem::{as_secret_item, delete_sync, attributes, created, flags, label, locked, modified, schema_name, secret, service, load_secret_sync, refresh, set_attributes_sync, set_label_sync, set_secret_sync, delete_async, load_secret_async, set_attributes_async, set_label_async, set_secret_async}
+pub extend Item with IsItem::{
+  as_secret_item,
+  delete_sync,
+  attributes,
+  created,
+  flags,
+  label,
+  locked,
+  modified,
+  schema_name,
+  secret,
+  service,
+  load_secret_sync,
+  refresh,
+  set_attributes_sync,
+  set_label_sync,
+  set_secret_sync,
+  delete_async,
+  load_secret_async,
+  set_attributes_async,
+  set_label_async,
+  set_secret_async,
+}
 
 ///|
-pub impl @Gio.IsDBusProxy for Item with as_gio_d_bus_proxy(self) {
+pub impl @Gio.IsDBusProxy for Item with fn as_gio_d_bus_proxy(self) {
   @Gio.DBusProxy::from_gobject(self.0)
 }
 
@@ -3049,23 +3741,66 @@ pub impl @Gio.IsDBusProxy for Item with as_gio_d_bus_proxy(self) {
 /// that both @changed_properties and @invalidated_properties are
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.DBusProxy.g-properties-changed.html>
-pub fn Item::connect_g_properties_changed(self : Item, f : (Item, @GLib.Variant, Array[String]) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsDBusProxy::connect_g_properties_changed(self, fn(s, a_0, a_1) { f(Item::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn Item::connect_g_properties_changed(
+  self : Item,
+  f : (Item, @GLib.Variant, Array[String]) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsDBusProxy::connect_g_properties_changed(
+    self,
+    fn(s, a_0, a_1) {
+      f(Item::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when a signal from the remote object and interface that @proxy is for, has been received.
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.DBusProxy.g-signal.html>
-pub fn Item::connect_g_signal(self : Item, f : (Item, String?, String, @GLib.Variant) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsDBusProxy::connect_g_signal(self, fn(s, a_0, a_1, a_2) { f(Item::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1, a_2) }, detail?, after?)
+pub fn Item::connect_g_signal(
+  self : Item,
+  f : (Item, String?, String, @GLib.Variant) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsDBusProxy::connect_g_signal(
+    self,
+    fn(s, a_0, a_1, a_2) {
+      f(
+        Item::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+        a_2,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Item with @Gio.IsDBusProxy::{as_gio_d_bus_proxy, call_sync, get_cached_property, cached_property_names, connection, default_timeout, interface_info, interface_name, name, name_owner, object_path, set_cached_property, set_default_timeout, set_interface_info, call_async}
+pub extend Item with @Gio.IsDBusProxy::{
+  as_gio_d_bus_proxy,
+  call_sync,
+  get_cached_property,
+  cached_property_names,
+  connection,
+  default_timeout,
+  interface_info,
+  interface_name,
+  name,
+  name_owner,
+  object_path,
+  set_cached_property,
+  set_default_timeout,
+  set_interface_info,
+  call_async,
+}
 
 ///|
-pub impl @GObject.IsObject for Item with as_gobject_object(self) {
+pub impl @GObject.IsObject for Item with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -3074,15 +3809,44 @@ pub impl @GObject.IsObject for Item with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Item::connect_notify(self : Item, f : (Item, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Item::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Item::connect_notify(
+  self : Item,
+  f : (Item, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Item::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Item with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Item with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsInitable for Item with as_gio_initable(self) {
+pub impl @Gio.IsInitable for Item with fn as_gio_initable(self) {
   @Gio.Initable::from_gobject(self.0)
 }
 
@@ -3090,28 +3854,41 @@ pub impl @Gio.IsInitable for Item with as_gio_initable(self) {
 pub extend Item with @Gio.IsInitable::{as_gio_initable, init_}
 
 ///|
-pub impl @Gio.IsAsyncInitable for Item with as_gio_async_initable(self) {
+pub impl @Gio.IsAsyncInitable for Item with fn as_gio_async_initable(self) {
   @Gio.AsyncInitable::from_gobject(self.0)
 }
 
 ///|
-pub extend Item with @Gio.IsAsyncInitable::{as_gio_async_initable, new_finish, init_async}
+pub extend Item with @Gio.IsAsyncInitable::{
+  as_gio_async_initable,
+  new_finish,
+  init_async,
+}
 
 ///|
-pub impl @Gio.IsDBusInterface for Item with as_gio_d_bus_interface(self) {
+pub impl @Gio.IsDBusInterface for Item with fn as_gio_d_bus_interface(self) {
   @Gio.DBusInterface::from_gobject(self.0)
 }
 
 ///|
-pub extend Item with @Gio.IsDBusInterface::{as_gio_d_bus_interface, dup_object, info, set_object}
+pub extend Item with @Gio.IsDBusInterface::{
+  as_gio_d_bus_interface,
+  dup_object,
+  info,
+  set_object,
+}
 
 ///|
-pub impl IsRetrievable for Item with as_secret_retrievable(self) {
+pub impl IsRetrievable for Item with fn as_secret_retrievable(self) {
   Retrievable::from_gobject(self.0)
 }
 
 ///|
-pub extend Item with IsRetrievable::{as_secret_retrievable, retrieve_secret_sync, retrieve_secret_async}
+pub extend Item with IsRetrievable::{
+  as_secret_retrievable,
+  retrieve_secret_sync,
+  retrieve_secret_async,
+}
 
 ///|
 /// A prompt in the Service
@@ -3125,30 +3902,52 @@ extern "C" fn c_Prompt_get_type() -> UInt64 = "mbt_secret_prompt_get_type"
 ///|
 /// Methods of `Prompt`, available on it and every subtype; `as_secret_prompt` upcasts.
 pub(open) trait IsPrompt: @Gio.IsDBusProxy {
-  as_secret_prompt(Self) -> Prompt
+  fn as_secret_prompt(Self) -> Prompt
   /// Runs a prompt and performs the prompting.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Prompt.perform_sync.html>
-  perform_sync(Self, String?, cancellable? : &@Gio.IsCancellable, @GLib.VariantType) -> @GLib.Variant raise @LinuxRuntime.GError = _
+  fn perform_sync(
+    Self,
+    String?,
+    cancellable? : &@Gio.IsCancellable,
+    @GLib.VariantType,
+  ) -> @GLib.Variant raise @LinuxRuntime.GError = _
   /// Runs a prompt and performs the prompting.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Prompt.run.html>
-  run(Self, String?, cancellable? : &@Gio.IsCancellable, @GLib.VariantType) -> @GLib.Variant raise @LinuxRuntime.GError = _
+  fn run(Self, String?, cancellable? : &@Gio.IsCancellable, @GLib.VariantType) -> @GLib.Variant raise @LinuxRuntime.GError = _
   /// Runs a prompt and performs the prompting.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Prompt.perform_async.html>
-  async perform_async(Self, String?, @GLib.VariantType, cancellable? : &@Gio.IsCancellable) -> @GLib.Variant raise @LinuxRuntime.GError = _
+  async fn perform_async(
+    Self,
+    String?,
+    @GLib.VariantType,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> @GLib.Variant raise @LinuxRuntime.GError = _
 }
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_prompt_perform_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_prompt_perform_sync"
+extern "C" fn c_secret_prompt_perform_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_prompt_perform_sync"
 
 ///|
-impl IsPrompt with perform_sync(self, window_id : String?, cancellable? : &@Gio.IsCancellable, return_type : @GLib.VariantType) {
+impl IsPrompt with fn perform_sync(
+  self,
+  window_id : String?,
+  cancellable? : &@Gio.IsCancellable,
+  return_type : @GLib.VariantType,
+) {
   let self_h = self.as_secret_prompt().0
   let arg_0 = @LinuxRuntime.string_or_null(window_id)
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_2 = return_type.as_boxed()
   let raw = c_secret_prompt_perform_sync_method_(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3164,13 +3963,25 @@ impl IsPrompt with perform_sync(self, window_id : String?, cancellable? : &@Gio.
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_prompt_run_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_prompt_run"
+extern "C" fn c_secret_prompt_run_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_prompt_run"
 
 ///|
-impl IsPrompt with run(self, window_id : String?, cancellable? : &@Gio.IsCancellable, return_type : @GLib.VariantType) {
+impl IsPrompt with fn run(
+  self,
+  window_id : String?,
+  cancellable? : &@Gio.IsCancellable,
+  return_type : @GLib.VariantType,
+) {
   let self_h = self.as_secret_prompt().0
   let arg_0 = @LinuxRuntime.string_or_null(window_id)
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_2 = return_type.as_boxed()
   let raw = c_secret_prompt_run_method_(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3186,14 +3997,29 @@ impl IsPrompt with run(self, window_id : String?, cancellable? : &@Gio.IsCancell
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_prompt_perform_async_start_Prompt(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_prompt_perform__async_start"
+extern "C" fn c_secret_prompt_perform_async_start_Prompt(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_prompt_perform__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_prompt_perform_finish_async_finish_Prompt(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_prompt_perform_finish__async_finish"
+extern "C" fn c_secret_prompt_perform_finish_async_finish_Prompt(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_prompt_perform_finish__async_finish"
 
 ///|
-impl IsPrompt with perform_async(self, window_id : String?, return_type : @GLib.VariantType, cancellable? : &@Gio.IsCancellable) {
+impl IsPrompt with fn perform_async(
+  self,
+  window_id : String?,
+  return_type : @GLib.VariantType,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_prompt().0
   let arg_0 = @LinuxRuntime.string_or_null(window_id)
   let arg_1 = return_type.as_boxed()
@@ -3202,7 +4028,14 @@ impl IsPrompt with perform_async(self, window_id : String?, return_type : @GLib.
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_prompt_perform_async_start_Prompt(self_h, arg_0, arg_1, arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_secret_prompt_perform_async_start_Prompt(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3219,12 +4052,19 @@ impl IsPrompt with perform_async(self, window_id : String?, return_type : @GLib.
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Prompt with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Prompt with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Prompt with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Prompt with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -3234,12 +4074,12 @@ pub fn Prompt::tap(self : Prompt, f : (Prompt) -> Unit raise?) -> Prompt raise? 
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Prompt with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Prompt with fn from_gobject(h) {
   Prompt(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Prompt with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Prompt with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Prompt_get_type())
 }
 
@@ -3253,7 +4093,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Prompt::cast(obj : S) -> Prompt? {
 }
 
 ///|
-pub impl Eq for Prompt with equal(self, other) {
+pub impl Eq for Prompt with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3261,7 +4101,7 @@ pub impl Eq for Prompt with equal(self, other) {
 pub extend Prompt with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Prompt with hash_combine(self, hasher) {
+pub impl Hash for Prompt with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3269,7 +4109,7 @@ pub impl Hash for Prompt with hash_combine(self, hasher) {
 pub extend Prompt with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Prompt with output(self, logger) {
+pub impl Show for Prompt with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -3277,7 +4117,7 @@ pub impl Show for Prompt with output(self, logger) {
 pub extend Prompt with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Prompt with to_repr(self) {
+pub impl @debug.Debug for Prompt with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3285,15 +4125,20 @@ pub impl @debug.Debug for Prompt with to_repr(self) {
 pub extend Prompt with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsPrompt for Prompt with as_secret_prompt(self) {
+pub impl IsPrompt for Prompt with fn as_secret_prompt(self) {
   self
 }
 
 ///|
-pub extend Prompt with IsPrompt::{as_secret_prompt, perform_sync, run, perform_async}
+pub extend Prompt with IsPrompt::{
+  as_secret_prompt,
+  perform_sync,
+  run,
+  perform_async,
+}
 
 ///|
-pub impl @Gio.IsDBusProxy for Prompt with as_gio_d_bus_proxy(self) {
+pub impl @Gio.IsDBusProxy for Prompt with fn as_gio_d_bus_proxy(self) {
   @Gio.DBusProxy::from_gobject(self.0)
 }
 
@@ -3303,23 +4148,67 @@ pub impl @Gio.IsDBusProxy for Prompt with as_gio_d_bus_proxy(self) {
 /// that both @changed_properties and @invalidated_properties are
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.DBusProxy.g-properties-changed.html>
-pub fn Prompt::connect_g_properties_changed(self : Prompt, f : (Prompt, @GLib.Variant, Array[String]) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsDBusProxy::connect_g_properties_changed(self, fn(s, a_0, a_1) { f(Prompt::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn Prompt::connect_g_properties_changed(
+  self : Prompt,
+  f : (Prompt, @GLib.Variant, Array[String]) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsDBusProxy::connect_g_properties_changed(
+    self,
+    fn(s, a_0, a_1) {
+      f(Prompt::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when a signal from the remote object and interface that @proxy is for, has been received.
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.DBusProxy.g-signal.html>
-pub fn Prompt::connect_g_signal(self : Prompt, f : (Prompt, String?, String, @GLib.Variant) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsDBusProxy::connect_g_signal(self, fn(s, a_0, a_1, a_2) { f(Prompt::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1, a_2) }, detail?, after?)
+pub fn Prompt::connect_g_signal(
+  self : Prompt,
+  f : (Prompt, String?, String, @GLib.Variant) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsDBusProxy::connect_g_signal(
+    self,
+    fn(s, a_0, a_1, a_2) {
+      f(
+        Prompt::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+        a_2,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Prompt with @Gio.IsDBusProxy::{as_gio_d_bus_proxy, call_sync, get_cached_property, cached_property_names, connection, default_timeout, flags, interface_info, interface_name, name, name_owner, object_path, set_cached_property, set_default_timeout, set_interface_info, call_async}
+pub extend Prompt with @Gio.IsDBusProxy::{
+  as_gio_d_bus_proxy,
+  call_sync,
+  get_cached_property,
+  cached_property_names,
+  connection,
+  default_timeout,
+  flags,
+  interface_info,
+  interface_name,
+  name,
+  name_owner,
+  object_path,
+  set_cached_property,
+  set_default_timeout,
+  set_interface_info,
+  call_async,
+}
 
 ///|
-pub impl @GObject.IsObject for Prompt with as_gobject_object(self) {
+pub impl @GObject.IsObject for Prompt with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -3328,15 +4217,44 @@ pub impl @GObject.IsObject for Prompt with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Prompt::connect_notify(self : Prompt, f : (Prompt, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Prompt::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Prompt::connect_notify(
+  self : Prompt,
+  f : (Prompt, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Prompt::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Prompt with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Prompt with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsInitable for Prompt with as_gio_initable(self) {
+pub impl @Gio.IsInitable for Prompt with fn as_gio_initable(self) {
   @Gio.Initable::from_gobject(self.0)
 }
 
@@ -3344,20 +4262,29 @@ pub impl @Gio.IsInitable for Prompt with as_gio_initable(self) {
 pub extend Prompt with @Gio.IsInitable::{as_gio_initable, init_}
 
 ///|
-pub impl @Gio.IsAsyncInitable for Prompt with as_gio_async_initable(self) {
+pub impl @Gio.IsAsyncInitable for Prompt with fn as_gio_async_initable(self) {
   @Gio.AsyncInitable::from_gobject(self.0)
 }
 
 ///|
-pub extend Prompt with @Gio.IsAsyncInitable::{as_gio_async_initable, new_finish, init_async}
+pub extend Prompt with @Gio.IsAsyncInitable::{
+  as_gio_async_initable,
+  new_finish,
+  init_async,
+}
 
 ///|
-pub impl @Gio.IsDBusInterface for Prompt with as_gio_d_bus_interface(self) {
+pub impl @Gio.IsDBusInterface for Prompt with fn as_gio_d_bus_interface(self) {
   @Gio.DBusInterface::from_gobject(self.0)
 }
 
 ///|
-pub extend Prompt with @Gio.IsDBusInterface::{as_gio_d_bus_interface, dup_object, info, set_object}
+pub extend Prompt with @Gio.IsDBusInterface::{
+  as_gio_d_bus_interface,
+  dup_object,
+  info,
+  set_object,
+}
 
 ///|
 /// A proxy object representing the Secret Service.
@@ -3371,139 +4298,226 @@ extern "C" fn c_Service_get_type() -> UInt64 = "mbt_secret_service_get_type"
 ///|
 /// Methods of `Service`, available on it and every subtype; `as_secret_service` upcasts.
 pub(open) trait IsService: @Gio.IsDBusProxy {
-  as_secret_service(Self) -> Service
+  fn as_secret_service(Self) -> Service
   /// Remove unlocked items which match the attributes from the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.clear_sync.html>
-  clear_sync(Self, Schema?, @GLib.HashTable, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn clear_sync(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Create a new item in a secret service collection and return its D-Bus
   /// object path.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.create_item_dbus_path_sync.html>
-  create_item_dbus_path_sync(Self, String, @GLib.HashTable, Value, flags? : ItemCreateFlags, cancellable? : &@Gio.IsCancellable) -> String raise @LinuxRuntime.GError = _
+  fn create_item_dbus_path_sync(
+    Self,
+    String,
+    @GLib.HashTable,
+    Value,
+    flags? : ItemCreateFlags,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> String raise @LinuxRuntime.GError = _
   /// Decode a [struct@Value] into [struct@GLib.Variant] received with the Secret Service
   /// DBus API.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.decode_dbus_secret.html>
-  decode_dbus_secret(Self, @GLib.Variant) -> Value = _
+  fn decode_dbus_secret(Self, @GLib.Variant) -> Value = _
   /// Encodes a [struct@Value] into [struct@GLib.Variant] for use with the Secret
   /// Service DBus API.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.encode_dbus_secret.html>
-  encode_dbus_secret(Self, Value) -> @GLib.Variant = _
+  fn encode_dbus_secret(Self, Value) -> @GLib.Variant = _
   /// Ensure that the #SecretService proxy has established a session with the
   /// Secret Service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.ensure_session_sync.html>
-  ensure_session_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn ensure_session_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Get the GObject type for collections instantiated by this service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.get_collection_gtype.html>
-  collection_gtype(Self) -> @LinuxRuntime.GType = _
+  fn collection_gtype(Self) -> @LinuxRuntime.GType = _
   /// Get a list of [class@Collection] objects representing all the collections
   /// in the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.get_collections.html>
-  collections(Self) -> Array[Collection] = _
+  fn collections(Self) -> Array[Collection] = _
   /// Get the flags representing what features of the #SecretService proxy
   /// have been initialized.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.get_flags.html>
-  flags(Self) -> ServiceFlags = _
+  fn flags(Self) -> ServiceFlags = _
   /// Get the GObject type for items instantiated by this service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.get_item_gtype.html>
-  item_gtype(Self) -> @LinuxRuntime.GType = _
+  fn item_gtype(Self) -> @LinuxRuntime.GType = _
   /// Get the set of algorithms being used to transfer secrets between this
   /// secret service proxy and the Secret Service itself.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.get_session_algorithms.html>
-  session_algorithms(Self) -> String? = _
+  fn session_algorithms(Self) -> String? = _
   /// Get the D-Bus object path of the session object being used to transfer
   /// secrets between this secret service proxy and the Secret Service itself.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.get_session_dbus_path.html>
-  session_dbus_path(Self) -> String? = _
+  fn session_dbus_path(Self) -> String? = _
   /// Ensure that the #SecretService proxy has loaded all the collections present
   /// in the Secret Service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.load_collections_sync.html>
-  load_collections_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn load_collections_sync(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Lookup a secret value in the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.lookup_sync.html>
-  lookup_sync(Self, Schema?, @GLib.HashTable, cancellable? : &@Gio.IsCancellable) -> Value raise @LinuxRuntime.GError = _
+  fn lookup_sync(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Value raise @LinuxRuntime.GError = _
   /// Perform prompting for a [class@Prompt].
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.prompt_sync.html>
-  prompt_sync(Self, &IsPrompt, cancellable? : &@Gio.IsCancellable, @GLib.VariantType) -> @GLib.Variant raise @LinuxRuntime.GError = _
+  fn prompt_sync(
+    Self,
+    &IsPrompt,
+    cancellable? : &@Gio.IsCancellable,
+    @GLib.VariantType,
+  ) -> @GLib.Variant raise @LinuxRuntime.GError = _
   /// Search for items matching the @attributes.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.search_sync.html>
-  search_sync(Self, Schema?, @GLib.HashTable, flags? : SearchFlags, cancellable? : &@Gio.IsCancellable) -> Array[Item] raise @LinuxRuntime.GError = _
+  fn search_sync(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    flags? : SearchFlags,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Array[Item] raise @LinuxRuntime.GError = _
   /// Assign a collection to this alias. Aliases help determine
   /// well known collections, such as 'default'.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.set_alias_sync.html>
-  set_alias_sync(Self, String, collection? : &IsCollection, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn set_alias_sync(
+    Self,
+    String,
+    collection? : &IsCollection,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Store a secret value in the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.store_sync.html>
-  store_sync(Self, Schema?, @GLib.HashTable, String?, String, Value, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  fn store_sync(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    String?,
+    String,
+    Value,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Remove unlocked items which match the attributes from the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.clear_async.html>
-  async clear_async(Self, Schema?, @GLib.HashTable, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn clear_async(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Ensure that the #SecretService proxy has established a session with the
   /// Secret Service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.ensure_session_async.html>
-  async ensure_session_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn ensure_session_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Ensure that the #SecretService proxy has loaded all the collections present
   /// in the Secret Service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.load_collections_async.html>
-  async load_collections_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn load_collections_async(Self, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
   /// Lock items or collections in the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.lock_async.html>
-  async lock_async(Self, @GLib.List, cancellable? : &@Gio.IsCancellable) -> Int raise @LinuxRuntime.GError = _
+  async fn lock_async(Self, @GLib.List, cancellable? : &@Gio.IsCancellable) -> Int32 raise @LinuxRuntime.GError = _
   /// Lookup a secret value in the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.lookup_async.html>
-  async lookup_async(Self, Schema?, @GLib.HashTable, cancellable? : &@Gio.IsCancellable) -> Value raise @LinuxRuntime.GError = _
+  async fn lookup_async(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Value raise @LinuxRuntime.GError = _
   /// Perform prompting for a [class@Prompt].
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.prompt_async.html>
-  async prompt_async(Self, &IsPrompt, return_type? : @GLib.VariantType, cancellable? : &@Gio.IsCancellable) -> @GLib.Variant raise @LinuxRuntime.GError = _
+  async fn prompt_async(
+    Self,
+    &IsPrompt,
+    return_type? : @GLib.VariantType,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> @GLib.Variant raise @LinuxRuntime.GError = _
   /// Search for items matching the @attributes.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.search_async.html>
-  async search_async(Self, Schema?, @GLib.HashTable, flags? : SearchFlags, cancellable? : &@Gio.IsCancellable) -> Array[Item] raise @LinuxRuntime.GError = _
+  async fn search_async(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    flags? : SearchFlags,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Array[Item] raise @LinuxRuntime.GError = _
   /// Assign a collection to this alias.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.set_alias_async.html>
-  async set_alias_async(Self, String, collection? : &IsCollection, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn set_alias_async(
+    Self,
+    String,
+    collection? : &IsCollection,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Store a secret value in the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.store_async.html>
-  async store_async(Self, Schema?, @GLib.HashTable, String?, String, Value, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError = _
+  async fn store_async(
+    Self,
+    Schema?,
+    @GLib.HashTable,
+    String?,
+    String,
+    Value,
+    cancellable? : &@Gio.IsCancellable,
+  ) -> Bool raise @LinuxRuntime.GError = _
   /// Unlock items or collections in the secret service.
   ///
   /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/method.Service.unlock_async.html>
-  async unlock_async(Self, @GLib.List, cancellable? : &@Gio.IsCancellable) -> Int raise @LinuxRuntime.GError = _
+  async fn unlock_async(Self, @GLib.List, cancellable? : &@Gio.IsCancellable) -> Int32 raise @LinuxRuntime.GError = _
 }
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_service_clear_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_clear_sync"
+extern "C" fn c_secret_service_clear_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_clear_sync"
 
 ///|
-impl IsService with clear_sync(self, schema : Schema?, attributes : @GLib.HashTable, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn clear_sync(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
-  let arg_2 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_service_clear_sync_method_(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -3515,16 +4529,42 @@ impl IsService with clear_sync(self, schema : Schema?, attributes : @GLib.HashTa
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_4)
-extern "C" fn c_secret_service_create_item_dbus_path_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : UInt, p_4 : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_service_create_item_dbus_path_sync"
+extern "C" fn c_secret_service_create_item_dbus_path_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : UInt32,
+  p_4 : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_service_create_item_dbus_path_sync"
 
 ///|
-impl IsService with create_item_dbus_path_sync(self, collection_path : String, properties : @GLib.HashTable, value : Value, flags? : ItemCreateFlags, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn create_item_dbus_path_sync(
+  self,
+  collection_path : String,
+  properties : @GLib.HashTable,
+  value : Value,
+  flags? : ItemCreateFlags,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = collection_path
   let arg_1 = properties.as_boxed()
   let arg_2 = value.as_boxed()
-  let arg_4 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_service_create_item_dbus_path_sync_method_(self_h, arg_0, arg_1, arg_2, match flags { Some(f) => f.raw; None => 0U }, arg_4)
+  let arg_4 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_service_create_item_dbus_path_sync_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    arg_4,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3536,10 +4576,13 @@ impl IsService with create_item_dbus_path_sync(self, collection_path : String, p
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_service_decode_dbus_secret_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_decode_dbus_secret"
+extern "C" fn c_secret_service_decode_dbus_secret_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_decode_dbus_secret"
 
 ///|
-impl IsService with decode_dbus_secret(self, value : @GLib.Variant) {
+impl IsService with fn decode_dbus_secret(self, value : @GLib.Variant) {
   let self_h = self.as_secret_service().0
   let arg_0 = value.as_boxed()
   let raw = c_secret_service_decode_dbus_secret_method_(self_h, arg_0)
@@ -3553,10 +4596,13 @@ impl IsService with decode_dbus_secret(self, value : @GLib.Variant) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_service_encode_dbus_secret_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_encode_dbus_secret"
+extern "C" fn c_secret_service_encode_dbus_secret_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_encode_dbus_secret"
 
 ///|
-impl IsService with encode_dbus_secret(self, value : Value) {
+impl IsService with fn encode_dbus_secret(self, value : Value) {
   let self_h = self.as_secret_service().0
   let arg_0 = value.as_boxed()
   let raw = c_secret_service_encode_dbus_secret_method_(self_h, arg_0)
@@ -3570,12 +4616,20 @@ impl IsService with encode_dbus_secret(self, value : Value) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_service_ensure_session_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_ensure_session_sync"
+extern "C" fn c_secret_service_ensure_session_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_ensure_session_sync"
 
 ///|
-impl IsService with ensure_session_sync(self, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn ensure_session_sync(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_service_ensure_session_sync_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -3585,10 +4639,12 @@ impl IsService with ensure_session_sync(self, cancellable? : &@Gio.IsCancellable
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_service_get_collection_gtype_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_secret_service_get_collection_gtype"
+extern "C" fn c_secret_service_get_collection_gtype_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_secret_service_get_collection_gtype"
 
 ///|
-impl IsService with collection_gtype(self) {
+impl IsService with fn collection_gtype(self) {
   let self_h = self.as_secret_service().0
   let raw = c_secret_service_get_collection_gtype_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3597,10 +4653,12 @@ impl IsService with collection_gtype(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_service_get_collections_method_(self_h : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_service_get_collections"
+extern "C" fn c_secret_service_get_collections_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_service_get_collections"
 
 ///|
-impl IsService with collections(self) {
+impl IsService with fn collections(self) {
   let self_h = self.as_secret_service().0
   let raw = c_secret_service_get_collections_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3609,10 +4667,12 @@ impl IsService with collections(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_service_get_flags_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_secret_service_get_flags"
+extern "C" fn c_secret_service_get_flags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_secret_service_get_flags"
 
 ///|
-impl IsService with flags(self) {
+impl IsService with fn flags(self) {
   let self_h = self.as_secret_service().0
   let raw = c_secret_service_get_flags_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3621,10 +4681,12 @@ impl IsService with flags(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_service_get_item_gtype_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_secret_service_get_item_gtype"
+extern "C" fn c_secret_service_get_item_gtype_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_secret_service_get_item_gtype"
 
 ///|
-impl IsService with item_gtype(self) {
+impl IsService with fn item_gtype(self) {
   let self_h = self.as_secret_service().0
   let raw = c_secret_service_get_item_gtype_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3633,10 +4695,12 @@ impl IsService with item_gtype(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_service_get_session_algorithms_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_service_get_session_algorithms"
+extern "C" fn c_secret_service_get_session_algorithms_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_service_get_session_algorithms"
 
 ///|
-impl IsService with session_algorithms(self) {
+impl IsService with fn session_algorithms(self) {
   let self_h = self.as_secret_service().0
   let raw = c_secret_service_get_session_algorithms_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3645,10 +4709,12 @@ impl IsService with session_algorithms(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_secret_service_get_session_dbus_path_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_service_get_session_dbus_path"
+extern "C" fn c_secret_service_get_session_dbus_path_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_service_get_session_dbus_path"
 
 ///|
-impl IsService with session_dbus_path(self) {
+impl IsService with fn session_dbus_path(self) {
   let self_h = self.as_secret_service().0
   let raw = c_secret_service_get_session_dbus_path_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3657,12 +4723,20 @@ impl IsService with session_dbus_path(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_service_load_collections_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_load_collections_sync"
+extern "C" fn c_secret_service_load_collections_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_load_collections_sync"
 
 ///|
-impl IsService with load_collections_sync(self, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn load_collections_sync(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
-  let arg_0 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_0 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_service_load_collections_sync_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -3672,14 +4746,26 @@ impl IsService with load_collections_sync(self, cancellable? : &@Gio.IsCancellab
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_service_lookup_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_lookup_sync"
+extern "C" fn c_secret_service_lookup_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_lookup_sync"
 
 ///|
-impl IsService with lookup_sync(self, schema : Schema?, attributes : @GLib.HashTable, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn lookup_sync(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
-  let arg_2 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_service_lookup_sync_method_(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -3694,13 +4780,25 @@ impl IsService with lookup_sync(self, schema : Schema?, attributes : @GLib.HashT
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_service_prompt_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.GObjectHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_prompt_sync"
+extern "C" fn c_secret_service_prompt_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_prompt_sync"
 
 ///|
-impl IsService with prompt_sync(self, prompt : &IsPrompt, cancellable? : &@Gio.IsCancellable, return_type : @GLib.VariantType) {
+impl IsService with fn prompt_sync(
+  self,
+  prompt : &IsPrompt,
+  cancellable? : &@Gio.IsCancellable,
+  return_type : @GLib.VariantType,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(prompt)
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_2 = return_type.as_boxed()
   let raw = c_secret_service_prompt_sync_method_(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -3716,15 +4814,38 @@ impl IsService with prompt_sync(self, prompt : &IsPrompt, cancellable? : &@Gio.I
 
 ///|
 #borrow(self_h, p_0, p_1, p_3)
-extern "C" fn c_secret_service_search_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_service_search_sync"
+extern "C" fn c_secret_service_search_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_service_search_sync"
 
 ///|
-impl IsService with search_sync(self, schema : Schema?, attributes : @GLib.HashTable, flags? : SearchFlags, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn search_sync(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  flags? : SearchFlags,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
-  let arg_3 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_service_search_sync_method_(self_h, arg_0, arg_1, match flags { Some(f) => f.raw; None => 0U }, arg_3)
+  let arg_3 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_service_search_sync_method_(
+    self_h,
+    arg_0,
+    arg_1,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3735,14 +4856,28 @@ impl IsService with search_sync(self, schema : Schema?, attributes : @GLib.HashT
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_service_set_alias_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_set_alias_sync"
+extern "C" fn c_secret_service_set_alias_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_set_alias_sync"
 
 ///|
-impl IsService with set_alias_sync(self, alias_ : String, collection? : &IsCollection, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn set_alias_sync(
+  self,
+  alias_ : String,
+  collection? : &IsCollection,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = alias_
-  let arg_1 = @LinuxRuntime.gobject_or_none(collection.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let arg_2 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    collection.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_service_set_alias_sync_method_(self_h, arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
@@ -3754,18 +4889,38 @@ impl IsService with set_alias_sync(self, alias_ : String, collection? : &IsColle
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3, p_4, p_5)
-extern "C" fn c_secret_service_store_sync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : String, p_3 : String, p_4 : @LinuxRuntime.BoxedHandle, p_5 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_store_sync"
+extern "C" fn c_secret_service_store_sync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : String,
+  p_3 : String,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_store_sync"
 
 ///|
-impl IsService with store_sync(self, schema : Schema?, attributes : @GLib.HashTable, collection : String?, label : String, value : Value, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn store_sync(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  collection : String?,
+  label : String,
+  value : Value,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
   let arg_2 = @LinuxRuntime.string_or_null(collection)
   let arg_3 = label
   let arg_4 = value.as_boxed()
-  let arg_5 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_service_store_sync_method_(self_h, arg_0, arg_1, arg_2, arg_3, arg_4, arg_5)
+  let arg_5 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_service_store_sync_method_(
+    self_h, arg_0, arg_1, arg_2, arg_3, arg_4, arg_5,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3779,14 +4934,29 @@ impl IsService with store_sync(self, schema : Schema?, attributes : @GLib.HashTa
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_service_clear_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_clear__async_start"
+extern "C" fn c_secret_service_clear_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_clear__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_clear_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_clear_finish__async_finish"
+extern "C" fn c_secret_service_clear_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_clear_finish__async_finish"
 
 ///|
-impl IsService with clear_async(self, schema : Schema?, attributes : @GLib.HashTable, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn clear_async(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
@@ -3795,7 +4965,14 @@ impl IsService with clear_async(self, schema : Schema?, attributes : @GLib.HashT
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_clear_async_start_Service(self_h, arg_0, arg_1, arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_clear_async_start_Service(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3810,25 +4987,43 @@ impl IsService with clear_async(self, schema : Schema?, attributes : @GLib.HashT
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_service_ensure_session_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_ensure_session__async_start"
+extern "C" fn c_secret_service_ensure_session_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_ensure_session__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_ensure_session_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_ensure_session_finish__async_finish"
+extern "C" fn c_secret_service_ensure_session_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_ensure_session_finish__async_finish"
 
 ///|
-impl IsService with ensure_session_async(self, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn ensure_session_async(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_ensure_session_async_start_Service(self_h, arg_0, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_ensure_session_async_start_Service(
+    self_h,
+    arg_0,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   let res = box_.wait(cancellable=arg_0)
-  let raw = c_secret_service_ensure_session_finish_async_finish_Service(self_h, res)
+  let raw = c_secret_service_ensure_session_finish_async_finish_Service(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -3837,25 +5032,43 @@ impl IsService with ensure_session_async(self, cancellable? : &@Gio.IsCancellabl
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_secret_service_load_collections_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_load_collections__async_start"
+extern "C" fn c_secret_service_load_collections_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_load_collections__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_load_collections_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_load_collections_finish__async_finish"
+extern "C" fn c_secret_service_load_collections_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_load_collections_finish__async_finish"
 
 ///|
-impl IsService with load_collections_async(self, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn load_collections_async(
+  self,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_load_collections_async_start_Service(self_h, arg_0, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_load_collections_async_start_Service(
+    self_h,
+    arg_0,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   let res = box_.wait(cancellable=arg_0)
-  let raw = c_secret_service_load_collections_finish_async_finish_Service(self_h, res)
+  let raw = c_secret_service_load_collections_finish_async_finish_Service(
+    self_h, res,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(res)
   @LinuxRuntime.check_gerror()
@@ -3864,14 +5077,27 @@ impl IsService with load_collections_async(self, cancellable? : &@Gio.IsCancella
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_secret_service_lock_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_lock__async_start"
+extern "C" fn c_secret_service_lock_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_lock__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_lock_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_secret_service_lock_finish__async_finish"
+extern "C" fn c_secret_service_lock_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_secret_service_lock_finish__async_finish"
 
 ///|
-impl IsService with lock_async(self, objects : @GLib.List, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn lock_async(
+  self,
+  objects : @GLib.List,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = objects.as_boxed()
   let arg_1 = match cancellable {
@@ -3879,7 +5105,13 @@ impl IsService with lock_async(self, objects : @GLib.List, cancellable? : &@Gio.
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_lock_async_start_Service(self_h, arg_0, arg_1, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_lock_async_start_Service(
+    self_h,
+    arg_0,
+    arg_1,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -3893,14 +5125,29 @@ impl IsService with lock_async(self, objects : @GLib.List, cancellable? : &@Gio.
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_service_lookup_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_lookup__async_start"
+extern "C" fn c_secret_service_lookup_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_lookup__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_lookup_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_lookup_finish__async_finish"
+extern "C" fn c_secret_service_lookup_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_lookup_finish__async_finish"
 
 ///|
-impl IsService with lookup_async(self, schema : Schema?, attributes : @GLib.HashTable, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn lookup_async(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
@@ -3909,7 +5156,14 @@ impl IsService with lookup_async(self, schema : Schema?, attributes : @GLib.Hash
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_lookup_async_start_Service(self_h, arg_0, arg_1, arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_lookup_async_start_Service(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3927,23 +5181,47 @@ impl IsService with lookup_async(self, schema : Schema?, attributes : @GLib.Hash
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_service_prompt_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_prompt__async_start"
+extern "C" fn c_secret_service_prompt_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_prompt__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_prompt_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_prompt_finish__async_finish"
+extern "C" fn c_secret_service_prompt_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_prompt_finish__async_finish"
 
 ///|
-impl IsService with prompt_async(self, prompt : &IsPrompt, return_type? : @GLib.VariantType, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn prompt_async(
+  self,
+  prompt : &IsPrompt,
+  return_type? : @GLib.VariantType,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(prompt)
-  let arg_1 = @LinuxRuntime.boxed_or_none(return_type.map(fn(x) { x.as_boxed() }))
+  let arg_1 = @LinuxRuntime.boxed_or_none(
+    return_type.map(fn(x) { x.as_boxed() }),
+  )
   let arg_2 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_prompt_async_start_Service(self_h, arg_0, arg_1, arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_prompt_async_start_Service(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3961,14 +5239,31 @@ impl IsService with prompt_async(self, prompt : &IsPrompt, return_type? : @GLib.
 
 ///|
 #borrow(self_h, p_0, p_1, p_3)
-extern "C" fn c_secret_service_search_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_search__async_start"
+extern "C" fn c_secret_service_search_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_search__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_search_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_service_search_finish__async_finish"
+extern "C" fn c_secret_service_search_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_service_search_finish__async_finish"
 
 ///|
-impl IsService with search_async(self, schema : Schema?, attributes : @GLib.HashTable, flags? : SearchFlags, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn search_async(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  flags? : SearchFlags,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
@@ -3977,7 +5272,18 @@ impl IsService with search_async(self, schema : Schema?, attributes : @GLib.Hash
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_search_async_start_Service(self_h, arg_0, arg_1, match flags { Some(f) => f.raw; None => 0U }, arg_3, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_search_async_start_Service(
+    self_h,
+    arg_0,
+    arg_1,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+    arg_3,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3992,23 +5298,47 @@ impl IsService with search_async(self, schema : Schema?, attributes : @GLib.Hash
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_secret_service_set_alias_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : @LinuxRuntime.GObjectHandle, p_2 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_set_alias__async_start"
+extern "C" fn c_secret_service_set_alias_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_set_alias__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_set_alias_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_set_alias_finish__async_finish"
+extern "C" fn c_secret_service_set_alias_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_set_alias_finish__async_finish"
 
 ///|
-impl IsService with set_alias_async(self, alias_ : String, collection? : &IsCollection, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn set_alias_async(
+  self,
+  alias_ : String,
+  collection? : &IsCollection,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = alias_
-  let arg_1 = @LinuxRuntime.gobject_or_none(collection.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    collection.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let arg_2 = match cancellable {
     Some(c) => @LinuxRuntime.IsGObject::as_gobject(c)
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_set_alias_async_start_Service(self_h, arg_0, arg_1, arg_2, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_set_alias_async_start_Service(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -4023,14 +5353,35 @@ impl IsService with set_alias_async(self, alias_ : String, collection? : &IsColl
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3, p_4, p_5)
-extern "C" fn c_secret_service_store_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : String, p_3 : String, p_4 : @LinuxRuntime.BoxedHandle, p_5 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_store__async_start"
+extern "C" fn c_secret_service_store_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : String,
+  p_3 : String,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_store__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_store_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_service_store_finish__async_finish"
+extern "C" fn c_secret_service_store_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_service_store_finish__async_finish"
 
 ///|
-impl IsService with store_async(self, schema : Schema?, attributes : @GLib.HashTable, collection : String?, label : String, value : Value, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn store_async(
+  self,
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  collection : String?,
+  label : String,
+  value : Value,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
@@ -4042,7 +5393,17 @@ impl IsService with store_async(self, schema : Schema?, attributes : @GLib.HashT
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_store_async_start_Service(self_h, arg_0, arg_1, arg_2, arg_3, arg_4, arg_5, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_store_async_start_Service(
+    self_h,
+    arg_0,
+    arg_1,
+    arg_2,
+    arg_3,
+    arg_4,
+    arg_5,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -4060,14 +5421,27 @@ impl IsService with store_async(self, schema : Schema?, attributes : @GLib.HashT
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_secret_service_unlock_async_start_Service(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle, cb_addr : UInt64, user_data : UInt64) -> Unit = "mbt_secret_service_unlock__async_start"
+extern "C" fn c_secret_service_unlock_async_start_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  cb_addr : UInt64,
+  user_data : UInt64,
+) -> Unit = "mbt_secret_service_unlock__async_start"
 
 ///|
 #borrow(self_h, res_h)
-extern "C" fn c_secret_service_unlock_finish_async_finish_Service(self_h : @LinuxRuntime.GObjectHandle, res_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_secret_service_unlock_finish__async_finish"
+extern "C" fn c_secret_service_unlock_finish_async_finish_Service(
+  self_h : @LinuxRuntime.GObjectHandle,
+  res_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_secret_service_unlock_finish__async_finish"
 
 ///|
-impl IsService with unlock_async(self, objects : @GLib.List, cancellable? : &@Gio.IsCancellable) {
+impl IsService with fn unlock_async(
+  self,
+  objects : @GLib.List,
+  cancellable? : &@Gio.IsCancellable,
+) {
   let self_h = self.as_secret_service().0
   let arg_0 = objects.as_boxed()
   let arg_1 = match cancellable {
@@ -4075,7 +5449,13 @@ impl IsService with unlock_async(self, objects : @GLib.List, cancellable? : &@Gi
     None => @LinuxRuntime.new_cancellable()
   }
   let box_ = @LinuxRuntime.GioAsyncBox::new()
-  c_secret_service_unlock_async_start_Service(self_h, arg_0, arg_1, box_.callback_addr(), box_.retain_userdata())
+  c_secret_service_unlock_async_start_Service(
+    self_h,
+    arg_0,
+    arg_1,
+    box_.callback_addr(),
+    box_.retain_userdata(),
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_1)
@@ -4101,14 +5481,18 @@ pub fn Service::disconnect() -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_service_get_finish_function_Service(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_get_finish"
+extern "C" fn c_secret_service_get_finish_function_Service(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_get_finish"
 
 ///|
 /// Complete an asynchronous operation to get a #SecretService proxy for the
 /// Secret Service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Service.get_finish.html>
-pub fn Service::get_finish(result : &@Gio.IsAsyncResult) -> Service raise @LinuxRuntime.GError {
+pub fn Service::get_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Service raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_service_get_finish_function_Service(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -4121,14 +5505,22 @@ pub fn Service::get_finish(result : &@Gio.IsAsyncResult) -> Service raise @Linux
 
 ///|
 #borrow(p_1)
-extern "C" fn c_secret_service_get_sync_function_Service(p_0 : UInt, p_1 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_get_sync"
+extern "C" fn c_secret_service_get_sync_function_Service(
+  p_0 : UInt32,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_get_sync"
 
 ///|
 /// Get a #SecretService proxy for the Secret Service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Service.get_sync.html>
-pub fn Service::get_sync(flags : ServiceFlags, cancellable? : &@Gio.IsCancellable) -> Service raise @LinuxRuntime.GError {
-  let arg_1 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+pub fn Service::get_sync(
+  flags : ServiceFlags,
+  cancellable? : &@Gio.IsCancellable,
+) -> Service raise @LinuxRuntime.GError {
+  let arg_1 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_service_get_sync_function_Service(flags.raw, arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_1)
   @LinuxRuntime.check_gerror()
@@ -4140,14 +5532,18 @@ pub fn Service::get_sync(flags : ServiceFlags, cancellable? : &@Gio.IsCancellabl
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_service_open_finish_function_Service(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_open_finish"
+extern "C" fn c_secret_service_open_finish_function_Service(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_open_finish"
 
 ///|
 /// Complete an asynchronous operation to create a new #SecretService proxy for
 /// the Secret Service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Service.open_finish.html>
-pub fn Service::open_finish(result : &@Gio.IsAsyncResult) -> Service raise @LinuxRuntime.GError {
+pub fn Service::open_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Service raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_service_open_finish_function_Service(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -4160,16 +5556,33 @@ pub fn Service::open_finish(result : &@Gio.IsAsyncResult) -> Service raise @Linu
 
 ///|
 #borrow(p_1, p_3)
-extern "C" fn c_secret_service_open_sync_function_Service(p_0 : UInt64, p_1 : String, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_open_sync"
+extern "C" fn c_secret_service_open_sync_function_Service(
+  p_0 : UInt64,
+  p_1 : String,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_service_open_sync"
 
 ///|
 /// Create a new #SecretService proxy for the Secret Service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/type_func.Service.open_sync.html>
-pub fn Service::open_sync(service_gtype : @LinuxRuntime.GType, service_bus_name? : String, flags? : ServiceFlags = ServiceFlags::empty(), cancellable? : &@Gio.IsCancellable) -> Service raise @LinuxRuntime.GError {
+pub fn Service::open_sync(
+  service_gtype : @LinuxRuntime.GType,
+  service_bus_name? : String,
+  flags~ : ServiceFlags = ServiceFlags::empty(),
+  cancellable? : &@Gio.IsCancellable,
+) -> Service raise @LinuxRuntime.GError {
   let arg_1 = @LinuxRuntime.string_or_null(service_bus_name)
-  let arg_3 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_service_open_sync_function_Service(service_gtype.raw(), arg_1, flags.raw, arg_3)
+  let arg_3 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_service_open_sync_function_Service(
+    service_gtype.raw(),
+    arg_1,
+    flags.raw,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_string(arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_3)
   @LinuxRuntime.check_gerror()
@@ -4180,27 +5593,37 @@ pub fn Service::open_sync(service_gtype : @LinuxRuntime.GType, service_bus_name?
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Service with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Service with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Service with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Service with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Service::tap(self : Service, f : (Service) -> Unit raise?) -> Service raise? {
+pub fn Service::tap(
+  self : Service,
+  f : (Service) -> Unit raise?,
+) -> Service raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Service with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Service with fn from_gobject(h) {
   Service(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Service with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Service with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Service_get_type())
 }
 
@@ -4214,7 +5637,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Service::cast(obj : S) -> Service? {
 }
 
 ///|
-pub impl Eq for Service with equal(self, other) {
+pub impl Eq for Service with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4222,7 +5645,7 @@ pub impl Eq for Service with equal(self, other) {
 pub extend Service with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Service with hash_combine(self, hasher) {
+pub impl Hash for Service with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4230,7 +5653,7 @@ pub impl Hash for Service with hash_combine(self, hasher) {
 pub extend Service with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Service with output(self, logger) {
+pub impl Show for Service with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4238,7 +5661,7 @@ pub impl Show for Service with output(self, logger) {
 pub extend Service with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Service with to_repr(self) {
+pub impl @debug.Debug for Service with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4246,15 +5669,44 @@ pub impl @debug.Debug for Service with to_repr(self) {
 pub extend Service with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsService for Service with as_secret_service(self) {
+pub impl IsService for Service with fn as_secret_service(self) {
   self
 }
 
 ///|
-pub extend Service with IsService::{as_secret_service, clear_sync, create_item_dbus_path_sync, decode_dbus_secret, encode_dbus_secret, ensure_session_sync, collection_gtype, collections, flags, item_gtype, session_algorithms, session_dbus_path, load_collections_sync, lookup_sync, prompt_sync, search_sync, set_alias_sync, store_sync, clear_async, ensure_session_async, load_collections_async, lock_async, lookup_async, prompt_async, search_async, set_alias_async, store_async, unlock_async}
+pub extend Service with IsService::{
+  as_secret_service,
+  clear_sync,
+  create_item_dbus_path_sync,
+  decode_dbus_secret,
+  encode_dbus_secret,
+  ensure_session_sync,
+  collection_gtype,
+  collections,
+  flags,
+  item_gtype,
+  session_algorithms,
+  session_dbus_path,
+  load_collections_sync,
+  lookup_sync,
+  prompt_sync,
+  search_sync,
+  set_alias_sync,
+  store_sync,
+  clear_async,
+  ensure_session_async,
+  load_collections_async,
+  lock_async,
+  lookup_async,
+  prompt_async,
+  search_async,
+  set_alias_async,
+  store_async,
+  unlock_async,
+}
 
 ///|
-pub impl @Gio.IsDBusProxy for Service with as_gio_d_bus_proxy(self) {
+pub impl @Gio.IsDBusProxy for Service with fn as_gio_d_bus_proxy(self) {
   @Gio.DBusProxy::from_gobject(self.0)
 }
 
@@ -4264,23 +5716,66 @@ pub impl @Gio.IsDBusProxy for Service with as_gio_d_bus_proxy(self) {
 /// that both @changed_properties and @invalidated_properties are
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.DBusProxy.g-properties-changed.html>
-pub fn Service::connect_g_properties_changed(self : Service, f : (Service, @GLib.Variant, Array[String]) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsDBusProxy::connect_g_properties_changed(self, fn(s, a_0, a_1) { f(Service::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn Service::connect_g_properties_changed(
+  self : Service,
+  f : (Service, @GLib.Variant, Array[String]) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsDBusProxy::connect_g_properties_changed(
+    self,
+    fn(s, a_0, a_1) {
+      f(Service::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when a signal from the remote object and interface that @proxy is for, has been received.
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.DBusProxy.g-signal.html>
-pub fn Service::connect_g_signal(self : Service, f : (Service, String?, String, @GLib.Variant) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsDBusProxy::connect_g_signal(self, fn(s, a_0, a_1, a_2) { f(Service::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1, a_2) }, detail?, after?)
+pub fn Service::connect_g_signal(
+  self : Service,
+  f : (Service, String?, String, @GLib.Variant) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsDBusProxy::connect_g_signal(
+    self,
+    fn(s, a_0, a_1, a_2) {
+      f(
+        Service::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+        a_2,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Service with @Gio.IsDBusProxy::{as_gio_d_bus_proxy, call_sync, get_cached_property, cached_property_names, connection, default_timeout, interface_info, interface_name, name, name_owner, object_path, set_cached_property, set_default_timeout, set_interface_info, call_async}
+pub extend Service with @Gio.IsDBusProxy::{
+  as_gio_d_bus_proxy,
+  call_sync,
+  get_cached_property,
+  cached_property_names,
+  connection,
+  default_timeout,
+  interface_info,
+  interface_name,
+  name,
+  name_owner,
+  object_path,
+  set_cached_property,
+  set_default_timeout,
+  set_interface_info,
+  call_async,
+}
 
 ///|
-pub impl @GObject.IsObject for Service with as_gobject_object(self) {
+pub impl @GObject.IsObject for Service with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -4289,15 +5784,44 @@ pub impl @GObject.IsObject for Service with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn Service::connect_notify(self : Service, f : (Service, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(Service::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn Service::connect_notify(
+  self : Service,
+  f : (Service, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(Service::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend Service with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend Service with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
-pub impl @Gio.IsInitable for Service with as_gio_initable(self) {
+pub impl @Gio.IsInitable for Service with fn as_gio_initable(self) {
   @Gio.Initable::from_gobject(self.0)
 }
 
@@ -4305,7 +5829,7 @@ pub impl @Gio.IsInitable for Service with as_gio_initable(self) {
 pub extend Service with @Gio.IsInitable::{as_gio_initable, init_}
 
 ///|
-pub impl IsBackend for Service with as_secret_backend(self) {
+pub impl IsBackend for Service with fn as_secret_backend(self) {
   Backend::from_gobject(self.0)
 }
 
@@ -4313,30 +5837,45 @@ pub impl IsBackend for Service with as_secret_backend(self) {
 pub extend Service with IsBackend::{as_secret_backend}
 
 ///|
-pub impl @Gio.IsAsyncInitable for Service with as_gio_async_initable(self) {
+pub impl @Gio.IsAsyncInitable for Service with fn as_gio_async_initable(self) {
   @Gio.AsyncInitable::from_gobject(self.0)
 }
 
 ///|
-pub extend Service with @Gio.IsAsyncInitable::{as_gio_async_initable, new_finish, init_async}
+pub extend Service with @Gio.IsAsyncInitable::{
+  as_gio_async_initable,
+  new_finish,
+  init_async,
+}
 
 ///|
-pub impl @Gio.IsDBusInterface for Service with as_gio_d_bus_interface(self) {
+pub impl @Gio.IsDBusInterface for Service with fn as_gio_d_bus_interface(self) {
   @Gio.DBusInterface::from_gobject(self.0)
 }
 
 ///|
-pub extend Service with @Gio.IsDBusInterface::{as_gio_d_bus_interface, dup_object, info, set_object}
+pub extend Service with @Gio.IsDBusInterface::{
+  as_gio_d_bus_interface,
+  dup_object,
+  info,
+  set_object,
+}
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_secret_attributes_validate_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_secret_attributes_validate"
+extern "C" fn c_secret_attributes_validate_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_secret_attributes_validate"
 
 ///|
 /// Check if attributes are valid according to the provided schema.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.attributes_validate.html>
-pub fn attributes_validate(schema : Schema, attributes : @GLib.HashTable) -> Bool raise @LinuxRuntime.GError {
+pub fn attributes_validate(
+  schema : Schema,
+  attributes : @GLib.HashTable,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = schema.as_boxed()
   let arg_1 = attributes.as_boxed()
   let raw = c_secret_attributes_validate_function_(arg_0, arg_1)
@@ -4347,7 +5886,9 @@ pub fn attributes_validate(schema : Schema, attributes : @GLib.HashTable) -> Boo
 }
 
 ///|
-extern "C" fn c_secret_get_schema_function_(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_secret_get_schema"
+extern "C" fn c_secret_get_schema_function_(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_secret_get_schema"
 
 ///|
 /// Get a secret storage schema of the given @type.
@@ -4363,14 +5904,18 @@ pub fn get_schema(type_ : SchemaType) -> Schema {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_password_clear_finish_function_(p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_password_clear_finish"
+extern "C" fn c_secret_password_clear_finish_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_password_clear_finish"
 
 ///|
 /// Finish an asynchronous operation to remove passwords from the secret
 /// service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_clear_finish.html>
-pub fn password_clear_finish(result : &@Gio.IsAsyncResult) -> Bool raise @LinuxRuntime.GError {
+pub fn password_clear_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_password_clear_finish_function_(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -4380,16 +5925,26 @@ pub fn password_clear_finish(result : &@Gio.IsAsyncResult) -> Bool raise @LinuxR
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_secret_password_clearv_sync_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_password_clearv_sync"
+extern "C" fn c_secret_password_clearv_sync_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_password_clearv_sync"
 
 ///|
 /// Remove unlocked matching passwords from the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_clearv_sync.html>
-pub fn password_clearv_sync(schema : Schema?, attributes : @GLib.HashTable, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError {
+pub fn password_clearv_sync(
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  cancellable? : &@Gio.IsCancellable,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
-  let arg_2 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_password_clearv_sync_function_(arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -4400,13 +5955,17 @@ pub fn password_clearv_sync(schema : Schema?, attributes : @GLib.HashTable, canc
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_password_lookup_finish_function_(p_0 : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_password_lookup_finish"
+extern "C" fn c_secret_password_lookup_finish_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_password_lookup_finish"
 
 ///|
 /// Finish an asynchronous operation to lookup a password in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_lookup_finish.html>
-pub fn password_lookup_finish(result : &@Gio.IsAsyncResult) -> String raise @LinuxRuntime.GError {
+pub fn password_lookup_finish(
+  result : &@Gio.IsAsyncResult,
+) -> String raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_password_lookup_finish_function_(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -4416,16 +5975,26 @@ pub fn password_lookup_finish(result : &@Gio.IsAsyncResult) -> String raise @Lin
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_secret_password_lookupv_sync_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.GObjectHandle) -> String = "mbt_secret_password_lookupv_sync"
+extern "C" fn c_secret_password_lookupv_sync_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_secret_password_lookupv_sync"
 
 ///|
 /// Lookup a password in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_lookupv_sync.html>
-pub fn password_lookupv_sync(schema : Schema?, attributes : @GLib.HashTable, cancellable? : &@Gio.IsCancellable) -> String raise @LinuxRuntime.GError {
+pub fn password_lookupv_sync(
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  cancellable? : &@Gio.IsCancellable,
+) -> String raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
-  let arg_2 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
+  let arg_2 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
   let raw = c_secret_password_lookupv_sync_function_(arg_0, arg_1, arg_2)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -4436,13 +6005,17 @@ pub fn password_lookupv_sync(schema : Schema?, attributes : @GLib.HashTable, can
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_password_search_finish_function_(p_0 : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_password_search_finish"
+extern "C" fn c_secret_password_search_finish_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_password_search_finish"
 
 ///|
 /// Finish an asynchronous operation to search for items in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_search_finish.html>
-pub fn password_search_finish(result : &@Gio.IsAsyncResult) -> Array[Retrievable] raise @LinuxRuntime.GError {
+pub fn password_search_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Array[Retrievable] raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_password_search_finish_function_(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -4452,17 +6025,34 @@ pub fn password_search_finish(result : &@Gio.IsAsyncResult) -> Array[Retrievable
 
 ///|
 #borrow(p_0, p_1, p_3)
-extern "C" fn c_secret_password_searchv_sync_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt, p_3 : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_password_searchv_sync"
+extern "C" fn c_secret_password_searchv_sync_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_secret_password_searchv_sync"
 
 ///|
 /// Search for items in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_searchv_sync.html>
-pub fn password_searchv_sync(schema : Schema?, attributes : @GLib.HashTable, flags? : SearchFlags = SearchFlags::empty(), cancellable? : &@Gio.IsCancellable) -> Array[Retrievable] raise @LinuxRuntime.GError {
+pub fn password_searchv_sync(
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  flags~ : SearchFlags = SearchFlags::empty(),
+  cancellable? : &@Gio.IsCancellable,
+) -> Array[Retrievable] raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
-  let arg_3 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_password_searchv_sync_function_(arg_0, arg_1, flags.raw, arg_3)
+  let arg_3 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_password_searchv_sync_function_(
+    arg_0,
+    arg_1,
+    flags.raw,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_gobject(arg_3)
@@ -4472,13 +6062,17 @@ pub fn password_searchv_sync(schema : Schema?, attributes : @GLib.HashTable, fla
 
 ///|
 #borrow(p_0)
-extern "C" fn c_secret_password_store_finish_function_(p_0 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_password_store_finish"
+extern "C" fn c_secret_password_store_finish_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_password_store_finish"
 
 ///|
 /// Finish asynchronous operation to store a password in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_store_finish.html>
-pub fn password_store_finish(result : &@Gio.IsAsyncResult) -> Bool raise @LinuxRuntime.GError {
+pub fn password_store_finish(
+  result : &@Gio.IsAsyncResult,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(result)
   let raw = c_secret_password_store_finish_function_(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -4488,20 +6082,38 @@ pub fn password_store_finish(result : &@Gio.IsAsyncResult) -> Bool raise @LinuxR
 
 ///|
 #borrow(p_0, p_1, p_2, p_3, p_4, p_5)
-extern "C" fn c_secret_password_storev_binary_sync_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : String, p_3 : String, p_4 : @LinuxRuntime.BoxedHandle, p_5 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_password_storev_binary_sync"
+extern "C" fn c_secret_password_storev_binary_sync_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : String,
+  p_3 : String,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_password_storev_binary_sync"
 
 ///|
 /// Store a password in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_storev_binary_sync.html>
-pub fn password_storev_binary_sync(schema : Schema?, attributes : @GLib.HashTable, collection : String?, label : String, value : Value, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError {
+pub fn password_storev_binary_sync(
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  collection : String?,
+  label : String,
+  value : Value,
+  cancellable? : &@Gio.IsCancellable,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
   let arg_2 = @LinuxRuntime.string_or_null(collection)
   let arg_3 = label
   let arg_4 = value.as_boxed()
-  let arg_5 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_password_storev_binary_sync_function_(arg_0, arg_1, arg_2, arg_3, arg_4, arg_5)
+  let arg_5 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_password_storev_binary_sync_function_(
+    arg_0, arg_1, arg_2, arg_3, arg_4, arg_5,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)
@@ -4514,20 +6126,38 @@ pub fn password_storev_binary_sync(schema : Schema?, attributes : @GLib.HashTabl
 
 ///|
 #borrow(p_0, p_1, p_2, p_3, p_4, p_5)
-extern "C" fn c_secret_password_storev_sync_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : String, p_3 : String, p_4 : String, p_5 : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_secret_password_storev_sync"
+extern "C" fn c_secret_password_storev_sync_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : String,
+  p_3 : String,
+  p_4 : String,
+  p_5 : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_secret_password_storev_sync"
 
 ///|
 /// Store a password in the secret service.
 ///
 /// Docs: <https://gnome.pages.gitlab.gnome.org/libsecret/libsecret-1/func.password_storev_sync.html>
-pub fn password_storev_sync(schema : Schema?, attributes : @GLib.HashTable, collection : String?, label : String, password : String, cancellable? : &@Gio.IsCancellable) -> Bool raise @LinuxRuntime.GError {
+pub fn password_storev_sync(
+  schema : Schema?,
+  attributes : @GLib.HashTable,
+  collection : String?,
+  label : String,
+  password : String,
+  cancellable? : &@Gio.IsCancellable,
+) -> Bool raise @LinuxRuntime.GError {
   let arg_0 = @LinuxRuntime.boxed_or_none(schema.map(fn(x) { x.as_boxed() }))
   let arg_1 = attributes.as_boxed()
   let arg_2 = @LinuxRuntime.string_or_null(collection)
   let arg_3 = label
   let arg_4 = password
-  let arg_5 = @LinuxRuntime.gobject_or_none(cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }))
-  let raw = c_secret_password_storev_sync_function_(arg_0, arg_1, arg_2, arg_3, arg_4, arg_5)
+  let arg_5 = @LinuxRuntime.gobject_or_none(
+    cancellable.map(fn(x) { @LinuxRuntime.IsGObject::as_gobject(x) }),
+  )
+  let raw = c_secret_password_storev_sync_function_(
+    arg_0, arg_1, arg_2, arg_3, arg_4, arg_5,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_string(arg_2)

@@ -13,21 +13,23 @@ extern "C" fn c_Font_get_type() -> UInt64 = "mbt_pangocairo_pango_cairo_font_get
 ///|
 /// Methods of `Font`, available on it and every subtype; `as_pangocairo_font` upcasts.
 pub(open) trait IsFont: @LinuxRuntime.IsGObject {
-  as_pangocairo_font(Self) -> Font
+  fn as_pangocairo_font(Self) -> Font
   /// Gets the `cairo_scaled_font_t` used by @font.
   /// The scaled font can be referenced and kept using
   /// cairo_scaled_font_reference().
   ///
   /// Docs: <https://docs.gtk.org/PangoCairo/method.Font.get_scaled_font.html>
-  scaled_font(Self) -> @Cairo.ScaledFont? = _
+  fn scaled_font(Self) -> @Cairo.ScaledFont? = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_cairo_font_get_scaled_font_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_font_get_scaled_font"
+extern "C" fn c_pango_cairo_font_get_scaled_font_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_font_get_scaled_font"
 
 ///|
-impl IsFont with scaled_font(self) {
+impl IsFont with fn scaled_font(self) {
   let self_h = self.as_pangocairo_font().0
   let raw = c_pango_cairo_font_get_scaled_font_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -35,12 +37,19 @@ impl IsFont with scaled_font(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Font with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Font with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Font with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Font with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
@@ -50,12 +59,12 @@ pub fn Font::tap(self : Font, f : (Font) -> Unit raise?) -> Font raise? {
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Font with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Font with fn from_gobject(h) {
   Font(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Font with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Font with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Font_get_type())
 }
 
@@ -69,7 +78,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Font::cast(obj : S) -> Font? {
 }
 
 ///|
-pub impl Eq for Font with equal(self, other) {
+pub impl Eq for Font with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -77,7 +86,7 @@ pub impl Eq for Font with equal(self, other) {
 pub extend Font with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Font with hash_combine(self, hasher) {
+pub impl Hash for Font with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -85,7 +94,7 @@ pub impl Hash for Font with hash_combine(self, hasher) {
 pub extend Font with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Font with output(self, logger) {
+pub impl Show for Font with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -93,7 +102,7 @@ pub impl Show for Font with output(self, logger) {
 pub extend Font with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Font with to_repr(self) {
+pub impl @debug.Debug for Font with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -101,7 +110,7 @@ pub impl @debug.Debug for Font with to_repr(self) {
 pub extend Font with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFont for Font with as_pangocairo_font(self) {
+pub impl IsFont for Font with fn as_pangocairo_font(self) {
   self
 }
 
@@ -121,31 +130,33 @@ extern "C" fn c_FontMap_get_type() -> UInt64 = "mbt_pangocairo_pango_cairo_font_
 ///|
 /// Methods of `FontMap`, available on it and every subtype; `as_pangocairo_font_map` upcasts.
 pub(open) trait IsFontMap: @LinuxRuntime.IsGObject {
-  as_pangocairo_font_map(Self) -> FontMap
+  fn as_pangocairo_font_map(Self) -> FontMap
   /// Gets the type of Cairo font backend that @fontmap uses.
   ///
   /// Docs: <https://docs.gtk.org/PangoCairo/method.FontMap.get_font_type.html>
-  font_type(Self) -> @Cairo.FontType = _
+  fn font_type(Self) -> @Cairo.FontType = _
   /// Gets the resolution for the fontmap.
   ///
   /// Docs: <https://docs.gtk.org/PangoCairo/method.FontMap.get_resolution.html>
-  resolution(Self) -> Double = _
+  fn resolution(Self) -> Double = _
   /// Sets a default `PangoCairoFontMap` to use with Cairo.
   ///
   /// Docs: <https://docs.gtk.org/PangoCairo/method.FontMap.set_default.html>
-  set_default(Self) -> Unit = _
+  fn set_default(Self) -> Unit = _
   /// Sets the resolution for the fontmap.
   ///
   /// Docs: <https://docs.gtk.org/PangoCairo/method.FontMap.set_resolution.html>
-  set_resolution(Self, Double) -> Unit = _
+  fn set_resolution(Self, Double) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_cairo_font_map_get_font_type_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_pangocairo_pango_cairo_font_map_get_font_type"
+extern "C" fn c_pango_cairo_font_map_get_font_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_pangocairo_pango_cairo_font_map_get_font_type"
 
 ///|
-impl IsFontMap with font_type(self) {
+impl IsFontMap with fn font_type(self) {
   let self_h = self.as_pangocairo_font_map().0
   let raw = c_pango_cairo_font_map_get_font_type_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -154,10 +165,12 @@ impl IsFontMap with font_type(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_cairo_font_map_get_resolution_method_(self_h : @LinuxRuntime.GObjectHandle) -> Double = "mbt_pangocairo_pango_cairo_font_map_get_resolution"
+extern "C" fn c_pango_cairo_font_map_get_resolution_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Double = "mbt_pangocairo_pango_cairo_font_map_get_resolution"
 
 ///|
-impl IsFontMap with resolution(self) {
+impl IsFontMap with fn resolution(self) {
   let self_h = self.as_pangocairo_font_map().0
   let raw = c_pango_cairo_font_map_get_resolution_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -166,10 +179,12 @@ impl IsFontMap with resolution(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_cairo_font_map_set_default_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pangocairo_pango_cairo_font_map_set_default"
+extern "C" fn c_pango_cairo_font_map_set_default_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_font_map_set_default"
 
 ///|
-impl IsFontMap with set_default(self) {
+impl IsFontMap with fn set_default(self) {
   let self_h = self.as_pangocairo_font_map().0
   c_pango_cairo_font_map_set_default_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -177,10 +192,13 @@ impl IsFontMap with set_default(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_pango_cairo_font_map_set_resolution_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Double) -> Unit = "mbt_pangocairo_pango_cairo_font_map_set_resolution"
+extern "C" fn c_pango_cairo_font_map_set_resolution_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Double,
+) -> Unit = "mbt_pangocairo_pango_cairo_font_map_set_resolution"
 
 ///|
-impl IsFontMap with set_resolution(self, dpi : Double) {
+impl IsFontMap with fn set_resolution(self, dpi : Double) {
   let self_h = self.as_pangocairo_font_map().0
   c_pango_cairo_font_map_set_resolution_method_(self_h, dpi)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -217,40 +235,56 @@ pub fn FontMap::new() -> @Pango.FontMap {
 }
 
 ///|
-extern "C" fn c_pango_cairo_font_map_new_for_font_type_function_FontMap(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_font_map_new_for_font_type"
+extern "C" fn c_pango_cairo_font_map_new_for_font_type_function_FontMap(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_font_map_new_for_font_type"
 
 ///|
 /// Creates a new `PangoCairoFontMap` object of the type suitable
 /// to be used with cairo font backend of type @fonttype.
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/type_func.FontMap.new_for_font_type.html>
-pub fn FontMap::new_for_font_type(fonttype : @Cairo.FontType) -> @Pango.FontMap? {
-  let raw = c_pango_cairo_font_map_new_for_font_type_function_FontMap(fonttype.to_raw())
+pub fn FontMap::new_for_font_type(
+  fonttype : @Cairo.FontType,
+) -> @Pango.FontMap? {
+  let raw = c_pango_cairo_font_map_new_for_font_type_function_FontMap(
+    fonttype.to_raw(),
+  )
   @LinuxRuntime.adopt_gobject(raw).map(@Pango.FontMap::from_gobject)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for FontMap with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for FontMap with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend FontMap with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend FontMap with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn FontMap::tap(self : FontMap, f : (FontMap) -> Unit raise?) -> FontMap raise? {
+pub fn FontMap::tap(
+  self : FontMap,
+  f : (FontMap) -> Unit raise?,
+) -> FontMap raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontMap with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for FontMap with fn from_gobject(h) {
   FontMap(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for FontMap with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for FontMap with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_FontMap_get_type())
 }
 
@@ -264,7 +298,7 @@ pub fn[S : @LinuxRuntime.IsGObject] FontMap::cast(obj : S) -> FontMap? {
 }
 
 ///|
-pub impl Eq for FontMap with equal(self, other) {
+pub impl Eq for FontMap with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -272,7 +306,7 @@ pub impl Eq for FontMap with equal(self, other) {
 pub extend FontMap with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for FontMap with hash_combine(self, hasher) {
+pub impl Hash for FontMap with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -280,7 +314,7 @@ pub impl Hash for FontMap with hash_combine(self, hasher) {
 pub extend FontMap with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for FontMap with output(self, logger) {
+pub impl Show for FontMap with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -288,7 +322,7 @@ pub impl Show for FontMap with output(self, logger) {
 pub extend FontMap with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for FontMap with to_repr(self) {
+pub impl @debug.Debug for FontMap with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -296,23 +330,33 @@ pub impl @debug.Debug for FontMap with to_repr(self) {
 pub extend FontMap with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsFontMap for FontMap with as_pangocairo_font_map(self) {
+pub impl IsFontMap for FontMap with fn as_pangocairo_font_map(self) {
   self
 }
 
 ///|
-pub extend FontMap with IsFontMap::{as_pangocairo_font_map, font_type, resolution, set_default, set_resolution}
+pub extend FontMap with IsFontMap::{
+  as_pangocairo_font_map,
+  font_type,
+  resolution,
+  set_default,
+  set_resolution,
+}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_cairo_context_get_font_options_function_(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_context_get_font_options"
+extern "C" fn c_pango_cairo_context_get_font_options_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_context_get_font_options"
 
 ///|
 /// Retrieves any font rendering options previously set with
 /// [func@PangoCairo.context_set_font_options].
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/func.context_get_font_options.html>
-pub fn context_get_font_options(context : &@Pango.IsContext) -> @Cairo.FontOptions? {
+pub fn context_get_font_options(
+  context : &@Pango.IsContext,
+) -> @Cairo.FontOptions? {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let raw = c_pango_cairo_context_get_font_options_function_(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -321,7 +365,9 @@ pub fn context_get_font_options(context : &@Pango.IsContext) -> @Cairo.FontOptio
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_cairo_context_get_resolution_function_(p_0 : @LinuxRuntime.GObjectHandle) -> Double = "mbt_pangocairo_pango_cairo_context_get_resolution"
+extern "C" fn c_pango_cairo_context_get_resolution_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Double = "mbt_pangocairo_pango_cairo_context_get_resolution"
 
 ///|
 /// Gets the resolution for the context.
@@ -336,13 +382,19 @@ pub fn context_get_resolution(context : &@Pango.IsContext) -> Double {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_cairo_context_set_font_options_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pangocairo_pango_cairo_context_set_font_options"
+extern "C" fn c_pango_cairo_context_set_font_options_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_context_set_font_options"
 
 ///|
 /// Sets the font options used when rendering text with this context.
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/func.context_set_font_options.html>
-pub fn context_set_font_options(context : &@Pango.IsContext, options? : @Cairo.FontOptions) -> Unit {
+pub fn context_set_font_options(
+  context : &@Pango.IsContext,
+  options? : @Cairo.FontOptions,
+) -> Unit {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   let arg_1 = @LinuxRuntime.boxed_or_none(options.map(fn(x) { x.as_boxed() }))
   c_pango_cairo_context_set_font_options_function_(arg_0, arg_1)
@@ -352,13 +404,19 @@ pub fn context_set_font_options(context : &@Pango.IsContext, options? : @Cairo.F
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_cairo_context_set_resolution_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Double) -> Unit = "mbt_pangocairo_pango_cairo_context_set_resolution"
+extern "C" fn c_pango_cairo_context_set_resolution_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Double,
+) -> Unit = "mbt_pangocairo_pango_cairo_context_set_resolution"
 
 ///|
 /// Sets the resolution for the context.
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/func.context_set_resolution.html>
-pub fn context_set_resolution(context : &@Pango.IsContext, dpi : Double) -> Unit {
+pub fn context_set_resolution(
+  context : &@Pango.IsContext,
+  dpi : Double,
+) -> Unit {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(context)
   c_pango_cairo_context_set_resolution_function_(arg_0, dpi)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -366,7 +424,9 @@ pub fn context_set_resolution(context : &@Pango.IsContext, dpi : Double) -> Unit
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_cairo_create_context_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_create_context"
+extern "C" fn c_pango_cairo_create_context_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_create_context"
 
 ///|
 /// Creates a context object set up to match the current transformation
@@ -385,7 +445,9 @@ pub fn create_context(cr : @Cairo.Context) -> @Pango.Context {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_cairo_create_layout_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_create_layout"
+extern "C" fn c_pango_cairo_create_layout_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_pangocairo_pango_cairo_create_layout"
 
 ///|
 /// Creates a layout object set up to match the current transformation
@@ -404,7 +466,13 @@ pub fn create_layout(cr : @Cairo.Context) -> @Pango.Layout {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_cairo_error_underline_path_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double, p_2 : Double, p_3 : Double, p_4 : Double) -> Unit = "mbt_pangocairo_pango_cairo_error_underline_path"
+extern "C" fn c_pango_cairo_error_underline_path_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Double,
+  p_4 : Double,
+) -> Unit = "mbt_pangocairo_pango_cairo_error_underline_path"
 
 ///|
 /// Add a squiggly line to the current path in the specified cairo context that
@@ -412,7 +480,13 @@ extern "C" fn c_pango_cairo_error_underline_path_function_(p_0 : @LinuxRuntime.B
 /// to indicate a spelling error.
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/func.error_underline_path.html>
-pub fn error_underline_path(cr : @Cairo.Context, x : Double, y : Double, width : Double, height : Double) -> Unit {
+pub fn error_underline_path(
+  cr : @Cairo.Context,
+  x : Double,
+  y : Double,
+  width : Double,
+  height : Double,
+) -> Unit {
   let arg_0 = cr.as_boxed()
   c_pango_cairo_error_underline_path_function_(arg_0, x, y, width, height)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -420,14 +494,22 @@ pub fn error_underline_path(cr : @Cairo.Context, x : Double, y : Double, width :
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_pango_cairo_glyph_string_path_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pangocairo_pango_cairo_glyph_string_path"
+extern "C" fn c_pango_cairo_glyph_string_path_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_glyph_string_path"
 
 ///|
 /// Adds the glyphs in @glyphs to the current path in the specified
 /// cairo context.
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/func.glyph_string_path.html>
-pub fn glyph_string_path(cr : @Cairo.Context, font : &@Pango.IsFont, glyphs : @Pango.GlyphString) -> Unit {
+pub fn glyph_string_path(
+  cr : @Cairo.Context,
+  font : &@Pango.IsFont,
+  glyphs : @Pango.GlyphString,
+) -> Unit {
   let arg_0 = cr.as_boxed()
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(font)
   let arg_2 = glyphs.as_boxed()
@@ -439,7 +521,10 @@ pub fn glyph_string_path(cr : @Cairo.Context, font : &@Pango.IsFont, glyphs : @P
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_cairo_layout_line_path_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pangocairo_pango_cairo_layout_line_path"
+extern "C" fn c_pango_cairo_layout_line_path_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_layout_line_path"
 
 ///|
 /// Adds the text in `PangoLayoutLine` to the current path in the
@@ -456,7 +541,10 @@ pub fn layout_line_path(cr : @Cairo.Context, line : @Pango.LayoutLine) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_cairo_layout_path_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pangocairo_pango_cairo_layout_path"
+extern "C" fn c_pango_cairo_layout_path_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_layout_path"
 
 ///|
 /// Adds the text in a `PangoLayout` to the current path in the
@@ -473,7 +561,13 @@ pub fn layout_path(cr : @Cairo.Context, layout : &@Pango.IsLayout) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_pango_cairo_show_error_underline_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double, p_2 : Double, p_3 : Double, p_4 : Double) -> Unit = "mbt_pangocairo_pango_cairo_show_error_underline"
+extern "C" fn c_pango_cairo_show_error_underline_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Double,
+  p_4 : Double,
+) -> Unit = "mbt_pangocairo_pango_cairo_show_error_underline"
 
 ///|
 /// Draw a squiggly line in the specified cairo context that approximately
@@ -481,7 +575,13 @@ extern "C" fn c_pango_cairo_show_error_underline_function_(p_0 : @LinuxRuntime.B
 /// spelling error.
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/func.show_error_underline.html>
-pub fn show_error_underline(cr : @Cairo.Context, x : Double, y : Double, width : Double, height : Double) -> Unit {
+pub fn show_error_underline(
+  cr : @Cairo.Context,
+  x : Double,
+  y : Double,
+  width : Double,
+  height : Double,
+) -> Unit {
   let arg_0 = cr.as_boxed()
   c_pango_cairo_show_error_underline_function_(arg_0, x, y, width, height)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -489,13 +589,21 @@ pub fn show_error_underline(cr : @Cairo.Context, x : Double, y : Double, width :
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_pango_cairo_show_glyph_item_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pangocairo_pango_cairo_show_glyph_item"
+extern "C" fn c_pango_cairo_show_glyph_item_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_show_glyph_item"
 
 ///|
 /// Draws the glyphs in @glyph_item in the specified cairo context,
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/func.show_glyph_item.html>
-pub fn show_glyph_item(cr : @Cairo.Context, text : String, glyph_item : @Pango.GlyphItem) -> Unit {
+pub fn show_glyph_item(
+  cr : @Cairo.Context,
+  text : String,
+  glyph_item : @Pango.GlyphItem,
+) -> Unit {
   let arg_0 = cr.as_boxed()
   let arg_1 = text
   let arg_2 = glyph_item.as_boxed()
@@ -507,13 +615,21 @@ pub fn show_glyph_item(cr : @Cairo.Context, text : String, glyph_item : @Pango.G
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_pango_cairo_show_glyph_string_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle, p_2 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pangocairo_pango_cairo_show_glyph_string"
+extern "C" fn c_pango_cairo_show_glyph_string_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_show_glyph_string"
 
 ///|
 /// Draws the glyphs in @glyphs in the specified cairo context.
 ///
 /// Docs: <https://docs.gtk.org/PangoCairo/func.show_glyph_string.html>
-pub fn show_glyph_string(cr : @Cairo.Context, font : &@Pango.IsFont, glyphs : @Pango.GlyphString) -> Unit {
+pub fn show_glyph_string(
+  cr : @Cairo.Context,
+  font : &@Pango.IsFont,
+  glyphs : @Pango.GlyphString,
+) -> Unit {
   let arg_0 = cr.as_boxed()
   let arg_1 = @LinuxRuntime.IsGObject::as_gobject(font)
   let arg_2 = glyphs.as_boxed()
@@ -525,7 +641,10 @@ pub fn show_glyph_string(cr : @Cairo.Context, font : &@Pango.IsFont, glyphs : @P
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_cairo_show_layout_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pangocairo_pango_cairo_show_layout"
+extern "C" fn c_pango_cairo_show_layout_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_show_layout"
 
 ///|
 /// Draws a `PangoLayout` in the specified cairo context.
@@ -541,7 +660,10 @@ pub fn show_layout(cr : @Cairo.Context, layout : &@Pango.IsLayout) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_cairo_show_layout_line_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_pangocairo_pango_cairo_show_layout_line"
+extern "C" fn c_pango_cairo_show_layout_line_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_show_layout_line"
 
 ///|
 /// Draws a `PangoLayoutLine` in the specified cairo context.
@@ -557,7 +679,10 @@ pub fn show_layout_line(cr : @Cairo.Context, line : @Pango.LayoutLine) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_cairo_update_context_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pangocairo_pango_cairo_update_context"
+extern "C" fn c_pango_cairo_update_context_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_update_context"
 
 ///|
 /// Updates a `PangoContext` previously created for use with Cairo to
@@ -575,7 +700,10 @@ pub fn update_context(cr : @Cairo.Context, context : &@Pango.IsContext) -> Unit 
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_pango_cairo_update_layout_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_pangocairo_pango_cairo_update_layout"
+extern "C" fn c_pango_cairo_update_layout_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_pangocairo_pango_cairo_update_layout"
 
 ///|
 /// Updates the private `PangoContext` of a `PangoLayout` created with

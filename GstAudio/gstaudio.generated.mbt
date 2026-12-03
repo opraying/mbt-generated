@@ -36,7 +36,7 @@ pub const AUDIO_CONVERTER_OPT_RESAMPLER_METHOD : String = "GstAudioConverter.res
 
 ///|
 /// Default maximum number of errors tolerated before signaling error.
-pub const AUDIO_DECODER_MAX_ERRORS : Int = -1
+pub const AUDIO_DECODER_MAX_ERRORS : Int32 = -1
 
 ///|
 /// The name of the templates for the sink pad.
@@ -48,7 +48,7 @@ pub const AUDIO_DECODER_SRC_NAME : String = "src"
 
 ///|
 /// Standard number of channels used in consumer audio.
-pub const AUDIO_DEF_CHANNELS : Int = 2
+pub const AUDIO_DEF_CHANNELS : Int32 = 2
 
 ///|
 /// Standard format used in consumer audio.
@@ -56,7 +56,7 @@ pub const AUDIO_DEF_FORMAT : String = "S16LE"
 
 ///|
 /// Standard sampling rate used in consumer audio.
-pub const AUDIO_DEF_RATE : Int = 44100
+pub const AUDIO_DEF_RATE : Int32 = 44100
 
 ///|
 /// the name of the templates for the sink pad
@@ -134,15 +134,15 @@ pub const AUDIO_RESAMPLER_OPT_TRANSITION_BANDWIDTH : String = "GstAudioResampler
 
 ///|
 /// `AUDIO_RESAMPLER_QUALITY_DEFAULT` (GIR constant).
-pub const AUDIO_RESAMPLER_QUALITY_DEFAULT : Int = 4
+pub const AUDIO_RESAMPLER_QUALITY_DEFAULT : Int32 = 4
 
 ///|
 /// `AUDIO_RESAMPLER_QUALITY_MAX` (GIR constant).
-pub const AUDIO_RESAMPLER_QUALITY_MAX : Int = 10
+pub const AUDIO_RESAMPLER_QUALITY_MAX : Int32 = 10
 
 ///|
 /// `AUDIO_RESAMPLER_QUALITY_MIN` (GIR constant).
-pub const AUDIO_RESAMPLER_QUALITY_MIN : Int = 0
+pub const AUDIO_RESAMPLER_QUALITY_MIN : Int32 = 0
 
 ///|
 /// List of all DSD formats, for use in template caps strings.
@@ -154,7 +154,7 @@ pub const DSD_MEDIA_TYPE : String = "audio/x-dsd"
 
 ///|
 /// Silence pattern for DSD data.
-pub const DSD_SILENCE_PATTERN_BYTE : Int = 105
+pub const DSD_SILENCE_PATTERN_BYTE : Int32 = 105
 
 ///|
 /// This metadata stays relevant as long as channels are unchanged.
@@ -182,12 +182,14 @@ pub(all) enum AudioBaseSinkDiscontReason {
   SyncLatency
   Alignment
   DeviceFailure
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioBaseSinkDiscontReason` value.
-pub fn AudioBaseSinkDiscontReason::to_raw(self : AudioBaseSinkDiscontReason) -> Int {
+pub fn AudioBaseSinkDiscontReason::to_raw(
+  self : AudioBaseSinkDiscontReason,
+) -> Int32 {
   match self {
     NoDiscont => 0
     NewCaps => 1
@@ -201,7 +203,9 @@ pub fn AudioBaseSinkDiscontReason::to_raw(self : AudioBaseSinkDiscontReason) -> 
 
 ///|
 /// Map a C `GstAudioBaseSinkDiscontReason` value; unknown values become `Unknown(raw)`.
-pub fn AudioBaseSinkDiscontReason::from_raw(raw : Int) -> AudioBaseSinkDiscontReason {
+pub fn AudioBaseSinkDiscontReason::from_raw(
+  raw : Int32,
+) -> AudioBaseSinkDiscontReason {
   match raw {
     0 => NoDiscont
     1 => NewCaps
@@ -214,7 +218,7 @@ pub fn AudioBaseSinkDiscontReason::from_raw(raw : Int) -> AudioBaseSinkDiscontRe
 }
 
 ///|
-pub impl Eq for AudioBaseSinkDiscontReason with equal(self, other) {
+pub impl Eq for AudioBaseSinkDiscontReason with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -222,7 +226,7 @@ pub impl Eq for AudioBaseSinkDiscontReason with equal(self, other) {
 pub extend AudioBaseSinkDiscontReason with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioBaseSinkDiscontReason with hash_combine(self, hasher) {
+pub impl Hash for AudioBaseSinkDiscontReason with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -230,7 +234,7 @@ pub impl Hash for AudioBaseSinkDiscontReason with hash_combine(self, hasher) {
 pub extend AudioBaseSinkDiscontReason with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioBaseSinkDiscontReason with output(self, logger) {
+pub impl Show for AudioBaseSinkDiscontReason with fn output(self, logger) {
   let name = match self {
     NoDiscont => "AudioBaseSinkDiscontReason::NoDiscont"
     NewCaps => "AudioBaseSinkDiscontReason::NewCaps"
@@ -247,7 +251,7 @@ pub impl Show for AudioBaseSinkDiscontReason with output(self, logger) {
 pub extend AudioBaseSinkDiscontReason with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioBaseSinkDiscontReason with to_repr(self) {
+pub impl @debug.Debug for AudioBaseSinkDiscontReason with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -262,12 +266,14 @@ pub(all) enum AudioBaseSinkSlaveMethod {
   Skew
   None
   Custom
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioBaseSinkSlaveMethod` value.
-pub fn AudioBaseSinkSlaveMethod::to_raw(self : AudioBaseSinkSlaveMethod) -> Int {
+pub fn AudioBaseSinkSlaveMethod::to_raw(
+  self : AudioBaseSinkSlaveMethod,
+) -> Int32 {
   match self {
     Resample => 0
     Skew => 1
@@ -279,7 +285,9 @@ pub fn AudioBaseSinkSlaveMethod::to_raw(self : AudioBaseSinkSlaveMethod) -> Int 
 
 ///|
 /// Map a C `GstAudioBaseSinkSlaveMethod` value; unknown values become `Unknown(raw)`.
-pub fn AudioBaseSinkSlaveMethod::from_raw(raw : Int) -> AudioBaseSinkSlaveMethod {
+pub fn AudioBaseSinkSlaveMethod::from_raw(
+  raw : Int32,
+) -> AudioBaseSinkSlaveMethod {
   match raw {
     0 => Resample
     1 => Skew
@@ -290,7 +298,7 @@ pub fn AudioBaseSinkSlaveMethod::from_raw(raw : Int) -> AudioBaseSinkSlaveMethod
 }
 
 ///|
-pub impl Eq for AudioBaseSinkSlaveMethod with equal(self, other) {
+pub impl Eq for AudioBaseSinkSlaveMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -298,7 +306,7 @@ pub impl Eq for AudioBaseSinkSlaveMethod with equal(self, other) {
 pub extend AudioBaseSinkSlaveMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioBaseSinkSlaveMethod with hash_combine(self, hasher) {
+pub impl Hash for AudioBaseSinkSlaveMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -306,7 +314,7 @@ pub impl Hash for AudioBaseSinkSlaveMethod with hash_combine(self, hasher) {
 pub extend AudioBaseSinkSlaveMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioBaseSinkSlaveMethod with output(self, logger) {
+pub impl Show for AudioBaseSinkSlaveMethod with fn output(self, logger) {
   let name = match self {
     Resample => "AudioBaseSinkSlaveMethod::Resample"
     Skew => "AudioBaseSinkSlaveMethod::Skew"
@@ -321,7 +329,7 @@ pub impl Show for AudioBaseSinkSlaveMethod with output(self, logger) {
 pub extend AudioBaseSinkSlaveMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioBaseSinkSlaveMethod with to_repr(self) {
+pub impl @debug.Debug for AudioBaseSinkSlaveMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -336,12 +344,12 @@ pub(all) enum AudioBaseSrcSlaveMethod {
   ReTimestamp
   Skew
   None
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioBaseSrcSlaveMethod` value.
-pub fn AudioBaseSrcSlaveMethod::to_raw(self : AudioBaseSrcSlaveMethod) -> Int {
+pub fn AudioBaseSrcSlaveMethod::to_raw(self : AudioBaseSrcSlaveMethod) -> Int32 {
   match self {
     Resample => 0
     ReTimestamp => 1
@@ -353,7 +361,9 @@ pub fn AudioBaseSrcSlaveMethod::to_raw(self : AudioBaseSrcSlaveMethod) -> Int {
 
 ///|
 /// Map a C `GstAudioBaseSrcSlaveMethod` value; unknown values become `Unknown(raw)`.
-pub fn AudioBaseSrcSlaveMethod::from_raw(raw : Int) -> AudioBaseSrcSlaveMethod {
+pub fn AudioBaseSrcSlaveMethod::from_raw(
+  raw : Int32,
+) -> AudioBaseSrcSlaveMethod {
   match raw {
     0 => Resample
     1 => ReTimestamp
@@ -364,7 +374,7 @@ pub fn AudioBaseSrcSlaveMethod::from_raw(raw : Int) -> AudioBaseSrcSlaveMethod {
 }
 
 ///|
-pub impl Eq for AudioBaseSrcSlaveMethod with equal(self, other) {
+pub impl Eq for AudioBaseSrcSlaveMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -372,7 +382,7 @@ pub impl Eq for AudioBaseSrcSlaveMethod with equal(self, other) {
 pub extend AudioBaseSrcSlaveMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioBaseSrcSlaveMethod with hash_combine(self, hasher) {
+pub impl Hash for AudioBaseSrcSlaveMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -380,7 +390,7 @@ pub impl Hash for AudioBaseSrcSlaveMethod with hash_combine(self, hasher) {
 pub extend AudioBaseSrcSlaveMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioBaseSrcSlaveMethod with output(self, logger) {
+pub impl Show for AudioBaseSrcSlaveMethod with fn output(self, logger) {
   let name = match self {
     Resample => "AudioBaseSrcSlaveMethod::Resample"
     ReTimestamp => "AudioBaseSrcSlaveMethod::ReTimestamp"
@@ -395,7 +405,7 @@ pub impl Show for AudioBaseSrcSlaveMethod with output(self, logger) {
 pub extend AudioBaseSrcSlaveMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioBaseSrcSlaveMethod with to_repr(self) {
+pub impl @debug.Debug for AudioBaseSrcSlaveMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -408,12 +418,12 @@ pub extend AudioBaseSrcSlaveMethod with @debug.Debug::{to_repr}
 pub(all) enum AudioCdSrcMode {
   Normal
   Continuous
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioCdSrcMode` value.
-pub fn AudioCdSrcMode::to_raw(self : AudioCdSrcMode) -> Int {
+pub fn AudioCdSrcMode::to_raw(self : AudioCdSrcMode) -> Int32 {
   match self {
     Normal => 0
     Continuous => 1
@@ -423,7 +433,7 @@ pub fn AudioCdSrcMode::to_raw(self : AudioCdSrcMode) -> Int {
 
 ///|
 /// Map a C `GstAudioCdSrcMode` value; unknown values become `Unknown(raw)`.
-pub fn AudioCdSrcMode::from_raw(raw : Int) -> AudioCdSrcMode {
+pub fn AudioCdSrcMode::from_raw(raw : Int32) -> AudioCdSrcMode {
   match raw {
     0 => Normal
     1 => Continuous
@@ -432,7 +442,7 @@ pub fn AudioCdSrcMode::from_raw(raw : Int) -> AudioCdSrcMode {
 }
 
 ///|
-pub impl Eq for AudioCdSrcMode with equal(self, other) {
+pub impl Eq for AudioCdSrcMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -440,7 +450,7 @@ pub impl Eq for AudioCdSrcMode with equal(self, other) {
 pub extend AudioCdSrcMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioCdSrcMode with hash_combine(self, hasher) {
+pub impl Hash for AudioCdSrcMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -448,7 +458,7 @@ pub impl Hash for AudioCdSrcMode with hash_combine(self, hasher) {
 pub extend AudioCdSrcMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioCdSrcMode with output(self, logger) {
+pub impl Show for AudioCdSrcMode with fn output(self, logger) {
   let name = match self {
     Normal => "AudioCdSrcMode::Normal"
     Continuous => "AudioCdSrcMode::Continuous"
@@ -461,7 +471,7 @@ pub impl Show for AudioCdSrcMode with output(self, logger) {
 pub extend AudioCdSrcMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioCdSrcMode with to_repr(self) {
+pub impl @debug.Debug for AudioCdSrcMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -471,30 +481,36 @@ pub extend AudioCdSrcMode with @debug.Debug::{to_repr}
 ///|
 /// Flags passed to gst_audio_channel_mixer_new()
 pub(all) struct AudioChannelMixerFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstAudioChannelMixerFlags` bits.
-pub fn AudioChannelMixerFlags::from_raw(raw : UInt) -> AudioChannelMixerFlags {
+pub fn AudioChannelMixerFlags::from_raw(raw : UInt32) -> AudioChannelMixerFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn AudioChannelMixerFlags::empty() -> AudioChannelMixerFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn AudioChannelMixerFlags::contains(self : AudioChannelMixerFlags, flag : AudioChannelMixerFlags) -> Bool {
+pub fn AudioChannelMixerFlags::contains(
+  self : AudioChannelMixerFlags,
+  flag : AudioChannelMixerFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn AudioChannelMixerFlags::intersects(self : AudioChannelMixerFlags, flag : AudioChannelMixerFlags) -> Bool {
+pub fn AudioChannelMixerFlags::intersects(
+  self : AudioChannelMixerFlags,
+  flag : AudioChannelMixerFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -506,29 +522,32 @@ pub fn AudioChannelMixerFlags::is_empty(self : AudioChannelMixerFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn AudioChannelMixerFlags::without(self : AudioChannelMixerFlags, flag : AudioChannelMixerFlags) -> AudioChannelMixerFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn AudioChannelMixerFlags::without(
+  self : AudioChannelMixerFlags,
+  flag : AudioChannelMixerFlags,
+) -> AudioChannelMixerFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for AudioChannelMixerFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for AudioChannelMixerFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend AudioChannelMixerFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for AudioChannelMixerFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for AudioChannelMixerFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend AudioChannelMixerFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for AudioChannelMixerFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for AudioChannelMixerFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -537,55 +556,55 @@ pub extend AudioChannelMixerFlags with BitXOr::{lxor}
 ///|
 /// no flag
 pub fn AudioChannelMixerFlags::none() -> AudioChannelMixerFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flag
-pub const AUDIOCHANNELMIXERFLAGS_NONE : UInt = 0U
+pub const AUDIOCHANNELMIXERFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// input channels are not interleaved
 pub fn AudioChannelMixerFlags::non_interleaved_in() -> AudioChannelMixerFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// input channels are not interleaved
-pub const AUDIOCHANNELMIXERFLAGS_NON_INTERLEAVED_IN : UInt = 1U
+pub const AUDIOCHANNELMIXERFLAGS_NON_INTERLEAVED_IN : UInt32 = 1U
 
 ///|
 /// output channels are not interleaved
 pub fn AudioChannelMixerFlags::non_interleaved_out() -> AudioChannelMixerFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// output channels are not interleaved
-pub const AUDIOCHANNELMIXERFLAGS_NON_INTERLEAVED_OUT : UInt = 2U
+pub const AUDIOCHANNELMIXERFLAGS_NON_INTERLEAVED_OUT : UInt32 = 2U
 
 ///|
 /// input channels are explicitly unpositioned
 pub fn AudioChannelMixerFlags::unpositioned_in() -> AudioChannelMixerFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// input channels are explicitly unpositioned
-pub const AUDIOCHANNELMIXERFLAGS_UNPOSITIONED_IN : UInt = 4U
+pub const AUDIOCHANNELMIXERFLAGS_UNPOSITIONED_IN : UInt32 = 4U
 
 ///|
 /// output channels are explicitly unpositioned
 pub fn AudioChannelMixerFlags::unpositioned_out() -> AudioChannelMixerFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// output channels are explicitly unpositioned
-pub const AUDIOCHANNELMIXERFLAGS_UNPOSITIONED_OUT : UInt = 8U
+pub const AUDIOCHANNELMIXERFLAGS_UNPOSITIONED_OUT : UInt32 = 8U
 
 ///|
-pub impl Eq for AudioChannelMixerFlags with equal(self, other) {
+pub impl Eq for AudioChannelMixerFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -593,7 +612,7 @@ pub impl Eq for AudioChannelMixerFlags with equal(self, other) {
 pub extend AudioChannelMixerFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioChannelMixerFlags with hash_combine(self, hasher) {
+pub impl Hash for AudioChannelMixerFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -601,15 +620,17 @@ pub impl Hash for AudioChannelMixerFlags with hash_combine(self, hasher) {
 pub extend AudioChannelMixerFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioChannelMixerFlags with output(self, logger) {
-  logger.write_string("AudioChannelMixerFlags(0x\{self.raw.to_string(radix=16)})")
+pub impl Show for AudioChannelMixerFlags with fn output(self, logger) {
+  logger.write_string(
+    "AudioChannelMixerFlags(0x\{self.raw.to_string(radix=16)})",
+  )
 }
 
 ///|
 pub extend AudioChannelMixerFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioChannelMixerFlags with to_repr(self) {
+pub impl @debug.Debug for AudioChannelMixerFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -650,12 +671,12 @@ pub(all) enum AudioChannelPosition {
   WideRight
   SurroundLeft
   SurroundRight
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioChannelPosition` value.
-pub fn AudioChannelPosition::to_raw(self : AudioChannelPosition) -> Int {
+pub fn AudioChannelPosition::to_raw(self : AudioChannelPosition) -> Int32 {
   match self {
     None => -3
     Mono => -2
@@ -694,7 +715,7 @@ pub fn AudioChannelPosition::to_raw(self : AudioChannelPosition) -> Int {
 
 ///|
 /// Map a C `GstAudioChannelPosition` value; unknown values become `Unknown(raw)`.
-pub fn AudioChannelPosition::from_raw(raw : Int) -> AudioChannelPosition {
+pub fn AudioChannelPosition::from_raw(raw : Int32) -> AudioChannelPosition {
   match raw {
     -3 => None
     -2 => Mono
@@ -732,7 +753,7 @@ pub fn AudioChannelPosition::from_raw(raw : Int) -> AudioChannelPosition {
 }
 
 ///|
-pub impl Eq for AudioChannelPosition with equal(self, other) {
+pub impl Eq for AudioChannelPosition with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -740,7 +761,7 @@ pub impl Eq for AudioChannelPosition with equal(self, other) {
 pub extend AudioChannelPosition with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioChannelPosition with hash_combine(self, hasher) {
+pub impl Hash for AudioChannelPosition with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -748,7 +769,7 @@ pub impl Hash for AudioChannelPosition with hash_combine(self, hasher) {
 pub extend AudioChannelPosition with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioChannelPosition with output(self, logger) {
+pub impl Show for AudioChannelPosition with fn output(self, logger) {
   let name = match self {
     None => "AudioChannelPosition::None"
     Mono => "AudioChannelPosition::Mono"
@@ -790,7 +811,7 @@ pub impl Show for AudioChannelPosition with output(self, logger) {
 pub extend AudioChannelPosition with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioChannelPosition with to_repr(self) {
+pub impl @debug.Debug for AudioChannelPosition with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -800,30 +821,36 @@ pub extend AudioChannelPosition with @debug.Debug::{to_repr}
 ///|
 /// Extra flags passed to gst_audio_converter_new() and gst_audio_converter_samples().
 pub(all) struct AudioConverterFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstAudioConverterFlags` bits.
-pub fn AudioConverterFlags::from_raw(raw : UInt) -> AudioConverterFlags {
+pub fn AudioConverterFlags::from_raw(raw : UInt32) -> AudioConverterFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn AudioConverterFlags::empty() -> AudioConverterFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn AudioConverterFlags::contains(self : AudioConverterFlags, flag : AudioConverterFlags) -> Bool {
+pub fn AudioConverterFlags::contains(
+  self : AudioConverterFlags,
+  flag : AudioConverterFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn AudioConverterFlags::intersects(self : AudioConverterFlags, flag : AudioConverterFlags) -> Bool {
+pub fn AudioConverterFlags::intersects(
+  self : AudioConverterFlags,
+  flag : AudioConverterFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -835,29 +862,32 @@ pub fn AudioConverterFlags::is_empty(self : AudioConverterFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn AudioConverterFlags::without(self : AudioConverterFlags, flag : AudioConverterFlags) -> AudioConverterFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn AudioConverterFlags::without(
+  self : AudioConverterFlags,
+  flag : AudioConverterFlags,
+) -> AudioConverterFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for AudioConverterFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for AudioConverterFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend AudioConverterFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for AudioConverterFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for AudioConverterFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend AudioConverterFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for AudioConverterFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for AudioConverterFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -866,39 +896,39 @@ pub extend AudioConverterFlags with BitXOr::{lxor}
 ///|
 /// no flag
 pub fn AudioConverterFlags::none() -> AudioConverterFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flag
-pub const AUDIOCONVERTERFLAGS_NONE : UInt = 0U
+pub const AUDIOCONVERTERFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// the input sample arrays are writable and can be
 /// used as temporary storage during conversion.
 pub fn AudioConverterFlags::in_writable() -> AudioConverterFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the input sample arrays are writable and can be
 /// used as temporary storage during conversion.
-pub const AUDIOCONVERTERFLAGS_IN_WRITABLE : UInt = 1U
+pub const AUDIOCONVERTERFLAGS_IN_WRITABLE : UInt32 = 1U
 
 ///|
 /// allow arbitrary rate updates with
 /// gst_audio_converter_update_config().
 pub fn AudioConverterFlags::variable_rate() -> AudioConverterFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// allow arbitrary rate updates with
 /// gst_audio_converter_update_config().
-pub const AUDIOCONVERTERFLAGS_VARIABLE_RATE : UInt = 2U
+pub const AUDIOCONVERTERFLAGS_VARIABLE_RATE : UInt32 = 2U
 
 ///|
-pub impl Eq for AudioConverterFlags with equal(self, other) {
+pub impl Eq for AudioConverterFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -906,7 +936,7 @@ pub impl Eq for AudioConverterFlags with equal(self, other) {
 pub extend AudioConverterFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioConverterFlags with hash_combine(self, hasher) {
+pub impl Hash for AudioConverterFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -914,7 +944,7 @@ pub impl Hash for AudioConverterFlags with hash_combine(self, hasher) {
 pub extend AudioConverterFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioConverterFlags with output(self, logger) {
+pub impl Show for AudioConverterFlags with fn output(self, logger) {
   logger.write_string("AudioConverterFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -922,7 +952,7 @@ pub impl Show for AudioConverterFlags with output(self, logger) {
 pub extend AudioConverterFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioConverterFlags with to_repr(self) {
+pub impl @debug.Debug for AudioConverterFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -936,12 +966,12 @@ pub(all) enum AudioDitherMethod {
   Rpdf
   Tpdf
   TpdfHf
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioDitherMethod` value.
-pub fn AudioDitherMethod::to_raw(self : AudioDitherMethod) -> Int {
+pub fn AudioDitherMethod::to_raw(self : AudioDitherMethod) -> Int32 {
   match self {
     None => 0
     Rpdf => 1
@@ -953,7 +983,7 @@ pub fn AudioDitherMethod::to_raw(self : AudioDitherMethod) -> Int {
 
 ///|
 /// Map a C `GstAudioDitherMethod` value; unknown values become `Unknown(raw)`.
-pub fn AudioDitherMethod::from_raw(raw : Int) -> AudioDitherMethod {
+pub fn AudioDitherMethod::from_raw(raw : Int32) -> AudioDitherMethod {
   match raw {
     0 => None
     1 => Rpdf
@@ -964,7 +994,7 @@ pub fn AudioDitherMethod::from_raw(raw : Int) -> AudioDitherMethod {
 }
 
 ///|
-pub impl Eq for AudioDitherMethod with equal(self, other) {
+pub impl Eq for AudioDitherMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -972,7 +1002,7 @@ pub impl Eq for AudioDitherMethod with equal(self, other) {
 pub extend AudioDitherMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioDitherMethod with hash_combine(self, hasher) {
+pub impl Hash for AudioDitherMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -980,7 +1010,7 @@ pub impl Hash for AudioDitherMethod with hash_combine(self, hasher) {
 pub extend AudioDitherMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioDitherMethod with output(self, logger) {
+pub impl Show for AudioDitherMethod with fn output(self, logger) {
   let name = match self {
     None => "AudioDitherMethod::None"
     Rpdf => "AudioDitherMethod::Rpdf"
@@ -995,7 +1025,7 @@ pub impl Show for AudioDitherMethod with output(self, logger) {
 pub extend AudioDitherMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioDitherMethod with to_repr(self) {
+pub impl @debug.Debug for AudioDitherMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1005,19 +1035,19 @@ pub extend AudioDitherMethod with @debug.Debug::{to_repr}
 ///|
 /// Extra audio flags
 pub(all) struct AudioFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstAudioFlags` bits.
-pub fn AudioFlags::from_raw(raw : UInt) -> AudioFlags {
+pub fn AudioFlags::from_raw(raw : UInt32) -> AudioFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn AudioFlags::empty() -> AudioFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -1041,28 +1071,28 @@ pub fn AudioFlags::is_empty(self : AudioFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn AudioFlags::without(self : AudioFlags, flag : AudioFlags) -> AudioFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for AudioFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for AudioFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend AudioFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for AudioFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for AudioFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend AudioFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for AudioFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for AudioFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1071,27 +1101,27 @@ pub extend AudioFlags with BitXOr::{lxor}
 ///|
 /// no valid flag
 pub fn AudioFlags::none() -> AudioFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no valid flag
-pub const AUDIOFLAGS_NONE : UInt = 0U
+pub const AUDIOFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// the position array explicitly
 /// contains unpositioned channels.
 pub fn AudioFlags::unpositioned() -> AudioFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the position array explicitly
 /// contains unpositioned channels.
-pub const AUDIOFLAGS_UNPOSITIONED : UInt = 1U
+pub const AUDIOFLAGS_UNPOSITIONED : UInt32 = 1U
 
 ///|
-pub impl Eq for AudioFlags with equal(self, other) {
+pub impl Eq for AudioFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1099,7 +1129,7 @@ pub impl Eq for AudioFlags with equal(self, other) {
 pub extend AudioFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioFlags with hash_combine(self, hasher) {
+pub impl Hash for AudioFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1107,7 +1137,7 @@ pub impl Hash for AudioFlags with hash_combine(self, hasher) {
 pub extend AudioFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioFlags with output(self, logger) {
+pub impl Show for AudioFlags with fn output(self, logger) {
   logger.write_string("AudioFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1115,7 +1145,7 @@ pub impl Show for AudioFlags with output(self, logger) {
 pub extend AudioFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioFlags with to_repr(self) {
+pub impl @debug.Debug for AudioFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1171,12 +1201,12 @@ pub(all) enum AudioFormat {
   U18
   F32
   F64
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioFormat` value.
-pub fn AudioFormat::to_raw(self : AudioFormat) -> Int {
+pub fn AudioFormat::to_raw(self : AudioFormat) -> Int32 {
   match self {
     UnknownValue => 0
     Encoded => 1
@@ -1230,7 +1260,7 @@ pub fn AudioFormat::to_raw(self : AudioFormat) -> Int {
 
 ///|
 /// Map a C `GstAudioFormat` value; unknown values become `Unknown(raw)`.
-pub fn AudioFormat::from_raw(raw : Int) -> AudioFormat {
+pub fn AudioFormat::from_raw(raw : Int32) -> AudioFormat {
   match raw {
     0 => UnknownValue
     1 => Encoded
@@ -1269,7 +1299,7 @@ pub fn AudioFormat::from_raw(raw : Int) -> AudioFormat {
 }
 
 ///|
-pub impl Eq for AudioFormat with equal(self, other) {
+pub impl Eq for AudioFormat with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1277,7 +1307,7 @@ pub impl Eq for AudioFormat with equal(self, other) {
 pub extend AudioFormat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioFormat with hash_combine(self, hasher) {
+pub impl Hash for AudioFormat with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1285,7 +1315,7 @@ pub impl Hash for AudioFormat with hash_combine(self, hasher) {
 pub extend AudioFormat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioFormat with output(self, logger) {
+pub impl Show for AudioFormat with fn output(self, logger) {
   let name = match self {
     UnknownValue => "AudioFormat::UnknownValue"
     Encoded => "AudioFormat::Encoded"
@@ -1342,7 +1372,7 @@ pub impl Show for AudioFormat with output(self, logger) {
 pub extend AudioFormat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioFormat with to_repr(self) {
+pub impl @debug.Debug for AudioFormat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1350,18 +1380,32 @@ pub impl @debug.Debug for AudioFormat with to_repr(self) {
 pub extend AudioFormat with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_gst_audio_format_build_integer_function_AudioFormat(p_0 : Bool, p_1 : Int, p_2 : Int, p_3 : Int) -> Int = "mbt_gstaudio_gst_audio_format_build_integer"
+extern "C" fn c_gst_audio_format_build_integer_function_AudioFormat(
+  p_0 : Bool,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> Int32 = "mbt_gstaudio_gst_audio_format_build_integer"
 
 ///|
 /// Construct a #GstAudioFormat with given parameters.
-pub fn AudioFormat::build_integer(sign : Bool, endianness : Int, width : Int, depth : Int) -> AudioFormat {
-  let raw = c_gst_audio_format_build_integer_function_AudioFormat(sign, endianness, width, depth)
+pub fn AudioFormat::build_integer(
+  sign : Bool,
+  endianness : Int32,
+  width : Int32,
+  depth : Int32,
+) -> AudioFormat {
+  let raw = c_gst_audio_format_build_integer_function_AudioFormat(
+    sign, endianness, width, depth,
+  )
   AudioFormat::from_raw(raw)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_format_from_string_function_AudioFormat(p_0 : String) -> Int = "mbt_gstaudio_gst_audio_format_from_string"
+extern "C" fn c_gst_audio_format_from_string_function_AudioFormat(
+  p_0 : String,
+) -> Int32 = "mbt_gstaudio_gst_audio_format_from_string"
 
 ///|
 /// Convert the @format string to its #GstAudioFormat.
@@ -1373,7 +1417,9 @@ pub fn AudioFormat::from_string(format : String) -> AudioFormat {
 }
 
 ///|
-extern "C" fn c_gst_audio_format_to_string_function_AudioFormat(p_0 : Int) -> String = "mbt_gstaudio_gst_audio_format_to_string"
+extern "C" fn c_gst_audio_format_to_string_function_AudioFormat(
+  p_0 : Int32,
+) -> String = "mbt_gstaudio_gst_audio_format_to_string"
 
 ///|
 pub fn AudioFormat::to_str(format : AudioFormat) -> String {
@@ -1384,30 +1430,36 @@ pub fn AudioFormat::to_str(format : AudioFormat) -> String {
 ///|
 /// The different audio flags that a format info can have.
 pub(all) struct AudioFormatFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstAudioFormatFlags` bits.
-pub fn AudioFormatFlags::from_raw(raw : UInt) -> AudioFormatFlags {
+pub fn AudioFormatFlags::from_raw(raw : UInt32) -> AudioFormatFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn AudioFormatFlags::empty() -> AudioFormatFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn AudioFormatFlags::contains(self : AudioFormatFlags, flag : AudioFormatFlags) -> Bool {
+pub fn AudioFormatFlags::contains(
+  self : AudioFormatFlags,
+  flag : AudioFormatFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn AudioFormatFlags::intersects(self : AudioFormatFlags, flag : AudioFormatFlags) -> Bool {
+pub fn AudioFormatFlags::intersects(
+  self : AudioFormatFlags,
+  flag : AudioFormatFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1419,29 +1471,32 @@ pub fn AudioFormatFlags::is_empty(self : AudioFormatFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn AudioFormatFlags::without(self : AudioFormatFlags, flag : AudioFormatFlags) -> AudioFormatFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn AudioFormatFlags::without(
+  self : AudioFormatFlags,
+  flag : AudioFormatFlags,
+) -> AudioFormatFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for AudioFormatFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for AudioFormatFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend AudioFormatFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for AudioFormatFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for AudioFormatFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend AudioFormatFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for AudioFormatFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for AudioFormatFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1450,55 +1505,55 @@ pub extend AudioFormatFlags with BitXOr::{lxor}
 ///|
 /// integer samples
 pub fn AudioFormatFlags::integer() -> AudioFormatFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// integer samples
-pub const AUDIOFORMATFLAGS_INTEGER : UInt = 1U
+pub const AUDIOFORMATFLAGS_INTEGER : UInt32 = 1U
 
 ///|
 /// float samples
 pub fn AudioFormatFlags::g_float() -> AudioFormatFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// float samples
-pub const AUDIOFORMATFLAGS_FLOAT : UInt = 2U
+pub const AUDIOFORMATFLAGS_FLOAT : UInt32 = 2U
 
 ///|
 /// signed samples
 pub fn AudioFormatFlags::signed() -> AudioFormatFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// signed samples
-pub const AUDIOFORMATFLAGS_SIGNED : UInt = 4U
+pub const AUDIOFORMATFLAGS_SIGNED : UInt32 = 4U
 
 ///|
 /// complex layout
 pub fn AudioFormatFlags::complex() -> AudioFormatFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// complex layout
-pub const AUDIOFORMATFLAGS_COMPLEX : UInt = 16U
+pub const AUDIOFORMATFLAGS_COMPLEX : UInt32 = 16U
 
 ///|
 /// the format can be used in
 pub fn AudioFormatFlags::unpack() -> AudioFormatFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// the format can be used in
-pub const AUDIOFORMATFLAGS_UNPACK : UInt = 32U
+pub const AUDIOFORMATFLAGS_UNPACK : UInt32 = 32U
 
 ///|
-pub impl Eq for AudioFormatFlags with equal(self, other) {
+pub impl Eq for AudioFormatFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1506,7 +1561,7 @@ pub impl Eq for AudioFormatFlags with equal(self, other) {
 pub extend AudioFormatFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioFormatFlags with hash_combine(self, hasher) {
+pub impl Hash for AudioFormatFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1514,7 +1569,7 @@ pub impl Hash for AudioFormatFlags with hash_combine(self, hasher) {
 pub extend AudioFormatFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioFormatFlags with output(self, logger) {
+pub impl Show for AudioFormatFlags with fn output(self, logger) {
   logger.write_string("AudioFormatFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1522,7 +1577,7 @@ pub impl Show for AudioFormatFlags with output(self, logger) {
 pub extend AudioFormatFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioFormatFlags with to_repr(self) {
+pub impl @debug.Debug for AudioFormatFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1534,12 +1589,12 @@ pub extend AudioFormatFlags with @debug.Debug::{to_repr}
 pub(all) enum AudioLayout {
   Interleaved
   NonInterleaved
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioLayout` value.
-pub fn AudioLayout::to_raw(self : AudioLayout) -> Int {
+pub fn AudioLayout::to_raw(self : AudioLayout) -> Int32 {
   match self {
     Interleaved => 0
     NonInterleaved => 1
@@ -1549,7 +1604,7 @@ pub fn AudioLayout::to_raw(self : AudioLayout) -> Int {
 
 ///|
 /// Map a C `GstAudioLayout` value; unknown values become `Unknown(raw)`.
-pub fn AudioLayout::from_raw(raw : Int) -> AudioLayout {
+pub fn AudioLayout::from_raw(raw : Int32) -> AudioLayout {
   match raw {
     0 => Interleaved
     1 => NonInterleaved
@@ -1558,7 +1613,7 @@ pub fn AudioLayout::from_raw(raw : Int) -> AudioLayout {
 }
 
 ///|
-pub impl Eq for AudioLayout with equal(self, other) {
+pub impl Eq for AudioLayout with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1566,7 +1621,7 @@ pub impl Eq for AudioLayout with equal(self, other) {
 pub extend AudioLayout with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioLayout with hash_combine(self, hasher) {
+pub impl Hash for AudioLayout with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1574,7 +1629,7 @@ pub impl Hash for AudioLayout with hash_combine(self, hasher) {
 pub extend AudioLayout with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioLayout with output(self, logger) {
+pub impl Show for AudioLayout with fn output(self, logger) {
   let name = match self {
     Interleaved => "AudioLayout::Interleaved"
     NonInterleaved => "AudioLayout::NonInterleaved"
@@ -1587,7 +1642,7 @@ pub impl Show for AudioLayout with output(self, logger) {
 pub extend AudioLayout with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioLayout with to_repr(self) {
+pub impl @debug.Debug for AudioLayout with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1602,12 +1657,12 @@ pub(all) enum AudioNoiseShapingMethod {
   Simple
   Medium
   High
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioNoiseShapingMethod` value.
-pub fn AudioNoiseShapingMethod::to_raw(self : AudioNoiseShapingMethod) -> Int {
+pub fn AudioNoiseShapingMethod::to_raw(self : AudioNoiseShapingMethod) -> Int32 {
   match self {
     None => 0
     ErrorFeedback => 1
@@ -1620,7 +1675,9 @@ pub fn AudioNoiseShapingMethod::to_raw(self : AudioNoiseShapingMethod) -> Int {
 
 ///|
 /// Map a C `GstAudioNoiseShapingMethod` value; unknown values become `Unknown(raw)`.
-pub fn AudioNoiseShapingMethod::from_raw(raw : Int) -> AudioNoiseShapingMethod {
+pub fn AudioNoiseShapingMethod::from_raw(
+  raw : Int32,
+) -> AudioNoiseShapingMethod {
   match raw {
     0 => None
     1 => ErrorFeedback
@@ -1632,7 +1689,7 @@ pub fn AudioNoiseShapingMethod::from_raw(raw : Int) -> AudioNoiseShapingMethod {
 }
 
 ///|
-pub impl Eq for AudioNoiseShapingMethod with equal(self, other) {
+pub impl Eq for AudioNoiseShapingMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1640,7 +1697,7 @@ pub impl Eq for AudioNoiseShapingMethod with equal(self, other) {
 pub extend AudioNoiseShapingMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioNoiseShapingMethod with hash_combine(self, hasher) {
+pub impl Hash for AudioNoiseShapingMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1648,7 +1705,7 @@ pub impl Hash for AudioNoiseShapingMethod with hash_combine(self, hasher) {
 pub extend AudioNoiseShapingMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioNoiseShapingMethod with output(self, logger) {
+pub impl Show for AudioNoiseShapingMethod with fn output(self, logger) {
   let name = match self {
     None => "AudioNoiseShapingMethod::None"
     ErrorFeedback => "AudioNoiseShapingMethod::ErrorFeedback"
@@ -1664,7 +1721,7 @@ pub impl Show for AudioNoiseShapingMethod with output(self, logger) {
 pub extend AudioNoiseShapingMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioNoiseShapingMethod with to_repr(self) {
+pub impl @debug.Debug for AudioNoiseShapingMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1674,30 +1731,36 @@ pub extend AudioNoiseShapingMethod with @debug.Debug::{to_repr}
 ///|
 /// The different flags that can be used when packing and unpacking.
 pub(all) struct AudioPackFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstAudioPackFlags` bits.
-pub fn AudioPackFlags::from_raw(raw : UInt) -> AudioPackFlags {
+pub fn AudioPackFlags::from_raw(raw : UInt32) -> AudioPackFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn AudioPackFlags::empty() -> AudioPackFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn AudioPackFlags::contains(self : AudioPackFlags, flag : AudioPackFlags) -> Bool {
+pub fn AudioPackFlags::contains(
+  self : AudioPackFlags,
+  flag : AudioPackFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn AudioPackFlags::intersects(self : AudioPackFlags, flag : AudioPackFlags) -> Bool {
+pub fn AudioPackFlags::intersects(
+  self : AudioPackFlags,
+  flag : AudioPackFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1709,29 +1772,32 @@ pub fn AudioPackFlags::is_empty(self : AudioPackFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn AudioPackFlags::without(self : AudioPackFlags, flag : AudioPackFlags) -> AudioPackFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn AudioPackFlags::without(
+  self : AudioPackFlags,
+  flag : AudioPackFlags,
+) -> AudioPackFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for AudioPackFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for AudioPackFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend AudioPackFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for AudioPackFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for AudioPackFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend AudioPackFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for AudioPackFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for AudioPackFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1740,29 +1806,29 @@ pub extend AudioPackFlags with BitXOr::{lxor}
 ///|
 /// No flag
 pub fn AudioPackFlags::none() -> AudioPackFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flag
-pub const AUDIOPACKFLAGS_NONE : UInt = 0U
+pub const AUDIOPACKFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// When the source has a smaller depth
 /// than the target format, set the least significant bits of the target
 /// to 0. This is likely slightly faster but less accurate. When this flag
 pub fn AudioPackFlags::truncate_range() -> AudioPackFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// When the source has a smaller depth
 /// than the target format, set the least significant bits of the target
 /// to 0. This is likely slightly faster but less accurate. When this flag
-pub const AUDIOPACKFLAGS_TRUNCATE_RANGE : UInt = 1U
+pub const AUDIOPACKFLAGS_TRUNCATE_RANGE : UInt32 = 1U
 
 ///|
-pub impl Eq for AudioPackFlags with equal(self, other) {
+pub impl Eq for AudioPackFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1770,7 +1836,7 @@ pub impl Eq for AudioPackFlags with equal(self, other) {
 pub extend AudioPackFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioPackFlags with hash_combine(self, hasher) {
+pub impl Hash for AudioPackFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1778,7 +1844,7 @@ pub impl Hash for AudioPackFlags with hash_combine(self, hasher) {
 pub extend AudioPackFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioPackFlags with output(self, logger) {
+pub impl Show for AudioPackFlags with fn output(self, logger) {
   logger.write_string("AudioPackFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1786,7 +1852,7 @@ pub impl Show for AudioPackFlags with output(self, logger) {
 pub extend AudioPackFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioPackFlags with to_repr(self) {
+pub impl @debug.Debug for AudioPackFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1796,30 +1862,36 @@ pub extend AudioPackFlags with @debug.Debug::{to_repr}
 ///|
 /// Extra flags that can be passed to gst_audio_quantize_new()
 pub(all) struct AudioQuantizeFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstAudioQuantizeFlags` bits.
-pub fn AudioQuantizeFlags::from_raw(raw : UInt) -> AudioQuantizeFlags {
+pub fn AudioQuantizeFlags::from_raw(raw : UInt32) -> AudioQuantizeFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn AudioQuantizeFlags::empty() -> AudioQuantizeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn AudioQuantizeFlags::contains(self : AudioQuantizeFlags, flag : AudioQuantizeFlags) -> Bool {
+pub fn AudioQuantizeFlags::contains(
+  self : AudioQuantizeFlags,
+  flag : AudioQuantizeFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn AudioQuantizeFlags::intersects(self : AudioQuantizeFlags, flag : AudioQuantizeFlags) -> Bool {
+pub fn AudioQuantizeFlags::intersects(
+  self : AudioQuantizeFlags,
+  flag : AudioQuantizeFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1831,29 +1903,32 @@ pub fn AudioQuantizeFlags::is_empty(self : AudioQuantizeFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn AudioQuantizeFlags::without(self : AudioQuantizeFlags, flag : AudioQuantizeFlags) -> AudioQuantizeFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn AudioQuantizeFlags::without(
+  self : AudioQuantizeFlags,
+  flag : AudioQuantizeFlags,
+) -> AudioQuantizeFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for AudioQuantizeFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for AudioQuantizeFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend AudioQuantizeFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for AudioQuantizeFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for AudioQuantizeFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend AudioQuantizeFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for AudioQuantizeFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for AudioQuantizeFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1862,25 +1937,25 @@ pub extend AudioQuantizeFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn AudioQuantizeFlags::none() -> AudioQuantizeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const AUDIOQUANTIZEFLAGS_NONE : UInt = 0U
+pub const AUDIOQUANTIZEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// samples are non-interleaved
 pub fn AudioQuantizeFlags::non_interleaved() -> AudioQuantizeFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// samples are non-interleaved
-pub const AUDIOQUANTIZEFLAGS_NON_INTERLEAVED : UInt = 1U
+pub const AUDIOQUANTIZEFLAGS_NON_INTERLEAVED : UInt32 = 1U
 
 ///|
-pub impl Eq for AudioQuantizeFlags with equal(self, other) {
+pub impl Eq for AudioQuantizeFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1888,7 +1963,7 @@ pub impl Eq for AudioQuantizeFlags with equal(self, other) {
 pub extend AudioQuantizeFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioQuantizeFlags with hash_combine(self, hasher) {
+pub impl Hash for AudioQuantizeFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1896,7 +1971,7 @@ pub impl Hash for AudioQuantizeFlags with hash_combine(self, hasher) {
 pub extend AudioQuantizeFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioQuantizeFlags with output(self, logger) {
+pub impl Show for AudioQuantizeFlags with fn output(self, logger) {
   logger.write_string("AudioQuantizeFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1904,7 +1979,7 @@ pub impl Show for AudioQuantizeFlags with output(self, logger) {
 pub extend AudioQuantizeFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioQuantizeFlags with to_repr(self) {
+pub impl @debug.Debug for AudioQuantizeFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1917,12 +1992,14 @@ pub(all) enum AudioResamplerFilterInterpolation {
   None
   Linear
   Cubic
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioResamplerFilterInterpolation` value.
-pub fn AudioResamplerFilterInterpolation::to_raw(self : AudioResamplerFilterInterpolation) -> Int {
+pub fn AudioResamplerFilterInterpolation::to_raw(
+  self : AudioResamplerFilterInterpolation,
+) -> Int32 {
   match self {
     None => 0
     Linear => 1
@@ -1933,7 +2010,9 @@ pub fn AudioResamplerFilterInterpolation::to_raw(self : AudioResamplerFilterInte
 
 ///|
 /// Map a C `GstAudioResamplerFilterInterpolation` value; unknown values become `Unknown(raw)`.
-pub fn AudioResamplerFilterInterpolation::from_raw(raw : Int) -> AudioResamplerFilterInterpolation {
+pub fn AudioResamplerFilterInterpolation::from_raw(
+  raw : Int32,
+) -> AudioResamplerFilterInterpolation {
   match raw {
     0 => None
     1 => Linear
@@ -1943,7 +2022,7 @@ pub fn AudioResamplerFilterInterpolation::from_raw(raw : Int) -> AudioResamplerF
 }
 
 ///|
-pub impl Eq for AudioResamplerFilterInterpolation with equal(self, other) {
+pub impl Eq for AudioResamplerFilterInterpolation with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1951,7 +2030,10 @@ pub impl Eq for AudioResamplerFilterInterpolation with equal(self, other) {
 pub extend AudioResamplerFilterInterpolation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioResamplerFilterInterpolation with hash_combine(self, hasher) {
+pub impl Hash for AudioResamplerFilterInterpolation with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine(self.to_raw())
 }
 
@@ -1959,7 +2041,7 @@ pub impl Hash for AudioResamplerFilterInterpolation with hash_combine(self, hash
 pub extend AudioResamplerFilterInterpolation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioResamplerFilterInterpolation with output(self, logger) {
+pub impl Show for AudioResamplerFilterInterpolation with fn output(self, logger) {
   let name = match self {
     None => "AudioResamplerFilterInterpolation::None"
     Linear => "AudioResamplerFilterInterpolation::Linear"
@@ -1973,7 +2055,9 @@ pub impl Show for AudioResamplerFilterInterpolation with output(self, logger) {
 pub extend AudioResamplerFilterInterpolation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioResamplerFilterInterpolation with to_repr(self) {
+pub impl @debug.Debug for AudioResamplerFilterInterpolation with fn to_repr(
+  self,
+) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1986,12 +2070,14 @@ pub(all) enum AudioResamplerFilterMode {
   Interpolated
   Full
   Auto
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioResamplerFilterMode` value.
-pub fn AudioResamplerFilterMode::to_raw(self : AudioResamplerFilterMode) -> Int {
+pub fn AudioResamplerFilterMode::to_raw(
+  self : AudioResamplerFilterMode,
+) -> Int32 {
   match self {
     Interpolated => 0
     Full => 1
@@ -2002,7 +2088,9 @@ pub fn AudioResamplerFilterMode::to_raw(self : AudioResamplerFilterMode) -> Int 
 
 ///|
 /// Map a C `GstAudioResamplerFilterMode` value; unknown values become `Unknown(raw)`.
-pub fn AudioResamplerFilterMode::from_raw(raw : Int) -> AudioResamplerFilterMode {
+pub fn AudioResamplerFilterMode::from_raw(
+  raw : Int32,
+) -> AudioResamplerFilterMode {
   match raw {
     0 => Interpolated
     1 => Full
@@ -2012,7 +2100,7 @@ pub fn AudioResamplerFilterMode::from_raw(raw : Int) -> AudioResamplerFilterMode
 }
 
 ///|
-pub impl Eq for AudioResamplerFilterMode with equal(self, other) {
+pub impl Eq for AudioResamplerFilterMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2020,7 +2108,7 @@ pub impl Eq for AudioResamplerFilterMode with equal(self, other) {
 pub extend AudioResamplerFilterMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioResamplerFilterMode with hash_combine(self, hasher) {
+pub impl Hash for AudioResamplerFilterMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2028,7 +2116,7 @@ pub impl Hash for AudioResamplerFilterMode with hash_combine(self, hasher) {
 pub extend AudioResamplerFilterMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioResamplerFilterMode with output(self, logger) {
+pub impl Show for AudioResamplerFilterMode with fn output(self, logger) {
   let name = match self {
     Interpolated => "AudioResamplerFilterMode::Interpolated"
     Full => "AudioResamplerFilterMode::Full"
@@ -2042,7 +2130,7 @@ pub impl Show for AudioResamplerFilterMode with output(self, logger) {
 pub extend AudioResamplerFilterMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioResamplerFilterMode with to_repr(self) {
+pub impl @debug.Debug for AudioResamplerFilterMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2052,30 +2140,36 @@ pub extend AudioResamplerFilterMode with @debug.Debug::{to_repr}
 ///|
 /// Different resampler flags.
 pub(all) struct AudioResamplerFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstAudioResamplerFlags` bits.
-pub fn AudioResamplerFlags::from_raw(raw : UInt) -> AudioResamplerFlags {
+pub fn AudioResamplerFlags::from_raw(raw : UInt32) -> AudioResamplerFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn AudioResamplerFlags::empty() -> AudioResamplerFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn AudioResamplerFlags::contains(self : AudioResamplerFlags, flag : AudioResamplerFlags) -> Bool {
+pub fn AudioResamplerFlags::contains(
+  self : AudioResamplerFlags,
+  flag : AudioResamplerFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn AudioResamplerFlags::intersects(self : AudioResamplerFlags, flag : AudioResamplerFlags) -> Bool {
+pub fn AudioResamplerFlags::intersects(
+  self : AudioResamplerFlags,
+  flag : AudioResamplerFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -2087,29 +2181,32 @@ pub fn AudioResamplerFlags::is_empty(self : AudioResamplerFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn AudioResamplerFlags::without(self : AudioResamplerFlags, flag : AudioResamplerFlags) -> AudioResamplerFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn AudioResamplerFlags::without(
+  self : AudioResamplerFlags,
+  flag : AudioResamplerFlags,
+) -> AudioResamplerFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for AudioResamplerFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for AudioResamplerFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend AudioResamplerFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for AudioResamplerFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for AudioResamplerFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend AudioResamplerFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for AudioResamplerFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for AudioResamplerFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2118,57 +2215,57 @@ pub extend AudioResamplerFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn AudioResamplerFlags::none() -> AudioResamplerFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const AUDIORESAMPLERFLAGS_NONE : UInt = 0U
+pub const AUDIORESAMPLERFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// input samples are non-interleaved.
 /// an array of blocks of samples, one for each channel, should be passed to the
 /// resample function.
 pub fn AudioResamplerFlags::non_interleaved_in() -> AudioResamplerFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// input samples are non-interleaved.
 /// an array of blocks of samples, one for each channel, should be passed to the
 /// resample function.
-pub const AUDIORESAMPLERFLAGS_NON_INTERLEAVED_IN : UInt = 1U
+pub const AUDIORESAMPLERFLAGS_NON_INTERLEAVED_IN : UInt32 = 1U
 
 ///|
 /// output samples are non-interleaved.
 /// an array of blocks of samples, one for each channel, should be passed to the
 /// resample function.
 pub fn AudioResamplerFlags::non_interleaved_out() -> AudioResamplerFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// output samples are non-interleaved.
 /// an array of blocks of samples, one for each channel, should be passed to the
 /// resample function.
-pub const AUDIORESAMPLERFLAGS_NON_INTERLEAVED_OUT : UInt = 2U
+pub const AUDIORESAMPLERFLAGS_NON_INTERLEAVED_OUT : UInt32 = 2U
 
 ///|
 /// optimize for dynamic updates of the sample
 /// rates with gst_audio_resampler_update(). This will select an interpolating filter
 /// when #GST_AUDIO_RESAMPLER_FILTER_MODE_AUTO is configured.
 pub fn AudioResamplerFlags::variable_rate() -> AudioResamplerFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// optimize for dynamic updates of the sample
 /// rates with gst_audio_resampler_update(). This will select an interpolating filter
 /// when #GST_AUDIO_RESAMPLER_FILTER_MODE_AUTO is configured.
-pub const AUDIORESAMPLERFLAGS_VARIABLE_RATE : UInt = 4U
+pub const AUDIORESAMPLERFLAGS_VARIABLE_RATE : UInt32 = 4U
 
 ///|
-pub impl Eq for AudioResamplerFlags with equal(self, other) {
+pub impl Eq for AudioResamplerFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2176,7 +2273,7 @@ pub impl Eq for AudioResamplerFlags with equal(self, other) {
 pub extend AudioResamplerFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioResamplerFlags with hash_combine(self, hasher) {
+pub impl Hash for AudioResamplerFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2184,7 +2281,7 @@ pub impl Hash for AudioResamplerFlags with hash_combine(self, hasher) {
 pub extend AudioResamplerFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioResamplerFlags with output(self, logger) {
+pub impl Show for AudioResamplerFlags with fn output(self, logger) {
   logger.write_string("AudioResamplerFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2192,7 +2289,7 @@ pub impl Show for AudioResamplerFlags with output(self, logger) {
 pub extend AudioResamplerFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioResamplerFlags with to_repr(self) {
+pub impl @debug.Debug for AudioResamplerFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2207,12 +2304,12 @@ pub(all) enum AudioResamplerMethod {
   Cubic
   BlackmanNuttall
   Kaiser
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioResamplerMethod` value.
-pub fn AudioResamplerMethod::to_raw(self : AudioResamplerMethod) -> Int {
+pub fn AudioResamplerMethod::to_raw(self : AudioResamplerMethod) -> Int32 {
   match self {
     Nearest => 0
     Linear => 1
@@ -2225,7 +2322,7 @@ pub fn AudioResamplerMethod::to_raw(self : AudioResamplerMethod) -> Int {
 
 ///|
 /// Map a C `GstAudioResamplerMethod` value; unknown values become `Unknown(raw)`.
-pub fn AudioResamplerMethod::from_raw(raw : Int) -> AudioResamplerMethod {
+pub fn AudioResamplerMethod::from_raw(raw : Int32) -> AudioResamplerMethod {
   match raw {
     0 => Nearest
     1 => Linear
@@ -2237,7 +2334,7 @@ pub fn AudioResamplerMethod::from_raw(raw : Int) -> AudioResamplerMethod {
 }
 
 ///|
-pub impl Eq for AudioResamplerMethod with equal(self, other) {
+pub impl Eq for AudioResamplerMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2245,7 +2342,7 @@ pub impl Eq for AudioResamplerMethod with equal(self, other) {
 pub extend AudioResamplerMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioResamplerMethod with hash_combine(self, hasher) {
+pub impl Hash for AudioResamplerMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2253,7 +2350,7 @@ pub impl Hash for AudioResamplerMethod with hash_combine(self, hasher) {
 pub extend AudioResamplerMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioResamplerMethod with output(self, logger) {
+pub impl Show for AudioResamplerMethod with fn output(self, logger) {
   let name = match self {
     Nearest => "AudioResamplerMethod::Nearest"
     Linear => "AudioResamplerMethod::Linear"
@@ -2269,7 +2366,7 @@ pub impl Show for AudioResamplerMethod with output(self, logger) {
 pub extend AudioResamplerMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioResamplerMethod with to_repr(self) {
+pub impl @debug.Debug for AudioResamplerMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2295,12 +2392,14 @@ pub(all) enum AudioRingBufferFormatType {
   Mpeg4AacRaw
   Flac
   Dsd
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioRingBufferFormatType` value.
-pub fn AudioRingBufferFormatType::to_raw(self : AudioRingBufferFormatType) -> Int {
+pub fn AudioRingBufferFormatType::to_raw(
+  self : AudioRingBufferFormatType,
+) -> Int32 {
   match self {
     Raw => 0
     MuLaw => 1
@@ -2324,7 +2423,9 @@ pub fn AudioRingBufferFormatType::to_raw(self : AudioRingBufferFormatType) -> In
 
 ///|
 /// Map a C `GstAudioRingBufferFormatType` value; unknown values become `Unknown(raw)`.
-pub fn AudioRingBufferFormatType::from_raw(raw : Int) -> AudioRingBufferFormatType {
+pub fn AudioRingBufferFormatType::from_raw(
+  raw : Int32,
+) -> AudioRingBufferFormatType {
   match raw {
     0 => Raw
     1 => MuLaw
@@ -2347,7 +2448,7 @@ pub fn AudioRingBufferFormatType::from_raw(raw : Int) -> AudioRingBufferFormatTy
 }
 
 ///|
-pub impl Eq for AudioRingBufferFormatType with equal(self, other) {
+pub impl Eq for AudioRingBufferFormatType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2355,7 +2456,7 @@ pub impl Eq for AudioRingBufferFormatType with equal(self, other) {
 pub extend AudioRingBufferFormatType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioRingBufferFormatType with hash_combine(self, hasher) {
+pub impl Hash for AudioRingBufferFormatType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2363,7 +2464,7 @@ pub impl Hash for AudioRingBufferFormatType with hash_combine(self, hasher) {
 pub extend AudioRingBufferFormatType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioRingBufferFormatType with output(self, logger) {
+pub impl Show for AudioRingBufferFormatType with fn output(self, logger) {
   let name = match self {
     Raw => "AudioRingBufferFormatType::Raw"
     MuLaw => "AudioRingBufferFormatType::MuLaw"
@@ -2390,7 +2491,7 @@ pub impl Show for AudioRingBufferFormatType with output(self, logger) {
 pub extend AudioRingBufferFormatType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioRingBufferFormatType with to_repr(self) {
+pub impl @debug.Debug for AudioRingBufferFormatType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2404,12 +2505,12 @@ pub(all) enum AudioRingBufferState {
   Paused
   Started
   GError
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAudioRingBufferState` value.
-pub fn AudioRingBufferState::to_raw(self : AudioRingBufferState) -> Int {
+pub fn AudioRingBufferState::to_raw(self : AudioRingBufferState) -> Int32 {
   match self {
     Stopped => 0
     Paused => 1
@@ -2421,7 +2522,7 @@ pub fn AudioRingBufferState::to_raw(self : AudioRingBufferState) -> Int {
 
 ///|
 /// Map a C `GstAudioRingBufferState` value; unknown values become `Unknown(raw)`.
-pub fn AudioRingBufferState::from_raw(raw : Int) -> AudioRingBufferState {
+pub fn AudioRingBufferState::from_raw(raw : Int32) -> AudioRingBufferState {
   match raw {
     0 => Stopped
     1 => Paused
@@ -2432,7 +2533,7 @@ pub fn AudioRingBufferState::from_raw(raw : Int) -> AudioRingBufferState {
 }
 
 ///|
-pub impl Eq for AudioRingBufferState with equal(self, other) {
+pub impl Eq for AudioRingBufferState with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2440,7 +2541,7 @@ pub impl Eq for AudioRingBufferState with equal(self, other) {
 pub extend AudioRingBufferState with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioRingBufferState with hash_combine(self, hasher) {
+pub impl Hash for AudioRingBufferState with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2448,7 +2549,7 @@ pub impl Hash for AudioRingBufferState with hash_combine(self, hasher) {
 pub extend AudioRingBufferState with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioRingBufferState with output(self, logger) {
+pub impl Show for AudioRingBufferState with fn output(self, logger) {
   let name = match self {
     Stopped => "AudioRingBufferState::Stopped"
     Paused => "AudioRingBufferState::Paused"
@@ -2463,7 +2564,7 @@ pub impl Show for AudioRingBufferState with output(self, logger) {
 pub extend AudioRingBufferState with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioRingBufferState with to_repr(self) {
+pub impl @debug.Debug for AudioRingBufferState with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2482,12 +2583,12 @@ pub(all) enum DsdFormat {
   NumDsdFormats
   DsdFormatU16
   DsdFormatU32
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstDsdFormat` value.
-pub fn DsdFormat::to_raw(self : DsdFormat) -> Int {
+pub fn DsdFormat::to_raw(self : DsdFormat) -> Int32 {
   match self {
     DsdFormatUnknown => 0
     DsdFormatU8 => 1
@@ -2504,7 +2605,7 @@ pub fn DsdFormat::to_raw(self : DsdFormat) -> Int {
 
 ///|
 /// Map a C `GstDsdFormat` value; unknown values become `Unknown(raw)`.
-pub fn DsdFormat::from_raw(raw : Int) -> DsdFormat {
+pub fn DsdFormat::from_raw(raw : Int32) -> DsdFormat {
   match raw {
     0 => DsdFormatUnknown
     1 => DsdFormatU8
@@ -2518,7 +2619,7 @@ pub fn DsdFormat::from_raw(raw : Int) -> DsdFormat {
 }
 
 ///|
-pub impl Eq for DsdFormat with equal(self, other) {
+pub impl Eq for DsdFormat with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2526,7 +2627,7 @@ pub impl Eq for DsdFormat with equal(self, other) {
 pub extend DsdFormat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DsdFormat with hash_combine(self, hasher) {
+pub impl Hash for DsdFormat with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2534,7 +2635,7 @@ pub impl Hash for DsdFormat with hash_combine(self, hasher) {
 pub extend DsdFormat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DsdFormat with output(self, logger) {
+pub impl Show for DsdFormat with fn output(self, logger) {
   let name = match self {
     DsdFormatUnknown => "DsdFormat::DsdFormatUnknown"
     DsdFormatU8 => "DsdFormat::DsdFormatU8"
@@ -2554,7 +2655,7 @@ pub impl Show for DsdFormat with output(self, logger) {
 pub extend DsdFormat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DsdFormat with to_repr(self) {
+pub impl @debug.Debug for DsdFormat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2563,7 +2664,9 @@ pub extend DsdFormat with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_dsd_format_from_string_function_DsdFormat(p_0 : String) -> Int = "mbt_gstaudio_gst_dsd_format_from_string"
+extern "C" fn c_gst_dsd_format_from_string_function_DsdFormat(
+  p_0 : String,
+) -> Int32 = "mbt_gstaudio_gst_dsd_format_from_string"
 
 ///|
 /// Convert the DSD format string @str to its #GstDsdFormat.
@@ -2575,16 +2678,20 @@ pub fn DsdFormat::from_string(str : String) -> DsdFormat {
 }
 
 ///|
-extern "C" fn c_gst_dsd_format_get_width_function_DsdFormat(p_0 : Int) -> UInt = "mbt_gstaudio_gst_dsd_format_get_width"
+extern "C" fn c_gst_dsd_format_get_width_function_DsdFormat(
+  p_0 : Int32,
+) -> UInt32 = "mbt_gstaudio_gst_dsd_format_get_width"
 
 ///|
-pub fn DsdFormat::get_width(format : DsdFormat) -> UInt {
+pub fn DsdFormat::get_width(format : DsdFormat) -> UInt32 {
   let raw = c_gst_dsd_format_get_width_function_DsdFormat(format.to_raw())
   raw
 }
 
 ///|
-extern "C" fn c_gst_dsd_format_to_string_function_DsdFormat(p_0 : Int) -> String = "mbt_gstaudio_gst_dsd_format_to_string"
+extern "C" fn c_gst_dsd_format_to_string_function_DsdFormat(
+  p_0 : Int32,
+) -> String = "mbt_gstaudio_gst_dsd_format_to_string"
 
 ///|
 /// Returns a string containing a descriptive name for
@@ -2601,12 +2708,12 @@ pub(all) enum StreamVolumeFormat {
   Linear
   Cubic
   Db
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstStreamVolumeFormat` value.
-pub fn StreamVolumeFormat::to_raw(self : StreamVolumeFormat) -> Int {
+pub fn StreamVolumeFormat::to_raw(self : StreamVolumeFormat) -> Int32 {
   match self {
     Linear => 0
     Cubic => 1
@@ -2617,7 +2724,7 @@ pub fn StreamVolumeFormat::to_raw(self : StreamVolumeFormat) -> Int {
 
 ///|
 /// Map a C `GstStreamVolumeFormat` value; unknown values become `Unknown(raw)`.
-pub fn StreamVolumeFormat::from_raw(raw : Int) -> StreamVolumeFormat {
+pub fn StreamVolumeFormat::from_raw(raw : Int32) -> StreamVolumeFormat {
   match raw {
     0 => Linear
     1 => Cubic
@@ -2627,7 +2734,7 @@ pub fn StreamVolumeFormat::from_raw(raw : Int) -> StreamVolumeFormat {
 }
 
 ///|
-pub impl Eq for StreamVolumeFormat with equal(self, other) {
+pub impl Eq for StreamVolumeFormat with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2635,7 +2742,7 @@ pub impl Eq for StreamVolumeFormat with equal(self, other) {
 pub extend StreamVolumeFormat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for StreamVolumeFormat with hash_combine(self, hasher) {
+pub impl Hash for StreamVolumeFormat with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2643,7 +2750,7 @@ pub impl Hash for StreamVolumeFormat with hash_combine(self, hasher) {
 pub extend StreamVolumeFormat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for StreamVolumeFormat with output(self, logger) {
+pub impl Show for StreamVolumeFormat with fn output(self, logger) {
   let name = match self {
     Linear => "StreamVolumeFormat::Linear"
     Cubic => "StreamVolumeFormat::Cubic"
@@ -2657,7 +2764,7 @@ pub impl Show for StreamVolumeFormat with output(self, logger) {
 pub extend StreamVolumeFormat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for StreamVolumeFormat with to_repr(self) {
+pub impl @debug.Debug for StreamVolumeFormat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2674,7 +2781,9 @@ pub struct AudioBuffer(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAudioBuffer` handle.
-pub fn AudioBuffer::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AudioBuffer {
+pub fn AudioBuffer::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AudioBuffer {
   AudioBuffer(handle)
 }
 
@@ -2685,12 +2794,12 @@ pub fn AudioBuffer::as_boxed(self : AudioBuffer) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioBuffer with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioBuffer with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioBuffer with equal(self, other) {
+pub impl Eq for AudioBuffer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2698,7 +2807,7 @@ pub impl Eq for AudioBuffer with equal(self, other) {
 pub extend AudioBuffer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioBuffer with hash_combine(self, hasher) {
+pub impl Hash for AudioBuffer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2706,7 +2815,7 @@ pub impl Hash for AudioBuffer with hash_combine(self, hasher) {
 pub extend AudioBuffer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioBuffer with output(self, logger) {
+pub impl Show for AudioBuffer with fn output(self, logger) {
   logger.write_string("AudioBuffer@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2714,7 +2823,7 @@ pub impl Show for AudioBuffer with output(self, logger) {
 pub extend AudioBuffer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioBuffer with to_repr(self) {
+pub impl @debug.Debug for AudioBuffer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2732,7 +2841,9 @@ pub fn AudioBuffer::new() -> AudioBuffer {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_buffer_unmap_method_AudioBuffer(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_buffer_unmap"
+extern "C" fn c_gst_audio_buffer_unmap_method_AudioBuffer(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_buffer_unmap"
 
 ///|
 /// Unmaps an audio buffer that was previously mapped with
@@ -2747,14 +2858,22 @@ pub fn AudioBuffer::unmap(self : AudioBuffer) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_audio_buffer_map_function_AudioBuffer(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_buffer_map"
+extern "C" fn c_gst_audio_buffer_map_function_AudioBuffer(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_buffer_map"
 
 ///|
 /// Maps an audio @gstbuffer so that it can be read or written and stores the
 /// result of the map operation in @buffer.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobuffer.html#gst_audio_buffer_map>
-pub fn AudioBuffer::map(info : AudioInfo, gstbuffer : @Gst.Buffer, flags? : @Gst.MapFlags = @Gst.MapFlags::empty()) -> AudioBuffer? {
+pub fn AudioBuffer::map(
+  info : AudioInfo,
+  gstbuffer : @Gst.Buffer,
+  flags~ : @Gst.MapFlags = @Gst.MapFlags::empty(),
+) -> AudioBuffer? {
   let arg_0 = info.as_boxed()
   let arg_1 = gstbuffer.as_boxed()
   let raw = c_gst_audio_buffer_map_function_AudioBuffer(arg_0, arg_1, flags.raw)
@@ -2765,7 +2884,12 @@ pub fn AudioBuffer::map(info : AudioInfo, gstbuffer : @Gst.Buffer, flags? : @Gst
 
 ///|
 #borrow(p_0, p_2, p_3)
-extern "C" fn c_gst_audio_buffer_reorder_channels_function_AudioBuffer(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : FixedArray[Int], p_3 : FixedArray[Int]) -> Bool = "mbt_gstaudio_gst_audio_buffer_reorder_channels"
+extern "C" fn c_gst_audio_buffer_reorder_channels_function_AudioBuffer(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : FixedArray[Int32],
+  p_3 : FixedArray[Int32],
+) -> Bool = "mbt_gstaudio_gst_audio_buffer_reorder_channels"
 
 ///|
 /// Reorders @buffer from the channel positions @from to the channel
@@ -2773,11 +2897,21 @@ extern "C" fn c_gst_audio_buffer_reorder_channels_function_AudioBuffer(p_0 : @Li
 /// positions and the same positions, only in a different order.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobuffer.html#gst_audio_buffer_reorder_channels>
-pub fn AudioBuffer::reorder_channels(buffer : @Gst.Buffer, format : AudioFormat, from : ArrayView[AudioChannelPosition], to : ArrayView[AudioChannelPosition]) -> Bool {
+pub fn AudioBuffer::reorder_channels(
+  buffer : @Gst.Buffer,
+  format : AudioFormat,
+  from : ArrayView[AudioChannelPosition],
+  to : ArrayView[AudioChannelPosition],
+) -> Bool {
   let arg_0 = buffer.as_boxed()
-  let arg_2 = FixedArray::makei((from).length(), fn(idx_) { (from)[idx_].to_raw() })
-  let arg_3 = FixedArray::makei((to).length(), fn(idx_) { (to)[idx_].to_raw() })
-  let raw = c_gst_audio_buffer_reorder_channels_function_AudioBuffer(arg_0, format.to_raw(), arg_2, arg_3)
+  let arg_2 = FixedArray::makei(from.length(), fn(idx_) { from[idx_].to_raw() })
+  let arg_3 = FixedArray::makei(to.length(), fn(idx_) { to[idx_].to_raw() })
+  let raw = c_gst_audio_buffer_reorder_channels_function_AudioBuffer(
+    arg_0,
+    format.to_raw(),
+    arg_2,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
 }
@@ -2790,23 +2924,27 @@ pub struct AudioCdSrcTrack(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAudioCdSrcTrack` handle.
-pub fn AudioCdSrcTrack::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AudioCdSrcTrack {
+pub fn AudioCdSrcTrack::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AudioCdSrcTrack {
   AudioCdSrcTrack(handle)
 }
 
 ///|
 /// The underlying `GstAudioCdSrcTrack` handle.
-pub fn AudioCdSrcTrack::as_boxed(self : AudioCdSrcTrack) -> @LinuxRuntime.BoxedHandle {
+pub fn AudioCdSrcTrack::as_boxed(
+  self : AudioCdSrcTrack,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioCdSrcTrack with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioCdSrcTrack with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioCdSrcTrack with equal(self, other) {
+pub impl Eq for AudioCdSrcTrack with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2814,7 +2952,7 @@ pub impl Eq for AudioCdSrcTrack with equal(self, other) {
 pub extend AudioCdSrcTrack with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioCdSrcTrack with hash_combine(self, hasher) {
+pub impl Hash for AudioCdSrcTrack with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2822,7 +2960,7 @@ pub impl Hash for AudioCdSrcTrack with hash_combine(self, hasher) {
 pub extend AudioCdSrcTrack with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioCdSrcTrack with output(self, logger) {
+pub impl Show for AudioCdSrcTrack with fn output(self, logger) {
   logger.write_string("AudioCdSrcTrack@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2830,7 +2968,7 @@ pub impl Show for AudioCdSrcTrack with output(self, logger) {
 pub extend AudioCdSrcTrack with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioCdSrcTrack with to_repr(self) {
+pub impl @debug.Debug for AudioCdSrcTrack with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2856,23 +2994,27 @@ pub struct AudioClippingMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAudioClippingMeta` handle.
-pub fn AudioClippingMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AudioClippingMeta {
+pub fn AudioClippingMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AudioClippingMeta {
   AudioClippingMeta(handle)
 }
 
 ///|
 /// The underlying `GstAudioClippingMeta` handle.
-pub fn AudioClippingMeta::as_boxed(self : AudioClippingMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn AudioClippingMeta::as_boxed(
+  self : AudioClippingMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioClippingMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioClippingMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioClippingMeta with equal(self, other) {
+pub impl Eq for AudioClippingMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2880,7 +3022,7 @@ pub impl Eq for AudioClippingMeta with equal(self, other) {
 pub extend AudioClippingMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioClippingMeta with hash_combine(self, hasher) {
+pub impl Hash for AudioClippingMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2888,15 +3030,17 @@ pub impl Hash for AudioClippingMeta with hash_combine(self, hasher) {
 pub extend AudioClippingMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioClippingMeta with output(self, logger) {
-  logger.write_string("AudioClippingMeta@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for AudioClippingMeta with fn output(self, logger) {
+  logger.write_string(
+    "AudioClippingMeta@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend AudioClippingMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioClippingMeta with to_repr(self) {
+pub impl @debug.Debug for AudioClippingMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2921,23 +3065,27 @@ pub struct AudioConverter(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAudioConverter` handle.
-pub fn AudioConverter::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AudioConverter {
+pub fn AudioConverter::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AudioConverter {
   AudioConverter(handle)
 }
 
 ///|
 /// The underlying `GstAudioConverter` handle.
-pub fn AudioConverter::as_boxed(self : AudioConverter) -> @LinuxRuntime.BoxedHandle {
+pub fn AudioConverter::as_boxed(
+  self : AudioConverter,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioConverter with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioConverter with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioConverter with equal(self, other) {
+pub impl Eq for AudioConverter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2945,7 +3093,7 @@ pub impl Eq for AudioConverter with equal(self, other) {
 pub extend AudioConverter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioConverter with hash_combine(self, hasher) {
+pub impl Hash for AudioConverter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2953,7 +3101,7 @@ pub impl Hash for AudioConverter with hash_combine(self, hasher) {
 pub extend AudioConverter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioConverter with output(self, logger) {
+pub impl Show for AudioConverter with fn output(self, logger) {
   logger.write_string("AudioConverter@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2961,7 +3109,7 @@ pub impl Show for AudioConverter with output(self, logger) {
 pub extend AudioConverter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioConverter with to_repr(self) {
+pub impl @debug.Debug for AudioConverter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2978,29 +3126,44 @@ pub fn AudioConverter::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AudioConverter with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for AudioConverter with fn from_boxed(h) {
   AudioConverter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AudioConverter with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for AudioConverter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioConverter_get_type())
 }
 
 ///|
 #borrow(p_1, p_2, p_3)
-extern "C" fn c_gst_audio_converter_new_constructor_AudioConverter(p_0 : UInt, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_converter_new"
+extern "C" fn c_gst_audio_converter_new_constructor_AudioConverter(
+  p_0 : UInt32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_converter_new"
 
 ///|
 /// Create a new #GstAudioConverter that is able to convert between @in and @out
 /// audio formats.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioconverter.html#gst_audio_converter_new>
-pub fn AudioConverter::new(flags : AudioConverterFlags, in_info : AudioInfo, out_info : AudioInfo, config? : @Gst.Structure) -> AudioConverter? {
+pub fn AudioConverter::new(
+  flags : AudioConverterFlags,
+  in_info : AudioInfo,
+  out_info : AudioInfo,
+  config? : @Gst.Structure,
+) -> AudioConverter? {
   let arg_1 = in_info.as_boxed()
   let arg_2 = out_info.as_boxed()
   let arg_3 = @LinuxRuntime.boxed_or_none(config.map(fn(x) { x.as_boxed() }))
-  let raw = c_gst_audio_converter_new_constructor_AudioConverter(flags.raw, arg_1, arg_2, arg_3)
+  let raw = c_gst_audio_converter_new_constructor_AudioConverter(
+    flags.raw,
+    arg_1,
+    arg_2,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
   @LinuxRuntime.keep_alive_boxed(arg_3)
@@ -3009,39 +3172,60 @@ pub fn AudioConverter::new(flags : AudioConverterFlags, in_info : AudioInfo, out
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_audio_converter_get_config_method_AudioConverter(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_converter_get_config"
+extern "C" fn c_gst_audio_converter_get_config_method_AudioConverter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_converter_get_config"
 
 ///|
 /// Get the current configuration of @convert.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioconverter.html#gst_audio_converter_get_config>
-pub fn AudioConverter::config(self : AudioConverter) -> (@Gst.Structure, Int, Int) {
+pub fn AudioConverter::config(
+  self : AudioConverter,
+) -> (@Gst.Structure, Int32, Int32) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_gst_audio_converter_get_config_method_AudioConverter(self_h, out_buf)
+  let raw = c_gst_audio_converter_get_config_method_AudioConverter(
+    self_h, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(raw).map(@Gst.Structure::from_boxed).unwrap(), out_buf[0].to_int(), out_buf[1].to_int())
+  (
+    @LinuxRuntime.adopt_boxed(raw).map(@Gst.Structure::from_boxed).unwrap(),
+    out_buf[0].to_int(),
+    out_buf[1].to_int(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_converter_get_in_frames_method_AudioConverter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> UInt64 = "mbt_gstaudio_gst_audio_converter_get_in_frames"
+extern "C" fn c_gst_audio_converter_get_in_frames_method_AudioConverter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> UInt64 = "mbt_gstaudio_gst_audio_converter_get_in_frames"
 
 ///|
 /// Calculate how many input frames are currently needed by @convert to produce
 /// @out_frames of output frames.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioconverter.html#gst_audio_converter_get_in_frames>
-pub fn AudioConverter::get_in_frames(self : AudioConverter, out_frames : UInt64) -> UInt64 {
+pub fn AudioConverter::get_in_frames(
+  self : AudioConverter,
+  out_frames : UInt64,
+) -> UInt64 {
   let self_h = self.0
-  let raw = c_gst_audio_converter_get_in_frames_method_AudioConverter(self_h, out_frames)
+  let raw = c_gst_audio_converter_get_in_frames_method_AudioConverter(
+    self_h, out_frames,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_converter_get_max_latency_method_AudioConverter(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gstaudio_gst_audio_converter_get_max_latency"
+extern "C" fn c_gst_audio_converter_get_max_latency_method_AudioConverter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_converter_get_max_latency"
 
 ///|
 /// Get the maximum number of input frames that the converter would
@@ -3057,23 +3241,33 @@ pub fn AudioConverter::max_latency(self : AudioConverter) -> UInt64 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_converter_get_out_frames_method_AudioConverter(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> UInt64 = "mbt_gstaudio_gst_audio_converter_get_out_frames"
+extern "C" fn c_gst_audio_converter_get_out_frames_method_AudioConverter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> UInt64 = "mbt_gstaudio_gst_audio_converter_get_out_frames"
 
 ///|
 /// Calculate how many output frames can be produced when @in_frames input
 /// frames are given to @convert.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioconverter.html#gst_audio_converter_get_out_frames>
-pub fn AudioConverter::get_out_frames(self : AudioConverter, in_frames : UInt64) -> UInt64 {
+pub fn AudioConverter::get_out_frames(
+  self : AudioConverter,
+  in_frames : UInt64,
+) -> UInt64 {
   let self_h = self.0
-  let raw = c_gst_audio_converter_get_out_frames_method_AudioConverter(self_h, in_frames)
+  let raw = c_gst_audio_converter_get_out_frames_method_AudioConverter(
+    self_h, in_frames,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_converter_is_passthrough_method_AudioConverter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_converter_is_passthrough"
+extern "C" fn c_gst_audio_converter_is_passthrough_method_AudioConverter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_converter_is_passthrough"
 
 ///|
 /// Returns whether the audio converter will operate in passthrough mode.
@@ -3089,7 +3283,9 @@ pub fn AudioConverter::is_passthrough(self : AudioConverter) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_converter_reset_method_AudioConverter(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_converter_reset"
+extern "C" fn c_gst_audio_converter_reset_method_AudioConverter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_converter_reset"
 
 ///|
 /// Reset @convert to the state it was when it was first created, clearing
@@ -3104,7 +3300,9 @@ pub fn AudioConverter::reset(self : AudioConverter) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_converter_supports_inplace_method_AudioConverter(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_converter_supports_inplace"
+extern "C" fn c_gst_audio_converter_supports_inplace_method_AudioConverter(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_converter_supports_inplace"
 
 ///|
 /// Returns whether the audio converter can perform the conversion in-place.
@@ -3120,16 +3318,28 @@ pub fn AudioConverter::supports_inplace(self : AudioConverter) -> Bool {
 
 ///|
 #borrow(self_h, p_2)
-extern "C" fn c_gst_audio_converter_update_config_method_AudioConverter(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_converter_update_config"
+extern "C" fn c_gst_audio_converter_update_config_method_AudioConverter(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_converter_update_config"
 
 ///|
 /// Set @in_rate, @out_rate and @config as extra configuration for @convert.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioconverter.html#gst_audio_converter_update_config>
-pub fn AudioConverter::update_config(self : AudioConverter, in_rate : Int, out_rate : Int, config? : @Gst.Structure) -> Bool {
+pub fn AudioConverter::update_config(
+  self : AudioConverter,
+  in_rate : Int32,
+  out_rate : Int32,
+  config? : @Gst.Structure,
+) -> Bool {
   let self_h = self.0
   let arg_2 = @LinuxRuntime.boxed_or_none(config.map(fn(x) { x.as_boxed() }))
-  let raw = c_gst_audio_converter_update_config_method_AudioConverter(self_h, in_rate, out_rate, arg_2)
+  let raw = c_gst_audio_converter_update_config_method_AudioConverter(
+    self_h, in_rate, out_rate, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_2)
   raw
@@ -3145,23 +3355,27 @@ pub struct AudioDownmixMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAudioDownmixMeta` handle.
-pub fn AudioDownmixMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AudioDownmixMeta {
+pub fn AudioDownmixMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AudioDownmixMeta {
   AudioDownmixMeta(handle)
 }
 
 ///|
 /// The underlying `GstAudioDownmixMeta` handle.
-pub fn AudioDownmixMeta::as_boxed(self : AudioDownmixMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn AudioDownmixMeta::as_boxed(
+  self : AudioDownmixMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioDownmixMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioDownmixMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioDownmixMeta with equal(self, other) {
+pub impl Eq for AudioDownmixMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3169,7 +3383,7 @@ pub impl Eq for AudioDownmixMeta with equal(self, other) {
 pub extend AudioDownmixMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioDownmixMeta with hash_combine(self, hasher) {
+pub impl Hash for AudioDownmixMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3177,7 +3391,7 @@ pub impl Hash for AudioDownmixMeta with hash_combine(self, hasher) {
 pub extend AudioDownmixMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioDownmixMeta with output(self, logger) {
+pub impl Show for AudioDownmixMeta with fn output(self, logger) {
   logger.write_string("AudioDownmixMeta@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3185,7 +3399,7 @@ pub impl Show for AudioDownmixMeta with output(self, logger) {
 pub extend AudioDownmixMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioDownmixMeta with to_repr(self) {
+pub impl @debug.Debug for AudioDownmixMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3221,12 +3435,12 @@ pub fn AudioInfo::as_boxed(self : AudioInfo) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioInfo with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioInfo with equal(self, other) {
+pub impl Eq for AudioInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3234,7 +3448,7 @@ pub impl Eq for AudioInfo with equal(self, other) {
 pub extend AudioInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioInfo with hash_combine(self, hasher) {
+pub impl Hash for AudioInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3242,7 +3456,7 @@ pub impl Hash for AudioInfo with hash_combine(self, hasher) {
 pub extend AudioInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioInfo with output(self, logger) {
+pub impl Show for AudioInfo with fn output(self, logger) {
   logger.write_string("AudioInfo@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3250,7 +3464,7 @@ pub impl Show for AudioInfo with output(self, logger) {
 pub extend AudioInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioInfo with to_repr(self) {
+pub impl @debug.Debug for AudioInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3267,12 +3481,12 @@ pub fn AudioInfo::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AudioInfo with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for AudioInfo with fn from_boxed(h) {
   AudioInfo(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AudioInfo with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for AudioInfo with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioInfo_get_type())
 }
 
@@ -3294,7 +3508,9 @@ pub fn AudioInfo::new() -> AudioInfo {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_info_new_from_caps_constructor_AudioInfo(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_info_new_from_caps"
+extern "C" fn c_gst_audio_info_new_from_caps_constructor_AudioInfo(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_info_new_from_caps"
 
 ///|
 /// Parse @caps to generate a #GstAudioInfo.
@@ -3309,7 +3525,13 @@ pub fn AudioInfo::new_from_caps(caps : @Gst.Caps) -> AudioInfo? {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_audio_info_convert_method_AudioInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int64, p_2 : Int, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstaudio_gst_audio_info_convert"
+extern "C" fn c_gst_audio_info_convert_method_AudioInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int64,
+  p_2 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstaudio_gst_audio_info_convert"
 
 ///|
 /// Converts among various #GstFormat types.  This function handles
@@ -3317,17 +3539,34 @@ extern "C" fn c_gst_audio_info_convert_method_AudioInfo(self_h : @LinuxRuntime.B
 /// raw audio, GST_FORMAT_DEFAULT corresponds to audio frames.  This
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioinfo.html#gst_audio_info_convert>
-pub fn AudioInfo::convert(self : AudioInfo, src_fmt : @Gst.Format, src_val : Int64, dest_fmt : @Gst.Format) -> Int64? {
+pub fn AudioInfo::convert(
+  self : AudioInfo,
+  src_fmt : @Gst.Format,
+  src_val : Int64,
+  dest_fmt : @Gst.Format,
+) -> Int64? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_audio_info_convert_method_AudioInfo(self_h, src_fmt.to_raw(), src_val, dest_fmt.to_raw(), out_buf)
+  let raw = c_gst_audio_info_convert_method_AudioInfo(
+    self_h,
+    src_fmt.to_raw(),
+    src_val,
+    dest_fmt.to_raw(),
+    out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_int64()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_int64())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_info_copy_method_AudioInfo(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_info_copy"
+extern "C" fn c_gst_audio_info_copy_method_AudioInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_info_copy"
 
 ///|
 /// Copy a GstAudioInfo structure.
@@ -3345,7 +3584,10 @@ pub fn AudioInfo::copy(self : AudioInfo) -> AudioInfo {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_info_is_equal_method_AudioInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_info_is_equal"
+extern "C" fn c_gst_audio_info_is_equal_method_AudioInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_info_is_equal"
 
 ///|
 /// Compares two #GstAudioInfo and returns whether they are equal or not
@@ -3362,25 +3604,45 @@ pub fn AudioInfo::is_equal(self : AudioInfo, other : AudioInfo) -> Bool {
 
 ///|
 #borrow(self_h, p_3)
-extern "C" fn c_gst_audio_info_set_format_method_AudioInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : FixedArray[Int]) -> Unit = "mbt_gstaudio_gst_audio_info_set_format"
+extern "C" fn c_gst_audio_info_set_format_method_AudioInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : FixedArray[Int32],
+) -> Unit = "mbt_gstaudio_gst_audio_info_set_format"
 
 ///|
 /// Set the default info for the audio info of @format and @rate and @channels.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioinfo.html#gst_audio_info_set_format>
-pub fn AudioInfo::set_format(self : AudioInfo, format : AudioFormat, rate : Int, channels : Int, position? : ArrayView[AudioChannelPosition]) -> Unit {
+pub fn AudioInfo::set_format(
+  self : AudioInfo,
+  format : AudioFormat,
+  rate : Int32,
+  channels : Int32,
+  position? : ArrayView[AudioChannelPosition],
+) -> Unit {
   let self_h = self.0
   let arg_3 = match position {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_].to_raw() })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_].to_raw() })
     None => []
   }
-  c_gst_audio_info_set_format_method_AudioInfo(self_h, format.to_raw(), rate, channels, arg_3)
+  c_gst_audio_info_set_format_method_AudioInfo(
+    self_h,
+    format.to_raw(),
+    rate,
+    channels,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_info_to_caps_method_AudioInfo(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_info_to_caps"
+extern "C" fn c_gst_audio_info_to_caps_method_AudioInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_info_to_caps"
 
 ///|
 /// Convert the values of @info into a #GstCaps.
@@ -3398,7 +3660,9 @@ pub fn AudioInfo::to_caps(self : AudioInfo) -> @Gst.Caps {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_info_from_caps_function_AudioInfo(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_info_from_caps"
+extern "C" fn c_gst_audio_info_from_caps_function_AudioInfo(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_info_from_caps"
 
 ///|
 /// Parse @caps and update @info.
@@ -3434,23 +3698,27 @@ pub struct AudioLevelMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAudioLevelMeta` handle.
-pub fn AudioLevelMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AudioLevelMeta {
+pub fn AudioLevelMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AudioLevelMeta {
   AudioLevelMeta(handle)
 }
 
 ///|
 /// The underlying `GstAudioLevelMeta` handle.
-pub fn AudioLevelMeta::as_boxed(self : AudioLevelMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn AudioLevelMeta::as_boxed(
+  self : AudioLevelMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioLevelMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioLevelMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioLevelMeta with equal(self, other) {
+pub impl Eq for AudioLevelMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3458,7 +3726,7 @@ pub impl Eq for AudioLevelMeta with equal(self, other) {
 pub extend AudioLevelMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioLevelMeta with hash_combine(self, hasher) {
+pub impl Hash for AudioLevelMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3466,7 +3734,7 @@ pub impl Hash for AudioLevelMeta with hash_combine(self, hasher) {
 pub extend AudioLevelMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioLevelMeta with output(self, logger) {
+pub impl Show for AudioLevelMeta with fn output(self, logger) {
   logger.write_string("AudioLevelMeta@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3474,7 +3742,7 @@ pub impl Show for AudioLevelMeta with output(self, logger) {
 pub extend AudioLevelMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioLevelMeta with to_repr(self) {
+pub impl @debug.Debug for AudioLevelMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3510,12 +3778,12 @@ pub fn AudioMeta::as_boxed(self : AudioMeta) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioMeta with equal(self, other) {
+pub impl Eq for AudioMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3523,7 +3791,7 @@ pub impl Eq for AudioMeta with equal(self, other) {
 pub extend AudioMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioMeta with hash_combine(self, hasher) {
+pub impl Hash for AudioMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3531,7 +3799,7 @@ pub impl Hash for AudioMeta with hash_combine(self, hasher) {
 pub extend AudioMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioMeta with output(self, logger) {
+pub impl Show for AudioMeta with fn output(self, logger) {
   logger.write_string("AudioMeta@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3539,7 +3807,7 @@ pub impl Show for AudioMeta with output(self, logger) {
 pub extend AudioMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioMeta with to_repr(self) {
+pub impl @debug.Debug for AudioMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3563,23 +3831,27 @@ pub struct AudioRingBufferSpec(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAudioRingBufferSpec` handle.
-pub fn AudioRingBufferSpec::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AudioRingBufferSpec {
+pub fn AudioRingBufferSpec::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AudioRingBufferSpec {
   AudioRingBufferSpec(handle)
 }
 
 ///|
 /// The underlying `GstAudioRingBufferSpec` handle.
-pub fn AudioRingBufferSpec::as_boxed(self : AudioRingBufferSpec) -> @LinuxRuntime.BoxedHandle {
+pub fn AudioRingBufferSpec::as_boxed(
+  self : AudioRingBufferSpec,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioRingBufferSpec with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioRingBufferSpec with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioRingBufferSpec with equal(self, other) {
+pub impl Eq for AudioRingBufferSpec with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3587,7 +3859,7 @@ pub impl Eq for AudioRingBufferSpec with equal(self, other) {
 pub extend AudioRingBufferSpec with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioRingBufferSpec with hash_combine(self, hasher) {
+pub impl Hash for AudioRingBufferSpec with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3595,15 +3867,17 @@ pub impl Hash for AudioRingBufferSpec with hash_combine(self, hasher) {
 pub extend AudioRingBufferSpec with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioRingBufferSpec with output(self, logger) {
-  logger.write_string("AudioRingBufferSpec@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for AudioRingBufferSpec with fn output(self, logger) {
+  logger.write_string(
+    "AudioRingBufferSpec@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend AudioRingBufferSpec with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioRingBufferSpec with to_repr(self) {
+pub impl @debug.Debug for AudioRingBufferSpec with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3628,23 +3902,27 @@ pub struct AudioStreamAlign(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAudioStreamAlign` handle.
-pub fn AudioStreamAlign::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AudioStreamAlign {
+pub fn AudioStreamAlign::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AudioStreamAlign {
   AudioStreamAlign(handle)
 }
 
 ///|
 /// The underlying `GstAudioStreamAlign` handle.
-pub fn AudioStreamAlign::as_boxed(self : AudioStreamAlign) -> @LinuxRuntime.BoxedHandle {
+pub fn AudioStreamAlign::as_boxed(
+  self : AudioStreamAlign,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AudioStreamAlign with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AudioStreamAlign with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AudioStreamAlign with equal(self, other) {
+pub impl Eq for AudioStreamAlign with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3652,7 +3930,7 @@ pub impl Eq for AudioStreamAlign with equal(self, other) {
 pub extend AudioStreamAlign with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioStreamAlign with hash_combine(self, hasher) {
+pub impl Hash for AudioStreamAlign with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3660,7 +3938,7 @@ pub impl Hash for AudioStreamAlign with hash_combine(self, hasher) {
 pub extend AudioStreamAlign with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioStreamAlign with output(self, logger) {
+pub impl Show for AudioStreamAlign with fn output(self, logger) {
   logger.write_string("AudioStreamAlign@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3668,7 +3946,7 @@ pub impl Show for AudioStreamAlign with output(self, logger) {
 pub extend AudioStreamAlign with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioStreamAlign with to_repr(self) {
+pub impl @debug.Debug for AudioStreamAlign with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3685,17 +3963,21 @@ pub fn AudioStreamAlign::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AudioStreamAlign with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for AudioStreamAlign with fn from_boxed(h) {
   AudioStreamAlign(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for AudioStreamAlign with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for AudioStreamAlign with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioStreamAlign_get_type())
 }
 
 ///|
-extern "C" fn c_gst_audio_stream_align_new_constructor_AudioStreamAlign(p_0 : Int, p_1 : UInt64, p_2 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_stream_align_new"
+extern "C" fn c_gst_audio_stream_align_new_constructor_AudioStreamAlign(
+  p_0 : Int32,
+  p_1 : UInt64,
+  p_2 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_stream_align_new"
 
 ///|
 /// Allocate a new #GstAudioStreamAlign with the given configuration. All
@@ -3703,8 +3985,14 @@ extern "C" fn c_gst_audio_stream_align_new_constructor_AudioStreamAlign(p_0 : In
 /// gst_audio_stream_align_set_rate() is called with a new @rate.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_new>
-pub fn AudioStreamAlign::new(rate : Int, alignment_threshold : UInt64, discont_wait : UInt64) -> AudioStreamAlign {
-  let raw = c_gst_audio_stream_align_new_constructor_AudioStreamAlign(rate, alignment_threshold, discont_wait)
+pub fn AudioStreamAlign::new(
+  rate : Int32,
+  alignment_threshold : UInt64,
+  discont_wait : UInt64,
+) -> AudioStreamAlign {
+  let raw = c_gst_audio_stream_align_new_constructor_AudioStreamAlign(
+    rate, alignment_threshold, discont_wait,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => AudioStreamAlign::from_boxed(h)
     None => abort("unexpected NULL from gst_audio_stream_align_new")
@@ -3713,7 +4001,9 @@ pub fn AudioStreamAlign::new(rate : Int, alignment_threshold : UInt64, discont_w
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_copy_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_stream_align_copy"
+extern "C" fn c_gst_audio_stream_align_copy_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_stream_align_copy"
 
 ///|
 /// Copy a GstAudioStreamAlign structure.
@@ -3731,7 +4021,9 @@ pub fn AudioStreamAlign::copy(self : AudioStreamAlign) -> AudioStreamAlign {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_get_alignment_threshold_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gstaudio_gst_audio_stream_align_get_alignment_threshold"
+extern "C" fn c_gst_audio_stream_align_get_alignment_threshold_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_stream_align_get_alignment_threshold"
 
 ///|
 /// Gets the currently configured alignment threshold.
@@ -3739,14 +4031,18 @@ extern "C" fn c_gst_audio_stream_align_get_alignment_threshold_method_AudioStrea
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_get_alignment_threshold>
 pub fn AudioStreamAlign::alignment_threshold(self : AudioStreamAlign) -> UInt64 {
   let self_h = self.0
-  let raw = c_gst_audio_stream_align_get_alignment_threshold_method_AudioStreamAlign(self_h)
+  let raw = c_gst_audio_stream_align_get_alignment_threshold_method_AudioStreamAlign(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_get_discont_wait_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gstaudio_gst_audio_stream_align_get_discont_wait"
+extern "C" fn c_gst_audio_stream_align_get_discont_wait_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_stream_align_get_discont_wait"
 
 ///|
 /// Gets the currently configured discont wait.
@@ -3754,20 +4050,24 @@ extern "C" fn c_gst_audio_stream_align_get_discont_wait_method_AudioStreamAlign(
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_get_discont_wait>
 pub fn AudioStreamAlign::discont_wait(self : AudioStreamAlign) -> UInt64 {
   let self_h = self.0
-  let raw = c_gst_audio_stream_align_get_discont_wait_method_AudioStreamAlign(self_h)
+  let raw = c_gst_audio_stream_align_get_discont_wait_method_AudioStreamAlign(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_get_rate_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstaudio_gst_audio_stream_align_get_rate"
+extern "C" fn c_gst_audio_stream_align_get_rate_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_stream_align_get_rate"
 
 ///|
 /// Gets the currently configured sample rate.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_get_rate>
-pub fn AudioStreamAlign::rate(self : AudioStreamAlign) -> Int {
+pub fn AudioStreamAlign::rate(self : AudioStreamAlign) -> Int32 {
   let self_h = self.0
   let raw = c_gst_audio_stream_align_get_rate_method_AudioStreamAlign(self_h)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -3776,39 +4076,53 @@ pub fn AudioStreamAlign::rate(self : AudioStreamAlign) -> Int {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_get_samples_since_discont_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gstaudio_gst_audio_stream_align_get_samples_since_discont"
+extern "C" fn c_gst_audio_stream_align_get_samples_since_discont_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_stream_align_get_samples_since_discont"
 
 ///|
 /// Returns the number of samples that were processed since the last
 /// discontinuity was detected.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_get_samples_since_discont>
-pub fn AudioStreamAlign::samples_since_discont(self : AudioStreamAlign) -> UInt64 {
+pub fn AudioStreamAlign::samples_since_discont(
+  self : AudioStreamAlign,
+) -> UInt64 {
   let self_h = self.0
-  let raw = c_gst_audio_stream_align_get_samples_since_discont_method_AudioStreamAlign(self_h)
+  let raw = c_gst_audio_stream_align_get_samples_since_discont_method_AudioStreamAlign(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_get_timestamp_at_discont_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gstaudio_gst_audio_stream_align_get_timestamp_at_discont"
+extern "C" fn c_gst_audio_stream_align_get_timestamp_at_discont_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_stream_align_get_timestamp_at_discont"
 
 ///|
 /// Timestamp that was passed when a discontinuity was detected, i.e. the first
 /// timestamp after the discontinuity.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_get_timestamp_at_discont>
-pub fn AudioStreamAlign::timestamp_at_discont(self : AudioStreamAlign) -> UInt64 {
+pub fn AudioStreamAlign::timestamp_at_discont(
+  self : AudioStreamAlign,
+) -> UInt64 {
   let self_h = self.0
-  let raw = c_gst_audio_stream_align_get_timestamp_at_discont_method_AudioStreamAlign(self_h)
+  let raw = c_gst_audio_stream_align_get_timestamp_at_discont_method_AudioStreamAlign(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_mark_discont_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_stream_align_mark_discont"
+extern "C" fn c_gst_audio_stream_align_mark_discont_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_stream_align_mark_discont"
 
 ///|
 /// Marks the next buffer as discontinuous and resets timestamp tracking.
@@ -3822,7 +4136,13 @@ pub fn AudioStreamAlign::mark_discont(self : AudioStreamAlign) -> Unit {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_audio_stream_align_process_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool, p_1 : UInt64, p_2 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstaudio_gst_audio_stream_align_process"
+extern "C" fn c_gst_audio_stream_align_process_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+  p_1 : UInt64,
+  p_2 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstaudio_gst_audio_stream_align_process"
 
 ///|
 /// Processes data with @timestamp and @n_samples, and returns the output
@@ -3830,52 +4150,85 @@ extern "C" fn c_gst_audio_stream_align_process_method_AudioStreamAlign(self_h : 
 /// whether a discontinuity was detected or not. All non-discontinuous data
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_process>
-pub fn AudioStreamAlign::process(self : AudioStreamAlign, discont : Bool, timestamp : UInt64, n_samples : UInt) -> (UInt64, UInt64, UInt64)? {
+pub fn AudioStreamAlign::process(
+  self : AudioStreamAlign,
+  discont : Bool,
+  timestamp : UInt64,
+  n_samples : UInt32,
+) -> (UInt64, UInt64, UInt64)? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
-  let raw = c_gst_audio_stream_align_process_method_AudioStreamAlign(self_h, discont, timestamp, n_samples, out_buf)
+  let raw = c_gst_audio_stream_align_process_method_AudioStreamAlign(
+    self_h, discont, timestamp, n_samples, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((out_buf[0], out_buf[1], out_buf[2])) } else { None }
+  if raw {
+    Some((out_buf[0], out_buf[1], out_buf[2]))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_set_alignment_threshold_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_stream_align_set_alignment_threshold"
+extern "C" fn c_gst_audio_stream_align_set_alignment_threshold_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_stream_align_set_alignment_threshold"
 
 ///|
 /// Sets @alignment_treshold as new alignment threshold for the following processing.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_set_alignment_threshold>
-pub fn AudioStreamAlign::set_alignment_threshold(self : AudioStreamAlign, alignment_threshold : UInt64) -> Unit {
+pub fn AudioStreamAlign::set_alignment_threshold(
+  self : AudioStreamAlign,
+  alignment_threshold : UInt64,
+) -> Unit {
   let self_h = self.0
-  c_gst_audio_stream_align_set_alignment_threshold_method_AudioStreamAlign(self_h, alignment_threshold)
+  c_gst_audio_stream_align_set_alignment_threshold_method_AudioStreamAlign(
+    self_h, alignment_threshold,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_set_discont_wait_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_stream_align_set_discont_wait"
+extern "C" fn c_gst_audio_stream_align_set_discont_wait_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_stream_align_set_discont_wait"
 
 ///|
 /// Sets @alignment_treshold as new discont wait for the following processing.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_set_discont_wait>
-pub fn AudioStreamAlign::set_discont_wait(self : AudioStreamAlign, discont_wait : UInt64) -> Unit {
+pub fn AudioStreamAlign::set_discont_wait(
+  self : AudioStreamAlign,
+  discont_wait : UInt64,
+) -> Unit {
   let self_h = self.0
-  c_gst_audio_stream_align_set_discont_wait_method_AudioStreamAlign(self_h, discont_wait)
+  c_gst_audio_stream_align_set_discont_wait_method_AudioStreamAlign(
+    self_h, discont_wait,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_stream_align_set_rate_method_AudioStreamAlign(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_stream_align_set_rate"
+extern "C" fn c_gst_audio_stream_align_set_rate_method_AudioStreamAlign(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_stream_align_set_rate"
 
 ///|
 /// Sets @rate as new sample rate for the following processing. If the sample
 /// rate differs this implicitly marks the next data as discontinuous.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiostreamalign.html#gst_audio_stream_align_set_rate>
-pub fn AudioStreamAlign::set_rate(self : AudioStreamAlign, rate : Int) -> Unit {
+pub fn AudioStreamAlign::set_rate(
+  self : AudioStreamAlign,
+  rate : Int32,
+) -> Unit {
   let self_h = self.0
   c_gst_audio_stream_align_set_rate_method_AudioStreamAlign(self_h, rate)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -3900,12 +4253,12 @@ pub fn DsdInfo::as_boxed(self : DsdInfo) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for DsdInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for DsdInfo with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for DsdInfo with equal(self, other) {
+pub impl Eq for DsdInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3913,7 +4266,7 @@ pub impl Eq for DsdInfo with equal(self, other) {
 pub extend DsdInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DsdInfo with hash_combine(self, hasher) {
+pub impl Hash for DsdInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3921,7 +4274,7 @@ pub impl Hash for DsdInfo with hash_combine(self, hasher) {
 pub extend DsdInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DsdInfo with output(self, logger) {
+pub impl Show for DsdInfo with fn output(self, logger) {
   logger.write_string("DsdInfo@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3929,7 +4282,7 @@ pub impl Show for DsdInfo with output(self, logger) {
 pub extend DsdInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DsdInfo with to_repr(self) {
+pub impl @debug.Debug for DsdInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3946,12 +4299,12 @@ pub fn DsdInfo::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for DsdInfo with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for DsdInfo with fn from_boxed(h) {
   DsdInfo(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for DsdInfo with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for DsdInfo with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_DsdInfo_get_type())
 }
 
@@ -3973,7 +4326,9 @@ pub fn DsdInfo::new() -> DsdInfo {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_dsd_info_new_from_caps_constructor_DsdInfo(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_dsd_info_new_from_caps"
+extern "C" fn c_gst_dsd_info_new_from_caps_constructor_DsdInfo(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_dsd_info_new_from_caps"
 
 ///|
 /// Parse @caps to generate a #GstDsdInfo.
@@ -3991,7 +4346,9 @@ pub fn DsdInfo::new_from_caps(caps : @Gst.Caps) -> DsdInfo {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_dsd_info_copy_method_DsdInfo(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_dsd_info_copy"
+extern "C" fn c_gst_dsd_info_copy_method_DsdInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_dsd_info_copy"
 
 ///|
 /// Copy a GstDsdInfo structure.
@@ -4009,7 +4366,10 @@ pub fn DsdInfo::copy(self : DsdInfo) -> DsdInfo {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_dsd_info_is_equal_method_DsdInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_dsd_info_is_equal"
+extern "C" fn c_gst_dsd_info_is_equal_method_DsdInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_dsd_info_is_equal"
 
 ///|
 /// Compares two #GstDsdInfo and returns whether they are equal or not
@@ -4026,25 +4386,45 @@ pub fn DsdInfo::is_equal(self : DsdInfo, other : DsdInfo) -> Bool {
 
 ///|
 #borrow(self_h, p_3)
-extern "C" fn c_gst_dsd_info_set_format_method_DsdInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : FixedArray[Int]) -> Unit = "mbt_gstaudio_gst_dsd_info_set_format"
+extern "C" fn c_gst_dsd_info_set_format_method_DsdInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : FixedArray[Int32],
+) -> Unit = "mbt_gstaudio_gst_dsd_info_set_format"
 
 ///|
 /// Set the default info for the DSD info of @format and @rate and @channels.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstdsdinfo.html#gst_dsd_info_set_format>
-pub fn DsdInfo::set_format(self : DsdInfo, format : DsdFormat, rate : Int, channels : Int, positions? : ArrayView[AudioChannelPosition]) -> Unit {
+pub fn DsdInfo::set_format(
+  self : DsdInfo,
+  format : DsdFormat,
+  rate : Int32,
+  channels : Int32,
+  positions? : ArrayView[AudioChannelPosition],
+) -> Unit {
   let self_h = self.0
   let arg_3 = match positions {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_].to_raw() })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_].to_raw() })
     None => []
   }
-  c_gst_dsd_info_set_format_method_DsdInfo(self_h, format.to_raw(), rate, channels, arg_3)
+  c_gst_dsd_info_set_format_method_DsdInfo(
+    self_h,
+    format.to_raw(),
+    rate,
+    channels,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_dsd_info_to_caps_method_DsdInfo(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_dsd_info_to_caps"
+extern "C" fn c_gst_dsd_info_to_caps_method_DsdInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_dsd_info_to_caps"
 
 ///|
 /// Convert the values of @info into a #GstCaps.
@@ -4062,7 +4442,9 @@ pub fn DsdInfo::to_caps(self : DsdInfo) -> @Gst.Caps {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_dsd_info_from_caps_function_DsdInfo(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_dsd_info_from_caps"
+extern "C" fn c_gst_dsd_info_from_caps_function_DsdInfo(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_dsd_info_from_caps"
 
 ///|
 /// Parse @caps and update @info.
@@ -4099,23 +4481,27 @@ pub struct DsdPlaneOffsetMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstDsdPlaneOffsetMeta` handle.
-pub fn DsdPlaneOffsetMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> DsdPlaneOffsetMeta {
+pub fn DsdPlaneOffsetMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> DsdPlaneOffsetMeta {
   DsdPlaneOffsetMeta(handle)
 }
 
 ///|
 /// The underlying `GstDsdPlaneOffsetMeta` handle.
-pub fn DsdPlaneOffsetMeta::as_boxed(self : DsdPlaneOffsetMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn DsdPlaneOffsetMeta::as_boxed(
+  self : DsdPlaneOffsetMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for DsdPlaneOffsetMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for DsdPlaneOffsetMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for DsdPlaneOffsetMeta with equal(self, other) {
+pub impl Eq for DsdPlaneOffsetMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4123,7 +4509,7 @@ pub impl Eq for DsdPlaneOffsetMeta with equal(self, other) {
 pub extend DsdPlaneOffsetMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for DsdPlaneOffsetMeta with hash_combine(self, hasher) {
+pub impl Hash for DsdPlaneOffsetMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4131,15 +4517,17 @@ pub impl Hash for DsdPlaneOffsetMeta with hash_combine(self, hasher) {
 pub extend DsdPlaneOffsetMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for DsdPlaneOffsetMeta with output(self, logger) {
-  logger.write_string("DsdPlaneOffsetMeta@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for DsdPlaneOffsetMeta with fn output(self, logger) {
+  logger.write_string(
+    "DsdPlaneOffsetMeta@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend DsdPlaneOffsetMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for DsdPlaneOffsetMeta with to_repr(self) {
+pub impl @debug.Debug for DsdPlaneOffsetMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4168,23 +4556,25 @@ extern "C" fn c_StreamVolume_get_type() -> UInt64 = "mbt_gstaudio_gst_stream_vol
 ///|
 /// Methods of `StreamVolume`, available on it and every subtype; `as_gstaudio_stream_volume` upcasts.
 pub(open) trait IsStreamVolume: @LinuxRuntime.IsGObject {
-  as_gstaudio_stream_volume(Self) -> StreamVolume
+  fn as_gstaudio_stream_volume(Self) -> StreamVolume
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gststreamvolume.html#gst_stream_volume_get_mute>
-  mute(Self) -> Bool = _
+  fn mute(Self) -> Bool = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gststreamvolume.html#gst_stream_volume_get_volume>
-  get_volume(Self, StreamVolumeFormat) -> Double = _
+  fn get_volume(Self, StreamVolumeFormat) -> Double = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gststreamvolume.html#gst_stream_volume_set_mute>
-  set_mute(Self, Bool) -> Unit = _
+  fn set_mute(Self, Bool) -> Unit = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gststreamvolume.html#gst_stream_volume_set_volume>
-  set_volume(Self, StreamVolumeFormat, Double) -> Unit = _
+  fn set_volume(Self, StreamVolumeFormat, Double) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_stream_volume_get_mute_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_stream_volume_get_mute"
+extern "C" fn c_gst_stream_volume_get_mute_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_stream_volume_get_mute"
 
 ///|
-impl IsStreamVolume with mute(self) {
+impl IsStreamVolume with fn mute(self) {
   let self_h = self.as_gstaudio_stream_volume().0
   let raw = c_gst_stream_volume_get_mute_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4193,10 +4583,13 @@ impl IsStreamVolume with mute(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_stream_volume_get_volume_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Double = "mbt_gstaudio_gst_stream_volume_get_volume"
+extern "C" fn c_gst_stream_volume_get_volume_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Double = "mbt_gstaudio_gst_stream_volume_get_volume"
 
 ///|
-impl IsStreamVolume with get_volume(self, format : StreamVolumeFormat) {
+impl IsStreamVolume with fn get_volume(self, format : StreamVolumeFormat) {
   let self_h = self.as_gstaudio_stream_volume().0
   let raw = c_gst_stream_volume_get_volume_method_(self_h, format.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4205,10 +4598,13 @@ impl IsStreamVolume with get_volume(self, format : StreamVolumeFormat) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_stream_volume_set_mute_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_stream_volume_set_mute"
+extern "C" fn c_gst_stream_volume_set_mute_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_stream_volume_set_mute"
 
 ///|
-impl IsStreamVolume with set_mute(self, mute : Bool) {
+impl IsStreamVolume with fn set_mute(self, mute : Bool) {
   let self_h = self.as_gstaudio_stream_volume().0
   c_gst_stream_volume_set_mute_method_(self_h, mute)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4216,61 +4612,96 @@ impl IsStreamVolume with set_mute(self, mute : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_stream_volume_set_volume_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Double) -> Unit = "mbt_gstaudio_gst_stream_volume_set_volume"
+extern "C" fn c_gst_stream_volume_set_volume_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Double,
+) -> Unit = "mbt_gstaudio_gst_stream_volume_set_volume"
 
 ///|
-impl IsStreamVolume with set_volume(self, format : StreamVolumeFormat, val : Double) {
+impl IsStreamVolume with fn set_volume(
+  self,
+  format : StreamVolumeFormat,
+  val : Double,
+) {
   let self_h = self.as_gstaudio_stream_volume().0
   c_gst_stream_volume_set_volume_method_(self_h, format.to_raw(), val)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-extern "C" fn c_gst_stream_volume_convert_volume_function_StreamVolume(p_0 : Int, p_1 : Int, p_2 : Double) -> Double = "mbt_gstaudio_gst_stream_volume_convert_volume"
+extern "C" fn c_gst_stream_volume_convert_volume_function_StreamVolume(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Double,
+) -> Double = "mbt_gstaudio_gst_stream_volume_convert_volume"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gststreamvolume.html#gst_stream_volume_convert_volume>
-pub fn StreamVolume::convert_volume(from : StreamVolumeFormat, to : StreamVolumeFormat, val : Double) -> Double {
-  let raw = c_gst_stream_volume_convert_volume_function_StreamVolume(from.to_raw(), to.to_raw(), val)
+pub fn StreamVolume::convert_volume(
+  from : StreamVolumeFormat,
+  to : StreamVolumeFormat,
+  val : Double,
+) -> Double {
+  let raw = c_gst_stream_volume_convert_volume_function_StreamVolume(
+    from.to_raw(),
+    to.to_raw(),
+    val,
+  )
   raw
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for StreamVolume with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for StreamVolume with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend StreamVolume with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend StreamVolume with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn StreamVolume::tap(self : StreamVolume, f : (StreamVolume) -> Unit raise?) -> StreamVolume raise? {
+pub fn StreamVolume::tap(
+  self : StreamVolume,
+  f : (StreamVolume) -> Unit raise?,
+) -> StreamVolume raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for StreamVolume with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for StreamVolume with fn from_gobject(h) {
   StreamVolume(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for StreamVolume with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for StreamVolume with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_StreamVolume_get_type())
 }
 
 ///|
-pub extend StreamVolume with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend StreamVolume with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `StreamVolume` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] StreamVolume::cast(obj : S) -> StreamVolume? {
+pub fn[S : @LinuxRuntime.IsGObject] StreamVolume::cast(
+  obj : S,
+) -> StreamVolume? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for StreamVolume with equal(self, other) {
+pub impl Eq for StreamVolume with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4278,7 +4709,7 @@ pub impl Eq for StreamVolume with equal(self, other) {
 pub extend StreamVolume with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for StreamVolume with hash_combine(self, hasher) {
+pub impl Hash for StreamVolume with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4286,7 +4717,7 @@ pub impl Hash for StreamVolume with hash_combine(self, hasher) {
 pub extend StreamVolume with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for StreamVolume with output(self, logger) {
+pub impl Show for StreamVolume with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4294,7 +4725,7 @@ pub impl Show for StreamVolume with output(self, logger) {
 pub extend StreamVolume with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for StreamVolume with to_repr(self) {
+pub impl @debug.Debug for StreamVolume with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4302,12 +4733,18 @@ pub impl @debug.Debug for StreamVolume with to_repr(self) {
 pub extend StreamVolume with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsStreamVolume for StreamVolume with as_gstaudio_stream_volume(self) {
+pub impl IsStreamVolume for StreamVolume with fn as_gstaudio_stream_volume(self) {
   self
 }
 
 ///|
-pub extend StreamVolume with IsStreamVolume::{as_gstaudio_stream_volume, mute, get_volume, set_mute, set_volume}
+pub extend StreamVolume with IsStreamVolume::{
+  as_gstaudio_stream_volume,
+  mute,
+  get_volume,
+  set_mute,
+  set_volume,
+}
 
 ///|
 /// Subclasses must use (a subclass of) #GstAudioAggregatorPad for both
@@ -4323,17 +4760,25 @@ extern "C" fn c_AudioAggregator_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_a
 ///|
 /// Methods of `AudioAggregator`, available on it and every subtype; `as_gstaudio_audio_aggregator` upcasts.
 pub(open) trait IsAudioAggregator: @GstBase.IsAggregator {
-  as_gstaudio_audio_aggregator(Self) -> AudioAggregator
+  fn as_gstaudio_audio_aggregator(Self) -> AudioAggregator
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioaggregator.html#gst_audio_aggregator_set_sink_caps>
-  set_sink_caps(Self, &IsAudioAggregatorPad, @Gst.Caps) -> Unit = _
+  fn set_sink_caps(Self, &IsAudioAggregatorPad, @Gst.Caps) -> Unit = _
 }
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_audio_aggregator_set_sink_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_aggregator_set_sink_caps"
+extern "C" fn c_gst_audio_aggregator_set_sink_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_aggregator_set_sink_caps"
 
 ///|
-impl IsAudioAggregator with set_sink_caps(self, pad : &IsAudioAggregatorPad, caps : @Gst.Caps) {
+impl IsAudioAggregator with fn set_sink_caps(
+  self,
+  pad : &IsAudioAggregatorPad,
+  caps : @Gst.Caps,
+) {
   let self_h = self.as_gstaudio_audio_aggregator().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(pad)
   let arg_1 = caps.as_boxed()
@@ -4344,41 +4789,56 @@ impl IsAudioAggregator with set_sink_caps(self, pad : &IsAudioAggregatorPad, cap
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioAggregator with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioAggregator with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioAggregator with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioAggregator with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioAggregator::tap(self : AudioAggregator, f : (AudioAggregator) -> Unit raise?) -> AudioAggregator raise? {
+pub fn AudioAggregator::tap(
+  self : AudioAggregator,
+  f : (AudioAggregator) -> Unit raise?,
+) -> AudioAggregator raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioAggregator with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioAggregator with fn from_gobject(h) {
   AudioAggregator(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioAggregator with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioAggregator with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioAggregator_get_type())
 }
 
 ///|
-pub extend AudioAggregator with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioAggregator with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioAggregator` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AudioAggregator::cast(obj : S) -> AudioAggregator? {
+pub fn[S : @LinuxRuntime.IsGObject] AudioAggregator::cast(
+  obj : S,
+) -> AudioAggregator? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AudioAggregator with equal(self, other) {
+pub impl Eq for AudioAggregator with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4386,7 +4846,7 @@ pub impl Eq for AudioAggregator with equal(self, other) {
 pub extend AudioAggregator with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioAggregator with hash_combine(self, hasher) {
+pub impl Hash for AudioAggregator with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4394,7 +4854,7 @@ pub impl Hash for AudioAggregator with hash_combine(self, hasher) {
 pub extend AudioAggregator with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioAggregator with output(self, logger) {
+pub impl Show for AudioAggregator with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4402,7 +4862,7 @@ pub impl Show for AudioAggregator with output(self, logger) {
 pub extend AudioAggregator with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioAggregator with to_repr(self) {
+pub impl @debug.Debug for AudioAggregator with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4410,15 +4870,22 @@ pub impl @debug.Debug for AudioAggregator with to_repr(self) {
 pub extend AudioAggregator with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioAggregator for AudioAggregator with as_gstaudio_audio_aggregator(self) {
+pub impl IsAudioAggregator for AudioAggregator with fn as_gstaudio_audio_aggregator(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AudioAggregator with IsAudioAggregator::{as_gstaudio_audio_aggregator, set_sink_caps}
+pub extend AudioAggregator with IsAudioAggregator::{
+  as_gstaudio_audio_aggregator,
+  set_sink_caps,
+}
 
 ///|
-pub impl @GstBase.IsAggregator for AudioAggregator with as_gstbase_aggregator(self) {
+pub impl @GstBase.IsAggregator for AudioAggregator with fn as_gstbase_aggregator(
+  self,
+) {
   @GstBase.Aggregator::from_gobject(self.0)
 }
 
@@ -4428,15 +4895,48 @@ pub impl @GstBase.IsAggregator for AudioAggregator with as_gstbase_aggregator(se
 /// gst_aggregator_peek_next_sample() at that point.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#GstAggregator::samples-selected>
-pub fn AudioAggregator::connect_samples_selected(self : AudioAggregator, f : (AudioAggregator, @Gst.Segment, UInt64, UInt64, UInt64, @Gst.Structure?) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GstBase.IsAggregator::connect_samples_selected(self, fn(s, a_0, a_1, a_2, a_3, a_4) { f(AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1, a_2, a_3, a_4) }, after?)
+pub fn AudioAggregator::connect_samples_selected(
+  self : AudioAggregator,
+  f : (AudioAggregator, @Gst.Segment, UInt64, UInt64, UInt64, @Gst.Structure?) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GstBase.IsAggregator::connect_samples_selected(
+    self,
+    fn(s, a_0, a_1, a_2, a_3, a_4) {
+      f(
+        AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+        a_2,
+        a_3,
+        a_4,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregator with @GstBase.IsAggregator::{as_gstbase_aggregator, allocator, buffer_pool, force_live, ignore_inactive_pads, latency, negotiate, peek_next_sample, selected_samples, set_force_live, set_ignore_inactive_pads, set_latency, set_src_caps, simple_get_next_time, update_segment}
+pub extend AudioAggregator with @GstBase.IsAggregator::{
+  as_gstbase_aggregator,
+  allocator,
+  buffer_pool,
+  force_live,
+  ignore_inactive_pads,
+  latency,
+  negotiate,
+  peek_next_sample,
+  selected_samples,
+  set_force_live,
+  set_ignore_inactive_pads,
+  set_latency,
+  set_src_caps,
+  simple_get_next_time,
+  update_segment,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioAggregator with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioAggregator with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -4446,8 +4946,18 @@ pub impl @Gst.IsElement for AudioAggregator with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioAggregator::connect_no_more_pads(self : AudioAggregator, f : (AudioAggregator) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioAggregator::connect_no_more_pads(
+  self : AudioAggregator,
+  f : (AudioAggregator) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -4456,23 +4966,114 @@ pub fn AudioAggregator::connect_no_more_pads(self : AudioAggregator, f : (AudioA
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioAggregator::connect_pad_added(self : AudioAggregator, f : (AudioAggregator, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioAggregator::connect_pad_added(
+  self : AudioAggregator,
+  f : (AudioAggregator, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioAggregator::connect_pad_removed(self : AudioAggregator, f : (AudioAggregator, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioAggregator::connect_pad_removed(
+  self : AudioAggregator,
+  f : (AudioAggregator, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregator with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioAggregator with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioAggregator with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioAggregator with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -4482,23 +5083,68 @@ pub impl @Gst.IsObject for AudioAggregator with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioAggregator::connect_deep_notify(self : AudioAggregator, f : (AudioAggregator, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioAggregator::connect_deep_notify(
+  self : AudioAggregator,
+  f : (AudioAggregator, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregator with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioAggregator with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioAggregator with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioAggregator with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioAggregator with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioAggregator with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioAggregator with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioAggregator with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -4507,12 +5153,42 @@ pub impl @GObject.IsObject for AudioAggregator with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioAggregator::connect_notify(self : AudioAggregator, f : (AudioAggregator, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioAggregator::connect_notify(
+  self : AudioAggregator,
+  f : (AudioAggregator, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregator with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioAggregator with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// An implementation of GstPad that can be used with #GstAudioAggregator.
@@ -4526,45 +5202,64 @@ extern "C" fn c_AudioAggregatorConvertPad_get_type() -> UInt64 = "mbt_gstaudio_g
 ///|
 /// Methods of `AudioAggregatorConvertPad`, available on it and every subtype; `as_gstaudio_audio_aggregator_convert_pad` upcasts.
 pub(open) trait IsAudioAggregatorConvertPad: IsAudioAggregatorPad {
-  as_gstaudio_audio_aggregator_convert_pad(Self) -> AudioAggregatorConvertPad
+  fn as_gstaudio_audio_aggregator_convert_pad(Self) -> AudioAggregatorConvertPad
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioAggregatorConvertPad with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioAggregatorConvertPad with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioAggregatorConvertPad with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioAggregatorConvertPad::tap(self : AudioAggregatorConvertPad, f : (AudioAggregatorConvertPad) -> Unit raise?) -> AudioAggregatorConvertPad raise? {
+pub fn AudioAggregatorConvertPad::tap(
+  self : AudioAggregatorConvertPad,
+  f : (AudioAggregatorConvertPad) -> Unit raise?,
+) -> AudioAggregatorConvertPad raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioAggregatorConvertPad with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioAggregatorConvertPad with fn from_gobject(
+  h,
+) {
   AudioAggregatorConvertPad(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioAggregatorConvertPad with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioAggregatorConvertPad with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioAggregatorConvertPad_get_type())
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioAggregatorConvertPad with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioAggregatorConvertPad` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AudioAggregatorConvertPad::cast(obj : S) -> AudioAggregatorConvertPad? {
+pub fn[S : @LinuxRuntime.IsGObject] AudioAggregatorConvertPad::cast(
+  obj : S,
+) -> AudioAggregatorConvertPad? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AudioAggregatorConvertPad with equal(self, other) {
+pub impl Eq for AudioAggregatorConvertPad with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4572,7 +5267,7 @@ pub impl Eq for AudioAggregatorConvertPad with equal(self, other) {
 pub extend AudioAggregatorConvertPad with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioAggregatorConvertPad with hash_combine(self, hasher) {
+pub impl Hash for AudioAggregatorConvertPad with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4580,7 +5275,7 @@ pub impl Hash for AudioAggregatorConvertPad with hash_combine(self, hasher) {
 pub extend AudioAggregatorConvertPad with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioAggregatorConvertPad with output(self, logger) {
+pub impl Show for AudioAggregatorConvertPad with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4588,7 +5283,7 @@ pub impl Show for AudioAggregatorConvertPad with output(self, logger) {
 pub extend AudioAggregatorConvertPad with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioAggregatorConvertPad with to_repr(self) {
+pub impl @debug.Debug for AudioAggregatorConvertPad with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4596,37 +5291,70 @@ pub impl @debug.Debug for AudioAggregatorConvertPad with to_repr(self) {
 pub extend AudioAggregatorConvertPad with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioAggregatorConvertPad for AudioAggregatorConvertPad with as_gstaudio_audio_aggregator_convert_pad(self) {
+pub impl IsAudioAggregatorConvertPad for AudioAggregatorConvertPad with fn as_gstaudio_audio_aggregator_convert_pad(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with IsAudioAggregatorConvertPad::{as_gstaudio_audio_aggregator_convert_pad}
+pub extend AudioAggregatorConvertPad with IsAudioAggregatorConvertPad::{
+  as_gstaudio_audio_aggregator_convert_pad,
+}
 
 ///|
-pub impl IsAudioAggregatorPad for AudioAggregatorConvertPad with as_gstaudio_audio_aggregator_pad(self) {
+pub impl IsAudioAggregatorPad for AudioAggregatorConvertPad with fn as_gstaudio_audio_aggregator_pad(
+  self,
+) {
   AudioAggregatorPad::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with IsAudioAggregatorPad::{as_gstaudio_audio_aggregator_pad}
+pub extend AudioAggregatorConvertPad with IsAudioAggregatorPad::{
+  as_gstaudio_audio_aggregator_pad,
+}
 
 ///|
-pub impl @GstBase.IsAggregatorPad for AudioAggregatorConvertPad with as_gstbase_aggregator_pad(self) {
+pub impl @GstBase.IsAggregatorPad for AudioAggregatorConvertPad with fn as_gstbase_aggregator_pad(
+  self,
+) {
   @GstBase.AggregatorPad::from_gobject(self.0)
 }
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#GstAggregatorPad::buffer-consumed>
-pub fn AudioAggregatorConvertPad::connect_buffer_consumed(self : AudioAggregatorConvertPad, f : (AudioAggregatorConvertPad, @Gst.Buffer) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GstBase.IsAggregatorPad::connect_buffer_consumed(self, fn(s, a_0) { f(AudioAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioAggregatorConvertPad::connect_buffer_consumed(
+  self : AudioAggregatorConvertPad,
+  f : (AudioAggregatorConvertPad, @Gst.Buffer) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GstBase.IsAggregatorPad::connect_buffer_consumed(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with @GstBase.IsAggregatorPad::{as_gstbase_aggregator_pad, drop_buffer, has_buffer, is_eos, is_inactive, peek_buffer, pop_buffer}
+pub extend AudioAggregatorConvertPad with @GstBase.IsAggregatorPad::{
+  as_gstbase_aggregator_pad,
+  drop_buffer,
+  has_buffer,
+  is_eos,
+  is_inactive,
+  peek_buffer,
+  pop_buffer,
+}
 
 ///|
-pub impl @Gst.IsPad for AudioAggregatorConvertPad with as_gst_pad(self) {
+pub impl @Gst.IsPad for AudioAggregatorConvertPad with fn as_gst_pad(self) {
   @Gst.Pad::from_gobject(self.0)
 }
 
@@ -4634,23 +5362,119 @@ pub impl @Gst.IsPad for AudioAggregatorConvertPad with as_gst_pad(self) {
 /// Signals that a pad has been linked to the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::linked>
-pub fn AudioAggregatorConvertPad::connect_linked(self : AudioAggregatorConvertPad, f : (AudioAggregatorConvertPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_linked(self, fn(s, a_0) { f(AudioAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioAggregatorConvertPad::connect_linked(
+  self : AudioAggregatorConvertPad,
+  f : (AudioAggregatorConvertPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_linked(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Signals that a pad has been unlinked from the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::unlinked>
-pub fn AudioAggregatorConvertPad::connect_unlinked(self : AudioAggregatorConvertPad, f : (AudioAggregatorConvertPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_unlinked(self, fn(s, a_0) { f(AudioAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioAggregatorConvertPad::connect_unlinked(
+  self : AudioAggregatorConvertPad,
+  f : (AudioAggregatorConvertPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_unlinked(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with @Gst.IsPad::{as_gst_pad, activate_mode, can_link, check_reconfigure, create_stream_id, forward, allowed_caps, current_caps, direction, last_flow_return, offset, pad_template, pad_template_caps, parent_element, peer, get_range, single_internal_link, get_sticky_event, stream, stream_id, task_state, has_current_caps, is_active, is_blocked, is_blocking, is_linked, iterate_internal_links, iterate_internal_links_default, link, link_full, link_maybe_ghosting, link_maybe_ghosting_full, mark_reconfigure, needs_reconfigure, pause_task, peer_query, peer_query_accept_caps, peer_query_caps, peer_query_convert, peer_query_duration, peer_query_position, proxy_query_accept_caps, proxy_query_caps, pull_range, query, query_accept_caps, query_caps, query_convert, query_default, query_duration, query_position, remove_probe, set_activate_function_full, set_activatemode_function_full, set_active, set_event_function_full, set_offset, set_query_function_full, set_unlink_function_full, start_task, sticky_events_foreach, stop_task, store_sticky_event, unlink, use_fixed_caps}
+pub extend AudioAggregatorConvertPad with @Gst.IsPad::{
+  as_gst_pad,
+  activate_mode,
+  can_link,
+  check_reconfigure,
+  create_stream_id,
+  forward,
+  allowed_caps,
+  current_caps,
+  direction,
+  last_flow_return,
+  offset,
+  pad_template,
+  pad_template_caps,
+  parent_element,
+  peer,
+  get_range,
+  single_internal_link,
+  get_sticky_event,
+  stream,
+  stream_id,
+  task_state,
+  has_current_caps,
+  is_active,
+  is_blocked,
+  is_blocking,
+  is_linked,
+  iterate_internal_links,
+  iterate_internal_links_default,
+  link,
+  link_full,
+  link_maybe_ghosting,
+  link_maybe_ghosting_full,
+  mark_reconfigure,
+  needs_reconfigure,
+  pause_task,
+  peer_query,
+  peer_query_accept_caps,
+  peer_query_caps,
+  peer_query_convert,
+  peer_query_duration,
+  peer_query_position,
+  proxy_query_accept_caps,
+  proxy_query_caps,
+  pull_range,
+  query,
+  query_accept_caps,
+  query_caps,
+  query_convert,
+  query_default,
+  query_duration,
+  query_position,
+  remove_probe,
+  set_activate_function_full,
+  set_activatemode_function_full,
+  set_active,
+  set_event_function_full,
+  set_offset,
+  set_query_function_full,
+  set_unlink_function_full,
+  start_task,
+  sticky_events_foreach,
+  stop_task,
+  store_sticky_event,
+  unlink,
+  use_fixed_caps,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioAggregatorConvertPad with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioAggregatorConvertPad with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -4660,23 +5484,72 @@ pub impl @Gst.IsObject for AudioAggregatorConvertPad with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioAggregatorConvertPad::connect_deep_notify(self : AudioAggregatorConvertPad, f : (AudioAggregatorConvertPad, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioAggregatorConvertPad::connect_deep_notify(
+  self : AudioAggregatorConvertPad,
+  f : (AudioAggregatorConvertPad, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioAggregatorConvertPad with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioAggregatorConvertPad with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioAggregatorConvertPad with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioAggregatorConvertPad with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioAggregatorConvertPad with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioAggregatorConvertPad with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -4685,12 +5558,44 @@ pub impl @GObject.IsObject for AudioAggregatorConvertPad with as_gobject_object(
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioAggregatorConvertPad::connect_notify(self : AudioAggregatorConvertPad, f : (AudioAggregatorConvertPad, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioAggregatorConvertPad::connect_notify(
+  self : AudioAggregatorConvertPad,
+  f : (AudioAggregatorConvertPad, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregatorConvertPad with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioAggregatorConvertPad with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// The default implementation of GstPad used with #GstAudioAggregator
@@ -4704,45 +5609,62 @@ extern "C" fn c_AudioAggregatorPad_get_type() -> UInt64 = "mbt_gstaudio_gst_audi
 ///|
 /// Methods of `AudioAggregatorPad`, available on it and every subtype; `as_gstaudio_audio_aggregator_pad` upcasts.
 pub(open) trait IsAudioAggregatorPad: @GstBase.IsAggregatorPad {
-  as_gstaudio_audio_aggregator_pad(Self) -> AudioAggregatorPad
+  fn as_gstaudio_audio_aggregator_pad(Self) -> AudioAggregatorPad
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioAggregatorPad with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioAggregatorPad with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioAggregatorPad with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioAggregatorPad with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioAggregatorPad::tap(self : AudioAggregatorPad, f : (AudioAggregatorPad) -> Unit raise?) -> AudioAggregatorPad raise? {
+pub fn AudioAggregatorPad::tap(
+  self : AudioAggregatorPad,
+  f : (AudioAggregatorPad) -> Unit raise?,
+) -> AudioAggregatorPad raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioAggregatorPad with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioAggregatorPad with fn from_gobject(
+  h,
+) {
   AudioAggregatorPad(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioAggregatorPad with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioAggregatorPad with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioAggregatorPad_get_type())
 }
 
 ///|
-pub extend AudioAggregatorPad with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioAggregatorPad with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioAggregatorPad` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AudioAggregatorPad::cast(obj : S) -> AudioAggregatorPad? {
+pub fn[S : @LinuxRuntime.IsGObject] AudioAggregatorPad::cast(
+  obj : S,
+) -> AudioAggregatorPad? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AudioAggregatorPad with equal(self, other) {
+pub impl Eq for AudioAggregatorPad with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4750,7 +5672,7 @@ pub impl Eq for AudioAggregatorPad with equal(self, other) {
 pub extend AudioAggregatorPad with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioAggregatorPad with hash_combine(self, hasher) {
+pub impl Hash for AudioAggregatorPad with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4758,7 +5680,7 @@ pub impl Hash for AudioAggregatorPad with hash_combine(self, hasher) {
 pub extend AudioAggregatorPad with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioAggregatorPad with output(self, logger) {
+pub impl Show for AudioAggregatorPad with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -4766,7 +5688,7 @@ pub impl Show for AudioAggregatorPad with output(self, logger) {
 pub extend AudioAggregatorPad with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioAggregatorPad with to_repr(self) {
+pub impl @debug.Debug for AudioAggregatorPad with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4774,29 +5696,56 @@ pub impl @debug.Debug for AudioAggregatorPad with to_repr(self) {
 pub extend AudioAggregatorPad with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioAggregatorPad for AudioAggregatorPad with as_gstaudio_audio_aggregator_pad(self) {
+pub impl IsAudioAggregatorPad for AudioAggregatorPad with fn as_gstaudio_audio_aggregator_pad(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AudioAggregatorPad with IsAudioAggregatorPad::{as_gstaudio_audio_aggregator_pad}
+pub extend AudioAggregatorPad with IsAudioAggregatorPad::{
+  as_gstaudio_audio_aggregator_pad,
+}
 
 ///|
-pub impl @GstBase.IsAggregatorPad for AudioAggregatorPad with as_gstbase_aggregator_pad(self) {
+pub impl @GstBase.IsAggregatorPad for AudioAggregatorPad with fn as_gstbase_aggregator_pad(
+  self,
+) {
   @GstBase.AggregatorPad::from_gobject(self.0)
 }
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#GstAggregatorPad::buffer-consumed>
-pub fn AudioAggregatorPad::connect_buffer_consumed(self : AudioAggregatorPad, f : (AudioAggregatorPad, @Gst.Buffer) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GstBase.IsAggregatorPad::connect_buffer_consumed(self, fn(s, a_0) { f(AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioAggregatorPad::connect_buffer_consumed(
+  self : AudioAggregatorPad,
+  f : (AudioAggregatorPad, @Gst.Buffer) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GstBase.IsAggregatorPad::connect_buffer_consumed(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregatorPad with @GstBase.IsAggregatorPad::{as_gstbase_aggregator_pad, drop_buffer, has_buffer, is_eos, is_inactive, peek_buffer, pop_buffer}
+pub extend AudioAggregatorPad with @GstBase.IsAggregatorPad::{
+  as_gstbase_aggregator_pad,
+  drop_buffer,
+  has_buffer,
+  is_eos,
+  is_inactive,
+  peek_buffer,
+  pop_buffer,
+}
 
 ///|
-pub impl @Gst.IsPad for AudioAggregatorPad with as_gst_pad(self) {
+pub impl @Gst.IsPad for AudioAggregatorPad with fn as_gst_pad(self) {
   @Gst.Pad::from_gobject(self.0)
 }
 
@@ -4804,23 +5753,115 @@ pub impl @Gst.IsPad for AudioAggregatorPad with as_gst_pad(self) {
 /// Signals that a pad has been linked to the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::linked>
-pub fn AudioAggregatorPad::connect_linked(self : AudioAggregatorPad, f : (AudioAggregatorPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_linked(self, fn(s, a_0) { f(AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioAggregatorPad::connect_linked(
+  self : AudioAggregatorPad,
+  f : (AudioAggregatorPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_linked(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Signals that a pad has been unlinked from the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::unlinked>
-pub fn AudioAggregatorPad::connect_unlinked(self : AudioAggregatorPad, f : (AudioAggregatorPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_unlinked(self, fn(s, a_0) { f(AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioAggregatorPad::connect_unlinked(
+  self : AudioAggregatorPad,
+  f : (AudioAggregatorPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_unlinked(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregatorPad with @Gst.IsPad::{as_gst_pad, activate_mode, can_link, check_reconfigure, create_stream_id, forward, allowed_caps, current_caps, direction, last_flow_return, offset, pad_template, pad_template_caps, parent_element, peer, get_range, single_internal_link, get_sticky_event, stream, stream_id, task_state, has_current_caps, is_active, is_blocked, is_blocking, is_linked, iterate_internal_links, iterate_internal_links_default, link, link_full, link_maybe_ghosting, link_maybe_ghosting_full, mark_reconfigure, needs_reconfigure, pause_task, peer_query, peer_query_accept_caps, peer_query_caps, peer_query_convert, peer_query_duration, peer_query_position, proxy_query_accept_caps, proxy_query_caps, pull_range, query, query_accept_caps, query_caps, query_convert, query_default, query_duration, query_position, remove_probe, set_activate_function_full, set_activatemode_function_full, set_active, set_event_function_full, set_offset, set_query_function_full, set_unlink_function_full, start_task, sticky_events_foreach, stop_task, store_sticky_event, unlink, use_fixed_caps}
+pub extend AudioAggregatorPad with @Gst.IsPad::{
+  as_gst_pad,
+  activate_mode,
+  can_link,
+  check_reconfigure,
+  create_stream_id,
+  forward,
+  allowed_caps,
+  current_caps,
+  direction,
+  last_flow_return,
+  offset,
+  pad_template,
+  pad_template_caps,
+  parent_element,
+  peer,
+  get_range,
+  single_internal_link,
+  get_sticky_event,
+  stream,
+  stream_id,
+  task_state,
+  has_current_caps,
+  is_active,
+  is_blocked,
+  is_blocking,
+  is_linked,
+  iterate_internal_links,
+  iterate_internal_links_default,
+  link,
+  link_full,
+  link_maybe_ghosting,
+  link_maybe_ghosting_full,
+  mark_reconfigure,
+  needs_reconfigure,
+  pause_task,
+  peer_query,
+  peer_query_accept_caps,
+  peer_query_caps,
+  peer_query_convert,
+  peer_query_duration,
+  peer_query_position,
+  proxy_query_accept_caps,
+  proxy_query_caps,
+  pull_range,
+  query,
+  query_accept_caps,
+  query_caps,
+  query_convert,
+  query_default,
+  query_duration,
+  query_position,
+  remove_probe,
+  set_activate_function_full,
+  set_activatemode_function_full,
+  set_active,
+  set_event_function_full,
+  set_offset,
+  set_query_function_full,
+  set_unlink_function_full,
+  start_task,
+  sticky_events_foreach,
+  stop_task,
+  store_sticky_event,
+  unlink,
+  use_fixed_caps,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioAggregatorPad with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioAggregatorPad with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -4830,23 +5871,70 @@ pub impl @Gst.IsObject for AudioAggregatorPad with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioAggregatorPad::connect_deep_notify(self : AudioAggregatorPad, f : (AudioAggregatorPad, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioAggregatorPad::connect_deep_notify(
+  self : AudioAggregatorPad,
+  f : (AudioAggregatorPad, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregatorPad with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioAggregatorPad with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioAggregatorPad with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioAggregatorPad with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioAggregatorPad with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioAggregatorPad with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioAggregatorPad with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioAggregatorPad with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -4855,12 +5943,42 @@ pub impl @GObject.IsObject for AudioAggregatorPad with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioAggregatorPad::connect_notify(self : AudioAggregatorPad, f : (AudioAggregatorPad, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioAggregatorPad::connect_notify(
+  self : AudioAggregatorPad,
+  f : (AudioAggregatorPad, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioAggregatorPad with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioAggregatorPad with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This is the base class for audio sinks. Subclasses need to implement the
@@ -4876,76 +5994,81 @@ extern "C" fn c_AudioBaseSink_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_bas
 ///|
 /// Methods of `AudioBaseSink`, available on it and every subtype; `as_gstaudio_audio_base_sink` upcasts.
 pub(open) trait IsAudioBaseSink: @GstBase.IsBaseSink {
-  as_gstaudio_audio_base_sink(Self) -> AudioBaseSink
+  fn as_gstaudio_audio_base_sink(Self) -> AudioBaseSink
   /// Create and return the #GstAudioRingBuffer for @sink. This function will
   /// call the ::create_ringbuffer vmethod and will set @sink as the parent of
   /// the returned buffer (see gst_object_set_parent()).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_create_ringbuffer>
-  create_ringbuffer(Self) -> AudioRingBuffer? = _
+  fn create_ringbuffer(Self) -> AudioRingBuffer? = _
   /// Get the current alignment threshold, in nanoseconds, used by @sink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_get_alignment_threshold>
-  alignment_threshold(Self) -> UInt64 = _
+  fn alignment_threshold(Self) -> UInt64 = _
   /// Get the current discont wait, in nanoseconds, used by @sink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_get_discont_wait>
-  discont_wait(Self) -> UInt64 = _
+  fn discont_wait(Self) -> UInt64 = _
   /// Get the current drift tolerance, in microseconds, used by @sink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_get_drift_tolerance>
-  drift_tolerance(Self) -> Int64 = _
+  fn drift_tolerance(Self) -> Int64 = _
   /// Queries whether @sink will provide a clock or not. See also
   /// gst_audio_base_sink_set_provide_clock.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_get_provide_clock>
-  provide_clock(Self) -> Bool = _
+  fn provide_clock(Self) -> Bool = _
   /// Get the current slave method used by @sink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_get_slave_method>
-  slave_method(Self) -> AudioBaseSinkSlaveMethod = _
+  fn slave_method(Self) -> AudioBaseSinkSlaveMethod = _
   /// Informs this base class that the audio output device has failed for
   /// some reason, causing a discontinuity (for example, because the device
   /// recovered from the error, but lost all contents of its ring buffer).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_report_device_failure>
-  report_device_failure(Self) -> Unit = _
+  fn report_device_failure(Self) -> Unit = _
   /// Controls the sink's alignment threshold.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_set_alignment_threshold>
-  set_alignment_threshold(Self, UInt64) -> Unit = _
+  fn set_alignment_threshold(Self, UInt64) -> Unit = _
   /// Sets the custom slaving callback. This callback will
   /// be invoked if the slave-method property is set to
   /// GST_AUDIO_BASE_SINK_SLAVE_CUSTOM and the audio sink
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_set_custom_slaving_callback>
-  set_custom_slaving_callback(Self, (AudioBaseSink, UInt64, UInt64, Int64, AudioBaseSinkDiscontReason) -> Unit) -> Unit = _
+  fn set_custom_slaving_callback(
+    Self,
+    (AudioBaseSink, UInt64, UInt64, Int64, AudioBaseSinkDiscontReason) -> Unit,
+  ) -> Unit = _
   /// Controls how long the sink will wait before creating a discontinuity.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_set_discont_wait>
-  set_discont_wait(Self, UInt64) -> Unit = _
+  fn set_discont_wait(Self, UInt64) -> Unit = _
   /// Controls the sink's drift tolerance.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_set_drift_tolerance>
-  set_drift_tolerance(Self, Int64) -> Unit = _
+  fn set_drift_tolerance(Self, Int64) -> Unit = _
   /// Controls whether @sink will provide a clock or not. If @provide is %TRUE,
   /// gst_element_provide_clock() will return a clock that reflects the datarate
   /// of @sink. If @provide is %FALSE, gst_element_provide_clock() will return
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_set_provide_clock>
-  set_provide_clock(Self, Bool) -> Unit = _
+  fn set_provide_clock(Self, Bool) -> Unit = _
   /// Controls how clock slaving will be performed in @sink.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesink.html#gst_audio_base_sink_set_slave_method>
-  set_slave_method(Self, AudioBaseSinkSlaveMethod) -> Unit = _
+  fn set_slave_method(Self, AudioBaseSinkSlaveMethod) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_create_ringbuffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_base_sink_create_ringbuffer"
+extern "C" fn c_gst_audio_base_sink_create_ringbuffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_base_sink_create_ringbuffer"
 
 ///|
-impl IsAudioBaseSink with create_ringbuffer(self) {
+impl IsAudioBaseSink with fn create_ringbuffer(self) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   let raw = c_gst_audio_base_sink_create_ringbuffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4954,10 +6077,12 @@ impl IsAudioBaseSink with create_ringbuffer(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_get_alignment_threshold_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstaudio_gst_audio_base_sink_get_alignment_threshold"
+extern "C" fn c_gst_audio_base_sink_get_alignment_threshold_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_base_sink_get_alignment_threshold"
 
 ///|
-impl IsAudioBaseSink with alignment_threshold(self) {
+impl IsAudioBaseSink with fn alignment_threshold(self) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   let raw = c_gst_audio_base_sink_get_alignment_threshold_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4966,10 +6091,12 @@ impl IsAudioBaseSink with alignment_threshold(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_get_discont_wait_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstaudio_gst_audio_base_sink_get_discont_wait"
+extern "C" fn c_gst_audio_base_sink_get_discont_wait_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_base_sink_get_discont_wait"
 
 ///|
-impl IsAudioBaseSink with discont_wait(self) {
+impl IsAudioBaseSink with fn discont_wait(self) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   let raw = c_gst_audio_base_sink_get_discont_wait_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4978,10 +6105,12 @@ impl IsAudioBaseSink with discont_wait(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_get_drift_tolerance_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int64 = "mbt_gstaudio_gst_audio_base_sink_get_drift_tolerance"
+extern "C" fn c_gst_audio_base_sink_get_drift_tolerance_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int64 = "mbt_gstaudio_gst_audio_base_sink_get_drift_tolerance"
 
 ///|
-impl IsAudioBaseSink with drift_tolerance(self) {
+impl IsAudioBaseSink with fn drift_tolerance(self) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   let raw = c_gst_audio_base_sink_get_drift_tolerance_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -4990,10 +6119,12 @@ impl IsAudioBaseSink with drift_tolerance(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_get_provide_clock_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_base_sink_get_provide_clock"
+extern "C" fn c_gst_audio_base_sink_get_provide_clock_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_base_sink_get_provide_clock"
 
 ///|
-impl IsAudioBaseSink with provide_clock(self) {
+impl IsAudioBaseSink with fn provide_clock(self) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   let raw = c_gst_audio_base_sink_get_provide_clock_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5002,10 +6133,12 @@ impl IsAudioBaseSink with provide_clock(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_get_slave_method_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_base_sink_get_slave_method"
+extern "C" fn c_gst_audio_base_sink_get_slave_method_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_base_sink_get_slave_method"
 
 ///|
-impl IsAudioBaseSink with slave_method(self) {
+impl IsAudioBaseSink with fn slave_method(self) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   let raw = c_gst_audio_base_sink_get_slave_method_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5014,10 +6147,12 @@ impl IsAudioBaseSink with slave_method(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_report_device_failure_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstaudio_gst_audio_base_sink_report_device_failure"
+extern "C" fn c_gst_audio_base_sink_report_device_failure_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_base_sink_report_device_failure"
 
 ///|
-impl IsAudioBaseSink with report_device_failure(self) {
+impl IsAudioBaseSink with fn report_device_failure(self) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   c_gst_audio_base_sink_report_device_failure_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5025,33 +6160,79 @@ impl IsAudioBaseSink with report_device_failure(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_set_alignment_threshold_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_alignment_threshold"
+extern "C" fn c_gst_audio_base_sink_set_alignment_threshold_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_alignment_threshold"
 
 ///|
-impl IsAudioBaseSink with set_alignment_threshold(self, alignment_threshold : UInt64) {
+impl IsAudioBaseSink with fn set_alignment_threshold(
+  self,
+  alignment_threshold : UInt64,
+) {
   let self_h = self.as_gstaudio_audio_base_sink().0
-  c_gst_audio_base_sink_set_alignment_threshold_method_(self_h, alignment_threshold)
+  c_gst_audio_base_sink_set_alignment_threshold_method_(
+    self_h, alignment_threshold,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h, cb_closure)
-extern "C" fn c_gst_audio_base_sink_set_custom_slaving_callback_method_(self_h : @LinuxRuntime.GObjectHandle, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.GObjectHandle, UInt64, UInt64, Int64, Int) -> Unit, @LinuxRuntime.NullableHandle, UInt64, UInt64, Int64, Int) -> Unit], cb_closure : (@LinuxRuntime.GObjectHandle, UInt64, UInt64, Int64, Int) -> Unit) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_custom_slaving_callback"
+extern "C" fn c_gst_audio_base_sink_set_custom_slaving_callback_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, UInt64, UInt64, Int64, Int32) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      UInt64,
+      UInt64,
+      Int64,
+      Int32,
+    ) -> Unit,
+  ],
+  cb_closure : (@LinuxRuntime.GObjectHandle, UInt64, UInt64, Int64, Int32) -> Unit,
+) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_custom_slaving_callback"
 
 ///|
-impl IsAudioBaseSink with set_custom_slaving_callback(self, callback) {
+impl IsAudioBaseSink with fn set_custom_slaving_callback(self, callback) {
   let self_h = self.as_gstaudio_audio_base_sink().0
-  let cb_wrapped : (@LinuxRuntime.GObjectHandle, UInt64, UInt64, Int64, Int) -> Unit = fn(w_0, w_1, w_2, w_3, w_4) { (callback)(AudioBaseSink::from_gobject(w_0), w_1, w_2, w_3, AudioBaseSinkDiscontReason::from_raw(w_4)) }
-  c_gst_audio_base_sink_set_custom_slaving_callback_method_(self_h, true, fn(g, x_0, x_1, x_2, x_3, x_4) { g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1, x_2, x_3, x_4) }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.GObjectHandle, UInt64, UInt64, Int64, Int32) -> Unit = fn(
+    w_0,
+    w_1,
+    w_2,
+    w_3,
+    w_4,
+  ) {
+    callback(
+      AudioBaseSink::from_gobject(w_0),
+      w_1,
+      w_2,
+      w_3,
+      AudioBaseSinkDiscontReason::from_raw(w_4),
+    )
+  }
+  c_gst_audio_base_sink_set_custom_slaving_callback_method_(
+    self_h,
+    true,
+    fn(g, x_0, x_1, x_2, x_3, x_4) {
+      g(@LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1, x_2, x_3, x_4)
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_set_discont_wait_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_discont_wait"
+extern "C" fn c_gst_audio_base_sink_set_discont_wait_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_discont_wait"
 
 ///|
-impl IsAudioBaseSink with set_discont_wait(self, discont_wait : UInt64) {
+impl IsAudioBaseSink with fn set_discont_wait(self, discont_wait : UInt64) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   c_gst_audio_base_sink_set_discont_wait_method_(self_h, discont_wait)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5059,10 +6240,13 @@ impl IsAudioBaseSink with set_discont_wait(self, discont_wait : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_set_drift_tolerance_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int64) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_drift_tolerance"
+extern "C" fn c_gst_audio_base_sink_set_drift_tolerance_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_drift_tolerance"
 
 ///|
-impl IsAudioBaseSink with set_drift_tolerance(self, drift_tolerance : Int64) {
+impl IsAudioBaseSink with fn set_drift_tolerance(self, drift_tolerance : Int64) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   c_gst_audio_base_sink_set_drift_tolerance_method_(self_h, drift_tolerance)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5070,10 +6254,13 @@ impl IsAudioBaseSink with set_drift_tolerance(self, drift_tolerance : Int64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_set_provide_clock_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_provide_clock"
+extern "C" fn c_gst_audio_base_sink_set_provide_clock_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_provide_clock"
 
 ///|
-impl IsAudioBaseSink with set_provide_clock(self, provide : Bool) {
+impl IsAudioBaseSink with fn set_provide_clock(self, provide : Bool) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   c_gst_audio_base_sink_set_provide_clock_method_(self_h, provide)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5081,51 +6268,72 @@ impl IsAudioBaseSink with set_provide_clock(self, provide : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_sink_set_slave_method_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_slave_method"
+extern "C" fn c_gst_audio_base_sink_set_slave_method_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_base_sink_set_slave_method"
 
 ///|
-impl IsAudioBaseSink with set_slave_method(self, method_ : AudioBaseSinkSlaveMethod) {
+impl IsAudioBaseSink with fn set_slave_method(
+  self,
+  method_ : AudioBaseSinkSlaveMethod,
+) {
   let self_h = self.as_gstaudio_audio_base_sink().0
   c_gst_audio_base_sink_set_slave_method_method_(self_h, method_.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioBaseSink with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioBaseSink with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioBaseSink with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioBaseSink with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioBaseSink::tap(self : AudioBaseSink, f : (AudioBaseSink) -> Unit raise?) -> AudioBaseSink raise? {
+pub fn AudioBaseSink::tap(
+  self : AudioBaseSink,
+  f : (AudioBaseSink) -> Unit raise?,
+) -> AudioBaseSink raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioBaseSink with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioBaseSink with fn from_gobject(h) {
   AudioBaseSink(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioBaseSink with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioBaseSink with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioBaseSink_get_type())
 }
 
 ///|
-pub extend AudioBaseSink with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioBaseSink with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioBaseSink` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AudioBaseSink::cast(obj : S) -> AudioBaseSink? {
+pub fn[S : @LinuxRuntime.IsGObject] AudioBaseSink::cast(
+  obj : S,
+) -> AudioBaseSink? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AudioBaseSink with equal(self, other) {
+pub impl Eq for AudioBaseSink with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5133,7 +6341,7 @@ pub impl Eq for AudioBaseSink with equal(self, other) {
 pub extend AudioBaseSink with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioBaseSink with hash_combine(self, hasher) {
+pub impl Hash for AudioBaseSink with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5141,7 +6349,7 @@ pub impl Hash for AudioBaseSink with hash_combine(self, hasher) {
 pub extend AudioBaseSink with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioBaseSink with output(self, logger) {
+pub impl Show for AudioBaseSink with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5149,7 +6357,7 @@ pub impl Show for AudioBaseSink with output(self, logger) {
 pub extend AudioBaseSink with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioBaseSink with to_repr(self) {
+pub impl @debug.Debug for AudioBaseSink with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5157,23 +6365,76 @@ pub impl @debug.Debug for AudioBaseSink with to_repr(self) {
 pub extend AudioBaseSink with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioBaseSink for AudioBaseSink with as_gstaudio_audio_base_sink(self) {
+pub impl IsAudioBaseSink for AudioBaseSink with fn as_gstaudio_audio_base_sink(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AudioBaseSink with IsAudioBaseSink::{as_gstaudio_audio_base_sink, create_ringbuffer, alignment_threshold, discont_wait, drift_tolerance, provide_clock, slave_method, report_device_failure, set_alignment_threshold, set_custom_slaving_callback, set_discont_wait, set_drift_tolerance, set_provide_clock, set_slave_method}
+pub extend AudioBaseSink with IsAudioBaseSink::{
+  as_gstaudio_audio_base_sink,
+  create_ringbuffer,
+  alignment_threshold,
+  discont_wait,
+  drift_tolerance,
+  provide_clock,
+  slave_method,
+  report_device_failure,
+  set_alignment_threshold,
+  set_custom_slaving_callback,
+  set_discont_wait,
+  set_drift_tolerance,
+  set_provide_clock,
+  set_slave_method,
+}
 
 ///|
-pub impl @GstBase.IsBaseSink for AudioBaseSink with as_gstbase_base_sink(self) {
+pub impl @GstBase.IsBaseSink for AudioBaseSink with fn as_gstbase_base_sink(
+  self,
+) {
   @GstBase.BaseSink::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioBaseSink with @GstBase.IsBaseSink::{as_gstbase_base_sink, do_preroll, blocksize, drop_out_of_segment, last_sample, latency, max_bitrate, max_lateness, processing_deadline, render_delay, stats, sync, throttle_time, ts_offset, is_async_enabled, is_last_sample_enabled, is_qos_enabled, query_latency, set_async_enabled, set_blocksize, set_drop_out_of_segment, set_last_sample_enabled, set_max_bitrate, set_max_lateness, set_processing_deadline, set_qos_enabled, set_render_delay, set_sync, set_throttle_time, set_ts_offset, wait, wait_clock, wait_preroll}
+pub extend AudioBaseSink with @GstBase.IsBaseSink::{
+  as_gstbase_base_sink,
+  do_preroll,
+  blocksize,
+  drop_out_of_segment,
+  last_sample,
+  latency,
+  max_bitrate,
+  max_lateness,
+  processing_deadline,
+  render_delay,
+  stats,
+  sync,
+  throttle_time,
+  ts_offset,
+  is_async_enabled,
+  is_last_sample_enabled,
+  is_qos_enabled,
+  query_latency,
+  set_async_enabled,
+  set_blocksize,
+  set_drop_out_of_segment,
+  set_last_sample_enabled,
+  set_max_bitrate,
+  set_max_lateness,
+  set_processing_deadline,
+  set_qos_enabled,
+  set_render_delay,
+  set_sync,
+  set_throttle_time,
+  set_ts_offset,
+  wait,
+  wait_clock,
+  wait_preroll,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioBaseSink with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioBaseSink with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -5183,8 +6444,18 @@ pub impl @Gst.IsElement for AudioBaseSink with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioBaseSink::connect_no_more_pads(self : AudioBaseSink, f : (AudioBaseSink) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioBaseSink::connect_no_more_pads(
+  self : AudioBaseSink,
+  f : (AudioBaseSink) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -5193,23 +6464,113 @@ pub fn AudioBaseSink::connect_no_more_pads(self : AudioBaseSink, f : (AudioBaseS
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioBaseSink::connect_pad_added(self : AudioBaseSink, f : (AudioBaseSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioBaseSink::connect_pad_added(
+  self : AudioBaseSink,
+  f : (AudioBaseSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioBaseSink::connect_pad_removed(self : AudioBaseSink, f : (AudioBaseSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioBaseSink::connect_pad_removed(
+  self : AudioBaseSink,
+  f : (AudioBaseSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioBaseSink with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioBaseSink with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioBaseSink with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioBaseSink with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -5219,23 +6580,68 @@ pub impl @Gst.IsObject for AudioBaseSink with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioBaseSink::connect_deep_notify(self : AudioBaseSink, f : (AudioBaseSink, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioBaseSink::connect_deep_notify(
+  self : AudioBaseSink,
+  f : (AudioBaseSink, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioBaseSink with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioBaseSink with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioBaseSink with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioBaseSink with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioBaseSink with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioBaseSink with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioBaseSink with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioBaseSink with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5244,12 +6650,42 @@ pub impl @GObject.IsObject for AudioBaseSink with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioBaseSink::connect_notify(self : AudioBaseSink, f : (AudioBaseSink, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioBaseSink::connect_notify(
+  self : AudioBaseSink,
+  f : (AudioBaseSink, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioBaseSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioBaseSink with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioBaseSink with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This is the base class for audio sources. Subclasses need to implement the
@@ -5265,40 +6701,42 @@ extern "C" fn c_AudioBaseSrc_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_base
 ///|
 /// Methods of `AudioBaseSrc`, available on it and every subtype; `as_gstaudio_audio_base_src` upcasts.
 pub(open) trait IsAudioBaseSrc: @GstBase.IsPushSrc {
-  as_gstaudio_audio_base_src(Self) -> AudioBaseSrc
+  fn as_gstaudio_audio_base_src(Self) -> AudioBaseSrc
   /// Create and return the #GstAudioRingBuffer for @src. This function will call
   /// the ::create_ringbuffer vmethod and will set @src as the parent of the
   /// returned buffer (see gst_object_set_parent()).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesrc.html#gst_audio_base_src_create_ringbuffer>
-  create_ringbuffer(Self) -> AudioRingBuffer? = _
+  fn create_ringbuffer(Self) -> AudioRingBuffer? = _
   /// Queries whether @src will provide a clock or not. See also
   /// gst_audio_base_src_set_provide_clock.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesrc.html#gst_audio_base_src_get_provide_clock>
-  provide_clock(Self) -> Bool = _
+  fn provide_clock(Self) -> Bool = _
   /// Get the current slave method used by @src.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesrc.html#gst_audio_base_src_get_slave_method>
-  slave_method(Self) -> AudioBaseSrcSlaveMethod = _
+  fn slave_method(Self) -> AudioBaseSrcSlaveMethod = _
   /// Controls whether @src will provide a clock or not. If @provide is %TRUE,
   /// gst_element_provide_clock() will return a clock that reflects the datarate
   /// of @src. If @provide is %FALSE, gst_element_provide_clock() will return NULL.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesrc.html#gst_audio_base_src_set_provide_clock>
-  set_provide_clock(Self, Bool) -> Unit = _
+  fn set_provide_clock(Self, Bool) -> Unit = _
   /// Controls how clock slaving will be performed in @src.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiobasesrc.html#gst_audio_base_src_set_slave_method>
-  set_slave_method(Self, AudioBaseSrcSlaveMethod) -> Unit = _
+  fn set_slave_method(Self, AudioBaseSrcSlaveMethod) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_src_create_ringbuffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_base_src_create_ringbuffer"
+extern "C" fn c_gst_audio_base_src_create_ringbuffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_base_src_create_ringbuffer"
 
 ///|
-impl IsAudioBaseSrc with create_ringbuffer(self) {
+impl IsAudioBaseSrc with fn create_ringbuffer(self) {
   let self_h = self.as_gstaudio_audio_base_src().0
   let raw = c_gst_audio_base_src_create_ringbuffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5307,10 +6745,12 @@ impl IsAudioBaseSrc with create_ringbuffer(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_src_get_provide_clock_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_base_src_get_provide_clock"
+extern "C" fn c_gst_audio_base_src_get_provide_clock_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_base_src_get_provide_clock"
 
 ///|
-impl IsAudioBaseSrc with provide_clock(self) {
+impl IsAudioBaseSrc with fn provide_clock(self) {
   let self_h = self.as_gstaudio_audio_base_src().0
   let raw = c_gst_audio_base_src_get_provide_clock_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5319,10 +6759,12 @@ impl IsAudioBaseSrc with provide_clock(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_src_get_slave_method_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_base_src_get_slave_method"
+extern "C" fn c_gst_audio_base_src_get_slave_method_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_base_src_get_slave_method"
 
 ///|
-impl IsAudioBaseSrc with slave_method(self) {
+impl IsAudioBaseSrc with fn slave_method(self) {
   let self_h = self.as_gstaudio_audio_base_src().0
   let raw = c_gst_audio_base_src_get_slave_method_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5331,10 +6773,13 @@ impl IsAudioBaseSrc with slave_method(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_src_set_provide_clock_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_base_src_set_provide_clock"
+extern "C" fn c_gst_audio_base_src_set_provide_clock_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_base_src_set_provide_clock"
 
 ///|
-impl IsAudioBaseSrc with set_provide_clock(self, provide : Bool) {
+impl IsAudioBaseSrc with fn set_provide_clock(self, provide : Bool) {
   let self_h = self.as_gstaudio_audio_base_src().0
   c_gst_audio_base_src_set_provide_clock_method_(self_h, provide)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5342,51 +6787,72 @@ impl IsAudioBaseSrc with set_provide_clock(self, provide : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_base_src_set_slave_method_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_base_src_set_slave_method"
+extern "C" fn c_gst_audio_base_src_set_slave_method_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_base_src_set_slave_method"
 
 ///|
-impl IsAudioBaseSrc with set_slave_method(self, method_ : AudioBaseSrcSlaveMethod) {
+impl IsAudioBaseSrc with fn set_slave_method(
+  self,
+  method_ : AudioBaseSrcSlaveMethod,
+) {
   let self_h = self.as_gstaudio_audio_base_src().0
   c_gst_audio_base_src_set_slave_method_method_(self_h, method_.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioBaseSrc with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioBaseSrc with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioBaseSrc with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioBaseSrc with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioBaseSrc::tap(self : AudioBaseSrc, f : (AudioBaseSrc) -> Unit raise?) -> AudioBaseSrc raise? {
+pub fn AudioBaseSrc::tap(
+  self : AudioBaseSrc,
+  f : (AudioBaseSrc) -> Unit raise?,
+) -> AudioBaseSrc raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioBaseSrc with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioBaseSrc with fn from_gobject(h) {
   AudioBaseSrc(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioBaseSrc with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioBaseSrc with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioBaseSrc_get_type())
 }
 
 ///|
-pub extend AudioBaseSrc with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioBaseSrc with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioBaseSrc` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AudioBaseSrc::cast(obj : S) -> AudioBaseSrc? {
+pub fn[S : @LinuxRuntime.IsGObject] AudioBaseSrc::cast(
+  obj : S,
+) -> AudioBaseSrc? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AudioBaseSrc with equal(self, other) {
+pub impl Eq for AudioBaseSrc with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5394,7 +6860,7 @@ pub impl Eq for AudioBaseSrc with equal(self, other) {
 pub extend AudioBaseSrc with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioBaseSrc with hash_combine(self, hasher) {
+pub impl Hash for AudioBaseSrc with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5402,7 +6868,7 @@ pub impl Hash for AudioBaseSrc with hash_combine(self, hasher) {
 pub extend AudioBaseSrc with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioBaseSrc with output(self, logger) {
+pub impl Show for AudioBaseSrc with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5410,7 +6876,7 @@ pub impl Show for AudioBaseSrc with output(self, logger) {
 pub extend AudioBaseSrc with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioBaseSrc with to_repr(self) {
+pub impl @debug.Debug for AudioBaseSrc with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5418,15 +6884,24 @@ pub impl @debug.Debug for AudioBaseSrc with to_repr(self) {
 pub extend AudioBaseSrc with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioBaseSrc for AudioBaseSrc with as_gstaudio_audio_base_src(self) {
+pub impl IsAudioBaseSrc for AudioBaseSrc with fn as_gstaudio_audio_base_src(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AudioBaseSrc with IsAudioBaseSrc::{as_gstaudio_audio_base_src, create_ringbuffer, provide_clock, slave_method, set_provide_clock, set_slave_method}
+pub extend AudioBaseSrc with IsAudioBaseSrc::{
+  as_gstaudio_audio_base_src,
+  create_ringbuffer,
+  provide_clock,
+  slave_method,
+  set_provide_clock,
+  set_slave_method,
+}
 
 ///|
-pub impl @GstBase.IsPushSrc for AudioBaseSrc with as_gstbase_push_src(self) {
+pub impl @GstBase.IsPushSrc for AudioBaseSrc with fn as_gstbase_push_src(self) {
   @GstBase.PushSrc::from_gobject(self.0)
 }
 
@@ -5434,15 +6909,39 @@ pub impl @GstBase.IsPushSrc for AudioBaseSrc with as_gstbase_push_src(self) {
 pub extend AudioBaseSrc with @GstBase.IsPushSrc::{as_gstbase_push_src}
 
 ///|
-pub impl @GstBase.IsBaseSrc for AudioBaseSrc with as_gstbase_base_src(self) {
+pub impl @GstBase.IsBaseSrc for AudioBaseSrc with fn as_gstbase_base_src(self) {
   @GstBase.BaseSrc::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioBaseSrc with @GstBase.IsBaseSrc::{as_gstbase_base_src, allocator, blocksize, buffer_pool, do_timestamp, is_async, is_live, negotiate, new_seamless_segment, new_segment, push_segment, query_latency, set_async, set_automatic_eos, set_blocksize, set_caps, set_do_timestamp, set_dynamic_size, set_format, set_live, start_complete, start_wait, wait_playing}
+pub extend AudioBaseSrc with @GstBase.IsBaseSrc::{
+  as_gstbase_base_src,
+  allocator,
+  blocksize,
+  buffer_pool,
+  do_timestamp,
+  is_async,
+  is_live,
+  negotiate,
+  new_seamless_segment,
+  new_segment,
+  push_segment,
+  query_latency,
+  set_async,
+  set_automatic_eos,
+  set_blocksize,
+  set_caps,
+  set_do_timestamp,
+  set_dynamic_size,
+  set_format,
+  set_live,
+  start_complete,
+  start_wait,
+  wait_playing,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioBaseSrc with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioBaseSrc with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -5452,8 +6951,18 @@ pub impl @Gst.IsElement for AudioBaseSrc with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioBaseSrc::connect_no_more_pads(self : AudioBaseSrc, f : (AudioBaseSrc) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioBaseSrc::connect_no_more_pads(
+  self : AudioBaseSrc,
+  f : (AudioBaseSrc) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -5462,23 +6971,107 @@ pub fn AudioBaseSrc::connect_no_more_pads(self : AudioBaseSrc, f : (AudioBaseSrc
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioBaseSrc::connect_pad_added(self : AudioBaseSrc, f : (AudioBaseSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioBaseSrc::connect_pad_added(
+  self : AudioBaseSrc,
+  f : (AudioBaseSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioBaseSrc::connect_pad_removed(self : AudioBaseSrc, f : (AudioBaseSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioBaseSrc::connect_pad_removed(
+  self : AudioBaseSrc,
+  f : (AudioBaseSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioBaseSrc with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioBaseSrc with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioBaseSrc with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioBaseSrc with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -5488,23 +7081,68 @@ pub impl @Gst.IsObject for AudioBaseSrc with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioBaseSrc::connect_deep_notify(self : AudioBaseSrc, f : (AudioBaseSrc, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioBaseSrc::connect_deep_notify(
+  self : AudioBaseSrc,
+  f : (AudioBaseSrc, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioBaseSrc with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioBaseSrc with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioBaseSrc with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioBaseSrc with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioBaseSrc with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioBaseSrc with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioBaseSrc with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioBaseSrc with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5513,12 +7151,39 @@ pub impl @GObject.IsObject for AudioBaseSrc with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioBaseSrc::connect_notify(self : AudioBaseSrc, f : (AudioBaseSrc, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioBaseSrc::connect_notify(
+  self : AudioBaseSrc,
+  f : (AudioBaseSrc, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AudioBaseSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioBaseSrc with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioBaseSrc with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// Provides a base class for CD digital audio (CDDA) sources, which handles
@@ -5534,21 +7199,24 @@ extern "C" fn c_AudioCdSrc_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_cd_src
 ///|
 /// Methods of `AudioCdSrc`, available on it and every subtype; `as_gstaudio_audio_cd_src` upcasts.
 pub(open) trait IsAudioCdSrc: @GstBase.IsPushSrc {
-  as_gstaudio_audio_cd_src(Self) -> AudioCdSrc
+  fn as_gstaudio_audio_cd_src(Self) -> AudioCdSrc
   /// CDDA sources use this function from their start vfunc to announce the
   /// available data and audio tracks to the base source class. The caller
   /// should allocate @track on the stack, the base source will do a shallow
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiocdsrc.html#gst_audio_cd_src_add_track>
-  add_track(Self, AudioCdSrcTrack) -> Bool = _
+  fn add_track(Self, AudioCdSrcTrack) -> Bool = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_cd_src_add_track_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_cd_src_add_track"
+extern "C" fn c_gst_audio_cd_src_add_track_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_cd_src_add_track"
 
 ///|
-impl IsAudioCdSrc with add_track(self, track : AudioCdSrcTrack) {
+impl IsAudioCdSrc with fn add_track(self, track : AudioCdSrcTrack) {
   let self_h = self.as_gstaudio_audio_cd_src().0
   let arg_0 = track.as_boxed()
   let raw = c_gst_audio_cd_src_add_track_method_(self_h, arg_0)
@@ -5558,32 +7226,45 @@ impl IsAudioCdSrc with add_track(self, track : AudioCdSrcTrack) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioCdSrc with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioCdSrc with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioCdSrc with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioCdSrc with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioCdSrc::tap(self : AudioCdSrc, f : (AudioCdSrc) -> Unit raise?) -> AudioCdSrc raise? {
+pub fn AudioCdSrc::tap(
+  self : AudioCdSrc,
+  f : (AudioCdSrc) -> Unit raise?,
+) -> AudioCdSrc raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioCdSrc with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioCdSrc with fn from_gobject(h) {
   AudioCdSrc(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioCdSrc with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioCdSrc with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioCdSrc_get_type())
 }
 
 ///|
-pub extend AudioCdSrc with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioCdSrc with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioCdSrc` or a subtype (implements it, for interfaces).
@@ -5592,7 +7273,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AudioCdSrc::cast(obj : S) -> AudioCdSrc? {
 }
 
 ///|
-pub impl Eq for AudioCdSrc with equal(self, other) {
+pub impl Eq for AudioCdSrc with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5600,7 +7281,7 @@ pub impl Eq for AudioCdSrc with equal(self, other) {
 pub extend AudioCdSrc with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioCdSrc with hash_combine(self, hasher) {
+pub impl Hash for AudioCdSrc with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5608,7 +7289,7 @@ pub impl Hash for AudioCdSrc with hash_combine(self, hasher) {
 pub extend AudioCdSrc with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioCdSrc with output(self, logger) {
+pub impl Show for AudioCdSrc with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5616,7 +7297,7 @@ pub impl Show for AudioCdSrc with output(self, logger) {
 pub extend AudioCdSrc with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioCdSrc with to_repr(self) {
+pub impl @debug.Debug for AudioCdSrc with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5624,7 +7305,7 @@ pub impl @debug.Debug for AudioCdSrc with to_repr(self) {
 pub extend AudioCdSrc with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioCdSrc for AudioCdSrc with as_gstaudio_audio_cd_src(self) {
+pub impl IsAudioCdSrc for AudioCdSrc with fn as_gstaudio_audio_cd_src(self) {
   self
 }
 
@@ -5632,7 +7313,7 @@ pub impl IsAudioCdSrc for AudioCdSrc with as_gstaudio_audio_cd_src(self) {
 pub extend AudioCdSrc with IsAudioCdSrc::{as_gstaudio_audio_cd_src, add_track}
 
 ///|
-pub impl @GstBase.IsPushSrc for AudioCdSrc with as_gstbase_push_src(self) {
+pub impl @GstBase.IsPushSrc for AudioCdSrc with fn as_gstbase_push_src(self) {
   @GstBase.PushSrc::from_gobject(self.0)
 }
 
@@ -5640,15 +7321,39 @@ pub impl @GstBase.IsPushSrc for AudioCdSrc with as_gstbase_push_src(self) {
 pub extend AudioCdSrc with @GstBase.IsPushSrc::{as_gstbase_push_src}
 
 ///|
-pub impl @GstBase.IsBaseSrc for AudioCdSrc with as_gstbase_base_src(self) {
+pub impl @GstBase.IsBaseSrc for AudioCdSrc with fn as_gstbase_base_src(self) {
   @GstBase.BaseSrc::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioCdSrc with @GstBase.IsBaseSrc::{as_gstbase_base_src, allocator, blocksize, buffer_pool, do_timestamp, is_async, is_live, negotiate, new_seamless_segment, new_segment, push_segment, query_latency, set_async, set_automatic_eos, set_blocksize, set_caps, set_do_timestamp, set_dynamic_size, set_format, set_live, start_complete, start_wait, wait_playing}
+pub extend AudioCdSrc with @GstBase.IsBaseSrc::{
+  as_gstbase_base_src,
+  allocator,
+  blocksize,
+  buffer_pool,
+  do_timestamp,
+  is_async,
+  is_live,
+  negotiate,
+  new_seamless_segment,
+  new_segment,
+  push_segment,
+  query_latency,
+  set_async,
+  set_automatic_eos,
+  set_blocksize,
+  set_caps,
+  set_do_timestamp,
+  set_dynamic_size,
+  set_format,
+  set_live,
+  start_complete,
+  start_wait,
+  wait_playing,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioCdSrc with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioCdSrc with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -5658,8 +7363,18 @@ pub impl @Gst.IsElement for AudioCdSrc with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioCdSrc::connect_no_more_pads(self : AudioCdSrc, f : (AudioCdSrc) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioCdSrc::connect_no_more_pads(
+  self : AudioCdSrc,
+  f : (AudioCdSrc) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -5668,23 +7383,108 @@ pub fn AudioCdSrc::connect_no_more_pads(self : AudioCdSrc, f : (AudioCdSrc) -> U
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioCdSrc::connect_pad_added(self : AudioCdSrc, f : (AudioCdSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioCdSrc::connect_pad_added(
+  self : AudioCdSrc,
+  f : (AudioCdSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioCdSrc::connect_pad_removed(self : AudioCdSrc, f : (AudioCdSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioCdSrc::connect_pad_removed(
+  self : AudioCdSrc,
+  f : (AudioCdSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioCdSrc with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioCdSrc with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioCdSrc with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioCdSrc with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -5694,23 +7494,68 @@ pub impl @Gst.IsObject for AudioCdSrc with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioCdSrc::connect_deep_notify(self : AudioCdSrc, f : (AudioCdSrc, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioCdSrc::connect_deep_notify(
+  self : AudioCdSrc,
+  f : (AudioCdSrc, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioCdSrc with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioCdSrc with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioCdSrc with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioCdSrc with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioCdSrc with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioCdSrc with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioCdSrc with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioCdSrc with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5719,20 +7564,53 @@ pub impl @GObject.IsObject for AudioCdSrc with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioCdSrc::connect_notify(self : AudioCdSrc, f : (AudioCdSrc, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioCdSrc::connect_notify(
+  self : AudioCdSrc,
+  f : (AudioCdSrc, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AudioCdSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioCdSrc with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioCdSrc with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
-pub impl @Gst.IsURIHandler for AudioCdSrc with as_gst_uri_handler(self) {
+pub impl @Gst.IsURIHandler for AudioCdSrc with fn as_gst_uri_handler(self) {
   @Gst.URIHandler::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioCdSrc with @Gst.IsURIHandler::{as_gst_uri_handler, protocols, uri, uri_type, set_uri}
+pub extend AudioCdSrc with @Gst.IsURIHandler::{
+  as_gst_uri_handler,
+  protocols,
+  uri,
+  uri_type,
+  set_uri,
+}
 
 ///|
 /// simply need to provide a function that returns the current clock time.
@@ -5746,34 +7624,37 @@ extern "C" fn c_AudioClock_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_clock_
 ///|
 /// Methods of `AudioClock`, available on it and every subtype; `as_gstaudio_audio_clock` upcasts.
 pub(open) trait IsAudioClock: @Gst.IsSystemClock {
-  as_gstaudio_audio_clock(Self) -> AudioClock
+  fn as_gstaudio_audio_clock(Self) -> AudioClock
   /// Adjust @time with the internal offset of the audio clock.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioclock.html#gst_audio_clock_adjust>
-  adjust(Self, UInt64) -> UInt64 = _
+  fn adjust(Self, UInt64) -> UInt64 = _
   /// Report the time as returned by the #GstAudioClockGetTimeFunc without applying
   /// any offsets.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioclock.html#gst_audio_clock_get_time>
-  time(Self) -> UInt64 = _
+  fn time(Self) -> UInt64 = _
   /// Invalidate the clock function. Call this function when the provided
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioclock.html#gst_audio_clock_invalidate>
-  invalidate(Self) -> Unit = _
+  fn invalidate(Self) -> Unit = _
   /// Inform @clock that future calls to #GstAudioClockGetTimeFunc will return values
   /// starting from @time. The clock will update an internal offset to make sure that
   /// future calls to internal_time will return an increasing result as required by
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioclock.html#gst_audio_clock_reset>
-  reset(Self, UInt64) -> Unit = _
+  fn reset(Self, UInt64) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_clock_adjust_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> UInt64 = "mbt_gstaudio_gst_audio_clock_adjust"
+extern "C" fn c_gst_audio_clock_adjust_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> UInt64 = "mbt_gstaudio_gst_audio_clock_adjust"
 
 ///|
-impl IsAudioClock with adjust(self, time : UInt64) {
+impl IsAudioClock with fn adjust(self, time : UInt64) {
   let self_h = self.as_gstaudio_audio_clock().0
   let raw = c_gst_audio_clock_adjust_method_(self_h, time)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5782,10 +7663,12 @@ impl IsAudioClock with adjust(self, time : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_clock_get_time_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstaudio_gst_audio_clock_get_time"
+extern "C" fn c_gst_audio_clock_get_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_clock_get_time"
 
 ///|
-impl IsAudioClock with time(self) {
+impl IsAudioClock with fn time(self) {
   let self_h = self.as_gstaudio_audio_clock().0
   let raw = c_gst_audio_clock_get_time_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5794,10 +7677,12 @@ impl IsAudioClock with time(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_clock_invalidate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstaudio_gst_audio_clock_invalidate"
+extern "C" fn c_gst_audio_clock_invalidate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_clock_invalidate"
 
 ///|
-impl IsAudioClock with invalidate(self) {
+impl IsAudioClock with fn invalidate(self) {
   let self_h = self.as_gstaudio_audio_clock().0
   c_gst_audio_clock_invalidate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -5805,42 +7690,58 @@ impl IsAudioClock with invalidate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_clock_reset_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_clock_reset"
+extern "C" fn c_gst_audio_clock_reset_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_clock_reset"
 
 ///|
-impl IsAudioClock with reset(self, time : UInt64) {
+impl IsAudioClock with fn reset(self, time : UInt64) {
   let self_h = self.as_gstaudio_audio_clock().0
   c_gst_audio_clock_reset_method_(self_h, time)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioClock with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioClock with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioClock with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioClock with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioClock::tap(self : AudioClock, f : (AudioClock) -> Unit raise?) -> AudioClock raise? {
+pub fn AudioClock::tap(
+  self : AudioClock,
+  f : (AudioClock) -> Unit raise?,
+) -> AudioClock raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioClock with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioClock with fn from_gobject(h) {
   AudioClock(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioClock with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioClock with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioClock_get_type())
 }
 
 ///|
-pub extend AudioClock with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioClock with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioClock` or a subtype (implements it, for interfaces).
@@ -5849,7 +7750,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AudioClock::cast(obj : S) -> AudioClock? {
 }
 
 ///|
-pub impl Eq for AudioClock with equal(self, other) {
+pub impl Eq for AudioClock with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5857,7 +7758,7 @@ pub impl Eq for AudioClock with equal(self, other) {
 pub extend AudioClock with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioClock with hash_combine(self, hasher) {
+pub impl Hash for AudioClock with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5865,7 +7766,7 @@ pub impl Hash for AudioClock with hash_combine(self, hasher) {
 pub extend AudioClock with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioClock with output(self, logger) {
+pub impl Show for AudioClock with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -5873,7 +7774,7 @@ pub impl Show for AudioClock with output(self, logger) {
 pub extend AudioClock with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioClock with to_repr(self) {
+pub impl @debug.Debug for AudioClock with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5881,15 +7782,21 @@ pub impl @debug.Debug for AudioClock with to_repr(self) {
 pub extend AudioClock with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioClock for AudioClock with as_gstaudio_audio_clock(self) {
+pub impl IsAudioClock for AudioClock with fn as_gstaudio_audio_clock(self) {
   self
 }
 
 ///|
-pub extend AudioClock with IsAudioClock::{as_gstaudio_audio_clock, adjust, time, invalidate, reset}
+pub extend AudioClock with IsAudioClock::{
+  as_gstaudio_audio_clock,
+  adjust,
+  time,
+  invalidate,
+  reset,
+}
 
 ///|
-pub impl @Gst.IsSystemClock for AudioClock with as_gst_system_clock(self) {
+pub impl @Gst.IsSystemClock for AudioClock with fn as_gst_system_clock(self) {
   @Gst.SystemClock::from_gobject(self.0)
 }
 
@@ -5897,7 +7804,7 @@ pub impl @Gst.IsSystemClock for AudioClock with as_gst_system_clock(self) {
 pub extend AudioClock with @Gst.IsSystemClock::{as_gst_system_clock}
 
 ///|
-pub impl @Gst.IsClock for AudioClock with as_gst_clock(self) {
+pub impl @Gst.IsClock for AudioClock with fn as_gst_clock(self) {
   @Gst.Clock::from_gobject(self.0)
 }
 
@@ -5907,15 +7814,45 @@ pub impl @Gst.IsClock for AudioClock with as_gst_clock(self) {
 /// This signal will not be emitted on clocks without the flag.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstclock.html#GstClock::synced>
-pub fn AudioClock::connect_synced(self : AudioClock, f : (AudioClock, Bool) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsClock::connect_synced(self, fn(s, a_0) { f(AudioClock::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioClock::connect_synced(
+  self : AudioClock,
+  f : (AudioClock, Bool) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsClock::connect_synced(
+    self,
+    fn(s, a_0) {
+      f(AudioClock::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioClock with @Gst.IsClock::{as_gst_clock, add_observation, add_observation_unapplied, adjust_unlocked, adjust_with_calibration, calibration, internal_time, master, resolution, timeout, is_synced, set_calibration, set_master, set_resolution, set_synced, set_timeout, unadjust_unlocked, unadjust_with_calibration, wait_for_sync}
+pub extend AudioClock with @Gst.IsClock::{
+  as_gst_clock,
+  add_observation,
+  add_observation_unapplied,
+  adjust_unlocked,
+  adjust_with_calibration,
+  calibration,
+  internal_time,
+  master,
+  resolution,
+  timeout,
+  is_synced,
+  set_calibration,
+  set_master,
+  set_resolution,
+  set_synced,
+  set_timeout,
+  unadjust_unlocked,
+  unadjust_with_calibration,
+  wait_for_sync,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioClock with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioClock with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -5925,23 +7862,68 @@ pub impl @Gst.IsObject for AudioClock with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioClock::connect_deep_notify(self : AudioClock, f : (AudioClock, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioClock::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioClock::connect_deep_notify(
+  self : AudioClock,
+  f : (AudioClock, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioClock::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioClock with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioClock with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioClock with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioClock with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioClock with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioClock with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioClock with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioClock with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -5950,12 +7932,39 @@ pub impl @GObject.IsObject for AudioClock with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioClock::connect_notify(self : AudioClock, f : (AudioClock, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioClock::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioClock::connect_notify(
+  self : AudioClock,
+  f : (AudioClock, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AudioClock::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioClock with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioClock with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This base class is for audio decoders turning encoded data into
@@ -5970,179 +7979,203 @@ extern "C" fn c_AudioDecoder_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_deco
 ///|
 /// Methods of `AudioDecoder`, available on it and every subtype; `as_gstaudio_audio_decoder` upcasts.
 pub(open) trait IsAudioDecoder: @Gst.IsElement {
-  as_gstaudio_audio_decoder(Self) -> AudioDecoder
+  fn as_gstaudio_audio_decoder(Self) -> AudioDecoder
   /// Helper function that allocates a buffer to hold an audio frame
   /// for @dec's current output format.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_allocate_output_buffer>
-  allocate_output_buffer(Self, UInt64) -> @Gst.Buffer = _
+  fn allocate_output_buffer(Self, UInt64) -> @Gst.Buffer = _
   /// Lets #GstAudioDecoder sub-classes to know the memory @allocator
   /// used by the base class and its @params.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_allocator>
-  allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
+  fn allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_audio_info>
-  audio_info(Self) -> AudioInfo = _
+  fn audio_info(Self) -> AudioInfo = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_delay>
-  delay(Self) -> Int = _
+  fn delay(Self) -> Int32 = _
   /// Queries decoder drain handling.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_drainable>
-  drainable(Self) -> Bool = _
+  fn drainable(Self) -> Bool = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_estimate_rate>
-  estimate_rate(Self) -> Int = _
+  fn estimate_rate(Self) -> Int32 = _
   /// Sets the variables pointed to by @min and @max to the currently configured
   /// latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_latency>
-  latency(Self) -> (UInt64, UInt64) = _
+  fn latency(Self) -> (UInt64, UInt64) = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_max_errors>
-  max_errors(Self) -> Int = _
+  fn max_errors(Self) -> Int32 = _
   /// Queries decoder's latency aggregation.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_min_latency>
-  min_latency(Self) -> UInt64 = _
+  fn min_latency(Self) -> UInt64 = _
   /// Queries decoder required format handling.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_needs_format>
-  needs_format(Self) -> Bool = _
+  fn needs_format(Self) -> Bool = _
   /// Return current parsing (sync and eos) state.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_parse_state>
-  parse_state(Self) -> (Bool, Bool) = _
+  fn parse_state(Self) -> (Bool, Bool) = _
   /// Queries decoder packet loss concealment handling.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_plc>
-  plc(Self) -> Bool = _
+  fn plc(Self) -> Bool = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_plc_aware>
-  plc_aware(Self) -> Int = _
+  fn plc_aware(Self) -> Int32 = _
   /// Queries current audio jitter tolerance threshold.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_get_tolerance>
-  tolerance(Self) -> UInt64 = _
+  fn tolerance(Self) -> UInt64 = _
   /// Sets the audio decoder tags and how they should be merged with any
   /// upstream stream tags. This will override any tags previously-set
   /// with gst_audio_decoder_merge_tags().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_merge_tags>
-  merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
+  fn merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
   /// Negotiate with downstream elements to currently configured #GstAudioInfo.
   /// Unmark GST_PAD_FLAG_NEED_RECONFIGURE in any case. But mark it again if
   /// negotiate fails.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_negotiate>
-  negotiate(Self) -> Bool = _
+  fn negotiate(Self) -> Bool = _
   /// Returns caps that express @caps (or sink template caps if @caps == NULL)
   /// restricted to rate/channels/... combinations supported by downstream
   /// elements.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_proxy_getcaps>
-  proxy_getcaps(Self, @Gst.Caps?, filter? : @Gst.Caps) -> @Gst.Caps = _
+  fn proxy_getcaps(Self, @Gst.Caps?, filter? : @Gst.Caps) -> @Gst.Caps = _
   /// Sets a caps in allocation query which are different from the set
   /// pad's caps. Use this function before calling
   /// gst_audio_decoder_negotiate(). Setting to %NULL the allocation
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_allocation_caps>
-  set_allocation_caps(Self, @Gst.Caps?) -> Unit = _
+  fn set_allocation_caps(Self, @Gst.Caps?) -> Unit = _
   /// Configures decoder drain handling.  If drainable, subclass might
   /// be handed a NULL buffer to have it return any leftover decoded data.
   /// Otherwise, it is not considered so capable and will only ever be passed
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_drainable>
-  set_drainable(Self, Bool) -> Unit = _
+  fn set_drainable(Self, Bool) -> Unit = _
   /// Allows baseclass to perform byte to time estimated conversion.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_estimate_rate>
-  set_estimate_rate(Self, Bool) -> Unit = _
+  fn set_estimate_rate(Self, Bool) -> Unit = _
   /// Sets decoder latency. If the provided values changed from
   /// previously provided ones, this will also post a LATENCY message on the bus
   /// so the pipeline can reconfigure its global latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_latency>
-  set_latency(Self, UInt64, UInt64) -> Unit = _
+  fn set_latency(Self, UInt64, UInt64) -> Unit = _
   /// Sets numbers of tolerated decoder errors, where a tolerated one is then only
   /// warned about, but more than tolerated will lead to fatal error. You can set
   /// -1 for never returning fatal errors. Default is set to
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_max_errors>
-  set_max_errors(Self, Int) -> Unit = _
+  fn set_max_errors(Self, Int32) -> Unit = _
   /// Sets decoder minimum aggregation latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_min_latency>
-  set_min_latency(Self, UInt64) -> Unit = _
+  fn set_min_latency(Self, UInt64) -> Unit = _
   /// Configures decoder format needs.  If enabled, subclass needs to be
   /// negotiated with format caps before it can process any data.  It will then
   /// never be handed any data before it has been configured.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_needs_format>
-  set_needs_format(Self, Bool) -> Unit = _
+  fn set_needs_format(Self, Bool) -> Unit = _
   /// Configure output caps on the srcpad of @dec. Similar to
   /// gst_audio_decoder_set_output_format(), but allows subclasses to specify
   /// output caps that can't be expressed via #GstAudioInfo e.g. caps that have
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_output_caps>
-  set_output_caps(Self, @Gst.Caps) -> Bool = _
+  fn set_output_caps(Self, @Gst.Caps) -> Bool = _
   /// Configure output info on the srcpad of @dec.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_output_format>
-  set_output_format(Self, AudioInfo) -> Bool = _
+  fn set_output_format(Self, AudioInfo) -> Bool = _
   /// Enable or disable decoder packet loss concealment, provided subclass
   /// and codec are capable and allow handling plc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_plc>
-  set_plc(Self, Bool) -> Unit = _
+  fn set_plc(Self, Bool) -> Unit = _
   /// Indicates whether or not subclass handles packet loss concealment (plc).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_plc_aware>
-  set_plc_aware(Self, Bool) -> Unit = _
+  fn set_plc_aware(Self, Bool) -> Unit = _
   /// Configures decoder audio jitter tolerance threshold.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_tolerance>
-  set_tolerance(Self, UInt64) -> Unit = _
+  fn set_tolerance(Self, UInt64) -> Unit = _
   /// Lets #GstAudioDecoder sub-classes decide if they want the sink pad
   /// to use the default pad query handler to reply to accept-caps queries.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudiodecoder.html#gst_audio_decoder_set_use_default_pad_acceptcaps>
-  set_use_default_pad_acceptcaps(Self, Bool) -> Unit = _
+  fn set_use_default_pad_acceptcaps(Self, Bool) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_allocate_output_buffer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_decoder_allocate_output_buffer"
+extern "C" fn c_gst_audio_decoder_allocate_output_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_decoder_allocate_output_buffer"
 
 ///|
-impl IsAudioDecoder with allocate_output_buffer(self, size : UInt64) {
+impl IsAudioDecoder with fn allocate_output_buffer(self, size : UInt64) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_allocate_output_buffer_method_(self_h, size)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_audio_decoder_allocate_output_buffer")
+    None =>
+      abort("unexpected NULL from gst_audio_decoder_allocate_output_buffer")
   }
 }
 
 ///|
-extern "C" fn c_wrap_box_Gst_AllocationParams_gst_audio_decoder_get_allocator_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_wrap_box_gst_allocation_params"
+extern "C" fn c_wrap_box_Gst_AllocationParams_gst_audio_decoder_get_allocator_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_wrap_box_gst_allocation_params"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_gst_audio_decoder_get_allocator_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_gstaudio_gst_audio_decoder_get_allocator"
+extern "C" fn c_gst_audio_decoder_get_allocator_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_get_allocator"
 
 ///|
-impl IsAudioDecoder with allocator(self) {
+impl IsAudioDecoder with fn allocator(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_audio_decoder_get_allocator_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.wrap_raw_full(out_ptrs[0]).map(@Gst.Allocator::from_gobject).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Gst_AllocationParams_gst_audio_decoder_get_allocator_method__1(out_ptrs[1], 1)).map(@Gst.AllocationParams::from_boxed).unwrap())
+  (
+    @LinuxRuntime.wrap_raw_full(out_ptrs[0])
+    .map(@Gst.Allocator::from_gobject)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Gst_AllocationParams_gst_audio_decoder_get_allocator_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@Gst.AllocationParams::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_audio_info_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_decoder_get_audio_info"
+extern "C" fn c_gst_audio_decoder_get_audio_info_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_decoder_get_audio_info"
 
 ///|
-impl IsAudioDecoder with audio_info(self) {
+impl IsAudioDecoder with fn audio_info(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_audio_info_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6154,10 +8187,12 @@ impl IsAudioDecoder with audio_info(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_delay_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_decoder_get_delay"
+extern "C" fn c_gst_audio_decoder_get_delay_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_decoder_get_delay"
 
 ///|
-impl IsAudioDecoder with delay(self) {
+impl IsAudioDecoder with fn delay(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_delay_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6166,10 +8201,12 @@ impl IsAudioDecoder with delay(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_drainable_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_decoder_get_drainable"
+extern "C" fn c_gst_audio_decoder_get_drainable_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_decoder_get_drainable"
 
 ///|
-impl IsAudioDecoder with drainable(self) {
+impl IsAudioDecoder with fn drainable(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_drainable_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6178,10 +8215,12 @@ impl IsAudioDecoder with drainable(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_estimate_rate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_decoder_get_estimate_rate"
+extern "C" fn c_gst_audio_decoder_get_estimate_rate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_decoder_get_estimate_rate"
 
 ///|
-impl IsAudioDecoder with estimate_rate(self) {
+impl IsAudioDecoder with fn estimate_rate(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_estimate_rate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6190,10 +8229,13 @@ impl IsAudioDecoder with estimate_rate(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_audio_decoder_get_latency_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gstaudio_gst_audio_decoder_get_latency"
+extern "C" fn c_gst_audio_decoder_get_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_get_latency"
 
 ///|
-impl IsAudioDecoder with latency(self) {
+impl IsAudioDecoder with fn latency(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_audio_decoder_get_latency_method_(self_h, out_buf)
@@ -6203,10 +8245,12 @@ impl IsAudioDecoder with latency(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_max_errors_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_decoder_get_max_errors"
+extern "C" fn c_gst_audio_decoder_get_max_errors_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_decoder_get_max_errors"
 
 ///|
-impl IsAudioDecoder with max_errors(self) {
+impl IsAudioDecoder with fn max_errors(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_max_errors_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6215,10 +8259,12 @@ impl IsAudioDecoder with max_errors(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_min_latency_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstaudio_gst_audio_decoder_get_min_latency"
+extern "C" fn c_gst_audio_decoder_get_min_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_decoder_get_min_latency"
 
 ///|
-impl IsAudioDecoder with min_latency(self) {
+impl IsAudioDecoder with fn min_latency(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_min_latency_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6227,10 +8273,12 @@ impl IsAudioDecoder with min_latency(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_needs_format_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_decoder_get_needs_format"
+extern "C" fn c_gst_audio_decoder_get_needs_format_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_decoder_get_needs_format"
 
 ///|
-impl IsAudioDecoder with needs_format(self) {
+impl IsAudioDecoder with fn needs_format(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_needs_format_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6239,10 +8287,13 @@ impl IsAudioDecoder with needs_format(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_audio_decoder_get_parse_state_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gstaudio_gst_audio_decoder_get_parse_state"
+extern "C" fn c_gst_audio_decoder_get_parse_state_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_get_parse_state"
 
 ///|
-impl IsAudioDecoder with parse_state(self) {
+impl IsAudioDecoder with fn parse_state(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_audio_decoder_get_parse_state_method_(self_h, out_buf)
@@ -6252,10 +8303,12 @@ impl IsAudioDecoder with parse_state(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_plc_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_decoder_get_plc"
+extern "C" fn c_gst_audio_decoder_get_plc_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_decoder_get_plc"
 
 ///|
-impl IsAudioDecoder with plc(self) {
+impl IsAudioDecoder with fn plc(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_plc_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6264,10 +8317,12 @@ impl IsAudioDecoder with plc(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_plc_aware_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_decoder_get_plc_aware"
+extern "C" fn c_gst_audio_decoder_get_plc_aware_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_decoder_get_plc_aware"
 
 ///|
-impl IsAudioDecoder with plc_aware(self) {
+impl IsAudioDecoder with fn plc_aware(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_plc_aware_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6276,10 +8331,12 @@ impl IsAudioDecoder with plc_aware(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_get_tolerance_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstaudio_gst_audio_decoder_get_tolerance"
+extern "C" fn c_gst_audio_decoder_get_tolerance_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_decoder_get_tolerance"
 
 ///|
-impl IsAudioDecoder with tolerance(self) {
+impl IsAudioDecoder with fn tolerance(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_get_tolerance_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6288,10 +8345,18 @@ impl IsAudioDecoder with tolerance(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_decoder_merge_tags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Unit = "mbt_gstaudio_gst_audio_decoder_merge_tags"
+extern "C" fn c_gst_audio_decoder_merge_tags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_merge_tags"
 
 ///|
-impl IsAudioDecoder with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagMergeMode) {
+impl IsAudioDecoder with fn merge_tags(
+  self,
+  tags : @Gst.TagList?,
+  mode : @Gst.TagMergeMode,
+) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let arg_0 = @LinuxRuntime.boxed_or_none(tags.map(fn(x) { x.as_boxed() }))
   c_gst_audio_decoder_merge_tags_method_(self_h, arg_0, mode.to_raw())
@@ -6301,10 +8366,12 @@ impl IsAudioDecoder with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagM
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_negotiate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_decoder_negotiate"
+extern "C" fn c_gst_audio_decoder_negotiate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_decoder_negotiate"
 
 ///|
-impl IsAudioDecoder with negotiate(self) {
+impl IsAudioDecoder with fn negotiate(self) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let raw = c_gst_audio_decoder_negotiate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6313,10 +8380,18 @@ impl IsAudioDecoder with negotiate(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_audio_decoder_proxy_getcaps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_decoder_proxy_getcaps"
+extern "C" fn c_gst_audio_decoder_proxy_getcaps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_decoder_proxy_getcaps"
 
 ///|
-impl IsAudioDecoder with proxy_getcaps(self, caps : @Gst.Caps?, filter? : @Gst.Caps) {
+impl IsAudioDecoder with fn proxy_getcaps(
+  self,
+  caps : @Gst.Caps?,
+  filter? : @Gst.Caps,
+) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let arg_0 = @LinuxRuntime.boxed_or_none(caps.map(fn(x) { x.as_boxed() }))
   let arg_1 = @LinuxRuntime.boxed_or_none(filter.map(fn(x) { x.as_boxed() }))
@@ -6332,12 +8407,20 @@ impl IsAudioDecoder with proxy_getcaps(self, caps : @Gst.Caps?, filter? : @Gst.C
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_decoder_set_allocation_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_allocation_caps"
+extern "C" fn c_gst_audio_decoder_set_allocation_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_allocation_caps"
 
 ///|
-impl IsAudioDecoder with set_allocation_caps(self, allocation_caps : @Gst.Caps?) {
+impl IsAudioDecoder with fn set_allocation_caps(
+  self,
+  allocation_caps : @Gst.Caps?,
+) {
   let self_h = self.as_gstaudio_audio_decoder().0
-  let arg_0 = @LinuxRuntime.boxed_or_none(allocation_caps.map(fn(x) { x.as_boxed() }))
+  let arg_0 = @LinuxRuntime.boxed_or_none(
+    allocation_caps.map(fn(x) { x.as_boxed() }),
+  )
   c_gst_audio_decoder_set_allocation_caps_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -6345,10 +8428,13 @@ impl IsAudioDecoder with set_allocation_caps(self, allocation_caps : @Gst.Caps?)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_drainable_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_drainable"
+extern "C" fn c_gst_audio_decoder_set_drainable_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_drainable"
 
 ///|
-impl IsAudioDecoder with set_drainable(self, enabled : Bool) {
+impl IsAudioDecoder with fn set_drainable(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_drainable_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6356,10 +8442,13 @@ impl IsAudioDecoder with set_drainable(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_estimate_rate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_estimate_rate"
+extern "C" fn c_gst_audio_decoder_set_estimate_rate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_estimate_rate"
 
 ///|
-impl IsAudioDecoder with set_estimate_rate(self, enabled : Bool) {
+impl IsAudioDecoder with fn set_estimate_rate(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_estimate_rate_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6367,10 +8456,14 @@ impl IsAudioDecoder with set_estimate_rate(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_latency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_latency"
+extern "C" fn c_gst_audio_decoder_set_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_latency"
 
 ///|
-impl IsAudioDecoder with set_latency(self, min : UInt64, max : UInt64) {
+impl IsAudioDecoder with fn set_latency(self, min : UInt64, max : UInt64) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_latency_method_(self_h, min, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6378,10 +8471,13 @@ impl IsAudioDecoder with set_latency(self, min : UInt64, max : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_max_errors_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_max_errors"
+extern "C" fn c_gst_audio_decoder_set_max_errors_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_max_errors"
 
 ///|
-impl IsAudioDecoder with set_max_errors(self, num : Int) {
+impl IsAudioDecoder with fn set_max_errors(self, num : Int32) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_max_errors_method_(self_h, num)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6389,10 +8485,13 @@ impl IsAudioDecoder with set_max_errors(self, num : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_min_latency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_min_latency"
+extern "C" fn c_gst_audio_decoder_set_min_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_min_latency"
 
 ///|
-impl IsAudioDecoder with set_min_latency(self, num : UInt64) {
+impl IsAudioDecoder with fn set_min_latency(self, num : UInt64) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_min_latency_method_(self_h, num)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6400,10 +8499,13 @@ impl IsAudioDecoder with set_min_latency(self, num : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_needs_format_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_needs_format"
+extern "C" fn c_gst_audio_decoder_set_needs_format_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_needs_format"
 
 ///|
-impl IsAudioDecoder with set_needs_format(self, enabled : Bool) {
+impl IsAudioDecoder with fn set_needs_format(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_needs_format_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6411,10 +8513,13 @@ impl IsAudioDecoder with set_needs_format(self, enabled : Bool) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_decoder_set_output_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_decoder_set_output_caps"
+extern "C" fn c_gst_audio_decoder_set_output_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_decoder_set_output_caps"
 
 ///|
-impl IsAudioDecoder with set_output_caps(self, caps : @Gst.Caps) {
+impl IsAudioDecoder with fn set_output_caps(self, caps : @Gst.Caps) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let arg_0 = caps.as_boxed()
   let raw = c_gst_audio_decoder_set_output_caps_method_(self_h, arg_0)
@@ -6425,10 +8530,13 @@ impl IsAudioDecoder with set_output_caps(self, caps : @Gst.Caps) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_decoder_set_output_format_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_decoder_set_output_format"
+extern "C" fn c_gst_audio_decoder_set_output_format_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_decoder_set_output_format"
 
 ///|
-impl IsAudioDecoder with set_output_format(self, info : AudioInfo) {
+impl IsAudioDecoder with fn set_output_format(self, info : AudioInfo) {
   let self_h = self.as_gstaudio_audio_decoder().0
   let arg_0 = info.as_boxed()
   let raw = c_gst_audio_decoder_set_output_format_method_(self_h, arg_0)
@@ -6439,10 +8547,13 @@ impl IsAudioDecoder with set_output_format(self, info : AudioInfo) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_plc_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_plc"
+extern "C" fn c_gst_audio_decoder_set_plc_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_plc"
 
 ///|
-impl IsAudioDecoder with set_plc(self, enabled : Bool) {
+impl IsAudioDecoder with fn set_plc(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_plc_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6450,10 +8561,13 @@ impl IsAudioDecoder with set_plc(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_plc_aware_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_plc_aware"
+extern "C" fn c_gst_audio_decoder_set_plc_aware_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_plc_aware"
 
 ///|
-impl IsAudioDecoder with set_plc_aware(self, plc : Bool) {
+impl IsAudioDecoder with fn set_plc_aware(self, plc : Bool) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_plc_aware_method_(self_h, plc)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6461,10 +8575,13 @@ impl IsAudioDecoder with set_plc_aware(self, plc : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_tolerance_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_tolerance"
+extern "C" fn c_gst_audio_decoder_set_tolerance_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_tolerance"
 
 ///|
-impl IsAudioDecoder with set_tolerance(self, tolerance : UInt64) {
+impl IsAudioDecoder with fn set_tolerance(self, tolerance : UInt64) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_tolerance_method_(self_h, tolerance)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6472,51 +8589,69 @@ impl IsAudioDecoder with set_tolerance(self, tolerance : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_decoder_set_use_default_pad_acceptcaps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_use_default_pad_acceptcaps"
+extern "C" fn c_gst_audio_decoder_set_use_default_pad_acceptcaps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_decoder_set_use_default_pad_acceptcaps"
 
 ///|
-impl IsAudioDecoder with set_use_default_pad_acceptcaps(self, use_ : Bool) {
+impl IsAudioDecoder with fn set_use_default_pad_acceptcaps(self, use_ : Bool) {
   let self_h = self.as_gstaudio_audio_decoder().0
   c_gst_audio_decoder_set_use_default_pad_acceptcaps_method_(self_h, use_)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioDecoder with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioDecoder with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioDecoder with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioDecoder with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioDecoder::tap(self : AudioDecoder, f : (AudioDecoder) -> Unit raise?) -> AudioDecoder raise? {
+pub fn AudioDecoder::tap(
+  self : AudioDecoder,
+  f : (AudioDecoder) -> Unit raise?,
+) -> AudioDecoder raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioDecoder with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioDecoder with fn from_gobject(h) {
   AudioDecoder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioDecoder with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioDecoder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioDecoder_get_type())
 }
 
 ///|
-pub extend AudioDecoder with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioDecoder with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioDecoder` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AudioDecoder::cast(obj : S) -> AudioDecoder? {
+pub fn[S : @LinuxRuntime.IsGObject] AudioDecoder::cast(
+  obj : S,
+) -> AudioDecoder? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AudioDecoder with equal(self, other) {
+pub impl Eq for AudioDecoder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6524,7 +8659,7 @@ pub impl Eq for AudioDecoder with equal(self, other) {
 pub extend AudioDecoder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioDecoder with hash_combine(self, hasher) {
+pub impl Hash for AudioDecoder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6532,7 +8667,7 @@ pub impl Hash for AudioDecoder with hash_combine(self, hasher) {
 pub extend AudioDecoder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioDecoder with output(self, logger) {
+pub impl Show for AudioDecoder with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -6540,7 +8675,7 @@ pub impl Show for AudioDecoder with output(self, logger) {
 pub extend AudioDecoder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioDecoder with to_repr(self) {
+pub impl @debug.Debug for AudioDecoder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6548,15 +8683,47 @@ pub impl @debug.Debug for AudioDecoder with to_repr(self) {
 pub extend AudioDecoder with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioDecoder for AudioDecoder with as_gstaudio_audio_decoder(self) {
+pub impl IsAudioDecoder for AudioDecoder with fn as_gstaudio_audio_decoder(self) {
   self
 }
 
 ///|
-pub extend AudioDecoder with IsAudioDecoder::{as_gstaudio_audio_decoder, allocate_output_buffer, allocator, audio_info, delay, drainable, estimate_rate, latency, max_errors, min_latency, needs_format, parse_state, plc, plc_aware, tolerance, merge_tags, negotiate, proxy_getcaps, set_allocation_caps, set_drainable, set_estimate_rate, set_latency, set_max_errors, set_min_latency, set_needs_format, set_output_caps, set_output_format, set_plc, set_plc_aware, set_tolerance, set_use_default_pad_acceptcaps}
+pub extend AudioDecoder with IsAudioDecoder::{
+  as_gstaudio_audio_decoder,
+  allocate_output_buffer,
+  allocator,
+  audio_info,
+  delay,
+  drainable,
+  estimate_rate,
+  latency,
+  max_errors,
+  min_latency,
+  needs_format,
+  parse_state,
+  plc,
+  plc_aware,
+  tolerance,
+  merge_tags,
+  negotiate,
+  proxy_getcaps,
+  set_allocation_caps,
+  set_drainable,
+  set_estimate_rate,
+  set_latency,
+  set_max_errors,
+  set_min_latency,
+  set_needs_format,
+  set_output_caps,
+  set_output_format,
+  set_plc,
+  set_plc_aware,
+  set_tolerance,
+  set_use_default_pad_acceptcaps,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioDecoder with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioDecoder with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -6566,8 +8733,18 @@ pub impl @Gst.IsElement for AudioDecoder with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioDecoder::connect_no_more_pads(self : AudioDecoder, f : (AudioDecoder) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioDecoder::connect_no_more_pads(
+  self : AudioDecoder,
+  f : (AudioDecoder) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -6576,23 +8753,108 @@ pub fn AudioDecoder::connect_no_more_pads(self : AudioDecoder, f : (AudioDecoder
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioDecoder::connect_pad_added(self : AudioDecoder, f : (AudioDecoder, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioDecoder::connect_pad_added(
+  self : AudioDecoder,
+  f : (AudioDecoder, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioDecoder::connect_pad_removed(self : AudioDecoder, f : (AudioDecoder, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioDecoder::connect_pad_removed(
+  self : AudioDecoder,
+  f : (AudioDecoder, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioDecoder with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioDecoder with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioDecoder with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioDecoder with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -6602,23 +8864,68 @@ pub impl @Gst.IsObject for AudioDecoder with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioDecoder::connect_deep_notify(self : AudioDecoder, f : (AudioDecoder, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioDecoder::connect_deep_notify(
+  self : AudioDecoder,
+  f : (AudioDecoder, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioDecoder with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioDecoder with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioDecoder with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioDecoder with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioDecoder with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioDecoder with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioDecoder with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioDecoder with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -6627,12 +8934,39 @@ pub impl @GObject.IsObject for AudioDecoder with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioDecoder::connect_notify(self : AudioDecoder, f : (AudioDecoder, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioDecoder::connect_notify(
+  self : AudioDecoder,
+  f : (AudioDecoder, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AudioDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioDecoder with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioDecoder with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This base class is for audio encoders turning raw audio samples into
@@ -6647,176 +8981,200 @@ extern "C" fn c_AudioEncoder_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_enco
 ///|
 /// Methods of `AudioEncoder`, available on it and every subtype; `as_gstaudio_audio_encoder` upcasts.
 pub(open) trait IsAudioEncoder: @Gst.IsElement {
-  as_gstaudio_audio_encoder(Self) -> AudioEncoder
+  fn as_gstaudio_audio_encoder(Self) -> AudioEncoder
   /// Helper function that allocates a buffer to hold an encoded audio frame
   /// for @enc's current output format.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_allocate_output_buffer>
-  allocate_output_buffer(Self, UInt64) -> @Gst.Buffer = _
+  fn allocate_output_buffer(Self, UInt64) -> @Gst.Buffer = _
   /// Lets #GstAudioEncoder sub-classes to know the memory @allocator
   /// used by the base class and its @params.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_allocator>
-  allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
+  fn allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_audio_info>
-  audio_info(Self) -> AudioInfo = _
+  fn audio_info(Self) -> AudioInfo = _
   /// Queries encoder drain handling.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_drainable>
-  drainable(Self) -> Bool = _
+  fn drainable(Self) -> Bool = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_frame_max>
-  frame_max(Self) -> Int = _
+  fn frame_max(Self) -> Int32 = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_frame_samples_max>
-  frame_samples_max(Self) -> Int = _
+  fn frame_samples_max(Self) -> Int32 = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_frame_samples_min>
-  frame_samples_min(Self) -> Int = _
+  fn frame_samples_min(Self) -> Int32 = _
   /// Queries encoder hard minimum handling.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_hard_min>
-  hard_min(Self) -> Bool = _
+  fn hard_min(Self) -> Bool = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_hard_resync>
-  hard_resync(Self) -> Bool = _
+  fn hard_resync(Self) -> Bool = _
   /// Sets the variables pointed to by @min and @max to the currently configured
   /// latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_latency>
-  latency(Self) -> (UInt64, UInt64) = _
+  fn latency(Self) -> (UInt64, UInt64) = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_lookahead>
-  lookahead(Self) -> Int = _
+  fn lookahead(Self) -> Int32 = _
   /// Queries if the encoder will handle granule marking.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_mark_granule>
-  mark_granule(Self) -> Bool = _
+  fn mark_granule(Self) -> Bool = _
   /// Queries encoder perfect timestamp behaviour.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_perfect_timestamp>
-  perfect_timestamp(Self) -> Bool = _
+  fn perfect_timestamp(Self) -> Bool = _
   /// Queries current audio jitter tolerance threshold.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_get_tolerance>
-  tolerance(Self) -> UInt64 = _
+  fn tolerance(Self) -> UInt64 = _
   /// Sets the audio encoder tags and how they should be merged with any
   /// upstream stream tags. This will override any tags previously-set
   /// with gst_audio_encoder_merge_tags().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_merge_tags>
-  merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
+  fn merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
   /// Negotiate with downstream elements to currently configured #GstCaps.
   /// Unmark GST_PAD_FLAG_NEED_RECONFIGURE in any case. But mark it again if
   /// negotiate fails.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_negotiate>
-  negotiate(Self) -> Bool = _
+  fn negotiate(Self) -> Bool = _
   /// Returns caps that express @caps (or sink template caps if @caps == NULL)
   /// restricted to channel/rate combinations supported by downstream elements
   /// (e.g. muxers).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_proxy_getcaps>
-  proxy_getcaps(Self, @Gst.Caps?, filter? : @Gst.Caps) -> @Gst.Caps = _
+  fn proxy_getcaps(Self, @Gst.Caps?, filter? : @Gst.Caps) -> @Gst.Caps = _
   /// Sets a caps in allocation query which are different from the set
   /// pad's caps. Use this function before calling
   /// gst_audio_encoder_negotiate(). Setting to %NULL the allocation
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_allocation_caps>
-  set_allocation_caps(Self, @Gst.Caps?) -> Unit = _
+  fn set_allocation_caps(Self, @Gst.Caps?) -> Unit = _
   /// Configures encoder drain handling.  If drainable, subclass might
   /// be handed a NULL buffer to have it return any leftover encoded data.
   /// Otherwise, it is not considered so capable and will only ever be passed
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_drainable>
-  set_drainable(Self, Bool) -> Unit = _
+  fn set_drainable(Self, Bool) -> Unit = _
   /// Sets max number of frames accepted at once (assumed minimally 1).
   /// Requires @frame_samples_min and @frame_samples_max to be the equal.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_frame_max>
-  set_frame_max(Self, Int) -> Unit = _
+  fn set_frame_max(Self, Int32) -> Unit = _
   /// Sets number of samples (per channel) subclass needs to be handed,
   /// at most or will be handed all available if 0.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_frame_samples_max>
-  set_frame_samples_max(Self, Int) -> Unit = _
+  fn set_frame_samples_max(Self, Int32) -> Unit = _
   /// Sets number of samples (per channel) subclass needs to be handed,
   /// at least or will be handed all available if 0.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_frame_samples_min>
-  set_frame_samples_min(Self, Int) -> Unit = _
+  fn set_frame_samples_min(Self, Int32) -> Unit = _
   /// Configures encoder hard minimum handling.  If enabled, subclass
   /// will never be handed less samples than it configured, which otherwise
   /// might occur near end-of-data handling.  Instead, the leftover samples
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_hard_min>
-  set_hard_min(Self, Bool) -> Unit = _
+  fn set_hard_min(Self, Bool) -> Unit = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_hard_resync>
-  set_hard_resync(Self, Bool) -> Unit = _
+  fn set_hard_resync(Self, Bool) -> Unit = _
   /// Set the codec headers to be sent downstream whenever requested.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_headers>
-  set_headers(Self, @GLib.List) -> Unit = _
+  fn set_headers(Self, @GLib.List) -> Unit = _
   /// Sets encoder latency. If the provided values changed from
   /// previously provided ones, this will also post a LATENCY message on the bus
   /// so the pipeline can reconfigure its global latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_latency>
-  set_latency(Self, UInt64, UInt64) -> Unit = _
+  fn set_latency(Self, UInt64, UInt64) -> Unit = _
   /// Sets encoder lookahead (in units of input rate samples)
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_lookahead>
-  set_lookahead(Self, Int) -> Unit = _
+  fn set_lookahead(Self, Int32) -> Unit = _
   /// Enable or disable encoder granule handling.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_mark_granule>
-  set_mark_granule(Self, Bool) -> Unit = _
+  fn set_mark_granule(Self, Bool) -> Unit = _
   /// Configure output caps on the srcpad of @enc.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_output_format>
-  set_output_format(Self, @Gst.Caps) -> Bool = _
+  fn set_output_format(Self, @Gst.Caps) -> Bool = _
   /// Enable or disable encoder perfect output timestamp preference.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_perfect_timestamp>
-  set_perfect_timestamp(Self, Bool) -> Unit = _
+  fn set_perfect_timestamp(Self, Bool) -> Unit = _
   /// Configures encoder audio jitter tolerance threshold.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioencoder.html#gst_audio_encoder_set_tolerance>
-  set_tolerance(Self, UInt64) -> Unit = _
+  fn set_tolerance(Self, UInt64) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_allocate_output_buffer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_encoder_allocate_output_buffer"
+extern "C" fn c_gst_audio_encoder_allocate_output_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_encoder_allocate_output_buffer"
 
 ///|
-impl IsAudioEncoder with allocate_output_buffer(self, size : UInt64) {
+impl IsAudioEncoder with fn allocate_output_buffer(self, size : UInt64) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_allocate_output_buffer_method_(self_h, size)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_audio_encoder_allocate_output_buffer")
+    None =>
+      abort("unexpected NULL from gst_audio_encoder_allocate_output_buffer")
   }
 }
 
 ///|
-extern "C" fn c_wrap_box_Gst_AllocationParams_gst_audio_encoder_get_allocator_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_wrap_box_gst_allocation_params"
+extern "C" fn c_wrap_box_Gst_AllocationParams_gst_audio_encoder_get_allocator_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_wrap_box_gst_allocation_params"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_gst_audio_encoder_get_allocator_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_gstaudio_gst_audio_encoder_get_allocator"
+extern "C" fn c_gst_audio_encoder_get_allocator_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_get_allocator"
 
 ///|
-impl IsAudioEncoder with allocator(self) {
+impl IsAudioEncoder with fn allocator(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_audio_encoder_get_allocator_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.wrap_raw_full(out_ptrs[0]).map(@Gst.Allocator::from_gobject).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Gst_AllocationParams_gst_audio_encoder_get_allocator_method__1(out_ptrs[1], 1)).map(@Gst.AllocationParams::from_boxed).unwrap())
+  (
+    @LinuxRuntime.wrap_raw_full(out_ptrs[0])
+    .map(@Gst.Allocator::from_gobject)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Gst_AllocationParams_gst_audio_encoder_get_allocator_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@Gst.AllocationParams::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_audio_info_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_encoder_get_audio_info"
+extern "C" fn c_gst_audio_encoder_get_audio_info_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_encoder_get_audio_info"
 
 ///|
-impl IsAudioEncoder with audio_info(self) {
+impl IsAudioEncoder with fn audio_info(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_audio_info_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6828,10 +9186,12 @@ impl IsAudioEncoder with audio_info(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_drainable_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_drainable"
+extern "C" fn c_gst_audio_encoder_get_drainable_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_drainable"
 
 ///|
-impl IsAudioEncoder with drainable(self) {
+impl IsAudioEncoder with fn drainable(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_drainable_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6840,10 +9200,12 @@ impl IsAudioEncoder with drainable(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_frame_max_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_encoder_get_frame_max"
+extern "C" fn c_gst_audio_encoder_get_frame_max_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_encoder_get_frame_max"
 
 ///|
-impl IsAudioEncoder with frame_max(self) {
+impl IsAudioEncoder with fn frame_max(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_frame_max_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6852,10 +9214,12 @@ impl IsAudioEncoder with frame_max(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_frame_samples_max_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_encoder_get_frame_samples_max"
+extern "C" fn c_gst_audio_encoder_get_frame_samples_max_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_encoder_get_frame_samples_max"
 
 ///|
-impl IsAudioEncoder with frame_samples_max(self) {
+impl IsAudioEncoder with fn frame_samples_max(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_frame_samples_max_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6864,10 +9228,12 @@ impl IsAudioEncoder with frame_samples_max(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_frame_samples_min_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_encoder_get_frame_samples_min"
+extern "C" fn c_gst_audio_encoder_get_frame_samples_min_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_encoder_get_frame_samples_min"
 
 ///|
-impl IsAudioEncoder with frame_samples_min(self) {
+impl IsAudioEncoder with fn frame_samples_min(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_frame_samples_min_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6876,10 +9242,12 @@ impl IsAudioEncoder with frame_samples_min(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_hard_min_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_hard_min"
+extern "C" fn c_gst_audio_encoder_get_hard_min_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_hard_min"
 
 ///|
-impl IsAudioEncoder with hard_min(self) {
+impl IsAudioEncoder with fn hard_min(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_hard_min_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6888,10 +9256,12 @@ impl IsAudioEncoder with hard_min(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_hard_resync_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_hard_resync"
+extern "C" fn c_gst_audio_encoder_get_hard_resync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_hard_resync"
 
 ///|
-impl IsAudioEncoder with hard_resync(self) {
+impl IsAudioEncoder with fn hard_resync(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_hard_resync_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6900,10 +9270,13 @@ impl IsAudioEncoder with hard_resync(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_audio_encoder_get_latency_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gstaudio_gst_audio_encoder_get_latency"
+extern "C" fn c_gst_audio_encoder_get_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_get_latency"
 
 ///|
-impl IsAudioEncoder with latency(self) {
+impl IsAudioEncoder with fn latency(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_audio_encoder_get_latency_method_(self_h, out_buf)
@@ -6913,10 +9286,12 @@ impl IsAudioEncoder with latency(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_lookahead_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstaudio_gst_audio_encoder_get_lookahead"
+extern "C" fn c_gst_audio_encoder_get_lookahead_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstaudio_gst_audio_encoder_get_lookahead"
 
 ///|
-impl IsAudioEncoder with lookahead(self) {
+impl IsAudioEncoder with fn lookahead(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_lookahead_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6925,10 +9300,12 @@ impl IsAudioEncoder with lookahead(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_mark_granule_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_mark_granule"
+extern "C" fn c_gst_audio_encoder_get_mark_granule_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_mark_granule"
 
 ///|
-impl IsAudioEncoder with mark_granule(self) {
+impl IsAudioEncoder with fn mark_granule(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_mark_granule_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6937,10 +9314,12 @@ impl IsAudioEncoder with mark_granule(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_perfect_timestamp_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_perfect_timestamp"
+extern "C" fn c_gst_audio_encoder_get_perfect_timestamp_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_encoder_get_perfect_timestamp"
 
 ///|
-impl IsAudioEncoder with perfect_timestamp(self) {
+impl IsAudioEncoder with fn perfect_timestamp(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_perfect_timestamp_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6949,10 +9328,12 @@ impl IsAudioEncoder with perfect_timestamp(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_get_tolerance_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstaudio_gst_audio_encoder_get_tolerance"
+extern "C" fn c_gst_audio_encoder_get_tolerance_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_encoder_get_tolerance"
 
 ///|
-impl IsAudioEncoder with tolerance(self) {
+impl IsAudioEncoder with fn tolerance(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_get_tolerance_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6961,10 +9342,18 @@ impl IsAudioEncoder with tolerance(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_encoder_merge_tags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Unit = "mbt_gstaudio_gst_audio_encoder_merge_tags"
+extern "C" fn c_gst_audio_encoder_merge_tags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_merge_tags"
 
 ///|
-impl IsAudioEncoder with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagMergeMode) {
+impl IsAudioEncoder with fn merge_tags(
+  self,
+  tags : @Gst.TagList?,
+  mode : @Gst.TagMergeMode,
+) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let arg_0 = @LinuxRuntime.boxed_or_none(tags.map(fn(x) { x.as_boxed() }))
   c_gst_audio_encoder_merge_tags_method_(self_h, arg_0, mode.to_raw())
@@ -6974,10 +9363,12 @@ impl IsAudioEncoder with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagM
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_negotiate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_encoder_negotiate"
+extern "C" fn c_gst_audio_encoder_negotiate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_encoder_negotiate"
 
 ///|
-impl IsAudioEncoder with negotiate(self) {
+impl IsAudioEncoder with fn negotiate(self) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let raw = c_gst_audio_encoder_negotiate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -6986,10 +9377,18 @@ impl IsAudioEncoder with negotiate(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_audio_encoder_proxy_getcaps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_encoder_proxy_getcaps"
+extern "C" fn c_gst_audio_encoder_proxy_getcaps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_encoder_proxy_getcaps"
 
 ///|
-impl IsAudioEncoder with proxy_getcaps(self, caps : @Gst.Caps?, filter? : @Gst.Caps) {
+impl IsAudioEncoder with fn proxy_getcaps(
+  self,
+  caps : @Gst.Caps?,
+  filter? : @Gst.Caps,
+) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let arg_0 = @LinuxRuntime.boxed_or_none(caps.map(fn(x) { x.as_boxed() }))
   let arg_1 = @LinuxRuntime.boxed_or_none(filter.map(fn(x) { x.as_boxed() }))
@@ -7005,12 +9404,20 @@ impl IsAudioEncoder with proxy_getcaps(self, caps : @Gst.Caps?, filter? : @Gst.C
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_encoder_set_allocation_caps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_allocation_caps"
+extern "C" fn c_gst_audio_encoder_set_allocation_caps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_allocation_caps"
 
 ///|
-impl IsAudioEncoder with set_allocation_caps(self, allocation_caps : @Gst.Caps?) {
+impl IsAudioEncoder with fn set_allocation_caps(
+  self,
+  allocation_caps : @Gst.Caps?,
+) {
   let self_h = self.as_gstaudio_audio_encoder().0
-  let arg_0 = @LinuxRuntime.boxed_or_none(allocation_caps.map(fn(x) { x.as_boxed() }))
+  let arg_0 = @LinuxRuntime.boxed_or_none(
+    allocation_caps.map(fn(x) { x.as_boxed() }),
+  )
   c_gst_audio_encoder_set_allocation_caps_method_(self_h, arg_0)
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -7018,10 +9425,13 @@ impl IsAudioEncoder with set_allocation_caps(self, allocation_caps : @Gst.Caps?)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_drainable_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_drainable"
+extern "C" fn c_gst_audio_encoder_set_drainable_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_drainable"
 
 ///|
-impl IsAudioEncoder with set_drainable(self, enabled : Bool) {
+impl IsAudioEncoder with fn set_drainable(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_drainable_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7029,10 +9439,13 @@ impl IsAudioEncoder with set_drainable(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_frame_max_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_frame_max"
+extern "C" fn c_gst_audio_encoder_set_frame_max_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_frame_max"
 
 ///|
-impl IsAudioEncoder with set_frame_max(self, num : Int) {
+impl IsAudioEncoder with fn set_frame_max(self, num : Int32) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_frame_max_method_(self_h, num)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7040,10 +9453,13 @@ impl IsAudioEncoder with set_frame_max(self, num : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_frame_samples_max_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_frame_samples_max"
+extern "C" fn c_gst_audio_encoder_set_frame_samples_max_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_frame_samples_max"
 
 ///|
-impl IsAudioEncoder with set_frame_samples_max(self, num : Int) {
+impl IsAudioEncoder with fn set_frame_samples_max(self, num : Int32) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_frame_samples_max_method_(self_h, num)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7051,10 +9467,13 @@ impl IsAudioEncoder with set_frame_samples_max(self, num : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_frame_samples_min_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_frame_samples_min"
+extern "C" fn c_gst_audio_encoder_set_frame_samples_min_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_frame_samples_min"
 
 ///|
-impl IsAudioEncoder with set_frame_samples_min(self, num : Int) {
+impl IsAudioEncoder with fn set_frame_samples_min(self, num : Int32) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_frame_samples_min_method_(self_h, num)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7062,10 +9481,13 @@ impl IsAudioEncoder with set_frame_samples_min(self, num : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_hard_min_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_hard_min"
+extern "C" fn c_gst_audio_encoder_set_hard_min_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_hard_min"
 
 ///|
-impl IsAudioEncoder with set_hard_min(self, enabled : Bool) {
+impl IsAudioEncoder with fn set_hard_min(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_hard_min_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7073,10 +9495,13 @@ impl IsAudioEncoder with set_hard_min(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_hard_resync_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_hard_resync"
+extern "C" fn c_gst_audio_encoder_set_hard_resync_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_hard_resync"
 
 ///|
-impl IsAudioEncoder with set_hard_resync(self, enabled : Bool) {
+impl IsAudioEncoder with fn set_hard_resync(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_hard_resync_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7084,10 +9509,13 @@ impl IsAudioEncoder with set_hard_resync(self, enabled : Bool) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_encoder_set_headers_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_headers"
+extern "C" fn c_gst_audio_encoder_set_headers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_headers"
 
 ///|
-impl IsAudioEncoder with set_headers(self, headers : @GLib.List) {
+impl IsAudioEncoder with fn set_headers(self, headers : @GLib.List) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let arg_0 = headers.as_boxed()
   c_gst_audio_encoder_set_headers_method_(self_h, arg_0)
@@ -7097,10 +9525,14 @@ impl IsAudioEncoder with set_headers(self, headers : @GLib.List) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_latency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_latency"
+extern "C" fn c_gst_audio_encoder_set_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_latency"
 
 ///|
-impl IsAudioEncoder with set_latency(self, min : UInt64, max : UInt64) {
+impl IsAudioEncoder with fn set_latency(self, min : UInt64, max : UInt64) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_latency_method_(self_h, min, max)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7108,10 +9540,13 @@ impl IsAudioEncoder with set_latency(self, min : UInt64, max : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_lookahead_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_lookahead"
+extern "C" fn c_gst_audio_encoder_set_lookahead_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_lookahead"
 
 ///|
-impl IsAudioEncoder with set_lookahead(self, num : Int) {
+impl IsAudioEncoder with fn set_lookahead(self, num : Int32) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_lookahead_method_(self_h, num)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7119,10 +9554,13 @@ impl IsAudioEncoder with set_lookahead(self, num : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_mark_granule_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_mark_granule"
+extern "C" fn c_gst_audio_encoder_set_mark_granule_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_mark_granule"
 
 ///|
-impl IsAudioEncoder with set_mark_granule(self, enabled : Bool) {
+impl IsAudioEncoder with fn set_mark_granule(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_mark_granule_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7130,10 +9568,13 @@ impl IsAudioEncoder with set_mark_granule(self, enabled : Bool) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_encoder_set_output_format_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_encoder_set_output_format"
+extern "C" fn c_gst_audio_encoder_set_output_format_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_encoder_set_output_format"
 
 ///|
-impl IsAudioEncoder with set_output_format(self, caps : @Gst.Caps) {
+impl IsAudioEncoder with fn set_output_format(self, caps : @Gst.Caps) {
   let self_h = self.as_gstaudio_audio_encoder().0
   let arg_0 = caps.as_boxed()
   let raw = c_gst_audio_encoder_set_output_format_method_(self_h, arg_0)
@@ -7144,10 +9585,13 @@ impl IsAudioEncoder with set_output_format(self, caps : @Gst.Caps) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_perfect_timestamp_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_perfect_timestamp"
+extern "C" fn c_gst_audio_encoder_set_perfect_timestamp_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_perfect_timestamp"
 
 ///|
-impl IsAudioEncoder with set_perfect_timestamp(self, enabled : Bool) {
+impl IsAudioEncoder with fn set_perfect_timestamp(self, enabled : Bool) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_perfect_timestamp_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7155,51 +9599,69 @@ impl IsAudioEncoder with set_perfect_timestamp(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_encoder_set_tolerance_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_tolerance"
+extern "C" fn c_gst_audio_encoder_set_tolerance_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_encoder_set_tolerance"
 
 ///|
-impl IsAudioEncoder with set_tolerance(self, tolerance : UInt64) {
+impl IsAudioEncoder with fn set_tolerance(self, tolerance : UInt64) {
   let self_h = self.as_gstaudio_audio_encoder().0
   c_gst_audio_encoder_set_tolerance_method_(self_h, tolerance)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioEncoder with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioEncoder with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioEncoder with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioEncoder with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioEncoder::tap(self : AudioEncoder, f : (AudioEncoder) -> Unit raise?) -> AudioEncoder raise? {
+pub fn AudioEncoder::tap(
+  self : AudioEncoder,
+  f : (AudioEncoder) -> Unit raise?,
+) -> AudioEncoder raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioEncoder with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioEncoder with fn from_gobject(h) {
   AudioEncoder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioEncoder with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioEncoder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioEncoder_get_type())
 }
 
 ///|
-pub extend AudioEncoder with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioEncoder with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioEncoder` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AudioEncoder::cast(obj : S) -> AudioEncoder? {
+pub fn[S : @LinuxRuntime.IsGObject] AudioEncoder::cast(
+  obj : S,
+) -> AudioEncoder? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AudioEncoder with equal(self, other) {
+pub impl Eq for AudioEncoder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7207,7 +9669,7 @@ pub impl Eq for AudioEncoder with equal(self, other) {
 pub extend AudioEncoder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioEncoder with hash_combine(self, hasher) {
+pub impl Hash for AudioEncoder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7215,7 +9677,7 @@ pub impl Hash for AudioEncoder with hash_combine(self, hasher) {
 pub extend AudioEncoder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioEncoder with output(self, logger) {
+pub impl Show for AudioEncoder with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7223,7 +9685,7 @@ pub impl Show for AudioEncoder with output(self, logger) {
 pub extend AudioEncoder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioEncoder with to_repr(self) {
+pub impl @debug.Debug for AudioEncoder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7231,15 +9693,48 @@ pub impl @debug.Debug for AudioEncoder with to_repr(self) {
 pub extend AudioEncoder with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioEncoder for AudioEncoder with as_gstaudio_audio_encoder(self) {
+pub impl IsAudioEncoder for AudioEncoder with fn as_gstaudio_audio_encoder(self) {
   self
 }
 
 ///|
-pub extend AudioEncoder with IsAudioEncoder::{as_gstaudio_audio_encoder, allocate_output_buffer, allocator, audio_info, drainable, frame_max, frame_samples_max, frame_samples_min, hard_min, hard_resync, latency, lookahead, mark_granule, perfect_timestamp, tolerance, merge_tags, negotiate, proxy_getcaps, set_allocation_caps, set_drainable, set_frame_max, set_frame_samples_max, set_frame_samples_min, set_hard_min, set_hard_resync, set_headers, set_latency, set_lookahead, set_mark_granule, set_output_format, set_perfect_timestamp, set_tolerance}
+pub extend AudioEncoder with IsAudioEncoder::{
+  as_gstaudio_audio_encoder,
+  allocate_output_buffer,
+  allocator,
+  audio_info,
+  drainable,
+  frame_max,
+  frame_samples_max,
+  frame_samples_min,
+  hard_min,
+  hard_resync,
+  latency,
+  lookahead,
+  mark_granule,
+  perfect_timestamp,
+  tolerance,
+  merge_tags,
+  negotiate,
+  proxy_getcaps,
+  set_allocation_caps,
+  set_drainable,
+  set_frame_max,
+  set_frame_samples_max,
+  set_frame_samples_min,
+  set_hard_min,
+  set_hard_resync,
+  set_headers,
+  set_latency,
+  set_lookahead,
+  set_mark_granule,
+  set_output_format,
+  set_perfect_timestamp,
+  set_tolerance,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioEncoder with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioEncoder with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -7249,8 +9744,18 @@ pub impl @Gst.IsElement for AudioEncoder with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioEncoder::connect_no_more_pads(self : AudioEncoder, f : (AudioEncoder) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioEncoder::connect_no_more_pads(
+  self : AudioEncoder,
+  f : (AudioEncoder) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -7259,23 +9764,108 @@ pub fn AudioEncoder::connect_no_more_pads(self : AudioEncoder, f : (AudioEncoder
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioEncoder::connect_pad_added(self : AudioEncoder, f : (AudioEncoder, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioEncoder::connect_pad_added(
+  self : AudioEncoder,
+  f : (AudioEncoder, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioEncoder::connect_pad_removed(self : AudioEncoder, f : (AudioEncoder, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioEncoder::connect_pad_removed(
+  self : AudioEncoder,
+  f : (AudioEncoder, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioEncoder with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioEncoder with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioEncoder with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioEncoder with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -7285,23 +9875,68 @@ pub impl @Gst.IsObject for AudioEncoder with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioEncoder::connect_deep_notify(self : AudioEncoder, f : (AudioEncoder, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioEncoder::connect_deep_notify(
+  self : AudioEncoder,
+  f : (AudioEncoder, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioEncoder with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioEncoder with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioEncoder with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioEncoder with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioEncoder with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioEncoder with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioEncoder with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioEncoder with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7310,20 +9945,58 @@ pub impl @GObject.IsObject for AudioEncoder with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioEncoder::connect_notify(self : AudioEncoder, f : (AudioEncoder, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioEncoder::connect_notify(
+  self : AudioEncoder,
+  f : (AudioEncoder, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AudioEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioEncoder with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioEncoder with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
-pub impl @Gst.IsPreset for AudioEncoder with as_gst_preset(self) {
+pub impl @Gst.IsPreset for AudioEncoder with fn as_gst_preset(self) {
   @Gst.Preset::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioEncoder with @Gst.IsPreset::{as_gst_preset, delete_preset, get_meta, preset_names, property_names, is_editable, load_preset, rename_preset, save_preset, set_meta}
+pub extend AudioEncoder with @Gst.IsPreset::{
+  as_gst_preset,
+  delete_preset,
+  get_meta,
+  preset_names,
+  property_names,
+  is_editable,
+  load_preset,
+  rename_preset,
+  save_preset,
+  set_meta,
+}
 
 ///|
 /// filters, ie. those that output the same format that they get as input.
@@ -7337,36 +10010,49 @@ extern "C" fn c_AudioFilter_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_filte
 ///|
 /// Methods of `AudioFilter`, available on it and every subtype; `as_gstaudio_audio_filter` upcasts.
 pub(open) trait IsAudioFilter: @GstBase.IsBaseTransform {
-  as_gstaudio_audio_filter(Self) -> AudioFilter
+  fn as_gstaudio_audio_filter(Self) -> AudioFilter
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioFilter with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioFilter with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioFilter with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioFilter with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioFilter::tap(self : AudioFilter, f : (AudioFilter) -> Unit raise?) -> AudioFilter raise? {
+pub fn AudioFilter::tap(
+  self : AudioFilter,
+  f : (AudioFilter) -> Unit raise?,
+) -> AudioFilter raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioFilter with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioFilter with fn from_gobject(h) {
   AudioFilter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioFilter with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioFilter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioFilter_get_type())
 }
 
 ///|
-pub extend AudioFilter with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioFilter with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioFilter` or a subtype (implements it, for interfaces).
@@ -7375,7 +10061,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AudioFilter::cast(obj : S) -> AudioFilter? {
 }
 
 ///|
-pub impl Eq for AudioFilter with equal(self, other) {
+pub impl Eq for AudioFilter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7383,7 +10069,7 @@ pub impl Eq for AudioFilter with equal(self, other) {
 pub extend AudioFilter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioFilter with hash_combine(self, hasher) {
+pub impl Hash for AudioFilter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7391,7 +10077,7 @@ pub impl Hash for AudioFilter with hash_combine(self, hasher) {
 pub extend AudioFilter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioFilter with output(self, logger) {
+pub impl Show for AudioFilter with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -7399,7 +10085,7 @@ pub impl Show for AudioFilter with output(self, logger) {
 pub extend AudioFilter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioFilter with to_repr(self) {
+pub impl @debug.Debug for AudioFilter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7407,7 +10093,7 @@ pub impl @debug.Debug for AudioFilter with to_repr(self) {
 pub extend AudioFilter with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioFilter for AudioFilter with as_gstaudio_audio_filter(self) {
+pub impl IsAudioFilter for AudioFilter with fn as_gstaudio_audio_filter(self) {
   self
 }
 
@@ -7415,15 +10101,34 @@ pub impl IsAudioFilter for AudioFilter with as_gstaudio_audio_filter(self) {
 pub extend AudioFilter with IsAudioFilter::{as_gstaudio_audio_filter}
 
 ///|
-pub impl @GstBase.IsBaseTransform for AudioFilter with as_gstbase_base_transform(self) {
+pub impl @GstBase.IsBaseTransform for AudioFilter with fn as_gstbase_base_transform(
+  self,
+) {
   @GstBase.BaseTransform::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioFilter with @GstBase.IsBaseTransform::{as_gstbase_base_transform, allocator, buffer_pool, is_in_place, is_passthrough, is_qos_enabled, reconfigure, reconfigure_sink, reconfigure_src, set_gap_aware, set_in_place, set_passthrough, set_prefer_passthrough, set_qos_enabled, update_qos, update_src_caps}
+pub extend AudioFilter with @GstBase.IsBaseTransform::{
+  as_gstbase_base_transform,
+  allocator,
+  buffer_pool,
+  is_in_place,
+  is_passthrough,
+  is_qos_enabled,
+  reconfigure,
+  reconfigure_sink,
+  reconfigure_src,
+  set_gap_aware,
+  set_in_place,
+  set_passthrough,
+  set_prefer_passthrough,
+  set_qos_enabled,
+  update_qos,
+  update_src_caps,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioFilter with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioFilter with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -7433,8 +10138,18 @@ pub impl @Gst.IsElement for AudioFilter with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioFilter::connect_no_more_pads(self : AudioFilter, f : (AudioFilter) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioFilter::connect_no_more_pads(
+  self : AudioFilter,
+  f : (AudioFilter) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -7443,23 +10158,108 @@ pub fn AudioFilter::connect_no_more_pads(self : AudioFilter, f : (AudioFilter) -
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioFilter::connect_pad_added(self : AudioFilter, f : (AudioFilter, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioFilter::connect_pad_added(
+  self : AudioFilter,
+  f : (AudioFilter, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioFilter::connect_pad_removed(self : AudioFilter, f : (AudioFilter, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioFilter::connect_pad_removed(
+  self : AudioFilter,
+  f : (AudioFilter, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioFilter with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioFilter with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioFilter with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioFilter with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -7469,23 +10269,68 @@ pub impl @Gst.IsObject for AudioFilter with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioFilter::connect_deep_notify(self : AudioFilter, f : (AudioFilter, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioFilter::connect_deep_notify(
+  self : AudioFilter,
+  f : (AudioFilter, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioFilter with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioFilter with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioFilter with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioFilter with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioFilter with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioFilter with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioFilter with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioFilter with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -7494,12 +10339,39 @@ pub impl @GObject.IsObject for AudioFilter with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioFilter::connect_notify(self : AudioFilter, f : (AudioFilter, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioFilter::connect_notify(
+  self : AudioFilter,
+  f : (AudioFilter, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AudioFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioFilter with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioFilter with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This object is the base class for audio ringbuffers used by the base
@@ -7514,126 +10386,129 @@ extern "C" fn c_AudioRingBuffer_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_r
 ///|
 /// Methods of `AudioRingBuffer`, available on it and every subtype; `as_gstaudio_audio_ring_buffer` upcasts.
 pub(open) trait IsAudioRingBuffer: @Gst.IsObject {
-  as_gstaudio_audio_ring_buffer(Self) -> AudioRingBuffer
+  fn as_gstaudio_audio_ring_buffer(Self) -> AudioRingBuffer
   /// Allocate the resources for the ringbuffer. This function fills
   /// in the data pointer of the ring buffer with a valid #GstBuffer
   /// to which samples can be written.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_acquire>
-  acquire(Self, AudioRingBufferSpec) -> Bool = _
+  fn acquire(Self, AudioRingBufferSpec) -> Bool = _
   /// Activate @buf to start or stop pulling data.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_activate>
-  activate(Self, Bool) -> Bool = _
+  fn activate(Self, Bool) -> Bool = _
   /// Subclasses should call this function to notify the fact that
   /// @advance segments are now processed by the device.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_advance>
-  advance(Self, UInt) -> Unit = _
+  fn advance(Self, UInt32) -> Unit = _
   /// Clear the given segment of the buffer with silence samples.
   /// This function is used by subclasses.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_clear>
-  clear(Self, Int) -> Unit = _
+  fn clear(Self, Int32) -> Unit = _
   /// Clear all samples from the ringbuffer.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_clear_all>
-  clear_all(Self) -> Unit = _
+  fn clear_all(Self) -> Unit = _
   /// Close the audio device associated with the ring buffer. The ring buffer
   /// should already have been released via gst_audio_ring_buffer_release().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_close_device>
-  close_device(Self) -> Bool = _
+  fn close_device(Self) -> Bool = _
   /// Convert @src_val in @src_fmt to the equivalent value in @dest_fmt. The result
   /// will be put in @dest_val.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_convert>
-  convert(Self, @Gst.Format, Int64, @Gst.Format) -> Int64? = _
+  fn convert(Self, @Gst.Format, Int64, @Gst.Format) -> Int64? = _
   /// Get the number of samples queued in the audio device. This is
   /// usually less than the segment size but can be bigger when the
   /// implementation uses another internal buffer between the audio
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_delay>
-  delay(Self) -> UInt = _
+  fn delay(Self) -> UInt32 = _
   /// Checks the status of the device associated with the ring buffer.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_device_is_open>
-  device_is_open(Self) -> Bool = _
+  fn device_is_open(Self) -> Bool = _
   /// Check if the ringbuffer is acquired and ready to use.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_is_acquired>
-  is_acquired(Self) -> Bool = _
+  fn is_acquired(Self) -> Bool = _
   /// Check if @buf is activated.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_is_active>
-  is_active(Self) -> Bool = _
+  fn is_active(Self) -> Bool = _
   /// Check if @buf is flushing.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_is_flushing>
-  is_flushing(Self) -> Bool = _
+  fn is_flushing(Self) -> Bool = _
   /// Tell the ringbuffer that it is allowed to start playback when
   /// the ringbuffer is filled with samples.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_may_start>
-  may_start(Self, Bool) -> Unit = _
+  fn may_start(Self, Bool) -> Unit = _
   /// Open the audio device associated with the ring buffer. Does not perform any
   /// setup on the device. You must open the device before acquiring the ring
   /// buffer.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_open_device>
-  open_device(Self) -> Bool = _
+  fn open_device(Self) -> Bool = _
   /// Pause processing samples from the ringbuffer.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_pause>
-  pause(Self) -> Bool = _
+  fn pause(Self) -> Bool = _
   /// Read @len samples from the ringbuffer into the memory pointed
   /// to by @data.
   /// The first sample should be read from position @sample in
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_read>
-  read(Self, UInt64, Bytes) -> (UInt, UInt64) = _
+  fn read(Self, UInt64, Bytes) -> (UInt32, UInt64) = _
   /// Free the resources of the ringbuffer.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_release>
-  release(Self) -> Bool = _
+  fn release(Self) -> Bool = _
   /// Get the number of samples that were processed by the ringbuffer
   /// since it was last started. This does not include the number of samples not
   /// yet processed (see gst_audio_ring_buffer_delay()).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_samples_done>
-  samples_done(Self) -> UInt64 = _
+  fn samples_done(Self) -> UInt64 = _
   /// Mark the ringbuffer as errored after it has started.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_set_errored>
-  set_errored(Self) -> Unit = _
+  fn set_errored(Self) -> Unit = _
   /// Set the ringbuffer to flushing mode or normal mode.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_set_flushing>
-  set_flushing(Self, Bool) -> Unit = _
+  fn set_flushing(Self, Bool) -> Unit = _
   /// Make sure that the next sample written to the device is
   /// accounted for as being the @sample sample written to the
   /// device. This value will be used in reporting the current
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_set_sample>
-  set_sample(Self, UInt64) -> Unit = _
+  fn set_sample(Self, UInt64) -> Unit = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_set_timestamp>
-  set_timestamp(Self, Int, UInt64) -> Unit = _
+  fn set_timestamp(Self, Int32, UInt64) -> Unit = _
   /// Start processing samples from the ringbuffer.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_start>
-  start(Self) -> Bool = _
+  fn start(Self) -> Bool = _
   /// Stop processing samples from the ringbuffer.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_stop>
-  stop(Self) -> Bool = _
+  fn stop(Self) -> Bool = _
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_audio_ring_buffer_acquire_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_acquire"
+extern "C" fn c_gst_audio_ring_buffer_acquire_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_acquire"
 
 ///|
-impl IsAudioRingBuffer with acquire(self, spec : AudioRingBufferSpec) {
+impl IsAudioRingBuffer with fn acquire(self, spec : AudioRingBufferSpec) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let arg_0 = spec.as_boxed()
   let raw = c_gst_audio_ring_buffer_acquire_method_(self_h, arg_0)
@@ -7644,10 +10519,13 @@ impl IsAudioRingBuffer with acquire(self, spec : AudioRingBufferSpec) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_activate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_activate"
+extern "C" fn c_gst_audio_ring_buffer_activate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_activate"
 
 ///|
-impl IsAudioRingBuffer with activate(self, active : Bool) {
+impl IsAudioRingBuffer with fn activate(self, active : Bool) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_activate_method_(self_h, active)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7656,10 +10534,13 @@ impl IsAudioRingBuffer with activate(self, active : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_advance_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_advance"
+extern "C" fn c_gst_audio_ring_buffer_advance_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_advance"
 
 ///|
-impl IsAudioRingBuffer with advance(self, advance : UInt) {
+impl IsAudioRingBuffer with fn advance(self, advance : UInt32) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   c_gst_audio_ring_buffer_advance_method_(self_h, advance)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7667,10 +10548,13 @@ impl IsAudioRingBuffer with advance(self, advance : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_clear_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_clear"
+extern "C" fn c_gst_audio_ring_buffer_clear_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_clear"
 
 ///|
-impl IsAudioRingBuffer with clear(self, segment : Int) {
+impl IsAudioRingBuffer with fn clear(self, segment : Int32) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   c_gst_audio_ring_buffer_clear_method_(self_h, segment)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7678,10 +10562,12 @@ impl IsAudioRingBuffer with clear(self, segment : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_clear_all_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_clear_all"
+extern "C" fn c_gst_audio_ring_buffer_clear_all_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_clear_all"
 
 ///|
-impl IsAudioRingBuffer with clear_all(self) {
+impl IsAudioRingBuffer with fn clear_all(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   c_gst_audio_ring_buffer_clear_all_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7689,10 +10575,12 @@ impl IsAudioRingBuffer with clear_all(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_close_device_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_close_device"
+extern "C" fn c_gst_audio_ring_buffer_close_device_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_close_device"
 
 ///|
-impl IsAudioRingBuffer with close_device(self) {
+impl IsAudioRingBuffer with fn close_device(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_close_device_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7701,23 +10589,46 @@ impl IsAudioRingBuffer with close_device(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_audio_ring_buffer_convert_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int64, p_2 : Int, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_convert"
+extern "C" fn c_gst_audio_ring_buffer_convert_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int64,
+  p_2 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_convert"
 
 ///|
-impl IsAudioRingBuffer with convert(self, src_fmt : @Gst.Format, src_val : Int64, dest_fmt : @Gst.Format) {
+impl IsAudioRingBuffer with fn convert(
+  self,
+  src_fmt : @Gst.Format,
+  src_val : Int64,
+  dest_fmt : @Gst.Format,
+) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_audio_ring_buffer_convert_method_(self_h, src_fmt.to_raw(), src_val, dest_fmt.to_raw(), out_buf)
+  let raw = c_gst_audio_ring_buffer_convert_method_(
+    self_h,
+    src_fmt.to_raw(),
+    src_val,
+    dest_fmt.to_raw(),
+    out_buf,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_int64()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_int64())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_delay_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gstaudio_gst_audio_ring_buffer_delay"
+extern "C" fn c_gst_audio_ring_buffer_delay_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gstaudio_gst_audio_ring_buffer_delay"
 
 ///|
-impl IsAudioRingBuffer with delay(self) {
+impl IsAudioRingBuffer with fn delay(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_delay_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7726,10 +10637,12 @@ impl IsAudioRingBuffer with delay(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_device_is_open_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_device_is_open"
+extern "C" fn c_gst_audio_ring_buffer_device_is_open_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_device_is_open"
 
 ///|
-impl IsAudioRingBuffer with device_is_open(self) {
+impl IsAudioRingBuffer with fn device_is_open(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_device_is_open_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7738,10 +10651,12 @@ impl IsAudioRingBuffer with device_is_open(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_is_acquired_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_is_acquired"
+extern "C" fn c_gst_audio_ring_buffer_is_acquired_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_is_acquired"
 
 ///|
-impl IsAudioRingBuffer with is_acquired(self) {
+impl IsAudioRingBuffer with fn is_acquired(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_is_acquired_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7750,10 +10665,12 @@ impl IsAudioRingBuffer with is_acquired(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_is_active_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_is_active"
+extern "C" fn c_gst_audio_ring_buffer_is_active_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_is_active"
 
 ///|
-impl IsAudioRingBuffer with is_active(self) {
+impl IsAudioRingBuffer with fn is_active(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_is_active_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7762,10 +10679,12 @@ impl IsAudioRingBuffer with is_active(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_is_flushing_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_is_flushing"
+extern "C" fn c_gst_audio_ring_buffer_is_flushing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_is_flushing"
 
 ///|
-impl IsAudioRingBuffer with is_flushing(self) {
+impl IsAudioRingBuffer with fn is_flushing(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_is_flushing_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7774,10 +10693,13 @@ impl IsAudioRingBuffer with is_flushing(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_may_start_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_may_start"
+extern "C" fn c_gst_audio_ring_buffer_may_start_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_may_start"
 
 ///|
-impl IsAudioRingBuffer with may_start(self, allowed : Bool) {
+impl IsAudioRingBuffer with fn may_start(self, allowed : Bool) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   c_gst_audio_ring_buffer_may_start_method_(self_h, allowed)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7785,10 +10707,12 @@ impl IsAudioRingBuffer with may_start(self, allowed : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_open_device_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_open_device"
+extern "C" fn c_gst_audio_ring_buffer_open_device_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_open_device"
 
 ///|
-impl IsAudioRingBuffer with open_device(self) {
+impl IsAudioRingBuffer with fn open_device(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_open_device_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7797,10 +10721,12 @@ impl IsAudioRingBuffer with open_device(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_pause_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_pause"
+extern "C" fn c_gst_audio_ring_buffer_pause_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_pause"
 
 ///|
-impl IsAudioRingBuffer with pause(self) {
+impl IsAudioRingBuffer with fn pause(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_pause_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7809,10 +10735,15 @@ impl IsAudioRingBuffer with pause(self) {
 
 ///|
 #borrow(self_h, p_1, out_buf)
-extern "C" fn c_gst_audio_ring_buffer_read_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : Bytes, out_buf : FixedArray[UInt64]) -> UInt = "mbt_gstaudio_gst_audio_ring_buffer_read"
+extern "C" fn c_gst_audio_ring_buffer_read_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : Bytes,
+  out_buf : FixedArray[UInt64],
+) -> UInt32 = "mbt_gstaudio_gst_audio_ring_buffer_read"
 
 ///|
-impl IsAudioRingBuffer with read(self, sample : UInt64, data : Bytes) {
+impl IsAudioRingBuffer with fn read(self, sample : UInt64, data : Bytes) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let arg_1 = data
   let out_buf : FixedArray[UInt64] = [0UL]
@@ -7824,10 +10755,12 @@ impl IsAudioRingBuffer with read(self, sample : UInt64, data : Bytes) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_release_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_release"
+extern "C" fn c_gst_audio_ring_buffer_release_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_release"
 
 ///|
-impl IsAudioRingBuffer with release(self) {
+impl IsAudioRingBuffer with fn release(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_release_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7836,10 +10769,12 @@ impl IsAudioRingBuffer with release(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_samples_done_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstaudio_gst_audio_ring_buffer_samples_done"
+extern "C" fn c_gst_audio_ring_buffer_samples_done_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstaudio_gst_audio_ring_buffer_samples_done"
 
 ///|
-impl IsAudioRingBuffer with samples_done(self) {
+impl IsAudioRingBuffer with fn samples_done(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_samples_done_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7848,10 +10783,12 @@ impl IsAudioRingBuffer with samples_done(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_set_errored_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_set_errored"
+extern "C" fn c_gst_audio_ring_buffer_set_errored_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_set_errored"
 
 ///|
-impl IsAudioRingBuffer with set_errored(self) {
+impl IsAudioRingBuffer with fn set_errored(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   c_gst_audio_ring_buffer_set_errored_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7859,10 +10796,13 @@ impl IsAudioRingBuffer with set_errored(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_set_flushing_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_set_flushing"
+extern "C" fn c_gst_audio_ring_buffer_set_flushing_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_set_flushing"
 
 ///|
-impl IsAudioRingBuffer with set_flushing(self, flushing : Bool) {
+impl IsAudioRingBuffer with fn set_flushing(self, flushing : Bool) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   c_gst_audio_ring_buffer_set_flushing_method_(self_h, flushing)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7870,10 +10810,13 @@ impl IsAudioRingBuffer with set_flushing(self, flushing : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_set_sample_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_set_sample"
+extern "C" fn c_gst_audio_ring_buffer_set_sample_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_set_sample"
 
 ///|
-impl IsAudioRingBuffer with set_sample(self, sample : UInt64) {
+impl IsAudioRingBuffer with fn set_sample(self, sample : UInt64) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   c_gst_audio_ring_buffer_set_sample_method_(self_h, sample)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7881,10 +10824,18 @@ impl IsAudioRingBuffer with set_sample(self, sample : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_set_timestamp_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : UInt64) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_set_timestamp"
+extern "C" fn c_gst_audio_ring_buffer_set_timestamp_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : UInt64,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_set_timestamp"
 
 ///|
-impl IsAudioRingBuffer with set_timestamp(self, readseg : Int, timestamp : UInt64) {
+impl IsAudioRingBuffer with fn set_timestamp(
+  self,
+  readseg : Int32,
+  timestamp : UInt64,
+) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   c_gst_audio_ring_buffer_set_timestamp_method_(self_h, readseg, timestamp)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7892,10 +10843,12 @@ impl IsAudioRingBuffer with set_timestamp(self, readseg : Int, timestamp : UInt6
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_start_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_start"
+extern "C" fn c_gst_audio_ring_buffer_start_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_start"
 
 ///|
-impl IsAudioRingBuffer with start(self) {
+impl IsAudioRingBuffer with fn start(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_start_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7904,10 +10857,12 @@ impl IsAudioRingBuffer with start(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_audio_ring_buffer_stop_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_stop"
+extern "C" fn c_gst_audio_ring_buffer_stop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_stop"
 
 ///|
-impl IsAudioRingBuffer with stop(self) {
+impl IsAudioRingBuffer with fn stop(self) {
   let self_h = self.as_gstaudio_audio_ring_buffer().0
   let raw = c_gst_audio_ring_buffer_stop_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -7916,7 +10871,9 @@ impl IsAudioRingBuffer with stop(self) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_ring_buffer_debug_spec_buff_function_AudioRingBuffer(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_debug_spec_buff"
+extern "C" fn c_gst_audio_ring_buffer_debug_spec_buff_function_AudioRingBuffer(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_debug_spec_buff"
 
 ///|
 /// Print debug info about the buffer sized in @spec to the debug log.
@@ -7930,7 +10887,9 @@ pub fn AudioRingBuffer::debug_spec_buff(spec : AudioRingBufferSpec) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_ring_buffer_debug_spec_caps_function_AudioRingBuffer(p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_debug_spec_caps"
+extern "C" fn c_gst_audio_ring_buffer_debug_spec_caps_function_AudioRingBuffer(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstaudio_gst_audio_ring_buffer_debug_spec_caps"
 
 ///|
 /// Print debug info about the parsed caps in @spec to the debug log.
@@ -7944,57 +10903,80 @@ pub fn AudioRingBuffer::debug_spec_caps(spec : AudioRingBufferSpec) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_audio_ring_buffer_parse_caps_function_AudioRingBuffer(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_parse_caps"
+extern "C" fn c_gst_audio_ring_buffer_parse_caps_function_AudioRingBuffer(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstaudio_gst_audio_ring_buffer_parse_caps"
 
 ///|
 /// Parse @caps into @spec.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/audio/gstaudioringbuffer.html#gst_audio_ring_buffer_parse_caps>
-pub fn AudioRingBuffer::parse_caps(spec : AudioRingBufferSpec, caps : @Gst.Caps) -> Bool {
+pub fn AudioRingBuffer::parse_caps(
+  spec : AudioRingBufferSpec,
+  caps : @Gst.Caps,
+) -> Bool {
   let arg_0 = spec.as_boxed()
   let arg_1 = caps.as_boxed()
-  let raw = c_gst_audio_ring_buffer_parse_caps_function_AudioRingBuffer(arg_0, arg_1)
+  let raw = c_gst_audio_ring_buffer_parse_caps_function_AudioRingBuffer(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   raw
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioRingBuffer with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioRingBuffer with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioRingBuffer with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioRingBuffer with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioRingBuffer::tap(self : AudioRingBuffer, f : (AudioRingBuffer) -> Unit raise?) -> AudioRingBuffer raise? {
+pub fn AudioRingBuffer::tap(
+  self : AudioRingBuffer,
+  f : (AudioRingBuffer) -> Unit raise?,
+) -> AudioRingBuffer raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioRingBuffer with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioRingBuffer with fn from_gobject(h) {
   AudioRingBuffer(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioRingBuffer with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioRingBuffer with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioRingBuffer_get_type())
 }
 
 ///|
-pub extend AudioRingBuffer with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioRingBuffer with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioRingBuffer` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] AudioRingBuffer::cast(obj : S) -> AudioRingBuffer? {
+pub fn[S : @LinuxRuntime.IsGObject] AudioRingBuffer::cast(
+  obj : S,
+) -> AudioRingBuffer? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for AudioRingBuffer with equal(self, other) {
+pub impl Eq for AudioRingBuffer with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8002,7 +10984,7 @@ pub impl Eq for AudioRingBuffer with equal(self, other) {
 pub extend AudioRingBuffer with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioRingBuffer with hash_combine(self, hasher) {
+pub impl Hash for AudioRingBuffer with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8010,7 +10992,7 @@ pub impl Hash for AudioRingBuffer with hash_combine(self, hasher) {
 pub extend AudioRingBuffer with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioRingBuffer with output(self, logger) {
+pub impl Show for AudioRingBuffer with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -8018,7 +11000,7 @@ pub impl Show for AudioRingBuffer with output(self, logger) {
 pub extend AudioRingBuffer with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioRingBuffer with to_repr(self) {
+pub impl @debug.Debug for AudioRingBuffer with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8026,15 +11008,43 @@ pub impl @debug.Debug for AudioRingBuffer with to_repr(self) {
 pub extend AudioRingBuffer with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioRingBuffer for AudioRingBuffer with as_gstaudio_audio_ring_buffer(self) {
+pub impl IsAudioRingBuffer for AudioRingBuffer with fn as_gstaudio_audio_ring_buffer(
+  self,
+) {
   self
 }
 
 ///|
-pub extend AudioRingBuffer with IsAudioRingBuffer::{as_gstaudio_audio_ring_buffer, acquire, activate, advance, clear, clear_all, close_device, convert, delay, device_is_open, is_acquired, is_active, is_flushing, may_start, open_device, pause, read, release, samples_done, set_errored, set_flushing, set_sample, set_timestamp, start, stop}
+pub extend AudioRingBuffer with IsAudioRingBuffer::{
+  as_gstaudio_audio_ring_buffer,
+  acquire,
+  activate,
+  advance,
+  clear,
+  clear_all,
+  close_device,
+  convert,
+  delay,
+  device_is_open,
+  is_acquired,
+  is_active,
+  is_flushing,
+  may_start,
+  open_device,
+  pause,
+  read,
+  release,
+  samples_done,
+  set_errored,
+  set_flushing,
+  set_sample,
+  set_timestamp,
+  start,
+  stop,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioRingBuffer with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioRingBuffer with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -8044,23 +11054,68 @@ pub impl @Gst.IsObject for AudioRingBuffer with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioRingBuffer::connect_deep_notify(self : AudioRingBuffer, f : (AudioRingBuffer, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioRingBuffer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioRingBuffer::connect_deep_notify(
+  self : AudioRingBuffer,
+  f : (AudioRingBuffer, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioRingBuffer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioRingBuffer with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioRingBuffer with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioRingBuffer with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioRingBuffer with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioRingBuffer with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioRingBuffer with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioRingBuffer with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioRingBuffer with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -8069,12 +11124,42 @@ pub impl @GObject.IsObject for AudioRingBuffer with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioRingBuffer::connect_notify(self : AudioRingBuffer, f : (AudioRingBuffer, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioRingBuffer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioRingBuffer::connect_notify(
+  self : AudioRingBuffer,
+  f : (AudioRingBuffer, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        AudioRingBuffer::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioRingBuffer with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioRingBuffer with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This is the most simple base class for audio sinks that only requires
@@ -8089,36 +11174,49 @@ extern "C" fn c_AudioSink_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_sink_ge
 ///|
 /// Methods of `AudioSink`, available on it and every subtype; `as_gstaudio_audio_sink` upcasts.
 pub(open) trait IsAudioSink: IsAudioBaseSink {
-  as_gstaudio_audio_sink(Self) -> AudioSink
+  fn as_gstaudio_audio_sink(Self) -> AudioSink
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioSink with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioSink with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioSink with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioSink with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioSink::tap(self : AudioSink, f : (AudioSink) -> Unit raise?) -> AudioSink raise? {
+pub fn AudioSink::tap(
+  self : AudioSink,
+  f : (AudioSink) -> Unit raise?,
+) -> AudioSink raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioSink with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioSink with fn from_gobject(h) {
   AudioSink(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioSink with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioSink with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioSink_get_type())
 }
 
 ///|
-pub extend AudioSink with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioSink with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioSink` or a subtype (implements it, for interfaces).
@@ -8127,7 +11225,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AudioSink::cast(obj : S) -> AudioSink? {
 }
 
 ///|
-pub impl Eq for AudioSink with equal(self, other) {
+pub impl Eq for AudioSink with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8135,7 +11233,7 @@ pub impl Eq for AudioSink with equal(self, other) {
 pub extend AudioSink with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioSink with hash_combine(self, hasher) {
+pub impl Hash for AudioSink with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8143,7 +11241,7 @@ pub impl Hash for AudioSink with hash_combine(self, hasher) {
 pub extend AudioSink with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioSink with output(self, logger) {
+pub impl Show for AudioSink with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -8151,7 +11249,7 @@ pub impl Show for AudioSink with output(self, logger) {
 pub extend AudioSink with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioSink with to_repr(self) {
+pub impl @debug.Debug for AudioSink with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8159,7 +11257,7 @@ pub impl @debug.Debug for AudioSink with to_repr(self) {
 pub extend AudioSink with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioSink for AudioSink with as_gstaudio_audio_sink(self) {
+pub impl IsAudioSink for AudioSink with fn as_gstaudio_audio_sink(self) {
   self
 }
 
@@ -8167,23 +11265,72 @@ pub impl IsAudioSink for AudioSink with as_gstaudio_audio_sink(self) {
 pub extend AudioSink with IsAudioSink::{as_gstaudio_audio_sink}
 
 ///|
-pub impl IsAudioBaseSink for AudioSink with as_gstaudio_audio_base_sink(self) {
+pub impl IsAudioBaseSink for AudioSink with fn as_gstaudio_audio_base_sink(self) {
   AudioBaseSink::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioSink with IsAudioBaseSink::{as_gstaudio_audio_base_sink, create_ringbuffer, alignment_threshold, discont_wait, drift_tolerance, provide_clock, slave_method, report_device_failure, set_alignment_threshold, set_custom_slaving_callback, set_discont_wait, set_drift_tolerance, set_provide_clock, set_slave_method}
+pub extend AudioSink with IsAudioBaseSink::{
+  as_gstaudio_audio_base_sink,
+  create_ringbuffer,
+  alignment_threshold,
+  discont_wait,
+  drift_tolerance,
+  provide_clock,
+  slave_method,
+  report_device_failure,
+  set_alignment_threshold,
+  set_custom_slaving_callback,
+  set_discont_wait,
+  set_drift_tolerance,
+  set_provide_clock,
+  set_slave_method,
+}
 
 ///|
-pub impl @GstBase.IsBaseSink for AudioSink with as_gstbase_base_sink(self) {
+pub impl @GstBase.IsBaseSink for AudioSink with fn as_gstbase_base_sink(self) {
   @GstBase.BaseSink::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioSink with @GstBase.IsBaseSink::{as_gstbase_base_sink, do_preroll, blocksize, drop_out_of_segment, last_sample, latency, max_bitrate, max_lateness, processing_deadline, render_delay, stats, sync, throttle_time, ts_offset, is_async_enabled, is_last_sample_enabled, is_qos_enabled, query_latency, set_async_enabled, set_blocksize, set_drop_out_of_segment, set_last_sample_enabled, set_max_bitrate, set_max_lateness, set_processing_deadline, set_qos_enabled, set_render_delay, set_sync, set_throttle_time, set_ts_offset, wait, wait_clock, wait_preroll}
+pub extend AudioSink with @GstBase.IsBaseSink::{
+  as_gstbase_base_sink,
+  do_preroll,
+  blocksize,
+  drop_out_of_segment,
+  last_sample,
+  latency,
+  max_bitrate,
+  max_lateness,
+  processing_deadline,
+  render_delay,
+  stats,
+  sync,
+  throttle_time,
+  ts_offset,
+  is_async_enabled,
+  is_last_sample_enabled,
+  is_qos_enabled,
+  query_latency,
+  set_async_enabled,
+  set_blocksize,
+  set_drop_out_of_segment,
+  set_last_sample_enabled,
+  set_max_bitrate,
+  set_max_lateness,
+  set_processing_deadline,
+  set_qos_enabled,
+  set_render_delay,
+  set_sync,
+  set_throttle_time,
+  set_ts_offset,
+  wait,
+  wait_clock,
+  wait_preroll,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioSink with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioSink with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -8193,8 +11340,16 @@ pub impl @Gst.IsElement for AudioSink with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioSink::connect_no_more_pads(self : AudioSink, f : (AudioSink) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioSink::connect_no_more_pads(
+  self : AudioSink,
+  f : (AudioSink) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -8203,23 +11358,107 @@ pub fn AudioSink::connect_no_more_pads(self : AudioSink, f : (AudioSink) -> Unit
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioSink::connect_pad_added(self : AudioSink, f : (AudioSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioSink::connect_pad_added(
+  self : AudioSink,
+  f : (AudioSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioSink::connect_pad_removed(self : AudioSink, f : (AudioSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioSink::connect_pad_removed(
+  self : AudioSink,
+  f : (AudioSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioSink with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioSink with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioSink with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioSink with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -8229,23 +11468,68 @@ pub impl @Gst.IsObject for AudioSink with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioSink::connect_deep_notify(self : AudioSink, f : (AudioSink, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioSink::connect_deep_notify(
+  self : AudioSink,
+  f : (AudioSink, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioSink with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioSink with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioSink with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioSink with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioSink with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioSink with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioSink with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioSink with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -8254,12 +11538,39 @@ pub impl @GObject.IsObject for AudioSink with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioSink::connect_notify(self : AudioSink, f : (AudioSink, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioSink::connect_notify(
+  self : AudioSink,
+  f : (AudioSink, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AudioSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioSink with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioSink with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This is the most simple base class for audio sources that only requires
@@ -8274,36 +11585,49 @@ extern "C" fn c_AudioSrc_get_type() -> UInt64 = "mbt_gstaudio_gst_audio_src_get_
 ///|
 /// Methods of `AudioSrc`, available on it and every subtype; `as_gstaudio_audio_src` upcasts.
 pub(open) trait IsAudioSrc: IsAudioBaseSrc {
-  as_gstaudio_audio_src(Self) -> AudioSrc
+  fn as_gstaudio_audio_src(Self) -> AudioSrc
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for AudioSrc with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for AudioSrc with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend AudioSrc with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend AudioSrc with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn AudioSrc::tap(self : AudioSrc, f : (AudioSrc) -> Unit raise?) -> AudioSrc raise? {
+pub fn AudioSrc::tap(
+  self : AudioSrc,
+  f : (AudioSrc) -> Unit raise?,
+) -> AudioSrc raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioSrc with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for AudioSrc with fn from_gobject(h) {
   AudioSrc(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for AudioSrc with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for AudioSrc with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_AudioSrc_get_type())
 }
 
 ///|
-pub extend AudioSrc with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend AudioSrc with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `AudioSrc` or a subtype (implements it, for interfaces).
@@ -8312,7 +11636,7 @@ pub fn[S : @LinuxRuntime.IsGObject] AudioSrc::cast(obj : S) -> AudioSrc? {
 }
 
 ///|
-pub impl Eq for AudioSrc with equal(self, other) {
+pub impl Eq for AudioSrc with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8320,7 +11644,7 @@ pub impl Eq for AudioSrc with equal(self, other) {
 pub extend AudioSrc with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AudioSrc with hash_combine(self, hasher) {
+pub impl Hash for AudioSrc with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8328,7 +11652,7 @@ pub impl Hash for AudioSrc with hash_combine(self, hasher) {
 pub extend AudioSrc with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AudioSrc with output(self, logger) {
+pub impl Show for AudioSrc with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -8336,7 +11660,7 @@ pub impl Show for AudioSrc with output(self, logger) {
 pub extend AudioSrc with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AudioSrc with to_repr(self) {
+pub impl @debug.Debug for AudioSrc with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8344,7 +11668,7 @@ pub impl @debug.Debug for AudioSrc with to_repr(self) {
 pub extend AudioSrc with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsAudioSrc for AudioSrc with as_gstaudio_audio_src(self) {
+pub impl IsAudioSrc for AudioSrc with fn as_gstaudio_audio_src(self) {
   self
 }
 
@@ -8352,15 +11676,22 @@ pub impl IsAudioSrc for AudioSrc with as_gstaudio_audio_src(self) {
 pub extend AudioSrc with IsAudioSrc::{as_gstaudio_audio_src}
 
 ///|
-pub impl IsAudioBaseSrc for AudioSrc with as_gstaudio_audio_base_src(self) {
+pub impl IsAudioBaseSrc for AudioSrc with fn as_gstaudio_audio_base_src(self) {
   AudioBaseSrc::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioSrc with IsAudioBaseSrc::{as_gstaudio_audio_base_src, create_ringbuffer, provide_clock, slave_method, set_provide_clock, set_slave_method}
+pub extend AudioSrc with IsAudioBaseSrc::{
+  as_gstaudio_audio_base_src,
+  create_ringbuffer,
+  provide_clock,
+  slave_method,
+  set_provide_clock,
+  set_slave_method,
+}
 
 ///|
-pub impl @GstBase.IsPushSrc for AudioSrc with as_gstbase_push_src(self) {
+pub impl @GstBase.IsPushSrc for AudioSrc with fn as_gstbase_push_src(self) {
   @GstBase.PushSrc::from_gobject(self.0)
 }
 
@@ -8368,15 +11699,39 @@ pub impl @GstBase.IsPushSrc for AudioSrc with as_gstbase_push_src(self) {
 pub extend AudioSrc with @GstBase.IsPushSrc::{as_gstbase_push_src}
 
 ///|
-pub impl @GstBase.IsBaseSrc for AudioSrc with as_gstbase_base_src(self) {
+pub impl @GstBase.IsBaseSrc for AudioSrc with fn as_gstbase_base_src(self) {
   @GstBase.BaseSrc::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioSrc with @GstBase.IsBaseSrc::{as_gstbase_base_src, allocator, blocksize, buffer_pool, do_timestamp, is_async, is_live, negotiate, new_seamless_segment, new_segment, push_segment, query_latency, set_async, set_automatic_eos, set_blocksize, set_caps, set_do_timestamp, set_dynamic_size, set_format, set_live, start_complete, start_wait, wait_playing}
+pub extend AudioSrc with @GstBase.IsBaseSrc::{
+  as_gstbase_base_src,
+  allocator,
+  blocksize,
+  buffer_pool,
+  do_timestamp,
+  is_async,
+  is_live,
+  negotiate,
+  new_seamless_segment,
+  new_segment,
+  push_segment,
+  query_latency,
+  set_async,
+  set_automatic_eos,
+  set_blocksize,
+  set_caps,
+  set_do_timestamp,
+  set_dynamic_size,
+  set_format,
+  set_live,
+  start_complete,
+  start_wait,
+  wait_playing,
+}
 
 ///|
-pub impl @Gst.IsElement for AudioSrc with as_gst_element(self) {
+pub impl @Gst.IsElement for AudioSrc with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -8386,8 +11741,16 @@ pub impl @Gst.IsElement for AudioSrc with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn AudioSrc::connect_no_more_pads(self : AudioSrc, f : (AudioSrc) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn AudioSrc::connect_no_more_pads(
+  self : AudioSrc,
+  f : (AudioSrc) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -8396,23 +11759,107 @@ pub fn AudioSrc::connect_no_more_pads(self : AudioSrc, f : (AudioSrc) -> Unit, a
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn AudioSrc::connect_pad_added(self : AudioSrc, f : (AudioSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioSrc::connect_pad_added(
+  self : AudioSrc,
+  f : (AudioSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn AudioSrc::connect_pad_removed(self : AudioSrc, f : (AudioSrc, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn AudioSrc::connect_pad_removed(
+  self : AudioSrc,
+  f : (AudioSrc, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend AudioSrc with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend AudioSrc with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for AudioSrc with as_gst_object(self) {
+pub impl @Gst.IsObject for AudioSrc with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -8422,23 +11869,68 @@ pub impl @Gst.IsObject for AudioSrc with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn AudioSrc::connect_deep_notify(self : AudioSrc, f : (AudioSrc, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn AudioSrc::connect_deep_notify(
+  self : AudioSrc,
+  f : (AudioSrc, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioSrc with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend AudioSrc with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for AudioSrc with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for AudioSrc with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend AudioSrc with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend AudioSrc with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for AudioSrc with as_gobject_object(self) {
+pub impl @GObject.IsObject for AudioSrc with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -8447,87 +11939,163 @@ pub impl @GObject.IsObject for AudioSrc with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn AudioSrc::connect_notify(self : AudioSrc, f : (AudioSrc, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn AudioSrc::connect_notify(
+  self : AudioSrc,
+  f : (AudioSrc, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(AudioSrc::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend AudioSrc with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend AudioSrc with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
-extern "C" fn c_gst_audio_channel_get_fallback_mask_function_(p_0 : Int) -> UInt64 = "mbt_gstaudio_gst_audio_channel_get_fallback_mask"
+extern "C" fn c_gst_audio_channel_get_fallback_mask_function_(
+  p_0 : Int32,
+) -> UInt64 = "mbt_gstaudio_gst_audio_channel_get_fallback_mask"
 
 ///|
 /// Get the fallback channel-mask for the given number of channels.
-pub fn audio_channel_get_fallback_mask(channels : Int) -> UInt64 {
+pub fn audio_channel_get_fallback_mask(channels : Int32) -> UInt64 {
   let raw = c_gst_audio_channel_get_fallback_mask_function_(channels)
   raw
 }
 
 ///|
 #borrow(p_1)
-extern "C" fn c_gst_audio_channel_positions_from_mask_function_(p_0 : UInt64, p_1 : FixedArray[Int]) -> Bool = "mbt_gstaudio_gst_audio_channel_positions_from_mask"
+extern "C" fn c_gst_audio_channel_positions_from_mask_function_(
+  p_0 : UInt64,
+  p_1 : FixedArray[Int32],
+) -> Bool = "mbt_gstaudio_gst_audio_channel_positions_from_mask"
 
 ///|
 /// Convert the @channels present in @channel_mask to a @position array
 /// (which should have at least @channels entries ensured by caller).
 /// If @channel_mask is set to 0, it is considered as 'not present' for purpose
-pub fn audio_channel_positions_from_mask(channel_mask : UInt64, position : ArrayView[AudioChannelPosition]) -> Bool {
-  let arg_1 = FixedArray::makei((position).length(), fn(idx_) { (position)[idx_].to_raw() })
-  let raw = c_gst_audio_channel_positions_from_mask_function_(channel_mask, arg_1)
+pub fn audio_channel_positions_from_mask(
+  channel_mask : UInt64,
+  position : ArrayView[AudioChannelPosition],
+) -> Bool {
+  let arg_1 = FixedArray::makei(position.length(), fn(idx_) {
+    position[idx_].to_raw()
+  })
+  let raw = c_gst_audio_channel_positions_from_mask_function_(
+    channel_mask, arg_1,
+  )
   raw
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_audio_channel_positions_to_mask_function_(p_0 : FixedArray[Int], p_1 : Bool, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstaudio_gst_audio_channel_positions_to_mask"
+extern "C" fn c_gst_audio_channel_positions_to_mask_function_(
+  p_0 : FixedArray[Int32],
+  p_1 : Bool,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstaudio_gst_audio_channel_positions_to_mask"
 
 ///|
 /// Convert the @position array of @channels channels to a bitmask.
-pub fn audio_channel_positions_to_mask(position : ArrayView[AudioChannelPosition], force_order : Bool) -> UInt64? {
-  let arg_0 = FixedArray::makei((position).length(), fn(idx_) { (position)[idx_].to_raw() })
+pub fn audio_channel_positions_to_mask(
+  position : ArrayView[AudioChannelPosition],
+  force_order : Bool,
+) -> UInt64? {
+  let arg_0 = FixedArray::makei(position.length(), fn(idx_) {
+    position[idx_].to_raw()
+  })
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_audio_channel_positions_to_mask_function_(arg_0, force_order, out_buf)
-  if raw { Some(out_buf[0]) } else { None }
+  let raw = c_gst_audio_channel_positions_to_mask_function_(
+    arg_0, force_order, out_buf,
+  )
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_channel_positions_to_string_function_(p_0 : FixedArray[Int]) -> String = "mbt_gstaudio_gst_audio_channel_positions_to_string"
+extern "C" fn c_gst_audio_channel_positions_to_string_function_(
+  p_0 : FixedArray[Int32],
+) -> String = "mbt_gstaudio_gst_audio_channel_positions_to_string"
 
 ///|
 /// Converts @position to a human-readable string representation for
 /// debugging purposes.
-pub fn audio_channel_positions_to_string(position : ArrayView[AudioChannelPosition]) -> String {
-  let arg_0 = FixedArray::makei((position).length(), fn(idx_) { (position)[idx_].to_raw() })
+pub fn audio_channel_positions_to_string(
+  position : ArrayView[AudioChannelPosition],
+) -> String {
+  let arg_0 = FixedArray::makei(position.length(), fn(idx_) {
+    position[idx_].to_raw()
+  })
   let raw = c_gst_audio_channel_positions_to_string_function_(arg_0)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_channel_positions_to_valid_order_function_(p_0 : FixedArray[Int]) -> Bool = "mbt_gstaudio_gst_audio_channel_positions_to_valid_order"
+extern "C" fn c_gst_audio_channel_positions_to_valid_order_function_(
+  p_0 : FixedArray[Int32],
+) -> Bool = "mbt_gstaudio_gst_audio_channel_positions_to_valid_order"
 
 ///|
 /// Reorders the channel positions in @position from any order to
 /// the GStreamer channel order.
-pub fn audio_channel_positions_to_valid_order(position : ArrayView[AudioChannelPosition]) -> Bool {
-  let arg_0 = FixedArray::makei((position).length(), fn(idx_) { (position)[idx_].to_raw() })
+pub fn audio_channel_positions_to_valid_order(
+  position : ArrayView[AudioChannelPosition],
+) -> Bool {
+  let arg_0 = FixedArray::makei(position.length(), fn(idx_) {
+    position[idx_].to_raw()
+  })
   let raw = c_gst_audio_channel_positions_to_valid_order_function_(arg_0)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_check_valid_channel_positions_function_(p_0 : FixedArray[Int], p_1 : Bool) -> Bool = "mbt_gstaudio_gst_audio_check_valid_channel_positions"
+extern "C" fn c_gst_audio_check_valid_channel_positions_function_(
+  p_0 : FixedArray[Int32],
+  p_1 : Bool,
+) -> Bool = "mbt_gstaudio_gst_audio_check_valid_channel_positions"
 
 ///|
 /// Checks if @position contains valid channel positions for
 /// @channels channels. If @force_order is %TRUE it additionally
 /// checks if the channels are in the order required by GStreamer.
-pub fn audio_check_valid_channel_positions(position : ArrayView[AudioChannelPosition], force_order : Bool) -> Bool {
-  let arg_0 = FixedArray::makei((position).length(), fn(idx_) { (position)[idx_].to_raw() })
-  let raw = c_gst_audio_check_valid_channel_positions_function_(arg_0, force_order)
+pub fn audio_check_valid_channel_positions(
+  position : ArrayView[AudioChannelPosition],
+  force_order : Bool,
+) -> Bool {
+  let arg_0 = FixedArray::makei(position.length(), fn(idx_) {
+    position[idx_].to_raw()
+  })
+  let raw = c_gst_audio_check_valid_channel_positions_function_(
+    arg_0, force_order,
+  )
   raw
 }
 
@@ -8560,28 +12128,40 @@ pub fn audio_format_info_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_gst_audio_get_channel_reorder_map_function_(p_0 : FixedArray[Int], p_1 : FixedArray[Int], p_2 : FixedArray[Int]) -> Bool = "mbt_gstaudio_gst_audio_get_channel_reorder_map"
+extern "C" fn c_gst_audio_get_channel_reorder_map_function_(
+  p_0 : FixedArray[Int32],
+  p_1 : FixedArray[Int32],
+  p_2 : FixedArray[Int32],
+) -> Bool = "mbt_gstaudio_gst_audio_get_channel_reorder_map"
 
 ///|
 /// Returns a reorder map for @from to @to that can be used in
 /// custom channel reordering code, e.g. to convert from or to the
 /// GStreamer channel order. @from and @to must contain the same
-pub fn audio_get_channel_reorder_map(from : ArrayView[AudioChannelPosition], to : ArrayView[AudioChannelPosition], reorder_map : ArrayView[Int]) -> Bool {
-  let arg_0 = FixedArray::makei((from).length(), fn(idx_) { (from)[idx_].to_raw() })
-  let arg_1 = FixedArray::makei((to).length(), fn(idx_) { (to)[idx_].to_raw() })
-  let arg_2 = FixedArray::makei((reorder_map).length(), fn(idx_) { (reorder_map)[idx_] })
+pub fn audio_get_channel_reorder_map(
+  from : ArrayView[AudioChannelPosition],
+  to : ArrayView[AudioChannelPosition],
+  reorder_map : ArrayView[Int32],
+) -> Bool {
+  let arg_0 = FixedArray::makei(from.length(), fn(idx_) { from[idx_].to_raw() })
+  let arg_1 = FixedArray::makei(to.length(), fn(idx_) { to[idx_].to_raw() })
+  let arg_2 = FixedArray::makei(reorder_map.length(), fn(idx_) {
+    reorder_map[idx_]
+  })
   let raw = c_gst_audio_get_channel_reorder_map_function_(arg_0, arg_1, arg_2)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_iec61937_frame_size_function_(p_0 : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstaudio_gst_audio_iec61937_frame_size"
+extern "C" fn c_gst_audio_iec61937_frame_size_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstaudio_gst_audio_iec61937_frame_size"
 
 ///|
 /// Calculated the size of the buffer expected by gst_audio_iec61937_payload() for
 /// payloading type from @spec.
-pub fn audio_iec61937_frame_size(spec : AudioRingBufferSpec) -> UInt {
+pub fn audio_iec61937_frame_size(spec : AudioRingBufferSpec) -> UInt32 {
   let arg_0 = spec.as_boxed()
   let raw = c_gst_audio_iec61937_frame_size_function_(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -8590,17 +12170,29 @@ pub fn audio_iec61937_frame_size(spec : AudioRingBufferSpec) -> UInt {
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_gst_audio_iec61937_payload_function_(p_0 : Bytes, p_1 : Bytes, p_2 : @LinuxRuntime.BoxedHandle, p_3 : Int) -> Bool = "mbt_gstaudio_gst_audio_iec61937_payload"
+extern "C" fn c_gst_audio_iec61937_payload_function_(
+  p_0 : Bytes,
+  p_1 : Bytes,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : Int32,
+) -> Bool = "mbt_gstaudio_gst_audio_iec61937_payload"
 
 ///|
 /// Payloads @src in the form specified by IEC 61937 for the type from @spec and
 /// stores the result in @dst. @src must contain exactly one frame of data and
 /// the frame is not checked for errors.
-pub fn audio_iec61937_payload(src : Bytes, dst : Bytes, spec : AudioRingBufferSpec, endianness : Int) -> Bool {
+pub fn audio_iec61937_payload(
+  src : Bytes,
+  dst : Bytes,
+  spec : AudioRingBufferSpec,
+  endianness : Int32,
+) -> Bool {
   let arg_0 = src
   let arg_1 = dst
   let arg_2 = spec.as_boxed()
-  let raw = c_gst_audio_iec61937_payload_function_(arg_0, arg_1, arg_2, endianness)
+  let raw = c_gst_audio_iec61937_payload_function_(
+    arg_0, arg_1, arg_2, endianness,
+  )
   @LinuxRuntime.keep_alive_bytes(arg_0)
   @LinuxRuntime.keep_alive_bytes(arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_2)
@@ -8619,15 +12211,21 @@ pub fn audio_level_meta_api_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_audio_make_raw_caps_function_(p_0 : FixedArray[Int], p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_make_raw_caps"
+extern "C" fn c_gst_audio_make_raw_caps_function_(
+  p_0 : FixedArray[Int32],
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_audio_make_raw_caps"
 
 ///|
 /// Return a generic raw audio caps for formats defined in @formats.
 /// If @formats is %NULL returns a caps for all the supported raw audio formats,
 /// see gst_audio_formats_raw().
-pub fn audio_make_raw_caps(formats : ArrayView[AudioFormat]?, layout : AudioLayout) -> @Gst.Caps {
+pub fn audio_make_raw_caps(
+  formats : ArrayView[AudioFormat]?,
+  layout : AudioLayout,
+) -> @Gst.Caps {
   let arg_0 = match formats {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_].to_raw() })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_].to_raw() })
     None => []
   }
   let raw = c_gst_audio_make_raw_caps_function_(arg_0, layout.to_raw())
@@ -8648,30 +12246,60 @@ pub fn audio_meta_api_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0, p_2, p_3)
-extern "C" fn c_gst_audio_reorder_channels_function_(p_0 : Bytes, p_1 : Int, p_2 : FixedArray[Int], p_3 : FixedArray[Int]) -> Bool = "mbt_gstaudio_gst_audio_reorder_channels"
+extern "C" fn c_gst_audio_reorder_channels_function_(
+  p_0 : Bytes,
+  p_1 : Int32,
+  p_2 : FixedArray[Int32],
+  p_3 : FixedArray[Int32],
+) -> Bool = "mbt_gstaudio_gst_audio_reorder_channels"
 
 ///|
 /// Reorders @data from the channel positions @from to the channel
 /// positions @to. @from and @to must contain the same number of
 /// positions and the same positions, only in a different order.
-pub fn audio_reorder_channels(data : Bytes, format : AudioFormat, from : ArrayView[AudioChannelPosition], to : ArrayView[AudioChannelPosition]) -> Bool {
+pub fn audio_reorder_channels(
+  data : Bytes,
+  format : AudioFormat,
+  from : ArrayView[AudioChannelPosition],
+  to : ArrayView[AudioChannelPosition],
+) -> Bool {
   let arg_0 = data
-  let arg_2 = FixedArray::makei((from).length(), fn(idx_) { (from)[idx_].to_raw() })
-  let arg_3 = FixedArray::makei((to).length(), fn(idx_) { (to)[idx_].to_raw() })
-  let raw = c_gst_audio_reorder_channels_function_(arg_0, format.to_raw(), arg_2, arg_3)
+  let arg_2 = FixedArray::makei(from.length(), fn(idx_) { from[idx_].to_raw() })
+  let arg_3 = FixedArray::makei(to.length(), fn(idx_) { to[idx_].to_raw() })
+  let raw = c_gst_audio_reorder_channels_function_(
+    arg_0,
+    format.to_raw(),
+    arg_2,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_bytes(arg_0)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_add_audio_clipping_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : UInt64, p_3 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_add_audio_clipping_meta"
+extern "C" fn c_gst_buffer_add_audio_clipping_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : UInt64,
+  p_3 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_add_audio_clipping_meta"
 
 ///|
 /// Attaches #GstAudioClippingMeta metadata to @buffer with the given parameters.
-pub fn buffer_add_audio_clipping_meta(buffer : @Gst.Buffer, format : @Gst.Format, start : UInt64, end : UInt64) -> AudioClippingMeta {
+pub fn buffer_add_audio_clipping_meta(
+  buffer : @Gst.Buffer,
+  format : @Gst.Format,
+  start : UInt64,
+  end : UInt64,
+) -> AudioClippingMeta {
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_buffer_add_audio_clipping_meta_function_(arg_0, format.to_raw(), start, end)
+  let raw = c_gst_buffer_add_audio_clipping_meta_function_(
+    arg_0,
+    format.to_raw(),
+    start,
+    end,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => AudioClippingMeta::from_boxed(h)
@@ -8681,15 +12309,31 @@ pub fn buffer_add_audio_clipping_meta(buffer : @Gst.Buffer, format : @Gst.Format
 
 ///|
 #borrow(p_0, p_1, p_2)
-extern "C" fn c_gst_buffer_add_audio_downmix_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : FixedArray[Int], p_2 : FixedArray[Int], p_3 : Float) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_add_audio_downmix_meta"
+extern "C" fn c_gst_buffer_add_audio_downmix_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : FixedArray[Int32],
+  p_2 : FixedArray[Int32],
+  p_3 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_add_audio_downmix_meta"
 
 ///|
 /// Attaches #GstAudioDownmixMeta metadata to @buffer with the given parameters.
-pub fn buffer_add_audio_downmix_meta(buffer : @Gst.Buffer, from_position : ArrayView[AudioChannelPosition], to_position : ArrayView[AudioChannelPosition], matrix : Float) -> AudioDownmixMeta {
+pub fn buffer_add_audio_downmix_meta(
+  buffer : @Gst.Buffer,
+  from_position : ArrayView[AudioChannelPosition],
+  to_position : ArrayView[AudioChannelPosition],
+  matrix : Float,
+) -> AudioDownmixMeta {
   let arg_0 = buffer.as_boxed()
-  let arg_1 = FixedArray::makei((from_position).length(), fn(idx_) { (from_position)[idx_].to_raw() })
-  let arg_2 = FixedArray::makei((to_position).length(), fn(idx_) { (to_position)[idx_].to_raw() })
-  let raw = c_gst_buffer_add_audio_downmix_meta_function_(arg_0, arg_1, arg_2, matrix)
+  let arg_1 = FixedArray::makei(from_position.length(), fn(idx_) {
+    from_position[idx_].to_raw()
+  })
+  let arg_2 = FixedArray::makei(to_position.length(), fn(idx_) {
+    to_position[idx_].to_raw()
+  })
+  let raw = c_gst_buffer_add_audio_downmix_meta_function_(
+    arg_0, arg_1, arg_2, matrix,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => AudioDownmixMeta::from_boxed(h)
@@ -8699,38 +12343,63 @@ pub fn buffer_add_audio_downmix_meta(buffer : @Gst.Buffer, from_position : Array
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_add_audio_level_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Byte, p_2 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_add_audio_level_meta"
+extern "C" fn c_gst_buffer_add_audio_level_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Byte,
+  p_2 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_add_audio_level_meta"
 
 ///|
 /// Attaches audio level information to @buffer. (RFC 6464)
-pub fn buffer_add_audio_level_meta(buffer : @Gst.Buffer, level : Byte, voice_activity : Bool) -> AudioLevelMeta? {
+pub fn buffer_add_audio_level_meta(
+  buffer : @Gst.Buffer,
+  level : Byte,
+  voice_activity : Bool,
+) -> AudioLevelMeta? {
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_buffer_add_audio_level_meta_function_(arg_0, level, voice_activity)
+  let raw = c_gst_buffer_add_audio_level_meta_function_(
+    arg_0, level, voice_activity,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(AudioLevelMeta::from_boxed)
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_buffer_get_audio_downmix_meta_for_channels_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : FixedArray[Int]) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_get_audio_downmix_meta_for_channels"
+extern "C" fn c_gst_buffer_get_audio_downmix_meta_for_channels_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : FixedArray[Int32],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_get_audio_downmix_meta_for_channels"
 
 ///|
 /// Find the #GstAudioDownmixMeta on @buffer for the given destination
 /// channel positions.
-pub fn buffer_get_audio_downmix_meta_for_channels(buffer : @Gst.Buffer, to_position : ArrayView[AudioChannelPosition]) -> AudioDownmixMeta {
+pub fn buffer_get_audio_downmix_meta_for_channels(
+  buffer : @Gst.Buffer,
+  to_position : ArrayView[AudioChannelPosition],
+) -> AudioDownmixMeta {
   let arg_0 = buffer.as_boxed()
-  let arg_1 = FixedArray::makei((to_position).length(), fn(idx_) { (to_position)[idx_].to_raw() })
-  let raw = c_gst_buffer_get_audio_downmix_meta_for_channels_function_(arg_0, arg_1)
+  let arg_1 = FixedArray::makei(to_position.length(), fn(idx_) {
+    to_position[idx_].to_raw()
+  })
+  let raw = c_gst_buffer_get_audio_downmix_meta_for_channels_function_(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => AudioDownmixMeta::from_boxed(h)
-    None => abort("unexpected NULL from gst_buffer_get_audio_downmix_meta_for_channels")
+    None =>
+      abort(
+        "unexpected NULL from gst_buffer_get_audio_downmix_meta_for_channels",
+      )
   }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_get_audio_level_meta_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_get_audio_level_meta"
+extern "C" fn c_gst_buffer_get_audio_level_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstaudio_gst_buffer_get_audio_level_meta"
 
 ///|
 /// Find the #GstAudioLevelMeta on @buffer.
@@ -8742,14 +12411,50 @@ pub fn buffer_get_audio_level_meta(buffer : @Gst.Buffer) -> AudioLevelMeta? {
 }
 
 ///|
-extern "C" fn c_gst_dsd_convert_function_(p_0 : Byte, p_1 : Byte, p_2 : Int, p_3 : Int, p_4 : Int, p_5 : Int, p_6 : UInt64, p_7 : UInt64, p_8 : UInt64, p_9 : Int, p_10 : Bool) -> Unit = "mbt_gstaudio_gst_dsd_convert"
+extern "C" fn c_gst_dsd_convert_function_(
+  p_0 : Byte,
+  p_1 : Byte,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+  p_5 : Int32,
+  p_6 : UInt64,
+  p_7 : UInt64,
+  p_8 : UInt64,
+  p_9 : Int32,
+  p_10 : Bool,
+) -> Unit = "mbt_gstaudio_gst_dsd_convert"
 
 ///|
 /// Converts DSD data from one layout and grouping format to another.
 /// @num_bytes must be an integer multiple of the width of both input
 /// and output format. For example, if the input format is GST_DSD_FORMAT_U32LE,
-pub fn dsd_convert(input_data : Byte, output_data : Byte, input_format : DsdFormat, output_format : DsdFormat, input_layout : AudioLayout, output_layout : AudioLayout, input_plane_offsets : UInt64, output_plane_offsets : UInt64, num_dsd_bytes : UInt64, num_channels : Int, reverse_byte_bits : Bool) -> Unit {
-  c_gst_dsd_convert_function_(input_data, output_data, input_format.to_raw(), output_format.to_raw(), input_layout.to_raw(), output_layout.to_raw(), input_plane_offsets, output_plane_offsets, num_dsd_bytes, num_channels, reverse_byte_bits)
+pub fn dsd_convert(
+  input_data : Byte,
+  output_data : Byte,
+  input_format : DsdFormat,
+  output_format : DsdFormat,
+  input_layout : AudioLayout,
+  output_layout : AudioLayout,
+  input_plane_offsets : UInt64,
+  output_plane_offsets : UInt64,
+  num_dsd_bytes : UInt64,
+  num_channels : Int32,
+  reverse_byte_bits : Bool,
+) -> Unit {
+  c_gst_dsd_convert_function_(
+    input_data,
+    output_data,
+    input_format.to_raw(),
+    output_format.to_raw(),
+    input_layout.to_raw(),
+    output_layout.to_raw(),
+    input_plane_offsets,
+    output_plane_offsets,
+    num_dsd_bytes,
+    num_channels,
+    reverse_byte_bits,
+  )
 }
 
 ///|

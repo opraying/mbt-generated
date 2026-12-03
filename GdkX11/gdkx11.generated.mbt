@@ -6,12 +6,12 @@ pub(all) enum X11DeviceType {
   Logical
   Physical
   Floating
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GdkX11DeviceType` value.
-pub fn X11DeviceType::to_raw(self : X11DeviceType) -> Int {
+pub fn X11DeviceType::to_raw(self : X11DeviceType) -> Int32 {
   match self {
     Logical => 0
     Physical => 1
@@ -22,7 +22,7 @@ pub fn X11DeviceType::to_raw(self : X11DeviceType) -> Int {
 
 ///|
 /// Map a C `GdkX11DeviceType` value; unknown values become `Unknown(raw)`.
-pub fn X11DeviceType::from_raw(raw : Int) -> X11DeviceType {
+pub fn X11DeviceType::from_raw(raw : Int32) -> X11DeviceType {
   match raw {
     0 => Logical
     1 => Physical
@@ -32,7 +32,7 @@ pub fn X11DeviceType::from_raw(raw : Int) -> X11DeviceType {
 }
 
 ///|
-pub impl Eq for X11DeviceType with equal(self, other) {
+pub impl Eq for X11DeviceType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -40,7 +40,7 @@ pub impl Eq for X11DeviceType with equal(self, other) {
 pub extend X11DeviceType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11DeviceType with hash_combine(self, hasher) {
+pub impl Hash for X11DeviceType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -48,7 +48,7 @@ pub impl Hash for X11DeviceType with hash_combine(self, hasher) {
 pub extend X11DeviceType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11DeviceType with output(self, logger) {
+pub impl Show for X11DeviceType with fn output(self, logger) {
   let name = match self {
     Logical => "X11DeviceType::Logical"
     Physical => "X11DeviceType::Physical"
@@ -62,7 +62,7 @@ pub impl Show for X11DeviceType with output(self, logger) {
 pub extend X11DeviceType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11DeviceType with to_repr(self) {
+pub impl @debug.Debug for X11DeviceType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -79,45 +79,64 @@ extern "C" fn c_X11AppLaunchContext_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_a
 ///|
 /// Methods of `X11AppLaunchContext`, available on it and every subtype; `as_gdkx11_x11_app_launch_context` upcasts.
 pub(open) trait IsX11AppLaunchContext: @Gdk.IsAppLaunchContext {
-  as_gdkx11_x11_app_launch_context(Self) -> X11AppLaunchContext
+  fn as_gdkx11_x11_app_launch_context(Self) -> X11AppLaunchContext
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11AppLaunchContext with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11AppLaunchContext with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend X11AppLaunchContext with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11AppLaunchContext with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11AppLaunchContext::tap(self : X11AppLaunchContext, f : (X11AppLaunchContext) -> Unit raise?) -> X11AppLaunchContext raise? {
+pub fn X11AppLaunchContext::tap(
+  self : X11AppLaunchContext,
+  f : (X11AppLaunchContext) -> Unit raise?,
+) -> X11AppLaunchContext raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11AppLaunchContext with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11AppLaunchContext with fn from_gobject(
+  h,
+) {
   X11AppLaunchContext(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11AppLaunchContext with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11AppLaunchContext with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11AppLaunchContext_get_type())
 }
 
 ///|
-pub extend X11AppLaunchContext with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend X11AppLaunchContext with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `X11AppLaunchContext` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] X11AppLaunchContext::cast(obj : S) -> X11AppLaunchContext? {
+pub fn[S : @LinuxRuntime.IsGObject] X11AppLaunchContext::cast(
+  obj : S,
+) -> X11AppLaunchContext? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for X11AppLaunchContext with equal(self, other) {
+pub impl Eq for X11AppLaunchContext with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -125,7 +144,7 @@ pub impl Eq for X11AppLaunchContext with equal(self, other) {
 pub extend X11AppLaunchContext with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11AppLaunchContext with hash_combine(self, hasher) {
+pub impl Hash for X11AppLaunchContext with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -133,7 +152,7 @@ pub impl Hash for X11AppLaunchContext with hash_combine(self, hasher) {
 pub extend X11AppLaunchContext with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11AppLaunchContext with output(self, logger) {
+pub impl Show for X11AppLaunchContext with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -141,7 +160,7 @@ pub impl Show for X11AppLaunchContext with output(self, logger) {
 pub extend X11AppLaunchContext with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11AppLaunchContext with to_repr(self) {
+pub impl @debug.Debug for X11AppLaunchContext with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -149,23 +168,38 @@ pub impl @debug.Debug for X11AppLaunchContext with to_repr(self) {
 pub extend X11AppLaunchContext with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11AppLaunchContext for X11AppLaunchContext with as_gdkx11_x11_app_launch_context(self) {
+pub impl IsX11AppLaunchContext for X11AppLaunchContext with fn as_gdkx11_x11_app_launch_context(
+  self,
+) {
   self
 }
 
 ///|
-pub extend X11AppLaunchContext with IsX11AppLaunchContext::{as_gdkx11_x11_app_launch_context}
+pub extend X11AppLaunchContext with IsX11AppLaunchContext::{
+  as_gdkx11_x11_app_launch_context,
+}
 
 ///|
-pub impl @Gdk.IsAppLaunchContext for X11AppLaunchContext with as_gdk_app_launch_context(self) {
+pub impl @Gdk.IsAppLaunchContext for X11AppLaunchContext with fn as_gdk_app_launch_context(
+  self,
+) {
   @Gdk.AppLaunchContext::from_gobject(self.0)
 }
 
 ///|
-pub extend X11AppLaunchContext with @Gdk.IsAppLaunchContext::{as_gdk_app_launch_context, display, set_desktop, set_icon, set_icon_name, set_timestamp}
+pub extend X11AppLaunchContext with @Gdk.IsAppLaunchContext::{
+  as_gdk_app_launch_context,
+  display,
+  set_desktop,
+  set_icon,
+  set_icon_name,
+  set_timestamp,
+}
 
 ///|
-pub impl @Gio.IsAppLaunchContext for X11AppLaunchContext with as_gio_app_launch_context(self) {
+pub impl @Gio.IsAppLaunchContext for X11AppLaunchContext with fn as_gio_app_launch_context(
+  self,
+) {
   @Gio.AppLaunchContext::from_gobject(self.0)
 }
 
@@ -175,8 +209,23 @@ pub impl @Gio.IsAppLaunchContext for X11AppLaunchContext with as_gio_app_launch_
 /// so that the launcher can cancel the startup notification.
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.AppLaunchContext.launch-failed.html>
-pub fn X11AppLaunchContext::connect_launch_failed(self : X11AppLaunchContext, f : (X11AppLaunchContext, String) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsAppLaunchContext::connect_launch_failed(self, fn(s, a_0) { f(X11AppLaunchContext::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11AppLaunchContext::connect_launch_failed(
+  self : X11AppLaunchContext,
+  f : (X11AppLaunchContext, String) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsAppLaunchContext::connect_launch_failed(
+    self,
+    fn(s, a_0) {
+      f(
+        X11AppLaunchContext::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
@@ -185,8 +234,24 @@ pub fn X11AppLaunchContext::connect_launch_failed(self : X11AppLaunchContext, f 
 /// @platform_data is an GVariant dictionary mapping strings to variants
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.AppLaunchContext.launch-started.html>
-pub fn X11AppLaunchContext::connect_launch_started(self : X11AppLaunchContext, f : (X11AppLaunchContext, @Gio.AppInfo, @GLib.Variant?) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsAppLaunchContext::connect_launch_started(self, fn(s, a_0, a_1) { f(X11AppLaunchContext::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn X11AppLaunchContext::connect_launch_started(
+  self : X11AppLaunchContext,
+  f : (X11AppLaunchContext, @Gio.AppInfo, @GLib.Variant?) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsAppLaunchContext::connect_launch_started(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        X11AppLaunchContext::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
@@ -194,15 +259,41 @@ pub fn X11AppLaunchContext::connect_launch_started(self : X11AppLaunchContext, f
 /// [iface@Gio.AppInfo] is successfully launched.
 ///
 /// Docs: <https://docs.gtk.org/gio/signal.AppLaunchContext.launched.html>
-pub fn X11AppLaunchContext::connect_launched(self : X11AppLaunchContext, f : (X11AppLaunchContext, @Gio.AppInfo, @GLib.Variant) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gio.IsAppLaunchContext::connect_launched(self, fn(s, a_0, a_1) { f(X11AppLaunchContext::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn X11AppLaunchContext::connect_launched(
+  self : X11AppLaunchContext,
+  f : (X11AppLaunchContext, @Gio.AppInfo, @GLib.Variant) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gio.IsAppLaunchContext::connect_launched(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        X11AppLaunchContext::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend X11AppLaunchContext with @Gio.IsAppLaunchContext::{as_gio_app_launch_context, get_display, environment, get_startup_notify_id, launch_failed, setenv, unsetenv}
+pub extend X11AppLaunchContext with @Gio.IsAppLaunchContext::{
+  as_gio_app_launch_context,
+  get_display,
+  environment,
+  get_startup_notify_id,
+  launch_failed,
+  setenv,
+  unsetenv,
+}
 
 ///|
-pub impl @GObject.IsObject for X11AppLaunchContext with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11AppLaunchContext with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -211,12 +302,46 @@ pub impl @GObject.IsObject for X11AppLaunchContext with as_gobject_object(self) 
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11AppLaunchContext::connect_notify(self : X11AppLaunchContext, f : (X11AppLaunchContext, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11AppLaunchContext::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11AppLaunchContext::connect_notify(
+  self : X11AppLaunchContext,
+  f : (X11AppLaunchContext, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        X11AppLaunchContext::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11AppLaunchContext with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11AppLaunchContext with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk4-x11/class.X11DeviceManagerXI2.html>
@@ -228,45 +353,64 @@ extern "C" fn c_X11DeviceManagerXI2_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_d
 ///|
 /// Methods of `X11DeviceManagerXI2`, available on it and every subtype; `as_gdkx11_x11_device_manager_xi2` upcasts.
 pub(open) trait IsX11DeviceManagerXI2: @GObject.IsObject {
-  as_gdkx11_x11_device_manager_xi2(Self) -> X11DeviceManagerXI2
+  fn as_gdkx11_x11_device_manager_xi2(Self) -> X11DeviceManagerXI2
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11DeviceManagerXI2 with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11DeviceManagerXI2 with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend X11DeviceManagerXI2 with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11DeviceManagerXI2 with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11DeviceManagerXI2::tap(self : X11DeviceManagerXI2, f : (X11DeviceManagerXI2) -> Unit raise?) -> X11DeviceManagerXI2 raise? {
+pub fn X11DeviceManagerXI2::tap(
+  self : X11DeviceManagerXI2,
+  f : (X11DeviceManagerXI2) -> Unit raise?,
+) -> X11DeviceManagerXI2 raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11DeviceManagerXI2 with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11DeviceManagerXI2 with fn from_gobject(
+  h,
+) {
   X11DeviceManagerXI2(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11DeviceManagerXI2 with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11DeviceManagerXI2 with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11DeviceManagerXI2_get_type())
 }
 
 ///|
-pub extend X11DeviceManagerXI2 with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend X11DeviceManagerXI2 with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `X11DeviceManagerXI2` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] X11DeviceManagerXI2::cast(obj : S) -> X11DeviceManagerXI2? {
+pub fn[S : @LinuxRuntime.IsGObject] X11DeviceManagerXI2::cast(
+  obj : S,
+) -> X11DeviceManagerXI2? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for X11DeviceManagerXI2 with equal(self, other) {
+pub impl Eq for X11DeviceManagerXI2 with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -274,7 +418,7 @@ pub impl Eq for X11DeviceManagerXI2 with equal(self, other) {
 pub extend X11DeviceManagerXI2 with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11DeviceManagerXI2 with hash_combine(self, hasher) {
+pub impl Hash for X11DeviceManagerXI2 with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -282,7 +426,7 @@ pub impl Hash for X11DeviceManagerXI2 with hash_combine(self, hasher) {
 pub extend X11DeviceManagerXI2 with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11DeviceManagerXI2 with output(self, logger) {
+pub impl Show for X11DeviceManagerXI2 with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -290,7 +434,7 @@ pub impl Show for X11DeviceManagerXI2 with output(self, logger) {
 pub extend X11DeviceManagerXI2 with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11DeviceManagerXI2 with to_repr(self) {
+pub impl @debug.Debug for X11DeviceManagerXI2 with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -298,15 +442,21 @@ pub impl @debug.Debug for X11DeviceManagerXI2 with to_repr(self) {
 pub extend X11DeviceManagerXI2 with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11DeviceManagerXI2 for X11DeviceManagerXI2 with as_gdkx11_x11_device_manager_xi2(self) {
+pub impl IsX11DeviceManagerXI2 for X11DeviceManagerXI2 with fn as_gdkx11_x11_device_manager_xi2(
+  self,
+) {
   self
 }
 
 ///|
-pub extend X11DeviceManagerXI2 with IsX11DeviceManagerXI2::{as_gdkx11_x11_device_manager_xi2}
+pub extend X11DeviceManagerXI2 with IsX11DeviceManagerXI2::{
+  as_gdkx11_x11_device_manager_xi2,
+}
 
 ///|
-pub impl @GObject.IsObject for X11DeviceManagerXI2 with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11DeviceManagerXI2 with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -315,12 +465,46 @@ pub impl @GObject.IsObject for X11DeviceManagerXI2 with as_gobject_object(self) 
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11DeviceManagerXI2::connect_notify(self : X11DeviceManagerXI2, f : (X11DeviceManagerXI2, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11DeviceManagerXI2::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11DeviceManagerXI2::connect_notify(
+  self : X11DeviceManagerXI2,
+  f : (X11DeviceManagerXI2, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        X11DeviceManagerXI2::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11DeviceManagerXI2 with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11DeviceManagerXI2 with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk4-x11/class.X11DeviceXI2.html>
@@ -332,45 +516,60 @@ extern "C" fn c_X11DeviceXI2_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_device_x
 ///|
 /// Methods of `X11DeviceXI2`, available on it and every subtype; `as_gdkx11_x11_device_xi2` upcasts.
 pub(open) trait IsX11DeviceXI2: @Gdk.IsDevice {
-  as_gdkx11_x11_device_xi2(Self) -> X11DeviceXI2
+  fn as_gdkx11_x11_device_xi2(Self) -> X11DeviceXI2
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11DeviceXI2 with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11DeviceXI2 with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend X11DeviceXI2 with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11DeviceXI2 with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11DeviceXI2::tap(self : X11DeviceXI2, f : (X11DeviceXI2) -> Unit raise?) -> X11DeviceXI2 raise? {
+pub fn X11DeviceXI2::tap(
+  self : X11DeviceXI2,
+  f : (X11DeviceXI2) -> Unit raise?,
+) -> X11DeviceXI2 raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11DeviceXI2 with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11DeviceXI2 with fn from_gobject(h) {
   X11DeviceXI2(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11DeviceXI2 with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11DeviceXI2 with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11DeviceXI2_get_type())
 }
 
 ///|
-pub extend X11DeviceXI2 with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend X11DeviceXI2 with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `X11DeviceXI2` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] X11DeviceXI2::cast(obj : S) -> X11DeviceXI2? {
+pub fn[S : @LinuxRuntime.IsGObject] X11DeviceXI2::cast(
+  obj : S,
+) -> X11DeviceXI2? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for X11DeviceXI2 with equal(self, other) {
+pub impl Eq for X11DeviceXI2 with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -378,7 +577,7 @@ pub impl Eq for X11DeviceXI2 with equal(self, other) {
 pub extend X11DeviceXI2 with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11DeviceXI2 with hash_combine(self, hasher) {
+pub impl Hash for X11DeviceXI2 with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -386,7 +585,7 @@ pub impl Hash for X11DeviceXI2 with hash_combine(self, hasher) {
 pub extend X11DeviceXI2 with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11DeviceXI2 with output(self, logger) {
+pub impl Show for X11DeviceXI2 with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -394,7 +593,7 @@ pub impl Show for X11DeviceXI2 with output(self, logger) {
 pub extend X11DeviceXI2 with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11DeviceXI2 with to_repr(self) {
+pub impl @debug.Debug for X11DeviceXI2 with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -402,7 +601,7 @@ pub impl @debug.Debug for X11DeviceXI2 with to_repr(self) {
 pub extend X11DeviceXI2 with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11DeviceXI2 for X11DeviceXI2 with as_gdkx11_x11_device_xi2(self) {
+pub impl IsX11DeviceXI2 for X11DeviceXI2 with fn as_gdkx11_x11_device_xi2(self) {
   self
 }
 
@@ -410,7 +609,7 @@ pub impl IsX11DeviceXI2 for X11DeviceXI2 with as_gdkx11_x11_device_xi2(self) {
 pub extend X11DeviceXI2 with IsX11DeviceXI2::{as_gdkx11_x11_device_xi2}
 
 ///|
-pub impl @Gdk.IsDevice for X11DeviceXI2 with as_gdk_device(self) {
+pub impl @Gdk.IsDevice for X11DeviceXI2 with fn as_gdk_device(self) {
   @Gdk.Device::from_gobject(self.0)
 }
 
@@ -418,23 +617,62 @@ pub impl @Gdk.IsDevice for X11DeviceXI2 with as_gdk_device(self) {
 /// Emitted either when the number of either axes or keys changes.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Device.changed.html>
-pub fn X11DeviceXI2::connect_changed(self : X11DeviceXI2, f : (X11DeviceXI2) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDevice::connect_changed(self, fn(s) { f(X11DeviceXI2::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn X11DeviceXI2::connect_changed(
+  self : X11DeviceXI2,
+  f : (X11DeviceXI2) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDevice::connect_changed(
+    self,
+    fn(s) {
+      f(X11DeviceXI2::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted on pen/eraser devices whenever tools enter or leave proximity.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Device.tool-changed.html>
-pub fn X11DeviceXI2::connect_tool_changed(self : X11DeviceXI2, f : (X11DeviceXI2, @Gdk.DeviceTool) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDevice::connect_tool_changed(self, fn(s, a_0) { f(X11DeviceXI2::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11DeviceXI2::connect_tool_changed(
+  self : X11DeviceXI2,
+  f : (X11DeviceXI2, @Gdk.DeviceTool) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDevice::connect_tool_changed(
+    self,
+    fn(s, a_0) {
+      f(X11DeviceXI2::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend X11DeviceXI2 with @Gdk.IsDevice::{as_gdk_device, caps_lock_state, device_tool, direction, display, has_cursor, modifier_state, name, num_lock_state, num_touches, product_id, scroll_lock_state, seat, source, surface_at_position, timestamp, vendor_id, has_bidi_layouts}
+pub extend X11DeviceXI2 with @Gdk.IsDevice::{
+  as_gdk_device,
+  caps_lock_state,
+  device_tool,
+  direction,
+  display,
+  has_cursor,
+  modifier_state,
+  name,
+  num_lock_state,
+  num_touches,
+  product_id,
+  scroll_lock_state,
+  seat,
+  source,
+  surface_at_position,
+  timestamp,
+  vendor_id,
+  has_bidi_layouts,
+}
 
 ///|
-pub impl @GObject.IsObject for X11DeviceXI2 with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11DeviceXI2 with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -443,12 +681,41 @@ pub impl @GObject.IsObject for X11DeviceXI2 with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11DeviceXI2::connect_notify(self : X11DeviceXI2, f : (X11DeviceXI2, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11DeviceXI2::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11DeviceXI2::connect_notify(
+  self : X11DeviceXI2,
+  f : (X11DeviceXI2, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(X11DeviceXI2::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11DeviceXI2 with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11DeviceXI2 with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk4-x11/class.X11Display.html>
@@ -460,96 +727,98 @@ extern "C" fn c_X11Display_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_display_ge
 ///|
 /// Methods of `X11Display`, available on it and every subtype; `as_gdkx11_x11_display` upcasts.
 pub(open) trait IsX11Display: @Gdk.IsDisplay {
-  as_gdkx11_x11_display(Self) -> X11Display
+  fn as_gdkx11_x11_display(Self) -> X11Display
   /// Pops the error trap pushed by gdk_x11_display_error_trap_push().
   /// Will XSync() if necessary and will always block until
   /// the error is known to have occurred or not occurred,
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.error_trap_pop.html>
-  error_trap_pop(Self) -> Int = _
+  fn error_trap_pop(Self) -> Int32 = _
   /// Pops the error trap pushed by gdk_x11_display_error_trap_push().
   /// Does not block to see if an error occurred; merely records the
   /// range of requests to ignore errors for, and ignores those errors
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.error_trap_pop_ignored.html>
-  error_trap_pop_ignored(Self) -> Unit = _
+  fn error_trap_pop_ignored(Self) -> Unit = _
   /// Begins a range of X requests on @display for which X error events
   /// will be ignored. Unignored errors (when no trap is pushed) will abort
   /// the application. Use gdk_x11_display_error_trap_pop() or
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.error_trap_push.html>
-  error_trap_push(Self) -> Unit = _
+  fn error_trap_push(Self) -> Unit = _
   /// Returns the default group leader surface for all toplevel surfaces
   /// on @display. This surface is implicitly created by GDK.
   /// See gdk_x11_surface_set_group().
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.get_default_group.html>
-  default_group(Self) -> @Gdk.Surface = _
+  fn default_group(Self) -> @Gdk.Surface = _
   /// Retrieves the version of the EGL implementation.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.get_egl_version.html>
-  egl_version(Self) -> (Int, Int)? = _
+  fn egl_version(Self) -> (Int32, Int32)? = _
   /// Retrieves the version of the GLX implementation.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.get_glx_version.html>
-  glx_version(Self) -> (Int, Int)? = _
+  fn glx_version(Self) -> (Int32, Int32)? = _
   /// Gets the primary monitor for the display.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.get_primary_monitor.html>
-  primary_monitor(Self) -> @Gdk.Monitor = _
+  fn primary_monitor(Self) -> @Gdk.Monitor = _
   /// Retrieves the `GdkX11Screen` of the @display.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.get_screen.html>
-  screen(Self) -> X11Screen = _
+  fn screen(Self) -> X11Screen = _
   /// Gets the startup notification ID for a display.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.get_startup_notification_id.html>
-  startup_notification_id(Self) -> String = _
+  fn startup_notification_id(Self) -> String = _
   /// Returns the timestamp of the last user interaction on
   /// @display. The timestamp is taken from events caused
   /// by user interaction such as key presses or pointer
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.get_user_time.html>
-  user_time(Self) -> UInt = _
+  fn user_time(Self) -> UInt32 = _
   /// Call XGrabServer() on @display.
   /// To ungrab the display again, use gdk_x11_display_ungrab().
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.grab.html>
-  grab(Self) -> Unit = _
+  fn grab(Self) -> Unit = _
   /// Sets the cursor theme from which the images for cursor
   /// should be taken.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.set_cursor_theme.html>
-  set_cursor_theme(Self, String?, Int) -> Unit = _
+  fn set_cursor_theme(Self, String?, Int32) -> Unit = _
   /// Sets the startup notification ID for a display.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.set_startup_notification_id.html>
-  set_startup_notification_id(Self, String) -> Unit = _
+  fn set_startup_notification_id(Self, String) -> Unit = _
   /// Forces a specific window scale for all windows on this display,
   /// instead of using the default or user configured scale. This
   /// is can be used to disable scaling support by setting @scale to
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.set_surface_scale.html>
-  set_surface_scale(Self, Int) -> Unit = _
+  fn set_surface_scale(Self, Int32) -> Unit = _
   /// Convert a text string from the encoding as it is stored
   /// in a property into an array of strings in the encoding of
   /// the current locale. (The elements of the array represent the
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.text_property_to_text_list.html>
-  text_property_to_text_list(Self, String, Int, Byte, Int, String) -> Int = _
+  fn text_property_to_text_list(Self, String, Int32, Byte, Int32, String) -> Int32 = _
   /// Ungrab @display after it has been grabbed with
   /// gdk_x11_display_grab().
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Display.ungrab.html>
-  ungrab(Self) -> Unit = _
+  fn ungrab(Self) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_error_trap_pop_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkx11_gdk_x11_display_error_trap_pop"
+extern "C" fn c_gdk_x11_display_error_trap_pop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkx11_gdk_x11_display_error_trap_pop"
 
 ///|
-impl IsX11Display with error_trap_pop(self) {
+impl IsX11Display with fn error_trap_pop(self) {
   let self_h = self.as_gdkx11_x11_display().0
   let raw = c_gdk_x11_display_error_trap_pop_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -558,10 +827,12 @@ impl IsX11Display with error_trap_pop(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_error_trap_pop_ignored_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gdkx11_gdk_x11_display_error_trap_pop_ignored"
+extern "C" fn c_gdk_x11_display_error_trap_pop_ignored_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gdkx11_gdk_x11_display_error_trap_pop_ignored"
 
 ///|
-impl IsX11Display with error_trap_pop_ignored(self) {
+impl IsX11Display with fn error_trap_pop_ignored(self) {
   let self_h = self.as_gdkx11_x11_display().0
   c_gdk_x11_display_error_trap_pop_ignored_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -569,10 +840,12 @@ impl IsX11Display with error_trap_pop_ignored(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_error_trap_push_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gdkx11_gdk_x11_display_error_trap_push"
+extern "C" fn c_gdk_x11_display_error_trap_push_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gdkx11_gdk_x11_display_error_trap_push"
 
 ///|
-impl IsX11Display with error_trap_push(self) {
+impl IsX11Display with fn error_trap_push(self) {
   let self_h = self.as_gdkx11_x11_display().0
   c_gdk_x11_display_error_trap_push_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -580,10 +853,12 @@ impl IsX11Display with error_trap_push(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_get_default_group_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_display_get_default_group"
+extern "C" fn c_gdk_x11_display_get_default_group_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_display_get_default_group"
 
 ///|
-impl IsX11Display with default_group(self) {
+impl IsX11Display with fn default_group(self) {
   let self_h = self.as_gdkx11_x11_display().0
   let raw = c_gdk_x11_display_get_default_group_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -595,36 +870,52 @@ impl IsX11Display with default_group(self) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gdk_x11_display_get_egl_version_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gdkx11_gdk_x11_display_get_egl_version"
+extern "C" fn c_gdk_x11_display_get_egl_version_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gdkx11_gdk_x11_display_get_egl_version"
 
 ///|
-impl IsX11Display with egl_version(self) {
+impl IsX11Display with fn egl_version(self) {
   let self_h = self.as_gdkx11_x11_display().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let raw = c_gdk_x11_display_get_egl_version_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].to_int())) } else { None }
+  if raw {
+    Some((out_buf[0].to_int(), out_buf[1].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gdk_x11_display_get_glx_version_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gdkx11_gdk_x11_display_get_glx_version"
+extern "C" fn c_gdk_x11_display_get_glx_version_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gdkx11_gdk_x11_display_get_glx_version"
 
 ///|
-impl IsX11Display with glx_version(self) {
+impl IsX11Display with fn glx_version(self) {
   let self_h = self.as_gdkx11_x11_display().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let raw = c_gdk_x11_display_get_glx_version_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].to_int())) } else { None }
+  if raw {
+    Some((out_buf[0].to_int(), out_buf[1].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_get_primary_monitor_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_display_get_primary_monitor"
+extern "C" fn c_gdk_x11_display_get_primary_monitor_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_display_get_primary_monitor"
 
 ///|
-impl IsX11Display with primary_monitor(self) {
+impl IsX11Display with fn primary_monitor(self) {
   let self_h = self.as_gdkx11_x11_display().0
   let raw = c_gdk_x11_display_get_primary_monitor_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -636,10 +927,12 @@ impl IsX11Display with primary_monitor(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_get_screen_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_display_get_screen"
+extern "C" fn c_gdk_x11_display_get_screen_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_display_get_screen"
 
 ///|
-impl IsX11Display with screen(self) {
+impl IsX11Display with fn screen(self) {
   let self_h = self.as_gdkx11_x11_display().0
   let raw = c_gdk_x11_display_get_screen_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -651,10 +944,12 @@ impl IsX11Display with screen(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_get_startup_notification_id_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_gdkx11_gdk_x11_display_get_startup_notification_id"
+extern "C" fn c_gdk_x11_display_get_startup_notification_id_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_gdkx11_gdk_x11_display_get_startup_notification_id"
 
 ///|
-impl IsX11Display with startup_notification_id(self) {
+impl IsX11Display with fn startup_notification_id(self) {
   let self_h = self.as_gdkx11_x11_display().0
   let raw = c_gdk_x11_display_get_startup_notification_id_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -663,10 +958,12 @@ impl IsX11Display with startup_notification_id(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_get_user_time_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gdkx11_gdk_x11_display_get_user_time"
+extern "C" fn c_gdk_x11_display_get_user_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gdkx11_gdk_x11_display_get_user_time"
 
 ///|
-impl IsX11Display with user_time(self) {
+impl IsX11Display with fn user_time(self) {
   let self_h = self.as_gdkx11_x11_display().0
   let raw = c_gdk_x11_display_get_user_time_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -675,10 +972,12 @@ impl IsX11Display with user_time(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_grab_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gdkx11_gdk_x11_display_grab"
+extern "C" fn c_gdk_x11_display_grab_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gdkx11_gdk_x11_display_grab"
 
 ///|
-impl IsX11Display with grab(self) {
+impl IsX11Display with fn grab(self) {
   let self_h = self.as_gdkx11_x11_display().0
   c_gdk_x11_display_grab_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -686,10 +985,14 @@ impl IsX11Display with grab(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_x11_display_set_cursor_theme_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int) -> Unit = "mbt_gdkx11_gdk_x11_display_set_cursor_theme"
+extern "C" fn c_gdk_x11_display_set_cursor_theme_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int32,
+) -> Unit = "mbt_gdkx11_gdk_x11_display_set_cursor_theme"
 
 ///|
-impl IsX11Display with set_cursor_theme(self, theme : String?, size : Int) {
+impl IsX11Display with fn set_cursor_theme(self, theme : String?, size : Int32) {
   let self_h = self.as_gdkx11_x11_display().0
   let arg_0 = @LinuxRuntime.string_or_null(theme)
   c_gdk_x11_display_set_cursor_theme_method_(self_h, arg_0, size)
@@ -699,10 +1002,13 @@ impl IsX11Display with set_cursor_theme(self, theme : String?, size : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_x11_display_set_startup_notification_id_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_gdkx11_gdk_x11_display_set_startup_notification_id"
+extern "C" fn c_gdk_x11_display_set_startup_notification_id_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_gdkx11_gdk_x11_display_set_startup_notification_id"
 
 ///|
-impl IsX11Display with set_startup_notification_id(self, startup_id : String) {
+impl IsX11Display with fn set_startup_notification_id(self, startup_id : String) {
   let self_h = self.as_gdkx11_x11_display().0
   let arg_0 = startup_id
   c_gdk_x11_display_set_startup_notification_id_method_(self_h, arg_0)
@@ -712,10 +1018,13 @@ impl IsX11Display with set_startup_notification_id(self, startup_id : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_set_surface_scale_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gdkx11_gdk_x11_display_set_surface_scale"
+extern "C" fn c_gdk_x11_display_set_surface_scale_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gdkx11_gdk_x11_display_set_surface_scale"
 
 ///|
-impl IsX11Display with set_surface_scale(self, scale : Int) {
+impl IsX11Display with fn set_surface_scale(self, scale : Int32) {
   let self_h = self.as_gdkx11_x11_display().0
   c_gdk_x11_display_set_surface_scale_method_(self_h, scale)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -723,14 +1032,30 @@ impl IsX11Display with set_surface_scale(self, scale : Int) {
 
 ///|
 #borrow(self_h, p_0, p_4)
-extern "C" fn c_gdk_x11_display_text_property_to_text_list_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int, p_2 : Byte, p_3 : Int, p_4 : String) -> Int = "mbt_gdkx11_gdk_x11_display_text_property_to_text_list"
+extern "C" fn c_gdk_x11_display_text_property_to_text_list_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Byte,
+  p_3 : Int32,
+  p_4 : String,
+) -> Int32 = "mbt_gdkx11_gdk_x11_display_text_property_to_text_list"
 
 ///|
-impl IsX11Display with text_property_to_text_list(self, encoding : String, format : Int, text : Byte, length : Int, list : String) {
+impl IsX11Display with fn text_property_to_text_list(
+  self,
+  encoding : String,
+  format : Int32,
+  text : Byte,
+  length : Int32,
+  list : String,
+) {
   let self_h = self.as_gdkx11_x11_display().0
   let arg_0 = encoding
   let arg_4 = list
-  let raw = c_gdk_x11_display_text_property_to_text_list_method_(self_h, arg_0, format, text, length, arg_4)
+  let raw = c_gdk_x11_display_text_property_to_text_list_method_(
+    self_h, arg_0, format, text, length, arg_4,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.keep_alive_string(arg_4)
@@ -739,10 +1064,12 @@ impl IsX11Display with text_property_to_text_list(self, encoding : String, forma
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_display_ungrab_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gdkx11_gdk_x11_display_ungrab"
+extern "C" fn c_gdk_x11_display_ungrab_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gdkx11_gdk_x11_display_ungrab"
 
 ///|
-impl IsX11Display with ungrab(self) {
+impl IsX11Display with fn ungrab(self) {
   let self_h = self.as_gdkx11_x11_display().0
   c_gdk_x11_display_ungrab_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -750,7 +1077,9 @@ impl IsX11Display with ungrab(self) {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_x11_display_open_function_X11Display(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_display_open"
+extern "C" fn c_gdk_x11_display_open_function_X11Display(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_display_open"
 
 ///|
 /// Tries to open a new display to the X server given by
@@ -767,13 +1096,19 @@ pub fn X11Display::open_(display_name : String?) -> @Gdk.Display? {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gdk_x11_display_set_program_class_function_X11Display(p_0 : @LinuxRuntime.GObjectHandle, p_1 : String) -> Unit = "mbt_gdkx11_gdk_x11_display_set_program_class"
+extern "C" fn c_gdk_x11_display_set_program_class_function_X11Display(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : String,
+) -> Unit = "mbt_gdkx11_gdk_x11_display_set_program_class"
 
 ///|
 /// Sets the program class.
 ///
 /// Docs: <https://docs.gtk.org/gdk4-x11/type_func.X11Display.set_program_class.html>
-pub fn X11Display::set_program_class(display : &@Gdk.IsDisplay, program_class : String) -> Unit {
+pub fn X11Display::set_program_class(
+  display : &@Gdk.IsDisplay,
+  program_class : String,
+) -> Unit {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(display)
   let arg_1 = program_class
   c_gdk_x11_display_set_program_class_function_X11Display(arg_0, arg_1)
@@ -782,32 +1117,45 @@ pub fn X11Display::set_program_class(display : &@Gdk.IsDisplay, program_class : 
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11Display with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11Display with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend X11Display with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11Display with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11Display::tap(self : X11Display, f : (X11Display) -> Unit raise?) -> X11Display raise? {
+pub fn X11Display::tap(
+  self : X11Display,
+  f : (X11Display) -> Unit raise?,
+) -> X11Display raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Display with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11Display with fn from_gobject(h) {
   X11Display(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Display with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11Display with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11Display_get_type())
 }
 
 ///|
-pub extend X11Display with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend X11Display with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `X11Display` or a subtype (implements it, for interfaces).
@@ -816,7 +1164,7 @@ pub fn[S : @LinuxRuntime.IsGObject] X11Display::cast(obj : S) -> X11Display? {
 }
 
 ///|
-pub impl Eq for X11Display with equal(self, other) {
+pub impl Eq for X11Display with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -824,7 +1172,7 @@ pub impl Eq for X11Display with equal(self, other) {
 pub extend X11Display with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11Display with hash_combine(self, hasher) {
+pub impl Hash for X11Display with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -832,7 +1180,7 @@ pub impl Hash for X11Display with hash_combine(self, hasher) {
 pub extend X11Display with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11Display with output(self, logger) {
+pub impl Show for X11Display with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -840,7 +1188,7 @@ pub impl Show for X11Display with output(self, logger) {
 pub extend X11Display with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11Display with to_repr(self) {
+pub impl @debug.Debug for X11Display with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -848,15 +1196,33 @@ pub impl @debug.Debug for X11Display with to_repr(self) {
 pub extend X11Display with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11Display for X11Display with as_gdkx11_x11_display(self) {
+pub impl IsX11Display for X11Display with fn as_gdkx11_x11_display(self) {
   self
 }
 
 ///|
-pub extend X11Display with IsX11Display::{as_gdkx11_x11_display, error_trap_pop, error_trap_pop_ignored, error_trap_push, default_group, egl_version, glx_version, primary_monitor, screen, startup_notification_id, user_time, grab, set_cursor_theme, set_startup_notification_id, set_surface_scale, text_property_to_text_list, ungrab}
+pub extend X11Display with IsX11Display::{
+  as_gdkx11_x11_display,
+  error_trap_pop,
+  error_trap_pop_ignored,
+  error_trap_push,
+  default_group,
+  egl_version,
+  glx_version,
+  primary_monitor,
+  screen,
+  startup_notification_id,
+  user_time,
+  grab,
+  set_cursor_theme,
+  set_startup_notification_id,
+  set_surface_scale,
+  text_property_to_text_list,
+  ungrab,
+}
 
 ///|
-pub impl @Gdk.IsDisplay for X11Display with as_gdk_display(self) {
+pub impl @Gdk.IsDisplay for X11Display with fn as_gdk_display(self) {
   @Gdk.Display::from_gobject(self.0)
 }
 
@@ -864,47 +1230,124 @@ pub impl @Gdk.IsDisplay for X11Display with as_gdk_display(self) {
 /// Emitted when the connection to the windowing system for @display is closed.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.closed.html>
-pub fn X11Display::connect_closed(self : X11Display, f : (X11Display, Bool) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_closed(self, fn(s, a_0) { f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11Display::connect_closed(
+  self : X11Display,
+  f : (X11Display, Bool) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_closed(
+    self,
+    fn(s, a_0) {
+      f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when the connection to the windowing system for @display is opened.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.opened.html>
-pub fn X11Display::connect_opened(self : X11Display, f : (X11Display) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_opened(self, fn(s) { f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn X11Display::connect_opened(
+  self : X11Display,
+  f : (X11Display) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_opened(
+    self,
+    fn(s) {
+      f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted whenever a new seat is made known to the windowing system.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.seat-added.html>
-pub fn X11Display::connect_seat_added(self : X11Display, f : (X11Display, @Gdk.Seat) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_seat_added(self, fn(s, a_0) { f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11Display::connect_seat_added(
+  self : X11Display,
+  f : (X11Display, @Gdk.Seat) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_seat_added(
+    self,
+    fn(s, a_0) {
+      f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted whenever a seat is removed by the windowing system.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.seat-removed.html>
-pub fn X11Display::connect_seat_removed(self : X11Display, f : (X11Display, @Gdk.Seat) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_seat_removed(self, fn(s, a_0) { f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11Display::connect_seat_removed(
+  self : X11Display,
+  f : (X11Display, @Gdk.Seat) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_seat_removed(
+    self,
+    fn(s, a_0) {
+      f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted whenever a setting changes its value.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Display.setting-changed.html>
-pub fn X11Display::connect_setting_changed(self : X11Display, f : (X11Display, String) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDisplay::connect_setting_changed(self, fn(s, a_0) { f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11Display::connect_setting_changed(
+  self : X11Display,
+  f : (X11Display, String) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDisplay::connect_setting_changed(
+    self,
+    fn(s, a_0) {
+      f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend X11Display with @Gdk.IsDisplay::{as_gdk_display, beep, close, create_gl_context, device_is_grabbed, flush, app_launch_context, clipboard, default_seat, dmabuf_formats, get_monitor_at_surface, monitors, name, primary_clipboard, get_setting, is_closed, is_composited, is_rgba, list_seats, notify_startup_complete, prepare_gl, put_event, supports_input_shapes, supports_shadow_width, sync, translate_key}
+pub extend X11Display with @Gdk.IsDisplay::{
+  as_gdk_display,
+  beep,
+  close,
+  create_gl_context,
+  device_is_grabbed,
+  flush,
+  app_launch_context,
+  clipboard,
+  default_seat,
+  dmabuf_formats,
+  get_monitor_at_surface,
+  monitors,
+  name,
+  primary_clipboard,
+  get_setting,
+  is_closed,
+  is_composited,
+  is_rgba,
+  list_seats,
+  notify_startup_complete,
+  prepare_gl,
+  put_event,
+  supports_input_shapes,
+  supports_shadow_width,
+  sync,
+  translate_key,
+}
 
 ///|
-pub impl @GObject.IsObject for X11Display with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11Display with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -913,12 +1356,41 @@ pub impl @GObject.IsObject for X11Display with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11Display::connect_notify(self : X11Display, f : (X11Display, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11Display::connect_notify(
+  self : X11Display,
+  f : (X11Display, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(X11Display::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11Display with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11Display with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk4-x11/class.X11Drag.html>
@@ -930,31 +1402,41 @@ extern "C" fn c_X11Drag_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_drag_get_type
 ///|
 /// Methods of `X11Drag`, available on it and every subtype; `as_gdkx11_x11_drag` upcasts.
 pub(open) trait IsX11Drag: @Gdk.IsDrag {
-  as_gdkx11_x11_drag(Self) -> X11Drag
+  fn as_gdkx11_x11_drag(Self) -> X11Drag
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11Drag with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11Drag with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend X11Drag with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11Drag with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11Drag::tap(self : X11Drag, f : (X11Drag) -> Unit raise?) -> X11Drag raise? {
+pub fn X11Drag::tap(
+  self : X11Drag,
+  f : (X11Drag) -> Unit raise?,
+) -> X11Drag raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Drag with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11Drag with fn from_gobject(h) {
   X11Drag(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Drag with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11Drag with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11Drag_get_type())
 }
 
@@ -968,7 +1450,7 @@ pub fn[S : @LinuxRuntime.IsGObject] X11Drag::cast(obj : S) -> X11Drag? {
 }
 
 ///|
-pub impl Eq for X11Drag with equal(self, other) {
+pub impl Eq for X11Drag with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -976,7 +1458,7 @@ pub impl Eq for X11Drag with equal(self, other) {
 pub extend X11Drag with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11Drag with hash_combine(self, hasher) {
+pub impl Hash for X11Drag with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -984,7 +1466,7 @@ pub impl Hash for X11Drag with hash_combine(self, hasher) {
 pub extend X11Drag with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11Drag with output(self, logger) {
+pub impl Show for X11Drag with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -992,7 +1474,7 @@ pub impl Show for X11Drag with output(self, logger) {
 pub extend X11Drag with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11Drag with to_repr(self) {
+pub impl @debug.Debug for X11Drag with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1000,7 +1482,7 @@ pub impl @debug.Debug for X11Drag with to_repr(self) {
 pub extend X11Drag with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11Drag for X11Drag with as_gdkx11_x11_drag(self) {
+pub impl IsX11Drag for X11Drag with fn as_gdkx11_x11_drag(self) {
   self
 }
 
@@ -1008,7 +1490,7 @@ pub impl IsX11Drag for X11Drag with as_gdkx11_x11_drag(self) {
 pub extend X11Drag with IsX11Drag::{as_gdkx11_x11_drag}
 
 ///|
-pub impl @Gdk.IsDrag for X11Drag with as_gdk_drag(self) {
+pub impl @Gdk.IsDrag for X11Drag with fn as_gdk_drag(self) {
   @Gdk.Drag::from_gobject(self.0)
 }
 
@@ -1016,31 +1498,69 @@ pub impl @Gdk.IsDrag for X11Drag with as_gdk_drag(self) {
 /// Emitted when the drag operation is cancelled.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Drag.cancel.html>
-pub fn X11Drag::connect_cancel(self : X11Drag, f : (X11Drag, @Gdk.DragCancelReason) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDrag::connect_cancel(self, fn(s, a_0) { f(X11Drag::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11Drag::connect_cancel(
+  self : X11Drag,
+  f : (X11Drag, @Gdk.DragCancelReason) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDrag::connect_cancel(
+    self,
+    fn(s, a_0) {
+      f(X11Drag::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when the destination side has finished reading all data.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Drag.dnd-finished.html>
-pub fn X11Drag::connect_dnd_finished(self : X11Drag, f : (X11Drag) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDrag::connect_dnd_finished(self, fn(s) { f(X11Drag::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn X11Drag::connect_dnd_finished(
+  self : X11Drag,
+  f : (X11Drag) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDrag::connect_dnd_finished(
+    self,
+    fn(s) { f(X11Drag::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when the drop operation is performed on an accepting client.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Drag.drop-performed.html>
-pub fn X11Drag::connect_drop_performed(self : X11Drag, f : (X11Drag) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsDrag::connect_drop_performed(self, fn(s) { f(X11Drag::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn X11Drag::connect_drop_performed(
+  self : X11Drag,
+  f : (X11Drag) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsDrag::connect_drop_performed(
+    self,
+    fn(s) { f(X11Drag::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
-pub extend X11Drag with @Gdk.IsDrag::{as_gdk_drag, drop_done, actions, content, device, display, drag_surface, formats, selected_action, surface, set_hotspot}
+pub extend X11Drag with @Gdk.IsDrag::{
+  as_gdk_drag,
+  drop_done,
+  actions,
+  content,
+  device,
+  display,
+  drag_surface,
+  formats,
+  selected_action,
+  surface,
+  set_hotspot,
+}
 
 ///|
-pub impl @GObject.IsObject for X11Drag with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11Drag with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1049,12 +1569,41 @@ pub impl @GObject.IsObject for X11Drag with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11Drag::connect_notify(self : X11Drag, f : (X11Drag, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11Drag::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11Drag::connect_notify(
+  self : X11Drag,
+  f : (X11Drag, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(X11Drag::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11Drag with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11Drag with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk4-x11/class.X11GLContext.html>
@@ -1066,45 +1615,60 @@ extern "C" fn c_X11GLContext_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_gl_conte
 ///|
 /// Methods of `X11GLContext`, available on it and every subtype; `as_gdkx11_x11_gl_context` upcasts.
 pub(open) trait IsX11GLContext: @Gdk.IsGLContext {
-  as_gdkx11_x11_gl_context(Self) -> X11GLContext
+  fn as_gdkx11_x11_gl_context(Self) -> X11GLContext
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11GLContext with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11GLContext with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend X11GLContext with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11GLContext with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11GLContext::tap(self : X11GLContext, f : (X11GLContext) -> Unit raise?) -> X11GLContext raise? {
+pub fn X11GLContext::tap(
+  self : X11GLContext,
+  f : (X11GLContext) -> Unit raise?,
+) -> X11GLContext raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11GLContext with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11GLContext with fn from_gobject(h) {
   X11GLContext(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11GLContext with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11GLContext with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11GLContext_get_type())
 }
 
 ///|
-pub extend X11GLContext with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend X11GLContext with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `X11GLContext` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] X11GLContext::cast(obj : S) -> X11GLContext? {
+pub fn[S : @LinuxRuntime.IsGObject] X11GLContext::cast(
+  obj : S,
+) -> X11GLContext? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for X11GLContext with equal(self, other) {
+pub impl Eq for X11GLContext with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1112,7 +1676,7 @@ pub impl Eq for X11GLContext with equal(self, other) {
 pub extend X11GLContext with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11GLContext with hash_combine(self, hasher) {
+pub impl Hash for X11GLContext with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1120,7 +1684,7 @@ pub impl Hash for X11GLContext with hash_combine(self, hasher) {
 pub extend X11GLContext with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11GLContext with output(self, logger) {
+pub impl Show for X11GLContext with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1128,7 +1692,7 @@ pub impl Show for X11GLContext with output(self, logger) {
 pub extend X11GLContext with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11GLContext with to_repr(self) {
+pub impl @debug.Debug for X11GLContext with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1136,7 +1700,7 @@ pub impl @debug.Debug for X11GLContext with to_repr(self) {
 pub extend X11GLContext with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11GLContext for X11GLContext with as_gdkx11_x11_gl_context(self) {
+pub impl IsX11GLContext for X11GLContext with fn as_gdkx11_x11_gl_context(self) {
   self
 }
 
@@ -1144,23 +1708,50 @@ pub impl IsX11GLContext for X11GLContext with as_gdkx11_x11_gl_context(self) {
 pub extend X11GLContext with IsX11GLContext::{as_gdkx11_x11_gl_context}
 
 ///|
-pub impl @Gdk.IsGLContext for X11GLContext with as_gdk_gl_context(self) {
+pub impl @Gdk.IsGLContext for X11GLContext with fn as_gdk_gl_context(self) {
   @Gdk.GLContext::from_gobject(self.0)
 }
 
 ///|
-pub extend X11GLContext with @Gdk.IsGLContext::{as_gdk_gl_context, allowed_apis, api, debug_enabled, display, forward_compatible, required_version, shared_context, surface, use_es, version, is_legacy, is_shared, make_current, realize, set_allowed_apis, set_debug_enabled, set_forward_compatible, set_required_version, set_use_es}
+pub extend X11GLContext with @Gdk.IsGLContext::{
+  as_gdk_gl_context,
+  allowed_apis,
+  api,
+  debug_enabled,
+  display,
+  forward_compatible,
+  required_version,
+  shared_context,
+  surface,
+  use_es,
+  version,
+  is_legacy,
+  is_shared,
+  make_current,
+  realize,
+  set_allowed_apis,
+  set_debug_enabled,
+  set_forward_compatible,
+  set_required_version,
+  set_use_es,
+}
 
 ///|
-pub impl @Gdk.IsDrawContext for X11GLContext with as_gdk_draw_context(self) {
+pub impl @Gdk.IsDrawContext for X11GLContext with fn as_gdk_draw_context(self) {
   @Gdk.DrawContext::from_gobject(self.0)
 }
 
 ///|
-pub extend X11GLContext with @Gdk.IsDrawContext::{as_gdk_draw_context, begin_frame, end_frame, frame_region, is_in_frame}
+pub extend X11GLContext with @Gdk.IsDrawContext::{
+  as_gdk_draw_context,
+  begin_frame,
+  end_frame,
+  frame_region,
+  is_in_frame,
+}
 
 ///|
-pub impl @GObject.IsObject for X11GLContext with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11GLContext with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1169,12 +1760,41 @@ pub impl @GObject.IsObject for X11GLContext with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11GLContext::connect_notify(self : X11GLContext, f : (X11GLContext, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11GLContext::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11GLContext::connect_notify(
+  self : X11GLContext,
+  f : (X11GLContext, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(X11GLContext::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11GLContext with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11GLContext with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk4-x11/class.X11Monitor.html>
@@ -1186,20 +1806,22 @@ extern "C" fn c_X11Monitor_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_monitor_ge
 ///|
 /// Methods of `X11Monitor`, available on it and every subtype; `as_gdkx11_x11_monitor` upcasts.
 pub(open) trait IsX11Monitor: @Gdk.IsMonitor {
-  as_gdkx11_x11_monitor(Self) -> X11Monitor
+  fn as_gdkx11_x11_monitor(Self) -> X11Monitor
   /// Retrieves the size and position of the “work area” on a monitor
   /// within the display coordinate space.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Monitor.get_workarea.html>
-  workarea(Self) -> @Gdk.Rectangle = _
+  fn workarea(Self) -> @Gdk.Rectangle = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_monitor_get_workarea_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_monitor_get_workarea"
+extern "C" fn c_gdk_x11_monitor_get_workarea_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_monitor_get_workarea"
 
 ///|
-impl IsX11Monitor with workarea(self) {
+impl IsX11Monitor with fn workarea(self) {
   let self_h = self.as_gdkx11_x11_monitor().0
   let raw = c_gdk_x11_monitor_get_workarea_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1210,32 +1832,45 @@ impl IsX11Monitor with workarea(self) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11Monitor with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11Monitor with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend X11Monitor with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11Monitor with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11Monitor::tap(self : X11Monitor, f : (X11Monitor) -> Unit raise?) -> X11Monitor raise? {
+pub fn X11Monitor::tap(
+  self : X11Monitor,
+  f : (X11Monitor) -> Unit raise?,
+) -> X11Monitor raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Monitor with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11Monitor with fn from_gobject(h) {
   X11Monitor(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Monitor with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11Monitor with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11Monitor_get_type())
 }
 
 ///|
-pub extend X11Monitor with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend X11Monitor with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `X11Monitor` or a subtype (implements it, for interfaces).
@@ -1244,7 +1879,7 @@ pub fn[S : @LinuxRuntime.IsGObject] X11Monitor::cast(obj : S) -> X11Monitor? {
 }
 
 ///|
-pub impl Eq for X11Monitor with equal(self, other) {
+pub impl Eq for X11Monitor with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1252,7 +1887,7 @@ pub impl Eq for X11Monitor with equal(self, other) {
 pub extend X11Monitor with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11Monitor with hash_combine(self, hasher) {
+pub impl Hash for X11Monitor with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1260,7 +1895,7 @@ pub impl Hash for X11Monitor with hash_combine(self, hasher) {
 pub extend X11Monitor with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11Monitor with output(self, logger) {
+pub impl Show for X11Monitor with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1268,7 +1903,7 @@ pub impl Show for X11Monitor with output(self, logger) {
 pub extend X11Monitor with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11Monitor with to_repr(self) {
+pub impl @debug.Debug for X11Monitor with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1276,7 +1911,7 @@ pub impl @debug.Debug for X11Monitor with to_repr(self) {
 pub extend X11Monitor with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11Monitor for X11Monitor with as_gdkx11_x11_monitor(self) {
+pub impl IsX11Monitor for X11Monitor with fn as_gdkx11_x11_monitor(self) {
   self
 }
 
@@ -1284,7 +1919,7 @@ pub impl IsX11Monitor for X11Monitor with as_gdkx11_x11_monitor(self) {
 pub extend X11Monitor with IsX11Monitor::{as_gdkx11_x11_monitor, workarea}
 
 ///|
-pub impl @Gdk.IsMonitor for X11Monitor with as_gdk_monitor(self) {
+pub impl @Gdk.IsMonitor for X11Monitor with fn as_gdk_monitor(self) {
   @Gdk.Monitor::from_gobject(self.0)
 }
 
@@ -1292,15 +1927,40 @@ pub impl @Gdk.IsMonitor for X11Monitor with as_gdk_monitor(self) {
 /// Emitted when the output represented by @monitor gets disconnected.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Monitor.invalidate.html>
-pub fn X11Monitor::connect_invalidate(self : X11Monitor, f : (X11Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsMonitor::connect_invalidate(self, fn(s) { f(X11Monitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn X11Monitor::connect_invalidate(
+  self : X11Monitor,
+  f : (X11Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsMonitor::connect_invalidate(
+    self,
+    fn(s) {
+      f(X11Monitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend X11Monitor with @Gdk.IsMonitor::{as_gdk_monitor, connector, description, display, geometry, height_mm, manufacturer, model, refresh_rate, scale, scale_factor, subpixel_layout, width_mm, is_valid}
+pub extend X11Monitor with @Gdk.IsMonitor::{
+  as_gdk_monitor,
+  connector,
+  description,
+  display,
+  geometry,
+  height_mm,
+  manufacturer,
+  model,
+  refresh_rate,
+  scale,
+  scale_factor,
+  subpixel_layout,
+  width_mm,
+  is_valid,
+}
 
 ///|
-pub impl @GObject.IsObject for X11Monitor with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11Monitor with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1309,12 +1969,41 @@ pub impl @GObject.IsObject for X11Monitor with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11Monitor::connect_notify(self : X11Monitor, f : (X11Monitor, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11Monitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11Monitor::connect_notify(
+  self : X11Monitor,
+  f : (X11Monitor, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(X11Monitor::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11Monitor with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11Monitor with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk4-x11/class.X11Screen.html>
@@ -1326,43 +2015,45 @@ extern "C" fn c_X11Screen_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_screen_get_
 ///|
 /// Methods of `X11Screen`, available on it and every subtype; `as_gdkx11_x11_screen` upcasts.
 pub(open) trait IsX11Screen: @GObject.IsObject {
-  as_gdkx11_x11_screen(Self) -> X11Screen
+  fn as_gdkx11_x11_screen(Self) -> X11Screen
   /// Returns the current workspace for @screen when running under a
   /// window manager that supports multiple workspaces, as described
   /// in the
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Screen.get_current_desktop.html>
-  current_desktop(Self) -> UInt = _
+  fn current_desktop(Self) -> UInt32 = _
   /// Returns the number of workspaces for @screen when running under a
   /// window manager that supports multiple workspaces, as described
   /// in the
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Screen.get_number_of_desktops.html>
-  number_of_desktops(Self) -> UInt = _
+  fn number_of_desktops(Self) -> UInt32 = _
   /// Returns the index of a `GdkX11Screen`.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Screen.get_screen_number.html>
-  screen_number(Self) -> Int = _
+  fn screen_number(Self) -> Int32 = _
   /// Returns the name of the window manager for @screen.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Screen.get_window_manager_name.html>
-  window_manager_name(Self) -> String = _
+  fn window_manager_name(Self) -> String = _
   /// This function is specific to the X11 backend of GDK, and indicates
   /// whether the window manager supports a certain hint from the
   /// [Extended Window Manager Hints](https://specifications.freedesktop.org/wm/latest/) specification.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Screen.supports_net_wm_hint.html>
-  supports_net_wm_hint(Self, String) -> Bool = _
+  fn supports_net_wm_hint(Self, String) -> Bool = _
   /// Docs: <https://docs.gtk.org/gdk4-x11/signal.X11Screen.window-manager-changed.html>
-  connect_window_manager_changed(Self, (X11Screen) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_window_manager_changed(Self, (X11Screen) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_screen_get_current_desktop_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gdkx11_gdk_x11_screen_get_current_desktop"
+extern "C" fn c_gdk_x11_screen_get_current_desktop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gdkx11_gdk_x11_screen_get_current_desktop"
 
 ///|
-impl IsX11Screen with current_desktop(self) {
+impl IsX11Screen with fn current_desktop(self) {
   let self_h = self.as_gdkx11_x11_screen().0
   let raw = c_gdk_x11_screen_get_current_desktop_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1371,10 +2062,12 @@ impl IsX11Screen with current_desktop(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_screen_get_number_of_desktops_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gdkx11_gdk_x11_screen_get_number_of_desktops"
+extern "C" fn c_gdk_x11_screen_get_number_of_desktops_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gdkx11_gdk_x11_screen_get_number_of_desktops"
 
 ///|
-impl IsX11Screen with number_of_desktops(self) {
+impl IsX11Screen with fn number_of_desktops(self) {
   let self_h = self.as_gdkx11_x11_screen().0
   let raw = c_gdk_x11_screen_get_number_of_desktops_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1383,10 +2076,12 @@ impl IsX11Screen with number_of_desktops(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_screen_get_screen_number_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkx11_gdk_x11_screen_get_screen_number"
+extern "C" fn c_gdk_x11_screen_get_screen_number_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkx11_gdk_x11_screen_get_screen_number"
 
 ///|
-impl IsX11Screen with screen_number(self) {
+impl IsX11Screen with fn screen_number(self) {
   let self_h = self.as_gdkx11_x11_screen().0
   let raw = c_gdk_x11_screen_get_screen_number_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1395,10 +2090,12 @@ impl IsX11Screen with screen_number(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_screen_get_window_manager_name_method_(self_h : @LinuxRuntime.GObjectHandle) -> String = "mbt_gdkx11_gdk_x11_screen_get_window_manager_name"
+extern "C" fn c_gdk_x11_screen_get_window_manager_name_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> String = "mbt_gdkx11_gdk_x11_screen_get_window_manager_name"
 
 ///|
-impl IsX11Screen with window_manager_name(self) {
+impl IsX11Screen with fn window_manager_name(self) {
   let self_h = self.as_gdkx11_x11_screen().0
   let raw = c_gdk_x11_screen_get_window_manager_name_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1407,10 +2104,13 @@ impl IsX11Screen with window_manager_name(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_x11_screen_supports_net_wm_hint_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Bool = "mbt_gdkx11_gdk_x11_screen_supports_net_wm_hint"
+extern "C" fn c_gdk_x11_screen_supports_net_wm_hint_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Bool = "mbt_gdkx11_gdk_x11_screen_supports_net_wm_hint"
 
 ///|
-impl IsX11Screen with supports_net_wm_hint(self, property_name : String) {
+impl IsX11Screen with fn supports_net_wm_hint(self, property_name : String) {
   let self_h = self.as_gdkx11_x11_screen().0
   let arg_0 = property_name
   let raw = c_gdk_x11_screen_supports_net_wm_hint_method_(self_h, arg_0)
@@ -1424,51 +2124,72 @@ impl IsX11Screen with supports_net_wm_hint(self, property_name : String) {
 extern "C" fn c_connect_sig_void(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit],
+  invoke : FuncRef[
+    ((@LinuxRuntime.GObjectHandle) -> Unit, @LinuxRuntime.NullableHandle) -> Unit,
+  ],
   closure : (@LinuxRuntime.GObjectHandle) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void"
 
 ///|
-impl IsX11Screen with connect_window_manager_changed(self, f, after?) {
+impl IsX11Screen with fn connect_window_manager_changed(self, f, after?) {
   let sig = "window-manager-changed"
   let h = self.as_gdkx11_x11_screen().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void(h, sig, fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) }, fn(w_self) { f(X11Screen::from_gobject(w_self)) }, aft)
+  let raw_id = c_connect_sig_void(
+    h,
+    sig,
+    fn(g, x_self) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap()) },
+    fn(w_self) { f(X11Screen::from_gobject(w_self)) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11Screen with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11Screen with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend X11Screen with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11Screen with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11Screen::tap(self : X11Screen, f : (X11Screen) -> Unit raise?) -> X11Screen raise? {
+pub fn X11Screen::tap(
+  self : X11Screen,
+  f : (X11Screen) -> Unit raise?,
+) -> X11Screen raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Screen with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11Screen with fn from_gobject(h) {
   X11Screen(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Screen with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11Screen with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11Screen_get_type())
 }
 
 ///|
-pub extend X11Screen with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend X11Screen with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `X11Screen` or a subtype (implements it, for interfaces).
@@ -1477,7 +2198,7 @@ pub fn[S : @LinuxRuntime.IsGObject] X11Screen::cast(obj : S) -> X11Screen? {
 }
 
 ///|
-pub impl Eq for X11Screen with equal(self, other) {
+pub impl Eq for X11Screen with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1485,7 +2206,7 @@ pub impl Eq for X11Screen with equal(self, other) {
 pub extend X11Screen with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11Screen with hash_combine(self, hasher) {
+pub impl Hash for X11Screen with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1493,7 +2214,7 @@ pub impl Hash for X11Screen with hash_combine(self, hasher) {
 pub extend X11Screen with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11Screen with output(self, logger) {
+pub impl Show for X11Screen with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1501,7 +2222,7 @@ pub impl Show for X11Screen with output(self, logger) {
 pub extend X11Screen with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11Screen with to_repr(self) {
+pub impl @debug.Debug for X11Screen with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1509,15 +2230,23 @@ pub impl @debug.Debug for X11Screen with to_repr(self) {
 pub extend X11Screen with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11Screen for X11Screen with as_gdkx11_x11_screen(self) {
+pub impl IsX11Screen for X11Screen with fn as_gdkx11_x11_screen(self) {
   self
 }
 
 ///|
-pub extend X11Screen with IsX11Screen::{as_gdkx11_x11_screen, current_desktop, number_of_desktops, screen_number, window_manager_name, supports_net_wm_hint, connect_window_manager_changed}
+pub extend X11Screen with IsX11Screen::{
+  as_gdkx11_x11_screen,
+  current_desktop,
+  number_of_desktops,
+  screen_number,
+  window_manager_name,
+  supports_net_wm_hint,
+  connect_window_manager_changed,
+}
 
 ///|
-pub impl @GObject.IsObject for X11Screen with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11Screen with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1526,12 +2255,41 @@ pub impl @GObject.IsObject for X11Screen with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11Screen::connect_notify(self : X11Screen, f : (X11Screen, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11Screen::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11Screen::connect_notify(
+  self : X11Screen,
+  f : (X11Screen, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(X11Screen::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11Screen with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11Screen with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://docs.gtk.org/gdk4-x11/class.X11Surface.html>
@@ -1543,79 +2301,81 @@ extern "C" fn c_X11Surface_get_type() -> UInt64 = "mbt_gdkx11_gdk_x11_surface_ge
 ///|
 /// Methods of `X11Surface`, available on it and every subtype; `as_gdkx11_x11_surface` upcasts.
 pub(open) trait IsX11Surface: @Gdk.IsSurface {
-  as_gdkx11_x11_surface(Self) -> X11Surface
+  fn as_gdkx11_x11_surface(Self) -> X11Surface
   /// Gets the number of the workspace @surface is on.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.get_desktop.html>
-  desktop(Self) -> UInt = _
+  fn desktop(Self) -> UInt32 = _
   /// Returns the group this surface belongs to.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.get_group.html>
-  group(Self) -> @Gdk.Surface? = _
+  fn group(Self) -> @Gdk.Surface? = _
   /// Moves the surface to the correct workspace when running under a
   /// window manager that supports multiple workspaces, as described
   /// in the [Extended Window Manager Hints](https://specifications.freedesktop.org/wm/latest/) specification.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.move_to_current_desktop.html>
-  move_to_current_desktop(Self) -> Unit = _
+  fn move_to_current_desktop(Self) -> Unit = _
   /// Moves the surface to the given workspace when running unde a
   /// window manager that supports multiple workspaces, as described
   /// in the [Extended Window Manager Hints](https://specifications.freedesktop.org/wm/latest/) specification.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.move_to_desktop.html>
-  move_to_desktop(Self, UInt) -> Unit = _
+  fn move_to_desktop(Self, UInt32) -> Unit = _
   /// This function can be used to disable frame synchronization for a surface.
   /// Normally frame synchronziation will be enabled or disabled based on whether
   /// the system has a compositor that supports frame synchronization, but if
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.set_frame_sync_enabled.html>
-  set_frame_sync_enabled(Self, Bool) -> Unit = _
+  fn set_frame_sync_enabled(Self, Bool) -> Unit = _
   /// Sets the group leader of @surface to be @leader.
   /// See the ICCCM for details.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.set_group.html>
-  set_group(Self, &@Gdk.IsSurface) -> Unit = _
+  fn set_group(Self, &@Gdk.IsSurface) -> Unit = _
   /// Sets a hint on @surface that pagers should not
   /// display it. See the EWMH for details.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.set_skip_pager_hint.html>
-  set_skip_pager_hint(Self, Bool) -> Unit = _
+  fn set_skip_pager_hint(Self, Bool) -> Unit = _
   /// Sets a hint on @surface that taskbars should not
   /// display it. See the EWMH for details.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.set_skip_taskbar_hint.html>
-  set_skip_taskbar_hint(Self, Bool) -> Unit = _
+  fn set_skip_taskbar_hint(Self, Bool) -> Unit = _
   /// GTK applications can request a dark theme variant. In order to
   /// make other applications - namely window managers using GTK for
   /// themeing - aware of this choice, GTK uses this function to
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.set_theme_variant.html>
-  set_theme_variant(Self, String) -> Unit = _
+  fn set_theme_variant(Self, String) -> Unit = _
   /// Sets a hint on @surface that it needs user attention.
   /// See the ICCCM for details.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.set_urgency_hint.html>
-  set_urgency_hint(Self, Bool) -> Unit = _
+  fn set_urgency_hint(Self, Bool) -> Unit = _
   /// The application can use this call to update the _NET_WM_USER_TIME
   /// property on a toplevel surface.  This property stores an Xserver
   /// time which represents the time of the last user input event
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.set_user_time.html>
-  set_user_time(Self, UInt) -> Unit = _
+  fn set_user_time(Self, UInt32) -> Unit = _
   /// This function modifies or removes an arbitrary X11 window
   /// property of type UTF8_STRING.  If the given @surface is
   /// not a toplevel surface, it is ignored.
   ///
   /// Docs: <https://docs.gtk.org/gdk4-x11/method.X11Surface.set_utf8_property.html>
-  set_utf8_property(Self, String, value? : String) -> Unit = _
+  fn set_utf8_property(Self, String, value? : String) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_get_desktop_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gdkx11_gdk_x11_surface_get_desktop"
+extern "C" fn c_gdk_x11_surface_get_desktop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gdkx11_gdk_x11_surface_get_desktop"
 
 ///|
-impl IsX11Surface with desktop(self) {
+impl IsX11Surface with fn desktop(self) {
   let self_h = self.as_gdkx11_x11_surface().0
   let raw = c_gdk_x11_surface_get_desktop_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1624,10 +2384,12 @@ impl IsX11Surface with desktop(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_get_group_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_surface_get_group"
+extern "C" fn c_gdk_x11_surface_get_group_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_surface_get_group"
 
 ///|
-impl IsX11Surface with group(self) {
+impl IsX11Surface with fn group(self) {
   let self_h = self.as_gdkx11_x11_surface().0
   let raw = c_gdk_x11_surface_get_group_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1636,10 +2398,12 @@ impl IsX11Surface with group(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_move_to_current_desktop_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gdkx11_gdk_x11_surface_move_to_current_desktop"
+extern "C" fn c_gdk_x11_surface_move_to_current_desktop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_move_to_current_desktop"
 
 ///|
-impl IsX11Surface with move_to_current_desktop(self) {
+impl IsX11Surface with fn move_to_current_desktop(self) {
   let self_h = self.as_gdkx11_x11_surface().0
   c_gdk_x11_surface_move_to_current_desktop_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1647,10 +2411,13 @@ impl IsX11Surface with move_to_current_desktop(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_move_to_desktop_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gdkx11_gdk_x11_surface_move_to_desktop"
+extern "C" fn c_gdk_x11_surface_move_to_desktop_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_move_to_desktop"
 
 ///|
-impl IsX11Surface with move_to_desktop(self, desktop : UInt) {
+impl IsX11Surface with fn move_to_desktop(self, desktop : UInt32) {
   let self_h = self.as_gdkx11_x11_surface().0
   c_gdk_x11_surface_move_to_desktop_method_(self_h, desktop)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1658,10 +2425,16 @@ impl IsX11Surface with move_to_desktop(self, desktop : UInt) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_set_frame_sync_enabled_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_frame_sync_enabled"
+extern "C" fn c_gdk_x11_surface_set_frame_sync_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_frame_sync_enabled"
 
 ///|
-impl IsX11Surface with set_frame_sync_enabled(self, frame_sync_enabled : Bool) {
+impl IsX11Surface with fn set_frame_sync_enabled(
+  self,
+  frame_sync_enabled : Bool,
+) {
   let self_h = self.as_gdkx11_x11_surface().0
   c_gdk_x11_surface_set_frame_sync_enabled_method_(self_h, frame_sync_enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1669,10 +2442,13 @@ impl IsX11Surface with set_frame_sync_enabled(self, frame_sync_enabled : Bool) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_x11_surface_set_group_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_group"
+extern "C" fn c_gdk_x11_surface_set_group_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_group"
 
 ///|
-impl IsX11Surface with set_group(self, leader : &@Gdk.IsSurface) {
+impl IsX11Surface with fn set_group(self, leader : &@Gdk.IsSurface) {
   let self_h = self.as_gdkx11_x11_surface().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(leader)
   c_gdk_x11_surface_set_group_method_(self_h, arg_0)
@@ -1682,10 +2458,13 @@ impl IsX11Surface with set_group(self, leader : &@Gdk.IsSurface) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_set_skip_pager_hint_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_skip_pager_hint"
+extern "C" fn c_gdk_x11_surface_set_skip_pager_hint_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_skip_pager_hint"
 
 ///|
-impl IsX11Surface with set_skip_pager_hint(self, skips_pager : Bool) {
+impl IsX11Surface with fn set_skip_pager_hint(self, skips_pager : Bool) {
   let self_h = self.as_gdkx11_x11_surface().0
   c_gdk_x11_surface_set_skip_pager_hint_method_(self_h, skips_pager)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1693,10 +2472,13 @@ impl IsX11Surface with set_skip_pager_hint(self, skips_pager : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_set_skip_taskbar_hint_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_skip_taskbar_hint"
+extern "C" fn c_gdk_x11_surface_set_skip_taskbar_hint_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_skip_taskbar_hint"
 
 ///|
-impl IsX11Surface with set_skip_taskbar_hint(self, skips_taskbar : Bool) {
+impl IsX11Surface with fn set_skip_taskbar_hint(self, skips_taskbar : Bool) {
   let self_h = self.as_gdkx11_x11_surface().0
   c_gdk_x11_surface_set_skip_taskbar_hint_method_(self_h, skips_taskbar)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1704,10 +2486,13 @@ impl IsX11Surface with set_skip_taskbar_hint(self, skips_taskbar : Bool) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gdk_x11_surface_set_theme_variant_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_theme_variant"
+extern "C" fn c_gdk_x11_surface_set_theme_variant_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_theme_variant"
 
 ///|
-impl IsX11Surface with set_theme_variant(self, variant : String) {
+impl IsX11Surface with fn set_theme_variant(self, variant : String) {
   let self_h = self.as_gdkx11_x11_surface().0
   let arg_0 = variant
   c_gdk_x11_surface_set_theme_variant_method_(self_h, arg_0)
@@ -1717,10 +2502,13 @@ impl IsX11Surface with set_theme_variant(self, variant : String) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_set_urgency_hint_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_urgency_hint"
+extern "C" fn c_gdk_x11_surface_set_urgency_hint_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_urgency_hint"
 
 ///|
-impl IsX11Surface with set_urgency_hint(self, urgent : Bool) {
+impl IsX11Surface with fn set_urgency_hint(self, urgent : Bool) {
   let self_h = self.as_gdkx11_x11_surface().0
   c_gdk_x11_surface_set_urgency_hint_method_(self_h, urgent)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1728,10 +2516,13 @@ impl IsX11Surface with set_urgency_hint(self, urgent : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gdk_x11_surface_set_user_time_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_user_time"
+extern "C" fn c_gdk_x11_surface_set_user_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt32,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_user_time"
 
 ///|
-impl IsX11Surface with set_user_time(self, timestamp : UInt) {
+impl IsX11Surface with fn set_user_time(self, timestamp : UInt32) {
   let self_h = self.as_gdkx11_x11_surface().0
   c_gdk_x11_surface_set_user_time_method_(self_h, timestamp)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -1739,10 +2530,18 @@ impl IsX11Surface with set_user_time(self, timestamp : UInt) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gdk_x11_surface_set_utf8_property_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_utf8_property"
+extern "C" fn c_gdk_x11_surface_set_utf8_property_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_gdkx11_gdk_x11_surface_set_utf8_property"
 
 ///|
-impl IsX11Surface with set_utf8_property(self, name : String, value? : String) {
+impl IsX11Surface with fn set_utf8_property(
+  self,
+  name : String,
+  value? : String,
+) {
   let self_h = self.as_gdkx11_x11_surface().0
   let arg_0 = name
   let arg_1 = @LinuxRuntime.string_or_null(value)
@@ -1753,32 +2552,45 @@ impl IsX11Surface with set_utf8_property(self, name : String, value? : String) {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for X11Surface with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for X11Surface with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend X11Surface with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend X11Surface with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn X11Surface::tap(self : X11Surface, f : (X11Surface) -> Unit raise?) -> X11Surface raise? {
+pub fn X11Surface::tap(
+  self : X11Surface,
+  f : (X11Surface) -> Unit raise?,
+) -> X11Surface raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Surface with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for X11Surface with fn from_gobject(h) {
   X11Surface(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for X11Surface with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for X11Surface with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_X11Surface_get_type())
 }
 
 ///|
-pub extend X11Surface with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend X11Surface with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `X11Surface` or a subtype (implements it, for interfaces).
@@ -1787,7 +2599,7 @@ pub fn[S : @LinuxRuntime.IsGObject] X11Surface::cast(obj : S) -> X11Surface? {
 }
 
 ///|
-pub impl Eq for X11Surface with equal(self, other) {
+pub impl Eq for X11Surface with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1795,7 +2607,7 @@ pub impl Eq for X11Surface with equal(self, other) {
 pub extend X11Surface with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for X11Surface with hash_combine(self, hasher) {
+pub impl Hash for X11Surface with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1803,7 +2615,7 @@ pub impl Hash for X11Surface with hash_combine(self, hasher) {
 pub extend X11Surface with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for X11Surface with output(self, logger) {
+pub impl Show for X11Surface with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -1811,7 +2623,7 @@ pub impl Show for X11Surface with output(self, logger) {
 pub extend X11Surface with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for X11Surface with to_repr(self) {
+pub impl @debug.Debug for X11Surface with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1819,15 +2631,29 @@ pub impl @debug.Debug for X11Surface with to_repr(self) {
 pub extend X11Surface with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsX11Surface for X11Surface with as_gdkx11_x11_surface(self) {
+pub impl IsX11Surface for X11Surface with fn as_gdkx11_x11_surface(self) {
   self
 }
 
 ///|
-pub extend X11Surface with IsX11Surface::{as_gdkx11_x11_surface, desktop, group, move_to_current_desktop, move_to_desktop, set_frame_sync_enabled, set_group, set_skip_pager_hint, set_skip_taskbar_hint, set_theme_variant, set_urgency_hint, set_user_time, set_utf8_property}
+pub extend X11Surface with IsX11Surface::{
+  as_gdkx11_x11_surface,
+  desktop,
+  group,
+  move_to_current_desktop,
+  move_to_desktop,
+  set_frame_sync_enabled,
+  set_group,
+  set_skip_pager_hint,
+  set_skip_taskbar_hint,
+  set_theme_variant,
+  set_urgency_hint,
+  set_user_time,
+  set_utf8_property,
+}
 
 ///|
-pub impl @Gdk.IsSurface for X11Surface with as_gdk_surface(self) {
+pub impl @Gdk.IsSurface for X11Surface with fn as_gdk_surface(self) {
   @Gdk.Surface::from_gobject(self.0)
 }
 
@@ -1835,16 +2661,36 @@ pub impl @Gdk.IsSurface for X11Surface with as_gdk_surface(self) {
 /// Emitted when @surface starts being present on the monitor.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.enter-monitor.html>
-pub fn X11Surface::connect_enter_monitor(self : X11Surface, f : (X11Surface, @Gdk.Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_enter_monitor(self, fn(s, a_0) { f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11Surface::connect_enter_monitor(
+  self : X11Surface,
+  f : (X11Surface, @Gdk.Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_enter_monitor(
+    self,
+    fn(s, a_0) {
+      f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when GDK receives an input event for @surface.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.event.html>
-pub fn X11Surface::connect_event(self : X11Surface, f : (X11Surface, @Gdk.Event) -> Bool, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_event(self, fn(s, a_0) { f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11Surface::connect_event(
+  self : X11Surface,
+  f : (X11Surface, @Gdk.Event) -> Bool,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_event(
+    self,
+    fn(s, a_0) {
+      f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
@@ -1852,23 +2698,74 @@ pub fn X11Surface::connect_event(self : X11Surface, f : (X11Surface, @Gdk.Event)
 /// be performed.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.layout.html>
-pub fn X11Surface::connect_layout(self : X11Surface, f : (X11Surface, Int, Int) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_layout(self, fn(s, a_0, a_1) { f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, after?)
+pub fn X11Surface::connect_layout(
+  self : X11Surface,
+  f : (X11Surface, Int32, Int32) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_layout(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Emitted when @surface stops being present on the monitor.
 ///
 /// Docs: <https://docs.gtk.org/gdk4/signal.Surface.leave-monitor.html>
-pub fn X11Surface::connect_leave_monitor(self : X11Surface, f : (X11Surface, @Gdk.Monitor) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gdk.IsSurface::connect_leave_monitor(self, fn(s, a_0) { f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn X11Surface::connect_leave_monitor(
+  self : X11Surface,
+  f : (X11Surface, @Gdk.Monitor) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gdk.IsSurface::connect_leave_monitor(
+    self,
+    fn(s, a_0) {
+      f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend X11Surface with @Gdk.IsSurface::{as_gdk_surface, beep, create_cairo_context, create_gl_context, create_similar_surface, create_vulkan_context, destroy, cursor, get_device_cursor, get_device_position, display, frame_clock, height, mapped, scale, scale_factor, width, hide, is_destroyed, queue_render, request_layout, set_cursor, set_device_cursor, set_input_region, set_opaque_region, connect_render}
+pub extend X11Surface with @Gdk.IsSurface::{
+  as_gdk_surface,
+  beep,
+  create_cairo_context,
+  create_gl_context,
+  create_similar_surface,
+  create_vulkan_context,
+  destroy,
+  cursor,
+  get_device_cursor,
+  get_device_position,
+  display,
+  frame_clock,
+  height,
+  mapped,
+  scale,
+  scale_factor,
+  width,
+  hide,
+  is_destroyed,
+  queue_render,
+  request_layout,
+  set_cursor,
+  set_device_cursor,
+  set_input_region,
+  set_opaque_region,
+  connect_render,
+}
 
 ///|
-pub impl @GObject.IsObject for X11Surface with as_gobject_object(self) {
+pub impl @GObject.IsObject for X11Surface with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -1877,22 +2774,53 @@ pub impl @GObject.IsObject for X11Surface with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn X11Surface::connect_notify(self : X11Surface, f : (X11Surface, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn X11Surface::connect_notify(
+  self : X11Surface,
+  f : (X11Surface, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(X11Surface::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend X11Surface with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend X11Surface with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_x11_device_get_id_function_(p_0 : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gdkx11_gdk_x11_device_get_id"
+extern "C" fn c_gdk_x11_device_get_id_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gdkx11_gdk_x11_device_get_id"
 
 ///|
 /// Returns the device ID as seen by XInput2.
 ///
 /// Docs: <https://docs.gtk.org/gdk4-x11/func.x11_device_get_id.html>
-pub fn x11_device_get_id(device : &IsX11DeviceXI2) -> Int {
+pub fn x11_device_get_id(device : &IsX11DeviceXI2) -> Int32 {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(device)
   let raw = c_gdk_x11_device_get_id_function_(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -1901,13 +2829,19 @@ pub fn x11_device_get_id(device : &IsX11DeviceXI2) -> Int {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_x11_device_manager_lookup_function_(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_device_manager_lookup"
+extern "C" fn c_gdk_x11_device_manager_lookup_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gdkx11_gdk_x11_device_manager_lookup"
 
 ///|
 /// Returns the `GdkDevice` that wraps the given device ID.
 ///
 /// Docs: <https://docs.gtk.org/gdk4-x11/func.x11_device_manager_lookup.html>
-pub fn x11_device_manager_lookup(device_manager : &IsX11DeviceManagerXI2, device_id : Int) -> X11DeviceXI2? {
+pub fn x11_device_manager_lookup(
+  device_manager : &IsX11DeviceManagerXI2,
+  device_id : Int32,
+) -> X11DeviceXI2? {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(device_manager)
   let raw = c_gdk_x11_device_manager_lookup_function_(arg_0, device_id)
   @LinuxRuntime.keep_alive_gobject(arg_0)
@@ -1942,13 +2876,15 @@ pub fn x11_free_text_list(list : String) -> Unit {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gdk_x11_get_server_time_function_(p_0 : @LinuxRuntime.GObjectHandle) -> UInt = "mbt_gdkx11_gdk_x11_get_server_time"
+extern "C" fn c_gdk_x11_get_server_time_function_(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> UInt32 = "mbt_gdkx11_gdk_x11_get_server_time"
 
 ///|
 /// Routine to get the current X server time stamp.
 ///
 /// Docs: <https://docs.gtk.org/gdk4-x11/func.x11_get_server_time.html>
-pub fn x11_get_server_time(surface : &IsX11Surface) -> UInt {
+pub fn x11_get_server_time(surface : &IsX11Surface) -> UInt32 {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(surface)
   let raw = c_gdk_x11_get_server_time_function_(arg_0)
   @LinuxRuntime.keep_alive_gobject(arg_0)

@@ -2,15 +2,15 @@
 
 ///|
 /// Evaluates to the number of components of a #graphene_vec2_t.
-pub const VEC2_LEN : Int = 2
+pub const VEC2_LEN : Int32 = 2
 
 ///|
 /// Evaluates to the number of components of a #graphene_vec3_t.
-pub const VEC3_LEN : Int = 3
+pub const VEC3_LEN : Int32 = 3
 
 ///|
 /// Evaluates to the number of components of a #graphene_vec4_t.
-pub const VEC4_LEN : Int = 4
+pub const VEC4_LEN : Int32 = 4
 
 ///|
 /// Specify the order of the rotations on each axis.
@@ -46,12 +46,12 @@ pub(all) enum EulerOrder {
   Rzxz
   Rxyz
   Rzyz
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `graphene_euler_order_t` value.
-pub fn EulerOrder::to_raw(self : EulerOrder) -> Int {
+pub fn EulerOrder::to_raw(self : EulerOrder) -> Int32 {
   match self {
     Default => -1
     Xyz => 0
@@ -90,7 +90,7 @@ pub fn EulerOrder::to_raw(self : EulerOrder) -> Int {
 
 ///|
 /// Map a C `graphene_euler_order_t` value; unknown values become `Unknown(raw)`.
-pub fn EulerOrder::from_raw(raw : Int) -> EulerOrder {
+pub fn EulerOrder::from_raw(raw : Int32) -> EulerOrder {
   match raw {
     -1 => Default
     0 => Xyz
@@ -128,7 +128,7 @@ pub fn EulerOrder::from_raw(raw : Int) -> EulerOrder {
 }
 
 ///|
-pub impl Eq for EulerOrder with equal(self, other) {
+pub impl Eq for EulerOrder with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -136,7 +136,7 @@ pub impl Eq for EulerOrder with equal(self, other) {
 pub extend EulerOrder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for EulerOrder with hash_combine(self, hasher) {
+pub impl Hash for EulerOrder with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -144,7 +144,7 @@ pub impl Hash for EulerOrder with hash_combine(self, hasher) {
 pub extend EulerOrder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for EulerOrder with output(self, logger) {
+pub impl Show for EulerOrder with fn output(self, logger) {
   let name = match self {
     Default => "EulerOrder::Default"
     Xyz => "EulerOrder::Xyz"
@@ -186,7 +186,7 @@ pub impl Show for EulerOrder with output(self, logger) {
 pub extend EulerOrder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for EulerOrder with to_repr(self) {
+pub impl @debug.Debug for EulerOrder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -199,12 +199,12 @@ pub(all) enum RayIntersectionKind {
   None
   Enter
   Leave
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `graphene_ray_intersection_kind_t` value.
-pub fn RayIntersectionKind::to_raw(self : RayIntersectionKind) -> Int {
+pub fn RayIntersectionKind::to_raw(self : RayIntersectionKind) -> Int32 {
   match self {
     None => 0
     Enter => 1
@@ -215,7 +215,7 @@ pub fn RayIntersectionKind::to_raw(self : RayIntersectionKind) -> Int {
 
 ///|
 /// Map a C `graphene_ray_intersection_kind_t` value; unknown values become `Unknown(raw)`.
-pub fn RayIntersectionKind::from_raw(raw : Int) -> RayIntersectionKind {
+pub fn RayIntersectionKind::from_raw(raw : Int32) -> RayIntersectionKind {
   match raw {
     0 => None
     1 => Enter
@@ -225,7 +225,7 @@ pub fn RayIntersectionKind::from_raw(raw : Int) -> RayIntersectionKind {
 }
 
 ///|
-pub impl Eq for RayIntersectionKind with equal(self, other) {
+pub impl Eq for RayIntersectionKind with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -233,7 +233,7 @@ pub impl Eq for RayIntersectionKind with equal(self, other) {
 pub extend RayIntersectionKind with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for RayIntersectionKind with hash_combine(self, hasher) {
+pub impl Hash for RayIntersectionKind with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -241,7 +241,7 @@ pub impl Hash for RayIntersectionKind with hash_combine(self, hasher) {
 pub extend RayIntersectionKind with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for RayIntersectionKind with output(self, logger) {
+pub impl Show for RayIntersectionKind with fn output(self, logger) {
   let name = match self {
     None => "RayIntersectionKind::None"
     Enter => "RayIntersectionKind::Enter"
@@ -255,7 +255,7 @@ pub impl Show for RayIntersectionKind with output(self, logger) {
 pub extend RayIntersectionKind with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for RayIntersectionKind with to_repr(self) {
+pub impl @debug.Debug for RayIntersectionKind with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -282,12 +282,12 @@ pub fn Box::as_boxed(self : Box) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Box with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Box with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Box with equal(self, other) {
+pub impl Eq for Box with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -295,7 +295,7 @@ pub impl Eq for Box with equal(self, other) {
 pub extend Box with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Box with hash_combine(self, hasher) {
+pub impl Hash for Box with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -303,7 +303,7 @@ pub impl Hash for Box with hash_combine(self, hasher) {
 pub extend Box with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Box with output(self, logger) {
+pub impl Show for Box with fn output(self, logger) {
   logger.write_string("Box@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -311,7 +311,7 @@ pub impl Show for Box with output(self, logger) {
 pub extend Box with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Box with to_repr(self) {
+pub impl @debug.Debug for Box with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -328,12 +328,12 @@ pub fn Box::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Box with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Box with fn from_boxed(h) {
   Box(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Box with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Box with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Box_get_type())
 }
 
@@ -363,7 +363,10 @@ pub fn Box::alloc() -> Box {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_contains_box_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_box_contains_box"
+extern "C" fn c_graphene_box_contains_box_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_box_contains_box"
 
 ///|
 /// Checks whether the #graphene_box_t @a contains the given
@@ -380,7 +383,10 @@ pub fn Box::contains_box(self : Box, b : Box) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_contains_point_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_box_contains_point"
+extern "C" fn c_graphene_box_contains_point_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_box_contains_point"
 
 ///|
 /// Checks whether @box contains the given @point.
@@ -397,7 +403,10 @@ pub fn Box::contains_point(self : Box, point : Point3D) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_equal_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_box_equal"
+extern "C" fn c_graphene_box_equal_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_box_equal"
 
 ///|
 /// Checks whether the two given boxes are equal.
@@ -414,7 +423,10 @@ pub fn Box::equals(self : Box, b : Box) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_expand_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_expand"
+extern "C" fn c_graphene_box_expand_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_expand"
 
 ///|
 /// Expands the dimensions of @box to include the coordinates at @point.
@@ -434,7 +446,10 @@ pub fn Box::expand(self : Box, point : Point3D) -> Box {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_expand_scalar_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_expand_scalar"
+extern "C" fn c_graphene_box_expand_scalar_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_expand_scalar"
 
 ///|
 /// Expands the dimensions of @box by the given @scalar value.
@@ -452,7 +467,10 @@ pub fn Box::expand_scalar(self : Box, scalar : Float) -> Box {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_expand_vec3_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_expand_vec3"
+extern "C" fn c_graphene_box_expand_vec3_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_expand_vec3"
 
 ///|
 /// Expands the dimensions of @box to include the coordinates of the
@@ -473,7 +491,9 @@ pub fn Box::expand_vec3(self : Box, vec : Vec3) -> Box {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_get_bounding_sphere_method_Box(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_bounding_sphere"
+extern "C" fn c_graphene_box_get_bounding_sphere_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_bounding_sphere"
 
 ///|
 /// Computes the bounding #graphene_sphere_t capable of containing the given
@@ -491,7 +511,9 @@ pub fn Box::bounding_sphere(self : Box) -> Sphere {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_get_center_method_Box(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_center"
+extern "C" fn c_graphene_box_get_center_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_center"
 
 ///|
 /// Retrieves the coordinates of the center of a #graphene_box_t.
@@ -509,7 +531,9 @@ pub fn Box::center(self : Box) -> Point3D {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_get_depth_method_Box(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_box_get_depth"
+extern "C" fn c_graphene_box_get_depth_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_box_get_depth"
 
 ///|
 /// Retrieves the size of the @box on the Z axis.
@@ -524,7 +548,9 @@ pub fn Box::depth(self : Box) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_get_height_method_Box(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_box_get_height"
+extern "C" fn c_graphene_box_get_height_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_box_get_height"
 
 ///|
 /// Retrieves the size of the @box on the Y axis.
@@ -539,7 +565,9 @@ pub fn Box::height(self : Box) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_get_max_method_Box(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_max"
+extern "C" fn c_graphene_box_get_max_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_max"
 
 ///|
 /// Retrieves the coordinates of the maximum point of the given
@@ -557,7 +585,9 @@ pub fn Box::max(self : Box) -> Point3D {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_get_min_method_Box(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_min"
+extern "C" fn c_graphene_box_get_min_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_min"
 
 ///|
 /// Retrieves the coordinates of the minimum point of the given
@@ -575,7 +605,9 @@ pub fn Box::min(self : Box) -> Point3D {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_get_size_method_Box(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_size"
+extern "C" fn c_graphene_box_get_size_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_get_size"
 
 ///|
 /// Retrieves the size of the box on all three axes, and stores
@@ -594,7 +626,9 @@ pub fn Box::size(self : Box) -> Vec3 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_box_get_width_method_Box(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_box_get_width"
+extern "C" fn c_graphene_box_get_width_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_box_get_width"
 
 ///|
 /// Retrieves the size of the @box on the X axis.
@@ -609,7 +643,11 @@ pub fn Box::width(self : Box) -> Float {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_box_init_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init"
+extern "C" fn c_graphene_box_init_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init"
 
 ///|
 /// Initializes the given #graphene_box_t with two vertices.
@@ -631,7 +669,10 @@ pub fn Box::init_(self : Box, min : Point3D?, max? : Point3D) -> Box {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_init_from_box_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init_from_box"
+extern "C" fn c_graphene_box_init_from_box_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init_from_box"
 
 ///|
 /// Initializes the given #graphene_box_t with the vertices of
@@ -652,7 +693,10 @@ pub fn Box::init_from_box(self : Box, src : Box) -> Box {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_init_from_points_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init_from_points"
+extern "C" fn c_graphene_box_init_from_points_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init_from_points"
 
 ///|
 /// Initializes the given #graphene_box_t with the given array
@@ -661,10 +705,14 @@ extern "C" fn c_graphene_box_init_from_points_method_Box(self_h : @LinuxRuntime.
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Box.html#graphene-box-init-from-points>
 pub fn Box::init_from_points(self : Box, points : ArrayView[Point3D]) -> Box {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((points).length(), fn(idx_) { (points)[idx_].as_boxed() })
+  let arg_0 = FixedArray::makei(points.length(), fn(idx_) {
+    points[idx_].as_boxed()
+  })
   let raw = c_graphene_box_init_from_points_method_Box(self_h, arg_0)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  for x_ in arg_0 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_0 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Box::from_boxed(h)
     None => abort("unexpected NULL from graphene_box_init_from_points")
@@ -673,7 +721,11 @@ pub fn Box::init_from_points(self : Box, points : ArrayView[Point3D]) -> Box {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_box_init_from_vec3_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init_from_vec3"
+extern "C" fn c_graphene_box_init_from_vec3_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init_from_vec3"
 
 ///|
 /// Initializes the given #graphene_box_t with two vertices
@@ -696,7 +748,10 @@ pub fn Box::init_from_vec3(self : Box, min : Vec3?, max? : Vec3) -> Box {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_init_from_vectors_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init_from_vectors"
+extern "C" fn c_graphene_box_init_from_vectors_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_init_from_vectors"
 
 ///|
 /// Initializes the given #graphene_box_t with the given array
@@ -705,10 +760,14 @@ extern "C" fn c_graphene_box_init_from_vectors_method_Box(self_h : @LinuxRuntime
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Box.html#graphene-box-init-from-vectors>
 pub fn Box::init_from_vectors(self : Box, vectors : ArrayView[Vec3]) -> Box {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((vectors).length(), fn(idx_) { (vectors)[idx_].as_boxed() })
+  let arg_0 = FixedArray::makei(vectors.length(), fn(idx_) {
+    vectors[idx_].as_boxed()
+  })
   let raw = c_graphene_box_init_from_vectors_method_Box(self_h, arg_0)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  for x_ in arg_0 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_0 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Box::from_boxed(h)
     None => abort("unexpected NULL from graphene_box_init_from_vectors")
@@ -717,7 +776,10 @@ pub fn Box::init_from_vectors(self : Box, vectors : ArrayView[Vec3]) -> Box {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_intersection_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_intersection"
+extern "C" fn c_graphene_box_intersection_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_intersection"
 
 ///|
 /// Intersects the two given #graphene_box_t.
@@ -734,7 +796,10 @@ pub fn Box::intersection(self : Box, b : Box) -> Box? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_box_union_method_Box(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_union"
+extern "C" fn c_graphene_box_union_method_Box(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_box_union"
 
 ///|
 /// Unions the two given #graphene_box_t.
@@ -864,12 +929,12 @@ pub fn Euler::as_boxed(self : Euler) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Euler with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Euler with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Euler with equal(self, other) {
+pub impl Eq for Euler with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -877,7 +942,7 @@ pub impl Eq for Euler with equal(self, other) {
 pub extend Euler with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Euler with hash_combine(self, hasher) {
+pub impl Hash for Euler with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -885,7 +950,7 @@ pub impl Hash for Euler with hash_combine(self, hasher) {
 pub extend Euler with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Euler with output(self, logger) {
+pub impl Show for Euler with fn output(self, logger) {
   logger.write_string("Euler@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -893,7 +958,7 @@ pub impl Show for Euler with output(self, logger) {
 pub extend Euler with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Euler with to_repr(self) {
+pub impl @debug.Debug for Euler with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -910,12 +975,12 @@ pub fn Euler::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Euler with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Euler with fn from_boxed(h) {
   Euler(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Euler with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Euler with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Euler_get_type())
 }
 
@@ -945,7 +1010,10 @@ pub fn Euler::alloc() -> Euler {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_euler_equal_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_euler_equal"
+extern "C" fn c_graphene_euler_equal_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_euler_equal"
 
 ///|
 /// Checks if two #graphene_euler_t are equal.
@@ -962,7 +1030,9 @@ pub fn Euler::equals(self : Euler, b : Euler) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_get_alpha_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_euler_get_alpha"
+extern "C" fn c_graphene_euler_get_alpha_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_euler_get_alpha"
 
 ///|
 /// Retrieves the first component of the Euler angle vector,
@@ -978,7 +1048,9 @@ pub fn Euler::alpha(self : Euler) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_get_beta_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_euler_get_beta"
+extern "C" fn c_graphene_euler_get_beta_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_euler_get_beta"
 
 ///|
 /// Retrieves the second component of the Euler angle vector,
@@ -994,7 +1066,9 @@ pub fn Euler::beta(self : Euler) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_get_gamma_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_euler_get_gamma"
+extern "C" fn c_graphene_euler_get_gamma_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_euler_get_gamma"
 
 ///|
 /// Retrieves the third component of the Euler angle vector,
@@ -1010,7 +1084,9 @@ pub fn Euler::gamma(self : Euler) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_get_order_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_graphene_euler_get_order"
+extern "C" fn c_graphene_euler_get_order_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_graphene_euler_get_order"
 
 ///|
 /// Retrieves the order used to apply the rotations described in the
@@ -1025,7 +1101,9 @@ pub fn Euler::order(self : Euler) -> EulerOrder {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_get_x_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_euler_get_x"
+extern "C" fn c_graphene_euler_get_x_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_euler_get_x"
 
 ///|
 /// Retrieves the rotation angle on the X axis, in degrees.
@@ -1040,7 +1118,9 @@ pub fn Euler::x(self : Euler) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_get_y_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_euler_get_y"
+extern "C" fn c_graphene_euler_get_y_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_euler_get_y"
 
 ///|
 /// Retrieves the rotation angle on the Y axis, in degrees.
@@ -1055,7 +1135,9 @@ pub fn Euler::y(self : Euler) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_get_z_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_euler_get_z"
+extern "C" fn c_graphene_euler_get_z_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_euler_get_z"
 
 ///|
 /// Retrieves the rotation angle on the Z axis, in degrees.
@@ -1070,7 +1152,12 @@ pub fn Euler::z(self : Euler) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_init_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init"
+extern "C" fn c_graphene_euler_init_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init"
 
 ///|
 /// Initializes a #graphene_euler_t using the given angles.
@@ -1088,7 +1175,10 @@ pub fn Euler::init_(self : Euler, x : Float, y : Float, z : Float) -> Euler {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_euler_init_from_euler_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_euler"
+extern "C" fn c_graphene_euler_init_from_euler_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_euler"
 
 ///|
 /// Initializes a #graphene_euler_t using the angles and order of
@@ -1109,16 +1199,28 @@ pub fn Euler::init_from_euler(self : Euler, src : Euler?) -> Euler {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_euler_init_from_matrix_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_matrix"
+extern "C" fn c_graphene_euler_init_from_matrix_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_matrix"
 
 ///|
 /// Initializes a #graphene_euler_t using the given rotation matrix.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Euler.html#graphene-euler-init-from-matrix>
-pub fn Euler::init_from_matrix(self : Euler, m : Matrix?, order : EulerOrder) -> Euler {
+pub fn Euler::init_from_matrix(
+  self : Euler,
+  m : Matrix?,
+  order : EulerOrder,
+) -> Euler {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(m.map(fn(x) { x.as_boxed() }))
-  let raw = c_graphene_euler_init_from_matrix_method_Euler(self_h, arg_0, order.to_raw())
+  let raw = c_graphene_euler_init_from_matrix_method_Euler(
+    self_h,
+    arg_0,
+    order.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -1129,16 +1231,28 @@ pub fn Euler::init_from_matrix(self : Euler, m : Matrix?, order : EulerOrder) ->
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_euler_init_from_quaternion_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_quaternion"
+extern "C" fn c_graphene_euler_init_from_quaternion_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_quaternion"
 
 ///|
 /// Initializes a #graphene_euler_t using the given normalized quaternion.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Euler.html#graphene-euler-init-from-quaternion>
-pub fn Euler::init_from_quaternion(self : Euler, q : Quaternion?, order : EulerOrder) -> Euler {
+pub fn Euler::init_from_quaternion(
+  self : Euler,
+  q : Quaternion?,
+  order : EulerOrder,
+) -> Euler {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(q.map(fn(x) { x.as_boxed() }))
-  let raw = c_graphene_euler_init_from_quaternion_method_Euler(self_h, arg_0, order.to_raw())
+  let raw = c_graphene_euler_init_from_quaternion_method_Euler(
+    self_h,
+    arg_0,
+    order.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -1149,16 +1263,34 @@ pub fn Euler::init_from_quaternion(self : Euler, q : Quaternion?, order : EulerO
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_init_from_radians_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_radians"
+extern "C" fn c_graphene_euler_init_from_radians_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_radians"
 
 ///|
 /// Initializes a #graphene_euler_t using the given angles
 /// and order of rotation.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Euler.html#graphene-euler-init-from-radians>
-pub fn Euler::init_from_radians(self : Euler, x : Float, y : Float, z : Float, order : EulerOrder) -> Euler {
+pub fn Euler::init_from_radians(
+  self : Euler,
+  x : Float,
+  y : Float,
+  z : Float,
+  order : EulerOrder,
+) -> Euler {
   let self_h = self.0
-  let raw = c_graphene_euler_init_from_radians_method_Euler(self_h, x, y, z, order.to_raw())
+  let raw = c_graphene_euler_init_from_radians_method_Euler(
+    self_h,
+    x,
+    y,
+    z,
+    order.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Euler::from_boxed(h)
@@ -1168,16 +1300,28 @@ pub fn Euler::init_from_radians(self : Euler, x : Float, y : Float, z : Float, o
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_euler_init_from_vec3_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_vec3"
+extern "C" fn c_graphene_euler_init_from_vec3_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_from_vec3"
 
 ///|
 /// Initializes a #graphene_euler_t using the angles contained in a
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Euler.html#graphene-euler-init-from-vec3>
-pub fn Euler::init_from_vec3(self : Euler, v : Vec3?, order : EulerOrder) -> Euler {
+pub fn Euler::init_from_vec3(
+  self : Euler,
+  v : Vec3?,
+  order : EulerOrder,
+) -> Euler {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(v.map(fn(x) { x.as_boxed() }))
-  let raw = c_graphene_euler_init_from_vec3_method_Euler(self_h, arg_0, order.to_raw())
+  let raw = c_graphene_euler_init_from_vec3_method_Euler(
+    self_h,
+    arg_0,
+    order.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -1188,15 +1332,33 @@ pub fn Euler::init_from_vec3(self : Euler, v : Vec3?, order : EulerOrder) -> Eul
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_init_with_order_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_with_order"
+extern "C" fn c_graphene_euler_init_with_order_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_init_with_order"
 
 ///|
 /// Initializes a #graphene_euler_t with the given angles and @order.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Euler.html#graphene-euler-init-with-order>
-pub fn Euler::init_with_order(self : Euler, x : Float, y : Float, z : Float, order : EulerOrder) -> Euler {
+pub fn Euler::init_with_order(
+  self : Euler,
+  x : Float,
+  y : Float,
+  z : Float,
+  order : EulerOrder,
+) -> Euler {
   let self_h = self.0
-  let raw = c_graphene_euler_init_with_order_method_Euler(self_h, x, y, z, order.to_raw())
+  let raw = c_graphene_euler_init_with_order_method_Euler(
+    self_h,
+    x,
+    y,
+    z,
+    order.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Euler::from_boxed(h)
@@ -1206,7 +1368,10 @@ pub fn Euler::init_with_order(self : Euler, x : Float, y : Float, z : Float, ord
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_reorder_method_Euler(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_reorder"
+extern "C" fn c_graphene_euler_reorder_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_reorder"
 
 ///|
 /// Reorders a #graphene_euler_t using @order.
@@ -1224,7 +1389,9 @@ pub fn Euler::reorder(self : Euler, order : EulerOrder) -> Euler {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_to_matrix_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_to_matrix"
+extern "C" fn c_graphene_euler_to_matrix_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_to_matrix"
 
 ///|
 /// Converts a #graphene_euler_t into a transformation matrix expressing
@@ -1243,7 +1410,9 @@ pub fn Euler::to_matrix(self : Euler) -> Matrix {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_to_quaternion_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_to_quaternion"
+extern "C" fn c_graphene_euler_to_quaternion_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_to_quaternion"
 
 ///|
 /// Converts a #graphene_euler_t into a #graphene_quaternion_t.
@@ -1261,7 +1430,9 @@ pub fn Euler::to_quaternion(self : Euler) -> Quaternion {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_euler_to_vec3_method_Euler(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_to_vec3"
+extern "C" fn c_graphene_euler_to_vec3_method_Euler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_euler_to_vec3"
 
 ///|
 /// Retrieves the angles of a #graphene_euler_t and initializes a
@@ -1296,12 +1467,12 @@ pub fn Frustum::as_boxed(self : Frustum) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Frustum with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Frustum with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Frustum with equal(self, other) {
+pub impl Eq for Frustum with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1309,7 +1480,7 @@ pub impl Eq for Frustum with equal(self, other) {
 pub extend Frustum with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Frustum with hash_combine(self, hasher) {
+pub impl Hash for Frustum with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1317,7 +1488,7 @@ pub impl Hash for Frustum with hash_combine(self, hasher) {
 pub extend Frustum with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Frustum with output(self, logger) {
+pub impl Show for Frustum with fn output(self, logger) {
   logger.write_string("Frustum@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1325,7 +1496,7 @@ pub impl Show for Frustum with output(self, logger) {
 pub extend Frustum with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Frustum with to_repr(self) {
+pub impl @debug.Debug for Frustum with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1342,12 +1513,12 @@ pub fn Frustum::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Frustum with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Frustum with fn from_boxed(h) {
   Frustum(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Frustum with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Frustum with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Frustum_get_type())
 }
 
@@ -1377,7 +1548,10 @@ pub fn Frustum::alloc() -> Frustum {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_frustum_contains_point_method_Frustum(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_frustum_contains_point"
+extern "C" fn c_graphene_frustum_contains_point_method_Frustum(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_frustum_contains_point"
 
 ///|
 /// Checks whether a point is inside the volume defined by the given
@@ -1394,7 +1568,10 @@ pub fn Frustum::contains_point(self : Frustum, point : Point3D) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_frustum_equal_method_Frustum(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_frustum_equal"
+extern "C" fn c_graphene_frustum_equal_method_Frustum(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_frustum_equal"
 
 ///|
 /// Checks whether the two given #graphene_frustum_t are equal.
@@ -1411,14 +1588,30 @@ pub fn Frustum::equals(self : Frustum, b : Frustum) -> Bool {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3, p_4, p_5)
-extern "C" fn c_graphene_frustum_init_method_Frustum(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : @LinuxRuntime.BoxedHandle, p_4 : @LinuxRuntime.BoxedHandle, p_5 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_frustum_init"
+extern "C" fn c_graphene_frustum_init_method_Frustum(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : @LinuxRuntime.BoxedHandle,
+  p_4 : @LinuxRuntime.BoxedHandle,
+  p_5 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_frustum_init"
 
 ///|
 /// Initializes the given #graphene_frustum_t using the provided
 /// clipping planes.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Frustum.html#graphene-frustum-init>
-pub fn Frustum::init_(self : Frustum, p0 : Plane, p1 : Plane, p2 : Plane, p3 : Plane, p4 : Plane, p5 : Plane) -> Frustum {
+pub fn Frustum::init_(
+  self : Frustum,
+  p0 : Plane,
+  p1 : Plane,
+  p2 : Plane,
+  p3 : Plane,
+  p4 : Plane,
+  p5 : Plane,
+) -> Frustum {
   let self_h = self.0
   let arg_0 = p0.as_boxed()
   let arg_1 = p1.as_boxed()
@@ -1426,7 +1619,9 @@ pub fn Frustum::init_(self : Frustum, p0 : Plane, p1 : Plane, p2 : Plane, p3 : P
   let arg_3 = p3.as_boxed()
   let arg_4 = p4.as_boxed()
   let arg_5 = p5.as_boxed()
-  let raw = c_graphene_frustum_init_method_Frustum(self_h, arg_0, arg_1, arg_2, arg_3, arg_4, arg_5)
+  let raw = c_graphene_frustum_init_method_Frustum(
+    self_h, arg_0, arg_1, arg_2, arg_3, arg_4, arg_5,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -1442,7 +1637,10 @@ pub fn Frustum::init_(self : Frustum, p0 : Plane, p1 : Plane, p2 : Plane, p3 : P
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_frustum_init_from_frustum_method_Frustum(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_frustum_init_from_frustum"
+extern "C" fn c_graphene_frustum_init_from_frustum_method_Frustum(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_frustum_init_from_frustum"
 
 ///|
 /// Initializes the given #graphene_frustum_t using the clipping
@@ -1463,7 +1661,10 @@ pub fn Frustum::init_from_frustum(self : Frustum, src : Frustum) -> Frustum {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_frustum_init_from_matrix_method_Frustum(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_frustum_init_from_matrix"
+extern "C" fn c_graphene_frustum_init_from_matrix_method_Frustum(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_frustum_init_from_matrix"
 
 ///|
 /// Initializes a #graphene_frustum_t using the given @matrix.
@@ -1483,7 +1684,10 @@ pub fn Frustum::init_from_matrix(self : Frustum, matrix : Matrix) -> Frustum {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_frustum_intersects_box_method_Frustum(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_frustum_intersects_box"
+extern "C" fn c_graphene_frustum_intersects_box_method_Frustum(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_frustum_intersects_box"
 
 ///|
 /// Checks whether the given @box intersects a plane of
@@ -1501,7 +1705,10 @@ pub fn Frustum::intersects_box(self : Frustum, box : Box) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_frustum_intersects_sphere_method_Frustum(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_frustum_intersects_sphere"
+extern "C" fn c_graphene_frustum_intersects_sphere_method_Frustum(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_frustum_intersects_sphere"
 
 ///|
 /// Checks whether the given @sphere intersects a plane of
@@ -1536,12 +1743,12 @@ pub fn Matrix::as_boxed(self : Matrix) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Matrix with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Matrix with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Matrix with equal(self, other) {
+pub impl Eq for Matrix with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -1549,7 +1756,7 @@ pub impl Eq for Matrix with equal(self, other) {
 pub extend Matrix with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Matrix with hash_combine(self, hasher) {
+pub impl Hash for Matrix with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -1557,7 +1764,7 @@ pub impl Hash for Matrix with hash_combine(self, hasher) {
 pub extend Matrix with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Matrix with output(self, logger) {
+pub impl Show for Matrix with fn output(self, logger) {
   logger.write_string("Matrix@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -1565,7 +1772,7 @@ pub impl Show for Matrix with output(self, logger) {
 pub extend Matrix with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Matrix with to_repr(self) {
+pub impl @debug.Debug for Matrix with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1582,12 +1789,12 @@ pub fn Matrix::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Matrix with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Matrix with fn from_boxed(h) {
   Matrix(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Matrix with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Matrix with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Matrix_get_type())
 }
 
@@ -1616,39 +1823,108 @@ pub fn Matrix::alloc() -> Matrix {
 }
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
+extern "C" fn c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
+extern "C" fn c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Quaternion_graphene_matrix_decompose_method_Matrix_2(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_quaternion"
+extern "C" fn c_wrap_box_Graphene_Quaternion_graphene_matrix_decompose_method_Matrix_2(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_quaternion"
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_3(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
+extern "C" fn c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_3(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec4_graphene_matrix_decompose_method_Matrix_4(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec4"
+extern "C" fn c_wrap_box_Graphene_Vec4_graphene_matrix_decompose_method_Matrix_4(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec4"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_graphene_matrix_decompose_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Bool = "mbt_graphene_matrix_decompose"
+extern "C" fn c_graphene_matrix_decompose_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Bool = "mbt_graphene_matrix_decompose"
 
 ///|
 /// Decomposes a transformation matrix into its component transformations.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-decompose>
-pub fn Matrix::decompose(self : Matrix) -> (Vec3, Vec3, Quaternion, Vec3, Vec4)? {
+pub fn Matrix::decompose(
+  self : Matrix,
+) -> (Vec3, Vec3, Quaternion, Vec3, Vec4)? {
   let self_h = self.0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL, 0UL]
   let raw = c_graphene_matrix_decompose_method_Matrix(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((@LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_0(out_ptrs[0], 1)).map(Vec3::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_1(out_ptrs[1], 1)).map(Vec3::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Quaternion_graphene_matrix_decompose_method_Matrix_2(out_ptrs[2], 1)).map(Quaternion::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_3(out_ptrs[3], 1)).map(Vec3::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec4_graphene_matrix_decompose_method_Matrix_4(out_ptrs[4], 1)).map(Vec4::from_boxed).unwrap())) } else { None }
+  if raw {
+    Some(
+      (
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_0(
+            out_ptrs[0],
+            1,
+          ),
+        )
+        .map(Vec3::from_boxed)
+        .unwrap(),
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_1(
+            out_ptrs[1],
+            1,
+          ),
+        )
+        .map(Vec3::from_boxed)
+        .unwrap(),
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_Graphene_Quaternion_graphene_matrix_decompose_method_Matrix_2(
+            out_ptrs[2],
+            1,
+          ),
+        )
+        .map(Quaternion::from_boxed)
+        .unwrap(),
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_Graphene_Vec3_graphene_matrix_decompose_method_Matrix_3(
+            out_ptrs[3],
+            1,
+          ),
+        )
+        .map(Vec3::from_boxed)
+        .unwrap(),
+        @LinuxRuntime.adopt_boxed(
+          c_wrap_box_Graphene_Vec4_graphene_matrix_decompose_method_Matrix_4(
+            out_ptrs[4],
+            1,
+          ),
+        )
+        .map(Vec4::from_boxed)
+        .unwrap(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_determinant_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_matrix_determinant"
+extern "C" fn c_graphene_matrix_determinant_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_matrix_determinant"
 
 ///|
 /// Computes the determinant of the given matrix.
@@ -1663,7 +1939,10 @@ pub fn Matrix::determinant(self : Matrix) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_equal_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_matrix_equal"
+extern "C" fn c_graphene_matrix_equal_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_matrix_equal"
 
 ///|
 /// Checks whether the two given #graphene_matrix_t matrices are equal.
@@ -1680,7 +1959,10 @@ pub fn Matrix::equals(self : Matrix, b : Matrix) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_equal_fast_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_matrix_equal_fast"
+extern "C" fn c_graphene_matrix_equal_fast_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_matrix_equal_fast"
 
 ///|
 /// Checks whether the two given #graphene_matrix_t matrices are
@@ -1698,13 +1980,16 @@ pub fn Matrix::equal_fast(self : Matrix, b : Matrix) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_get_row_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_get_row"
+extern "C" fn c_graphene_matrix_get_row_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_get_row"
 
 ///|
 /// Retrieves the given row vector at @index_ inside a matrix.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-get-row>
-pub fn Matrix::get_row(self : Matrix, index : UInt) -> Vec4 {
+pub fn Matrix::get_row(self : Matrix, index : UInt32) -> Vec4 {
   let self_h = self.0
   let raw = c_graphene_matrix_get_row_method_Matrix(self_h, index)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1716,13 +2001,17 @@ pub fn Matrix::get_row(self : Matrix, index : UInt) -> Vec4 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_get_value_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt) -> Float = "mbt_graphene_matrix_get_value"
+extern "C" fn c_graphene_matrix_get_value_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+) -> Float = "mbt_graphene_matrix_get_value"
 
 ///|
 /// Retrieves the value at the given @row and @col index.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-get-value>
-pub fn Matrix::get_value(self : Matrix, row : UInt, col : UInt) -> Float {
+pub fn Matrix::get_value(self : Matrix, row : UInt32, col : UInt32) -> Float {
   let self_h = self.0
   let raw = c_graphene_matrix_get_value_method_Matrix(self_h, row, col)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -1731,7 +2020,9 @@ pub fn Matrix::get_value(self : Matrix, row : UInt, col : UInt) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_get_x_scale_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_matrix_get_x_scale"
+extern "C" fn c_graphene_matrix_get_x_scale_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_matrix_get_x_scale"
 
 ///|
 /// Retrieves the scaling factor on the X axis in @m.
@@ -1746,7 +2037,9 @@ pub fn Matrix::x_scale(self : Matrix) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_get_x_translation_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_matrix_get_x_translation"
+extern "C" fn c_graphene_matrix_get_x_translation_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_matrix_get_x_translation"
 
 ///|
 /// Retrieves the translation component on the X axis from @m.
@@ -1761,7 +2054,9 @@ pub fn Matrix::x_translation(self : Matrix) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_get_y_scale_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_matrix_get_y_scale"
+extern "C" fn c_graphene_matrix_get_y_scale_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_matrix_get_y_scale"
 
 ///|
 /// Retrieves the scaling factor on the Y axis in @m.
@@ -1776,7 +2071,9 @@ pub fn Matrix::y_scale(self : Matrix) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_get_y_translation_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_matrix_get_y_translation"
+extern "C" fn c_graphene_matrix_get_y_translation_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_matrix_get_y_translation"
 
 ///|
 /// Retrieves the translation component on the Y axis from @m.
@@ -1791,7 +2088,9 @@ pub fn Matrix::y_translation(self : Matrix) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_get_z_scale_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_matrix_get_z_scale"
+extern "C" fn c_graphene_matrix_get_z_scale_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_matrix_get_z_scale"
 
 ///|
 /// Retrieves the scaling factor on the Z axis in @m.
@@ -1806,7 +2105,9 @@ pub fn Matrix::z_scale(self : Matrix) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_get_z_translation_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_matrix_get_z_translation"
+extern "C" fn c_graphene_matrix_get_z_translation_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_matrix_get_z_translation"
 
 ///|
 /// Retrieves the translation component on the Z axis from @m.
@@ -1821,16 +2122,34 @@ pub fn Matrix::z_translation(self : Matrix) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_init_from_2d_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Double, p_1 : Double, p_2 : Double, p_3 : Double, p_4 : Double, p_5 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_from_2d"
+extern "C" fn c_graphene_matrix_init_from_2d_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Double,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Double,
+  p_4 : Double,
+  p_5 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_from_2d"
 
 ///|
 /// Initializes a #graphene_matrix_t from the values of an affine
 /// transformation matrix.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-from-2d>
-pub fn Matrix::init_from_2d(self : Matrix, xx : Double, yx : Double, xy : Double, yy : Double, x_0 : Double, y_0 : Double) -> Matrix {
+pub fn Matrix::init_from_2d(
+  self : Matrix,
+  xx : Double,
+  yx : Double,
+  xy : Double,
+  yy : Double,
+  x_0 : Double,
+  y_0 : Double,
+) -> Matrix {
   let self_h = self.0
-  let raw = c_graphene_matrix_init_from_2d_method_Matrix(self_h, xx, yx, xy, yy, x_0, y_0)
+  let raw = c_graphene_matrix_init_from_2d_method_Matrix(
+    self_h, xx, yx, xy, yy, x_0, y_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Matrix::from_boxed(h)
@@ -1840,7 +2159,10 @@ pub fn Matrix::init_from_2d(self : Matrix, xx : Double, yx : Double, xy : Double
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_init_from_float_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[Float]) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_from_float"
+extern "C" fn c_graphene_matrix_init_from_float_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[Float],
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_from_float"
 
 ///|
 /// Initializes a #graphene_matrix_t with the given array of floating
@@ -1849,7 +2171,7 @@ extern "C" fn c_graphene_matrix_init_from_float_method_Matrix(self_h : @LinuxRun
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-from-float>
 pub fn Matrix::init_from_float(self : Matrix, v : ArrayView[Float]) -> Matrix {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((v).length(), fn(idx_) { (v)[idx_] })
+  let arg_0 = FixedArray::makei(v.length(), fn(idx_) { v[idx_] })
   let raw = c_graphene_matrix_init_from_float_method_Matrix(self_h, arg_0)
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -1860,7 +2182,10 @@ pub fn Matrix::init_from_float(self : Matrix, v : ArrayView[Float]) -> Matrix {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_init_from_matrix_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_from_matrix"
+extern "C" fn c_graphene_matrix_init_from_matrix_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_from_matrix"
 
 ///|
 /// Initializes a #graphene_matrix_t using the values of the
@@ -1881,20 +2206,34 @@ pub fn Matrix::init_from_matrix(self : Matrix, src : Matrix) -> Matrix {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3)
-extern "C" fn c_graphene_matrix_init_from_vec4_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_from_vec4"
+extern "C" fn c_graphene_matrix_init_from_vec4_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_from_vec4"
 
 ///|
 /// Initializes a #graphene_matrix_t with the given four row
 /// vectors.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-from-vec4>
-pub fn Matrix::init_from_vec4(self : Matrix, v0 : Vec4, v1 : Vec4, v2 : Vec4, v3 : Vec4) -> Matrix {
+pub fn Matrix::init_from_vec4(
+  self : Matrix,
+  v0 : Vec4,
+  v1 : Vec4,
+  v2 : Vec4,
+  v3 : Vec4,
+) -> Matrix {
   let self_h = self.0
   let arg_0 = v0.as_boxed()
   let arg_1 = v1.as_boxed()
   let arg_2 = v2.as_boxed()
   let arg_3 = v3.as_boxed()
-  let raw = c_graphene_matrix_init_from_vec4_method_Matrix(self_h, arg_0, arg_1, arg_2, arg_3)
+  let raw = c_graphene_matrix_init_from_vec4_method_Matrix(
+    self_h, arg_0, arg_1, arg_2, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -1908,15 +2247,33 @@ pub fn Matrix::init_from_vec4(self : Matrix, v0 : Vec4, v1 : Vec4, v2 : Vec4, v3
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_init_frustum_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float, p_4 : Float, p_5 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_frustum"
+extern "C" fn c_graphene_matrix_init_frustum_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_frustum"
 
 ///|
 /// Initializes a #graphene_matrix_t compatible with #graphene_frustum_t.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-frustum>
-pub fn Matrix::init_frustum(self : Matrix, left : Float, right : Float, bottom : Float, top : Float, z_near : Float, z_far : Float) -> Matrix {
+pub fn Matrix::init_frustum(
+  self : Matrix,
+  left : Float,
+  right : Float,
+  bottom : Float,
+  top : Float,
+  z_near : Float,
+  z_far : Float,
+) -> Matrix {
   let self_h = self.0
-  let raw = c_graphene_matrix_init_frustum_method_Matrix(self_h, left, right, bottom, top, z_near, z_far)
+  let raw = c_graphene_matrix_init_frustum_method_Matrix(
+    self_h, left, right, bottom, top, z_near, z_far,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Matrix::from_boxed(h)
@@ -1926,7 +2283,9 @@ pub fn Matrix::init_frustum(self : Matrix, left : Float, right : Float, bottom :
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_init_identity_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_identity"
+extern "C" fn c_graphene_matrix_init_identity_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_identity"
 
 ///|
 /// Initializes a #graphene_matrix_t with the identity matrix.
@@ -1944,7 +2303,12 @@ pub fn Matrix::init_identity(self : Matrix) -> Matrix {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_graphene_matrix_init_look_at_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_look_at"
+extern "C" fn c_graphene_matrix_init_look_at_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_look_at"
 
 ///|
 /// Initializes a #graphene_matrix_t so that it positions the "camera"
@@ -1952,12 +2316,19 @@ extern "C" fn c_graphene_matrix_init_look_at_method_Matrix(self_h : @LinuxRuntim
 /// coordinates. The top of the camera is aligned to the direction
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-look-at>
-pub fn Matrix::init_look_at(self : Matrix, eye : Vec3, center : Vec3, up : Vec3) -> Matrix {
+pub fn Matrix::init_look_at(
+  self : Matrix,
+  eye : Vec3,
+  center : Vec3,
+  up : Vec3,
+) -> Matrix {
   let self_h = self.0
   let arg_0 = eye.as_boxed()
   let arg_1 = center.as_boxed()
   let arg_2 = up.as_boxed()
-  let raw = c_graphene_matrix_init_look_at_method_Matrix(self_h, arg_0, arg_1, arg_2)
+  let raw = c_graphene_matrix_init_look_at_method_Matrix(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -1970,15 +2341,33 @@ pub fn Matrix::init_look_at(self : Matrix, eye : Vec3, center : Vec3, up : Vec3)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_init_ortho_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float, p_4 : Float, p_5 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_ortho"
+extern "C" fn c_graphene_matrix_init_ortho_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+  p_4 : Float,
+  p_5 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_ortho"
 
 ///|
 /// Initializes a #graphene_matrix_t with an orthographic projection.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-ortho>
-pub fn Matrix::init_ortho(self : Matrix, left : Float, right : Float, top : Float, bottom : Float, z_near : Float, z_far : Float) -> Matrix {
+pub fn Matrix::init_ortho(
+  self : Matrix,
+  left : Float,
+  right : Float,
+  top : Float,
+  bottom : Float,
+  z_near : Float,
+  z_far : Float,
+) -> Matrix {
   let self_h = self.0
-  let raw = c_graphene_matrix_init_ortho_method_Matrix(self_h, left, right, top, bottom, z_near, z_far)
+  let raw = c_graphene_matrix_init_ortho_method_Matrix(
+    self_h, left, right, top, bottom, z_near, z_far,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Matrix::from_boxed(h)
@@ -1988,15 +2377,29 @@ pub fn Matrix::init_ortho(self : Matrix, left : Float, right : Float, top : Floa
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_init_perspective_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_perspective"
+extern "C" fn c_graphene_matrix_init_perspective_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_perspective"
 
 ///|
 /// Initializes a #graphene_matrix_t with a perspective projection.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-perspective>
-pub fn Matrix::init_perspective(self : Matrix, fovy : Float, aspect : Float, z_near : Float, z_far : Float) -> Matrix {
+pub fn Matrix::init_perspective(
+  self : Matrix,
+  fovy : Float,
+  aspect : Float,
+  z_near : Float,
+  z_far : Float,
+) -> Matrix {
   let self_h = self.0
-  let raw = c_graphene_matrix_init_perspective_method_Matrix(self_h, fovy, aspect, z_near, z_far)
+  let raw = c_graphene_matrix_init_perspective_method_Matrix(
+    self_h, fovy, aspect, z_near, z_far,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Matrix::from_boxed(h)
@@ -2006,7 +2409,11 @@ pub fn Matrix::init_perspective(self : Matrix, fovy : Float, aspect : Float, z_n
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_graphene_matrix_init_rotate_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_rotate"
+extern "C" fn c_graphene_matrix_init_rotate_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_rotate"
 
 ///|
 /// Initializes @m to represent a rotation of @angle degrees on
@@ -2027,13 +2434,23 @@ pub fn Matrix::init_rotate(self : Matrix, angle : Float, axis : Vec3) -> Matrix 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_init_scale_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_scale"
+extern "C" fn c_graphene_matrix_init_scale_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_scale"
 
 ///|
 /// Initializes a #graphene_matrix_t with the given scaling factors.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-scale>
-pub fn Matrix::init_scale(self : Matrix, x : Float, y : Float, z : Float) -> Matrix {
+pub fn Matrix::init_scale(
+  self : Matrix,
+  x : Float,
+  y : Float,
+  z : Float,
+) -> Matrix {
   let self_h = self.0
   let raw = c_graphene_matrix_init_scale_method_Matrix(self_h, x, y, z)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2045,14 +2462,22 @@ pub fn Matrix::init_scale(self : Matrix, x : Float, y : Float, z : Float) -> Mat
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_init_skew_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_skew"
+extern "C" fn c_graphene_matrix_init_skew_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_skew"
 
 ///|
 /// Initializes a #graphene_matrix_t with a skew transformation
 /// with the given factors.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-init-skew>
-pub fn Matrix::init_skew(self : Matrix, x_skew : Float, y_skew : Float) -> Matrix {
+pub fn Matrix::init_skew(
+  self : Matrix,
+  x_skew : Float,
+  y_skew : Float,
+) -> Matrix {
   let self_h = self.0
   let raw = c_graphene_matrix_init_skew_method_Matrix(self_h, x_skew, y_skew)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2064,7 +2489,10 @@ pub fn Matrix::init_skew(self : Matrix, x_skew : Float, y_skew : Float) -> Matri
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_init_translate_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_translate"
+extern "C" fn c_graphene_matrix_init_translate_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_init_translate"
 
 ///|
 /// Initializes a #graphene_matrix_t with a translation to the
@@ -2085,14 +2513,22 @@ pub fn Matrix::init_translate(self : Matrix, p : Point3D) -> Matrix {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_interpolate_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_interpolate"
+extern "C" fn c_graphene_matrix_interpolate_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_interpolate"
 
 ///|
 /// Linearly interpolates the two given #graphene_matrix_t by
 /// interpolating the decomposed transformations separately.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-interpolate>
-pub fn Matrix::interpolate(self : Matrix, b : Matrix, factor : Double) -> Matrix {
+pub fn Matrix::interpolate(
+  self : Matrix,
+  b : Matrix,
+  factor : Double,
+) -> Matrix {
   let self_h = self.0
   let arg_0 = b.as_boxed()
   let raw = c_graphene_matrix_interpolate_method_Matrix(self_h, arg_0, factor)
@@ -2106,7 +2542,9 @@ pub fn Matrix::interpolate(self : Matrix, b : Matrix, factor : Double) -> Matrix
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_inverse_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_inverse"
+extern "C" fn c_graphene_matrix_inverse_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_inverse"
 
 ///|
 /// Inverts the given matrix.
@@ -2121,7 +2559,9 @@ pub fn Matrix::inverse(self : Matrix) -> Matrix? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_is_2d_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_matrix_is_2d"
+extern "C" fn c_graphene_matrix_is_2d_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_matrix_is_2d"
 
 ///|
 /// Checks whether the given #graphene_matrix_t is compatible with an
@@ -2137,7 +2577,9 @@ pub fn Matrix::is_2d(self : Matrix) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_is_backface_visible_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_matrix_is_backface_visible"
+extern "C" fn c_graphene_matrix_is_backface_visible_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_matrix_is_backface_visible"
 
 ///|
 /// Checks whether a #graphene_matrix_t has a visible back face.
@@ -2152,7 +2594,9 @@ pub fn Matrix::is_backface_visible(self : Matrix) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_is_identity_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_matrix_is_identity"
+extern "C" fn c_graphene_matrix_is_identity_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_matrix_is_identity"
 
 ///|
 /// Checks whether the given #graphene_matrix_t is the identity matrix.
@@ -2167,7 +2611,9 @@ pub fn Matrix::is_identity(self : Matrix) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_is_singular_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_matrix_is_singular"
+extern "C" fn c_graphene_matrix_is_singular_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_matrix_is_singular"
 
 ///|
 /// Checks whether a matrix is singular.
@@ -2182,7 +2628,10 @@ pub fn Matrix::is_singular(self : Matrix) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_multiply_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_multiply"
+extern "C" fn c_graphene_matrix_multiply_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_multiply"
 
 ///|
 /// Multiplies two #graphene_matrix_t.
@@ -2202,7 +2651,11 @@ pub fn Matrix::multiply(self : Matrix, b : Matrix) -> Matrix {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_near_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> Bool = "mbt_graphene_matrix_near"
+extern "C" fn c_graphene_matrix_near_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> Bool = "mbt_graphene_matrix_near"
 
 ///|
 /// Compares the two given #graphene_matrix_t matrices and checks
@@ -2221,7 +2674,9 @@ pub fn Matrix::near(self : Matrix, b : Matrix, epsilon : Float) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_normalize_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_normalize"
+extern "C" fn c_graphene_matrix_normalize_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_normalize"
 
 ///|
 /// Normalizes the given #graphene_matrix_t.
@@ -2239,7 +2694,10 @@ pub fn Matrix::normalize(self : Matrix) -> Matrix {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_perspective_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_perspective"
+extern "C" fn c_graphene_matrix_perspective_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_perspective"
 
 ///|
 /// Applies a perspective of @depth to the matrix.
@@ -2257,7 +2715,9 @@ pub fn Matrix::perspective(self : Matrix, depth : Float) -> Matrix {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_print_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_graphene_matrix_print"
+extern "C" fn c_graphene_matrix_print_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_graphene_matrix_print"
 
 ///|
 /// Prints the contents of a matrix to the standard error stream.
@@ -2271,7 +2731,10 @@ pub fn Matrix::print(self : Matrix) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_project_point_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_project_point"
+extern "C" fn c_graphene_matrix_project_point_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_project_point"
 
 ///|
 /// Projects a #graphene_point_t using the matrix @m.
@@ -2291,7 +2754,10 @@ pub fn Matrix::project_point(self : Matrix, p : Point) -> Point {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_project_rect_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_project_rect"
+extern "C" fn c_graphene_matrix_project_rect_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_project_rect"
 
 ///|
 /// Projects all corners of a #graphene_rect_t using the given matrix.
@@ -2311,7 +2777,10 @@ pub fn Matrix::project_rect(self : Matrix, r : Rect) -> Quad {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_project_rect_bounds_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_project_rect_bounds"
+extern "C" fn c_graphene_matrix_project_rect_bounds_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_project_rect_bounds"
 
 ///|
 /// Projects a #graphene_rect_t using the given matrix.
@@ -2331,7 +2800,11 @@ pub fn Matrix::project_rect_bounds(self : Matrix, r : Rect) -> Rect {
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_graphene_matrix_rotate_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_graphene_matrix_rotate"
+extern "C" fn c_graphene_matrix_rotate_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_graphene_matrix_rotate"
 
 ///|
 /// Adds a rotation transformation to @m, using the given @angle
@@ -2348,7 +2821,10 @@ pub fn Matrix::rotate(self : Matrix, angle : Float, axis : Vec3) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_rotate_euler_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_graphene_matrix_rotate_euler"
+extern "C" fn c_graphene_matrix_rotate_euler_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_graphene_matrix_rotate_euler"
 
 ///|
 /// Adds a rotation transformation to @m, using the given
@@ -2364,7 +2840,10 @@ pub fn Matrix::rotate_euler(self : Matrix, e : Euler) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_rotate_quaternion_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_graphene_matrix_rotate_quaternion"
+extern "C" fn c_graphene_matrix_rotate_quaternion_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_graphene_matrix_rotate_quaternion"
 
 ///|
 /// Adds a rotation transformation to @m, using the given
@@ -2380,7 +2859,10 @@ pub fn Matrix::rotate_quaternion(self : Matrix, q : Quaternion) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_rotate_x_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_graphene_matrix_rotate_x"
+extern "C" fn c_graphene_matrix_rotate_x_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_graphene_matrix_rotate_x"
 
 ///|
 /// Adds a rotation transformation around the X axis to @m, using
@@ -2395,7 +2877,10 @@ pub fn Matrix::rotate_x(self : Matrix, angle : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_rotate_y_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_graphene_matrix_rotate_y"
+extern "C" fn c_graphene_matrix_rotate_y_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_graphene_matrix_rotate_y"
 
 ///|
 /// Adds a rotation transformation around the Y axis to @m, using
@@ -2410,7 +2895,10 @@ pub fn Matrix::rotate_y(self : Matrix, angle : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_rotate_z_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_graphene_matrix_rotate_z"
+extern "C" fn c_graphene_matrix_rotate_z_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_graphene_matrix_rotate_z"
 
 ///|
 /// Adds a rotation transformation around the Z axis to @m, using
@@ -2425,14 +2913,24 @@ pub fn Matrix::rotate_z(self : Matrix, angle : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_scale_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float) -> Unit = "mbt_graphene_matrix_scale"
+extern "C" fn c_graphene_matrix_scale_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+) -> Unit = "mbt_graphene_matrix_scale"
 
 ///|
 /// Adds a scaling transformation to @m, using the three
 /// given factors.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-scale>
-pub fn Matrix::scale(self : Matrix, factor_x : Float, factor_y : Float, factor_z : Float) -> Unit {
+pub fn Matrix::scale(
+  self : Matrix,
+  factor_x : Float,
+  factor_y : Float,
+  factor_z : Float,
+) -> Unit {
   let self_h = self.0
   c_graphene_matrix_scale_method_Matrix(self_h, factor_x, factor_y, factor_z)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -2440,7 +2938,10 @@ pub fn Matrix::scale(self : Matrix, factor_x : Float, factor_y : Float, factor_z
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_skew_xy_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_graphene_matrix_skew_xy"
+extern "C" fn c_graphene_matrix_skew_xy_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_graphene_matrix_skew_xy"
 
 ///|
 /// Adds a skew of @factor on the X and Y axis to the given matrix.
@@ -2454,7 +2955,10 @@ pub fn Matrix::skew_xy(self : Matrix, factor : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_skew_xz_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_graphene_matrix_skew_xz"
+extern "C" fn c_graphene_matrix_skew_xz_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_graphene_matrix_skew_xz"
 
 ///|
 /// Adds a skew of @factor on the X and Z axis to the given matrix.
@@ -2468,7 +2972,10 @@ pub fn Matrix::skew_xz(self : Matrix, factor : Float) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_skew_yz_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_graphene_matrix_skew_yz"
+extern "C" fn c_graphene_matrix_skew_yz_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_graphene_matrix_skew_yz"
 
 ///|
 /// Adds a skew of @factor on the Y and Z axis to the given matrix.
@@ -2482,24 +2989,45 @@ pub fn Matrix::skew_yz(self : Matrix, factor : Float) -> Unit {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_graphene_matrix_to_2d_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_graphene_matrix_to_2d"
+extern "C" fn c_graphene_matrix_to_2d_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_graphene_matrix_to_2d"
 
 ///|
 /// Converts a #graphene_matrix_t to an affine transformation
 /// matrix, if the given matrix is compatible.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-to-2d>
-pub fn Matrix::to_2d(self : Matrix) -> (Double, Double, Double, Double, Double, Double)? {
+pub fn Matrix::to_2d(
+  self : Matrix,
+) -> (Double, Double, Double, Double, Double, Double)? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL, 0UL, 0UL]
   let raw = c_graphene_matrix_to_2d_method_Matrix(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double(), out_buf[2].reinterpret_as_double(), out_buf[3].reinterpret_as_double(), out_buf[4].reinterpret_as_double(), out_buf[5].reinterpret_as_double())) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0].reinterpret_as_double(),
+        out_buf[1].reinterpret_as_double(),
+        out_buf[2].reinterpret_as_double(),
+        out_buf[3].reinterpret_as_double(),
+        out_buf[4].reinterpret_as_double(),
+        out_buf[5].reinterpret_as_double(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_bounds_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_bounds"
+extern "C" fn c_graphene_matrix_transform_bounds_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_bounds"
 
 ///|
 /// Transforms each corner of a #graphene_rect_t using the given matrix @m.
@@ -2519,7 +3047,10 @@ pub fn Matrix::transform_bounds(self : Matrix, r : Rect) -> Rect {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_box_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_box"
+extern "C" fn c_graphene_matrix_transform_box_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_box"
 
 ///|
 /// Transforms the vertices of a #graphene_box_t using the given matrix @m.
@@ -2539,7 +3070,10 @@ pub fn Matrix::transform_box(self : Matrix, b : Box) -> Box {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_point_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_point"
+extern "C" fn c_graphene_matrix_transform_point_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_point"
 
 ///|
 /// Transforms the given #graphene_point_t using the matrix @m.
@@ -2559,7 +3093,10 @@ pub fn Matrix::transform_point(self : Matrix, p : Point) -> Point {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_point3d_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_point3d"
+extern "C" fn c_graphene_matrix_transform_point3d_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_point3d"
 
 ///|
 /// Transforms the given #graphene_point3d_t using the matrix @m.
@@ -2579,7 +3116,10 @@ pub fn Matrix::transform_point3d(self : Matrix, p : Point3D) -> Point3D {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_ray_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_ray"
+extern "C" fn c_graphene_matrix_transform_ray_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_ray"
 
 ///|
 /// Transform a #graphene_ray_t using the given matrix @m.
@@ -2599,7 +3139,10 @@ pub fn Matrix::transform_ray(self : Matrix, r : Ray) -> Ray {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_rect_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_rect"
+extern "C" fn c_graphene_matrix_transform_rect_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_rect"
 
 ///|
 /// Transforms each corner of a #graphene_rect_t using the given matrix @m.
@@ -2619,7 +3162,10 @@ pub fn Matrix::transform_rect(self : Matrix, r : Rect) -> Quad {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_sphere_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_sphere"
+extern "C" fn c_graphene_matrix_transform_sphere_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_sphere"
 
 ///|
 /// Transforms a #graphene_sphere_t using the given matrix @m. The
@@ -2640,7 +3186,10 @@ pub fn Matrix::transform_sphere(self : Matrix, s : Sphere) -> Sphere {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_vec3_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_vec3"
+extern "C" fn c_graphene_matrix_transform_vec3_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_vec3"
 
 ///|
 /// Transforms the given #graphene_vec3_t using the matrix @m.
@@ -2660,7 +3209,10 @@ pub fn Matrix::transform_vec3(self : Matrix, v : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_transform_vec4_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_vec4"
+extern "C" fn c_graphene_matrix_transform_vec4_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transform_vec4"
 
 ///|
 /// Transforms the given #graphene_vec4_t using the matrix @m.
@@ -2680,7 +3232,10 @@ pub fn Matrix::transform_vec4(self : Matrix, v : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_matrix_translate_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_graphene_matrix_translate"
+extern "C" fn c_graphene_matrix_translate_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_graphene_matrix_translate"
 
 ///|
 /// Adds a translation transformation to @m using the coordinates
@@ -2697,7 +3252,9 @@ pub fn Matrix::translate(self : Matrix, pos : Point3D) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_matrix_transpose_method_Matrix(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transpose"
+extern "C" fn c_graphene_matrix_transpose_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_transpose"
 
 ///|
 /// Transposes the given matrix.
@@ -2715,18 +3272,28 @@ pub fn Matrix::transpose(self : Matrix) -> Matrix {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_matrix_unproject_point3d_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_unproject_point3d"
+extern "C" fn c_graphene_matrix_unproject_point3d_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_unproject_point3d"
 
 ///|
 /// Unprojects the given @point using the @projection matrix and
 /// a @modelview matrix.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-unproject-point3d>
-pub fn Matrix::unproject_point3d(self : Matrix, modelview : Matrix, point : Point3D) -> Point3D {
+pub fn Matrix::unproject_point3d(
+  self : Matrix,
+  modelview : Matrix,
+  point : Point3D,
+) -> Point3D {
   let self_h = self.0
   let arg_0 = modelview.as_boxed()
   let arg_1 = point.as_boxed()
-  let raw = c_graphene_matrix_unproject_point3d_method_Matrix(self_h, arg_0, arg_1)
+  let raw = c_graphene_matrix_unproject_point3d_method_Matrix(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -2738,18 +3305,28 @@ pub fn Matrix::unproject_point3d(self : Matrix, modelview : Matrix, point : Poin
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_matrix_untransform_bounds_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_untransform_bounds"
+extern "C" fn c_graphene_matrix_untransform_bounds_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_untransform_bounds"
 
 ///|
 /// Undoes the transformation on the corners of a #graphene_rect_t using the
 /// given matrix, within the given axis aligned rectangular @bounds.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-untransform-bounds>
-pub fn Matrix::untransform_bounds(self : Matrix, r : Rect, bounds : Rect) -> Rect {
+pub fn Matrix::untransform_bounds(
+  self : Matrix,
+  r : Rect,
+  bounds : Rect,
+) -> Rect {
   let self_h = self.0
   let arg_0 = r.as_boxed()
   let arg_1 = bounds.as_boxed()
-  let raw = c_graphene_matrix_untransform_bounds_method_Matrix(self_h, arg_0, arg_1)
+  let raw = c_graphene_matrix_untransform_bounds_method_Matrix(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -2761,18 +3338,28 @@ pub fn Matrix::untransform_bounds(self : Matrix, r : Rect, bounds : Rect) -> Rec
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_matrix_untransform_point_method_Matrix(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_untransform_point"
+extern "C" fn c_graphene_matrix_untransform_point_method_Matrix(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_matrix_untransform_point"
 
 ///|
 /// Undoes the transformation of a #graphene_point_t using the
 /// given matrix, within the given axis aligned rectangular @bounds.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Matrix.html#graphene-matrix-untransform-point>
-pub fn Matrix::untransform_point(self : Matrix, p : Point, bounds : Rect) -> Point? {
+pub fn Matrix::untransform_point(
+  self : Matrix,
+  p : Point,
+  bounds : Rect,
+) -> Point? {
   let self_h = self.0
   let arg_0 = p.as_boxed()
   let arg_1 = bounds.as_boxed()
-  let raw = c_graphene_matrix_untransform_point_method_Matrix(self_h, arg_0, arg_1)
+  let raw = c_graphene_matrix_untransform_point_method_Matrix(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -2798,12 +3385,12 @@ pub fn Plane::as_boxed(self : Plane) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Plane with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Plane with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Plane with equal(self, other) {
+pub impl Eq for Plane with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -2811,7 +3398,7 @@ pub impl Eq for Plane with equal(self, other) {
 pub extend Plane with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Plane with hash_combine(self, hasher) {
+pub impl Hash for Plane with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -2819,7 +3406,7 @@ pub impl Hash for Plane with hash_combine(self, hasher) {
 pub extend Plane with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Plane with output(self, logger) {
+pub impl Show for Plane with fn output(self, logger) {
   logger.write_string("Plane@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -2827,7 +3414,7 @@ pub impl Show for Plane with output(self, logger) {
 pub extend Plane with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Plane with to_repr(self) {
+pub impl @debug.Debug for Plane with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2844,12 +3431,12 @@ pub fn Plane::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Plane with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Plane with fn from_boxed(h) {
   Plane(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Plane with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Plane with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Plane_get_type())
 }
 
@@ -2879,7 +3466,10 @@ pub fn Plane::alloc() -> Plane {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_plane_distance_method_Plane(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_plane_distance"
+extern "C" fn c_graphene_plane_distance_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_plane_distance"
 
 ///|
 /// Computes the distance of @point from a #graphene_plane_t.
@@ -2896,7 +3486,10 @@ pub fn Plane::distance(self : Plane, point : Point3D) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_plane_equal_method_Plane(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_plane_equal"
+extern "C" fn c_graphene_plane_equal_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_plane_equal"
 
 ///|
 /// Checks whether the two given #graphene_plane_t are equal.
@@ -2913,7 +3506,9 @@ pub fn Plane::equals(self : Plane, b : Plane) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_plane_get_constant_method_Plane(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_plane_get_constant"
+extern "C" fn c_graphene_plane_get_constant_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_plane_get_constant"
 
 ///|
 /// Retrieves the distance along the normal vector of the
@@ -2929,7 +3524,9 @@ pub fn Plane::constant(self : Plane) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_plane_get_normal_method_Plane(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_get_normal"
+extern "C" fn c_graphene_plane_get_normal_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_get_normal"
 
 ///|
 /// Retrieves the normal vector pointing towards the origin of the
@@ -2948,7 +3545,11 @@ pub fn Plane::normal(self : Plane) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_plane_init_method_Plane(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init"
+extern "C" fn c_graphene_plane_init_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init"
 
 ///|
 /// Initializes the given #graphene_plane_t using the given @normal vector
@@ -2969,7 +3570,10 @@ pub fn Plane::init_(self : Plane, normal : Vec3?, constant : Float) -> Plane {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_plane_init_from_plane_method_Plane(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init_from_plane"
+extern "C" fn c_graphene_plane_init_from_plane_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init_from_plane"
 
 ///|
 /// Initializes the given #graphene_plane_t using the normal
@@ -2990,14 +3594,22 @@ pub fn Plane::init_from_plane(self : Plane, src : Plane) -> Plane {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_plane_init_from_point_method_Plane(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init_from_point"
+extern "C" fn c_graphene_plane_init_from_point_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init_from_point"
 
 ///|
 /// Initializes the given #graphene_plane_t using the given normal vector
 /// and an arbitrary co-planar point.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Plane.html#graphene-plane-init-from-point>
-pub fn Plane::init_from_point(self : Plane, normal : Vec3, point : Point3D) -> Plane {
+pub fn Plane::init_from_point(
+  self : Plane,
+  normal : Vec3,
+  point : Point3D,
+) -> Plane {
   let self_h = self.0
   let arg_0 = normal.as_boxed()
   let arg_1 = point.as_boxed()
@@ -3013,19 +3625,31 @@ pub fn Plane::init_from_point(self : Plane, normal : Vec3, point : Point3D) -> P
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_graphene_plane_init_from_points_method_Plane(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init_from_points"
+extern "C" fn c_graphene_plane_init_from_points_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init_from_points"
 
 ///|
 /// Initializes the given #graphene_plane_t using the 3 provided co-planar
 /// points.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Plane.html#graphene-plane-init-from-points>
-pub fn Plane::init_from_points(self : Plane, a : Point3D, b : Point3D, c : Point3D) -> Plane {
+pub fn Plane::init_from_points(
+  self : Plane,
+  a : Point3D,
+  b : Point3D,
+  c : Point3D,
+) -> Plane {
   let self_h = self.0
   let arg_0 = a.as_boxed()
   let arg_1 = b.as_boxed()
   let arg_2 = c.as_boxed()
-  let raw = c_graphene_plane_init_from_points_method_Plane(self_h, arg_0, arg_1, arg_2)
+  let raw = c_graphene_plane_init_from_points_method_Plane(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -3038,7 +3662,10 @@ pub fn Plane::init_from_points(self : Plane, a : Point3D, b : Point3D, c : Point
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_plane_init_from_vec4_method_Plane(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init_from_vec4"
+extern "C" fn c_graphene_plane_init_from_vec4_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_init_from_vec4"
 
 ///|
 /// Initializes the given #graphene_plane_t using the components of
@@ -3059,7 +3686,9 @@ pub fn Plane::init_from_vec4(self : Plane, src : Vec4) -> Plane {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_plane_negate_method_Plane(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_negate"
+extern "C" fn c_graphene_plane_negate_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_negate"
 
 ///|
 /// Negates the normal vector and constant of a #graphene_plane_t, effectively
@@ -3078,7 +3707,9 @@ pub fn Plane::negate(self : Plane) -> Plane {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_plane_normalize_method_Plane(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_normalize"
+extern "C" fn c_graphene_plane_normalize_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_normalize"
 
 ///|
 /// Normalizes the vector of the given #graphene_plane_t,
@@ -3097,17 +3728,27 @@ pub fn Plane::normalize(self : Plane) -> Plane {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_plane_transform_method_Plane(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_transform"
+extern "C" fn c_graphene_plane_transform_method_Plane(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_plane_transform"
 
 ///|
 /// Transforms a #graphene_plane_t @p using the given @matrix
 /// and @normal_matrix.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Plane.html#graphene-plane-transform>
-pub fn Plane::transform(self : Plane, matrix : Matrix, normal_matrix? : Matrix) -> Plane {
+pub fn Plane::transform(
+  self : Plane,
+  matrix : Matrix,
+  normal_matrix? : Matrix,
+) -> Plane {
   let self_h = self.0
   let arg_0 = matrix.as_boxed()
-  let arg_1 = @LinuxRuntime.boxed_or_none(normal_matrix.map(fn(x) { x.as_boxed() }))
+  let arg_1 = @LinuxRuntime.boxed_or_none(
+    normal_matrix.map(fn(x) { x.as_boxed() }),
+  )
   let raw = c_graphene_plane_transform_method_Plane(self_h, arg_0, arg_1)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -3137,12 +3778,12 @@ pub fn Point::as_boxed(self : Point) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Point with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Point with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Point with equal(self, other) {
+pub impl Eq for Point with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3150,7 +3791,7 @@ pub impl Eq for Point with equal(self, other) {
 pub extend Point with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Point with hash_combine(self, hasher) {
+pub impl Hash for Point with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3158,7 +3799,7 @@ pub impl Hash for Point with hash_combine(self, hasher) {
 pub extend Point with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Point with output(self, logger) {
+pub impl Show for Point with fn output(self, logger) {
   logger.write_string("Point@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3166,7 +3807,7 @@ pub impl Show for Point with output(self, logger) {
 pub extend Point with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Point with to_repr(self) {
+pub impl @debug.Debug for Point with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3183,21 +3824,24 @@ pub fn Point::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Point with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Point with fn from_boxed(h) {
   Point(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Point with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Point with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Point_get_type())
 }
 
 ///|
-extern "C" fn c_Point_new_fields(f_x : Float, f_y : Float) -> @LinuxRuntime.BoxedHandle = "mbt_graphene_point_new_fields"
+extern "C" fn c_Point_new_fields(
+  f_x : Float,
+  f_y : Float,
+) -> @LinuxRuntime.BoxedHandle = "mbt_graphene_point_new_fields"
 
 ///|
 /// A new `mbt_graphene_rec_Point` from its fields (copied into a boxed value).
-pub fn Point::new(x? : Float = 0.0F, y? : Float = 0.0F) -> Point {
+pub fn Point::new(x~ : Float = 0.0F, y~ : Float = 0.0F) -> Point {
   Point(c_Point_new_fields(x, y))
 }
 
@@ -3264,7 +3908,11 @@ pub fn Point::alloc() -> Point {
 
 ///|
 #borrow(self_h, p_0, out_buf)
-extern "C" fn c_graphene_point_distance_method_Point(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Float = "mbt_graphene_point_distance"
+extern "C" fn c_graphene_point_distance_method_Point(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Float = "mbt_graphene_point_distance"
 
 ///|
 /// Computes the distance between @a and @b.
@@ -3277,12 +3925,19 @@ pub fn Point::distance(self : Point, b : Point) -> (Float, Float, Float) {
   let raw = c_graphene_point_distance_method_Point(self_h, arg_0, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  (raw, Float::reinterpret_from_uint(out_buf[0].to_uint()), Float::reinterpret_from_uint(out_buf[1].to_uint()))
+  (
+    raw,
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+    Float::reinterpret_from_uint(out_buf[1].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point_equal_method_Point(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_point_equal"
+extern "C" fn c_graphene_point_equal_method_Point(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_point_equal"
 
 ///|
 /// Checks if the two points @a and @b point to the same
@@ -3300,7 +3955,11 @@ pub fn Point::equals(self : Point, b : Point) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_point_init_method_Point(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_init"
+extern "C" fn c_graphene_point_init_method_Point(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_init"
 
 ///|
 /// Initializes @p to the given @x and @y coordinates.
@@ -3318,7 +3977,10 @@ pub fn Point::init_(self : Point, x : Float, y : Float) -> Point {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point_init_from_point_method_Point(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_init_from_point"
+extern "C" fn c_graphene_point_init_from_point_method_Point(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_init_from_point"
 
 ///|
 /// Initializes @p with the same coordinates of @src.
@@ -3338,7 +4000,10 @@ pub fn Point::init_from_point(self : Point, src : Point) -> Point {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point_init_from_vec2_method_Point(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_init_from_vec2"
+extern "C" fn c_graphene_point_init_from_vec2_method_Point(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_init_from_vec2"
 
 ///|
 /// Initializes @p with the coordinates inside the given #graphene_vec2_t.
@@ -3358,7 +4023,11 @@ pub fn Point::init_from_vec2(self : Point, src : Vec2) -> Point {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point_interpolate_method_Point(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_interpolate"
+extern "C" fn c_graphene_point_interpolate_method_Point(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_interpolate"
 
 ///|
 /// Linearly interpolates the coordinates of @a and @b using the
@@ -3379,7 +4048,11 @@ pub fn Point::interpolate(self : Point, b : Point, factor : Double) -> Point {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point_near_method_Point(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> Bool = "mbt_graphene_point_near"
+extern "C" fn c_graphene_point_near_method_Point(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> Bool = "mbt_graphene_point_near"
 
 ///|
 /// Checks whether the two points @a and @b are within
@@ -3397,7 +4070,9 @@ pub fn Point::near(self : Point, b : Point, epsilon : Float) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_point_to_vec2_method_Point(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_to_vec2"
+extern "C" fn c_graphene_point_to_vec2_method_Point(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point_to_vec2"
 
 ///|
 /// Stores the coordinates of the given #graphene_point_t into a
@@ -3447,12 +4122,12 @@ pub fn Point3D::as_boxed(self : Point3D) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Point3D with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Point3D with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Point3D with equal(self, other) {
+pub impl Eq for Point3D with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3460,7 +4135,7 @@ pub impl Eq for Point3D with equal(self, other) {
 pub extend Point3D with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Point3D with hash_combine(self, hasher) {
+pub impl Hash for Point3D with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3468,7 +4143,7 @@ pub impl Hash for Point3D with hash_combine(self, hasher) {
 pub extend Point3D with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Point3D with output(self, logger) {
+pub impl Show for Point3D with fn output(self, logger) {
   logger.write_string("Point3D@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3476,7 +4151,7 @@ pub impl Show for Point3D with output(self, logger) {
 pub extend Point3D with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Point3D with to_repr(self) {
+pub impl @debug.Debug for Point3D with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3493,21 +4168,29 @@ pub fn Point3D::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Point3D with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Point3D with fn from_boxed(h) {
   Point3D(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Point3D with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Point3D with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Point3D_get_type())
 }
 
 ///|
-extern "C" fn c_Point3D_new_fields(f_x : Float, f_y : Float, f_z : Float) -> @LinuxRuntime.BoxedHandle = "mbt_graphene_point3_d_new_fields"
+extern "C" fn c_Point3D_new_fields(
+  f_x : Float,
+  f_y : Float,
+  f_z : Float,
+) -> @LinuxRuntime.BoxedHandle = "mbt_graphene_point3_d_new_fields"
 
 ///|
 /// A new `mbt_graphene_rec_Point3D` from its fields (copied into a boxed value).
-pub fn Point3D::new(x? : Float = 0.0F, y? : Float = 0.0F, z? : Float = 0.0F) -> Point3D {
+pub fn Point3D::new(
+  x~ : Float = 0.0F,
+  y~ : Float = 0.0F,
+  z~ : Float = 0.0F,
+) -> Point3D {
   Point3D(c_Point3D_new_fields(x, y, z))
 }
 
@@ -3525,7 +4208,10 @@ pub fn Point3D::x(self : Point3D) -> Float {
 
 ///|
 #borrow(h)
-extern "C" fn c_Point3D_set_x(h : @LinuxRuntime.BoxedHandle, val : Float) -> Unit = "mbt_graphene_point3_d_set_x"
+extern "C" fn c_Point3D_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Float,
+) -> Unit = "mbt_graphene_point3_d_set_x"
 
 ///|
 /// Set the `x` field of `mbt_graphene_rec_Point3D`.
@@ -3548,7 +4234,10 @@ pub fn Point3D::y(self : Point3D) -> Float {
 
 ///|
 #borrow(h)
-extern "C" fn c_Point3D_set_y(h : @LinuxRuntime.BoxedHandle, val : Float) -> Unit = "mbt_graphene_point3_d_set_y"
+extern "C" fn c_Point3D_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Float,
+) -> Unit = "mbt_graphene_point3_d_set_y"
 
 ///|
 /// Set the `y` field of `mbt_graphene_rec_Point3D`.
@@ -3571,7 +4260,10 @@ pub fn Point3D::z(self : Point3D) -> Float {
 
 ///|
 #borrow(h)
-extern "C" fn c_Point3D_set_z(h : @LinuxRuntime.BoxedHandle, val : Float) -> Unit = "mbt_graphene_point3_d_set_z"
+extern "C" fn c_Point3D_set_z(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Float,
+) -> Unit = "mbt_graphene_point3_d_set_z"
 
 ///|
 /// Set the `z` field of `mbt_graphene_rec_Point3D`.
@@ -3597,7 +4289,10 @@ pub fn Point3D::alloc() -> Point3D {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point3d_cross_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_cross"
+extern "C" fn c_graphene_point3d_cross_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_cross"
 
 ///|
 /// Computes the cross product of the two given #graphene_point3d_t.
@@ -3616,11 +4311,18 @@ pub fn Point3D::cross(self : Point3D, b : Point3D) -> Point3D {
 }
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec3_graphene_point3d_distance_method_Point3D_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
+extern "C" fn c_wrap_box_Graphene_Vec3_graphene_point3d_distance_method_Point3D_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
 
 ///|
 #borrow(self_h, p_0, out_ptrs)
-extern "C" fn c_graphene_point3d_distance_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Float = "mbt_graphene_point3d_distance"
+extern "C" fn c_graphene_point3d_distance_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Float = "mbt_graphene_point3d_distance"
 
 ///|
 /// Computes the distance between the two given #graphene_point3d_t.
@@ -3633,12 +4335,25 @@ pub fn Point3D::distance(self : Point3D, b : Point3D) -> (Float, Vec3) {
   let raw = c_graphene_point3d_distance_method_Point3D(self_h, arg_0, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  (raw, @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec3_graphene_point3d_distance_method_Point3D_0(out_ptrs[0], 1)).map(Vec3::from_boxed).unwrap())
+  (
+    raw,
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Vec3_graphene_point3d_distance_method_Point3D_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Vec3::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point3d_dot_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_point3d_dot"
+extern "C" fn c_graphene_point3d_dot_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_point3d_dot"
 
 ///|
 /// Computes the dot product of the two given #graphene_point3d_t.
@@ -3655,7 +4370,10 @@ pub fn Point3D::dot(self : Point3D, b : Point3D) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point3d_equal_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_point3d_equal"
+extern "C" fn c_graphene_point3d_equal_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_point3d_equal"
 
 ///|
 /// Checks whether two given points are equal.
@@ -3672,13 +4390,23 @@ pub fn Point3D::equals(self : Point3D, b : Point3D) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_point3d_init_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_init"
+extern "C" fn c_graphene_point3d_init_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_init"
 
 ///|
 /// Initializes a #graphene_point3d_t with the given coordinates.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Point3D.html#graphene-point3d-init>
-pub fn Point3D::init_(self : Point3D, x : Float, y : Float, z : Float) -> Point3D {
+pub fn Point3D::init_(
+  self : Point3D,
+  x : Float,
+  y : Float,
+  z : Float,
+) -> Point3D {
   let self_h = self.0
   let raw = c_graphene_point3d_init_method_Point3D(self_h, x, y, z)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -3690,7 +4418,10 @@ pub fn Point3D::init_(self : Point3D, x : Float, y : Float, z : Float) -> Point3
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point3d_init_from_point_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_init_from_point"
+extern "C" fn c_graphene_point3d_init_from_point_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_init_from_point"
 
 ///|
 /// Initializes a #graphene_point3d_t using the coordinates of
@@ -3711,7 +4442,10 @@ pub fn Point3D::init_from_point(self : Point3D, src : Point3D) -> Point3D {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point3d_init_from_vec3_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_init_from_vec3"
+extern "C" fn c_graphene_point3d_init_from_vec3_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_init_from_vec3"
 
 ///|
 /// Initializes a #graphene_point3d_t using the components
@@ -3732,14 +4466,22 @@ pub fn Point3D::init_from_vec3(self : Point3D, v : Vec3) -> Point3D {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point3d_interpolate_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_interpolate"
+extern "C" fn c_graphene_point3d_interpolate_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_interpolate"
 
 ///|
 /// Linearly interpolates each component of @a and @b using the
 /// provided @factor, and places the result in @res.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Point3D.html#graphene-point3d-interpolate>
-pub fn Point3D::interpolate(self : Point3D, b : Point3D, factor : Double) -> Point3D {
+pub fn Point3D::interpolate(
+  self : Point3D,
+  b : Point3D,
+  factor : Double,
+) -> Point3D {
   let self_h = self.0
   let arg_0 = b.as_boxed()
   let raw = c_graphene_point3d_interpolate_method_Point3D(self_h, arg_0, factor)
@@ -3753,7 +4495,9 @@ pub fn Point3D::interpolate(self : Point3D, b : Point3D, factor : Double) -> Poi
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_point3d_length_method_Point3D(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_point3d_length"
+extern "C" fn c_graphene_point3d_length_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_point3d_length"
 
 ///|
 /// Computes the length of the vector represented by the
@@ -3769,7 +4513,11 @@ pub fn Point3D::length(self : Point3D) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point3d_near_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> Bool = "mbt_graphene_point3d_near"
+extern "C" fn c_graphene_point3d_near_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> Bool = "mbt_graphene_point3d_near"
 
 ///|
 /// Checks whether the two points are near each other, within
@@ -3787,7 +4535,9 @@ pub fn Point3D::near(self : Point3D, b : Point3D, epsilon : Float) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_point3d_normalize_method_Point3D(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_normalize"
+extern "C" fn c_graphene_point3d_normalize_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_normalize"
 
 ///|
 /// Computes the normalization of the vector represented by the
@@ -3806,17 +4556,29 @@ pub fn Point3D::normalize(self : Point3D) -> Point3D {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_point3d_normalize_viewport_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_normalize_viewport"
+extern "C" fn c_graphene_point3d_normalize_viewport_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_normalize_viewport"
 
 ///|
 /// Normalizes the coordinates of a #graphene_point3d_t using the
 /// given viewport and clipping planes.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Point3D.html#graphene-point3d-normalize-viewport>
-pub fn Point3D::normalize_viewport(self : Point3D, viewport : Rect, z_near : Float, z_far : Float) -> Point3D {
+pub fn Point3D::normalize_viewport(
+  self : Point3D,
+  viewport : Rect,
+  z_near : Float,
+  z_far : Float,
+) -> Point3D {
   let self_h = self.0
   let arg_0 = viewport.as_boxed()
-  let raw = c_graphene_point3d_normalize_viewport_method_Point3D(self_h, arg_0, z_near, z_far)
+  let raw = c_graphene_point3d_normalize_viewport_method_Point3D(
+    self_h, arg_0, z_near, z_far,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -3827,7 +4589,10 @@ pub fn Point3D::normalize_viewport(self : Point3D, viewport : Rect, z_near : Flo
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_point3d_scale_method_Point3D(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_scale"
+extern "C" fn c_graphene_point3d_scale_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_scale"
 
 ///|
 /// Scales the coordinates of the given #graphene_point3d_t by
@@ -3846,7 +4611,9 @@ pub fn Point3D::scale(self : Point3D, factor : Float) -> Point3D {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_point3d_to_vec3_method_Point3D(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_to_vec3"
+extern "C" fn c_graphene_point3d_to_vec3_method_Point3D(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_point3d_to_vec3"
 
 ///|
 /// Stores the coordinates of a #graphene_point3d_t into a
@@ -3896,12 +4663,12 @@ pub fn Quad::as_boxed(self : Quad) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Quad with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Quad with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Quad with equal(self, other) {
+pub impl Eq for Quad with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -3909,7 +4676,7 @@ pub impl Eq for Quad with equal(self, other) {
 pub extend Quad with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Quad with hash_combine(self, hasher) {
+pub impl Hash for Quad with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -3917,7 +4684,7 @@ pub impl Hash for Quad with hash_combine(self, hasher) {
 pub extend Quad with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Quad with output(self, logger) {
+pub impl Show for Quad with fn output(self, logger) {
   logger.write_string("Quad@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -3925,7 +4692,7 @@ pub impl Show for Quad with output(self, logger) {
 pub extend Quad with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Quad with to_repr(self) {
+pub impl @debug.Debug for Quad with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3942,12 +4709,12 @@ pub fn Quad::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Quad with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Quad with fn from_boxed(h) {
   Quad(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Quad with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Quad with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Quad_get_type())
 }
 
@@ -3977,7 +4744,9 @@ pub fn Quad::alloc() -> Quad {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quad_bounds_method_Quad(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_bounds"
+extern "C" fn c_graphene_quad_bounds_method_Quad(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_bounds"
 
 ///|
 /// Computes the bounding rectangle of @q and places it into @r.
@@ -3995,7 +4764,10 @@ pub fn Quad::bounds(self : Quad) -> Rect {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quad_contains_method_Quad(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_quad_contains"
+extern "C" fn c_graphene_quad_contains_method_Quad(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_quad_contains"
 
 ///|
 /// Checks if the given #graphene_quad_t contains the given #graphene_point_t.
@@ -4012,13 +4784,16 @@ pub fn Quad::contains(self : Quad, p : Point) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quad_get_point_method_Quad(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_get_point"
+extern "C" fn c_graphene_quad_get_point_method_Quad(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_get_point"
 
 ///|
 /// Retrieves the point of a #graphene_quad_t at the given index.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quad.html#graphene-quad-get-point>
-pub fn Quad::get_point(self : Quad, index : UInt) -> Point {
+pub fn Quad::get_point(self : Quad, index : UInt32) -> Point {
   let self_h = self.0
   let raw = c_graphene_quad_get_point_method_Quad(self_h, index)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4030,13 +4805,25 @@ pub fn Quad::get_point(self : Quad, index : UInt) -> Point {
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3)
-extern "C" fn c_graphene_quad_init_method_Quad(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_init"
+extern "C" fn c_graphene_quad_init_method_Quad(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_init"
 
 ///|
 /// Initializes a #graphene_quad_t with the given points.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quad.html#graphene-quad-init>
-pub fn Quad::init_(self : Quad, p1 : Point, p2 : Point, p3 : Point, p4 : Point) -> Quad {
+pub fn Quad::init_(
+  self : Quad,
+  p1 : Point,
+  p2 : Point,
+  p3 : Point,
+  p4 : Point,
+) -> Quad {
   let self_h = self.0
   let arg_0 = p1.as_boxed()
   let arg_1 = p2.as_boxed()
@@ -4056,7 +4843,10 @@ pub fn Quad::init_(self : Quad, p1 : Point, p2 : Point, p3 : Point, p4 : Point) 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quad_init_from_points_method_Quad(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[@LinuxRuntime.BoxedHandle]) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_init_from_points"
+extern "C" fn c_graphene_quad_init_from_points_method_Quad(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[@LinuxRuntime.BoxedHandle],
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_init_from_points"
 
 ///|
 /// Initializes a #graphene_quad_t using an array of points.
@@ -4064,10 +4854,14 @@ extern "C" fn c_graphene_quad_init_from_points_method_Quad(self_h : @LinuxRuntim
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quad.html#graphene-quad-init-from-points>
 pub fn Quad::init_from_points(self : Quad, points : ArrayView[Point]) -> Quad {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((points).length(), fn(idx_) { (points)[idx_].as_boxed() })
+  let arg_0 = FixedArray::makei(points.length(), fn(idx_) {
+    points[idx_].as_boxed()
+  })
   let raw = c_graphene_quad_init_from_points_method_Quad(self_h, arg_0)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  for x_ in arg_0 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_0 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Quad::from_boxed(h)
     None => abort("unexpected NULL from graphene_quad_init_from_points")
@@ -4076,7 +4870,10 @@ pub fn Quad::init_from_points(self : Quad, points : ArrayView[Point]) -> Quad {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quad_init_from_rect_method_Quad(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_init_from_rect"
+extern "C" fn c_graphene_quad_init_from_rect_method_Quad(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quad_init_from_rect"
 
 ///|
 /// Initializes a #graphene_quad_t using the four corners of the
@@ -4114,12 +4911,12 @@ pub fn Quaternion::as_boxed(self : Quaternion) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Quaternion with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Quaternion with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Quaternion with equal(self, other) {
+pub impl Eq for Quaternion with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4127,7 +4924,7 @@ pub impl Eq for Quaternion with equal(self, other) {
 pub extend Quaternion with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Quaternion with hash_combine(self, hasher) {
+pub impl Hash for Quaternion with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4135,7 +4932,7 @@ pub impl Hash for Quaternion with hash_combine(self, hasher) {
 pub extend Quaternion with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Quaternion with output(self, logger) {
+pub impl Show for Quaternion with fn output(self, logger) {
   logger.write_string("Quaternion@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4143,7 +4940,7 @@ pub impl Show for Quaternion with output(self, logger) {
 pub extend Quaternion with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Quaternion with to_repr(self) {
+pub impl @debug.Debug for Quaternion with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4160,12 +4957,12 @@ pub fn Quaternion::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Quaternion with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Quaternion with fn from_boxed(h) {
   Quaternion(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Quaternion with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Quaternion with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Quaternion_get_type())
 }
 
@@ -4195,7 +4992,10 @@ pub fn Quaternion::alloc() -> Quaternion {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_add_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_add"
+extern "C" fn c_graphene_quaternion_add_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_add"
 
 ///|
 /// Adds two #graphene_quaternion_t @a and @b.
@@ -4215,7 +5015,10 @@ pub fn Quaternion::add(self : Quaternion, b : Quaternion) -> Quaternion {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_dot_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_quaternion_dot"
+extern "C" fn c_graphene_quaternion_dot_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_quaternion_dot"
 
 ///|
 /// Computes the dot product of two #graphene_quaternion_t.
@@ -4232,7 +5035,10 @@ pub fn Quaternion::dot(self : Quaternion, b : Quaternion) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_equal_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_quaternion_equal"
+extern "C" fn c_graphene_quaternion_equal_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_quaternion_equal"
 
 ///|
 /// Checks whether the given quaternions are equal.
@@ -4249,13 +5055,25 @@ pub fn Quaternion::equals(self : Quaternion, b : Quaternion) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_init_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init"
+extern "C" fn c_graphene_quaternion_init_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init"
 
 ///|
 /// Initializes a #graphene_quaternion_t using the given four values.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quaternion.html#graphene-quaternion-init>
-pub fn Quaternion::init_(self : Quaternion, x : Float, y : Float, z : Float, w : Float) -> Quaternion {
+pub fn Quaternion::init_(
+  self : Quaternion,
+  x : Float,
+  y : Float,
+  z : Float,
+  w : Float,
+) -> Quaternion {
   let self_h = self.0
   let raw = c_graphene_quaternion_init_method_Quaternion(self_h, x, y, z, w)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -4267,28 +5085,44 @@ pub fn Quaternion::init_(self : Quaternion, x : Float, y : Float, z : Float, w :
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_graphene_quaternion_init_from_angle_vec3_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_angle_vec3"
+extern "C" fn c_graphene_quaternion_init_from_angle_vec3_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_angle_vec3"
 
 ///|
 /// Initializes a #graphene_quaternion_t using an @angle on a
 /// specific @axis.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quaternion.html#graphene-quaternion-init-from-angle-vec3>
-pub fn Quaternion::init_from_angle_vec3(self : Quaternion, angle : Float, axis : Vec3) -> Quaternion {
+pub fn Quaternion::init_from_angle_vec3(
+  self : Quaternion,
+  angle : Float,
+  axis : Vec3,
+) -> Quaternion {
   let self_h = self.0
   let arg_1 = axis.as_boxed()
-  let raw = c_graphene_quaternion_init_from_angle_vec3_method_Quaternion(self_h, angle, arg_1)
+  let raw = c_graphene_quaternion_init_from_angle_vec3_method_Quaternion(
+    self_h, angle, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Quaternion::from_boxed(h)
-    None => abort("unexpected NULL from graphene_quaternion_init_from_angle_vec3")
+    None =>
+      abort("unexpected NULL from graphene_quaternion_init_from_angle_vec3")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_init_from_angles_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_angles"
+extern "C" fn c_graphene_quaternion_init_from_angles_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_angles"
 
 ///|
 /// Initializes a #graphene_quaternion_t using the values of
@@ -4296,9 +5130,16 @@ extern "C" fn c_graphene_quaternion_init_from_angles_method_Quaternion(self_h : 
 /// on each axis.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quaternion.html#graphene-quaternion-init-from-angles>
-pub fn Quaternion::init_from_angles(self : Quaternion, deg_x : Float, deg_y : Float, deg_z : Float) -> Quaternion {
+pub fn Quaternion::init_from_angles(
+  self : Quaternion,
+  deg_x : Float,
+  deg_y : Float,
+  deg_z : Float,
+) -> Quaternion {
   let self_h = self.0
-  let raw = c_graphene_quaternion_init_from_angles_method_Quaternion(self_h, deg_x, deg_y, deg_z)
+  let raw = c_graphene_quaternion_init_from_angles_method_Quaternion(
+    self_h, deg_x, deg_y, deg_z,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Quaternion::from_boxed(h)
@@ -4308,7 +5149,10 @@ pub fn Quaternion::init_from_angles(self : Quaternion, deg_x : Float, deg_y : Fl
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_init_from_euler_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_euler"
+extern "C" fn c_graphene_quaternion_init_from_euler_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_euler"
 
 ///|
 /// Initializes a #graphene_quaternion_t using the given #graphene_euler_t.
@@ -4317,7 +5161,9 @@ extern "C" fn c_graphene_quaternion_init_from_euler_method_Quaternion(self_h : @
 pub fn Quaternion::init_from_euler(self : Quaternion, e : Euler) -> Quaternion {
   let self_h = self.0
   let arg_0 = e.as_boxed()
-  let raw = c_graphene_quaternion_init_from_euler_method_Quaternion(self_h, arg_0)
+  let raw = c_graphene_quaternion_init_from_euler_method_Quaternion(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -4328,17 +5174,25 @@ pub fn Quaternion::init_from_euler(self : Quaternion, e : Euler) -> Quaternion {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_init_from_matrix_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_matrix"
+extern "C" fn c_graphene_quaternion_init_from_matrix_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_matrix"
 
 ///|
 /// Initializes a #graphene_quaternion_t using the rotation components
 /// of a transformation matrix.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quaternion.html#graphene-quaternion-init-from-matrix>
-pub fn Quaternion::init_from_matrix(self : Quaternion, m : Matrix) -> Quaternion {
+pub fn Quaternion::init_from_matrix(
+  self : Quaternion,
+  m : Matrix,
+) -> Quaternion {
   let self_h = self.0
   let arg_0 = m.as_boxed()
-  let raw = c_graphene_quaternion_init_from_matrix_method_Quaternion(self_h, arg_0)
+  let raw = c_graphene_quaternion_init_from_matrix_method_Quaternion(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -4349,27 +5203,41 @@ pub fn Quaternion::init_from_matrix(self : Quaternion, m : Matrix) -> Quaternion
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_init_from_quaternion_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_quaternion"
+extern "C" fn c_graphene_quaternion_init_from_quaternion_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_quaternion"
 
 ///|
 /// Initializes a #graphene_quaternion_t with the values from @src.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quaternion.html#graphene-quaternion-init-from-quaternion>
-pub fn Quaternion::init_from_quaternion(self : Quaternion, src : Quaternion) -> Quaternion {
+pub fn Quaternion::init_from_quaternion(
+  self : Quaternion,
+  src : Quaternion,
+) -> Quaternion {
   let self_h = self.0
   let arg_0 = src.as_boxed()
-  let raw = c_graphene_quaternion_init_from_quaternion_method_Quaternion(self_h, arg_0)
+  let raw = c_graphene_quaternion_init_from_quaternion_method_Quaternion(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Quaternion::from_boxed(h)
-    None => abort("unexpected NULL from graphene_quaternion_init_from_quaternion")
+    None =>
+      abort("unexpected NULL from graphene_quaternion_init_from_quaternion")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_init_from_radians_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_radians"
+extern "C" fn c_graphene_quaternion_init_from_radians_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_radians"
 
 ///|
 /// Initializes a #graphene_quaternion_t using the values of
@@ -4377,9 +5245,16 @@ extern "C" fn c_graphene_quaternion_init_from_radians_method_Quaternion(self_h :
 /// on each axis.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quaternion.html#graphene-quaternion-init-from-radians>
-pub fn Quaternion::init_from_radians(self : Quaternion, rad_x : Float, rad_y : Float, rad_z : Float) -> Quaternion {
+pub fn Quaternion::init_from_radians(
+  self : Quaternion,
+  rad_x : Float,
+  rad_y : Float,
+  rad_z : Float,
+) -> Quaternion {
   let self_h = self.0
-  let raw = c_graphene_quaternion_init_from_radians_method_Quaternion(self_h, rad_x, rad_y, rad_z)
+  let raw = c_graphene_quaternion_init_from_radians_method_Quaternion(
+    self_h, rad_x, rad_y, rad_z,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Quaternion::from_boxed(h)
@@ -4389,7 +5264,10 @@ pub fn Quaternion::init_from_radians(self : Quaternion, rad_x : Float, rad_y : F
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_init_from_vec4_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_vec4"
+extern "C" fn c_graphene_quaternion_init_from_vec4_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_from_vec4"
 
 ///|
 /// Initializes a #graphene_quaternion_t with the values from @src.
@@ -4398,7 +5276,9 @@ extern "C" fn c_graphene_quaternion_init_from_vec4_method_Quaternion(self_h : @L
 pub fn Quaternion::init_from_vec4(self : Quaternion, src : Vec4) -> Quaternion {
   let self_h = self.0
   let arg_0 = src.as_boxed()
-  let raw = c_graphene_quaternion_init_from_vec4_method_Quaternion(self_h, arg_0)
+  let raw = c_graphene_quaternion_init_from_vec4_method_Quaternion(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -4409,7 +5289,9 @@ pub fn Quaternion::init_from_vec4(self : Quaternion, src : Vec4) -> Quaternion {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_init_identity_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_identity"
+extern "C" fn c_graphene_quaternion_init_identity_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_init_identity"
 
 ///|
 /// Initializes a #graphene_quaternion_t using the identity
@@ -4428,7 +5310,9 @@ pub fn Quaternion::init_identity(self : Quaternion) -> Quaternion {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_invert_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_invert"
+extern "C" fn c_graphene_quaternion_invert_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_invert"
 
 ///|
 /// Inverts a #graphene_quaternion_t, and returns the conjugate
@@ -4447,7 +5331,10 @@ pub fn Quaternion::invert(self : Quaternion) -> Quaternion {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_multiply_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_multiply"
+extern "C" fn c_graphene_quaternion_multiply_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_multiply"
 
 ///|
 /// Multiplies two #graphene_quaternion_t @a and @b.
@@ -4467,7 +5354,9 @@ pub fn Quaternion::multiply(self : Quaternion, b : Quaternion) -> Quaternion {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_normalize_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_normalize"
+extern "C" fn c_graphene_quaternion_normalize_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_normalize"
 
 ///|
 /// Normalizes a #graphene_quaternion_t.
@@ -4485,7 +5374,10 @@ pub fn Quaternion::normalize(self : Quaternion) -> Quaternion {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_scale_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_scale"
+extern "C" fn c_graphene_quaternion_scale_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_scale"
 
 ///|
 /// Scales all the elements of a #graphene_quaternion_t @q using
@@ -4504,7 +5396,11 @@ pub fn Quaternion::scale(self : Quaternion, factor : Float) -> Quaternion {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_quaternion_slerp_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_slerp"
+extern "C" fn c_graphene_quaternion_slerp_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_slerp"
 
 ///|
 /// Interpolates between the two given quaternions using a spherical
@@ -4512,7 +5408,11 @@ extern "C" fn c_graphene_quaternion_slerp_method_Quaternion(self_h : @LinuxRunti
 /// using the given interpolation @factor.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Quaternion.html#graphene-quaternion-slerp>
-pub fn Quaternion::slerp(self : Quaternion, b : Quaternion, factor : Float) -> Quaternion {
+pub fn Quaternion::slerp(
+  self : Quaternion,
+  b : Quaternion,
+  factor : Float,
+) -> Quaternion {
   let self_h = self.0
   let arg_0 = b.as_boxed()
   let raw = c_graphene_quaternion_slerp_method_Quaternion(self_h, arg_0, factor)
@@ -4525,11 +5425,18 @@ pub fn Quaternion::slerp(self : Quaternion, b : Quaternion, factor : Float) -> Q
 }
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec3_graphene_quaternion_to_angle_vec3_method_Quaternion_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
+extern "C" fn c_wrap_box_Graphene_Vec3_graphene_quaternion_to_angle_vec3_method_Quaternion_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
 
 ///|
 #borrow(self_h, out_buf, out_ptrs)
-extern "C" fn c_graphene_quaternion_to_angle_vec3_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64], out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_graphene_quaternion_to_angle_vec3"
+extern "C" fn c_graphene_quaternion_to_angle_vec3_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_graphene_quaternion_to_angle_vec3"
 
 ///|
 /// Converts a quaternion into an @angle, @axis pair.
@@ -4539,14 +5446,29 @@ pub fn Quaternion::to_angle_vec3(self : Quaternion) -> (Float, Vec3) {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
   let out_ptrs : FixedArray[UInt64] = [0UL]
-  c_graphene_quaternion_to_angle_vec3_method_Quaternion(self_h, out_buf, out_ptrs)
+  c_graphene_quaternion_to_angle_vec3_method_Quaternion(
+    self_h, out_buf, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (Float::reinterpret_from_uint(out_buf[0].to_uint()), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec3_graphene_quaternion_to_angle_vec3_method_Quaternion_1(out_ptrs[0], 1)).map(Vec3::from_boxed).unwrap())
+  (
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Vec3_graphene_quaternion_to_angle_vec3_method_Quaternion_1(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Vec3::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_graphene_quaternion_to_angles_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_graphene_quaternion_to_angles"
+extern "C" fn c_graphene_quaternion_to_angles_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_graphene_quaternion_to_angles"
 
 ///|
 /// Converts a #graphene_quaternion_t to its corresponding rotations
@@ -4559,12 +5481,18 @@ pub fn Quaternion::to_angles(self : Quaternion) -> (Float, Float, Float) {
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   c_graphene_quaternion_to_angles_method_Quaternion(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (Float::reinterpret_from_uint(out_buf[0].to_uint()), Float::reinterpret_from_uint(out_buf[1].to_uint()), Float::reinterpret_from_uint(out_buf[2].to_uint()))
+  (
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+    Float::reinterpret_from_uint(out_buf[1].to_uint()),
+    Float::reinterpret_from_uint(out_buf[2].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_to_matrix_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_to_matrix"
+extern "C" fn c_graphene_quaternion_to_matrix_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_to_matrix"
 
 ///|
 /// Converts a quaternion into a transformation matrix expressing
@@ -4583,7 +5511,10 @@ pub fn Quaternion::to_matrix(self : Quaternion) -> Matrix {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_graphene_quaternion_to_radians_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_graphene_quaternion_to_radians"
+extern "C" fn c_graphene_quaternion_to_radians_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_graphene_quaternion_to_radians"
 
 ///|
 /// Converts a #graphene_quaternion_t to its corresponding rotations
@@ -4596,12 +5527,18 @@ pub fn Quaternion::to_radians(self : Quaternion) -> (Float, Float, Float) {
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   c_graphene_quaternion_to_radians_method_Quaternion(self_h, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (Float::reinterpret_from_uint(out_buf[0].to_uint()), Float::reinterpret_from_uint(out_buf[1].to_uint()), Float::reinterpret_from_uint(out_buf[2].to_uint()))
+  (
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+    Float::reinterpret_from_uint(out_buf[1].to_uint()),
+    Float::reinterpret_from_uint(out_buf[2].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_quaternion_to_vec4_method_Quaternion(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_to_vec4"
+extern "C" fn c_graphene_quaternion_to_vec4_method_Quaternion(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_quaternion_to_vec4"
 
 ///|
 /// Copies the components of a #graphene_quaternion_t into a
@@ -4636,12 +5573,12 @@ pub fn Ray::as_boxed(self : Ray) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Ray with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Ray with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Ray with equal(self, other) {
+pub impl Eq for Ray with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -4649,7 +5586,7 @@ pub impl Eq for Ray with equal(self, other) {
 pub extend Ray with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Ray with hash_combine(self, hasher) {
+pub impl Hash for Ray with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -4657,7 +5594,7 @@ pub impl Hash for Ray with hash_combine(self, hasher) {
 pub extend Ray with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Ray with output(self, logger) {
+pub impl Show for Ray with fn output(self, logger) {
   logger.write_string("Ray@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -4665,7 +5602,7 @@ pub impl Show for Ray with output(self, logger) {
 pub extend Ray with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Ray with to_repr(self) {
+pub impl @debug.Debug for Ray with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4682,12 +5619,12 @@ pub fn Ray::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Ray with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Ray with fn from_boxed(h) {
   Ray(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Ray with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Ray with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Ray_get_type())
 }
 
@@ -4717,7 +5654,10 @@ pub fn Ray::alloc() -> Ray {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_ray_equal_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_ray_equal"
+extern "C" fn c_graphene_ray_equal_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_ray_equal"
 
 ///|
 /// Checks whether the two given #graphene_ray_t are equal.
@@ -4734,7 +5674,10 @@ pub fn Ray::equals(self : Ray, b : Ray) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_ray_get_closest_point_to_point_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_get_closest_point_to_point"
+extern "C" fn c_graphene_ray_get_closest_point_to_point_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_get_closest_point_to_point"
 
 ///|
 /// Computes the point on the given #graphene_ray_t that is closest to the
@@ -4749,13 +5692,16 @@ pub fn Ray::get_closest_point_to_point(self : Ray, p : Point3D) -> Point3D {
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Point3D::from_boxed(h)
-    None => abort("unexpected NULL from graphene_ray_get_closest_point_to_point")
+    None =>
+      abort("unexpected NULL from graphene_ray_get_closest_point_to_point")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_ray_get_direction_method_Ray(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_get_direction"
+extern "C" fn c_graphene_ray_get_direction_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_get_direction"
 
 ///|
 /// Retrieves the direction of the given #graphene_ray_t.
@@ -4773,7 +5719,10 @@ pub fn Ray::direction(self : Ray) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_ray_get_distance_to_plane_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_ray_get_distance_to_plane"
+extern "C" fn c_graphene_ray_get_distance_to_plane_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_ray_get_distance_to_plane"
 
 ///|
 /// Computes the distance of the origin of the given #graphene_ray_t from the
@@ -4791,7 +5740,10 @@ pub fn Ray::get_distance_to_plane(self : Ray, p : Plane) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_ray_get_distance_to_point_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_ray_get_distance_to_point"
+extern "C" fn c_graphene_ray_get_distance_to_point_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_ray_get_distance_to_point"
 
 ///|
 /// Computes the distance of the closest approach between the
@@ -4809,7 +5761,9 @@ pub fn Ray::get_distance_to_point(self : Ray, p : Point3D) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_ray_get_origin_method_Ray(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_get_origin"
+extern "C" fn c_graphene_ray_get_origin_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_get_origin"
 
 ///|
 /// Retrieves the origin of the given #graphene_ray_t.
@@ -4827,7 +5781,10 @@ pub fn Ray::origin(self : Ray) -> Point3D {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_ray_get_position_at_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_get_position_at"
+extern "C" fn c_graphene_ray_get_position_at_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_get_position_at"
 
 ///|
 /// Retrieves the coordinates of a point at the distance @t along the
@@ -4846,7 +5803,11 @@ pub fn Ray::get_position_at(self : Ray, t : Float) -> Point3D {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_ray_init_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_init"
+extern "C" fn c_graphene_ray_init_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_init"
 
 ///|
 /// Initializes the given #graphene_ray_t using the given @origin
@@ -4869,7 +5830,10 @@ pub fn Ray::init_(self : Ray, origin : Point3D?, direction? : Vec3) -> Ray {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_ray_init_from_ray_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_init_from_ray"
+extern "C" fn c_graphene_ray_init_from_ray_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_init_from_ray"
 
 ///|
 /// Initializes the given #graphene_ray_t using the origin and direction
@@ -4890,13 +5854,21 @@ pub fn Ray::init_from_ray(self : Ray, src : Ray) -> Ray {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_ray_init_from_vec3_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_init_from_vec3"
+extern "C" fn c_graphene_ray_init_from_vec3_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_ray_init_from_vec3"
 
 ///|
 /// Initializes the given #graphene_ray_t using the given vectors.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Ray.html#graphene-ray-init-from-vec3>
-pub fn Ray::init_from_vec3(self : Ray, origin : Vec3?, direction? : Vec3) -> Ray {
+pub fn Ray::init_from_vec3(
+  self : Ray,
+  origin : Vec3?,
+  direction? : Vec3,
+) -> Ray {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(origin.map(fn(x) { x.as_boxed() }))
   let arg_1 = @LinuxRuntime.boxed_or_none(direction.map(fn(x) { x.as_boxed() }))
@@ -4912,7 +5884,11 @@ pub fn Ray::init_from_vec3(self : Ray, origin : Vec3?, direction? : Vec3) -> Ray
 
 ///|
 #borrow(self_h, p_0, out_buf)
-extern "C" fn c_graphene_ray_intersect_box_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Int = "mbt_graphene_ray_intersect_box"
+extern "C" fn c_graphene_ray_intersect_box_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Int32 = "mbt_graphene_ray_intersect_box"
 
 ///|
 /// Intersects the given #graphene_ray_t @r with the given
@@ -4925,48 +5901,74 @@ pub fn Ray::intersect_box(self : Ray, b : Box) -> (RayIntersectionKind, Float) {
   let raw = c_graphene_ray_intersect_box_method_Ray(self_h, arg_0, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  (RayIntersectionKind::from_raw(raw), Float::reinterpret_from_uint(out_buf[0].to_uint()))
+  (
+    RayIntersectionKind::from_raw(raw),
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h, p_0, out_buf)
-extern "C" fn c_graphene_ray_intersect_sphere_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Int = "mbt_graphene_ray_intersect_sphere"
+extern "C" fn c_graphene_ray_intersect_sphere_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Int32 = "mbt_graphene_ray_intersect_sphere"
 
 ///|
 /// Intersects the given #graphene_ray_t @r with the given
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Ray.html#graphene-ray-intersect-sphere>
-pub fn Ray::intersect_sphere(self : Ray, s : Sphere) -> (RayIntersectionKind, Float) {
+pub fn Ray::intersect_sphere(
+  self : Ray,
+  s : Sphere,
+) -> (RayIntersectionKind, Float) {
   let self_h = self.0
   let arg_0 = s.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_graphene_ray_intersect_sphere_method_Ray(self_h, arg_0, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  (RayIntersectionKind::from_raw(raw), Float::reinterpret_from_uint(out_buf[0].to_uint()))
+  (
+    RayIntersectionKind::from_raw(raw),
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h, p_0, out_buf)
-extern "C" fn c_graphene_ray_intersect_triangle_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Int = "mbt_graphene_ray_intersect_triangle"
+extern "C" fn c_graphene_ray_intersect_triangle_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Int32 = "mbt_graphene_ray_intersect_triangle"
 
 ///|
 /// Intersects the given #graphene_ray_t @r with the given
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Ray.html#graphene-ray-intersect-triangle>
-pub fn Ray::intersect_triangle(self : Ray, t : Triangle) -> (RayIntersectionKind, Float) {
+pub fn Ray::intersect_triangle(
+  self : Ray,
+  t : Triangle,
+) -> (RayIntersectionKind, Float) {
   let self_h = self.0
   let arg_0 = t.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_graphene_ray_intersect_triangle_method_Ray(self_h, arg_0, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  (RayIntersectionKind::from_raw(raw), Float::reinterpret_from_uint(out_buf[0].to_uint()))
+  (
+    RayIntersectionKind::from_raw(raw),
+    Float::reinterpret_from_uint(out_buf[0].to_uint()),
+  )
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_ray_intersects_box_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_ray_intersects_box"
+extern "C" fn c_graphene_ray_intersects_box_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_ray_intersects_box"
 
 ///|
 /// Checks whether the given #graphene_ray_t @r intersects the
@@ -4984,7 +5986,10 @@ pub fn Ray::intersects_box(self : Ray, b : Box) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_ray_intersects_sphere_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_ray_intersects_sphere"
+extern "C" fn c_graphene_ray_intersects_sphere_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_ray_intersects_sphere"
 
 ///|
 /// Checks if the given #graphene_ray_t @r intersects the
@@ -5002,7 +6007,10 @@ pub fn Ray::intersects_sphere(self : Ray, s : Sphere) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_ray_intersects_triangle_method_Ray(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_ray_intersects_triangle"
+extern "C" fn c_graphene_ray_intersects_triangle_method_Ray(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_ray_intersects_triangle"
 
 ///|
 /// Checks whether the given #graphene_ray_t @r intersects the
@@ -5037,12 +6045,12 @@ pub fn Rect::as_boxed(self : Rect) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Rect with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Rect with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Rect with equal(self, other) {
+pub impl Eq for Rect with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5050,7 +6058,7 @@ pub impl Eq for Rect with equal(self, other) {
 pub extend Rect with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Rect with hash_combine(self, hasher) {
+pub impl Hash for Rect with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5058,7 +6066,7 @@ pub impl Hash for Rect with hash_combine(self, hasher) {
 pub extend Rect with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Rect with output(self, logger) {
+pub impl Show for Rect with fn output(self, logger) {
   logger.write_string("Rect@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5066,7 +6074,7 @@ pub impl Show for Rect with output(self, logger) {
 pub extend Rect with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Rect with to_repr(self) {
+pub impl @debug.Debug for Rect with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5083,18 +6091,21 @@ pub fn Rect::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Rect with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Rect with fn from_boxed(h) {
   Rect(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Rect with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Rect with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Rect_get_type())
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_rect_contains_point_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_rect_contains_point"
+extern "C" fn c_graphene_rect_contains_point_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_rect_contains_point"
 
 ///|
 /// Checks whether a #graphene_rect_t contains the given coordinates.
@@ -5111,7 +6122,10 @@ pub fn Rect::contains_point(self : Rect, p : Point) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_rect_contains_rect_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_rect_contains_rect"
+extern "C" fn c_graphene_rect_contains_rect_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_rect_contains_rect"
 
 ///|
 /// Checks whether a #graphene_rect_t fully contains the given
@@ -5129,7 +6143,10 @@ pub fn Rect::contains_rect(self : Rect, b : Rect) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_rect_equal_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_rect_equal"
+extern "C" fn c_graphene_rect_equal_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_rect_equal"
 
 ///|
 /// Checks whether the two given rectangle are equal.
@@ -5146,7 +6163,10 @@ pub fn Rect::equals(self : Rect, b : Rect) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_rect_expand_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_expand"
+extern "C" fn c_graphene_rect_expand_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_expand"
 
 ///|
 /// Expands a #graphene_rect_t to contain the given #graphene_point_t.
@@ -5166,7 +6186,9 @@ pub fn Rect::expand(self : Rect, p : Point) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_area_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_rect_get_area"
+extern "C" fn c_graphene_rect_get_area_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_rect_get_area"
 
 ///|
 /// Compute the area of given normalized rectangle.
@@ -5181,7 +6203,9 @@ pub fn Rect::area(self : Rect) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_bottom_left_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_bottom_left"
+extern "C" fn c_graphene_rect_get_bottom_left_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_bottom_left"
 
 ///|
 /// Retrieves the coordinates of the bottom-left corner of the given rectangle.
@@ -5199,7 +6223,9 @@ pub fn Rect::bottom_left(self : Rect) -> Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_bottom_right_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_bottom_right"
+extern "C" fn c_graphene_rect_get_bottom_right_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_bottom_right"
 
 ///|
 /// Retrieves the coordinates of the bottom-right corner of the given rectangle.
@@ -5217,7 +6243,9 @@ pub fn Rect::bottom_right(self : Rect) -> Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_center_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_center"
+extern "C" fn c_graphene_rect_get_center_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_center"
 
 ///|
 /// Retrieves the coordinates of the center of the given rectangle.
@@ -5235,7 +6263,9 @@ pub fn Rect::center(self : Rect) -> Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_height_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_rect_get_height"
+extern "C" fn c_graphene_rect_get_height_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_rect_get_height"
 
 ///|
 /// Retrieves the normalized height of the given rectangle.
@@ -5250,7 +6280,9 @@ pub fn Rect::height(self : Rect) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_top_left_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_top_left"
+extern "C" fn c_graphene_rect_get_top_left_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_top_left"
 
 ///|
 /// Retrieves the coordinates of the top-left corner of the given rectangle.
@@ -5268,7 +6300,9 @@ pub fn Rect::top_left(self : Rect) -> Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_top_right_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_top_right"
+extern "C" fn c_graphene_rect_get_top_right_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_get_top_right"
 
 ///|
 /// Retrieves the coordinates of the top-right corner of the given rectangle.
@@ -5286,7 +6320,9 @@ pub fn Rect::top_right(self : Rect) -> Point {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_width_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_rect_get_width"
+extern "C" fn c_graphene_rect_get_width_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_rect_get_width"
 
 ///|
 /// Retrieves the normalized width of the given rectangle.
@@ -5301,7 +6337,9 @@ pub fn Rect::width(self : Rect) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_x_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_rect_get_x"
+extern "C" fn c_graphene_rect_get_x_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_rect_get_x"
 
 ///|
 /// Retrieves the normalized X coordinate of the origin of the given
@@ -5317,7 +6355,9 @@ pub fn Rect::x(self : Rect) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_get_y_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_rect_get_y"
+extern "C" fn c_graphene_rect_get_y_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_rect_get_y"
 
 ///|
 /// Retrieves the normalized Y coordinate of the origin of the given
@@ -5333,13 +6373,25 @@ pub fn Rect::y(self : Rect) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_init_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_init"
+extern "C" fn c_graphene_rect_init_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_init"
 
 ///|
 /// Initializes the given #graphene_rect_t with the given values.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Rect.html#graphene-rect-init>
-pub fn Rect::init_(self : Rect, x : Float, y : Float, width : Float, height : Float) -> Rect {
+pub fn Rect::init_(
+  self : Rect,
+  x : Float,
+  y : Float,
+  width : Float,
+  height : Float,
+) -> Rect {
   let self_h = self.0
   let raw = c_graphene_rect_init_method_Rect(self_h, x, y, width, height)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -5351,7 +6403,10 @@ pub fn Rect::init_(self : Rect, x : Float, y : Float, width : Float, height : Fl
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_rect_init_from_rect_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_init_from_rect"
+extern "C" fn c_graphene_rect_init_from_rect_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_init_from_rect"
 
 ///|
 /// Initializes @r using the given @src rectangle.
@@ -5371,7 +6426,11 @@ pub fn Rect::init_from_rect(self : Rect, src : Rect) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_inset_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_inset"
+extern "C" fn c_graphene_rect_inset_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_inset"
 
 ///|
 /// Changes the given rectangle to be smaller, or larger depending on the
@@ -5390,7 +6449,11 @@ pub fn Rect::inset(self : Rect, d_x : Float, d_y : Float) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_inset_r_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_inset_r"
+extern "C" fn c_graphene_rect_inset_r_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_inset_r"
 
 ///|
 /// Changes the given rectangle to be smaller, or larger depending on the
@@ -5409,7 +6472,11 @@ pub fn Rect::inset_r(self : Rect, d_x : Float, d_y : Float) -> Rect {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_rect_interpolate_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_interpolate"
+extern "C" fn c_graphene_rect_interpolate_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_interpolate"
 
 ///|
 /// Linearly interpolates the origin and size of the two given
@@ -5430,7 +6497,10 @@ pub fn Rect::interpolate(self : Rect, b : Rect, factor : Double) -> Rect {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_rect_intersection_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_intersection"
+extern "C" fn c_graphene_rect_intersection_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_intersection"
 
 ///|
 /// Computes the intersection of the two given rectangles.
@@ -5447,7 +6517,9 @@ pub fn Rect::intersection(self : Rect, b : Rect) -> Rect? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_normalize_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_normalize"
+extern "C" fn c_graphene_rect_normalize_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_normalize"
 
 ///|
 /// Normalizes the passed rectangle.
@@ -5465,7 +6537,9 @@ pub fn Rect::normalize(self : Rect) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_normalize_r_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_normalize_r"
+extern "C" fn c_graphene_rect_normalize_r_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_normalize_r"
 
 ///|
 /// Normalizes the passed rectangle.
@@ -5483,7 +6557,11 @@ pub fn Rect::normalize_r(self : Rect) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_offset_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_offset"
+extern "C" fn c_graphene_rect_offset_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_offset"
 
 ///|
 /// Offsets the origin by @d_x and @d_y.
@@ -5501,7 +6579,11 @@ pub fn Rect::offset(self : Rect, d_x : Float, d_y : Float) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_offset_r_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_offset_r"
+extern "C" fn c_graphene_rect_offset_r_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_offset_r"
 
 ///|
 /// Offsets the origin of the given rectangle by @d_x and @d_y.
@@ -5519,7 +6601,9 @@ pub fn Rect::offset_r(self : Rect, d_x : Float, d_y : Float) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_round_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_round"
+extern "C" fn c_graphene_rect_round_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_round"
 
 ///|
 /// Rounds the origin and size of the given rectangle to
@@ -5539,7 +6623,9 @@ pub fn Rect::round(self : Rect) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_round_extents_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_round_extents"
+extern "C" fn c_graphene_rect_round_extents_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_round_extents"
 
 ///|
 /// Rounds the origin of the given rectangle to its nearest
@@ -5559,7 +6645,9 @@ pub fn Rect::round_extents(self : Rect) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_round_to_pixel_method_Rect(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_round_to_pixel"
+extern "C" fn c_graphene_rect_round_to_pixel_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_round_to_pixel"
 
 ///|
 /// Rounds the origin and the size of the given rectangle to
@@ -5579,7 +6667,11 @@ pub fn Rect::round_to_pixel(self : Rect) -> Rect {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_rect_scale_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_scale"
+extern "C" fn c_graphene_rect_scale_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_scale"
 
 ///|
 /// Scales the size and origin of a rectangle horizontaly by @s_h,
@@ -5598,7 +6690,10 @@ pub fn Rect::scale(self : Rect, s_h : Float, s_v : Float) -> Rect {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_rect_union_method_Rect(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_union"
+extern "C" fn c_graphene_rect_union_method_Rect(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_rect_union"
 
 ///|
 /// Computes the union of the two given rectangles.
@@ -5664,12 +6759,12 @@ pub fn Simd4F::as_boxed(self : Simd4F) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Simd4F with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Simd4F with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Simd4F with equal(self, other) {
+pub impl Eq for Simd4F with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5677,7 +6772,7 @@ pub impl Eq for Simd4F with equal(self, other) {
 pub extend Simd4F with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Simd4F with hash_combine(self, hasher) {
+pub impl Hash for Simd4F with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5685,7 +6780,7 @@ pub impl Hash for Simd4F with hash_combine(self, hasher) {
 pub extend Simd4F with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Simd4F with output(self, logger) {
+pub impl Show for Simd4F with fn output(self, logger) {
   logger.write_string("Simd4F@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5693,7 +6788,7 @@ pub impl Show for Simd4F with output(self, logger) {
 pub extend Simd4F with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Simd4F with to_repr(self) {
+pub impl @debug.Debug for Simd4F with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5726,12 +6821,12 @@ pub fn Simd4X4F::as_boxed(self : Simd4X4F) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Simd4X4F with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Simd4X4F with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Simd4X4F with equal(self, other) {
+pub impl Eq for Simd4X4F with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5739,7 +6834,7 @@ pub impl Eq for Simd4X4F with equal(self, other) {
 pub extend Simd4X4F with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Simd4X4F with hash_combine(self, hasher) {
+pub impl Hash for Simd4X4F with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5747,7 +6842,7 @@ pub impl Hash for Simd4X4F with hash_combine(self, hasher) {
 pub extend Simd4X4F with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Simd4X4F with output(self, logger) {
+pub impl Show for Simd4X4F with fn output(self, logger) {
   logger.write_string("Simd4X4F@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5755,7 +6850,7 @@ pub impl Show for Simd4X4F with output(self, logger) {
 pub extend Simd4X4F with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Simd4X4F with to_repr(self) {
+pub impl @debug.Debug for Simd4X4F with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5790,12 +6885,12 @@ pub fn Size::as_boxed(self : Size) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Size with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Size with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Size with equal(self, other) {
+pub impl Eq for Size with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -5803,7 +6898,7 @@ pub impl Eq for Size with equal(self, other) {
 pub extend Size with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Size with hash_combine(self, hasher) {
+pub impl Hash for Size with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -5811,7 +6906,7 @@ pub impl Hash for Size with hash_combine(self, hasher) {
 pub extend Size with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Size with output(self, logger) {
+pub impl Show for Size with fn output(self, logger) {
   logger.write_string("Size@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -5819,7 +6914,7 @@ pub impl Show for Size with output(self, logger) {
 pub extend Size with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Size with to_repr(self) {
+pub impl @debug.Debug for Size with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5836,21 +6931,24 @@ pub fn Size::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Size with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Size with fn from_boxed(h) {
   Size(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Size with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Size with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Size_get_type())
 }
 
 ///|
-extern "C" fn c_Size_new_fields(f_width : Float, f_height : Float) -> @LinuxRuntime.BoxedHandle = "mbt_graphene_size_new_fields"
+extern "C" fn c_Size_new_fields(
+  f_width : Float,
+  f_height : Float,
+) -> @LinuxRuntime.BoxedHandle = "mbt_graphene_size_new_fields"
 
 ///|
 /// A new `mbt_graphene_rec_Size` from its fields (copied into a boxed value).
-pub fn Size::new(width? : Float = 0.0F, height? : Float = 0.0F) -> Size {
+pub fn Size::new(width~ : Float = 0.0F, height~ : Float = 0.0F) -> Size {
   Size(c_Size_new_fields(width, height))
 }
 
@@ -5868,7 +6966,10 @@ pub fn Size::width(self : Size) -> Float {
 
 ///|
 #borrow(h)
-extern "C" fn c_Size_set_width(h : @LinuxRuntime.BoxedHandle, val : Float) -> Unit = "mbt_graphene_size_set_width"
+extern "C" fn c_Size_set_width(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Float,
+) -> Unit = "mbt_graphene_size_set_width"
 
 ///|
 /// Set the `width` field of `mbt_graphene_rec_Size`.
@@ -5891,7 +6992,10 @@ pub fn Size::height(self : Size) -> Float {
 
 ///|
 #borrow(h)
-extern "C" fn c_Size_set_height(h : @LinuxRuntime.BoxedHandle, val : Float) -> Unit = "mbt_graphene_size_set_height"
+extern "C" fn c_Size_set_height(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Float,
+) -> Unit = "mbt_graphene_size_set_height"
 
 ///|
 /// Set the `height` field of `mbt_graphene_rec_Size`.
@@ -5917,7 +7021,10 @@ pub fn Size::alloc() -> Size {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_size_equal_method_Size(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_size_equal"
+extern "C" fn c_graphene_size_equal_method_Size(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_size_equal"
 
 ///|
 /// Checks whether the two give #graphene_size_t are equal.
@@ -5934,7 +7041,11 @@ pub fn Size::equals(self : Size, b : Size) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_size_init_method_Size(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_size_init"
+extern "C" fn c_graphene_size_init_method_Size(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_size_init"
 
 ///|
 /// Initializes a #graphene_size_t using the given @width and @height.
@@ -5952,7 +7063,10 @@ pub fn Size::init_(self : Size, width : Float, height : Float) -> Size {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_size_init_from_size_method_Size(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_size_init_from_size"
+extern "C" fn c_graphene_size_init_from_size_method_Size(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_size_init_from_size"
 
 ///|
 /// Initializes a #graphene_size_t using the width and height of
@@ -5973,7 +7087,11 @@ pub fn Size::init_from_size(self : Size, src : Size) -> Size {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_size_interpolate_method_Size(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_size_interpolate"
+extern "C" fn c_graphene_size_interpolate_method_Size(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_size_interpolate"
 
 ///|
 /// Linearly interpolates the two given #graphene_size_t using the given
@@ -5994,7 +7112,10 @@ pub fn Size::interpolate(self : Size, b : Size, factor : Double) -> Size {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_size_scale_method_Size(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_size_scale"
+extern "C" fn c_graphene_size_scale_method_Size(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_size_scale"
 
 ///|
 /// Scales the components of a #graphene_size_t using the given @factor.
@@ -6045,12 +7166,12 @@ pub fn Sphere::as_boxed(self : Sphere) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Sphere with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Sphere with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Sphere with equal(self, other) {
+pub impl Eq for Sphere with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6058,7 +7179,7 @@ pub impl Eq for Sphere with equal(self, other) {
 pub extend Sphere with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Sphere with hash_combine(self, hasher) {
+pub impl Hash for Sphere with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6066,7 +7187,7 @@ pub impl Hash for Sphere with hash_combine(self, hasher) {
 pub extend Sphere with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Sphere with output(self, logger) {
+pub impl Show for Sphere with fn output(self, logger) {
   logger.write_string("Sphere@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6074,7 +7195,7 @@ pub impl Show for Sphere with output(self, logger) {
 pub extend Sphere with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Sphere with to_repr(self) {
+pub impl @debug.Debug for Sphere with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6091,12 +7212,12 @@ pub fn Sphere::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Sphere with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Sphere with fn from_boxed(h) {
   Sphere(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Sphere with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Sphere with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Sphere_get_type())
 }
 
@@ -6126,7 +7247,10 @@ pub fn Sphere::alloc() -> Sphere {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_sphere_contains_point_method_Sphere(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_sphere_contains_point"
+extern "C" fn c_graphene_sphere_contains_point_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_sphere_contains_point"
 
 ///|
 /// Checks whether the given @point is contained in the volume
@@ -6144,7 +7268,10 @@ pub fn Sphere::contains_point(self : Sphere, point : Point3D) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_sphere_distance_method_Sphere(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_sphere_distance"
+extern "C" fn c_graphene_sphere_distance_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_sphere_distance"
 
 ///|
 /// Computes the distance of the given @point from the surface of
@@ -6162,7 +7289,10 @@ pub fn Sphere::distance(self : Sphere, point : Point3D) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_sphere_equal_method_Sphere(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_sphere_equal"
+extern "C" fn c_graphene_sphere_equal_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_sphere_equal"
 
 ///|
 /// Checks whether two #graphene_sphere_t are equal.
@@ -6179,7 +7309,9 @@ pub fn Sphere::equals(self : Sphere, b : Sphere) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_sphere_get_bounding_box_method_Sphere(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_get_bounding_box"
+extern "C" fn c_graphene_sphere_get_bounding_box_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_get_bounding_box"
 
 ///|
 /// Computes the bounding box capable of containing the
@@ -6198,7 +7330,9 @@ pub fn Sphere::bounding_box(self : Sphere) -> Box {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_sphere_get_center_method_Sphere(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_get_center"
+extern "C" fn c_graphene_sphere_get_center_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_get_center"
 
 ///|
 /// Retrieves the coordinates of the center of a #graphene_sphere_t.
@@ -6216,7 +7350,9 @@ pub fn Sphere::center(self : Sphere) -> Point3D {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_sphere_get_radius_method_Sphere(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_sphere_get_radius"
+extern "C" fn c_graphene_sphere_get_radius_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_sphere_get_radius"
 
 ///|
 /// Retrieves the radius of a #graphene_sphere_t.
@@ -6231,13 +7367,21 @@ pub fn Sphere::radius(self : Sphere) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_sphere_init_method_Sphere(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_init"
+extern "C" fn c_graphene_sphere_init_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_init"
 
 ///|
 /// Initializes the given #graphene_sphere_t with the given @center and @radius.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Sphere.html#graphene-sphere-init>
-pub fn Sphere::init_(self : Sphere, center : Point3D?, radius : Float) -> Sphere {
+pub fn Sphere::init_(
+  self : Sphere,
+  center : Point3D?,
+  radius : Float,
+) -> Sphere {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(center.map(fn(x) { x.as_boxed() }))
   let raw = c_graphene_sphere_init_method_Sphere(self_h, arg_0, radius)
@@ -6251,20 +7395,34 @@ pub fn Sphere::init_(self : Sphere, center : Point3D?, radius : Float) -> Sphere
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_sphere_init_from_points_method_Sphere(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[@LinuxRuntime.BoxedHandle], p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_init_from_points"
+extern "C" fn c_graphene_sphere_init_from_points_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[@LinuxRuntime.BoxedHandle],
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_init_from_points"
 
 ///|
 /// Initializes the given #graphene_sphere_t using the given array
 /// of 3D coordinates so that the sphere includes them.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Sphere.html#graphene-sphere-init-from-points>
-pub fn Sphere::init_from_points(self : Sphere, points : ArrayView[Point3D], center? : Point3D) -> Sphere {
+pub fn Sphere::init_from_points(
+  self : Sphere,
+  points : ArrayView[Point3D],
+  center? : Point3D,
+) -> Sphere {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((points).length(), fn(idx_) { (points)[idx_].as_boxed() })
+  let arg_0 = FixedArray::makei(points.length(), fn(idx_) {
+    points[idx_].as_boxed()
+  })
   let arg_1 = @LinuxRuntime.boxed_or_none(center.map(fn(x) { x.as_boxed() }))
-  let raw = c_graphene_sphere_init_from_points_method_Sphere(self_h, arg_0, arg_1)
+  let raw = c_graphene_sphere_init_from_points_method_Sphere(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  for x_ in arg_0 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_0 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Sphere::from_boxed(h)
@@ -6274,20 +7432,34 @@ pub fn Sphere::init_from_points(self : Sphere, points : ArrayView[Point3D], cent
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_graphene_sphere_init_from_vectors_method_Sphere(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[@LinuxRuntime.BoxedHandle], p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_init_from_vectors"
+extern "C" fn c_graphene_sphere_init_from_vectors_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[@LinuxRuntime.BoxedHandle],
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_init_from_vectors"
 
 ///|
 /// Initializes the given #graphene_sphere_t using the given array
 /// of 3D coordinates so that the sphere includes them.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Sphere.html#graphene-sphere-init-from-vectors>
-pub fn Sphere::init_from_vectors(self : Sphere, vectors : ArrayView[Vec3], center? : Point3D) -> Sphere {
+pub fn Sphere::init_from_vectors(
+  self : Sphere,
+  vectors : ArrayView[Vec3],
+  center? : Point3D,
+) -> Sphere {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((vectors).length(), fn(idx_) { (vectors)[idx_].as_boxed() })
+  let arg_0 = FixedArray::makei(vectors.length(), fn(idx_) {
+    vectors[idx_].as_boxed()
+  })
   let arg_1 = @LinuxRuntime.boxed_or_none(center.map(fn(x) { x.as_boxed() }))
-  let raw = c_graphene_sphere_init_from_vectors_method_Sphere(self_h, arg_0, arg_1)
+  let raw = c_graphene_sphere_init_from_vectors_method_Sphere(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  for x_ in arg_0 { @LinuxRuntime.keep_alive_boxed(x_) }
+  for x_ in arg_0 {
+    @LinuxRuntime.keep_alive_boxed(x_)
+  }
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Sphere::from_boxed(h)
@@ -6297,7 +7469,9 @@ pub fn Sphere::init_from_vectors(self : Sphere, vectors : ArrayView[Vec3], cente
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_sphere_is_empty_method_Sphere(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_sphere_is_empty"
+extern "C" fn c_graphene_sphere_is_empty_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_sphere_is_empty"
 
 ///|
 /// Checks whether the sphere has a zero radius.
@@ -6312,7 +7486,10 @@ pub fn Sphere::is_empty(self : Sphere) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_sphere_translate_method_Sphere(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_translate"
+extern "C" fn c_graphene_sphere_translate_method_Sphere(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_sphere_translate"
 
 ///|
 /// Translates the center of the given #graphene_sphere_t using the @point
@@ -6350,12 +7527,12 @@ pub fn Triangle::as_boxed(self : Triangle) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Triangle with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Triangle with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Triangle with equal(self, other) {
+pub impl Eq for Triangle with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6363,7 +7540,7 @@ pub impl Eq for Triangle with equal(self, other) {
 pub extend Triangle with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Triangle with hash_combine(self, hasher) {
+pub impl Hash for Triangle with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6371,7 +7548,7 @@ pub impl Hash for Triangle with hash_combine(self, hasher) {
 pub extend Triangle with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Triangle with output(self, logger) {
+pub impl Show for Triangle with fn output(self, logger) {
   logger.write_string("Triangle@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6379,7 +7556,7 @@ pub impl Show for Triangle with output(self, logger) {
 pub extend Triangle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Triangle with to_repr(self) {
+pub impl @debug.Debug for Triangle with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6396,12 +7573,12 @@ pub fn Triangle::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Triangle with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Triangle with fn from_boxed(h) {
   Triangle(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Triangle with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Triangle with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Triangle_get_type())
 }
 
@@ -6431,7 +7608,10 @@ pub fn Triangle::alloc() -> Triangle {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_triangle_contains_point_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_triangle_contains_point"
+extern "C" fn c_graphene_triangle_contains_point_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_triangle_contains_point"
 
 ///|
 /// Checks whether the given triangle @t contains the point @p.
@@ -6448,7 +7628,10 @@ pub fn Triangle::contains_point(self : Triangle, p : Point3D) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_triangle_equal_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_triangle_equal"
+extern "C" fn c_graphene_triangle_equal_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_triangle_equal"
 
 ///|
 /// Checks whether the two given #graphene_triangle_t are equal.
@@ -6465,7 +7648,9 @@ pub fn Triangle::equals(self : Triangle, b : Triangle) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_triangle_get_area_method_Triangle(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_triangle_get_area"
+extern "C" fn c_graphene_triangle_get_area_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_triangle_get_area"
 
 ///|
 /// Computes the area of the given #graphene_triangle_t.
@@ -6480,7 +7665,10 @@ pub fn Triangle::area(self : Triangle) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_triangle_get_barycoords_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_barycoords"
+extern "C" fn c_graphene_triangle_get_barycoords_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_barycoords"
 
 ///|
 /// Computes the [barycentric coordinates](http://en.wikipedia.org/wiki/Barycentric_coordinate_system)
@@ -6498,7 +7686,9 @@ pub fn Triangle::get_barycoords(self : Triangle, p : Point3D?) -> Vec2? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_triangle_get_bounding_box_method_Triangle(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_bounding_box"
+extern "C" fn c_graphene_triangle_get_bounding_box_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_bounding_box"
 
 ///|
 /// Computes the bounding box of the given #graphene_triangle_t.
@@ -6516,7 +7706,9 @@ pub fn Triangle::bounding_box(self : Triangle) -> Box {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_triangle_get_midpoint_method_Triangle(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_midpoint"
+extern "C" fn c_graphene_triangle_get_midpoint_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_midpoint"
 
 ///|
 /// Computes the coordinates of the midpoint of the given #graphene_triangle_t.
@@ -6534,7 +7726,9 @@ pub fn Triangle::midpoint(self : Triangle) -> Point3D {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_triangle_get_normal_method_Triangle(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_normal"
+extern "C" fn c_graphene_triangle_get_normal_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_normal"
 
 ///|
 /// Computes the normal vector of the given #graphene_triangle_t.
@@ -6552,7 +7746,9 @@ pub fn Triangle::normal(self : Triangle) -> Vec3 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_triangle_get_plane_method_Triangle(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_plane"
+extern "C" fn c_graphene_triangle_get_plane_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_plane"
 
 ///|
 /// Computes the plane based on the vertices of the given #graphene_triangle_t.
@@ -6569,17 +7765,29 @@ pub fn Triangle::plane(self : Triangle) -> Plane {
 }
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_point3_d"
+extern "C" fn c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_point3_d"
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_point3_d"
+extern "C" fn c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_point3_d"
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_2(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_point3_d"
+extern "C" fn c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_2(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_point3_d"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_graphene_triangle_get_points_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_graphene_triangle_get_points"
+extern "C" fn c_graphene_triangle_get_points_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_graphene_triangle_get_points"
 
 ///|
 /// Retrieves the three vertices of the given #graphene_triangle_t and returns
@@ -6591,24 +7799,63 @@ pub fn Triangle::points(self : Triangle) -> (Point3D, Point3D, Point3D) {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   c_graphene_triangle_get_points_method_Triangle(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_0(out_ptrs[0], 1)).map(Point3D::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_1(out_ptrs[1], 1)).map(Point3D::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_2(out_ptrs[2], 1)).map(Point3D::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Point3D::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Point3D::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Point3D_graphene_triangle_get_points_method_Triangle_2(
+        out_ptrs[2],
+        1,
+      ),
+    )
+    .map(Point3D::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, p_0, p_1, p_2, p_3)
-extern "C" fn c_graphene_triangle_get_uv_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle, p_3 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_uv"
+extern "C" fn c_graphene_triangle_get_uv_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_get_uv"
 
 ///|
 /// Computes the UV coordinates of the given point @p.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Triangle.html#graphene-triangle-get-uv>
-pub fn Triangle::get_uv(self : Triangle, p : Point3D?, uv_a : Vec2, uv_b : Vec2, uv_c : Vec2) -> Vec2? {
+pub fn Triangle::get_uv(
+  self : Triangle,
+  p : Point3D?,
+  uv_a : Vec2,
+  uv_b : Vec2,
+  uv_c : Vec2,
+) -> Vec2? {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(p.map(fn(x) { x.as_boxed() }))
   let arg_1 = uv_a.as_boxed()
   let arg_2 = uv_b.as_boxed()
   let arg_3 = uv_c.as_boxed()
-  let raw = c_graphene_triangle_get_uv_method_Triangle(self_h, arg_0, arg_1, arg_2, arg_3)
+  let raw = c_graphene_triangle_get_uv_method_Triangle(
+    self_h, arg_0, arg_1, arg_2, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -6618,17 +7865,29 @@ pub fn Triangle::get_uv(self : Triangle, p : Point3D?, uv_a : Vec2, uv_b : Vec2,
 }
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
+extern "C" fn c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
+extern "C" fn c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
 
 ///|
-extern "C" fn c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_2(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
+extern "C" fn c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_2(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_wrap_box_graphene_vec3"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_graphene_triangle_get_vertices_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_graphene_triangle_get_vertices"
+extern "C" fn c_graphene_triangle_get_vertices_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_graphene_triangle_get_vertices"
 
 ///|
 /// Retrieves the three vertices of the given #graphene_triangle_t.
@@ -6639,12 +7898,42 @@ pub fn Triangle::vertices(self : Triangle) -> (Vec3, Vec3, Vec3) {
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL, 0UL]
   c_graphene_triangle_get_vertices_method_Triangle(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_0(out_ptrs[0], 1)).map(Vec3::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_1(out_ptrs[1], 1)).map(Vec3::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_2(out_ptrs[2], 1)).map(Vec3::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(Vec3::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(Vec3::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Graphene_Vec3_graphene_triangle_get_vertices_method_Triangle_2(
+        out_ptrs[2],
+        1,
+      ),
+    )
+    .map(Vec3::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_graphene_triangle_init_from_float_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[Float], p_1 : FixedArray[Float], p_2 : FixedArray[Float]) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_init_from_float"
+extern "C" fn c_graphene_triangle_init_from_float_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[Float],
+  p_1 : FixedArray[Float],
+  p_2 : FixedArray[Float],
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_init_from_float"
 
 ///|
 /// Initializes a #graphene_triangle_t using the three given arrays
@@ -6652,12 +7941,19 @@ extern "C" fn c_graphene_triangle_init_from_float_method_Triangle(self_h : @Linu
 /// a point in 3D space.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Triangle.html#graphene-triangle-init-from-float>
-pub fn Triangle::init_from_float(self : Triangle, a : ArrayView[Float], b : ArrayView[Float], c : ArrayView[Float]) -> Triangle {
+pub fn Triangle::init_from_float(
+  self : Triangle,
+  a : ArrayView[Float],
+  b : ArrayView[Float],
+  c : ArrayView[Float],
+) -> Triangle {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((a).length(), fn(idx_) { (a)[idx_] })
-  let arg_1 = FixedArray::makei((b).length(), fn(idx_) { (b)[idx_] })
-  let arg_2 = FixedArray::makei((c).length(), fn(idx_) { (c)[idx_] })
-  let raw = c_graphene_triangle_init_from_float_method_Triangle(self_h, arg_0, arg_1, arg_2)
+  let arg_0 = FixedArray::makei(a.length(), fn(idx_) { a[idx_] })
+  let arg_1 = FixedArray::makei(b.length(), fn(idx_) { b[idx_] })
+  let arg_2 = FixedArray::makei(c.length(), fn(idx_) { c[idx_] })
+  let raw = c_graphene_triangle_init_from_float_method_Triangle(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => Triangle::from_boxed(h)
@@ -6667,18 +7963,30 @@ pub fn Triangle::init_from_float(self : Triangle, a : ArrayView[Float], b : Arra
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_graphene_triangle_init_from_point3d_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_init_from_point3d"
+extern "C" fn c_graphene_triangle_init_from_point3d_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_init_from_point3d"
 
 ///|
 /// Initializes a #graphene_triangle_t using the three given 3D points.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Triangle.html#graphene-triangle-init-from-point3d>
-pub fn Triangle::init_from_point3d(self : Triangle, a : Point3D?, b? : Point3D, c? : Point3D) -> Triangle {
+pub fn Triangle::init_from_point3d(
+  self : Triangle,
+  a : Point3D?,
+  b? : Point3D,
+  c? : Point3D,
+) -> Triangle {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(a.map(fn(x) { x.as_boxed() }))
   let arg_1 = @LinuxRuntime.boxed_or_none(b.map(fn(x) { x.as_boxed() }))
   let arg_2 = @LinuxRuntime.boxed_or_none(c.map(fn(x) { x.as_boxed() }))
-  let raw = c_graphene_triangle_init_from_point3d_method_Triangle(self_h, arg_0, arg_1, arg_2)
+  let raw = c_graphene_triangle_init_from_point3d_method_Triangle(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -6691,18 +7999,30 @@ pub fn Triangle::init_from_point3d(self : Triangle, a : Point3D?, b? : Point3D, 
 
 ///|
 #borrow(self_h, p_0, p_1, p_2)
-extern "C" fn c_graphene_triangle_init_from_vec3_method_Triangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_init_from_vec3"
+extern "C" fn c_graphene_triangle_init_from_vec3_method_Triangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_triangle_init_from_vec3"
 
 ///|
 /// Initializes a #graphene_triangle_t using the three given vectors.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Triangle.html#graphene-triangle-init-from-vec3>
-pub fn Triangle::init_from_vec3(self : Triangle, a : Vec3?, b? : Vec3, c? : Vec3) -> Triangle {
+pub fn Triangle::init_from_vec3(
+  self : Triangle,
+  a : Vec3?,
+  b? : Vec3,
+  c? : Vec3,
+) -> Triangle {
   let self_h = self.0
   let arg_0 = @LinuxRuntime.boxed_or_none(a.map(fn(x) { x.as_boxed() }))
   let arg_1 = @LinuxRuntime.boxed_or_none(b.map(fn(x) { x.as_boxed() }))
   let arg_2 = @LinuxRuntime.boxed_or_none(c.map(fn(x) { x.as_boxed() }))
-  let raw = c_graphene_triangle_init_from_vec3_method_Triangle(self_h, arg_0, arg_1, arg_2)
+  let raw = c_graphene_triangle_init_from_vec3_method_Triangle(
+    self_h, arg_0, arg_1, arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -6732,12 +8052,12 @@ pub fn Vec2::as_boxed(self : Vec2) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Vec2 with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Vec2 with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Vec2 with equal(self, other) {
+pub impl Eq for Vec2 with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6745,7 +8065,7 @@ pub impl Eq for Vec2 with equal(self, other) {
 pub extend Vec2 with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Vec2 with hash_combine(self, hasher) {
+pub impl Hash for Vec2 with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6753,7 +8073,7 @@ pub impl Hash for Vec2 with hash_combine(self, hasher) {
 pub extend Vec2 with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Vec2 with output(self, logger) {
+pub impl Show for Vec2 with fn output(self, logger) {
   logger.write_string("Vec2@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6761,7 +8081,7 @@ pub impl Show for Vec2 with output(self, logger) {
 pub extend Vec2 with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Vec2 with to_repr(self) {
+pub impl @debug.Debug for Vec2 with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6778,12 +8098,12 @@ pub fn Vec2::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Vec2 with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Vec2 with fn from_boxed(h) {
   Vec2(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Vec2 with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Vec2 with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Vec2_get_type())
 }
 
@@ -6813,7 +8133,10 @@ pub fn Vec2::alloc() -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_add_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_add"
+extern "C" fn c_graphene_vec2_add_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_add"
 
 ///|
 /// Adds each component of the two passed vectors and places
@@ -6834,7 +8157,10 @@ pub fn Vec2::add(self : Vec2, b : Vec2) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_divide_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_divide"
+extern "C" fn c_graphene_vec2_divide_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_divide"
 
 ///|
 /// Divides each component of the first operand @a by the corresponding
@@ -6856,7 +8182,10 @@ pub fn Vec2::divide(self : Vec2, b : Vec2) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_dot_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec2_dot"
+extern "C" fn c_graphene_vec2_dot_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec2_dot"
 
 ///|
 /// Computes the dot product of the two given vectors.
@@ -6873,7 +8202,10 @@ pub fn Vec2::dot(self : Vec2, b : Vec2) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_equal_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_vec2_equal"
+extern "C" fn c_graphene_vec2_equal_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_vec2_equal"
 
 ///|
 /// Checks whether the two given #graphene_vec2_t are equal.
@@ -6890,7 +8222,9 @@ pub fn Vec2::equals(self : Vec2, v2 : Vec2) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec2_get_x_method_Vec2(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec2_get_x"
+extern "C" fn c_graphene_vec2_get_x_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec2_get_x"
 
 ///|
 /// Retrieves the X component of the #graphene_vec2_t.
@@ -6905,7 +8239,9 @@ pub fn Vec2::x(self : Vec2) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec2_get_y_method_Vec2(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec2_get_y"
+extern "C" fn c_graphene_vec2_get_y_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec2_get_y"
 
 ///|
 /// Retrieves the Y component of the #graphene_vec2_t.
@@ -6920,7 +8256,11 @@ pub fn Vec2::y(self : Vec2) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec2_init_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_init"
+extern "C" fn c_graphene_vec2_init_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_init"
 
 ///|
 /// Initializes a #graphene_vec2_t using the given values.
@@ -6938,7 +8278,10 @@ pub fn Vec2::init_(self : Vec2, x : Float, y : Float) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_init_from_float_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[Float]) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_init_from_float"
+extern "C" fn c_graphene_vec2_init_from_float_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[Float],
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_init_from_float"
 
 ///|
 /// Initializes @v with the contents of the given array.
@@ -6946,7 +8289,7 @@ extern "C" fn c_graphene_vec2_init_from_float_method_Vec2(self_h : @LinuxRuntime
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Vec2.html#graphene-vec2-init-from-float>
 pub fn Vec2::init_from_float(self : Vec2, src : ArrayView[Float]) -> Vec2 {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((src).length(), fn(idx_) { (src)[idx_] })
+  let arg_0 = FixedArray::makei(src.length(), fn(idx_) { src[idx_] })
   let raw = c_graphene_vec2_init_from_float_method_Vec2(self_h, arg_0)
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -6957,7 +8300,10 @@ pub fn Vec2::init_from_float(self : Vec2, src : ArrayView[Float]) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_init_from_vec2_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_init_from_vec2"
+extern "C" fn c_graphene_vec2_init_from_vec2_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_init_from_vec2"
 
 ///|
 /// Copies the contents of @src into @v.
@@ -6977,7 +8323,11 @@ pub fn Vec2::init_from_vec2(self : Vec2, src : Vec2) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_interpolate_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_interpolate"
+extern "C" fn c_graphene_vec2_interpolate_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_interpolate"
 
 ///|
 /// Linearly interpolates @v1 and @v2 using the given @factor.
@@ -6997,7 +8347,9 @@ pub fn Vec2::interpolate(self : Vec2, v2 : Vec2, factor : Double) -> Vec2 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec2_length_method_Vec2(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec2_length"
+extern "C" fn c_graphene_vec2_length_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec2_length"
 
 ///|
 /// Computes the length of the given vector.
@@ -7012,7 +8364,10 @@ pub fn Vec2::length(self : Vec2) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_max_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_max"
+extern "C" fn c_graphene_vec2_max_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_max"
 
 ///|
 /// Compares the two given vectors and places the maximum
@@ -7033,7 +8388,10 @@ pub fn Vec2::max(self : Vec2, b : Vec2) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_min_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_min"
+extern "C" fn c_graphene_vec2_min_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_min"
 
 ///|
 /// Compares the two given vectors and places the minimum
@@ -7054,7 +8412,10 @@ pub fn Vec2::min(self : Vec2, b : Vec2) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_multiply_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_multiply"
+extern "C" fn c_graphene_vec2_multiply_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_multiply"
 
 ///|
 /// Multiplies each component of the two passed vectors and places
@@ -7075,7 +8436,11 @@ pub fn Vec2::multiply(self : Vec2, b : Vec2) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_near_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> Bool = "mbt_graphene_vec2_near"
+extern "C" fn c_graphene_vec2_near_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> Bool = "mbt_graphene_vec2_near"
 
 ///|
 /// Compares the two given #graphene_vec2_t vectors and checks
@@ -7093,7 +8458,9 @@ pub fn Vec2::near(self : Vec2, v2 : Vec2, epsilon : Float) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec2_negate_method_Vec2(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_negate"
+extern "C" fn c_graphene_vec2_negate_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_negate"
 
 ///|
 /// Negates the given #graphene_vec2_t.
@@ -7111,7 +8478,9 @@ pub fn Vec2::negate(self : Vec2) -> Vec2 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec2_normalize_method_Vec2(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_normalize"
+extern "C" fn c_graphene_vec2_normalize_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_normalize"
 
 ///|
 /// Computes the normalized vector for the given vector @v.
@@ -7129,7 +8498,10 @@ pub fn Vec2::normalize(self : Vec2) -> Vec2 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec2_scale_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_scale"
+extern "C" fn c_graphene_vec2_scale_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_scale"
 
 ///|
 /// Multiplies all components of the given vector with the given scalar @factor.
@@ -7147,7 +8519,10 @@ pub fn Vec2::scale(self : Vec2, factor : Float) -> Vec2 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec2_subtract_method_Vec2(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_subtract"
+extern "C" fn c_graphene_vec2_subtract_method_Vec2(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec2_subtract"
 
 ///|
 /// Subtracts from each component of the first operand @a the
@@ -7246,12 +8621,12 @@ pub fn Vec3::as_boxed(self : Vec3) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Vec3 with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Vec3 with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Vec3 with equal(self, other) {
+pub impl Eq for Vec3 with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7259,7 +8634,7 @@ pub impl Eq for Vec3 with equal(self, other) {
 pub extend Vec3 with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Vec3 with hash_combine(self, hasher) {
+pub impl Hash for Vec3 with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7267,7 +8642,7 @@ pub impl Hash for Vec3 with hash_combine(self, hasher) {
 pub extend Vec3 with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Vec3 with output(self, logger) {
+pub impl Show for Vec3 with fn output(self, logger) {
   logger.write_string("Vec3@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7275,7 +8650,7 @@ pub impl Show for Vec3 with output(self, logger) {
 pub extend Vec3 with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Vec3 with to_repr(self) {
+pub impl @debug.Debug for Vec3 with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7292,12 +8667,12 @@ pub fn Vec3::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Vec3 with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Vec3 with fn from_boxed(h) {
   Vec3(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Vec3 with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Vec3 with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Vec3_get_type())
 }
 
@@ -7327,7 +8702,10 @@ pub fn Vec3::alloc() -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_add_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_add"
+extern "C" fn c_graphene_vec3_add_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_add"
 
 ///|
 /// Adds each component of the two given vectors.
@@ -7347,7 +8725,10 @@ pub fn Vec3::add(self : Vec3, b : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_cross_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_cross"
+extern "C" fn c_graphene_vec3_cross_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_cross"
 
 ///|
 /// Computes the cross product of the two given vectors.
@@ -7367,7 +8748,10 @@ pub fn Vec3::cross(self : Vec3, b : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_divide_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_divide"
+extern "C" fn c_graphene_vec3_divide_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_divide"
 
 ///|
 /// Divides each component of the first operand @a by the corresponding
@@ -7389,7 +8773,10 @@ pub fn Vec3::divide(self : Vec3, b : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_dot_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec3_dot"
+extern "C" fn c_graphene_vec3_dot_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec3_dot"
 
 ///|
 /// Computes the dot product of the two given vectors.
@@ -7406,7 +8793,10 @@ pub fn Vec3::dot(self : Vec3, b : Vec3) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_equal_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_vec3_equal"
+extern "C" fn c_graphene_vec3_equal_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_vec3_equal"
 
 ///|
 /// Checks whether the two given #graphene_vec3_t are equal.
@@ -7423,7 +8813,9 @@ pub fn Vec3::equals(self : Vec3, v2 : Vec3) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_get_x_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec3_get_x"
+extern "C" fn c_graphene_vec3_get_x_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec3_get_x"
 
 ///|
 /// Retrieves the first component of the given vector @v.
@@ -7438,7 +8830,9 @@ pub fn Vec3::x(self : Vec3) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_get_xy_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xy"
+extern "C" fn c_graphene_vec3_get_xy_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xy"
 
 ///|
 /// Creates a #graphene_vec2_t that contains the first and second
@@ -7457,7 +8851,9 @@ pub fn Vec3::xy(self : Vec3) -> Vec2 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_get_xy0_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xy0"
+extern "C" fn c_graphene_vec3_get_xy0_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xy0"
 
 ///|
 /// Creates a #graphene_vec3_t that contains the first two components of
@@ -7476,7 +8872,9 @@ pub fn Vec3::xy0(self : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_get_xyz0_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xyz0"
+extern "C" fn c_graphene_vec3_get_xyz0_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xyz0"
 
 ///|
 /// Converts a #graphene_vec3_t in a #graphene_vec4_t using 0.0
@@ -7495,7 +8893,9 @@ pub fn Vec3::xyz0(self : Vec3) -> Vec4 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_get_xyz1_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xyz1"
+extern "C" fn c_graphene_vec3_get_xyz1_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xyz1"
 
 ///|
 /// Converts a #graphene_vec3_t in a #graphene_vec4_t using 1.0
@@ -7514,7 +8914,10 @@ pub fn Vec3::xyz1(self : Vec3) -> Vec4 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_get_xyzw_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xyzw"
+extern "C" fn c_graphene_vec3_get_xyzw_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_get_xyzw"
 
 ///|
 /// Converts a #graphene_vec3_t in a #graphene_vec4_t using @w as
@@ -7533,7 +8936,9 @@ pub fn Vec3::get_xyzw(self : Vec3, w : Float) -> Vec4 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_get_y_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec3_get_y"
+extern "C" fn c_graphene_vec3_get_y_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec3_get_y"
 
 ///|
 /// Retrieves the second component of the given vector @v.
@@ -7548,7 +8953,9 @@ pub fn Vec3::y(self : Vec3) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_get_z_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec3_get_z"
+extern "C" fn c_graphene_vec3_get_z_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec3_get_z"
 
 ///|
 /// Retrieves the third component of the given vector @v.
@@ -7563,7 +8970,12 @@ pub fn Vec3::z(self : Vec3) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_init_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_init"
+extern "C" fn c_graphene_vec3_init_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_init"
 
 ///|
 /// Initializes a #graphene_vec3_t using the given values.
@@ -7581,7 +8993,10 @@ pub fn Vec3::init_(self : Vec3, x : Float, y : Float, z : Float) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_init_from_float_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[Float]) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_init_from_float"
+extern "C" fn c_graphene_vec3_init_from_float_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[Float],
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_init_from_float"
 
 ///|
 /// Initializes a #graphene_vec3_t with the values from an array.
@@ -7589,7 +9004,7 @@ extern "C" fn c_graphene_vec3_init_from_float_method_Vec3(self_h : @LinuxRuntime
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Vec3.html#graphene-vec3-init-from-float>
 pub fn Vec3::init_from_float(self : Vec3, src : ArrayView[Float]) -> Vec3 {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((src).length(), fn(idx_) { (src)[idx_] })
+  let arg_0 = FixedArray::makei(src.length(), fn(idx_) { src[idx_] })
   let raw = c_graphene_vec3_init_from_float_method_Vec3(self_h, arg_0)
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -7600,7 +9015,10 @@ pub fn Vec3::init_from_float(self : Vec3, src : ArrayView[Float]) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_init_from_vec3_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_init_from_vec3"
+extern "C" fn c_graphene_vec3_init_from_vec3_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_init_from_vec3"
 
 ///|
 /// Initializes a #graphene_vec3_t with the values of another
@@ -7620,7 +9038,11 @@ pub fn Vec3::init_from_vec3(self : Vec3, src : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_interpolate_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_interpolate"
+extern "C" fn c_graphene_vec3_interpolate_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_interpolate"
 
 ///|
 /// Linearly interpolates @v1 and @v2 using the given @factor.
@@ -7640,7 +9062,9 @@ pub fn Vec3::interpolate(self : Vec3, v2 : Vec3, factor : Double) -> Vec3 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_length_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec3_length"
+extern "C" fn c_graphene_vec3_length_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec3_length"
 
 ///|
 /// Retrieves the length of the given vector @v.
@@ -7655,7 +9079,10 @@ pub fn Vec3::length(self : Vec3) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_max_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_max"
+extern "C" fn c_graphene_vec3_max_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_max"
 
 ///|
 /// Compares each component of the two given vectors and creates a
@@ -7676,7 +9103,10 @@ pub fn Vec3::max(self : Vec3, b : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_min_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_min"
+extern "C" fn c_graphene_vec3_min_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_min"
 
 ///|
 /// Compares each component of the two given vectors and creates a
@@ -7697,7 +9127,10 @@ pub fn Vec3::min(self : Vec3, b : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_multiply_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_multiply"
+extern "C" fn c_graphene_vec3_multiply_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_multiply"
 
 ///|
 /// Multiplies each component of the two given vectors.
@@ -7717,7 +9150,11 @@ pub fn Vec3::multiply(self : Vec3, b : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_near_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> Bool = "mbt_graphene_vec3_near"
+extern "C" fn c_graphene_vec3_near_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> Bool = "mbt_graphene_vec3_near"
 
 ///|
 /// Compares the two given #graphene_vec3_t vectors and checks
@@ -7735,7 +9172,9 @@ pub fn Vec3::near(self : Vec3, v2 : Vec3, epsilon : Float) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_negate_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_negate"
+extern "C" fn c_graphene_vec3_negate_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_negate"
 
 ///|
 /// Negates the given #graphene_vec3_t.
@@ -7753,7 +9192,9 @@ pub fn Vec3::negate(self : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_normalize_method_Vec3(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_normalize"
+extern "C" fn c_graphene_vec3_normalize_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_normalize"
 
 ///|
 /// Normalizes the given #graphene_vec3_t.
@@ -7771,7 +9212,10 @@ pub fn Vec3::normalize(self : Vec3) -> Vec3 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec3_scale_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_scale"
+extern "C" fn c_graphene_vec3_scale_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_scale"
 
 ///|
 /// Multiplies all components of the given vector with the given scalar @factor.
@@ -7789,7 +9233,10 @@ pub fn Vec3::scale(self : Vec3, factor : Float) -> Vec3 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec3_subtract_method_Vec3(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_subtract"
+extern "C" fn c_graphene_vec3_subtract_method_Vec3(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec3_subtract"
 
 ///|
 /// Subtracts from each component of the first operand @a the
@@ -7908,12 +9355,12 @@ pub fn Vec4::as_boxed(self : Vec4) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for Vec4 with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for Vec4 with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for Vec4 with equal(self, other) {
+pub impl Eq for Vec4 with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7921,7 +9368,7 @@ pub impl Eq for Vec4 with equal(self, other) {
 pub extend Vec4 with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Vec4 with hash_combine(self, hasher) {
+pub impl Hash for Vec4 with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7929,7 +9376,7 @@ pub impl Hash for Vec4 with hash_combine(self, hasher) {
 pub extend Vec4 with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Vec4 with output(self, logger) {
+pub impl Show for Vec4 with fn output(self, logger) {
   logger.write_string("Vec4@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7937,7 +9384,7 @@ pub impl Show for Vec4 with output(self, logger) {
 pub extend Vec4 with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Vec4 with to_repr(self) {
+pub impl @debug.Debug for Vec4 with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7954,12 +9401,12 @@ pub fn Vec4::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Vec4 with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for Vec4 with fn from_boxed(h) {
   Vec4(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for Vec4 with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for Vec4 with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Vec4_get_type())
 }
 
@@ -7989,7 +9436,10 @@ pub fn Vec4::alloc() -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_add_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_add"
+extern "C" fn c_graphene_vec4_add_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_add"
 
 ///|
 /// Adds each component of the two given vectors.
@@ -8009,7 +9459,10 @@ pub fn Vec4::add(self : Vec4, b : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_divide_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_divide"
+extern "C" fn c_graphene_vec4_divide_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_divide"
 
 ///|
 /// Divides each component of the first operand @a by the corresponding
@@ -8031,7 +9484,10 @@ pub fn Vec4::divide(self : Vec4, b : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_dot_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec4_dot"
+extern "C" fn c_graphene_vec4_dot_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec4_dot"
 
 ///|
 /// Computes the dot product of the two given vectors.
@@ -8048,7 +9504,10 @@ pub fn Vec4::dot(self : Vec4, b : Vec4) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_equal_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_graphene_vec4_equal"
+extern "C" fn c_graphene_vec4_equal_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_graphene_vec4_equal"
 
 ///|
 /// Checks whether the two given #graphene_vec4_t are equal.
@@ -8065,7 +9524,9 @@ pub fn Vec4::equals(self : Vec4, v2 : Vec4) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_get_w_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec4_get_w"
+extern "C" fn c_graphene_vec4_get_w_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec4_get_w"
 
 ///|
 /// Retrieves the value of the fourth component of the given #graphene_vec4_t.
@@ -8080,7 +9541,9 @@ pub fn Vec4::w(self : Vec4) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_get_x_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec4_get_x"
+extern "C" fn c_graphene_vec4_get_x_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec4_get_x"
 
 ///|
 /// Retrieves the value of the first component of the given #graphene_vec4_t.
@@ -8095,7 +9558,9 @@ pub fn Vec4::x(self : Vec4) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_get_xy_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_get_xy"
+extern "C" fn c_graphene_vec4_get_xy_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_get_xy"
 
 ///|
 /// Creates a #graphene_vec2_t that contains the first two components
@@ -8114,7 +9579,9 @@ pub fn Vec4::xy(self : Vec4) -> Vec2 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_get_xyz_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_get_xyz"
+extern "C" fn c_graphene_vec4_get_xyz_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_get_xyz"
 
 ///|
 /// Creates a #graphene_vec3_t that contains the first three components
@@ -8133,7 +9600,9 @@ pub fn Vec4::xyz(self : Vec4) -> Vec3 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_get_y_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec4_get_y"
+extern "C" fn c_graphene_vec4_get_y_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec4_get_y"
 
 ///|
 /// Retrieves the value of the second component of the given #graphene_vec4_t.
@@ -8148,7 +9617,9 @@ pub fn Vec4::y(self : Vec4) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_get_z_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec4_get_z"
+extern "C" fn c_graphene_vec4_get_z_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec4_get_z"
 
 ///|
 /// Retrieves the value of the third component of the given #graphene_vec4_t.
@@ -8163,13 +9634,25 @@ pub fn Vec4::z(self : Vec4) -> Float {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_init_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float, p_1 : Float, p_2 : Float, p_3 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init"
+extern "C" fn c_graphene_vec4_init_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+  p_1 : Float,
+  p_2 : Float,
+  p_3 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init"
 
 ///|
 /// Initializes a #graphene_vec4_t using the given values.
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Vec4.html#graphene-vec4-init>
-pub fn Vec4::init_(self : Vec4, x : Float, y : Float, z : Float, w : Float) -> Vec4 {
+pub fn Vec4::init_(
+  self : Vec4,
+  x : Float,
+  y : Float,
+  z : Float,
+  w : Float,
+) -> Vec4 {
   let self_h = self.0
   let raw = c_graphene_vec4_init_method_Vec4(self_h, x, y, z, w)
   @LinuxRuntime.keep_alive_boxed(self_h)
@@ -8181,7 +9664,10 @@ pub fn Vec4::init_(self : Vec4, x : Float, y : Float, z : Float, w : Float) -> V
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_init_from_float_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[Float]) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init_from_float"
+extern "C" fn c_graphene_vec4_init_from_float_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[Float],
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init_from_float"
 
 ///|
 /// Initializes a #graphene_vec4_t with the values inside the given array.
@@ -8189,7 +9675,7 @@ extern "C" fn c_graphene_vec4_init_from_float_method_Vec4(self_h : @LinuxRuntime
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Vec4.html#graphene-vec4-init-from-float>
 pub fn Vec4::init_from_float(self : Vec4, src : ArrayView[Float]) -> Vec4 {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((src).length(), fn(idx_) { (src)[idx_] })
+  let arg_0 = FixedArray::makei(src.length(), fn(idx_) { src[idx_] })
   let raw = c_graphene_vec4_init_from_float_method_Vec4(self_h, arg_0)
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -8200,13 +9686,23 @@ pub fn Vec4::init_from_float(self : Vec4, src : ArrayView[Float]) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_init_from_vec2_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float, p_2 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init_from_vec2"
+extern "C" fn c_graphene_vec4_init_from_vec2_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+  p_2 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init_from_vec2"
 
 ///|
 /// Initializes a #graphene_vec4_t using the components of a
 ///
 /// Docs: <https://ebassi.github.io/graphene/docs/graphene-Vec4.html#graphene-vec4-init-from-vec2>
-pub fn Vec4::init_from_vec2(self : Vec4, src : Vec2, z : Float, w : Float) -> Vec4 {
+pub fn Vec4::init_from_vec2(
+  self : Vec4,
+  src : Vec2,
+  z : Float,
+  w : Float,
+) -> Vec4 {
   let self_h = self.0
   let arg_0 = src.as_boxed()
   let raw = c_graphene_vec4_init_from_vec2_method_Vec4(self_h, arg_0, z, w)
@@ -8220,7 +9716,11 @@ pub fn Vec4::init_from_vec2(self : Vec4, src : Vec2, z : Float, w : Float) -> Ve
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_init_from_vec3_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init_from_vec3"
+extern "C" fn c_graphene_vec4_init_from_vec3_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init_from_vec3"
 
 ///|
 /// Initializes a #graphene_vec4_t using the components of a
@@ -8240,7 +9740,10 @@ pub fn Vec4::init_from_vec3(self : Vec4, src : Vec3, w : Float) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_init_from_vec4_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init_from_vec4"
+extern "C" fn c_graphene_vec4_init_from_vec4_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_init_from_vec4"
 
 ///|
 /// Initializes a #graphene_vec4_t using the components of
@@ -8261,7 +9764,11 @@ pub fn Vec4::init_from_vec4(self : Vec4, src : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_interpolate_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_interpolate"
+extern "C" fn c_graphene_vec4_interpolate_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_interpolate"
 
 ///|
 /// Linearly interpolates @v1 and @v2 using the given @factor.
@@ -8281,7 +9788,9 @@ pub fn Vec4::interpolate(self : Vec4, v2 : Vec4, factor : Double) -> Vec4 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_length_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_graphene_vec4_length"
+extern "C" fn c_graphene_vec4_length_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_graphene_vec4_length"
 
 ///|
 /// Computes the length of the given #graphene_vec4_t.
@@ -8296,7 +9805,10 @@ pub fn Vec4::length(self : Vec4) -> Float {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_max_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_max"
+extern "C" fn c_graphene_vec4_max_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_max"
 
 ///|
 /// Compares each component of the two given vectors and creates a
@@ -8317,7 +9829,10 @@ pub fn Vec4::max(self : Vec4, b : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_min_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_min"
+extern "C" fn c_graphene_vec4_min_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_min"
 
 ///|
 /// Compares each component of the two given vectors and creates a
@@ -8338,7 +9853,10 @@ pub fn Vec4::min(self : Vec4, b : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_multiply_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_multiply"
+extern "C" fn c_graphene_vec4_multiply_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_multiply"
 
 ///|
 /// Multiplies each component of the two given vectors.
@@ -8358,7 +9876,11 @@ pub fn Vec4::multiply(self : Vec4, b : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_near_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Float) -> Bool = "mbt_graphene_vec4_near"
+extern "C" fn c_graphene_vec4_near_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Float,
+) -> Bool = "mbt_graphene_vec4_near"
 
 ///|
 /// Compares the two given #graphene_vec4_t vectors and checks
@@ -8376,7 +9898,9 @@ pub fn Vec4::near(self : Vec4, v2 : Vec4, epsilon : Float) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_negate_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_negate"
+extern "C" fn c_graphene_vec4_negate_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_negate"
 
 ///|
 /// Negates the given #graphene_vec4_t.
@@ -8394,7 +9918,9 @@ pub fn Vec4::negate(self : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_normalize_method_Vec4(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_normalize"
+extern "C" fn c_graphene_vec4_normalize_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_normalize"
 
 ///|
 /// Normalizes the given #graphene_vec4_t.
@@ -8412,7 +9938,10 @@ pub fn Vec4::normalize(self : Vec4) -> Vec4 {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_graphene_vec4_scale_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_scale"
+extern "C" fn c_graphene_vec4_scale_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_scale"
 
 ///|
 /// Multiplies all components of the given vector with the given scalar @factor.
@@ -8430,7 +9959,10 @@ pub fn Vec4::scale(self : Vec4, factor : Float) -> Vec4 {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_graphene_vec4_subtract_method_Vec4(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_subtract"
+extern "C" fn c_graphene_vec4_subtract_method_Vec4(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_graphene_vec4_subtract"
 
 ///|
 /// Subtracts from each component of the first operand @a the

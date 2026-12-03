@@ -89,39 +89,39 @@ pub const VIDEO_COLORIMETRY_SRGB : String = "sRGB"
 
 ///|
 /// `VIDEO_COMP_A` (GIR constant).
-pub const VIDEO_COMP_A : Int = 3
+pub const VIDEO_COMP_A : Int32 = 3
 
 ///|
 /// `VIDEO_COMP_B` (GIR constant).
-pub const VIDEO_COMP_B : Int = 2
+pub const VIDEO_COMP_B : Int32 = 2
 
 ///|
 /// `VIDEO_COMP_G` (GIR constant).
-pub const VIDEO_COMP_G : Int = 1
+pub const VIDEO_COMP_G : Int32 = 1
 
 ///|
 /// `VIDEO_COMP_INDEX` (GIR constant).
-pub const VIDEO_COMP_INDEX : Int = 0
+pub const VIDEO_COMP_INDEX : Int32 = 0
 
 ///|
 /// `VIDEO_COMP_PALETTE` (GIR constant).
-pub const VIDEO_COMP_PALETTE : Int = 1
+pub const VIDEO_COMP_PALETTE : Int32 = 1
 
 ///|
 /// `VIDEO_COMP_R` (GIR constant).
-pub const VIDEO_COMP_R : Int = 0
+pub const VIDEO_COMP_R : Int32 = 0
 
 ///|
 /// `VIDEO_COMP_U` (GIR constant).
-pub const VIDEO_COMP_U : Int = 1
+pub const VIDEO_COMP_U : Int32 = 1
 
 ///|
 /// `VIDEO_COMP_V` (GIR constant).
-pub const VIDEO_COMP_V : Int = 2
+pub const VIDEO_COMP_V : Int32 = 2
 
 ///|
 /// `VIDEO_COMP_Y` (GIR constant).
-pub const VIDEO_COMP_Y : Int = 0
+pub const VIDEO_COMP_Y : Int32 = 0
 
 ///|
 /// Default is #GST_VIDEO_ALPHA_MODE_COPY.
@@ -217,7 +217,7 @@ pub const VIDEO_CONVERTER_OPT_THREADS : String = "GstVideoConverter.threads"
 
 ///|
 /// Default maximum number of errors tolerated before signaling error.
-pub const VIDEO_DECODER_MAX_ERRORS : Int = -1
+pub const VIDEO_DECODER_MAX_ERRORS : Int32 = -1
 
 ///|
 /// The name of the templates for the sink pad.
@@ -267,11 +267,11 @@ pub const VIDEO_FPS_RANGE : String = "(fraction) [ 0, max ]"
 
 ///|
 /// `VIDEO_MAX_COMPONENTS` (GIR constant).
-pub const VIDEO_MAX_COMPONENTS : Int = 4
+pub const VIDEO_MAX_COMPONENTS : Int32 = 4
 
 ///|
 /// `VIDEO_MAX_PLANES` (GIR constant).
-pub const VIDEO_MAX_PLANES : Int = 4
+pub const VIDEO_MAX_PLANES : Int32 = 4
 
 ///|
 /// G_TYPE_DOUBLE, B parameter of the cubic filter. The B
@@ -318,19 +318,19 @@ pub const VIDEO_SIZE_RANGE : String = "(int) [ 1, max ]"
 
 ///|
 /// `VIDEO_TILE_TYPE_MASK` (GIR constant).
-pub const VIDEO_TILE_TYPE_MASK : Int = 65535
+pub const VIDEO_TILE_TYPE_MASK : Int32 = 65535
 
 ///|
 /// `VIDEO_TILE_TYPE_SHIFT` (GIR constant).
-pub const VIDEO_TILE_TYPE_SHIFT : Int = 16
+pub const VIDEO_TILE_TYPE_SHIFT : Int32 = 16
 
 ///|
 /// `VIDEO_TILE_X_TILES_MASK` (GIR constant).
-pub const VIDEO_TILE_X_TILES_MASK : Int = 65535
+pub const VIDEO_TILE_X_TILES_MASK : Int32 = 65535
 
 ///|
 /// `VIDEO_TILE_Y_TILES_SHIFT` (GIR constant).
-pub const VIDEO_TILE_Y_TILES_SHIFT : Int = 16
+pub const VIDEO_TILE_Y_TILES_SHIFT : Int32 = 16
 
 ///|
 /// Location of a @GstAncillaryMeta.
@@ -338,12 +338,12 @@ pub(all) enum AncillaryMetaField {
   Progressive
   InterlacedFirst
   InterlacedSecond
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstAncillaryMetaField` value.
-pub fn AncillaryMetaField::to_raw(self : AncillaryMetaField) -> Int {
+pub fn AncillaryMetaField::to_raw(self : AncillaryMetaField) -> Int32 {
   match self {
     Progressive => 0
     InterlacedFirst => 16
@@ -354,7 +354,7 @@ pub fn AncillaryMetaField::to_raw(self : AncillaryMetaField) -> Int {
 
 ///|
 /// Map a C `GstAncillaryMetaField` value; unknown values become `Unknown(raw)`.
-pub fn AncillaryMetaField::from_raw(raw : Int) -> AncillaryMetaField {
+pub fn AncillaryMetaField::from_raw(raw : Int32) -> AncillaryMetaField {
   match raw {
     0 => Progressive
     16 => InterlacedFirst
@@ -364,7 +364,7 @@ pub fn AncillaryMetaField::from_raw(raw : Int) -> AncillaryMetaField {
 }
 
 ///|
-pub impl Eq for AncillaryMetaField with equal(self, other) {
+pub impl Eq for AncillaryMetaField with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -372,7 +372,7 @@ pub impl Eq for AncillaryMetaField with equal(self, other) {
 pub extend AncillaryMetaField with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AncillaryMetaField with hash_combine(self, hasher) {
+pub impl Hash for AncillaryMetaField with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -380,7 +380,7 @@ pub impl Hash for AncillaryMetaField with hash_combine(self, hasher) {
 pub extend AncillaryMetaField with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AncillaryMetaField with output(self, logger) {
+pub impl Show for AncillaryMetaField with fn output(self, logger) {
   let name = match self {
     Progressive => "AncillaryMetaField::Progressive"
     InterlacedFirst => "AncillaryMetaField::InterlacedFirst"
@@ -394,7 +394,7 @@ pub impl Show for AncillaryMetaField with output(self, logger) {
 pub extend AncillaryMetaField with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AncillaryMetaField with to_repr(self) {
+pub impl @debug.Debug for AncillaryMetaField with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -408,12 +408,12 @@ pub extend AncillaryMetaField with @debug.Debug::{to_repr}
 pub(all) enum ColorBalanceType {
   Hardware
   Software
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstColorBalanceType` value.
-pub fn ColorBalanceType::to_raw(self : ColorBalanceType) -> Int {
+pub fn ColorBalanceType::to_raw(self : ColorBalanceType) -> Int32 {
   match self {
     Hardware => 0
     Software => 1
@@ -423,7 +423,7 @@ pub fn ColorBalanceType::to_raw(self : ColorBalanceType) -> Int {
 
 ///|
 /// Map a C `GstColorBalanceType` value; unknown values become `Unknown(raw)`.
-pub fn ColorBalanceType::from_raw(raw : Int) -> ColorBalanceType {
+pub fn ColorBalanceType::from_raw(raw : Int32) -> ColorBalanceType {
   match raw {
     0 => Hardware
     1 => Software
@@ -432,7 +432,7 @@ pub fn ColorBalanceType::from_raw(raw : Int) -> ColorBalanceType {
 }
 
 ///|
-pub impl Eq for ColorBalanceType with equal(self, other) {
+pub impl Eq for ColorBalanceType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -440,7 +440,7 @@ pub impl Eq for ColorBalanceType with equal(self, other) {
 pub extend ColorBalanceType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ColorBalanceType with hash_combine(self, hasher) {
+pub impl Hash for ColorBalanceType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -448,7 +448,7 @@ pub impl Hash for ColorBalanceType with hash_combine(self, hasher) {
 pub extend ColorBalanceType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ColorBalanceType with output(self, logger) {
+pub impl Show for ColorBalanceType with fn output(self, logger) {
   let name = match self {
     Hardware => "ColorBalanceType::Hardware"
     Software => "ColorBalanceType::Software"
@@ -461,7 +461,7 @@ pub impl Show for ColorBalanceType with output(self, logger) {
 pub extend ColorBalanceType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ColorBalanceType with to_repr(self) {
+pub impl @debug.Debug for ColorBalanceType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -486,12 +486,12 @@ pub(all) enum NavigationCommand {
   Activate
   PrevAngle
   NextAngle
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstNavigationCommand` value.
-pub fn NavigationCommand::to_raw(self : NavigationCommand) -> Int {
+pub fn NavigationCommand::to_raw(self : NavigationCommand) -> Int32 {
   match self {
     Invalid => 0
     Menu1 => 1
@@ -514,7 +514,7 @@ pub fn NavigationCommand::to_raw(self : NavigationCommand) -> Int {
 
 ///|
 /// Map a C `GstNavigationCommand` value; unknown values become `Unknown(raw)`.
-pub fn NavigationCommand::from_raw(raw : Int) -> NavigationCommand {
+pub fn NavigationCommand::from_raw(raw : Int32) -> NavigationCommand {
   match raw {
     0 => Invalid
     1 => Menu1
@@ -536,7 +536,7 @@ pub fn NavigationCommand::from_raw(raw : Int) -> NavigationCommand {
 }
 
 ///|
-pub impl Eq for NavigationCommand with equal(self, other) {
+pub impl Eq for NavigationCommand with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -544,7 +544,7 @@ pub impl Eq for NavigationCommand with equal(self, other) {
 pub extend NavigationCommand with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for NavigationCommand with hash_combine(self, hasher) {
+pub impl Hash for NavigationCommand with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -552,7 +552,7 @@ pub impl Hash for NavigationCommand with hash_combine(self, hasher) {
 pub extend NavigationCommand with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for NavigationCommand with output(self, logger) {
+pub impl Show for NavigationCommand with fn output(self, logger) {
   let name = match self {
     Invalid => "NavigationCommand::Invalid"
     Menu1 => "NavigationCommand::Menu1"
@@ -578,7 +578,7 @@ pub impl Show for NavigationCommand with output(self, logger) {
 pub extend NavigationCommand with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for NavigationCommand with to_repr(self) {
+pub impl @debug.Debug for NavigationCommand with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -603,12 +603,12 @@ pub(all) enum NavigationEventType {
   TouchUp
   TouchFrame
   TouchCancel
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstNavigationEventType` value.
-pub fn NavigationEventType::to_raw(self : NavigationEventType) -> Int {
+pub fn NavigationEventType::to_raw(self : NavigationEventType) -> Int32 {
   match self {
     Invalid => 0
     KeyPress => 1
@@ -629,7 +629,7 @@ pub fn NavigationEventType::to_raw(self : NavigationEventType) -> Int {
 
 ///|
 /// Map a C `GstNavigationEventType` value; unknown values become `Unknown(raw)`.
-pub fn NavigationEventType::from_raw(raw : Int) -> NavigationEventType {
+pub fn NavigationEventType::from_raw(raw : Int32) -> NavigationEventType {
   match raw {
     0 => Invalid
     1 => KeyPress
@@ -649,7 +649,7 @@ pub fn NavigationEventType::from_raw(raw : Int) -> NavigationEventType {
 }
 
 ///|
-pub impl Eq for NavigationEventType with equal(self, other) {
+pub impl Eq for NavigationEventType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -657,7 +657,7 @@ pub impl Eq for NavigationEventType with equal(self, other) {
 pub extend NavigationEventType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for NavigationEventType with hash_combine(self, hasher) {
+pub impl Hash for NavigationEventType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -665,7 +665,7 @@ pub impl Hash for NavigationEventType with hash_combine(self, hasher) {
 pub extend NavigationEventType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for NavigationEventType with output(self, logger) {
+pub impl Show for NavigationEventType with fn output(self, logger) {
   let name = match self {
     Invalid => "NavigationEventType::Invalid"
     KeyPress => "NavigationEventType::KeyPress"
@@ -689,7 +689,7 @@ pub impl Show for NavigationEventType with output(self, logger) {
 pub extend NavigationEventType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for NavigationEventType with to_repr(self) {
+pub impl @debug.Debug for NavigationEventType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -705,12 +705,12 @@ pub(all) enum NavigationMessageType {
   CommandsChanged
   AnglesChanged
   Event
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstNavigationMessageType` value.
-pub fn NavigationMessageType::to_raw(self : NavigationMessageType) -> Int {
+pub fn NavigationMessageType::to_raw(self : NavigationMessageType) -> Int32 {
   match self {
     Invalid => 0
     MouseOver => 1
@@ -723,7 +723,7 @@ pub fn NavigationMessageType::to_raw(self : NavigationMessageType) -> Int {
 
 ///|
 /// Map a C `GstNavigationMessageType` value; unknown values become `Unknown(raw)`.
-pub fn NavigationMessageType::from_raw(raw : Int) -> NavigationMessageType {
+pub fn NavigationMessageType::from_raw(raw : Int32) -> NavigationMessageType {
   match raw {
     0 => Invalid
     1 => MouseOver
@@ -735,7 +735,7 @@ pub fn NavigationMessageType::from_raw(raw : Int) -> NavigationMessageType {
 }
 
 ///|
-pub impl Eq for NavigationMessageType with equal(self, other) {
+pub impl Eq for NavigationMessageType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -743,7 +743,7 @@ pub impl Eq for NavigationMessageType with equal(self, other) {
 pub extend NavigationMessageType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for NavigationMessageType with hash_combine(self, hasher) {
+pub impl Hash for NavigationMessageType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -751,7 +751,7 @@ pub impl Hash for NavigationMessageType with hash_combine(self, hasher) {
 pub extend NavigationMessageType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for NavigationMessageType with output(self, logger) {
+pub impl Show for NavigationMessageType with fn output(self, logger) {
   let name = match self {
     Invalid => "NavigationMessageType::Invalid"
     MouseOver => "NavigationMessageType::MouseOver"
@@ -767,7 +767,7 @@ pub impl Show for NavigationMessageType with output(self, logger) {
 pub extend NavigationMessageType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for NavigationMessageType with to_repr(self) {
+pub impl @debug.Debug for NavigationMessageType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -778,30 +778,36 @@ pub extend NavigationMessageType with @debug.Debug::{to_repr}
 /// Flags to indicate the state of modifier keys and mouse buttons
 /// in events.
 pub(all) struct NavigationModifierType {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstNavigationModifierType` bits.
-pub fn NavigationModifierType::from_raw(raw : UInt) -> NavigationModifierType {
+pub fn NavigationModifierType::from_raw(raw : UInt32) -> NavigationModifierType {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn NavigationModifierType::empty() -> NavigationModifierType {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn NavigationModifierType::contains(self : NavigationModifierType, flag : NavigationModifierType) -> Bool {
+pub fn NavigationModifierType::contains(
+  self : NavigationModifierType,
+  flag : NavigationModifierType,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn NavigationModifierType::intersects(self : NavigationModifierType, flag : NavigationModifierType) -> Bool {
+pub fn NavigationModifierType::intersects(
+  self : NavigationModifierType,
+  flag : NavigationModifierType,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -813,29 +819,32 @@ pub fn NavigationModifierType::is_empty(self : NavigationModifierType) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn NavigationModifierType::without(self : NavigationModifierType, flag : NavigationModifierType) -> NavigationModifierType {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn NavigationModifierType::without(
+  self : NavigationModifierType,
+  flag : NavigationModifierType,
+) -> NavigationModifierType {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for NavigationModifierType with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for NavigationModifierType with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend NavigationModifierType with BitOr::{lor}
 
 ///|
-pub impl BitAnd for NavigationModifierType with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for NavigationModifierType with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend NavigationModifierType with BitAnd::{land}
 
 ///|
-pub impl BitXOr for NavigationModifierType with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for NavigationModifierType with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -844,185 +853,185 @@ pub extend NavigationModifierType with BitXOr::{lxor}
 ///|
 /// The `None` flag of `NavigationModifierType`.
 pub fn NavigationModifierType::none() -> NavigationModifierType {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// Raw bits of `NavigationModifierType` member `None`.
-pub const NAVIGATIONMODIFIERTYPE_NONE : UInt = 0U
+pub const NAVIGATIONMODIFIERTYPE_NONE : UInt32 = 0U
 
 ///|
 /// the Shift key.
 pub fn NavigationModifierType::shift_mask() -> NavigationModifierType {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the Shift key.
-pub const NAVIGATIONMODIFIERTYPE_SHIFT_MASK : UInt = 1U
+pub const NAVIGATIONMODIFIERTYPE_SHIFT_MASK : UInt32 = 1U
 
 ///|
 /// The `LockMask` flag of `NavigationModifierType`.
 pub fn NavigationModifierType::lock_mask() -> NavigationModifierType {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Raw bits of `NavigationModifierType` member `LockMask`.
-pub const NAVIGATIONMODIFIERTYPE_LOCK_MASK : UInt = 2U
+pub const NAVIGATIONMODIFIERTYPE_LOCK_MASK : UInt32 = 2U
 
 ///|
 /// the Control key.
 pub fn NavigationModifierType::control_mask() -> NavigationModifierType {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// the Control key.
-pub const NAVIGATIONMODIFIERTYPE_CONTROL_MASK : UInt = 4U
+pub const NAVIGATIONMODIFIERTYPE_CONTROL_MASK : UInt32 = 4U
 
 ///|
 /// the third modifier key
 pub fn NavigationModifierType::mod1_mask() -> NavigationModifierType {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// the third modifier key
-pub const NAVIGATIONMODIFIERTYPE_MOD1_MASK : UInt = 8U
+pub const NAVIGATIONMODIFIERTYPE_MOD1_MASK : UInt32 = 8U
 
 ///|
 /// the fourth modifier key
 pub fn NavigationModifierType::mod2_mask() -> NavigationModifierType {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// the fourth modifier key
-pub const NAVIGATIONMODIFIERTYPE_MOD2_MASK : UInt = 16U
+pub const NAVIGATIONMODIFIERTYPE_MOD2_MASK : UInt32 = 16U
 
 ///|
 /// the fifth modifier key
 pub fn NavigationModifierType::mod3_mask() -> NavigationModifierType {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// the fifth modifier key
-pub const NAVIGATIONMODIFIERTYPE_MOD3_MASK : UInt = 32U
+pub const NAVIGATIONMODIFIERTYPE_MOD3_MASK : UInt32 = 32U
 
 ///|
 /// the sixth modifier key
 pub fn NavigationModifierType::mod4_mask() -> NavigationModifierType {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// the sixth modifier key
-pub const NAVIGATIONMODIFIERTYPE_MOD4_MASK : UInt = 64U
+pub const NAVIGATIONMODIFIERTYPE_MOD4_MASK : UInt32 = 64U
 
 ///|
 /// the seventh modifier key
 pub fn NavigationModifierType::mod5_mask() -> NavigationModifierType {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// the seventh modifier key
-pub const NAVIGATIONMODIFIERTYPE_MOD5_MASK : UInt = 128U
+pub const NAVIGATIONMODIFIERTYPE_MOD5_MASK : UInt32 = 128U
 
 ///|
 /// the first mouse button (usually the left button).
 pub fn NavigationModifierType::button1_mask() -> NavigationModifierType {
-  { raw: 256U }
+  { raw: 256U, }
 }
 
 ///|
 /// the first mouse button (usually the left button).
-pub const NAVIGATIONMODIFIERTYPE_BUTTON1_MASK : UInt = 256U
+pub const NAVIGATIONMODIFIERTYPE_BUTTON1_MASK : UInt32 = 256U
 
 ///|
 /// the second mouse button (usually the right button).
 pub fn NavigationModifierType::button2_mask() -> NavigationModifierType {
-  { raw: 512U }
+  { raw: 512U, }
 }
 
 ///|
 /// the second mouse button (usually the right button).
-pub const NAVIGATIONMODIFIERTYPE_BUTTON2_MASK : UInt = 512U
+pub const NAVIGATIONMODIFIERTYPE_BUTTON2_MASK : UInt32 = 512U
 
 ///|
 /// the third mouse button (usually the mouse wheel button or middle button).
 pub fn NavigationModifierType::button3_mask() -> NavigationModifierType {
-  { raw: 1024U }
+  { raw: 1024U, }
 }
 
 ///|
 /// the third mouse button (usually the mouse wheel button or middle button).
-pub const NAVIGATIONMODIFIERTYPE_BUTTON3_MASK : UInt = 1024U
+pub const NAVIGATIONMODIFIERTYPE_BUTTON3_MASK : UInt32 = 1024U
 
 ///|
 /// the fourth mouse button (typically the "Back" button).
 pub fn NavigationModifierType::button4_mask() -> NavigationModifierType {
-  { raw: 2048U }
+  { raw: 2048U, }
 }
 
 ///|
 /// the fourth mouse button (typically the "Back" button).
-pub const NAVIGATIONMODIFIERTYPE_BUTTON4_MASK : UInt = 2048U
+pub const NAVIGATIONMODIFIERTYPE_BUTTON4_MASK : UInt32 = 2048U
 
 ///|
 /// the fifth mouse button (typically the "forward" button).
 pub fn NavigationModifierType::button5_mask() -> NavigationModifierType {
-  { raw: 4096U }
+  { raw: 4096U, }
 }
 
 ///|
 /// the fifth mouse button (typically the "forward" button).
-pub const NAVIGATIONMODIFIERTYPE_BUTTON5_MASK : UInt = 4096U
+pub const NAVIGATIONMODIFIERTYPE_BUTTON5_MASK : UInt32 = 4096U
 
 ///|
 /// the Super modifier
 pub fn NavigationModifierType::super_mask() -> NavigationModifierType {
-  { raw: 67108864U }
+  { raw: 67108864U, }
 }
 
 ///|
 /// the Super modifier
-pub const NAVIGATIONMODIFIERTYPE_SUPER_MASK : UInt = 67108864U
+pub const NAVIGATIONMODIFIERTYPE_SUPER_MASK : UInt32 = 67108864U
 
 ///|
 /// the Hyper modifier
 pub fn NavigationModifierType::hyper_mask() -> NavigationModifierType {
-  { raw: 134217728U }
+  { raw: 134217728U, }
 }
 
 ///|
 /// the Hyper modifier
-pub const NAVIGATIONMODIFIERTYPE_HYPER_MASK : UInt = 134217728U
+pub const NAVIGATIONMODIFIERTYPE_HYPER_MASK : UInt32 = 134217728U
 
 ///|
 /// the Meta modifier
 pub fn NavigationModifierType::meta_mask() -> NavigationModifierType {
-  { raw: 268435456U }
+  { raw: 268435456U, }
 }
 
 ///|
 /// the Meta modifier
-pub const NAVIGATIONMODIFIERTYPE_META_MASK : UInt = 268435456U
+pub const NAVIGATIONMODIFIERTYPE_META_MASK : UInt32 = 268435456U
 
 ///|
 /// A mask covering all entries in #GdkModifierType.
 pub fn NavigationModifierType::mask() -> NavigationModifierType {
-  { raw: 469770239U }
+  { raw: 469770239U, }
 }
 
 ///|
 /// A mask covering all entries in #GdkModifierType.
-pub const NAVIGATIONMODIFIERTYPE_MASK : UInt = 469770239U
+pub const NAVIGATIONMODIFIERTYPE_MASK : UInt32 = 469770239U
 
 ///|
-pub impl Eq for NavigationModifierType with equal(self, other) {
+pub impl Eq for NavigationModifierType with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1030,7 +1039,7 @@ pub impl Eq for NavigationModifierType with equal(self, other) {
 pub extend NavigationModifierType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for NavigationModifierType with hash_combine(self, hasher) {
+pub impl Hash for NavigationModifierType with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1038,15 +1047,17 @@ pub impl Hash for NavigationModifierType with hash_combine(self, hasher) {
 pub extend NavigationModifierType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for NavigationModifierType with output(self, logger) {
-  logger.write_string("NavigationModifierType(0x\{self.raw.to_string(radix=16)})")
+pub impl Show for NavigationModifierType with fn output(self, logger) {
+  logger.write_string(
+    "NavigationModifierType(0x\{self.raw.to_string(radix=16)})",
+  )
 }
 
 ///|
 pub extend NavigationModifierType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for NavigationModifierType with to_repr(self) {
+pub impl @debug.Debug for NavigationModifierType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1059,12 +1070,12 @@ pub(all) enum NavigationQueryType {
   Invalid
   Commands
   Angles
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstNavigationQueryType` value.
-pub fn NavigationQueryType::to_raw(self : NavigationQueryType) -> Int {
+pub fn NavigationQueryType::to_raw(self : NavigationQueryType) -> Int32 {
   match self {
     Invalid => 0
     Commands => 1
@@ -1075,7 +1086,7 @@ pub fn NavigationQueryType::to_raw(self : NavigationQueryType) -> Int {
 
 ///|
 /// Map a C `GstNavigationQueryType` value; unknown values become `Unknown(raw)`.
-pub fn NavigationQueryType::from_raw(raw : Int) -> NavigationQueryType {
+pub fn NavigationQueryType::from_raw(raw : Int32) -> NavigationQueryType {
   match raw {
     0 => Invalid
     1 => Commands
@@ -1085,7 +1096,7 @@ pub fn NavigationQueryType::from_raw(raw : Int) -> NavigationQueryType {
 }
 
 ///|
-pub impl Eq for NavigationQueryType with equal(self, other) {
+pub impl Eq for NavigationQueryType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1093,7 +1104,7 @@ pub impl Eq for NavigationQueryType with equal(self, other) {
 pub extend NavigationQueryType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for NavigationQueryType with hash_combine(self, hasher) {
+pub impl Hash for NavigationQueryType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1101,7 +1112,7 @@ pub impl Hash for NavigationQueryType with hash_combine(self, hasher) {
 pub extend NavigationQueryType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for NavigationQueryType with output(self, logger) {
+pub impl Show for NavigationQueryType with fn output(self, logger) {
   let name = match self {
     Invalid => "NavigationQueryType::Invalid"
     Commands => "NavigationQueryType::Commands"
@@ -1115,7 +1126,7 @@ pub impl Show for NavigationQueryType with output(self, logger) {
 pub extend NavigationQueryType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for NavigationQueryType with to_repr(self) {
+pub impl @debug.Debug for NavigationQueryType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1128,12 +1139,12 @@ pub(all) enum VideoAFDSpec {
   DvbEtsi
   AtscA53
   SmpteSt20161
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoAFDSpec` value.
-pub fn VideoAFDSpec::to_raw(self : VideoAFDSpec) -> Int {
+pub fn VideoAFDSpec::to_raw(self : VideoAFDSpec) -> Int32 {
   match self {
     DvbEtsi => 0
     AtscA53 => 1
@@ -1144,7 +1155,7 @@ pub fn VideoAFDSpec::to_raw(self : VideoAFDSpec) -> Int {
 
 ///|
 /// Map a C `GstVideoAFDSpec` value; unknown values become `Unknown(raw)`.
-pub fn VideoAFDSpec::from_raw(raw : Int) -> VideoAFDSpec {
+pub fn VideoAFDSpec::from_raw(raw : Int32) -> VideoAFDSpec {
   match raw {
     0 => DvbEtsi
     1 => AtscA53
@@ -1154,7 +1165,7 @@ pub fn VideoAFDSpec::from_raw(raw : Int) -> VideoAFDSpec {
 }
 
 ///|
-pub impl Eq for VideoAFDSpec with equal(self, other) {
+pub impl Eq for VideoAFDSpec with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1162,7 +1173,7 @@ pub impl Eq for VideoAFDSpec with equal(self, other) {
 pub extend VideoAFDSpec with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAFDSpec with hash_combine(self, hasher) {
+pub impl Hash for VideoAFDSpec with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1170,7 +1181,7 @@ pub impl Hash for VideoAFDSpec with hash_combine(self, hasher) {
 pub extend VideoAFDSpec with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAFDSpec with output(self, logger) {
+pub impl Show for VideoAFDSpec with fn output(self, logger) {
   let name = match self {
     DvbEtsi => "VideoAFDSpec::DvbEtsi"
     AtscA53 => "VideoAFDSpec::AtscA53"
@@ -1184,7 +1195,7 @@ pub impl Show for VideoAFDSpec with output(self, logger) {
 pub extend VideoAFDSpec with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAFDSpec with to_repr(self) {
+pub impl @debug.Debug for VideoAFDSpec with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1205,12 +1216,12 @@ pub(all) enum VideoAFDValue {
   V43Full149Center
   V169Letter149Center
   V169Letter43Center
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoAFDValue` value.
-pub fn VideoAFDValue::to_raw(self : VideoAFDValue) -> Int {
+pub fn VideoAFDValue::to_raw(self : VideoAFDValue) -> Int32 {
   match self {
     Unavailable => 0
     V169TopAligned => 2
@@ -1229,7 +1240,7 @@ pub fn VideoAFDValue::to_raw(self : VideoAFDValue) -> Int {
 
 ///|
 /// Map a C `GstVideoAFDValue` value; unknown values become `Unknown(raw)`.
-pub fn VideoAFDValue::from_raw(raw : Int) -> VideoAFDValue {
+pub fn VideoAFDValue::from_raw(raw : Int32) -> VideoAFDValue {
   match raw {
     0 => Unavailable
     2 => V169TopAligned
@@ -1247,7 +1258,7 @@ pub fn VideoAFDValue::from_raw(raw : Int) -> VideoAFDValue {
 }
 
 ///|
-pub impl Eq for VideoAFDValue with equal(self, other) {
+pub impl Eq for VideoAFDValue with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1255,7 +1266,7 @@ pub impl Eq for VideoAFDValue with equal(self, other) {
 pub extend VideoAFDValue with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAFDValue with hash_combine(self, hasher) {
+pub impl Hash for VideoAFDValue with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1263,7 +1274,7 @@ pub impl Hash for VideoAFDValue with hash_combine(self, hasher) {
 pub extend VideoAFDValue with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAFDValue with output(self, logger) {
+pub impl Show for VideoAFDValue with fn output(self, logger) {
   let name = match self {
     Unavailable => "VideoAFDValue::Unavailable"
     V169TopAligned => "VideoAFDValue::V169TopAligned"
@@ -1285,7 +1296,7 @@ pub impl Show for VideoAFDValue with output(self, logger) {
 pub extend VideoAFDValue with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAFDValue with to_repr(self) {
+pub impl @debug.Debug for VideoAFDValue with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1298,12 +1309,12 @@ pub(all) enum VideoAlphaMode {
   Copy
   Set
   Mult
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoAlphaMode` value.
-pub fn VideoAlphaMode::to_raw(self : VideoAlphaMode) -> Int {
+pub fn VideoAlphaMode::to_raw(self : VideoAlphaMode) -> Int32 {
   match self {
     Copy => 0
     Set => 1
@@ -1314,7 +1325,7 @@ pub fn VideoAlphaMode::to_raw(self : VideoAlphaMode) -> Int {
 
 ///|
 /// Map a C `GstVideoAlphaMode` value; unknown values become `Unknown(raw)`.
-pub fn VideoAlphaMode::from_raw(raw : Int) -> VideoAlphaMode {
+pub fn VideoAlphaMode::from_raw(raw : Int32) -> VideoAlphaMode {
   match raw {
     0 => Copy
     1 => Set
@@ -1324,7 +1335,7 @@ pub fn VideoAlphaMode::from_raw(raw : Int) -> VideoAlphaMode {
 }
 
 ///|
-pub impl Eq for VideoAlphaMode with equal(self, other) {
+pub impl Eq for VideoAlphaMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1332,7 +1343,7 @@ pub impl Eq for VideoAlphaMode with equal(self, other) {
 pub extend VideoAlphaMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAlphaMode with hash_combine(self, hasher) {
+pub impl Hash for VideoAlphaMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1340,7 +1351,7 @@ pub impl Hash for VideoAlphaMode with hash_combine(self, hasher) {
 pub extend VideoAlphaMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAlphaMode with output(self, logger) {
+pub impl Show for VideoAlphaMode with fn output(self, logger) {
   let name = match self {
     Copy => "VideoAlphaMode::Copy"
     Set => "VideoAlphaMode::Set"
@@ -1354,7 +1365,7 @@ pub impl Show for VideoAlphaMode with output(self, logger) {
 pub extend VideoAlphaMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAlphaMode with to_repr(self) {
+pub impl @debug.Debug for VideoAlphaMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1375,12 +1386,12 @@ pub(all) enum VideoAncillaryDID {
   HancErrorDetection
   HancSdtvAudioData2First
   HancSdtvAudioData2Last
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoAncillaryDID` value.
-pub fn VideoAncillaryDID::to_raw(self : VideoAncillaryDID) -> Int {
+pub fn VideoAncillaryDID::to_raw(self : VideoAncillaryDID) -> Int32 {
   match self {
     Undefined => 0
     Deletion => 128
@@ -1400,7 +1411,7 @@ pub fn VideoAncillaryDID::to_raw(self : VideoAncillaryDID) -> Int {
 
 ///|
 /// Map a C `GstVideoAncillaryDID` value; unknown values become `Unknown(raw)`.
-pub fn VideoAncillaryDID::from_raw(raw : Int) -> VideoAncillaryDID {
+pub fn VideoAncillaryDID::from_raw(raw : Int32) -> VideoAncillaryDID {
   match raw {
     0 => Undefined
     128 => Deletion
@@ -1419,7 +1430,7 @@ pub fn VideoAncillaryDID::from_raw(raw : Int) -> VideoAncillaryDID {
 }
 
 ///|
-pub impl Eq for VideoAncillaryDID with equal(self, other) {
+pub impl Eq for VideoAncillaryDID with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1427,7 +1438,7 @@ pub impl Eq for VideoAncillaryDID with equal(self, other) {
 pub extend VideoAncillaryDID with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAncillaryDID with hash_combine(self, hasher) {
+pub impl Hash for VideoAncillaryDID with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1435,7 +1446,7 @@ pub impl Hash for VideoAncillaryDID with hash_combine(self, hasher) {
 pub extend VideoAncillaryDID with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAncillaryDID with output(self, logger) {
+pub impl Show for VideoAncillaryDID with fn output(self, logger) {
   let name = match self {
     Undefined => "VideoAncillaryDID::Undefined"
     Deletion => "VideoAncillaryDID::Deletion"
@@ -1458,7 +1469,7 @@ pub impl Show for VideoAncillaryDID with output(self, logger) {
 pub extend VideoAncillaryDID with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAncillaryDID with to_repr(self) {
+pub impl @debug.Debug for VideoAncillaryDID with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1471,12 +1482,12 @@ pub(all) enum VideoAncillaryDID16 {
   S334Eia708
   S334Eia608
   S20163AfdBar
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoAncillaryDID16` value.
-pub fn VideoAncillaryDID16::to_raw(self : VideoAncillaryDID16) -> Int {
+pub fn VideoAncillaryDID16::to_raw(self : VideoAncillaryDID16) -> Int32 {
   match self {
     S334Eia708 => 24833
     S334Eia608 => 24834
@@ -1487,7 +1498,7 @@ pub fn VideoAncillaryDID16::to_raw(self : VideoAncillaryDID16) -> Int {
 
 ///|
 /// Map a C `GstVideoAncillaryDID16` value; unknown values become `Unknown(raw)`.
-pub fn VideoAncillaryDID16::from_raw(raw : Int) -> VideoAncillaryDID16 {
+pub fn VideoAncillaryDID16::from_raw(raw : Int32) -> VideoAncillaryDID16 {
   match raw {
     24833 => S334Eia708
     24834 => S334Eia608
@@ -1497,7 +1508,7 @@ pub fn VideoAncillaryDID16::from_raw(raw : Int) -> VideoAncillaryDID16 {
 }
 
 ///|
-pub impl Eq for VideoAncillaryDID16 with equal(self, other) {
+pub impl Eq for VideoAncillaryDID16 with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1505,7 +1516,7 @@ pub impl Eq for VideoAncillaryDID16 with equal(self, other) {
 pub extend VideoAncillaryDID16 with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAncillaryDID16 with hash_combine(self, hasher) {
+pub impl Hash for VideoAncillaryDID16 with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1513,7 +1524,7 @@ pub impl Hash for VideoAncillaryDID16 with hash_combine(self, hasher) {
 pub extend VideoAncillaryDID16 with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAncillaryDID16 with output(self, logger) {
+pub impl Show for VideoAncillaryDID16 with fn output(self, logger) {
   let name = match self {
     S334Eia708 => "VideoAncillaryDID16::S334Eia708"
     S334Eia608 => "VideoAncillaryDID16::S334Eia608"
@@ -1527,7 +1538,7 @@ pub impl Show for VideoAncillaryDID16 with output(self, logger) {
 pub extend VideoAncillaryDID16 with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAncillaryDID16 with to_repr(self) {
+pub impl @debug.Debug for VideoAncillaryDID16 with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1538,30 +1549,36 @@ pub extend VideoAncillaryDID16 with @debug.Debug::{to_repr}
 /// Additional video buffer flags. These flags can potentially be used on any
 /// buffers carrying closed caption data, or video data - even encoded data.
 pub(all) struct VideoBufferFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoBufferFlags` bits.
-pub fn VideoBufferFlags::from_raw(raw : UInt) -> VideoBufferFlags {
+pub fn VideoBufferFlags::from_raw(raw : UInt32) -> VideoBufferFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoBufferFlags::empty() -> VideoBufferFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoBufferFlags::contains(self : VideoBufferFlags, flag : VideoBufferFlags) -> Bool {
+pub fn VideoBufferFlags::contains(
+  self : VideoBufferFlags,
+  flag : VideoBufferFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoBufferFlags::intersects(self : VideoBufferFlags, flag : VideoBufferFlags) -> Bool {
+pub fn VideoBufferFlags::intersects(
+  self : VideoBufferFlags,
+  flag : VideoBufferFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1573,29 +1590,32 @@ pub fn VideoBufferFlags::is_empty(self : VideoBufferFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoBufferFlags::without(self : VideoBufferFlags, flag : VideoBufferFlags) -> VideoBufferFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoBufferFlags::without(
+  self : VideoBufferFlags,
+  flag : VideoBufferFlags,
+) -> VideoBufferFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoBufferFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoBufferFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoBufferFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoBufferFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoBufferFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoBufferFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoBufferFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoBufferFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1606,137 +1626,137 @@ pub extend VideoBufferFlags with BitXOr::{lxor}
 /// interlace-mode, this flags specifies if the frame is
 /// interlaced or progressive.
 pub fn VideoBufferFlags::interlaced() -> VideoBufferFlags {
-  { raw: 1048576U }
+  { raw: 1048576U, }
 }
 
 ///|
 /// If the #GstBuffer is interlaced. In mixed
 /// interlace-mode, this flags specifies if the frame is
 /// interlaced or progressive.
-pub const VIDEOBUFFERFLAGS_INTERLACED : UInt = 1048576U
+pub const VIDEOBUFFERFLAGS_INTERLACED : UInt32 = 1048576U
 
 ///|
 /// If the #GstBuffer is interlaced, then the first field
 /// in the video frame is the top field.  If unset, the
 /// bottom field is first.
 pub fn VideoBufferFlags::tff() -> VideoBufferFlags {
-  { raw: 2097152U }
+  { raw: 2097152U, }
 }
 
 ///|
 /// If the #GstBuffer is interlaced, then the first field
 /// in the video frame is the top field.  If unset, the
 /// bottom field is first.
-pub const VIDEOBUFFERFLAGS_TFF : UInt = 2097152U
+pub const VIDEOBUFFERFLAGS_TFF : UInt32 = 2097152U
 
 ///|
 /// If the #GstBuffer is interlaced, then the first field
 /// (as defined by the %GST_VIDEO_BUFFER_FLAG_TFF flag setting)
 /// is repeated.
 pub fn VideoBufferFlags::rff() -> VideoBufferFlags {
-  { raw: 4194304U }
+  { raw: 4194304U, }
 }
 
 ///|
 /// If the #GstBuffer is interlaced, then the first field
 /// (as defined by the %GST_VIDEO_BUFFER_FLAG_TFF flag setting)
 /// is repeated.
-pub const VIDEOBUFFERFLAGS_RFF : UInt = 4194304U
+pub const VIDEOBUFFERFLAGS_RFF : UInt32 = 4194304U
 
 ///|
 /// If the #GstBuffer is interlaced, then only the
 /// first field (as defined by the %GST_VIDEO_BUFFER_FLAG_TFF
 /// flag setting) is to be displayed (Since: 1.16).
 pub fn VideoBufferFlags::onefield() -> VideoBufferFlags {
-  { raw: 8388608U }
+  { raw: 8388608U, }
 }
 
 ///|
 /// If the #GstBuffer is interlaced, then only the
 /// first field (as defined by the %GST_VIDEO_BUFFER_FLAG_TFF
 /// flag setting) is to be displayed (Since: 1.16).
-pub const VIDEOBUFFERFLAGS_ONEFIELD : UInt = 8388608U
+pub const VIDEOBUFFERFLAGS_ONEFIELD : UInt32 = 8388608U
 
 ///|
 /// The #GstBuffer contains one or more specific views,
 /// such as left or right eye view. This flags is set on
 /// any buffer that contains non-mono content - even for
 pub fn VideoBufferFlags::multiple_view() -> VideoBufferFlags {
-  { raw: 16777216U }
+  { raw: 16777216U, }
 }
 
 ///|
 /// The #GstBuffer contains one or more specific views,
 /// such as left or right eye view. This flags is set on
 /// any buffer that contains non-mono content - even for
-pub const VIDEOBUFFERFLAGS_MULTIPLE_VIEW : UInt = 16777216U
+pub const VIDEOBUFFERFLAGS_MULTIPLE_VIEW : UInt32 = 16777216U
 
 ///|
 /// When conveying stereo/multiview content with
 /// frame-by-frame methods, this flag marks the first buffer
 /// in a bundle of frames that belong together.
 pub fn VideoBufferFlags::first_in_bundle() -> VideoBufferFlags {
-  { raw: 33554432U }
+  { raw: 33554432U, }
 }
 
 ///|
 /// When conveying stereo/multiview content with
 /// frame-by-frame methods, this flag marks the first buffer
 /// in a bundle of frames that belong together.
-pub const VIDEOBUFFERFLAGS_FIRST_IN_BUNDLE : UInt = 33554432U
+pub const VIDEOBUFFERFLAGS_FIRST_IN_BUNDLE : UInt32 = 33554432U
 
 ///|
 /// The video frame has the top field only. This is the
 /// same as GST_VIDEO_BUFFER_FLAG_TFF |
 /// GST_VIDEO_BUFFER_FLAG_ONEFIELD (Since: 1.16).
 pub fn VideoBufferFlags::top_field() -> VideoBufferFlags {
-  { raw: 10485760U }
+  { raw: 10485760U, }
 }
 
 ///|
 /// The video frame has the top field only. This is the
 /// same as GST_VIDEO_BUFFER_FLAG_TFF |
 /// GST_VIDEO_BUFFER_FLAG_ONEFIELD (Since: 1.16).
-pub const VIDEOBUFFERFLAGS_TOP_FIELD : UInt = 10485760U
+pub const VIDEOBUFFERFLAGS_TOP_FIELD : UInt32 = 10485760U
 
 ///|
 /// The video frame has the bottom field only. This is
 /// the same as GST_VIDEO_BUFFER_FLAG_ONEFIELD
 /// (GST_VIDEO_BUFFER_FLAG_TFF flag unset) (Since: 1.16).
 pub fn VideoBufferFlags::bottom_field() -> VideoBufferFlags {
-  { raw: 8388608U }
+  { raw: 8388608U, }
 }
 
 ///|
 /// The video frame has the bottom field only. This is
 /// the same as GST_VIDEO_BUFFER_FLAG_ONEFIELD
 /// (GST_VIDEO_BUFFER_FLAG_TFF flag unset) (Since: 1.16).
-pub const VIDEOBUFFERFLAGS_BOTTOM_FIELD : UInt = 8388608U
+pub const VIDEOBUFFERFLAGS_BOTTOM_FIELD : UInt32 = 8388608U
 
 ///|
 /// The #GstBuffer contains the end of a video field or frame
 /// boundary such as the last subframe or packet (Since: 1.18).
 pub fn VideoBufferFlags::marker() -> VideoBufferFlags {
-  { raw: 512U }
+  { raw: 512U, }
 }
 
 ///|
 /// The #GstBuffer contains the end of a video field or frame
 /// boundary such as the last subframe or packet (Since: 1.18).
-pub const VIDEOBUFFERFLAGS_MARKER : UInt = 512U
+pub const VIDEOBUFFERFLAGS_MARKER : UInt32 = 512U
 
 ///|
 /// Offset to define more flags
 pub fn VideoBufferFlags::last() -> VideoBufferFlags {
-  { raw: 268435456U }
+  { raw: 268435456U, }
 }
 
 ///|
 /// Offset to define more flags
-pub const VIDEOBUFFERFLAGS_LAST : UInt = 268435456U
+pub const VIDEOBUFFERFLAGS_LAST : UInt32 = 268435456U
 
 ///|
-pub impl Eq for VideoBufferFlags with equal(self, other) {
+pub impl Eq for VideoBufferFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1744,7 +1764,7 @@ pub impl Eq for VideoBufferFlags with equal(self, other) {
 pub extend VideoBufferFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoBufferFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoBufferFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1752,7 +1772,7 @@ pub impl Hash for VideoBufferFlags with hash_combine(self, hasher) {
 pub extend VideoBufferFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoBufferFlags with output(self, logger) {
+pub impl Show for VideoBufferFlags with fn output(self, logger) {
   logger.write_string("VideoBufferFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1760,7 +1780,7 @@ pub impl Show for VideoBufferFlags with output(self, logger) {
 pub extend VideoBufferFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoBufferFlags with to_repr(self) {
+pub impl @debug.Debug for VideoBufferFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1775,12 +1795,12 @@ pub(all) enum VideoCaptionType {
   Cea608S3341a
   Cea708Raw
   Cea708Cdp
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoCaptionType` value.
-pub fn VideoCaptionType::to_raw(self : VideoCaptionType) -> Int {
+pub fn VideoCaptionType::to_raw(self : VideoCaptionType) -> Int32 {
   match self {
     UnknownValue => 0
     Cea608Raw => 1
@@ -1793,7 +1813,7 @@ pub fn VideoCaptionType::to_raw(self : VideoCaptionType) -> Int {
 
 ///|
 /// Map a C `GstVideoCaptionType` value; unknown values become `Unknown(raw)`.
-pub fn VideoCaptionType::from_raw(raw : Int) -> VideoCaptionType {
+pub fn VideoCaptionType::from_raw(raw : Int32) -> VideoCaptionType {
   match raw {
     0 => UnknownValue
     1 => Cea608Raw
@@ -1805,7 +1825,7 @@ pub fn VideoCaptionType::from_raw(raw : Int) -> VideoCaptionType {
 }
 
 ///|
-pub impl Eq for VideoCaptionType with equal(self, other) {
+pub impl Eq for VideoCaptionType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -1813,7 +1833,7 @@ pub impl Eq for VideoCaptionType with equal(self, other) {
 pub extend VideoCaptionType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoCaptionType with hash_combine(self, hasher) {
+pub impl Hash for VideoCaptionType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -1821,7 +1841,7 @@ pub impl Hash for VideoCaptionType with hash_combine(self, hasher) {
 pub extend VideoCaptionType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoCaptionType with output(self, logger) {
+pub impl Show for VideoCaptionType with fn output(self, logger) {
   let name = match self {
     UnknownValue => "VideoCaptionType::UnknownValue"
     Cea608Raw => "VideoCaptionType::Cea608Raw"
@@ -1837,7 +1857,7 @@ pub impl Show for VideoCaptionType with output(self, logger) {
 pub extend VideoCaptionType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoCaptionType with to_repr(self) {
+pub impl @debug.Debug for VideoCaptionType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1846,7 +1866,9 @@ pub extend VideoCaptionType with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_caption_type_from_caps_function_VideoCaptionType(p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_caption_type_from_caps"
+extern "C" fn c_gst_video_caption_type_from_caps_function_VideoCaptionType(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_caption_type_from_caps"
 
 ///|
 /// Parses fixed Closed Caption #GstCaps and returns the corresponding caption
@@ -1859,12 +1881,16 @@ pub fn VideoCaptionType::from_caps(caps : @Gst.Caps) -> VideoCaptionType {
 }
 
 ///|
-extern "C" fn c_gst_video_caption_type_to_caps_function_VideoCaptionType(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_caption_type_to_caps"
+extern "C" fn c_gst_video_caption_type_to_caps_function_VideoCaptionType(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_caption_type_to_caps"
 
 ///|
 /// Creates new caps corresponding to @type.
 pub fn VideoCaptionType::to_caps(type_ : VideoCaptionType) -> @Gst.Caps {
-  let raw = c_gst_video_caption_type_to_caps_function_VideoCaptionType(type_.to_raw())
+  let raw = c_gst_video_caption_type_to_caps_function_VideoCaptionType(
+    type_.to_raw(),
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Caps::from_boxed(h)
     None => abort("unexpected NULL from gst_video_caption_type_to_caps")
@@ -1874,30 +1900,36 @@ pub fn VideoCaptionType::to_caps(type_ : VideoCaptionType) -> @Gst.Caps {
 ///|
 /// Extra flags that influence the result from gst_video_chroma_resample_new().
 pub(all) struct VideoChromaFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoChromaFlags` bits.
-pub fn VideoChromaFlags::from_raw(raw : UInt) -> VideoChromaFlags {
+pub fn VideoChromaFlags::from_raw(raw : UInt32) -> VideoChromaFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoChromaFlags::empty() -> VideoChromaFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoChromaFlags::contains(self : VideoChromaFlags, flag : VideoChromaFlags) -> Bool {
+pub fn VideoChromaFlags::contains(
+  self : VideoChromaFlags,
+  flag : VideoChromaFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoChromaFlags::intersects(self : VideoChromaFlags, flag : VideoChromaFlags) -> Bool {
+pub fn VideoChromaFlags::intersects(
+  self : VideoChromaFlags,
+  flag : VideoChromaFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -1909,29 +1941,32 @@ pub fn VideoChromaFlags::is_empty(self : VideoChromaFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoChromaFlags::without(self : VideoChromaFlags, flag : VideoChromaFlags) -> VideoChromaFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoChromaFlags::without(
+  self : VideoChromaFlags,
+  flag : VideoChromaFlags,
+) -> VideoChromaFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoChromaFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoChromaFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoChromaFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoChromaFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoChromaFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoChromaFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoChromaFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoChromaFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -1940,25 +1975,25 @@ pub extend VideoChromaFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn VideoChromaFlags::none() -> VideoChromaFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const VIDEOCHROMAFLAGS_NONE : UInt = 0U
+pub const VIDEOCHROMAFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// the input is interlaced
 pub fn VideoChromaFlags::interlaced() -> VideoChromaFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the input is interlaced
-pub const VIDEOCHROMAFLAGS_INTERLACED : UInt = 1U
+pub const VIDEOCHROMAFLAGS_INTERLACED : UInt32 = 1U
 
 ///|
-pub impl Eq for VideoChromaFlags with equal(self, other) {
+pub impl Eq for VideoChromaFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -1966,7 +2001,7 @@ pub impl Eq for VideoChromaFlags with equal(self, other) {
 pub extend VideoChromaFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoChromaFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoChromaFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -1974,7 +2009,7 @@ pub impl Hash for VideoChromaFlags with hash_combine(self, hasher) {
 pub extend VideoChromaFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoChromaFlags with output(self, logger) {
+pub impl Show for VideoChromaFlags with fn output(self, logger) {
   logger.write_string("VideoChromaFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -1982,7 +2017,7 @@ pub impl Show for VideoChromaFlags with output(self, logger) {
 pub extend VideoChromaFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoChromaFlags with to_repr(self) {
+pub impl @debug.Debug for VideoChromaFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -1994,12 +2029,12 @@ pub extend VideoChromaFlags with @debug.Debug::{to_repr}
 pub(all) enum VideoChromaMethod {
   Nearest
   Linear
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoChromaMethod` value.
-pub fn VideoChromaMethod::to_raw(self : VideoChromaMethod) -> Int {
+pub fn VideoChromaMethod::to_raw(self : VideoChromaMethod) -> Int32 {
   match self {
     Nearest => 0
     Linear => 1
@@ -2009,7 +2044,7 @@ pub fn VideoChromaMethod::to_raw(self : VideoChromaMethod) -> Int {
 
 ///|
 /// Map a C `GstVideoChromaMethod` value; unknown values become `Unknown(raw)`.
-pub fn VideoChromaMethod::from_raw(raw : Int) -> VideoChromaMethod {
+pub fn VideoChromaMethod::from_raw(raw : Int32) -> VideoChromaMethod {
   match raw {
     0 => Nearest
     1 => Linear
@@ -2018,7 +2053,7 @@ pub fn VideoChromaMethod::from_raw(raw : Int) -> VideoChromaMethod {
 }
 
 ///|
-pub impl Eq for VideoChromaMethod with equal(self, other) {
+pub impl Eq for VideoChromaMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2026,7 +2061,7 @@ pub impl Eq for VideoChromaMethod with equal(self, other) {
 pub extend VideoChromaMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoChromaMethod with hash_combine(self, hasher) {
+pub impl Hash for VideoChromaMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2034,7 +2069,7 @@ pub impl Hash for VideoChromaMethod with hash_combine(self, hasher) {
 pub extend VideoChromaMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoChromaMethod with output(self, logger) {
+pub impl Show for VideoChromaMethod with fn output(self, logger) {
   let name = match self {
     Nearest => "VideoChromaMethod::Nearest"
     Linear => "VideoChromaMethod::Linear"
@@ -2047,7 +2082,7 @@ pub impl Show for VideoChromaMethod with output(self, logger) {
 pub extend VideoChromaMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoChromaMethod with to_repr(self) {
+pub impl @debug.Debug for VideoChromaMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2061,12 +2096,12 @@ pub(all) enum VideoChromaMode {
   UpsampleOnly
   DownsampleOnly
   None
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoChromaMode` value.
-pub fn VideoChromaMode::to_raw(self : VideoChromaMode) -> Int {
+pub fn VideoChromaMode::to_raw(self : VideoChromaMode) -> Int32 {
   match self {
     Full => 0
     UpsampleOnly => 1
@@ -2078,7 +2113,7 @@ pub fn VideoChromaMode::to_raw(self : VideoChromaMode) -> Int {
 
 ///|
 /// Map a C `GstVideoChromaMode` value; unknown values become `Unknown(raw)`.
-pub fn VideoChromaMode::from_raw(raw : Int) -> VideoChromaMode {
+pub fn VideoChromaMode::from_raw(raw : Int32) -> VideoChromaMode {
   match raw {
     0 => Full
     1 => UpsampleOnly
@@ -2089,7 +2124,7 @@ pub fn VideoChromaMode::from_raw(raw : Int) -> VideoChromaMode {
 }
 
 ///|
-pub impl Eq for VideoChromaMode with equal(self, other) {
+pub impl Eq for VideoChromaMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2097,7 +2132,7 @@ pub impl Eq for VideoChromaMode with equal(self, other) {
 pub extend VideoChromaMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoChromaMode with hash_combine(self, hasher) {
+pub impl Hash for VideoChromaMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2105,7 +2140,7 @@ pub impl Hash for VideoChromaMode with hash_combine(self, hasher) {
 pub extend VideoChromaMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoChromaMode with output(self, logger) {
+pub impl Show for VideoChromaMode with fn output(self, logger) {
   let name = match self {
     Full => "VideoChromaMode::Full"
     UpsampleOnly => "VideoChromaMode::UpsampleOnly"
@@ -2120,7 +2155,7 @@ pub impl Show for VideoChromaMode with output(self, logger) {
 pub extend VideoChromaMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoChromaMode with to_repr(self) {
+pub impl @debug.Debug for VideoChromaMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2130,30 +2165,36 @@ pub extend VideoChromaMode with @debug.Debug::{to_repr}
 ///|
 /// Various Chroma sitings.
 pub(all) struct VideoChromaSite {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoChromaSite` bits.
-pub fn VideoChromaSite::from_raw(raw : UInt) -> VideoChromaSite {
+pub fn VideoChromaSite::from_raw(raw : UInt32) -> VideoChromaSite {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoChromaSite::empty() -> VideoChromaSite {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoChromaSite::contains(self : VideoChromaSite, flag : VideoChromaSite) -> Bool {
+pub fn VideoChromaSite::contains(
+  self : VideoChromaSite,
+  flag : VideoChromaSite,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoChromaSite::intersects(self : VideoChromaSite, flag : VideoChromaSite) -> Bool {
+pub fn VideoChromaSite::intersects(
+  self : VideoChromaSite,
+  flag : VideoChromaSite,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -2165,29 +2206,32 @@ pub fn VideoChromaSite::is_empty(self : VideoChromaSite) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoChromaSite::without(self : VideoChromaSite, flag : VideoChromaSite) -> VideoChromaSite {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoChromaSite::without(
+  self : VideoChromaSite,
+  flag : VideoChromaSite,
+) -> VideoChromaSite {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoChromaSite with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoChromaSite with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoChromaSite with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoChromaSite with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoChromaSite with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoChromaSite with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoChromaSite with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoChromaSite with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2196,95 +2240,95 @@ pub extend VideoChromaSite with BitXOr::{lxor}
 ///|
 /// unknown cositing
 pub fn VideoChromaSite::unknown_value() -> VideoChromaSite {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// unknown cositing
-pub const VIDEOCHROMASITE_UNKNOWN : UInt = 0U
+pub const VIDEOCHROMASITE_UNKNOWN : UInt32 = 0U
 
 ///|
 /// no cositing
 pub fn VideoChromaSite::none() -> VideoChromaSite {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// no cositing
-pub const VIDEOCHROMASITE_NONE : UInt = 1U
+pub const VIDEOCHROMASITE_NONE : UInt32 = 1U
 
 ///|
 /// chroma is horizontally cosited
 pub fn VideoChromaSite::h_cosited() -> VideoChromaSite {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// chroma is horizontally cosited
-pub const VIDEOCHROMASITE_H_COSITED : UInt = 2U
+pub const VIDEOCHROMASITE_H_COSITED : UInt32 = 2U
 
 ///|
 /// chroma is vertically cosited
 pub fn VideoChromaSite::v_cosited() -> VideoChromaSite {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// chroma is vertically cosited
-pub const VIDEOCHROMASITE_V_COSITED : UInt = 4U
+pub const VIDEOCHROMASITE_V_COSITED : UInt32 = 4U
 
 ///|
 /// choma samples are sited on alternate lines
 pub fn VideoChromaSite::alt_line() -> VideoChromaSite {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// choma samples are sited on alternate lines
-pub const VIDEOCHROMASITE_ALT_LINE : UInt = 8U
+pub const VIDEOCHROMASITE_ALT_LINE : UInt32 = 8U
 
 ///|
 /// chroma samples cosited with luma samples
 pub fn VideoChromaSite::cosited() -> VideoChromaSite {
-  { raw: 6U }
+  { raw: 6U, }
 }
 
 ///|
 /// chroma samples cosited with luma samples
-pub const VIDEOCHROMASITE_COSITED : UInt = 6U
+pub const VIDEOCHROMASITE_COSITED : UInt32 = 6U
 
 ///|
 /// jpeg style cositing, also for mpeg1 and mjpeg
 pub fn VideoChromaSite::jpeg() -> VideoChromaSite {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// jpeg style cositing, also for mpeg1 and mjpeg
-pub const VIDEOCHROMASITE_JPEG : UInt = 1U
+pub const VIDEOCHROMASITE_JPEG : UInt32 = 1U
 
 ///|
 /// mpeg2 style cositing
 pub fn VideoChromaSite::mpeg2() -> VideoChromaSite {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// mpeg2 style cositing
-pub const VIDEOCHROMASITE_MPEG2 : UInt = 2U
+pub const VIDEOCHROMASITE_MPEG2 : UInt32 = 2U
 
 ///|
 /// DV style cositing
 pub fn VideoChromaSite::dv() -> VideoChromaSite {
-  { raw: 14U }
+  { raw: 14U, }
 }
 
 ///|
 /// DV style cositing
-pub const VIDEOCHROMASITE_DV : UInt = 14U
+pub const VIDEOCHROMASITE_DV : UInt32 = 14U
 
 ///|
-pub impl Eq for VideoChromaSite with equal(self, other) {
+pub impl Eq for VideoChromaSite with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2292,7 +2336,7 @@ pub impl Eq for VideoChromaSite with equal(self, other) {
 pub extend VideoChromaSite with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoChromaSite with hash_combine(self, hasher) {
+pub impl Hash for VideoChromaSite with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2300,7 +2344,7 @@ pub impl Hash for VideoChromaSite with hash_combine(self, hasher) {
 pub extend VideoChromaSite with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoChromaSite with output(self, logger) {
+pub impl Show for VideoChromaSite with fn output(self, logger) {
   logger.write_string("VideoChromaSite(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2308,7 +2352,7 @@ pub impl Show for VideoChromaSite with output(self, logger) {
 pub extend VideoChromaSite with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoChromaSite with to_repr(self) {
+pub impl @debug.Debug for VideoChromaSite with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2317,7 +2361,9 @@ pub extend VideoChromaSite with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_chroma_site_from_string_function_VideoChromaSite(p_0 : String) -> UInt = "mbt_gstvideo_gst_video_chroma_site_from_string"
+extern "C" fn c_gst_video_chroma_site_from_string_function_VideoChromaSite(
+  p_0 : String,
+) -> UInt32 = "mbt_gstvideo_gst_video_chroma_site_from_string"
 
 ///|
 /// Convert @s to a #GstVideoChromaSite
@@ -2329,7 +2375,9 @@ pub fn VideoChromaSite::from_string(s : String) -> VideoChromaSite {
 }
 
 ///|
-extern "C" fn c_gst_video_chroma_site_to_string_function_VideoChromaSite(p_0 : UInt) -> String = "mbt_gstvideo_gst_video_chroma_site_to_string"
+extern "C" fn c_gst_video_chroma_site_to_string_function_VideoChromaSite(
+  p_0 : UInt32,
+) -> String = "mbt_gstvideo_gst_video_chroma_site_to_string"
 
 ///|
 /// Converts @site to its string representation.
@@ -2341,30 +2389,36 @@ pub fn VideoChromaSite::to_str(site : VideoChromaSite) -> String? {
 ///|
 /// Flags for #GstVideoCodecFrame
 pub(all) struct VideoCodecFrameFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoCodecFrameFlags` bits.
-pub fn VideoCodecFrameFlags::from_raw(raw : UInt) -> VideoCodecFrameFlags {
+pub fn VideoCodecFrameFlags::from_raw(raw : UInt32) -> VideoCodecFrameFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoCodecFrameFlags::empty() -> VideoCodecFrameFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoCodecFrameFlags::contains(self : VideoCodecFrameFlags, flag : VideoCodecFrameFlags) -> Bool {
+pub fn VideoCodecFrameFlags::contains(
+  self : VideoCodecFrameFlags,
+  flag : VideoCodecFrameFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoCodecFrameFlags::intersects(self : VideoCodecFrameFlags, flag : VideoCodecFrameFlags) -> Bool {
+pub fn VideoCodecFrameFlags::intersects(
+  self : VideoCodecFrameFlags,
+  flag : VideoCodecFrameFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -2376,29 +2430,32 @@ pub fn VideoCodecFrameFlags::is_empty(self : VideoCodecFrameFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoCodecFrameFlags::without(self : VideoCodecFrameFlags, flag : VideoCodecFrameFlags) -> VideoCodecFrameFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoCodecFrameFlags::without(
+  self : VideoCodecFrameFlags,
+  flag : VideoCodecFrameFlags,
+) -> VideoCodecFrameFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoCodecFrameFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoCodecFrameFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoCodecFrameFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoCodecFrameFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoCodecFrameFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoCodecFrameFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoCodecFrameFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoCodecFrameFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2407,55 +2464,55 @@ pub extend VideoCodecFrameFlags with BitXOr::{lxor}
 ///|
 /// is the frame only meant to be decoded
 pub fn VideoCodecFrameFlags::decode_only() -> VideoCodecFrameFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// is the frame only meant to be decoded
-pub const VIDEOCODECFRAMEFLAGS_DECODE_ONLY : UInt = 1U
+pub const VIDEOCODECFRAMEFLAGS_DECODE_ONLY : UInt32 = 1U
 
 ///|
 /// is the frame a synchronization point (keyframe)
 pub fn VideoCodecFrameFlags::sync_point() -> VideoCodecFrameFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// is the frame a synchronization point (keyframe)
-pub const VIDEOCODECFRAMEFLAGS_SYNC_POINT : UInt = 2U
+pub const VIDEOCODECFRAMEFLAGS_SYNC_POINT : UInt32 = 2U
 
 ///|
 /// should the output frame be made a keyframe
 pub fn VideoCodecFrameFlags::force_keyframe() -> VideoCodecFrameFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// should the output frame be made a keyframe
-pub const VIDEOCODECFRAMEFLAGS_FORCE_KEYFRAME : UInt = 4U
+pub const VIDEOCODECFRAMEFLAGS_FORCE_KEYFRAME : UInt32 = 4U
 
 ///|
 /// should the encoder output stream headers
 pub fn VideoCodecFrameFlags::force_keyframe_headers() -> VideoCodecFrameFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// should the encoder output stream headers
-pub const VIDEOCODECFRAMEFLAGS_FORCE_KEYFRAME_HEADERS : UInt = 8U
+pub const VIDEOCODECFRAMEFLAGS_FORCE_KEYFRAME_HEADERS : UInt32 = 8U
 
 ///|
 /// The buffer data is corrupted.
 pub fn VideoCodecFrameFlags::corrupted() -> VideoCodecFrameFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The buffer data is corrupted.
-pub const VIDEOCODECFRAMEFLAGS_CORRUPTED : UInt = 16U
+pub const VIDEOCODECFRAMEFLAGS_CORRUPTED : UInt32 = 16U
 
 ///|
-pub impl Eq for VideoCodecFrameFlags with equal(self, other) {
+pub impl Eq for VideoCodecFrameFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2463,7 +2520,7 @@ pub impl Eq for VideoCodecFrameFlags with equal(self, other) {
 pub extend VideoCodecFrameFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoCodecFrameFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoCodecFrameFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -2471,7 +2528,7 @@ pub impl Hash for VideoCodecFrameFlags with hash_combine(self, hasher) {
 pub extend VideoCodecFrameFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoCodecFrameFlags with output(self, logger) {
+pub impl Show for VideoCodecFrameFlags with fn output(self, logger) {
   logger.write_string("VideoCodecFrameFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -2479,7 +2536,7 @@ pub impl Show for VideoCodecFrameFlags with output(self, logger) {
 pub extend VideoCodecFrameFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoCodecFrameFlags with to_repr(self) {
+pub impl @debug.Debug for VideoCodecFrameFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2497,12 +2554,12 @@ pub(all) enum VideoColorMatrix {
   Bt601
   Smpte240m
   Bt2020
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoColorMatrix` value.
-pub fn VideoColorMatrix::to_raw(self : VideoColorMatrix) -> Int {
+pub fn VideoColorMatrix::to_raw(self : VideoColorMatrix) -> Int32 {
   match self {
     UnknownValue => 0
     Rgb => 1
@@ -2517,7 +2574,7 @@ pub fn VideoColorMatrix::to_raw(self : VideoColorMatrix) -> Int {
 
 ///|
 /// Map a C `GstVideoColorMatrix` value; unknown values become `Unknown(raw)`.
-pub fn VideoColorMatrix::from_raw(raw : Int) -> VideoColorMatrix {
+pub fn VideoColorMatrix::from_raw(raw : Int32) -> VideoColorMatrix {
   match raw {
     0 => UnknownValue
     1 => Rgb
@@ -2531,7 +2588,7 @@ pub fn VideoColorMatrix::from_raw(raw : Int) -> VideoColorMatrix {
 }
 
 ///|
-pub impl Eq for VideoColorMatrix with equal(self, other) {
+pub impl Eq for VideoColorMatrix with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2539,7 +2596,7 @@ pub impl Eq for VideoColorMatrix with equal(self, other) {
 pub extend VideoColorMatrix with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoColorMatrix with hash_combine(self, hasher) {
+pub impl Hash for VideoColorMatrix with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2547,7 +2604,7 @@ pub impl Hash for VideoColorMatrix with hash_combine(self, hasher) {
 pub extend VideoColorMatrix with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoColorMatrix with output(self, logger) {
+pub impl Show for VideoColorMatrix with fn output(self, logger) {
   let name = match self {
     UnknownValue => "VideoColorMatrix::UnknownValue"
     Rgb => "VideoColorMatrix::Rgb"
@@ -2565,7 +2622,7 @@ pub impl Show for VideoColorMatrix with output(self, logger) {
 pub extend VideoColorMatrix with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoColorMatrix with to_repr(self) {
+pub impl @debug.Debug for VideoColorMatrix with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2573,38 +2630,58 @@ pub impl @debug.Debug for VideoColorMatrix with to_repr(self) {
 pub extend VideoColorMatrix with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_gst_video_color_matrix_from_iso_function_VideoColorMatrix(p_0 : UInt) -> Int = "mbt_gstvideo_gst_video_color_matrix_from_iso"
+extern "C" fn c_gst_video_color_matrix_from_iso_function_VideoColorMatrix(
+  p_0 : UInt32,
+) -> Int32 = "mbt_gstvideo_gst_video_color_matrix_from_iso"
 
 ///|
 /// Converts the @value to the #GstVideoColorMatrix
 /// The matrix coefficients (MatrixCoefficients) value is
 /// defined by "ISO/IEC 23001-8 Section 7.3 Table 4"
-pub fn VideoColorMatrix::from_iso(value : UInt) -> VideoColorMatrix {
+pub fn VideoColorMatrix::from_iso(value : UInt32) -> VideoColorMatrix {
   let raw = c_gst_video_color_matrix_from_iso_function_VideoColorMatrix(value)
   VideoColorMatrix::from_raw(raw)
 }
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_gst_video_color_matrix_get_Kr_Kb_function_VideoColorMatrix(p_0 : Int, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_color_matrix_get_Kr_Kb"
+extern "C" fn c_gst_video_color_matrix_get_Kr_Kb_function_VideoColorMatrix(
+  p_0 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_color_matrix_get_Kr_Kb"
 
 ///|
 /// Get the coefficients used to convert between Y'PbPr and R'G'B' using @matrix.
-pub fn VideoColorMatrix::get_kr_kb(matrix : VideoColorMatrix) -> (Double, Double)? {
+pub fn VideoColorMatrix::get_kr_kb(
+  matrix : VideoColorMatrix,
+) -> (Double, Double)? {
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_gst_video_color_matrix_get_Kr_Kb_function_VideoColorMatrix(matrix.to_raw(), out_buf)
-  if raw { Some((out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double())) } else { None }
+  let raw = c_gst_video_color_matrix_get_Kr_Kb_function_VideoColorMatrix(
+    matrix.to_raw(),
+    out_buf,
+  )
+  if raw {
+    Some(
+      (out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double()),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
-extern "C" fn c_gst_video_color_matrix_to_iso_function_VideoColorMatrix(p_0 : Int) -> UInt = "mbt_gstvideo_gst_video_color_matrix_to_iso"
+extern "C" fn c_gst_video_color_matrix_to_iso_function_VideoColorMatrix(
+  p_0 : Int32,
+) -> UInt32 = "mbt_gstvideo_gst_video_color_matrix_to_iso"
 
 ///|
 /// Converts #GstVideoColorMatrix to the "matrix coefficients"
 /// (MatrixCoefficients) value defined by "ISO/IEC 23001-8 Section 7.3 Table 4"
 /// and "ITU-T H.273 Table 4".
-pub fn VideoColorMatrix::to_iso(matrix : VideoColorMatrix) -> UInt {
-  let raw = c_gst_video_color_matrix_to_iso_function_VideoColorMatrix(matrix.to_raw())
+pub fn VideoColorMatrix::to_iso(matrix : VideoColorMatrix) -> UInt32 {
+  let raw = c_gst_video_color_matrix_to_iso_function_VideoColorMatrix(
+    matrix.to_raw(),
+  )
   raw
 }
 
@@ -2625,12 +2702,12 @@ pub(all) enum VideoColorPrimaries {
   Smpterp431
   Smpteeg432
   Ebu3213
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoColorPrimaries` value.
-pub fn VideoColorPrimaries::to_raw(self : VideoColorPrimaries) -> Int {
+pub fn VideoColorPrimaries::to_raw(self : VideoColorPrimaries) -> Int32 {
   match self {
     UnknownValue => 0
     Bt709 => 1
@@ -2651,7 +2728,7 @@ pub fn VideoColorPrimaries::to_raw(self : VideoColorPrimaries) -> Int {
 
 ///|
 /// Map a C `GstVideoColorPrimaries` value; unknown values become `Unknown(raw)`.
-pub fn VideoColorPrimaries::from_raw(raw : Int) -> VideoColorPrimaries {
+pub fn VideoColorPrimaries::from_raw(raw : Int32) -> VideoColorPrimaries {
   match raw {
     0 => UnknownValue
     1 => Bt709
@@ -2671,7 +2748,7 @@ pub fn VideoColorPrimaries::from_raw(raw : Int) -> VideoColorPrimaries {
 }
 
 ///|
-pub impl Eq for VideoColorPrimaries with equal(self, other) {
+pub impl Eq for VideoColorPrimaries with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2679,7 +2756,7 @@ pub impl Eq for VideoColorPrimaries with equal(self, other) {
 pub extend VideoColorPrimaries with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoColorPrimaries with hash_combine(self, hasher) {
+pub impl Hash for VideoColorPrimaries with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2687,7 +2764,7 @@ pub impl Hash for VideoColorPrimaries with hash_combine(self, hasher) {
 pub extend VideoColorPrimaries with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoColorPrimaries with output(self, logger) {
+pub impl Show for VideoColorPrimaries with fn output(self, logger) {
   let name = match self {
     UnknownValue => "VideoColorPrimaries::UnknownValue"
     Bt709 => "VideoColorPrimaries::Bt709"
@@ -2711,7 +2788,7 @@ pub impl Show for VideoColorPrimaries with output(self, logger) {
 pub extend VideoColorPrimaries with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoColorPrimaries with to_repr(self) {
+pub impl @debug.Debug for VideoColorPrimaries with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2719,24 +2796,34 @@ pub impl @debug.Debug for VideoColorPrimaries with to_repr(self) {
 pub extend VideoColorPrimaries with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_gst_video_color_primaries_from_iso_function_VideoColorPrimaries(p_0 : UInt) -> Int = "mbt_gstvideo_gst_video_color_primaries_from_iso"
+extern "C" fn c_gst_video_color_primaries_from_iso_function_VideoColorPrimaries(
+  p_0 : UInt32,
+) -> Int32 = "mbt_gstvideo_gst_video_color_primaries_from_iso"
 
 ///|
 /// Converts the @value to the #GstVideoColorPrimaries
 /// The colour primaries (ColourPrimaries) value is
 /// defined by "ISO/IEC 23001-8 Section 7.1 Table 2" and "ITU-T H.273 Table 2".
-pub fn VideoColorPrimaries::from_iso(value : UInt) -> VideoColorPrimaries {
-  let raw = c_gst_video_color_primaries_from_iso_function_VideoColorPrimaries(value)
+pub fn VideoColorPrimaries::from_iso(value : UInt32) -> VideoColorPrimaries {
+  let raw = c_gst_video_color_primaries_from_iso_function_VideoColorPrimaries(
+    value,
+  )
   VideoColorPrimaries::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_gst_video_color_primaries_get_info_function_VideoColorPrimaries(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_color_primaries_get_info"
+extern "C" fn c_gst_video_color_primaries_get_info_function_VideoColorPrimaries(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_color_primaries_get_info"
 
 ///|
 /// Get information about the chromaticity coordinates of @primaries.
-pub fn VideoColorPrimaries::get_info(primaries : VideoColorPrimaries) -> VideoColorPrimariesInfo {
-  let raw = c_gst_video_color_primaries_get_info_function_VideoColorPrimaries(primaries.to_raw())
+pub fn VideoColorPrimaries::get_info(
+  primaries : VideoColorPrimaries,
+) -> VideoColorPrimariesInfo {
+  let raw = c_gst_video_color_primaries_get_info_function_VideoColorPrimaries(
+    primaries.to_raw(),
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoColorPrimariesInfo::from_boxed(h)
     None => abort("unexpected NULL from gst_video_color_primaries_get_info")
@@ -2744,24 +2831,37 @@ pub fn VideoColorPrimaries::get_info(primaries : VideoColorPrimaries) -> VideoCo
 }
 
 ///|
-extern "C" fn c_gst_video_color_primaries_is_equivalent_function_VideoColorPrimaries(p_0 : Int, p_1 : Int) -> Bool = "mbt_gstvideo_gst_video_color_primaries_is_equivalent"
+extern "C" fn c_gst_video_color_primaries_is_equivalent_function_VideoColorPrimaries(
+  p_0 : Int32,
+  p_1 : Int32,
+) -> Bool = "mbt_gstvideo_gst_video_color_primaries_is_equivalent"
 
 ///|
 /// Checks whether @primaries and @other are functionally equivalent
-pub fn VideoColorPrimaries::is_equivalent(primaries : VideoColorPrimaries, other : VideoColorPrimaries) -> Bool {
-  let raw = c_gst_video_color_primaries_is_equivalent_function_VideoColorPrimaries(primaries.to_raw(), other.to_raw())
+pub fn VideoColorPrimaries::is_equivalent(
+  primaries : VideoColorPrimaries,
+  other : VideoColorPrimaries,
+) -> Bool {
+  let raw = c_gst_video_color_primaries_is_equivalent_function_VideoColorPrimaries(
+    primaries.to_raw(),
+    other.to_raw(),
+  )
   raw
 }
 
 ///|
-extern "C" fn c_gst_video_color_primaries_to_iso_function_VideoColorPrimaries(p_0 : Int) -> UInt = "mbt_gstvideo_gst_video_color_primaries_to_iso"
+extern "C" fn c_gst_video_color_primaries_to_iso_function_VideoColorPrimaries(
+  p_0 : Int32,
+) -> UInt32 = "mbt_gstvideo_gst_video_color_primaries_to_iso"
 
 ///|
 /// Converts #GstVideoColorPrimaries to the "colour primaries" (ColourPrimaries)
 /// value defined by "ISO/IEC 23001-8 Section 7.1 Table 2"
 /// and "ITU-T H.273 Table 2".
-pub fn VideoColorPrimaries::to_iso(primaries : VideoColorPrimaries) -> UInt {
-  let raw = c_gst_video_color_primaries_to_iso_function_VideoColorPrimaries(primaries.to_raw())
+pub fn VideoColorPrimaries::to_iso(primaries : VideoColorPrimaries) -> UInt32 {
+  let raw = c_gst_video_color_primaries_to_iso_function_VideoColorPrimaries(
+    primaries.to_raw(),
+  )
   raw
 }
 
@@ -2772,12 +2872,12 @@ pub(all) enum VideoColorRange {
   UnknownValue
   V0255
   V16235
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoColorRange` value.
-pub fn VideoColorRange::to_raw(self : VideoColorRange) -> Int {
+pub fn VideoColorRange::to_raw(self : VideoColorRange) -> Int32 {
   match self {
     UnknownValue => 0
     V0255 => 1
@@ -2788,7 +2888,7 @@ pub fn VideoColorRange::to_raw(self : VideoColorRange) -> Int {
 
 ///|
 /// Map a C `GstVideoColorRange` value; unknown values become `Unknown(raw)`.
-pub fn VideoColorRange::from_raw(raw : Int) -> VideoColorRange {
+pub fn VideoColorRange::from_raw(raw : Int32) -> VideoColorRange {
   match raw {
     0 => UnknownValue
     1 => V0255
@@ -2798,7 +2898,7 @@ pub fn VideoColorRange::from_raw(raw : Int) -> VideoColorRange {
 }
 
 ///|
-pub impl Eq for VideoColorRange with equal(self, other) {
+pub impl Eq for VideoColorRange with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -2806,7 +2906,7 @@ pub impl Eq for VideoColorRange with equal(self, other) {
 pub extend VideoColorRange with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoColorRange with hash_combine(self, hasher) {
+pub impl Hash for VideoColorRange with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -2814,7 +2914,7 @@ pub impl Hash for VideoColorRange with hash_combine(self, hasher) {
 pub extend VideoColorRange with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoColorRange with output(self, logger) {
+pub impl Show for VideoColorRange with fn output(self, logger) {
   let name = match self {
     UnknownValue => "VideoColorRange::UnknownValue"
     V0255 => "VideoColorRange::V0255"
@@ -2828,7 +2928,7 @@ pub impl Show for VideoColorRange with output(self, logger) {
 pub extend VideoColorRange with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoColorRange with to_repr(self) {
+pub impl @debug.Debug for VideoColorRange with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2839,64 +2939,77 @@ pub extend VideoColorRange with @debug.Debug::{to_repr}
 /// Flags to be used in combination with gst_video_decoder_request_sync_point().
 /// See the function documentation for more details.
 pub(all) struct VideoDecoderRequestSyncPointFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoDecoderRequestSyncPointFlags` bits.
-pub fn VideoDecoderRequestSyncPointFlags::from_raw(raw : UInt) -> VideoDecoderRequestSyncPointFlags {
+pub fn VideoDecoderRequestSyncPointFlags::from_raw(
+  raw : UInt32,
+) -> VideoDecoderRequestSyncPointFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoDecoderRequestSyncPointFlags::empty() -> VideoDecoderRequestSyncPointFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoDecoderRequestSyncPointFlags::contains(self : VideoDecoderRequestSyncPointFlags, flag : VideoDecoderRequestSyncPointFlags) -> Bool {
+pub fn VideoDecoderRequestSyncPointFlags::contains(
+  self : VideoDecoderRequestSyncPointFlags,
+  flag : VideoDecoderRequestSyncPointFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoDecoderRequestSyncPointFlags::intersects(self : VideoDecoderRequestSyncPointFlags, flag : VideoDecoderRequestSyncPointFlags) -> Bool {
+pub fn VideoDecoderRequestSyncPointFlags::intersects(
+  self : VideoDecoderRequestSyncPointFlags,
+  flag : VideoDecoderRequestSyncPointFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
 ///|
 /// `true` when no flag is set.
-pub fn VideoDecoderRequestSyncPointFlags::is_empty(self : VideoDecoderRequestSyncPointFlags) -> Bool {
+pub fn VideoDecoderRequestSyncPointFlags::is_empty(
+  self : VideoDecoderRequestSyncPointFlags,
+) -> Bool {
   self.raw == 0U
 }
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoDecoderRequestSyncPointFlags::without(self : VideoDecoderRequestSyncPointFlags, flag : VideoDecoderRequestSyncPointFlags) -> VideoDecoderRequestSyncPointFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoDecoderRequestSyncPointFlags::without(
+  self : VideoDecoderRequestSyncPointFlags,
+  flag : VideoDecoderRequestSyncPointFlags,
+) -> VideoDecoderRequestSyncPointFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoDecoderRequestSyncPointFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoDecoderRequestSyncPointFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoDecoderRequestSyncPointFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoDecoderRequestSyncPointFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoDecoderRequestSyncPointFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoDecoderRequestSyncPointFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoDecoderRequestSyncPointFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoDecoderRequestSyncPointFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -2906,28 +3019,28 @@ pub extend VideoDecoderRequestSyncPointFlags with BitXOr::{lxor}
 /// discard all following
 /// input until the next sync point.
 pub fn VideoDecoderRequestSyncPointFlags::discard_input() -> VideoDecoderRequestSyncPointFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// discard all following
 /// input until the next sync point.
-pub const VIDEODECODERREQUESTSYNCPOINTFLAGS_DISCARD_INPUT : UInt = 1U
+pub const VIDEODECODERREQUESTSYNCPOINTFLAGS_DISCARD_INPUT : UInt32 = 1U
 
 ///|
 /// discard all following
 /// output until the next sync point.
 pub fn VideoDecoderRequestSyncPointFlags::corrupt_output() -> VideoDecoderRequestSyncPointFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// discard all following
 /// output until the next sync point.
-pub const VIDEODECODERREQUESTSYNCPOINTFLAGS_CORRUPT_OUTPUT : UInt = 2U
+pub const VIDEODECODERREQUESTSYNCPOINTFLAGS_CORRUPT_OUTPUT : UInt32 = 2U
 
 ///|
-pub impl Eq for VideoDecoderRequestSyncPointFlags with equal(self, other) {
+pub impl Eq for VideoDecoderRequestSyncPointFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -2935,7 +3048,10 @@ pub impl Eq for VideoDecoderRequestSyncPointFlags with equal(self, other) {
 pub extend VideoDecoderRequestSyncPointFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoDecoderRequestSyncPointFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoDecoderRequestSyncPointFlags with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine(self.raw)
 }
 
@@ -2943,15 +3059,19 @@ pub impl Hash for VideoDecoderRequestSyncPointFlags with hash_combine(self, hash
 pub extend VideoDecoderRequestSyncPointFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoDecoderRequestSyncPointFlags with output(self, logger) {
-  logger.write_string("VideoDecoderRequestSyncPointFlags(0x\{self.raw.to_string(radix=16)})")
+pub impl Show for VideoDecoderRequestSyncPointFlags with fn output(self, logger) {
+  logger.write_string(
+    "VideoDecoderRequestSyncPointFlags(0x\{self.raw.to_string(radix=16)})",
+  )
 }
 
 ///|
 pub extend VideoDecoderRequestSyncPointFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoDecoderRequestSyncPointFlags with to_repr(self) {
+pub impl @debug.Debug for VideoDecoderRequestSyncPointFlags with fn to_repr(
+  self,
+) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -2961,30 +3081,36 @@ pub extend VideoDecoderRequestSyncPointFlags with @debug.Debug::{to_repr}
 ///|
 /// Extra flags that influence the result from gst_video_chroma_resample_new().
 pub(all) struct VideoDitherFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoDitherFlags` bits.
-pub fn VideoDitherFlags::from_raw(raw : UInt) -> VideoDitherFlags {
+pub fn VideoDitherFlags::from_raw(raw : UInt32) -> VideoDitherFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoDitherFlags::empty() -> VideoDitherFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoDitherFlags::contains(self : VideoDitherFlags, flag : VideoDitherFlags) -> Bool {
+pub fn VideoDitherFlags::contains(
+  self : VideoDitherFlags,
+  flag : VideoDitherFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoDitherFlags::intersects(self : VideoDitherFlags, flag : VideoDitherFlags) -> Bool {
+pub fn VideoDitherFlags::intersects(
+  self : VideoDitherFlags,
+  flag : VideoDitherFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -2996,29 +3122,32 @@ pub fn VideoDitherFlags::is_empty(self : VideoDitherFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoDitherFlags::without(self : VideoDitherFlags, flag : VideoDitherFlags) -> VideoDitherFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoDitherFlags::without(
+  self : VideoDitherFlags,
+  flag : VideoDitherFlags,
+) -> VideoDitherFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoDitherFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoDitherFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoDitherFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoDitherFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoDitherFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoDitherFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoDitherFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoDitherFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -3027,35 +3156,35 @@ pub extend VideoDitherFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn VideoDitherFlags::none() -> VideoDitherFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const VIDEODITHERFLAGS_NONE : UInt = 0U
+pub const VIDEODITHERFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// the input is interlaced
 pub fn VideoDitherFlags::interlaced() -> VideoDitherFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// the input is interlaced
-pub const VIDEODITHERFLAGS_INTERLACED : UInt = 1U
+pub const VIDEODITHERFLAGS_INTERLACED : UInt32 = 1U
 
 ///|
 /// quantize values in addition to adding dither.
 pub fn VideoDitherFlags::quantize() -> VideoDitherFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// quantize values in addition to adding dither.
-pub const VIDEODITHERFLAGS_QUANTIZE : UInt = 2U
+pub const VIDEODITHERFLAGS_QUANTIZE : UInt32 = 2U
 
 ///|
-pub impl Eq for VideoDitherFlags with equal(self, other) {
+pub impl Eq for VideoDitherFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -3063,7 +3192,7 @@ pub impl Eq for VideoDitherFlags with equal(self, other) {
 pub extend VideoDitherFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoDitherFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoDitherFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -3071,7 +3200,7 @@ pub impl Hash for VideoDitherFlags with hash_combine(self, hasher) {
 pub extend VideoDitherFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoDitherFlags with output(self, logger) {
+pub impl Show for VideoDitherFlags with fn output(self, logger) {
   logger.write_string("VideoDitherFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -3079,7 +3208,7 @@ pub impl Show for VideoDitherFlags with output(self, logger) {
 pub extend VideoDitherFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoDitherFlags with to_repr(self) {
+pub impl @debug.Debug for VideoDitherFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3094,12 +3223,12 @@ pub(all) enum VideoDitherMethod {
   FloydSteinberg
   SierraLite
   Bayer
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoDitherMethod` value.
-pub fn VideoDitherMethod::to_raw(self : VideoDitherMethod) -> Int {
+pub fn VideoDitherMethod::to_raw(self : VideoDitherMethod) -> Int32 {
   match self {
     None => 0
     Verterr => 1
@@ -3112,7 +3241,7 @@ pub fn VideoDitherMethod::to_raw(self : VideoDitherMethod) -> Int {
 
 ///|
 /// Map a C `GstVideoDitherMethod` value; unknown values become `Unknown(raw)`.
-pub fn VideoDitherMethod::from_raw(raw : Int) -> VideoDitherMethod {
+pub fn VideoDitherMethod::from_raw(raw : Int32) -> VideoDitherMethod {
   match raw {
     0 => None
     1 => Verterr
@@ -3124,7 +3253,7 @@ pub fn VideoDitherMethod::from_raw(raw : Int) -> VideoDitherMethod {
 }
 
 ///|
-pub impl Eq for VideoDitherMethod with equal(self, other) {
+pub impl Eq for VideoDitherMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3132,7 +3261,7 @@ pub impl Eq for VideoDitherMethod with equal(self, other) {
 pub extend VideoDitherMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoDitherMethod with hash_combine(self, hasher) {
+pub impl Hash for VideoDitherMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3140,7 +3269,7 @@ pub impl Hash for VideoDitherMethod with hash_combine(self, hasher) {
 pub extend VideoDitherMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoDitherMethod with output(self, logger) {
+pub impl Show for VideoDitherMethod with fn output(self, logger) {
   let name = match self {
     None => "VideoDitherMethod::None"
     Verterr => "VideoDitherMethod::Verterr"
@@ -3156,7 +3285,7 @@ pub impl Show for VideoDitherMethod with output(self, logger) {
 pub extend VideoDitherMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoDitherMethod with to_repr(self) {
+pub impl @debug.Debug for VideoDitherMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3171,12 +3300,12 @@ pub(all) enum VideoFieldOrder {
   UnknownValue
   TopFieldFirst
   BottomFieldFirst
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoFieldOrder` value.
-pub fn VideoFieldOrder::to_raw(self : VideoFieldOrder) -> Int {
+pub fn VideoFieldOrder::to_raw(self : VideoFieldOrder) -> Int32 {
   match self {
     UnknownValue => 0
     TopFieldFirst => 1
@@ -3187,7 +3316,7 @@ pub fn VideoFieldOrder::to_raw(self : VideoFieldOrder) -> Int {
 
 ///|
 /// Map a C `GstVideoFieldOrder` value; unknown values become `Unknown(raw)`.
-pub fn VideoFieldOrder::from_raw(raw : Int) -> VideoFieldOrder {
+pub fn VideoFieldOrder::from_raw(raw : Int32) -> VideoFieldOrder {
   match raw {
     0 => UnknownValue
     1 => TopFieldFirst
@@ -3197,7 +3326,7 @@ pub fn VideoFieldOrder::from_raw(raw : Int) -> VideoFieldOrder {
 }
 
 ///|
-pub impl Eq for VideoFieldOrder with equal(self, other) {
+pub impl Eq for VideoFieldOrder with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3205,7 +3334,7 @@ pub impl Eq for VideoFieldOrder with equal(self, other) {
 pub extend VideoFieldOrder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoFieldOrder with hash_combine(self, hasher) {
+pub impl Hash for VideoFieldOrder with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3213,7 +3342,7 @@ pub impl Hash for VideoFieldOrder with hash_combine(self, hasher) {
 pub extend VideoFieldOrder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoFieldOrder with output(self, logger) {
+pub impl Show for VideoFieldOrder with fn output(self, logger) {
   let name = match self {
     UnknownValue => "VideoFieldOrder::UnknownValue"
     TopFieldFirst => "VideoFieldOrder::TopFieldFirst"
@@ -3227,7 +3356,7 @@ pub impl Show for VideoFieldOrder with output(self, logger) {
 pub extend VideoFieldOrder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoFieldOrder with to_repr(self) {
+pub impl @debug.Debug for VideoFieldOrder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3236,7 +3365,9 @@ pub extend VideoFieldOrder with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_field_order_from_string_function_VideoFieldOrder(p_0 : String) -> Int = "mbt_gstvideo_gst_video_field_order_from_string"
+extern "C" fn c_gst_video_field_order_from_string_function_VideoFieldOrder(
+  p_0 : String,
+) -> Int32 = "mbt_gstvideo_gst_video_field_order_from_string"
 
 ///|
 /// Convert @order to a #GstVideoFieldOrder
@@ -3248,31 +3379,35 @@ pub fn VideoFieldOrder::from_string(order : String) -> VideoFieldOrder {
 }
 
 ///|
-extern "C" fn c_gst_video_field_order_to_string_function_VideoFieldOrder(p_0 : Int) -> String = "mbt_gstvideo_gst_video_field_order_to_string"
+extern "C" fn c_gst_video_field_order_to_string_function_VideoFieldOrder(
+  p_0 : Int32,
+) -> String = "mbt_gstvideo_gst_video_field_order_to_string"
 
 ///|
 /// Convert @order to its string representation.
 pub fn VideoFieldOrder::to_str(order : VideoFieldOrder) -> String {
-  let raw = c_gst_video_field_order_to_string_function_VideoFieldOrder(order.to_raw())
+  let raw = c_gst_video_field_order_to_string_function_VideoFieldOrder(
+    order.to_raw(),
+  )
   raw
 }
 
 ///|
 /// Extra video flags
 pub(all) struct VideoFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoFlags` bits.
-pub fn VideoFlags::from_raw(raw : UInt) -> VideoFlags {
+pub fn VideoFlags::from_raw(raw : UInt32) -> VideoFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoFlags::empty() -> VideoFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
@@ -3296,28 +3431,28 @@ pub fn VideoFlags::is_empty(self : VideoFlags) -> Bool {
 ///|
 /// Return `self` with every bit in `flag` cleared.
 pub fn VideoFlags::without(self : VideoFlags, flag : VideoFlags) -> VideoFlags {
-  { raw: self.raw & flag.raw.lnot() }
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -3326,39 +3461,39 @@ pub extend VideoFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn VideoFlags::none() -> VideoFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const VIDEOFLAGS_NONE : UInt = 0U
+pub const VIDEOFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// a variable fps is selected, fps_n and fps_d
 /// denote the maximum fps of the video
 pub fn VideoFlags::variable_fps() -> VideoFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// a variable fps is selected, fps_n and fps_d
 /// denote the maximum fps of the video
-pub const VIDEOFLAGS_VARIABLE_FPS : UInt = 1U
+pub const VIDEOFLAGS_VARIABLE_FPS : UInt32 = 1U
 
 ///|
 /// Each color has been scaled by the alpha
 /// value.
 pub fn VideoFlags::premultiplied_alpha() -> VideoFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Each color has been scaled by the alpha
 /// value.
-pub const VIDEOFLAGS_PREMULTIPLIED_ALPHA : UInt = 2U
+pub const VIDEOFLAGS_PREMULTIPLIED_ALPHA : UInt32 = 2U
 
 ///|
-pub impl Eq for VideoFlags with equal(self, other) {
+pub impl Eq for VideoFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -3366,7 +3501,7 @@ pub impl Eq for VideoFlags with equal(self, other) {
 pub extend VideoFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -3374,7 +3509,7 @@ pub impl Hash for VideoFlags with hash_combine(self, hasher) {
 pub extend VideoFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoFlags with output(self, logger) {
+pub impl Show for VideoFlags with fn output(self, logger) {
   logger.write_string("VideoFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -3382,7 +3517,7 @@ pub impl Show for VideoFlags with output(self, logger) {
 pub extend VideoFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoFlags with to_repr(self) {
+pub impl @debug.Debug for VideoFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3526,12 +3661,12 @@ pub(all) enum VideoFormat {
   Gbr16le
   Gbr16be
   Rbga
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoFormat` value.
-pub fn VideoFormat::to_raw(self : VideoFormat) -> Int {
+pub fn VideoFormat::to_raw(self : VideoFormat) -> Int32 {
   match self {
     UnknownValue => 0
     Encoded => 1
@@ -3673,7 +3808,7 @@ pub fn VideoFormat::to_raw(self : VideoFormat) -> Int {
 
 ///|
 /// Map a C `GstVideoFormat` value; unknown values become `Unknown(raw)`.
-pub fn VideoFormat::from_raw(raw : Int) -> VideoFormat {
+pub fn VideoFormat::from_raw(raw : Int32) -> VideoFormat {
   match raw {
     0 => UnknownValue
     1 => Encoded
@@ -3814,7 +3949,7 @@ pub fn VideoFormat::from_raw(raw : Int) -> VideoFormat {
 }
 
 ///|
-pub impl Eq for VideoFormat with equal(self, other) {
+pub impl Eq for VideoFormat with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -3822,7 +3957,7 @@ pub impl Eq for VideoFormat with equal(self, other) {
 pub extend VideoFormat with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoFormat with hash_combine(self, hasher) {
+pub impl Hash for VideoFormat with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -3830,7 +3965,7 @@ pub impl Hash for VideoFormat with hash_combine(self, hasher) {
 pub extend VideoFormat with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoFormat with output(self, logger) {
+pub impl Show for VideoFormat with fn output(self, logger) {
   let name = match self {
     UnknownValue => "VideoFormat::UnknownValue"
     Encoded => "VideoFormat::Encoded"
@@ -3975,7 +4110,7 @@ pub impl Show for VideoFormat with output(self, logger) {
 pub extend VideoFormat with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoFormat with to_repr(self) {
+pub impl @debug.Debug for VideoFormat with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -3983,29 +4118,51 @@ pub impl @debug.Debug for VideoFormat with to_repr(self) {
 pub extend VideoFormat with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_gst_video_format_from_fourcc_function_VideoFormat(p_0 : UInt) -> Int = "mbt_gstvideo_gst_video_format_from_fourcc"
+extern "C" fn c_gst_video_format_from_fourcc_function_VideoFormat(
+  p_0 : UInt32,
+) -> Int32 = "mbt_gstvideo_gst_video_format_from_fourcc"
 
 ///|
 /// Converts a FOURCC value into the corresponding #GstVideoFormat.
 /// If the FOURCC cannot be represented by #GstVideoFormat,
-pub fn VideoFormat::from_fourcc(fourcc : UInt) -> VideoFormat {
+pub fn VideoFormat::from_fourcc(fourcc : UInt32) -> VideoFormat {
   let raw = c_gst_video_format_from_fourcc_function_VideoFormat(fourcc)
   VideoFormat::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_gst_video_format_from_masks_function_VideoFormat(p_0 : Int, p_1 : Int, p_2 : Int, p_3 : UInt, p_4 : UInt, p_5 : UInt, p_6 : UInt) -> Int = "mbt_gstvideo_gst_video_format_from_masks"
+extern "C" fn c_gst_video_format_from_masks_function_VideoFormat(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : UInt32,
+  p_4 : UInt32,
+  p_5 : UInt32,
+  p_6 : UInt32,
+) -> Int32 = "mbt_gstvideo_gst_video_format_from_masks"
 
 ///|
 /// Find the #GstVideoFormat for the given parameters.
-pub fn VideoFormat::from_masks(depth : Int, bpp : Int, endianness : Int, red_mask : UInt, green_mask : UInt, blue_mask : UInt, alpha_mask : UInt) -> VideoFormat {
-  let raw = c_gst_video_format_from_masks_function_VideoFormat(depth, bpp, endianness, red_mask, green_mask, blue_mask, alpha_mask)
+pub fn VideoFormat::from_masks(
+  depth : Int32,
+  bpp : Int32,
+  endianness : Int32,
+  red_mask : UInt32,
+  green_mask : UInt32,
+  blue_mask : UInt32,
+  alpha_mask : UInt32,
+) -> VideoFormat {
+  let raw = c_gst_video_format_from_masks_function_VideoFormat(
+    depth, bpp, endianness, red_mask, green_mask, blue_mask, alpha_mask,
+  )
   VideoFormat::from_raw(raw)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_format_from_string_function_VideoFormat(p_0 : String) -> Int = "mbt_gstvideo_gst_video_format_from_string"
+extern "C" fn c_gst_video_format_from_string_function_VideoFormat(
+  p_0 : String,
+) -> Int32 = "mbt_gstvideo_gst_video_format_from_string"
 
 ///|
 /// Convert the @format string to its #GstVideoFormat.
@@ -4017,19 +4174,23 @@ pub fn VideoFormat::from_string(format : String) -> VideoFormat {
 }
 
 ///|
-extern "C" fn c_gst_video_format_to_fourcc_function_VideoFormat(p_0 : Int) -> UInt = "mbt_gstvideo_gst_video_format_to_fourcc"
+extern "C" fn c_gst_video_format_to_fourcc_function_VideoFormat(
+  p_0 : Int32,
+) -> UInt32 = "mbt_gstvideo_gst_video_format_to_fourcc"
 
 ///|
 /// Converts a #GstVideoFormat value into the corresponding FOURCC.  Only
 /// a few YUV formats have corresponding FOURCC values.  If @format has
 /// no corresponding FOURCC value, 0 is returned.
-pub fn VideoFormat::to_fourcc(format : VideoFormat) -> UInt {
+pub fn VideoFormat::to_fourcc(format : VideoFormat) -> UInt32 {
   let raw = c_gst_video_format_to_fourcc_function_VideoFormat(format.to_raw())
   raw
 }
 
 ///|
-extern "C" fn c_gst_video_format_to_string_function_VideoFormat(p_0 : Int) -> String = "mbt_gstvideo_gst_video_format_to_string"
+extern "C" fn c_gst_video_format_to_string_function_VideoFormat(
+  p_0 : Int32,
+) -> String = "mbt_gstvideo_gst_video_format_to_string"
 
 ///|
 /// Returns a string containing a descriptive name for
@@ -4042,30 +4203,36 @@ pub fn VideoFormat::to_str(format : VideoFormat) -> String {
 ///|
 /// The different video flags that a format info can have.
 pub(all) struct VideoFormatFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoFormatFlags` bits.
-pub fn VideoFormatFlags::from_raw(raw : UInt) -> VideoFormatFlags {
+pub fn VideoFormatFlags::from_raw(raw : UInt32) -> VideoFormatFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoFormatFlags::empty() -> VideoFormatFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoFormatFlags::contains(self : VideoFormatFlags, flag : VideoFormatFlags) -> Bool {
+pub fn VideoFormatFlags::contains(
+  self : VideoFormatFlags,
+  flag : VideoFormatFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoFormatFlags::intersects(self : VideoFormatFlags, flag : VideoFormatFlags) -> Bool {
+pub fn VideoFormatFlags::intersects(
+  self : VideoFormatFlags,
+  flag : VideoFormatFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -4077,29 +4244,32 @@ pub fn VideoFormatFlags::is_empty(self : VideoFormatFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoFormatFlags::without(self : VideoFormatFlags, flag : VideoFormatFlags) -> VideoFormatFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoFormatFlags::without(
+  self : VideoFormatFlags,
+  flag : VideoFormatFlags,
+) -> VideoFormatFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoFormatFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoFormatFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoFormatFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoFormatFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoFormatFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoFormatFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoFormatFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoFormatFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -4109,120 +4279,120 @@ pub extend VideoFormatFlags with BitXOr::{lxor}
 /// The video format is YUV, components are numbered
 /// 0=Y, 1=U, 2=V.
 pub fn VideoFormatFlags::yuv() -> VideoFormatFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// The video format is YUV, components are numbered
 /// 0=Y, 1=U, 2=V.
-pub const VIDEOFORMATFLAGS_YUV : UInt = 1U
+pub const VIDEOFORMATFLAGS_YUV : UInt32 = 1U
 
 ///|
 /// The video format is RGB, components are numbered
 /// 0=R, 1=G, 2=B.
 pub fn VideoFormatFlags::rgb() -> VideoFormatFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The video format is RGB, components are numbered
 /// 0=R, 1=G, 2=B.
-pub const VIDEOFORMATFLAGS_RGB : UInt = 2U
+pub const VIDEOFORMATFLAGS_RGB : UInt32 = 2U
 
 ///|
 /// The video is gray, there is one gray component
 /// with index 0.
 pub fn VideoFormatFlags::gray() -> VideoFormatFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// The video is gray, there is one gray component
 /// with index 0.
-pub const VIDEOFORMATFLAGS_GRAY : UInt = 4U
+pub const VIDEOFORMATFLAGS_GRAY : UInt32 = 4U
 
 ///|
 /// The video format has an alpha components with
 /// the number 3.
 pub fn VideoFormatFlags::alpha() -> VideoFormatFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// The video format has an alpha components with
 /// the number 3.
-pub const VIDEOFORMATFLAGS_ALPHA : UInt = 8U
+pub const VIDEOFORMATFLAGS_ALPHA : UInt32 = 8U
 
 ///|
 /// The video format has data stored in little
 /// endianness.
 pub fn VideoFormatFlags::le() -> VideoFormatFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The video format has data stored in little
 /// endianness.
-pub const VIDEOFORMATFLAGS_LE : UInt = 16U
+pub const VIDEOFORMATFLAGS_LE : UInt32 = 16U
 
 ///|
 /// The video format has a palette. The palette
 /// is stored in the second plane and indexes are stored in the first plane.
 pub fn VideoFormatFlags::palette() -> VideoFormatFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// The video format has a palette. The palette
 /// is stored in the second plane and indexes are stored in the first plane.
-pub const VIDEOFORMATFLAGS_PALETTE : UInt = 32U
+pub const VIDEOFORMATFLAGS_PALETTE : UInt32 = 32U
 
 ///|
 /// The video format has a complex layout that
 /// can't be described with the usual information in the #GstVideoFormatInfo.
 pub fn VideoFormatFlags::complex() -> VideoFormatFlags {
-  { raw: 64U }
+  { raw: 64U, }
 }
 
 ///|
 /// The video format has a complex layout that
 /// can't be described with the usual information in the #GstVideoFormatInfo.
-pub const VIDEOFORMATFLAGS_COMPLEX : UInt = 64U
+pub const VIDEOFORMATFLAGS_COMPLEX : UInt32 = 64U
 
 ///|
 /// This format can be used in a
 pub fn VideoFormatFlags::unpack() -> VideoFormatFlags {
-  { raw: 128U }
+  { raw: 128U, }
 }
 
 ///|
 /// This format can be used in a
-pub const VIDEOFORMATFLAGS_UNPACK : UInt = 128U
+pub const VIDEOFORMATFLAGS_UNPACK : UInt32 = 128U
 
 ///|
 /// The format is tiled, there is tiling information
 /// in the last plane.
 pub fn VideoFormatFlags::tiled() -> VideoFormatFlags {
-  { raw: 256U }
+  { raw: 256U, }
 }
 
 ///|
 /// The format is tiled, there is tiling information
 /// in the last plane.
-pub const VIDEOFORMATFLAGS_TILED : UInt = 256U
+pub const VIDEOFORMATFLAGS_TILED : UInt32 = 256U
 
 ///|
 /// The tile size varies per plane according to the subsampling.
 pub fn VideoFormatFlags::subtiles() -> VideoFormatFlags {
-  { raw: 512U }
+  { raw: 512U, }
 }
 
 ///|
 /// The tile size varies per plane according to the subsampling.
-pub const VIDEOFORMATFLAGS_SUBTILES : UInt = 512U
+pub const VIDEOFORMATFLAGS_SUBTILES : UInt32 = 512U
 
 ///|
-pub impl Eq for VideoFormatFlags with equal(self, other) {
+pub impl Eq for VideoFormatFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -4230,7 +4400,7 @@ pub impl Eq for VideoFormatFlags with equal(self, other) {
 pub extend VideoFormatFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoFormatFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoFormatFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -4238,7 +4408,7 @@ pub impl Hash for VideoFormatFlags with hash_combine(self, hasher) {
 pub extend VideoFormatFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoFormatFlags with output(self, logger) {
+pub impl Show for VideoFormatFlags with fn output(self, logger) {
   logger.write_string("VideoFormatFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -4246,7 +4416,7 @@ pub impl Show for VideoFormatFlags with output(self, logger) {
 pub extend VideoFormatFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoFormatFlags with to_repr(self) {
+pub impl @debug.Debug for VideoFormatFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4256,30 +4426,36 @@ pub extend VideoFormatFlags with @debug.Debug::{to_repr}
 ///|
 /// Extra video frame flags
 pub(all) struct VideoFrameFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoFrameFlags` bits.
-pub fn VideoFrameFlags::from_raw(raw : UInt) -> VideoFrameFlags {
+pub fn VideoFrameFlags::from_raw(raw : UInt32) -> VideoFrameFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoFrameFlags::empty() -> VideoFrameFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoFrameFlags::contains(self : VideoFrameFlags, flag : VideoFrameFlags) -> Bool {
+pub fn VideoFrameFlags::contains(
+  self : VideoFrameFlags,
+  flag : VideoFrameFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoFrameFlags::intersects(self : VideoFrameFlags, flag : VideoFrameFlags) -> Bool {
+pub fn VideoFrameFlags::intersects(
+  self : VideoFrameFlags,
+  flag : VideoFrameFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -4291,29 +4467,32 @@ pub fn VideoFrameFlags::is_empty(self : VideoFrameFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoFrameFlags::without(self : VideoFrameFlags, flag : VideoFrameFlags) -> VideoFrameFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoFrameFlags::without(
+  self : VideoFrameFlags,
+  flag : VideoFrameFlags,
+) -> VideoFrameFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoFrameFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoFrameFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoFrameFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoFrameFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoFrameFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoFrameFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoFrameFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoFrameFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -4322,111 +4501,111 @@ pub extend VideoFrameFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn VideoFrameFlags::none() -> VideoFrameFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const VIDEOFRAMEFLAGS_NONE : UInt = 0U
+pub const VIDEOFRAMEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// The video frame is interlaced. In mixed
 /// interlace-mode, this flag specifies if the frame is interlaced or
 /// progressive.
 pub fn VideoFrameFlags::interlaced() -> VideoFrameFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// The video frame is interlaced. In mixed
 /// interlace-mode, this flag specifies if the frame is interlaced or
 /// progressive.
-pub const VIDEOFRAMEFLAGS_INTERLACED : UInt = 1U
+pub const VIDEOFRAMEFLAGS_INTERLACED : UInt32 = 1U
 
 ///|
 /// The video frame has the top field first
 pub fn VideoFrameFlags::tff() -> VideoFrameFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The video frame has the top field first
-pub const VIDEOFRAMEFLAGS_TFF : UInt = 2U
+pub const VIDEOFRAMEFLAGS_TFF : UInt32 = 2U
 
 ///|
 /// The video frame has the repeat flag
 pub fn VideoFrameFlags::rff() -> VideoFrameFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// The video frame has the repeat flag
-pub const VIDEOFRAMEFLAGS_RFF : UInt = 4U
+pub const VIDEOFRAMEFLAGS_RFF : UInt32 = 4U
 
 ///|
 /// The video frame has one field
 pub fn VideoFrameFlags::onefield() -> VideoFrameFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// The video frame has one field
-pub const VIDEOFRAMEFLAGS_ONEFIELD : UInt = 8U
+pub const VIDEOFRAMEFLAGS_ONEFIELD : UInt32 = 8U
 
 ///|
 /// The video contains one or
 /// more non-mono views
 pub fn VideoFrameFlags::multiple_view() -> VideoFrameFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The video contains one or
 /// more non-mono views
-pub const VIDEOFRAMEFLAGS_MULTIPLE_VIEW : UInt = 16U
+pub const VIDEOFRAMEFLAGS_MULTIPLE_VIEW : UInt32 = 16U
 
 ///|
 /// The video frame is the first
 /// in a set of corresponding views provided as sequential frames.
 pub fn VideoFrameFlags::first_in_bundle() -> VideoFrameFlags {
-  { raw: 32U }
+  { raw: 32U, }
 }
 
 ///|
 /// The video frame is the first
 /// in a set of corresponding views provided as sequential frames.
-pub const VIDEOFRAMEFLAGS_FIRST_IN_BUNDLE : UInt = 32U
+pub const VIDEOFRAMEFLAGS_FIRST_IN_BUNDLE : UInt32 = 32U
 
 ///|
 /// The video frame has the top field only. This
 /// is the same as GST_VIDEO_FRAME_FLAG_TFF | GST_VIDEO_FRAME_FLAG_ONEFIELD
 /// (Since: 1.16).
 pub fn VideoFrameFlags::top_field() -> VideoFrameFlags {
-  { raw: 10U }
+  { raw: 10U, }
 }
 
 ///|
 /// The video frame has the top field only. This
 /// is the same as GST_VIDEO_FRAME_FLAG_TFF | GST_VIDEO_FRAME_FLAG_ONEFIELD
 /// (Since: 1.16).
-pub const VIDEOFRAMEFLAGS_TOP_FIELD : UInt = 10U
+pub const VIDEOFRAMEFLAGS_TOP_FIELD : UInt32 = 10U
 
 ///|
 /// The video frame has the bottom field
 /// only. This is the same as GST_VIDEO_FRAME_FLAG_ONEFIELD
 /// (GST_VIDEO_FRAME_FLAG_TFF flag unset) (Since: 1.16).
 pub fn VideoFrameFlags::bottom_field() -> VideoFrameFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// The video frame has the bottom field
 /// only. This is the same as GST_VIDEO_FRAME_FLAG_ONEFIELD
 /// (GST_VIDEO_FRAME_FLAG_TFF flag unset) (Since: 1.16).
-pub const VIDEOFRAMEFLAGS_BOTTOM_FIELD : UInt = 8U
+pub const VIDEOFRAMEFLAGS_BOTTOM_FIELD : UInt32 = 8U
 
 ///|
-pub impl Eq for VideoFrameFlags with equal(self, other) {
+pub impl Eq for VideoFrameFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -4434,7 +4613,7 @@ pub impl Eq for VideoFrameFlags with equal(self, other) {
 pub extend VideoFrameFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoFrameFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoFrameFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -4442,7 +4621,7 @@ pub impl Hash for VideoFrameFlags with hash_combine(self, hasher) {
 pub extend VideoFrameFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoFrameFlags with output(self, logger) {
+pub impl Show for VideoFrameFlags with fn output(self, logger) {
   logger.write_string("VideoFrameFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -4450,7 +4629,7 @@ pub impl Show for VideoFrameFlags with output(self, logger) {
 pub extend VideoFrameFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoFrameFlags with to_repr(self) {
+pub impl @debug.Debug for VideoFrameFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4460,30 +4639,36 @@ pub extend VideoFrameFlags with @debug.Debug::{to_repr}
 ///|
 /// Additional mapping flags for gst_video_frame_map().
 pub(all) struct VideoFrameMapFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoFrameMapFlags` bits.
-pub fn VideoFrameMapFlags::from_raw(raw : UInt) -> VideoFrameMapFlags {
+pub fn VideoFrameMapFlags::from_raw(raw : UInt32) -> VideoFrameMapFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoFrameMapFlags::empty() -> VideoFrameMapFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoFrameMapFlags::contains(self : VideoFrameMapFlags, flag : VideoFrameMapFlags) -> Bool {
+pub fn VideoFrameMapFlags::contains(
+  self : VideoFrameMapFlags,
+  flag : VideoFrameMapFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoFrameMapFlags::intersects(self : VideoFrameMapFlags, flag : VideoFrameMapFlags) -> Bool {
+pub fn VideoFrameMapFlags::intersects(
+  self : VideoFrameMapFlags,
+  flag : VideoFrameMapFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -4495,29 +4680,32 @@ pub fn VideoFrameMapFlags::is_empty(self : VideoFrameMapFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoFrameMapFlags::without(self : VideoFrameMapFlags, flag : VideoFrameMapFlags) -> VideoFrameMapFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoFrameMapFlags::without(
+  self : VideoFrameMapFlags,
+  flag : VideoFrameMapFlags,
+) -> VideoFrameMapFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoFrameMapFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoFrameMapFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoFrameMapFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoFrameMapFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoFrameMapFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoFrameMapFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoFrameMapFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoFrameMapFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -4528,27 +4716,27 @@ pub extend VideoFrameMapFlags with BitXOr::{lxor}
 /// the GstVideoFrame. This makes sure that the buffer stays
 /// writable while the frame is mapped, but requires that the
 pub fn VideoFrameMapFlags::no_ref() -> VideoFrameMapFlags {
-  { raw: 65536U }
+  { raw: 65536U, }
 }
 
 ///|
 /// Don't take another reference of the buffer and store it in
 /// the GstVideoFrame. This makes sure that the buffer stays
 /// writable while the frame is mapped, but requires that the
-pub const VIDEOFRAMEMAPFLAGS_NO_REF : UInt = 65536U
+pub const VIDEOFRAMEMAPFLAGS_NO_REF : UInt32 = 65536U
 
 ///|
 /// Offset to define more flags
 pub fn VideoFrameMapFlags::last() -> VideoFrameMapFlags {
-  { raw: 16777216U }
+  { raw: 16777216U, }
 }
 
 ///|
 /// Offset to define more flags
-pub const VIDEOFRAMEMAPFLAGS_LAST : UInt = 16777216U
+pub const VIDEOFRAMEMAPFLAGS_LAST : UInt32 = 16777216U
 
 ///|
-pub impl Eq for VideoFrameMapFlags with equal(self, other) {
+pub impl Eq for VideoFrameMapFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -4556,7 +4744,7 @@ pub impl Eq for VideoFrameMapFlags with equal(self, other) {
 pub extend VideoFrameMapFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoFrameMapFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoFrameMapFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -4564,7 +4752,7 @@ pub impl Hash for VideoFrameMapFlags with hash_combine(self, hasher) {
 pub extend VideoFrameMapFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoFrameMapFlags with output(self, logger) {
+pub impl Show for VideoFrameMapFlags with fn output(self, logger) {
   logger.write_string("VideoFrameMapFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -4572,7 +4760,7 @@ pub impl Show for VideoFrameMapFlags with output(self, logger) {
 pub extend VideoFrameMapFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoFrameMapFlags with to_repr(self) {
+pub impl @debug.Debug for VideoFrameMapFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4586,12 +4774,14 @@ pub(all) enum VideoGLTextureOrientation {
   NormalYFlip
   FlipYNormal
   FlipYFlip
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoGLTextureOrientation` value.
-pub fn VideoGLTextureOrientation::to_raw(self : VideoGLTextureOrientation) -> Int {
+pub fn VideoGLTextureOrientation::to_raw(
+  self : VideoGLTextureOrientation,
+) -> Int32 {
   match self {
     NormalYNormal => 0
     NormalYFlip => 1
@@ -4603,7 +4793,9 @@ pub fn VideoGLTextureOrientation::to_raw(self : VideoGLTextureOrientation) -> In
 
 ///|
 /// Map a C `GstVideoGLTextureOrientation` value; unknown values become `Unknown(raw)`.
-pub fn VideoGLTextureOrientation::from_raw(raw : Int) -> VideoGLTextureOrientation {
+pub fn VideoGLTextureOrientation::from_raw(
+  raw : Int32,
+) -> VideoGLTextureOrientation {
   match raw {
     0 => NormalYNormal
     1 => NormalYFlip
@@ -4614,7 +4806,7 @@ pub fn VideoGLTextureOrientation::from_raw(raw : Int) -> VideoGLTextureOrientati
 }
 
 ///|
-pub impl Eq for VideoGLTextureOrientation with equal(self, other) {
+pub impl Eq for VideoGLTextureOrientation with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4622,7 +4814,7 @@ pub impl Eq for VideoGLTextureOrientation with equal(self, other) {
 pub extend VideoGLTextureOrientation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoGLTextureOrientation with hash_combine(self, hasher) {
+pub impl Hash for VideoGLTextureOrientation with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4630,7 +4822,7 @@ pub impl Hash for VideoGLTextureOrientation with hash_combine(self, hasher) {
 pub extend VideoGLTextureOrientation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoGLTextureOrientation with output(self, logger) {
+pub impl Show for VideoGLTextureOrientation with fn output(self, logger) {
   let name = match self {
     NormalYNormal => "VideoGLTextureOrientation::NormalYNormal"
     NormalYFlip => "VideoGLTextureOrientation::NormalYFlip"
@@ -4645,7 +4837,7 @@ pub impl Show for VideoGLTextureOrientation with output(self, logger) {
 pub extend VideoGLTextureOrientation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoGLTextureOrientation with to_repr(self) {
+pub impl @debug.Debug for VideoGLTextureOrientation with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4662,12 +4854,12 @@ pub(all) enum VideoGLTextureType {
   Rgba
   R
   Rg
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoGLTextureType` value.
-pub fn VideoGLTextureType::to_raw(self : VideoGLTextureType) -> Int {
+pub fn VideoGLTextureType::to_raw(self : VideoGLTextureType) -> Int32 {
   match self {
     Luminance => 0
     LuminanceAlpha => 1
@@ -4682,7 +4874,7 @@ pub fn VideoGLTextureType::to_raw(self : VideoGLTextureType) -> Int {
 
 ///|
 /// Map a C `GstVideoGLTextureType` value; unknown values become `Unknown(raw)`.
-pub fn VideoGLTextureType::from_raw(raw : Int) -> VideoGLTextureType {
+pub fn VideoGLTextureType::from_raw(raw : Int32) -> VideoGLTextureType {
   match raw {
     0 => Luminance
     1 => LuminanceAlpha
@@ -4696,7 +4888,7 @@ pub fn VideoGLTextureType::from_raw(raw : Int) -> VideoGLTextureType {
 }
 
 ///|
-pub impl Eq for VideoGLTextureType with equal(self, other) {
+pub impl Eq for VideoGLTextureType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4704,7 +4896,7 @@ pub impl Eq for VideoGLTextureType with equal(self, other) {
 pub extend VideoGLTextureType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoGLTextureType with hash_combine(self, hasher) {
+pub impl Hash for VideoGLTextureType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4712,7 +4904,7 @@ pub impl Hash for VideoGLTextureType with hash_combine(self, hasher) {
 pub extend VideoGLTextureType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoGLTextureType with output(self, logger) {
+pub impl Show for VideoGLTextureType with fn output(self, logger) {
   let name = match self {
     Luminance => "VideoGLTextureType::Luminance"
     LuminanceAlpha => "VideoGLTextureType::LuminanceAlpha"
@@ -4730,7 +4922,7 @@ pub impl Show for VideoGLTextureType with output(self, logger) {
 pub extend VideoGLTextureType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoGLTextureType with to_repr(self) {
+pub impl @debug.Debug for VideoGLTextureType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4741,12 +4933,12 @@ pub extend VideoGLTextureType with @debug.Debug::{to_repr}
 pub(all) enum VideoGammaMode {
   None
   Remap
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoGammaMode` value.
-pub fn VideoGammaMode::to_raw(self : VideoGammaMode) -> Int {
+pub fn VideoGammaMode::to_raw(self : VideoGammaMode) -> Int32 {
   match self {
     None => 0
     Remap => 1
@@ -4756,7 +4948,7 @@ pub fn VideoGammaMode::to_raw(self : VideoGammaMode) -> Int {
 
 ///|
 /// Map a C `GstVideoGammaMode` value; unknown values become `Unknown(raw)`.
-pub fn VideoGammaMode::from_raw(raw : Int) -> VideoGammaMode {
+pub fn VideoGammaMode::from_raw(raw : Int32) -> VideoGammaMode {
   match raw {
     0 => None
     1 => Remap
@@ -4765,7 +4957,7 @@ pub fn VideoGammaMode::from_raw(raw : Int) -> VideoGammaMode {
 }
 
 ///|
-pub impl Eq for VideoGammaMode with equal(self, other) {
+pub impl Eq for VideoGammaMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4773,7 +4965,7 @@ pub impl Eq for VideoGammaMode with equal(self, other) {
 pub extend VideoGammaMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoGammaMode with hash_combine(self, hasher) {
+pub impl Hash for VideoGammaMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4781,7 +4973,7 @@ pub impl Hash for VideoGammaMode with hash_combine(self, hasher) {
 pub extend VideoGammaMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoGammaMode with output(self, logger) {
+pub impl Show for VideoGammaMode with fn output(self, logger) {
   let name = match self {
     None => "VideoGammaMode::None"
     Remap => "VideoGammaMode::Remap"
@@ -4794,7 +4986,7 @@ pub impl Show for VideoGammaMode with output(self, logger) {
 pub extend VideoGammaMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoGammaMode with to_repr(self) {
+pub impl @debug.Debug for VideoGammaMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4810,12 +5002,12 @@ pub(all) enum VideoInterlaceMode {
   Mixed
   Fields
   Alternate
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoInterlaceMode` value.
-pub fn VideoInterlaceMode::to_raw(self : VideoInterlaceMode) -> Int {
+pub fn VideoInterlaceMode::to_raw(self : VideoInterlaceMode) -> Int32 {
   match self {
     Progressive => 0
     Interleaved => 1
@@ -4828,7 +5020,7 @@ pub fn VideoInterlaceMode::to_raw(self : VideoInterlaceMode) -> Int {
 
 ///|
 /// Map a C `GstVideoInterlaceMode` value; unknown values become `Unknown(raw)`.
-pub fn VideoInterlaceMode::from_raw(raw : Int) -> VideoInterlaceMode {
+pub fn VideoInterlaceMode::from_raw(raw : Int32) -> VideoInterlaceMode {
   match raw {
     0 => Progressive
     1 => Interleaved
@@ -4840,7 +5032,7 @@ pub fn VideoInterlaceMode::from_raw(raw : Int) -> VideoInterlaceMode {
 }
 
 ///|
-pub impl Eq for VideoInterlaceMode with equal(self, other) {
+pub impl Eq for VideoInterlaceMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4848,7 +5040,7 @@ pub impl Eq for VideoInterlaceMode with equal(self, other) {
 pub extend VideoInterlaceMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoInterlaceMode with hash_combine(self, hasher) {
+pub impl Hash for VideoInterlaceMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4856,7 +5048,7 @@ pub impl Hash for VideoInterlaceMode with hash_combine(self, hasher) {
 pub extend VideoInterlaceMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoInterlaceMode with output(self, logger) {
+pub impl Show for VideoInterlaceMode with fn output(self, logger) {
   let name = match self {
     Progressive => "VideoInterlaceMode::Progressive"
     Interleaved => "VideoInterlaceMode::Interleaved"
@@ -4872,7 +5064,7 @@ pub impl Show for VideoInterlaceMode with output(self, logger) {
 pub extend VideoInterlaceMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoInterlaceMode with to_repr(self) {
+pub impl @debug.Debug for VideoInterlaceMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4881,24 +5073,32 @@ pub extend VideoInterlaceMode with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_interlace_mode_from_string_function_VideoInterlaceMode(p_0 : String) -> Int = "mbt_gstvideo_gst_video_interlace_mode_from_string"
+extern "C" fn c_gst_video_interlace_mode_from_string_function_VideoInterlaceMode(
+  p_0 : String,
+) -> Int32 = "mbt_gstvideo_gst_video_interlace_mode_from_string"
 
 ///|
 /// Convert @mode to a #GstVideoInterlaceMode
 pub fn VideoInterlaceMode::from_string(mode : String) -> VideoInterlaceMode {
   let arg_0 = mode
-  let raw = c_gst_video_interlace_mode_from_string_function_VideoInterlaceMode(arg_0)
+  let raw = c_gst_video_interlace_mode_from_string_function_VideoInterlaceMode(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   VideoInterlaceMode::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_gst_video_interlace_mode_to_string_function_VideoInterlaceMode(p_0 : Int) -> String = "mbt_gstvideo_gst_video_interlace_mode_to_string"
+extern "C" fn c_gst_video_interlace_mode_to_string_function_VideoInterlaceMode(
+  p_0 : Int32,
+) -> String = "mbt_gstvideo_gst_video_interlace_mode_to_string"
 
 ///|
 /// Convert @mode to its string representation.
 pub fn VideoInterlaceMode::to_str(mode : VideoInterlaceMode) -> String {
-  let raw = c_gst_video_interlace_mode_to_string_function_VideoInterlaceMode(mode.to_raw())
+  let raw = c_gst_video_interlace_mode_to_string_function_VideoInterlaceMode(
+    mode.to_raw(),
+  )
   raw
 }
 
@@ -4909,12 +5109,12 @@ pub(all) enum VideoMatrixMode {
   InputOnly
   OutputOnly
   None
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoMatrixMode` value.
-pub fn VideoMatrixMode::to_raw(self : VideoMatrixMode) -> Int {
+pub fn VideoMatrixMode::to_raw(self : VideoMatrixMode) -> Int32 {
   match self {
     Full => 0
     InputOnly => 1
@@ -4926,7 +5126,7 @@ pub fn VideoMatrixMode::to_raw(self : VideoMatrixMode) -> Int {
 
 ///|
 /// Map a C `GstVideoMatrixMode` value; unknown values become `Unknown(raw)`.
-pub fn VideoMatrixMode::from_raw(raw : Int) -> VideoMatrixMode {
+pub fn VideoMatrixMode::from_raw(raw : Int32) -> VideoMatrixMode {
   match raw {
     0 => Full
     1 => InputOnly
@@ -4937,7 +5137,7 @@ pub fn VideoMatrixMode::from_raw(raw : Int) -> VideoMatrixMode {
 }
 
 ///|
-pub impl Eq for VideoMatrixMode with equal(self, other) {
+pub impl Eq for VideoMatrixMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -4945,7 +5145,7 @@ pub impl Eq for VideoMatrixMode with equal(self, other) {
 pub extend VideoMatrixMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoMatrixMode with hash_combine(self, hasher) {
+pub impl Hash for VideoMatrixMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -4953,7 +5153,7 @@ pub impl Hash for VideoMatrixMode with hash_combine(self, hasher) {
 pub extend VideoMatrixMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoMatrixMode with output(self, logger) {
+pub impl Show for VideoMatrixMode with fn output(self, logger) {
   let name = match self {
     Full => "VideoMatrixMode::Full"
     InputOnly => "VideoMatrixMode::InputOnly"
@@ -4968,7 +5168,7 @@ pub impl Show for VideoMatrixMode with output(self, logger) {
 pub extend VideoMatrixMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoMatrixMode with to_repr(self) {
+pub impl @debug.Debug for VideoMatrixMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -4980,30 +5180,36 @@ pub extend VideoMatrixMode with @debug.Debug::{to_repr}
 /// stereo/multiview stream beyond the frame layout and buffer mapping
 /// that is conveyed in the #GstVideoMultiviewMode.
 pub(all) struct VideoMultiviewFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoMultiviewFlags` bits.
-pub fn VideoMultiviewFlags::from_raw(raw : UInt) -> VideoMultiviewFlags {
+pub fn VideoMultiviewFlags::from_raw(raw : UInt32) -> VideoMultiviewFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoMultiviewFlags::empty() -> VideoMultiviewFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoMultiviewFlags::contains(self : VideoMultiviewFlags, flag : VideoMultiviewFlags) -> Bool {
+pub fn VideoMultiviewFlags::contains(
+  self : VideoMultiviewFlags,
+  flag : VideoMultiviewFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoMultiviewFlags::intersects(self : VideoMultiviewFlags, flag : VideoMultiviewFlags) -> Bool {
+pub fn VideoMultiviewFlags::intersects(
+  self : VideoMultiviewFlags,
+  flag : VideoMultiviewFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -5015,29 +5221,32 @@ pub fn VideoMultiviewFlags::is_empty(self : VideoMultiviewFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoMultiviewFlags::without(self : VideoMultiviewFlags, flag : VideoMultiviewFlags) -> VideoMultiviewFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoMultiviewFlags::without(
+  self : VideoMultiviewFlags,
+  flag : VideoMultiviewFlags,
+) -> VideoMultiviewFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoMultiviewFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoMultiviewFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoMultiviewFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoMultiviewFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoMultiviewFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoMultiviewFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoMultiviewFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoMultiviewFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -5046,103 +5255,103 @@ pub extend VideoMultiviewFlags with BitXOr::{lxor}
 ///|
 /// No flags
 pub fn VideoMultiviewFlags::none() -> VideoMultiviewFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flags
-pub const VIDEOMULTIVIEWFLAGS_NONE : UInt = 0U
+pub const VIDEOMULTIVIEWFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// For stereo streams, the
 /// normal arrangement of left and right views is reversed.
 pub fn VideoMultiviewFlags::right_view_first() -> VideoMultiviewFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// For stereo streams, the
 /// normal arrangement of left and right views is reversed.
-pub const VIDEOMULTIVIEWFLAGS_RIGHT_VIEW_FIRST : UInt = 1U
+pub const VIDEOMULTIVIEWFLAGS_RIGHT_VIEW_FIRST : UInt32 = 1U
 
 ///|
 /// The left view is vertically
 /// mirrored.
 pub fn VideoMultiviewFlags::left_flipped() -> VideoMultiviewFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The left view is vertically
 /// mirrored.
-pub const VIDEOMULTIVIEWFLAGS_LEFT_FLIPPED : UInt = 2U
+pub const VIDEOMULTIVIEWFLAGS_LEFT_FLIPPED : UInt32 = 2U
 
 ///|
 /// The left view is horizontally
 /// mirrored.
 pub fn VideoMultiviewFlags::left_flopped() -> VideoMultiviewFlags {
-  { raw: 4U }
+  { raw: 4U, }
 }
 
 ///|
 /// The left view is horizontally
 /// mirrored.
-pub const VIDEOMULTIVIEWFLAGS_LEFT_FLOPPED : UInt = 4U
+pub const VIDEOMULTIVIEWFLAGS_LEFT_FLOPPED : UInt32 = 4U
 
 ///|
 /// The right view is
 /// vertically mirrored.
 pub fn VideoMultiviewFlags::right_flipped() -> VideoMultiviewFlags {
-  { raw: 8U }
+  { raw: 8U, }
 }
 
 ///|
 /// The right view is
 /// vertically mirrored.
-pub const VIDEOMULTIVIEWFLAGS_RIGHT_FLIPPED : UInt = 8U
+pub const VIDEOMULTIVIEWFLAGS_RIGHT_FLIPPED : UInt32 = 8U
 
 ///|
 /// The right view is
 /// horizontally mirrored.
 pub fn VideoMultiviewFlags::right_flopped() -> VideoMultiviewFlags {
-  { raw: 16U }
+  { raw: 16U, }
 }
 
 ///|
 /// The right view is
 /// horizontally mirrored.
-pub const VIDEOMULTIVIEWFLAGS_RIGHT_FLOPPED : UInt = 16U
+pub const VIDEOMULTIVIEWFLAGS_RIGHT_FLOPPED : UInt32 = 16U
 
 ///|
 /// For frame-packed
 /// multiview modes, indicates that the individual
 /// views have been encoded with half the true width or height
 pub fn VideoMultiviewFlags::half_aspect() -> VideoMultiviewFlags {
-  { raw: 16384U }
+  { raw: 16384U, }
 }
 
 ///|
 /// For frame-packed
 /// multiview modes, indicates that the individual
 /// views have been encoded with half the true width or height
-pub const VIDEOMULTIVIEWFLAGS_HALF_ASPECT : UInt = 16384U
+pub const VIDEOMULTIVIEWFLAGS_HALF_ASPECT : UInt32 = 16384U
 
 ///|
 /// The video stream contains both
 /// mono and multiview portions, signalled on each buffer by the
 /// absence or presence of the @GST_VIDEO_BUFFER_FLAG_MULTIPLE_VIEW
 pub fn VideoMultiviewFlags::mixed_mono() -> VideoMultiviewFlags {
-  { raw: 32768U }
+  { raw: 32768U, }
 }
 
 ///|
 /// The video stream contains both
 /// mono and multiview portions, signalled on each buffer by the
 /// absence or presence of the @GST_VIDEO_BUFFER_FLAG_MULTIPLE_VIEW
-pub const VIDEOMULTIVIEWFLAGS_MIXED_MONO : UInt = 32768U
+pub const VIDEOMULTIVIEWFLAGS_MIXED_MONO : UInt32 = 32768U
 
 ///|
-pub impl Eq for VideoMultiviewFlags with equal(self, other) {
+pub impl Eq for VideoMultiviewFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -5150,7 +5359,7 @@ pub impl Eq for VideoMultiviewFlags with equal(self, other) {
 pub extend VideoMultiviewFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoMultiviewFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoMultiviewFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -5158,7 +5367,7 @@ pub impl Hash for VideoMultiviewFlags with hash_combine(self, hasher) {
 pub extend VideoMultiviewFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoMultiviewFlags with output(self, logger) {
+pub impl Show for VideoMultiviewFlags with fn output(self, logger) {
   logger.write_string("VideoMultiviewFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -5166,7 +5375,7 @@ pub impl Show for VideoMultiviewFlags with output(self, logger) {
 pub extend VideoMultiviewFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoMultiviewFlags with to_repr(self) {
+pub impl @debug.Debug for VideoMultiviewFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5188,12 +5397,14 @@ pub(all) enum VideoMultiviewFramePacking {
   RowInterleaved
   TopBottom
   Checkerboard
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoMultiviewFramePacking` value.
-pub fn VideoMultiviewFramePacking::to_raw(self : VideoMultiviewFramePacking) -> Int {
+pub fn VideoMultiviewFramePacking::to_raw(
+  self : VideoMultiviewFramePacking,
+) -> Int32 {
   match self {
     None => -1
     Mono => 0
@@ -5211,7 +5422,9 @@ pub fn VideoMultiviewFramePacking::to_raw(self : VideoMultiviewFramePacking) -> 
 
 ///|
 /// Map a C `GstVideoMultiviewFramePacking` value; unknown values become `Unknown(raw)`.
-pub fn VideoMultiviewFramePacking::from_raw(raw : Int) -> VideoMultiviewFramePacking {
+pub fn VideoMultiviewFramePacking::from_raw(
+  raw : Int32,
+) -> VideoMultiviewFramePacking {
   match raw {
     -1 => None
     0 => Mono
@@ -5228,7 +5441,7 @@ pub fn VideoMultiviewFramePacking::from_raw(raw : Int) -> VideoMultiviewFramePac
 }
 
 ///|
-pub impl Eq for VideoMultiviewFramePacking with equal(self, other) {
+pub impl Eq for VideoMultiviewFramePacking with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5236,7 +5449,7 @@ pub impl Eq for VideoMultiviewFramePacking with equal(self, other) {
 pub extend VideoMultiviewFramePacking with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoMultiviewFramePacking with hash_combine(self, hasher) {
+pub impl Hash for VideoMultiviewFramePacking with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5244,7 +5457,7 @@ pub impl Hash for VideoMultiviewFramePacking with hash_combine(self, hasher) {
 pub extend VideoMultiviewFramePacking with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoMultiviewFramePacking with output(self, logger) {
+pub impl Show for VideoMultiviewFramePacking with fn output(self, logger) {
   let name = match self {
     None => "VideoMultiviewFramePacking::None"
     Mono => "VideoMultiviewFramePacking::Mono"
@@ -5265,7 +5478,7 @@ pub impl Show for VideoMultiviewFramePacking with output(self, logger) {
 pub extend VideoMultiviewFramePacking with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoMultiviewFramePacking with to_repr(self) {
+pub impl @debug.Debug for VideoMultiviewFramePacking with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5290,12 +5503,12 @@ pub(all) enum VideoMultiviewMode {
   FrameByFrame
   MultiviewFrameByFrame
   Separated
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoMultiviewMode` value.
-pub fn VideoMultiviewMode::to_raw(self : VideoMultiviewMode) -> Int {
+pub fn VideoMultiviewMode::to_raw(self : VideoMultiviewMode) -> Int32 {
   match self {
     None => -1
     Mono => 0
@@ -5316,7 +5529,7 @@ pub fn VideoMultiviewMode::to_raw(self : VideoMultiviewMode) -> Int {
 
 ///|
 /// Map a C `GstVideoMultiviewMode` value; unknown values become `Unknown(raw)`.
-pub fn VideoMultiviewMode::from_raw(raw : Int) -> VideoMultiviewMode {
+pub fn VideoMultiviewMode::from_raw(raw : Int32) -> VideoMultiviewMode {
   match raw {
     -1 => None
     0 => Mono
@@ -5336,7 +5549,7 @@ pub fn VideoMultiviewMode::from_raw(raw : Int) -> VideoMultiviewMode {
 }
 
 ///|
-pub impl Eq for VideoMultiviewMode with equal(self, other) {
+pub impl Eq for VideoMultiviewMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5344,7 +5557,7 @@ pub impl Eq for VideoMultiviewMode with equal(self, other) {
 pub extend VideoMultiviewMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoMultiviewMode with hash_combine(self, hasher) {
+pub impl Hash for VideoMultiviewMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5352,7 +5565,7 @@ pub impl Hash for VideoMultiviewMode with hash_combine(self, hasher) {
 pub extend VideoMultiviewMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoMultiviewMode with output(self, logger) {
+pub impl Show for VideoMultiviewMode with fn output(self, logger) {
   let name = match self {
     None => "VideoMultiviewMode::None"
     Mono => "VideoMultiviewMode::Mono"
@@ -5376,7 +5589,7 @@ pub impl Show for VideoMultiviewMode with output(self, logger) {
 pub extend VideoMultiviewMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoMultiviewMode with to_repr(self) {
+pub impl @debug.Debug for VideoMultiviewMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5385,24 +5598,36 @@ pub extend VideoMultiviewMode with @debug.Debug::{to_repr}
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_multiview_mode_from_caps_string_function_VideoMultiviewMode(p_0 : String) -> Int = "mbt_gstvideo_gst_video_multiview_mode_from_caps_string"
+extern "C" fn c_gst_video_multiview_mode_from_caps_string_function_VideoMultiviewMode(
+  p_0 : String,
+) -> Int32 = "mbt_gstvideo_gst_video_multiview_mode_from_caps_string"
 
 ///|
-pub fn VideoMultiviewMode::from_caps_string(caps_mview_mode : String) -> VideoMultiviewMode {
+pub fn VideoMultiviewMode::from_caps_string(
+  caps_mview_mode : String,
+) -> VideoMultiviewMode {
   let arg_0 = caps_mview_mode
-  let raw = c_gst_video_multiview_mode_from_caps_string_function_VideoMultiviewMode(arg_0)
+  let raw = c_gst_video_multiview_mode_from_caps_string_function_VideoMultiviewMode(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   VideoMultiviewMode::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_gst_video_multiview_mode_to_caps_string_function_VideoMultiviewMode(p_0 : Int) -> String = "mbt_gstvideo_gst_video_multiview_mode_to_caps_string"
+extern "C" fn c_gst_video_multiview_mode_to_caps_string_function_VideoMultiviewMode(
+  p_0 : Int32,
+) -> String = "mbt_gstvideo_gst_video_multiview_mode_to_caps_string"
 
 ///|
 /// Given a #GstVideoMultiviewMode returns the multiview-mode caps string
 /// for insertion into a caps structure
-pub fn VideoMultiviewMode::to_caps_string(mview_mode : VideoMultiviewMode) -> String? {
-  let raw = c_gst_video_multiview_mode_to_caps_string_function_VideoMultiviewMode(mview_mode.to_raw())
+pub fn VideoMultiviewMode::to_caps_string(
+  mview_mode : VideoMultiviewMode,
+) -> String? {
+  let raw = c_gst_video_multiview_mode_to_caps_string_function_VideoMultiviewMode(
+    mview_mode.to_raw(),
+  )
   @LinuxRuntime.string_or_none(raw)
 }
 
@@ -5419,12 +5644,12 @@ pub(all) enum VideoOrientationMethod {
   UrLl
   Auto
   Custom
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoOrientationMethod` value.
-pub fn VideoOrientationMethod::to_raw(self : VideoOrientationMethod) -> Int {
+pub fn VideoOrientationMethod::to_raw(self : VideoOrientationMethod) -> Int32 {
   match self {
     Identity => 0
     V90r => 1
@@ -5442,7 +5667,7 @@ pub fn VideoOrientationMethod::to_raw(self : VideoOrientationMethod) -> Int {
 
 ///|
 /// Map a C `GstVideoOrientationMethod` value; unknown values become `Unknown(raw)`.
-pub fn VideoOrientationMethod::from_raw(raw : Int) -> VideoOrientationMethod {
+pub fn VideoOrientationMethod::from_raw(raw : Int32) -> VideoOrientationMethod {
   match raw {
     0 => Identity
     1 => V90r
@@ -5459,7 +5684,7 @@ pub fn VideoOrientationMethod::from_raw(raw : Int) -> VideoOrientationMethod {
 }
 
 ///|
-pub impl Eq for VideoOrientationMethod with equal(self, other) {
+pub impl Eq for VideoOrientationMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5467,7 +5692,7 @@ pub impl Eq for VideoOrientationMethod with equal(self, other) {
 pub extend VideoOrientationMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoOrientationMethod with hash_combine(self, hasher) {
+pub impl Hash for VideoOrientationMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5475,7 +5700,7 @@ pub impl Hash for VideoOrientationMethod with hash_combine(self, hasher) {
 pub extend VideoOrientationMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoOrientationMethod with output(self, logger) {
+pub impl Show for VideoOrientationMethod with fn output(self, logger) {
   let name = match self {
     Identity => "VideoOrientationMethod::Identity"
     V90r => "VideoOrientationMethod::V90r"
@@ -5496,7 +5721,7 @@ pub impl Show for VideoOrientationMethod with output(self, logger) {
 pub extend VideoOrientationMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoOrientationMethod with to_repr(self) {
+pub impl @debug.Debug for VideoOrientationMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5506,64 +5731,77 @@ pub extend VideoOrientationMethod with @debug.Debug::{to_repr}
 ///|
 /// Overlay format flags.
 pub(all) struct VideoOverlayFormatFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoOverlayFormatFlags` bits.
-pub fn VideoOverlayFormatFlags::from_raw(raw : UInt) -> VideoOverlayFormatFlags {
+pub fn VideoOverlayFormatFlags::from_raw(
+  raw : UInt32,
+) -> VideoOverlayFormatFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoOverlayFormatFlags::empty() -> VideoOverlayFormatFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoOverlayFormatFlags::contains(self : VideoOverlayFormatFlags, flag : VideoOverlayFormatFlags) -> Bool {
+pub fn VideoOverlayFormatFlags::contains(
+  self : VideoOverlayFormatFlags,
+  flag : VideoOverlayFormatFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoOverlayFormatFlags::intersects(self : VideoOverlayFormatFlags, flag : VideoOverlayFormatFlags) -> Bool {
+pub fn VideoOverlayFormatFlags::intersects(
+  self : VideoOverlayFormatFlags,
+  flag : VideoOverlayFormatFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
 ///|
 /// `true` when no flag is set.
-pub fn VideoOverlayFormatFlags::is_empty(self : VideoOverlayFormatFlags) -> Bool {
+pub fn VideoOverlayFormatFlags::is_empty(
+  self : VideoOverlayFormatFlags,
+) -> Bool {
   self.raw == 0U
 }
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoOverlayFormatFlags::without(self : VideoOverlayFormatFlags, flag : VideoOverlayFormatFlags) -> VideoOverlayFormatFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoOverlayFormatFlags::without(
+  self : VideoOverlayFormatFlags,
+  flag : VideoOverlayFormatFlags,
+) -> VideoOverlayFormatFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoOverlayFormatFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoOverlayFormatFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoOverlayFormatFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoOverlayFormatFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoOverlayFormatFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoOverlayFormatFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoOverlayFormatFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoOverlayFormatFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -5572,35 +5810,35 @@ pub extend VideoOverlayFormatFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn VideoOverlayFormatFlags::none() -> VideoOverlayFormatFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const VIDEOOVERLAYFORMATFLAGS_NONE : UInt = 0U
+pub const VIDEOOVERLAYFORMATFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// RGB are premultiplied by A/255.
 pub fn VideoOverlayFormatFlags::premultiplied_alpha() -> VideoOverlayFormatFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// RGB are premultiplied by A/255.
-pub const VIDEOOVERLAYFORMATFLAGS_PREMULTIPLIED_ALPHA : UInt = 1U
+pub const VIDEOOVERLAYFORMATFLAGS_PREMULTIPLIED_ALPHA : UInt32 = 1U
 
 ///|
 /// a global-alpha value != 1 is set.
 pub fn VideoOverlayFormatFlags::global_alpha() -> VideoOverlayFormatFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// a global-alpha value != 1 is set.
-pub const VIDEOOVERLAYFORMATFLAGS_GLOBAL_ALPHA : UInt = 2U
+pub const VIDEOOVERLAYFORMATFLAGS_GLOBAL_ALPHA : UInt32 = 2U
 
 ///|
-pub impl Eq for VideoOverlayFormatFlags with equal(self, other) {
+pub impl Eq for VideoOverlayFormatFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -5608,7 +5846,7 @@ pub impl Eq for VideoOverlayFormatFlags with equal(self, other) {
 pub extend VideoOverlayFormatFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoOverlayFormatFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoOverlayFormatFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -5616,15 +5854,17 @@ pub impl Hash for VideoOverlayFormatFlags with hash_combine(self, hasher) {
 pub extend VideoOverlayFormatFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoOverlayFormatFlags with output(self, logger) {
-  logger.write_string("VideoOverlayFormatFlags(0x\{self.raw.to_string(radix=16)})")
+pub impl Show for VideoOverlayFormatFlags with fn output(self, logger) {
+  logger.write_string(
+    "VideoOverlayFormatFlags(0x\{self.raw.to_string(radix=16)})",
+  )
 }
 
 ///|
 pub extend VideoOverlayFormatFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoOverlayFormatFlags with to_repr(self) {
+pub impl @debug.Debug for VideoOverlayFormatFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5634,30 +5874,36 @@ pub extend VideoOverlayFormatFlags with @debug.Debug::{to_repr}
 ///|
 /// The different flags that can be used when packing and unpacking.
 pub(all) struct VideoPackFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoPackFlags` bits.
-pub fn VideoPackFlags::from_raw(raw : UInt) -> VideoPackFlags {
+pub fn VideoPackFlags::from_raw(raw : UInt32) -> VideoPackFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoPackFlags::empty() -> VideoPackFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoPackFlags::contains(self : VideoPackFlags, flag : VideoPackFlags) -> Bool {
+pub fn VideoPackFlags::contains(
+  self : VideoPackFlags,
+  flag : VideoPackFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoPackFlags::intersects(self : VideoPackFlags, flag : VideoPackFlags) -> Bool {
+pub fn VideoPackFlags::intersects(
+  self : VideoPackFlags,
+  flag : VideoPackFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -5669,29 +5915,32 @@ pub fn VideoPackFlags::is_empty(self : VideoPackFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoPackFlags::without(self : VideoPackFlags, flag : VideoPackFlags) -> VideoPackFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoPackFlags::without(
+  self : VideoPackFlags,
+  flag : VideoPackFlags,
+) -> VideoPackFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoPackFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoPackFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoPackFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoPackFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoPackFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoPackFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoPackFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoPackFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -5700,43 +5949,43 @@ pub extend VideoPackFlags with BitXOr::{lxor}
 ///|
 /// No flag
 pub fn VideoPackFlags::none() -> VideoPackFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flag
-pub const VIDEOPACKFLAGS_NONE : UInt = 0U
+pub const VIDEOPACKFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// When the source has a smaller depth
 /// than the target format, set the least significant bits of the target
 /// to 0. This is likely slightly faster but less accurate. When this flag
 pub fn VideoPackFlags::truncate_range() -> VideoPackFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// When the source has a smaller depth
 /// than the target format, set the least significant bits of the target
 /// to 0. This is likely slightly faster but less accurate. When this flag
-pub const VIDEOPACKFLAGS_TRUNCATE_RANGE : UInt = 1U
+pub const VIDEOPACKFLAGS_TRUNCATE_RANGE : UInt32 = 1U
 
 ///|
 /// The source is interlaced. The unpacked
 /// format will be interlaced as well with each line containing
 /// information from alternating fields. (Since: 1.2)
 pub fn VideoPackFlags::interlaced() -> VideoPackFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// The source is interlaced. The unpacked
 /// format will be interlaced as well with each line containing
 /// information from alternating fields. (Since: 1.2)
-pub const VIDEOPACKFLAGS_INTERLACED : UInt = 2U
+pub const VIDEOPACKFLAGS_INTERLACED : UInt32 = 2U
 
 ///|
-pub impl Eq for VideoPackFlags with equal(self, other) {
+pub impl Eq for VideoPackFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -5744,7 +5993,7 @@ pub impl Eq for VideoPackFlags with equal(self, other) {
 pub extend VideoPackFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoPackFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoPackFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -5752,7 +6001,7 @@ pub impl Hash for VideoPackFlags with hash_combine(self, hasher) {
 pub extend VideoPackFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoPackFlags with output(self, logger) {
+pub impl Show for VideoPackFlags with fn output(self, logger) {
   logger.write_string("VideoPackFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -5760,7 +6009,7 @@ pub impl Show for VideoPackFlags with output(self, logger) {
 pub extend VideoPackFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoPackFlags with to_repr(self) {
+pub impl @debug.Debug for VideoPackFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5773,12 +6022,12 @@ pub(all) enum VideoPrimariesMode {
   None
   MergeOnly
   Fast
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoPrimariesMode` value.
-pub fn VideoPrimariesMode::to_raw(self : VideoPrimariesMode) -> Int {
+pub fn VideoPrimariesMode::to_raw(self : VideoPrimariesMode) -> Int32 {
   match self {
     None => 0
     MergeOnly => 1
@@ -5789,7 +6038,7 @@ pub fn VideoPrimariesMode::to_raw(self : VideoPrimariesMode) -> Int {
 
 ///|
 /// Map a C `GstVideoPrimariesMode` value; unknown values become `Unknown(raw)`.
-pub fn VideoPrimariesMode::from_raw(raw : Int) -> VideoPrimariesMode {
+pub fn VideoPrimariesMode::from_raw(raw : Int32) -> VideoPrimariesMode {
   match raw {
     0 => None
     1 => MergeOnly
@@ -5799,7 +6048,7 @@ pub fn VideoPrimariesMode::from_raw(raw : Int) -> VideoPrimariesMode {
 }
 
 ///|
-pub impl Eq for VideoPrimariesMode with equal(self, other) {
+pub impl Eq for VideoPrimariesMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -5807,7 +6056,7 @@ pub impl Eq for VideoPrimariesMode with equal(self, other) {
 pub extend VideoPrimariesMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoPrimariesMode with hash_combine(self, hasher) {
+pub impl Hash for VideoPrimariesMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -5815,7 +6064,7 @@ pub impl Hash for VideoPrimariesMode with hash_combine(self, hasher) {
 pub extend VideoPrimariesMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoPrimariesMode with output(self, logger) {
+pub impl Show for VideoPrimariesMode with fn output(self, logger) {
   let name = match self {
     None => "VideoPrimariesMode::None"
     MergeOnly => "VideoPrimariesMode::MergeOnly"
@@ -5829,7 +6078,7 @@ pub impl Show for VideoPrimariesMode with output(self, logger) {
 pub extend VideoPrimariesMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoPrimariesMode with to_repr(self) {
+pub impl @debug.Debug for VideoPrimariesMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5839,30 +6088,36 @@ pub extend VideoPrimariesMode with @debug.Debug::{to_repr}
 ///|
 /// Different resampler flags.
 pub(all) struct VideoResamplerFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoResamplerFlags` bits.
-pub fn VideoResamplerFlags::from_raw(raw : UInt) -> VideoResamplerFlags {
+pub fn VideoResamplerFlags::from_raw(raw : UInt32) -> VideoResamplerFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoResamplerFlags::empty() -> VideoResamplerFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoResamplerFlags::contains(self : VideoResamplerFlags, flag : VideoResamplerFlags) -> Bool {
+pub fn VideoResamplerFlags::contains(
+  self : VideoResamplerFlags,
+  flag : VideoResamplerFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoResamplerFlags::intersects(self : VideoResamplerFlags, flag : VideoResamplerFlags) -> Bool {
+pub fn VideoResamplerFlags::intersects(
+  self : VideoResamplerFlags,
+  flag : VideoResamplerFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -5874,29 +6129,32 @@ pub fn VideoResamplerFlags::is_empty(self : VideoResamplerFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoResamplerFlags::without(self : VideoResamplerFlags, flag : VideoResamplerFlags) -> VideoResamplerFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoResamplerFlags::without(
+  self : VideoResamplerFlags,
+  flag : VideoResamplerFlags,
+) -> VideoResamplerFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoResamplerFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoResamplerFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoResamplerFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoResamplerFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoResamplerFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoResamplerFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoResamplerFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoResamplerFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -5905,29 +6163,29 @@ pub extend VideoResamplerFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn VideoResamplerFlags::none() -> VideoResamplerFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const VIDEORESAMPLERFLAGS_NONE : UInt = 0U
+pub const VIDEORESAMPLERFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// when no taps are given, half the
 /// number of calculated taps. This can be used when making scalers
 /// for the different fields of an interlaced picture. Since: 1.10
 pub fn VideoResamplerFlags::half_taps() -> VideoResamplerFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// when no taps are given, half the
 /// number of calculated taps. This can be used when making scalers
 /// for the different fields of an interlaced picture. Since: 1.10
-pub const VIDEORESAMPLERFLAGS_HALF_TAPS : UInt = 1U
+pub const VIDEORESAMPLERFLAGS_HALF_TAPS : UInt32 = 1U
 
 ///|
-pub impl Eq for VideoResamplerFlags with equal(self, other) {
+pub impl Eq for VideoResamplerFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -5935,7 +6193,7 @@ pub impl Eq for VideoResamplerFlags with equal(self, other) {
 pub extend VideoResamplerFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoResamplerFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoResamplerFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -5943,7 +6201,7 @@ pub impl Hash for VideoResamplerFlags with hash_combine(self, hasher) {
 pub extend VideoResamplerFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoResamplerFlags with output(self, logger) {
+pub impl Show for VideoResamplerFlags with fn output(self, logger) {
   logger.write_string("VideoResamplerFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -5951,7 +6209,7 @@ pub impl Show for VideoResamplerFlags with output(self, logger) {
 pub extend VideoResamplerFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoResamplerFlags with to_repr(self) {
+pub impl @debug.Debug for VideoResamplerFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -5966,12 +6224,12 @@ pub(all) enum VideoResamplerMethod {
   Cubic
   Sinc
   Lanczos
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoResamplerMethod` value.
-pub fn VideoResamplerMethod::to_raw(self : VideoResamplerMethod) -> Int {
+pub fn VideoResamplerMethod::to_raw(self : VideoResamplerMethod) -> Int32 {
   match self {
     Nearest => 0
     Linear => 1
@@ -5984,7 +6242,7 @@ pub fn VideoResamplerMethod::to_raw(self : VideoResamplerMethod) -> Int {
 
 ///|
 /// Map a C `GstVideoResamplerMethod` value; unknown values become `Unknown(raw)`.
-pub fn VideoResamplerMethod::from_raw(raw : Int) -> VideoResamplerMethod {
+pub fn VideoResamplerMethod::from_raw(raw : Int32) -> VideoResamplerMethod {
   match raw {
     0 => Nearest
     1 => Linear
@@ -5996,7 +6254,7 @@ pub fn VideoResamplerMethod::from_raw(raw : Int) -> VideoResamplerMethod {
 }
 
 ///|
-pub impl Eq for VideoResamplerMethod with equal(self, other) {
+pub impl Eq for VideoResamplerMethod with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6004,7 +6262,7 @@ pub impl Eq for VideoResamplerMethod with equal(self, other) {
 pub extend VideoResamplerMethod with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoResamplerMethod with hash_combine(self, hasher) {
+pub impl Hash for VideoResamplerMethod with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6012,7 +6270,7 @@ pub impl Hash for VideoResamplerMethod with hash_combine(self, hasher) {
 pub extend VideoResamplerMethod with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoResamplerMethod with output(self, logger) {
+pub impl Show for VideoResamplerMethod with fn output(self, logger) {
   let name = match self {
     Nearest => "VideoResamplerMethod::Nearest"
     Linear => "VideoResamplerMethod::Linear"
@@ -6028,7 +6286,7 @@ pub impl Show for VideoResamplerMethod with output(self, logger) {
 pub extend VideoResamplerMethod with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoResamplerMethod with to_repr(self) {
+pub impl @debug.Debug for VideoResamplerMethod with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6038,30 +6296,36 @@ pub extend VideoResamplerMethod with @debug.Debug::{to_repr}
 ///|
 /// Different scale flags.
 pub(all) struct VideoScalerFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoScalerFlags` bits.
-pub fn VideoScalerFlags::from_raw(raw : UInt) -> VideoScalerFlags {
+pub fn VideoScalerFlags::from_raw(raw : UInt32) -> VideoScalerFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoScalerFlags::empty() -> VideoScalerFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoScalerFlags::contains(self : VideoScalerFlags, flag : VideoScalerFlags) -> Bool {
+pub fn VideoScalerFlags::contains(
+  self : VideoScalerFlags,
+  flag : VideoScalerFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoScalerFlags::intersects(self : VideoScalerFlags, flag : VideoScalerFlags) -> Bool {
+pub fn VideoScalerFlags::intersects(
+  self : VideoScalerFlags,
+  flag : VideoScalerFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -6073,29 +6337,32 @@ pub fn VideoScalerFlags::is_empty(self : VideoScalerFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoScalerFlags::without(self : VideoScalerFlags, flag : VideoScalerFlags) -> VideoScalerFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoScalerFlags::without(
+  self : VideoScalerFlags,
+  flag : VideoScalerFlags,
+) -> VideoScalerFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoScalerFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoScalerFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoScalerFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoScalerFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoScalerFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoScalerFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoScalerFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoScalerFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -6104,25 +6371,25 @@ pub extend VideoScalerFlags with BitXOr::{lxor}
 ///|
 /// no flags
 pub fn VideoScalerFlags::none() -> VideoScalerFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// no flags
-pub const VIDEOSCALERFLAGS_NONE : UInt = 0U
+pub const VIDEOSCALERFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Set up a scaler for interlaced content
 pub fn VideoScalerFlags::interlaced() -> VideoScalerFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Set up a scaler for interlaced content
-pub const VIDEOSCALERFLAGS_INTERLACED : UInt = 1U
+pub const VIDEOSCALERFLAGS_INTERLACED : UInt32 = 1U
 
 ///|
-pub impl Eq for VideoScalerFlags with equal(self, other) {
+pub impl Eq for VideoScalerFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -6130,7 +6397,7 @@ pub impl Eq for VideoScalerFlags with equal(self, other) {
 pub extend VideoScalerFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoScalerFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoScalerFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -6138,7 +6405,7 @@ pub impl Hash for VideoScalerFlags with hash_combine(self, hasher) {
 pub extend VideoScalerFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoScalerFlags with output(self, logger) {
+pub impl Show for VideoScalerFlags with fn output(self, logger) {
   logger.write_string("VideoScalerFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -6146,7 +6413,7 @@ pub impl Show for VideoScalerFlags with output(self, logger) {
 pub extend VideoScalerFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoScalerFlags with to_repr(self) {
+pub impl @debug.Debug for VideoScalerFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6159,12 +6426,12 @@ pub(all) enum VideoTileMode {
   UnknownValue
   Zflipz2x2
   Linear
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoTileMode` value.
-pub fn VideoTileMode::to_raw(self : VideoTileMode) -> Int {
+pub fn VideoTileMode::to_raw(self : VideoTileMode) -> Int32 {
   match self {
     UnknownValue => 0
     Zflipz2x2 => 65536
@@ -6175,7 +6442,7 @@ pub fn VideoTileMode::to_raw(self : VideoTileMode) -> Int {
 
 ///|
 /// Map a C `GstVideoTileMode` value; unknown values become `Unknown(raw)`.
-pub fn VideoTileMode::from_raw(raw : Int) -> VideoTileMode {
+pub fn VideoTileMode::from_raw(raw : Int32) -> VideoTileMode {
   match raw {
     0 => UnknownValue
     65536 => Zflipz2x2
@@ -6185,7 +6452,7 @@ pub fn VideoTileMode::from_raw(raw : Int) -> VideoTileMode {
 }
 
 ///|
-pub impl Eq for VideoTileMode with equal(self, other) {
+pub impl Eq for VideoTileMode with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6193,7 +6460,7 @@ pub impl Eq for VideoTileMode with equal(self, other) {
 pub extend VideoTileMode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTileMode with hash_combine(self, hasher) {
+pub impl Hash for VideoTileMode with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6201,7 +6468,7 @@ pub impl Hash for VideoTileMode with hash_combine(self, hasher) {
 pub extend VideoTileMode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTileMode with output(self, logger) {
+pub impl Show for VideoTileMode with fn output(self, logger) {
   let name = match self {
     UnknownValue => "VideoTileMode::UnknownValue"
     Zflipz2x2 => "VideoTileMode::Zflipz2x2"
@@ -6215,7 +6482,7 @@ pub impl Show for VideoTileMode with output(self, logger) {
 pub extend VideoTileMode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTileMode with to_repr(self) {
+pub impl @debug.Debug for VideoTileMode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6226,12 +6493,12 @@ pub extend VideoTileMode with @debug.Debug::{to_repr}
 /// Enum value describing the most common tiling types.
 pub(all) enum VideoTileType {
   Indexed
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoTileType` value.
-pub fn VideoTileType::to_raw(self : VideoTileType) -> Int {
+pub fn VideoTileType::to_raw(self : VideoTileType) -> Int32 {
   match self {
     Indexed => 0
     Unknown(v) => v
@@ -6240,7 +6507,7 @@ pub fn VideoTileType::to_raw(self : VideoTileType) -> Int {
 
 ///|
 /// Map a C `GstVideoTileType` value; unknown values become `Unknown(raw)`.
-pub fn VideoTileType::from_raw(raw : Int) -> VideoTileType {
+pub fn VideoTileType::from_raw(raw : Int32) -> VideoTileType {
   match raw {
     0 => Indexed
     v => Unknown(v)
@@ -6248,7 +6515,7 @@ pub fn VideoTileType::from_raw(raw : Int) -> VideoTileType {
 }
 
 ///|
-pub impl Eq for VideoTileType with equal(self, other) {
+pub impl Eq for VideoTileType with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6256,7 +6523,7 @@ pub impl Eq for VideoTileType with equal(self, other) {
 pub extend VideoTileType with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTileType with hash_combine(self, hasher) {
+pub impl Hash for VideoTileType with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6264,7 +6531,7 @@ pub impl Hash for VideoTileType with hash_combine(self, hasher) {
 pub extend VideoTileType with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTileType with output(self, logger) {
+pub impl Show for VideoTileType with fn output(self, logger) {
   let name = match self {
     Indexed => "VideoTileType::Indexed"
     Unknown(v) => "VideoTileType::Unknown(\{v})"
@@ -6276,7 +6543,7 @@ pub impl Show for VideoTileType with output(self, logger) {
 pub extend VideoTileType with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTileType with to_repr(self) {
+pub impl @debug.Debug for VideoTileType with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6287,30 +6554,36 @@ pub extend VideoTileType with @debug.Debug::{to_repr}
 /// Flags related to the time code information.
 /// For drop frame, only 30000/1001 and 60000/1001 frame rates are supported.
 pub(all) struct VideoTimeCodeFlags {
-  raw : UInt
+  raw : UInt32
 }
 
 ///|
 /// Wrap raw `GstVideoTimeCodeFlags` bits.
-pub fn VideoTimeCodeFlags::from_raw(raw : UInt) -> VideoTimeCodeFlags {
+pub fn VideoTimeCodeFlags::from_raw(raw : UInt32) -> VideoTimeCodeFlags {
   { raw, }
 }
 
 ///|
 /// No flags set.
 pub fn VideoTimeCodeFlags::empty() -> VideoTimeCodeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// `true` when every bit of `flag` is set.
-pub fn VideoTimeCodeFlags::contains(self : VideoTimeCodeFlags, flag : VideoTimeCodeFlags) -> Bool {
+pub fn VideoTimeCodeFlags::contains(
+  self : VideoTimeCodeFlags,
+  flag : VideoTimeCodeFlags,
+) -> Bool {
   (self.raw & flag.raw) == flag.raw
 }
 
 ///|
 /// `true` when any bit of `flag` is set.
-pub fn VideoTimeCodeFlags::intersects(self : VideoTimeCodeFlags, flag : VideoTimeCodeFlags) -> Bool {
+pub fn VideoTimeCodeFlags::intersects(
+  self : VideoTimeCodeFlags,
+  flag : VideoTimeCodeFlags,
+) -> Bool {
   (self.raw & flag.raw) != 0U
 }
 
@@ -6322,29 +6595,32 @@ pub fn VideoTimeCodeFlags::is_empty(self : VideoTimeCodeFlags) -> Bool {
 
 ///|
 /// Return `self` with every bit in `flag` cleared.
-pub fn VideoTimeCodeFlags::without(self : VideoTimeCodeFlags, flag : VideoTimeCodeFlags) -> VideoTimeCodeFlags {
-  { raw: self.raw & flag.raw.lnot() }
+pub fn VideoTimeCodeFlags::without(
+  self : VideoTimeCodeFlags,
+  flag : VideoTimeCodeFlags,
+) -> VideoTimeCodeFlags {
+  { raw: self.raw & flag.raw.lnot(), }
 }
 
 ///|
-pub impl BitOr for VideoTimeCodeFlags with lor(self, other) {
-  { raw: self.raw | other.raw }
+pub impl BitOr for VideoTimeCodeFlags with fn lor(self, other) {
+  { raw: self.raw | other.raw, }
 }
 
 ///|
 pub extend VideoTimeCodeFlags with BitOr::{lor}
 
 ///|
-pub impl BitAnd for VideoTimeCodeFlags with land(self, other) {
-  { raw: self.raw & other.raw }
+pub impl BitAnd for VideoTimeCodeFlags with fn land(self, other) {
+  { raw: self.raw & other.raw, }
 }
 
 ///|
 pub extend VideoTimeCodeFlags with BitAnd::{land}
 
 ///|
-pub impl BitXOr for VideoTimeCodeFlags with lxor(self, other) {
-  { raw: self.raw ^ other.raw }
+pub impl BitXOr for VideoTimeCodeFlags with fn lxor(self, other) {
+  { raw: self.raw ^ other.raw, }
 }
 
 ///|
@@ -6353,35 +6629,35 @@ pub extend VideoTimeCodeFlags with BitXOr::{lxor}
 ///|
 /// No flags
 pub fn VideoTimeCodeFlags::none() -> VideoTimeCodeFlags {
-  { raw: 0U }
+  { raw: 0U, }
 }
 
 ///|
 /// No flags
-pub const VIDEOTIMECODEFLAGS_NONE : UInt = 0U
+pub const VIDEOTIMECODEFLAGS_NONE : UInt32 = 0U
 
 ///|
 /// Whether we have drop frame rate
 pub fn VideoTimeCodeFlags::drop_frame() -> VideoTimeCodeFlags {
-  { raw: 1U }
+  { raw: 1U, }
 }
 
 ///|
 /// Whether we have drop frame rate
-pub const VIDEOTIMECODEFLAGS_DROP_FRAME : UInt = 1U
+pub const VIDEOTIMECODEFLAGS_DROP_FRAME : UInt32 = 1U
 
 ///|
 /// Whether we have interlaced video
 pub fn VideoTimeCodeFlags::interlaced() -> VideoTimeCodeFlags {
-  { raw: 2U }
+  { raw: 2U, }
 }
 
 ///|
 /// Whether we have interlaced video
-pub const VIDEOTIMECODEFLAGS_INTERLACED : UInt = 2U
+pub const VIDEOTIMECODEFLAGS_INTERLACED : UInt32 = 2U
 
 ///|
-pub impl Eq for VideoTimeCodeFlags with equal(self, other) {
+pub impl Eq for VideoTimeCodeFlags with fn equal(self, other) {
   self.raw == other.raw
 }
 
@@ -6389,7 +6665,7 @@ pub impl Eq for VideoTimeCodeFlags with equal(self, other) {
 pub extend VideoTimeCodeFlags with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTimeCodeFlags with hash_combine(self, hasher) {
+pub impl Hash for VideoTimeCodeFlags with fn hash_combine(self, hasher) {
   hasher.combine(self.raw)
 }
 
@@ -6397,7 +6673,7 @@ pub impl Hash for VideoTimeCodeFlags with hash_combine(self, hasher) {
 pub extend VideoTimeCodeFlags with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTimeCodeFlags with output(self, logger) {
+pub impl Show for VideoTimeCodeFlags with fn output(self, logger) {
   logger.write_string("VideoTimeCodeFlags(0x\{self.raw.to_string(radix=16)})")
 }
 
@@ -6405,7 +6681,7 @@ pub impl Show for VideoTimeCodeFlags with output(self, logger) {
 pub extend VideoTimeCodeFlags with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTimeCodeFlags with to_repr(self) {
+pub impl @debug.Debug for VideoTimeCodeFlags with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6433,12 +6709,12 @@ pub(all) enum VideoTransferFunction {
   Smpte2084
   AribStdB67
   Bt601
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoTransferFunction` value.
-pub fn VideoTransferFunction::to_raw(self : VideoTransferFunction) -> Int {
+pub fn VideoTransferFunction::to_raw(self : VideoTransferFunction) -> Int32 {
   match self {
     UnknownValue => 0
     Gamma10 => 1
@@ -6463,7 +6739,7 @@ pub fn VideoTransferFunction::to_raw(self : VideoTransferFunction) -> Int {
 
 ///|
 /// Map a C `GstVideoTransferFunction` value; unknown values become `Unknown(raw)`.
-pub fn VideoTransferFunction::from_raw(raw : Int) -> VideoTransferFunction {
+pub fn VideoTransferFunction::from_raw(raw : Int32) -> VideoTransferFunction {
   match raw {
     0 => UnknownValue
     1 => Gamma10
@@ -6487,7 +6763,7 @@ pub fn VideoTransferFunction::from_raw(raw : Int) -> VideoTransferFunction {
 }
 
 ///|
-pub impl Eq for VideoTransferFunction with equal(self, other) {
+pub impl Eq for VideoTransferFunction with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6495,7 +6771,7 @@ pub impl Eq for VideoTransferFunction with equal(self, other) {
 pub extend VideoTransferFunction with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTransferFunction with hash_combine(self, hasher) {
+pub impl Hash for VideoTransferFunction with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6503,7 +6779,7 @@ pub impl Hash for VideoTransferFunction with hash_combine(self, hasher) {
 pub extend VideoTransferFunction with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTransferFunction with output(self, logger) {
+pub impl Show for VideoTransferFunction with fn output(self, logger) {
   let name = match self {
     UnknownValue => "VideoTransferFunction::UnknownValue"
     Gamma10 => "VideoTransferFunction::Gamma10"
@@ -6531,7 +6807,7 @@ pub impl Show for VideoTransferFunction with output(self, logger) {
 pub extend VideoTransferFunction with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTransferFunction with to_repr(self) {
+pub impl @debug.Debug for VideoTransferFunction with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6539,59 +6815,100 @@ pub impl @debug.Debug for VideoTransferFunction with to_repr(self) {
 pub extend VideoTransferFunction with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_gst_video_transfer_function_decode_function_VideoTransferFunction(p_0 : Int, p_1 : Double) -> Double = "mbt_gstvideo_gst_video_transfer_function_decode"
+extern "C" fn c_gst_video_transfer_function_decode_function_VideoTransferFunction(
+  p_0 : Int32,
+  p_1 : Double,
+) -> Double = "mbt_gstvideo_gst_video_transfer_function_decode"
 
 ///|
 /// Convert @val to its gamma decoded value. This is the inverse operation of
 /// gst_video_color_transfer_encode().
-pub fn VideoTransferFunction::decode(func : VideoTransferFunction, val : Double) -> Double {
-  let raw = c_gst_video_transfer_function_decode_function_VideoTransferFunction(func.to_raw(), val)
+pub fn VideoTransferFunction::decode(
+  func : VideoTransferFunction,
+  val : Double,
+) -> Double {
+  let raw = c_gst_video_transfer_function_decode_function_VideoTransferFunction(
+    func.to_raw(),
+    val,
+  )
   raw
 }
 
 ///|
-extern "C" fn c_gst_video_transfer_function_encode_function_VideoTransferFunction(p_0 : Int, p_1 : Double) -> Double = "mbt_gstvideo_gst_video_transfer_function_encode"
+extern "C" fn c_gst_video_transfer_function_encode_function_VideoTransferFunction(
+  p_0 : Int32,
+  p_1 : Double,
+) -> Double = "mbt_gstvideo_gst_video_transfer_function_encode"
 
 ///|
 /// Convert @val to its gamma encoded value.
-pub fn VideoTransferFunction::encode(func : VideoTransferFunction, val : Double) -> Double {
-  let raw = c_gst_video_transfer_function_encode_function_VideoTransferFunction(func.to_raw(), val)
+pub fn VideoTransferFunction::encode(
+  func : VideoTransferFunction,
+  val : Double,
+) -> Double {
+  let raw = c_gst_video_transfer_function_encode_function_VideoTransferFunction(
+    func.to_raw(),
+    val,
+  )
   raw
 }
 
 ///|
-extern "C" fn c_gst_video_transfer_function_from_iso_function_VideoTransferFunction(p_0 : UInt) -> Int = "mbt_gstvideo_gst_video_transfer_function_from_iso"
+extern "C" fn c_gst_video_transfer_function_from_iso_function_VideoTransferFunction(
+  p_0 : UInt32,
+) -> Int32 = "mbt_gstvideo_gst_video_transfer_function_from_iso"
 
 ///|
 /// Converts the @value to the #GstVideoTransferFunction
 /// The transfer characteristics (TransferCharacteristics) value is
 /// defined by "ISO/IEC 23001-8 Section 7.2 Table 3"
-pub fn VideoTransferFunction::from_iso(value : UInt) -> VideoTransferFunction {
-  let raw = c_gst_video_transfer_function_from_iso_function_VideoTransferFunction(value)
+pub fn VideoTransferFunction::from_iso(value : UInt32) -> VideoTransferFunction {
+  let raw = c_gst_video_transfer_function_from_iso_function_VideoTransferFunction(
+    value,
+  )
   VideoTransferFunction::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_gst_video_transfer_function_is_equivalent_function_VideoTransferFunction(p_0 : Int, p_1 : UInt, p_2 : Int, p_3 : UInt) -> Bool = "mbt_gstvideo_gst_video_transfer_function_is_equivalent"
+extern "C" fn c_gst_video_transfer_function_is_equivalent_function_VideoTransferFunction(
+  p_0 : Int32,
+  p_1 : UInt32,
+  p_2 : Int32,
+  p_3 : UInt32,
+) -> Bool = "mbt_gstvideo_gst_video_transfer_function_is_equivalent"
 
 ///|
 /// Returns whether @from_func and @to_func are equivalent. There are cases
 /// (e.g. BT601, BT709, and BT2020_10) where several functions are functionally
 /// identical. In these cases, when doing conversion, we should consider them
-pub fn VideoTransferFunction::is_equivalent(from_func : VideoTransferFunction, from_bpp : UInt, to_func : VideoTransferFunction, to_bpp : UInt) -> Bool {
-  let raw = c_gst_video_transfer_function_is_equivalent_function_VideoTransferFunction(from_func.to_raw(), from_bpp, to_func.to_raw(), to_bpp)
+pub fn VideoTransferFunction::is_equivalent(
+  from_func : VideoTransferFunction,
+  from_bpp : UInt32,
+  to_func : VideoTransferFunction,
+  to_bpp : UInt32,
+) -> Bool {
+  let raw = c_gst_video_transfer_function_is_equivalent_function_VideoTransferFunction(
+    from_func.to_raw(),
+    from_bpp,
+    to_func.to_raw(),
+    to_bpp,
+  )
   raw
 }
 
 ///|
-extern "C" fn c_gst_video_transfer_function_to_iso_function_VideoTransferFunction(p_0 : Int) -> UInt = "mbt_gstvideo_gst_video_transfer_function_to_iso"
+extern "C" fn c_gst_video_transfer_function_to_iso_function_VideoTransferFunction(
+  p_0 : Int32,
+) -> UInt32 = "mbt_gstvideo_gst_video_transfer_function_to_iso"
 
 ///|
 /// Converts #GstVideoTransferFunction to the "transfer characteristics"
 /// (TransferCharacteristics) value defined by "ISO/IEC 23001-8 Section 7.2 Table 3"
 /// and "ITU-T H.273 Table 3".
-pub fn VideoTransferFunction::to_iso(func : VideoTransferFunction) -> UInt {
-  let raw = c_gst_video_transfer_function_to_iso_function_VideoTransferFunction(func.to_raw())
+pub fn VideoTransferFunction::to_iso(func : VideoTransferFunction) -> UInt32 {
+  let raw = c_gst_video_transfer_function_to_iso_function_VideoTransferFunction(
+    func.to_raw(),
+  )
   raw
 }
 
@@ -6601,12 +6918,12 @@ pub(all) enum VideoVBIParserResult {
   Done
   Ok
   GError
-  Unknown(Int)
+  Unknown(Int32)
 }
 
 ///|
 /// The C `GstVideoVBIParserResult` value.
-pub fn VideoVBIParserResult::to_raw(self : VideoVBIParserResult) -> Int {
+pub fn VideoVBIParserResult::to_raw(self : VideoVBIParserResult) -> Int32 {
   match self {
     Done => 0
     Ok => 1
@@ -6617,7 +6934,7 @@ pub fn VideoVBIParserResult::to_raw(self : VideoVBIParserResult) -> Int {
 
 ///|
 /// Map a C `GstVideoVBIParserResult` value; unknown values become `Unknown(raw)`.
-pub fn VideoVBIParserResult::from_raw(raw : Int) -> VideoVBIParserResult {
+pub fn VideoVBIParserResult::from_raw(raw : Int32) -> VideoVBIParserResult {
   match raw {
     0 => Done
     1 => Ok
@@ -6627,7 +6944,7 @@ pub fn VideoVBIParserResult::from_raw(raw : Int) -> VideoVBIParserResult {
 }
 
 ///|
-pub impl Eq for VideoVBIParserResult with equal(self, other) {
+pub impl Eq for VideoVBIParserResult with fn equal(self, other) {
   self.to_raw() == other.to_raw()
 }
 
@@ -6635,7 +6952,7 @@ pub impl Eq for VideoVBIParserResult with equal(self, other) {
 pub extend VideoVBIParserResult with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoVBIParserResult with hash_combine(self, hasher) {
+pub impl Hash for VideoVBIParserResult with fn hash_combine(self, hasher) {
   hasher.combine(self.to_raw())
 }
 
@@ -6643,7 +6960,7 @@ pub impl Hash for VideoVBIParserResult with hash_combine(self, hasher) {
 pub extend VideoVBIParserResult with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoVBIParserResult with output(self, logger) {
+pub impl Show for VideoVBIParserResult with fn output(self, logger) {
   let name = match self {
     Done => "VideoVBIParserResult::Done"
     Ok => "VideoVBIParserResult::Ok"
@@ -6657,7 +6974,7 @@ pub impl Show for VideoVBIParserResult with output(self, logger) {
 pub extend VideoVBIParserResult with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoVBIParserResult with to_repr(self) {
+pub impl @debug.Debug for VideoVBIParserResult with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6672,23 +6989,27 @@ pub struct AncillaryMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstAncillaryMeta` handle.
-pub fn AncillaryMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> AncillaryMeta {
+pub fn AncillaryMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> AncillaryMeta {
   AncillaryMeta(handle)
 }
 
 ///|
 /// The underlying `GstAncillaryMeta` handle.
-pub fn AncillaryMeta::as_boxed(self : AncillaryMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn AncillaryMeta::as_boxed(
+  self : AncillaryMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for AncillaryMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for AncillaryMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for AncillaryMeta with equal(self, other) {
+pub impl Eq for AncillaryMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6696,7 +7017,7 @@ pub impl Eq for AncillaryMeta with equal(self, other) {
 pub extend AncillaryMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for AncillaryMeta with hash_combine(self, hasher) {
+pub impl Hash for AncillaryMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6704,7 +7025,7 @@ pub impl Hash for AncillaryMeta with hash_combine(self, hasher) {
 pub extend AncillaryMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for AncillaryMeta with output(self, logger) {
+pub impl Show for AncillaryMeta with fn output(self, logger) {
   logger.write_string("AncillaryMeta@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6712,7 +7033,7 @@ pub impl Show for AncillaryMeta with output(self, logger) {
 pub extend AncillaryMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for AncillaryMeta with to_repr(self) {
+pub impl @debug.Debug for AncillaryMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6736,7 +7057,9 @@ pub struct VideoAFDMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoAFDMeta` handle.
-pub fn VideoAFDMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoAFDMeta {
+pub fn VideoAFDMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoAFDMeta {
   VideoAFDMeta(handle)
 }
 
@@ -6747,12 +7070,12 @@ pub fn VideoAFDMeta::as_boxed(self : VideoAFDMeta) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoAFDMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoAFDMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoAFDMeta with equal(self, other) {
+pub impl Eq for VideoAFDMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6760,7 +7083,7 @@ pub impl Eq for VideoAFDMeta with equal(self, other) {
 pub extend VideoAFDMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAFDMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoAFDMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6768,7 +7091,7 @@ pub impl Hash for VideoAFDMeta with hash_combine(self, hasher) {
 pub extend VideoAFDMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAFDMeta with output(self, logger) {
+pub impl Show for VideoAFDMeta with fn output(self, logger) {
   logger.write_string("VideoAFDMeta@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6776,7 +7099,7 @@ pub impl Show for VideoAFDMeta with output(self, logger) {
 pub extend VideoAFDMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAFDMeta with to_repr(self) {
+pub impl @debug.Debug for VideoAFDMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6802,23 +7125,29 @@ pub struct VideoAffineTransformationMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoAffineTransformationMeta` handle.
-pub fn VideoAffineTransformationMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoAffineTransformationMeta {
+pub fn VideoAffineTransformationMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoAffineTransformationMeta {
   VideoAffineTransformationMeta(handle)
 }
 
 ///|
 /// The underlying `GstVideoAffineTransformationMeta` handle.
-pub fn VideoAffineTransformationMeta::as_boxed(self : VideoAffineTransformationMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoAffineTransformationMeta::as_boxed(
+  self : VideoAffineTransformationMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoAffineTransformationMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoAffineTransformationMeta with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoAffineTransformationMeta with equal(self, other) {
+pub impl Eq for VideoAffineTransformationMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6826,7 +7155,10 @@ pub impl Eq for VideoAffineTransformationMeta with equal(self, other) {
 pub extend VideoAffineTransformationMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAffineTransformationMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoAffineTransformationMeta with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine(self.0)
 }
 
@@ -6834,15 +7166,17 @@ pub impl Hash for VideoAffineTransformationMeta with hash_combine(self, hasher) 
 pub extend VideoAffineTransformationMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAffineTransformationMeta with output(self, logger) {
-  logger.write_string("VideoAffineTransformationMeta@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoAffineTransformationMeta with fn output(self, logger) {
+  logger.write_string(
+    "VideoAffineTransformationMeta@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoAffineTransformationMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAffineTransformationMeta with to_repr(self) {
+pub impl @debug.Debug for VideoAffineTransformationMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6860,17 +7194,25 @@ pub fn VideoAffineTransformationMeta::new() -> VideoAffineTransformationMeta {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_affine_transformation_meta_apply_matrix_method_VideoAffineTransformationMeta(self_h : @LinuxRuntime.BoxedHandle, p_0 : FixedArray[Float]) -> Unit = "mbt_gstvideo_gst_video_affine_transformation_meta_apply_matrix"
+extern "C" fn c_gst_video_affine_transformation_meta_apply_matrix_method_VideoAffineTransformationMeta(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : FixedArray[Float],
+) -> Unit = "mbt_gstvideo_gst_video_affine_transformation_meta_apply_matrix"
 
 ///|
 /// Apply a transformation using the given 4x4 transformation matrix.
 /// Performs the multiplication, meta->matrix X matrix.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoaffinetransformationmeta.html#gst_video_affine_transformation_meta_apply_matrix>
-pub fn VideoAffineTransformationMeta::apply_matrix(self : VideoAffineTransformationMeta, matrix : ArrayView[Float]) -> Unit {
+pub fn VideoAffineTransformationMeta::apply_matrix(
+  self : VideoAffineTransformationMeta,
+  matrix : ArrayView[Float],
+) -> Unit {
   let self_h = self.0
-  let arg_0 = FixedArray::makei((matrix).length(), fn(idx_) { (matrix)[idx_] })
-  c_gst_video_affine_transformation_meta_apply_matrix_method_VideoAffineTransformationMeta(self_h, arg_0)
+  let arg_0 = FixedArray::makei(matrix.length(), fn(idx_) { matrix[idx_] })
+  c_gst_video_affine_transformation_meta_apply_matrix_method_VideoAffineTransformationMeta(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
@@ -6883,23 +7225,27 @@ pub struct VideoAlignment(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoAlignment` handle.
-pub fn VideoAlignment::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoAlignment {
+pub fn VideoAlignment::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoAlignment {
   VideoAlignment(handle)
 }
 
 ///|
 /// The underlying `GstVideoAlignment` handle.
-pub fn VideoAlignment::as_boxed(self : VideoAlignment) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoAlignment::as_boxed(
+  self : VideoAlignment,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoAlignment with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoAlignment with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoAlignment with equal(self, other) {
+pub impl Eq for VideoAlignment with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6907,7 +7253,7 @@ pub impl Eq for VideoAlignment with equal(self, other) {
 pub extend VideoAlignment with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAlignment with hash_combine(self, hasher) {
+pub impl Hash for VideoAlignment with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6915,7 +7261,7 @@ pub impl Hash for VideoAlignment with hash_combine(self, hasher) {
 pub extend VideoAlignment with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAlignment with output(self, logger) {
+pub impl Show for VideoAlignment with fn output(self, logger) {
   logger.write_string("VideoAlignment@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -6923,7 +7269,7 @@ pub impl Show for VideoAlignment with output(self, logger) {
 pub extend VideoAlignment with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAlignment with to_repr(self) {
+pub impl @debug.Debug for VideoAlignment with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -6941,7 +7287,9 @@ pub fn VideoAlignment::new() -> VideoAlignment {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_alignment_reset_method_VideoAlignment(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_alignment_reset"
+extern "C" fn c_gst_video_alignment_reset_method_VideoAlignment(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_alignment_reset"
 
 ///|
 /// Set @align to its default values with no padding and no alignment.
@@ -6961,23 +7309,27 @@ pub struct VideoAncillary(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoAncillary` handle.
-pub fn VideoAncillary::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoAncillary {
+pub fn VideoAncillary::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoAncillary {
   VideoAncillary(handle)
 }
 
 ///|
 /// The underlying `GstVideoAncillary` handle.
-pub fn VideoAncillary::as_boxed(self : VideoAncillary) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoAncillary::as_boxed(
+  self : VideoAncillary,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoAncillary with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoAncillary with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoAncillary with equal(self, other) {
+pub impl Eq for VideoAncillary with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -6985,7 +7337,7 @@ pub impl Eq for VideoAncillary with equal(self, other) {
 pub extend VideoAncillary with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAncillary with hash_combine(self, hasher) {
+pub impl Hash for VideoAncillary with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -6993,7 +7345,7 @@ pub impl Hash for VideoAncillary with hash_combine(self, hasher) {
 pub extend VideoAncillary with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAncillary with output(self, logger) {
+pub impl Show for VideoAncillary with fn output(self, logger) {
   logger.write_string("VideoAncillary@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7001,7 +7353,7 @@ pub impl Show for VideoAncillary with output(self, logger) {
 pub extend VideoAncillary with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAncillary with to_repr(self) {
+pub impl @debug.Debug for VideoAncillary with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7027,7 +7379,9 @@ pub struct VideoBarMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoBarMeta` handle.
-pub fn VideoBarMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoBarMeta {
+pub fn VideoBarMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoBarMeta {
   VideoBarMeta(handle)
 }
 
@@ -7038,12 +7392,12 @@ pub fn VideoBarMeta::as_boxed(self : VideoBarMeta) -> @LinuxRuntime.BoxedHandle 
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoBarMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoBarMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoBarMeta with equal(self, other) {
+pub impl Eq for VideoBarMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7051,7 +7405,7 @@ pub impl Eq for VideoBarMeta with equal(self, other) {
 pub extend VideoBarMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoBarMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoBarMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7059,7 +7413,7 @@ pub impl Hash for VideoBarMeta with hash_combine(self, hasher) {
 pub extend VideoBarMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoBarMeta with output(self, logger) {
+pub impl Show for VideoBarMeta with fn output(self, logger) {
   logger.write_string("VideoBarMeta@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7067,7 +7421,7 @@ pub impl Show for VideoBarMeta with output(self, logger) {
 pub extend VideoBarMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoBarMeta with to_repr(self) {
+pub impl @debug.Debug for VideoBarMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7091,23 +7445,27 @@ pub struct VideoCaptionMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoCaptionMeta` handle.
-pub fn VideoCaptionMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoCaptionMeta {
+pub fn VideoCaptionMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoCaptionMeta {
   VideoCaptionMeta(handle)
 }
 
 ///|
 /// The underlying `GstVideoCaptionMeta` handle.
-pub fn VideoCaptionMeta::as_boxed(self : VideoCaptionMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoCaptionMeta::as_boxed(
+  self : VideoCaptionMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoCaptionMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoCaptionMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoCaptionMeta with equal(self, other) {
+pub impl Eq for VideoCaptionMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7115,7 +7473,7 @@ pub impl Eq for VideoCaptionMeta with equal(self, other) {
 pub extend VideoCaptionMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoCaptionMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoCaptionMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7123,7 +7481,7 @@ pub impl Hash for VideoCaptionMeta with hash_combine(self, hasher) {
 pub extend VideoCaptionMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoCaptionMeta with output(self, logger) {
+pub impl Show for VideoCaptionMeta with fn output(self, logger) {
   logger.write_string("VideoCaptionMeta@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7131,7 +7489,7 @@ pub impl Show for VideoCaptionMeta with output(self, logger) {
 pub extend VideoCaptionMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoCaptionMeta with to_repr(self) {
+pub impl @debug.Debug for VideoCaptionMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7157,23 +7515,27 @@ pub struct VideoCodecAlphaMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoCodecAlphaMeta` handle.
-pub fn VideoCodecAlphaMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoCodecAlphaMeta {
+pub fn VideoCodecAlphaMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoCodecAlphaMeta {
   VideoCodecAlphaMeta(handle)
 }
 
 ///|
 /// The underlying `GstVideoCodecAlphaMeta` handle.
-pub fn VideoCodecAlphaMeta::as_boxed(self : VideoCodecAlphaMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoCodecAlphaMeta::as_boxed(
+  self : VideoCodecAlphaMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoCodecAlphaMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoCodecAlphaMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoCodecAlphaMeta with equal(self, other) {
+pub impl Eq for VideoCodecAlphaMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7181,7 +7543,7 @@ pub impl Eq for VideoCodecAlphaMeta with equal(self, other) {
 pub extend VideoCodecAlphaMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoCodecAlphaMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoCodecAlphaMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7189,15 +7551,17 @@ pub impl Hash for VideoCodecAlphaMeta with hash_combine(self, hasher) {
 pub extend VideoCodecAlphaMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoCodecAlphaMeta with output(self, logger) {
-  logger.write_string("VideoCodecAlphaMeta@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoCodecAlphaMeta with fn output(self, logger) {
+  logger.write_string(
+    "VideoCodecAlphaMeta@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoCodecAlphaMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoCodecAlphaMeta with to_repr(self) {
+pub impl @debug.Debug for VideoCodecAlphaMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7222,23 +7586,27 @@ pub struct VideoCodecFrame(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoCodecFrame` handle.
-pub fn VideoCodecFrame::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoCodecFrame {
+pub fn VideoCodecFrame::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoCodecFrame {
   VideoCodecFrame(handle)
 }
 
 ///|
 /// The underlying `GstVideoCodecFrame` handle.
-pub fn VideoCodecFrame::as_boxed(self : VideoCodecFrame) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoCodecFrame::as_boxed(
+  self : VideoCodecFrame,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoCodecFrame with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoCodecFrame with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoCodecFrame with equal(self, other) {
+pub impl Eq for VideoCodecFrame with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7246,7 +7614,7 @@ pub impl Eq for VideoCodecFrame with equal(self, other) {
 pub extend VideoCodecFrame with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoCodecFrame with hash_combine(self, hasher) {
+pub impl Hash for VideoCodecFrame with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7254,7 +7622,7 @@ pub impl Hash for VideoCodecFrame with hash_combine(self, hasher) {
 pub extend VideoCodecFrame with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoCodecFrame with output(self, logger) {
+pub impl Show for VideoCodecFrame with fn output(self, logger) {
   logger.write_string("VideoCodecFrame@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7262,7 +7630,7 @@ pub impl Show for VideoCodecFrame with output(self, logger) {
 pub extend VideoCodecFrame with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoCodecFrame with to_repr(self) {
+pub impl @debug.Debug for VideoCodecFrame with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7279,12 +7647,12 @@ pub fn VideoCodecFrame::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoCodecFrame with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoCodecFrame with fn from_boxed(h) {
   VideoCodecFrame(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoCodecFrame with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoCodecFrame with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoCodecFrame_get_type())
 }
 
@@ -7297,23 +7665,27 @@ pub struct VideoCodecState(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoCodecState` handle.
-pub fn VideoCodecState::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoCodecState {
+pub fn VideoCodecState::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoCodecState {
   VideoCodecState(handle)
 }
 
 ///|
 /// The underlying `GstVideoCodecState` handle.
-pub fn VideoCodecState::as_boxed(self : VideoCodecState) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoCodecState::as_boxed(
+  self : VideoCodecState,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoCodecState with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoCodecState with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoCodecState with equal(self, other) {
+pub impl Eq for VideoCodecState with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7321,7 +7693,7 @@ pub impl Eq for VideoCodecState with equal(self, other) {
 pub extend VideoCodecState with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoCodecState with hash_combine(self, hasher) {
+pub impl Hash for VideoCodecState with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7329,7 +7701,7 @@ pub impl Hash for VideoCodecState with hash_combine(self, hasher) {
 pub extend VideoCodecState with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoCodecState with output(self, logger) {
+pub impl Show for VideoCodecState with fn output(self, logger) {
   logger.write_string("VideoCodecState@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7337,7 +7709,7 @@ pub impl Show for VideoCodecState with output(self, logger) {
 pub extend VideoCodecState with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoCodecState with to_repr(self) {
+pub impl @debug.Debug for VideoCodecState with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7354,12 +7726,12 @@ pub fn VideoCodecState::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoCodecState with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoCodecState with fn from_boxed(h) {
   VideoCodecState(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoCodecState with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoCodecState with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoCodecState_get_type())
 }
 
@@ -7382,23 +7754,29 @@ pub struct VideoColorPrimariesInfo(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoColorPrimariesInfo` handle.
-pub fn VideoColorPrimariesInfo::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoColorPrimariesInfo {
+pub fn VideoColorPrimariesInfo::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoColorPrimariesInfo {
   VideoColorPrimariesInfo(handle)
 }
 
 ///|
 /// The underlying `GstVideoColorPrimariesInfo` handle.
-pub fn VideoColorPrimariesInfo::as_boxed(self : VideoColorPrimariesInfo) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoColorPrimariesInfo::as_boxed(
+  self : VideoColorPrimariesInfo,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoColorPrimariesInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoColorPrimariesInfo with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoColorPrimariesInfo with equal(self, other) {
+pub impl Eq for VideoColorPrimariesInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7406,7 +7784,7 @@ pub impl Eq for VideoColorPrimariesInfo with equal(self, other) {
 pub extend VideoColorPrimariesInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoColorPrimariesInfo with hash_combine(self, hasher) {
+pub impl Hash for VideoColorPrimariesInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7414,15 +7792,17 @@ pub impl Hash for VideoColorPrimariesInfo with hash_combine(self, hasher) {
 pub extend VideoColorPrimariesInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoColorPrimariesInfo with output(self, logger) {
-  logger.write_string("VideoColorPrimariesInfo@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoColorPrimariesInfo with fn output(self, logger) {
+  logger.write_string(
+    "VideoColorPrimariesInfo@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoColorPrimariesInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoColorPrimariesInfo with to_repr(self) {
+pub impl @debug.Debug for VideoColorPrimariesInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7446,23 +7826,27 @@ pub struct VideoColorimetry(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoColorimetry` handle.
-pub fn VideoColorimetry::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoColorimetry {
+pub fn VideoColorimetry::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoColorimetry {
   VideoColorimetry(handle)
 }
 
 ///|
 /// The underlying `GstVideoColorimetry` handle.
-pub fn VideoColorimetry::as_boxed(self : VideoColorimetry) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoColorimetry::as_boxed(
+  self : VideoColorimetry,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoColorimetry with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoColorimetry with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoColorimetry with equal(self, other) {
+pub impl Eq for VideoColorimetry with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7470,7 +7854,7 @@ pub impl Eq for VideoColorimetry with equal(self, other) {
 pub extend VideoColorimetry with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoColorimetry with hash_combine(self, hasher) {
+pub impl Hash for VideoColorimetry with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7478,7 +7862,7 @@ pub impl Hash for VideoColorimetry with hash_combine(self, hasher) {
 pub extend VideoColorimetry with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoColorimetry with output(self, logger) {
+pub impl Show for VideoColorimetry with fn output(self, logger) {
   logger.write_string("VideoColorimetry@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7486,7 +7870,7 @@ pub impl Show for VideoColorimetry with output(self, logger) {
 pub extend VideoColorimetry with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoColorimetry with to_repr(self) {
+pub impl @debug.Debug for VideoColorimetry with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7504,17 +7888,25 @@ pub fn VideoColorimetry::new() -> VideoColorimetry {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_colorimetry_from_string_method_VideoColorimetry(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_gstvideo_gst_video_colorimetry_from_string"
+extern "C" fn c_gst_video_colorimetry_from_string_method_VideoColorimetry(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_gstvideo_gst_video_colorimetry_from_string"
 
 ///|
 /// Parse the colorimetry string and update @cinfo with the parsed
 /// values.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocolorimetry.html#gst_video_colorimetry_from_string>
-pub fn VideoColorimetry::from_string(self : VideoColorimetry, color : String) -> Bool {
+pub fn VideoColorimetry::from_string(
+  self : VideoColorimetry,
+  color : String,
+) -> Bool {
   let self_h = self.0
   let arg_0 = color
-  let raw = c_gst_video_colorimetry_from_string_method_VideoColorimetry(self_h, arg_0)
+  let raw = c_gst_video_colorimetry_from_string_method_VideoColorimetry(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   raw
@@ -7522,16 +7914,24 @@ pub fn VideoColorimetry::from_string(self : VideoColorimetry, color : String) ->
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_colorimetry_is_equal_method_VideoColorimetry(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_colorimetry_is_equal"
+extern "C" fn c_gst_video_colorimetry_is_equal_method_VideoColorimetry(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_colorimetry_is_equal"
 
 ///|
 /// Compare the 2 colorimetry sets for equality
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocolorimetry.html#gst_video_colorimetry_is_equal>
-pub fn VideoColorimetry::is_equal(self : VideoColorimetry, other : VideoColorimetry) -> Bool {
+pub fn VideoColorimetry::is_equal(
+  self : VideoColorimetry,
+  other : VideoColorimetry,
+) -> Bool {
   let self_h = self.0
   let arg_0 = other.as_boxed()
-  let raw = c_gst_video_colorimetry_is_equal_method_VideoColorimetry(self_h, arg_0)
+  let raw = c_gst_video_colorimetry_is_equal_method_VideoColorimetry(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -7539,16 +7939,28 @@ pub fn VideoColorimetry::is_equal(self : VideoColorimetry, other : VideoColorime
 
 ///|
 #borrow(self_h, p_1)
-extern "C" fn c_gst_video_colorimetry_is_equivalent_method_VideoColorimetry(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt) -> Bool = "mbt_gstvideo_gst_video_colorimetry_is_equivalent"
+extern "C" fn c_gst_video_colorimetry_is_equivalent_method_VideoColorimetry(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+) -> Bool = "mbt_gstvideo_gst_video_colorimetry_is_equivalent"
 
 ///|
 /// Compare the 2 colorimetry sets for functionally equality
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocolorimetry.html#gst_video_colorimetry_is_equivalent>
-pub fn VideoColorimetry::is_equivalent(self : VideoColorimetry, bitdepth : UInt, other : VideoColorimetry, other_bitdepth : UInt) -> Bool {
+pub fn VideoColorimetry::is_equivalent(
+  self : VideoColorimetry,
+  bitdepth : UInt32,
+  other : VideoColorimetry,
+  other_bitdepth : UInt32,
+) -> Bool {
   let self_h = self.0
   let arg_1 = other.as_boxed()
-  let raw = c_gst_video_colorimetry_is_equivalent_method_VideoColorimetry(self_h, bitdepth, arg_1, other_bitdepth)
+  let raw = c_gst_video_colorimetry_is_equivalent_method_VideoColorimetry(
+    self_h, bitdepth, arg_1, other_bitdepth,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   raw
@@ -7556,17 +7968,25 @@ pub fn VideoColorimetry::is_equivalent(self : VideoColorimetry, bitdepth : UInt,
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_colorimetry_matches_method_VideoColorimetry(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_gstvideo_gst_video_colorimetry_matches"
+extern "C" fn c_gst_video_colorimetry_matches_method_VideoColorimetry(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_gstvideo_gst_video_colorimetry_matches"
 
 ///|
 /// Check if the colorimetry information in @info matches that of the
 /// string @color.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocolorimetry.html#gst_video_colorimetry_matches>
-pub fn VideoColorimetry::matches(self : VideoColorimetry, color : String) -> Bool {
+pub fn VideoColorimetry::matches(
+  self : VideoColorimetry,
+  color : String,
+) -> Bool {
   let self_h = self.0
   let arg_0 = color
-  let raw = c_gst_video_colorimetry_matches_method_VideoColorimetry(self_h, arg_0)
+  let raw = c_gst_video_colorimetry_matches_method_VideoColorimetry(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   raw
@@ -7574,7 +7994,9 @@ pub fn VideoColorimetry::matches(self : VideoColorimetry, color : String) -> Boo
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_colorimetry_to_string_method_VideoColorimetry(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gstvideo_gst_video_colorimetry_to_string"
+extern "C" fn c_gst_video_colorimetry_to_string_method_VideoColorimetry(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gstvideo_gst_video_colorimetry_to_string"
 
 ///|
 /// Make a string representation of @cinfo.
@@ -7595,23 +8017,27 @@ pub struct VideoContentLightLevel(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoContentLightLevel` handle.
-pub fn VideoContentLightLevel::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoContentLightLevel {
+pub fn VideoContentLightLevel::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoContentLightLevel {
   VideoContentLightLevel(handle)
 }
 
 ///|
 /// The underlying `GstVideoContentLightLevel` handle.
-pub fn VideoContentLightLevel::as_boxed(self : VideoContentLightLevel) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoContentLightLevel::as_boxed(
+  self : VideoContentLightLevel,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoContentLightLevel with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoContentLightLevel with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoContentLightLevel with equal(self, other) {
+pub impl Eq for VideoContentLightLevel with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7619,7 +8045,7 @@ pub impl Eq for VideoContentLightLevel with equal(self, other) {
 pub extend VideoContentLightLevel with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoContentLightLevel with hash_combine(self, hasher) {
+pub impl Hash for VideoContentLightLevel with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7627,15 +8053,17 @@ pub impl Hash for VideoContentLightLevel with hash_combine(self, hasher) {
 pub extend VideoContentLightLevel with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoContentLightLevel with output(self, logger) {
-  logger.write_string("VideoContentLightLevel@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoContentLightLevel with fn output(self, logger) {
+  logger.write_string(
+    "VideoContentLightLevel@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoContentLightLevel with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoContentLightLevel with to_repr(self) {
+pub impl @debug.Debug for VideoContentLightLevel with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7653,16 +8081,24 @@ pub fn VideoContentLightLevel::new() -> VideoContentLightLevel {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_content_light_level_add_to_caps_method_VideoContentLightLevel(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_content_light_level_add_to_caps"
+extern "C" fn c_gst_video_content_light_level_add_to_caps_method_VideoContentLightLevel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_content_light_level_add_to_caps"
 
 ///|
 /// Parse @caps and update @linfo
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocontentlightlevel.html#gst_video_content_light_level_add_to_caps>
-pub fn VideoContentLightLevel::add_to_caps(self : VideoContentLightLevel, caps : @Gst.Caps) -> Bool {
+pub fn VideoContentLightLevel::add_to_caps(
+  self : VideoContentLightLevel,
+  caps : @Gst.Caps,
+) -> Bool {
   let self_h = self.0
   let arg_0 = caps.as_boxed()
-  let raw = c_gst_video_content_light_level_add_to_caps_method_VideoContentLightLevel(self_h, arg_0)
+  let raw = c_gst_video_content_light_level_add_to_caps_method_VideoContentLightLevel(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -7670,16 +8106,24 @@ pub fn VideoContentLightLevel::add_to_caps(self : VideoContentLightLevel, caps :
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_content_light_level_from_caps_method_VideoContentLightLevel(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_content_light_level_from_caps"
+extern "C" fn c_gst_video_content_light_level_from_caps_method_VideoContentLightLevel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_content_light_level_from_caps"
 
 ///|
 /// Parse @caps and update @linfo
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocontentlightlevel.html#gst_video_content_light_level_from_caps>
-pub fn VideoContentLightLevel::from_caps(self : VideoContentLightLevel, caps : @Gst.Caps) -> Bool {
+pub fn VideoContentLightLevel::from_caps(
+  self : VideoContentLightLevel,
+  caps : @Gst.Caps,
+) -> Bool {
   let self_h = self.0
   let arg_0 = caps.as_boxed()
-  let raw = c_gst_video_content_light_level_from_caps_method_VideoContentLightLevel(self_h, arg_0)
+  let raw = c_gst_video_content_light_level_from_caps_method_VideoContentLightLevel(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -7687,17 +8131,25 @@ pub fn VideoContentLightLevel::from_caps(self : VideoContentLightLevel, caps : @
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_content_light_level_from_string_method_VideoContentLightLevel(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> Bool = "mbt_gstvideo_gst_video_content_light_level_from_string"
+extern "C" fn c_gst_video_content_light_level_from_string_method_VideoContentLightLevel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> Bool = "mbt_gstvideo_gst_video_content_light_level_from_string"
 
 ///|
 /// Parse the value of content-light-level caps field and update @minfo
 /// with the parsed values.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocontentlightlevel.html#gst_video_content_light_level_from_string>
-pub fn VideoContentLightLevel::from_string(self : VideoContentLightLevel, level : String) -> Bool {
+pub fn VideoContentLightLevel::from_string(
+  self : VideoContentLightLevel,
+  level : String,
+) -> Bool {
   let self_h = self.0
   let arg_0 = level
-  let raw = c_gst_video_content_light_level_from_string_method_VideoContentLightLevel(self_h, arg_0)
+  let raw = c_gst_video_content_light_level_from_string_method_VideoContentLightLevel(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   raw
@@ -7705,7 +8157,9 @@ pub fn VideoContentLightLevel::from_string(self : VideoContentLightLevel, level 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_content_light_level_init_method_VideoContentLightLevel(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_content_light_level_init"
+extern "C" fn c_gst_video_content_light_level_init_method_VideoContentLightLevel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_content_light_level_init"
 
 ///|
 /// Initialize @linfo
@@ -7719,16 +8173,24 @@ pub fn VideoContentLightLevel::init_(self : VideoContentLightLevel) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_content_light_level_is_equal_method_VideoContentLightLevel(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_content_light_level_is_equal"
+extern "C" fn c_gst_video_content_light_level_is_equal_method_VideoContentLightLevel(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_content_light_level_is_equal"
 
 ///|
 /// Checks equality between @linfo and @other.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocontentlightlevel.html#gst_video_content_light_level_is_equal>
-pub fn VideoContentLightLevel::is_equal(self : VideoContentLightLevel, other : VideoContentLightLevel) -> Bool {
+pub fn VideoContentLightLevel::is_equal(
+  self : VideoContentLightLevel,
+  other : VideoContentLightLevel,
+) -> Bool {
   let self_h = self.0
   let arg_0 = other.as_boxed()
-  let raw = c_gst_video_content_light_level_is_equal_method_VideoContentLightLevel(self_h, arg_0)
+  let raw = c_gst_video_content_light_level_is_equal_method_VideoContentLightLevel(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -7736,7 +8198,9 @@ pub fn VideoContentLightLevel::is_equal(self : VideoContentLightLevel, other : V
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_content_light_level_to_string_method_VideoContentLightLevel(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gstvideo_gst_video_content_light_level_to_string"
+extern "C" fn c_gst_video_content_light_level_to_string_method_VideoContentLightLevel(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gstvideo_gst_video_content_light_level_to_string"
 
 ///|
 /// Convert @linfo to its string representation.
@@ -7744,7 +8208,9 @@ extern "C" fn c_gst_video_content_light_level_to_string_method_VideoContentLight
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideocontentlightlevel.html#gst_video_content_light_level_to_string>
 pub fn VideoContentLightLevel::to_str(self : VideoContentLightLevel) -> String {
   let self_h = self.0
-  let raw = c_gst_video_content_light_level_to_string_method_VideoContentLightLevel(self_h)
+  let raw = c_gst_video_content_light_level_to_string_method_VideoContentLightLevel(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
@@ -7757,23 +8223,27 @@ pub struct VideoCropMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoCropMeta` handle.
-pub fn VideoCropMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoCropMeta {
+pub fn VideoCropMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoCropMeta {
   VideoCropMeta(handle)
 }
 
 ///|
 /// The underlying `GstVideoCropMeta` handle.
-pub fn VideoCropMeta::as_boxed(self : VideoCropMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoCropMeta::as_boxed(
+  self : VideoCropMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoCropMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoCropMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoCropMeta with equal(self, other) {
+pub impl Eq for VideoCropMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7781,7 +8251,7 @@ pub impl Eq for VideoCropMeta with equal(self, other) {
 pub extend VideoCropMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoCropMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoCropMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7789,7 +8259,7 @@ pub impl Hash for VideoCropMeta with hash_combine(self, hasher) {
 pub extend VideoCropMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoCropMeta with output(self, logger) {
+pub impl Show for VideoCropMeta with fn output(self, logger) {
   logger.write_string("VideoCropMeta@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7797,7 +8267,7 @@ pub impl Show for VideoCropMeta with output(self, logger) {
 pub extend VideoCropMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoCropMeta with to_repr(self) {
+pub impl @debug.Debug for VideoCropMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7832,12 +8302,12 @@ pub fn VideoFrame::as_boxed(self : VideoFrame) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoFrame with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoFrame with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoFrame with equal(self, other) {
+pub impl Eq for VideoFrame with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7845,7 +8315,7 @@ pub impl Eq for VideoFrame with equal(self, other) {
 pub extend VideoFrame with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoFrame with hash_combine(self, hasher) {
+pub impl Hash for VideoFrame with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -7853,7 +8323,7 @@ pub impl Hash for VideoFrame with hash_combine(self, hasher) {
 pub extend VideoFrame with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoFrame with output(self, logger) {
+pub impl Show for VideoFrame with fn output(self, logger) {
   logger.write_string("VideoFrame@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -7861,7 +8331,7 @@ pub impl Show for VideoFrame with output(self, logger) {
 pub extend VideoFrame with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoFrame with to_repr(self) {
+pub impl @debug.Debug for VideoFrame with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -7879,7 +8349,10 @@ pub fn VideoFrame::new() -> VideoFrame {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_frame_copy_method_VideoFrame(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_frame_copy"
+extern "C" fn c_gst_video_frame_copy_method_VideoFrame(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_frame_copy"
 
 ///|
 /// Copy the contents from @src to @dest.
@@ -7896,13 +8369,21 @@ pub fn VideoFrame::copy(self : VideoFrame, src : VideoFrame) -> Bool {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_frame_copy_plane_method_VideoFrame(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> Bool = "mbt_gstvideo_gst_video_frame_copy_plane"
+extern "C" fn c_gst_video_frame_copy_plane_method_VideoFrame(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> Bool = "mbt_gstvideo_gst_video_frame_copy_plane"
 
 ///|
 /// Copy the plane with index @plane from @src to @dest.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoframe.html#gst_video_frame_copy_plane>
-pub fn VideoFrame::copy_plane(self : VideoFrame, src : VideoFrame, plane : UInt) -> Bool {
+pub fn VideoFrame::copy_plane(
+  self : VideoFrame,
+  src : VideoFrame,
+  plane : UInt32,
+) -> Bool {
   let self_h = self.0
   let arg_0 = src.as_boxed()
   let raw = c_gst_video_frame_copy_plane_method_VideoFrame(self_h, arg_0, plane)
@@ -7913,7 +8394,9 @@ pub fn VideoFrame::copy_plane(self : VideoFrame, src : VideoFrame, plane : UInt)
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_frame_unmap_method_VideoFrame(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_frame_unmap"
+extern "C" fn c_gst_video_frame_unmap_method_VideoFrame(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_frame_unmap"
 
 ///|
 /// Unmap the memory previously mapped with gst_video_frame_map.
@@ -7927,7 +8410,11 @@ pub fn VideoFrame::unmap(self : VideoFrame) -> Unit {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_video_frame_map_function_VideoFrame(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_frame_map"
+extern "C" fn c_gst_video_frame_map_function_VideoFrame(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_frame_map"
 
 ///|
 /// Use @info and @buffer to fill in the values of @frame. @frame is usually
@@ -7935,7 +8422,11 @@ extern "C" fn c_gst_video_frame_map_function_VideoFrame(p_0 : @LinuxRuntime.Boxe
 /// structure allocated on the stack; gst_video_frame_map() will then fill in
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoframe.html#gst_video_frame_map>
-pub fn VideoFrame::map(info : VideoInfo, buffer : @Gst.Buffer, flags? : @Gst.MapFlags = @Gst.MapFlags::empty()) -> VideoFrame? {
+pub fn VideoFrame::map(
+  info : VideoInfo,
+  buffer : @Gst.Buffer,
+  flags~ : @Gst.MapFlags = @Gst.MapFlags::empty(),
+) -> VideoFrame? {
   let arg_0 = info.as_boxed()
   let arg_1 = buffer.as_boxed()
   let raw = c_gst_video_frame_map_function_VideoFrame(arg_0, arg_1, flags.raw)
@@ -7946,17 +8437,32 @@ pub fn VideoFrame::map(info : VideoInfo, buffer : @Gst.Buffer, flags? : @Gst.Map
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_video_frame_map_id_function_VideoFrame(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_frame_map_id"
+extern "C" fn c_gst_video_frame_map_id_function_VideoFrame(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_frame_map_id"
 
 ///|
 /// Use @info and @buffer to fill in the values of @frame with the video frame
 /// information of frame @id.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoframe.html#gst_video_frame_map_id>
-pub fn VideoFrame::map_id(info : VideoInfo, buffer : @Gst.Buffer, id : Int, flags? : @Gst.MapFlags = @Gst.MapFlags::empty()) -> VideoFrame? {
+pub fn VideoFrame::map_id(
+  info : VideoInfo,
+  buffer : @Gst.Buffer,
+  id : Int32,
+  flags~ : @Gst.MapFlags = @Gst.MapFlags::empty(),
+) -> VideoFrame? {
   let arg_0 = info.as_boxed()
   let arg_1 = buffer.as_boxed()
-  let raw = c_gst_video_frame_map_id_function_VideoFrame(arg_0, arg_1, id, flags.raw)
+  let raw = c_gst_video_frame_map_id_function_VideoFrame(
+    arg_0,
+    arg_1,
+    id,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   @LinuxRuntime.adopt_boxed(raw).map(VideoFrame::from_boxed)
@@ -7983,12 +8489,12 @@ pub fn VideoInfo::as_boxed(self : VideoInfo) -> @LinuxRuntime.BoxedHandle {
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoInfo with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoInfo with equal(self, other) {
+pub impl Eq for VideoInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -7996,7 +8502,7 @@ pub impl Eq for VideoInfo with equal(self, other) {
 pub extend VideoInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoInfo with hash_combine(self, hasher) {
+pub impl Hash for VideoInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8004,7 +8510,7 @@ pub impl Hash for VideoInfo with hash_combine(self, hasher) {
 pub extend VideoInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoInfo with output(self, logger) {
+pub impl Show for VideoInfo with fn output(self, logger) {
   logger.write_string("VideoInfo@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -8012,7 +8518,7 @@ pub impl Show for VideoInfo with output(self, logger) {
 pub extend VideoInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoInfo with to_repr(self) {
+pub impl @debug.Debug for VideoInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8029,12 +8535,12 @@ pub fn VideoInfo::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoInfo with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoInfo with fn from_boxed(h) {
   VideoInfo(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoInfo with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoInfo with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoInfo_get_type())
 }
 
@@ -8056,7 +8562,9 @@ pub fn VideoInfo::new() -> VideoInfo {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_info_new_from_caps_constructor_VideoInfo(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_new_from_caps"
+extern "C" fn c_gst_video_info_new_from_caps_constructor_VideoInfo(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_new_from_caps"
 
 ///|
 /// Parse @caps to generate a #GstVideoInfo.
@@ -8071,7 +8579,10 @@ pub fn VideoInfo::new_from_caps(caps : @Gst.Caps) -> VideoInfo? {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_info_align_method_VideoInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_info_align"
+extern "C" fn c_gst_video_info_align_method_VideoInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_info_align"
 
 ///|
 /// Adjust the offset and stride fields in @info so that the padding and
@@ -8089,26 +8600,43 @@ pub fn VideoInfo::align(self : VideoInfo, align : VideoAlignment) -> Bool {
 
 ///|
 #borrow(self_h, p_0, out_buf)
-extern "C" fn c_gst_video_info_align_full_method_VideoInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_info_align_full"
+extern "C" fn c_gst_video_info_align_full_method_VideoInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_info_align_full"
 
 ///|
 /// Extra padding will be added to the right side when stride alignment padding
 /// is required and @align will be updated with the new padding values.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoinfo.html#gst_video_info_align_full>
-pub fn VideoInfo::align_full(self : VideoInfo, align : VideoAlignment) -> UInt64? {
+pub fn VideoInfo::align_full(
+  self : VideoInfo,
+  align : VideoAlignment,
+) -> UInt64? {
   let self_h = self.0
   let arg_0 = align.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_video_info_align_full_method_VideoInfo(self_h, arg_0, out_buf)
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some(out_buf[0]) } else { None }
+  if raw {
+    Some(out_buf[0])
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_video_info_convert_method_VideoInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int64, p_2 : Int, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_info_convert"
+extern "C" fn c_gst_video_info_convert_method_VideoInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int64,
+  p_2 : Int32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_info_convert"
 
 ///|
 /// Converts among various #GstFormat types.  This function handles
@@ -8116,17 +8644,34 @@ extern "C" fn c_gst_video_info_convert_method_VideoInfo(self_h : @LinuxRuntime.B
 /// raw video, GST_FORMAT_DEFAULT corresponds to video frames.  This
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoinfo.html#gst_video_info_convert>
-pub fn VideoInfo::convert(self : VideoInfo, src_format : @Gst.Format, src_value : Int64, dest_format : @Gst.Format) -> Int64? {
+pub fn VideoInfo::convert(
+  self : VideoInfo,
+  src_format : @Gst.Format,
+  src_value : Int64,
+  dest_format : @Gst.Format,
+) -> Int64? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_video_info_convert_method_VideoInfo(self_h, src_format.to_raw(), src_value, dest_format.to_raw(), out_buf)
+  let raw = c_gst_video_info_convert_method_VideoInfo(
+    self_h,
+    src_format.to_raw(),
+    src_value,
+    dest_format.to_raw(),
+    out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some(out_buf[0].reinterpret_as_int64()) } else { None }
+  if raw {
+    Some(out_buf[0].reinterpret_as_int64())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_info_copy_method_VideoInfo(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_copy"
+extern "C" fn c_gst_video_info_copy_method_VideoInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_copy"
 
 ///|
 /// Copy a GstVideoInfo structure.
@@ -8144,7 +8689,10 @@ pub fn VideoInfo::copy(self : VideoInfo) -> VideoInfo {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_info_is_equal_method_VideoInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_info_is_equal"
+extern "C" fn c_gst_video_info_is_equal_method_VideoInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_info_is_equal"
 
 ///|
 /// Compares two #GstVideoInfo and returns whether they are equal or not
@@ -8161,38 +8709,73 @@ pub fn VideoInfo::is_equal(self : VideoInfo, other : VideoInfo) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_info_set_format_method_VideoInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : UInt, p_2 : UInt) -> Bool = "mbt_gstvideo_gst_video_info_set_format"
+extern "C" fn c_gst_video_info_set_format_method_VideoInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+) -> Bool = "mbt_gstvideo_gst_video_info_set_format"
 
 ///|
 /// Set the default info for a video frame of @format and @width and @height.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoinfo.html#gst_video_info_set_format>
-pub fn VideoInfo::set_format(self : VideoInfo, format : VideoFormat, width : UInt, height : UInt) -> Bool {
+pub fn VideoInfo::set_format(
+  self : VideoInfo,
+  format : VideoFormat,
+  width : UInt32,
+  height : UInt32,
+) -> Bool {
   let self_h = self.0
-  let raw = c_gst_video_info_set_format_method_VideoInfo(self_h, format.to_raw(), width, height)
+  let raw = c_gst_video_info_set_format_method_VideoInfo(
+    self_h,
+    format.to_raw(),
+    width,
+    height,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_info_set_interlaced_format_method_VideoInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : UInt, p_3 : UInt) -> Bool = "mbt_gstvideo_gst_video_info_set_interlaced_format"
+extern "C" fn c_gst_video_info_set_interlaced_format_method_VideoInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+) -> Bool = "mbt_gstvideo_gst_video_info_set_interlaced_format"
 
 ///|
 /// Same as #gst_video_info_set_format but also allowing to set the interlaced
 /// mode.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoinfo.html#gst_video_info_set_interlaced_format>
-pub fn VideoInfo::set_interlaced_format(self : VideoInfo, format : VideoFormat, mode : VideoInterlaceMode, width : UInt, height : UInt) -> Bool {
+pub fn VideoInfo::set_interlaced_format(
+  self : VideoInfo,
+  format : VideoFormat,
+  mode : VideoInterlaceMode,
+  width : UInt32,
+  height : UInt32,
+) -> Bool {
   let self_h = self.0
-  let raw = c_gst_video_info_set_interlaced_format_method_VideoInfo(self_h, format.to_raw(), mode.to_raw(), width, height)
+  let raw = c_gst_video_info_set_interlaced_format_method_VideoInfo(
+    self_h,
+    format.to_raw(),
+    mode.to_raw(),
+    width,
+    height,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_info_to_caps_method_VideoInfo(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_to_caps"
+extern "C" fn c_gst_video_info_to_caps_method_VideoInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_to_caps"
 
 ///|
 /// Convert the values of @info into a #GstCaps.
@@ -8210,7 +8793,9 @@ pub fn VideoInfo::to_caps(self : VideoInfo) -> @Gst.Caps {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_info_from_caps_function_VideoInfo(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_from_caps"
+extern "C" fn c_gst_video_info_from_caps_function_VideoInfo(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_from_caps"
 
 ///|
 /// Parse @caps and update @info.
@@ -8248,23 +8833,27 @@ pub struct VideoInfoDmaDrm(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoInfoDmaDrm` handle.
-pub fn VideoInfoDmaDrm::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoInfoDmaDrm {
+pub fn VideoInfoDmaDrm::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoInfoDmaDrm {
   VideoInfoDmaDrm(handle)
 }
 
 ///|
 /// The underlying `GstVideoInfoDmaDrm` handle.
-pub fn VideoInfoDmaDrm::as_boxed(self : VideoInfoDmaDrm) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoInfoDmaDrm::as_boxed(
+  self : VideoInfoDmaDrm,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoInfoDmaDrm with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoInfoDmaDrm with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoInfoDmaDrm with equal(self, other) {
+pub impl Eq for VideoInfoDmaDrm with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8272,7 +8861,7 @@ pub impl Eq for VideoInfoDmaDrm with equal(self, other) {
 pub extend VideoInfoDmaDrm with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoInfoDmaDrm with hash_combine(self, hasher) {
+pub impl Hash for VideoInfoDmaDrm with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8280,7 +8869,7 @@ pub impl Hash for VideoInfoDmaDrm with hash_combine(self, hasher) {
 pub extend VideoInfoDmaDrm with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoInfoDmaDrm with output(self, logger) {
+pub impl Show for VideoInfoDmaDrm with fn output(self, logger) {
   logger.write_string("VideoInfoDmaDrm@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -8288,7 +8877,7 @@ pub impl Show for VideoInfoDmaDrm with output(self, logger) {
 pub extend VideoInfoDmaDrm with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoInfoDmaDrm with to_repr(self) {
+pub impl @debug.Debug for VideoInfoDmaDrm with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8305,12 +8894,12 @@ pub fn VideoInfoDmaDrm::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoInfoDmaDrm with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoInfoDmaDrm with fn from_boxed(h) {
   VideoInfoDmaDrm(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoInfoDmaDrm with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoInfoDmaDrm with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoInfoDmaDrm_get_type())
 }
 
@@ -8332,7 +8921,9 @@ pub fn VideoInfoDmaDrm::new() -> VideoInfoDmaDrm {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_info_dma_drm_new_from_caps_constructor_VideoInfoDmaDrm(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_new_from_caps"
+extern "C" fn c_gst_video_info_dma_drm_new_from_caps_constructor_VideoInfoDmaDrm(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_new_from_caps"
 
 ///|
 /// Parse @caps to generate a #GstVideoInfoDmaDrm. Please note that the
@@ -8342,14 +8933,18 @@ extern "C" fn c_gst_video_info_dma_drm_new_from_caps_constructor_VideoInfoDmaDrm
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoinfodmadrm.html#gst_video_info_dma_drm_new_from_caps>
 pub fn VideoInfoDmaDrm::new_from_caps(caps : @Gst.Caps) -> VideoInfoDmaDrm? {
   let arg_0 = caps.as_boxed()
-  let raw = c_gst_video_info_dma_drm_new_from_caps_constructor_VideoInfoDmaDrm(arg_0)
+  let raw = c_gst_video_info_dma_drm_new_from_caps_constructor_VideoInfoDmaDrm(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(VideoInfoDmaDrm::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_info_dma_drm_to_caps_method_VideoInfoDmaDrm(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_to_caps"
+extern "C" fn c_gst_video_info_dma_drm_to_caps_method_VideoInfoDmaDrm(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_to_caps"
 
 ///|
 /// Convert the values of @drm_info into a #GstCaps. Please note that the
@@ -8366,7 +8961,9 @@ pub fn VideoInfoDmaDrm::to_caps(self : VideoInfoDmaDrm) -> @Gst.Caps? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_info_dma_drm_to_video_info_method_VideoInfoDmaDrm(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_to_video_info"
+extern "C" fn c_gst_video_info_dma_drm_to_video_info_method_VideoInfoDmaDrm(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_to_video_info"
 
 ///|
 /// Convert the #GstVideoInfoDmaDrm into a traditional #GstVideoInfo with
@@ -8376,14 +8973,18 @@ extern "C" fn c_gst_video_info_dma_drm_to_video_info_method_VideoInfoDmaDrm(self
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoinfodmadrm.html#gst_video_info_dma_drm_to_video_info>
 pub fn VideoInfoDmaDrm::to_video_info(self : VideoInfoDmaDrm) -> VideoInfo? {
   let self_h = self.0
-  let raw = c_gst_video_info_dma_drm_to_video_info_method_VideoInfoDmaDrm(self_h)
+  let raw = c_gst_video_info_dma_drm_to_video_info_method_VideoInfoDmaDrm(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.adopt_boxed(raw).map(VideoInfo::from_boxed)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_info_dma_drm_from_caps_function_VideoInfoDmaDrm(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_from_caps"
+extern "C" fn c_gst_video_info_dma_drm_from_caps_function_VideoInfoDmaDrm(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_from_caps"
 
 ///|
 /// Parse @caps and update @info. Please note that the @caps should be
@@ -8400,16 +9001,24 @@ pub fn VideoInfoDmaDrm::from_caps(caps : @Gst.Caps) -> VideoInfoDmaDrm? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_info_dma_drm_from_video_info_function_VideoInfoDmaDrm(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_from_video_info"
+extern "C" fn c_gst_video_info_dma_drm_from_video_info_function_VideoInfoDmaDrm(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_info_dma_drm_from_video_info"
 
 ///|
 /// Fills @drm_info if @info's format has a valid drm format and @modifier is also
 /// valid
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoinfodmadrm.html#gst_video_info_dma_drm_from_video_info>
-pub fn VideoInfoDmaDrm::from_video_info(info : VideoInfo, modifier : UInt64) -> VideoInfoDmaDrm? {
+pub fn VideoInfoDmaDrm::from_video_info(
+  info : VideoInfo,
+  modifier : UInt64,
+) -> VideoInfoDmaDrm? {
   let arg_0 = info.as_boxed()
-  let raw = c_gst_video_info_dma_drm_from_video_info_function_VideoInfoDmaDrm(arg_0, modifier)
+  let raw = c_gst_video_info_dma_drm_from_video_info_function_VideoInfoDmaDrm(
+    arg_0, modifier,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(VideoInfoDmaDrm::from_boxed)
 }
@@ -8438,23 +9047,29 @@ pub struct VideoMasteringDisplayInfo(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoMasteringDisplayInfo` handle.
-pub fn VideoMasteringDisplayInfo::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoMasteringDisplayInfo {
+pub fn VideoMasteringDisplayInfo::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoMasteringDisplayInfo {
   VideoMasteringDisplayInfo(handle)
 }
 
 ///|
 /// The underlying `GstVideoMasteringDisplayInfo` handle.
-pub fn VideoMasteringDisplayInfo::as_boxed(self : VideoMasteringDisplayInfo) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoMasteringDisplayInfo::as_boxed(
+  self : VideoMasteringDisplayInfo,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoMasteringDisplayInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoMasteringDisplayInfo with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoMasteringDisplayInfo with equal(self, other) {
+pub impl Eq for VideoMasteringDisplayInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8462,7 +9077,7 @@ pub impl Eq for VideoMasteringDisplayInfo with equal(self, other) {
 pub extend VideoMasteringDisplayInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoMasteringDisplayInfo with hash_combine(self, hasher) {
+pub impl Hash for VideoMasteringDisplayInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8470,15 +9085,17 @@ pub impl Hash for VideoMasteringDisplayInfo with hash_combine(self, hasher) {
 pub extend VideoMasteringDisplayInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoMasteringDisplayInfo with output(self, logger) {
-  logger.write_string("VideoMasteringDisplayInfo@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoMasteringDisplayInfo with fn output(self, logger) {
+  logger.write_string(
+    "VideoMasteringDisplayInfo@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoMasteringDisplayInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoMasteringDisplayInfo with to_repr(self) {
+pub impl @debug.Debug for VideoMasteringDisplayInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8496,16 +9113,24 @@ pub fn VideoMasteringDisplayInfo::new() -> VideoMasteringDisplayInfo {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_mastering_display_info_add_to_caps_method_VideoMasteringDisplayInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_mastering_display_info_add_to_caps"
+extern "C" fn c_gst_video_mastering_display_info_add_to_caps_method_VideoMasteringDisplayInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_mastering_display_info_add_to_caps"
 
 ///|
 /// Set string representation of @minfo to @caps
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideomasteringdisplayinfo.html#gst_video_mastering_display_info_add_to_caps>
-pub fn VideoMasteringDisplayInfo::add_to_caps(self : VideoMasteringDisplayInfo, caps : @Gst.Caps) -> Bool {
+pub fn VideoMasteringDisplayInfo::add_to_caps(
+  self : VideoMasteringDisplayInfo,
+  caps : @Gst.Caps,
+) -> Bool {
   let self_h = self.0
   let arg_0 = caps.as_boxed()
-  let raw = c_gst_video_mastering_display_info_add_to_caps_method_VideoMasteringDisplayInfo(self_h, arg_0)
+  let raw = c_gst_video_mastering_display_info_add_to_caps_method_VideoMasteringDisplayInfo(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -8513,16 +9138,24 @@ pub fn VideoMasteringDisplayInfo::add_to_caps(self : VideoMasteringDisplayInfo, 
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_mastering_display_info_from_caps_method_VideoMasteringDisplayInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_mastering_display_info_from_caps"
+extern "C" fn c_gst_video_mastering_display_info_from_caps_method_VideoMasteringDisplayInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_mastering_display_info_from_caps"
 
 ///|
 /// Parse @caps and update @minfo
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideomasteringdisplayinfo.html#gst_video_mastering_display_info_from_caps>
-pub fn VideoMasteringDisplayInfo::from_caps(self : VideoMasteringDisplayInfo, caps : @Gst.Caps) -> Bool {
+pub fn VideoMasteringDisplayInfo::from_caps(
+  self : VideoMasteringDisplayInfo,
+  caps : @Gst.Caps,
+) -> Bool {
   let self_h = self.0
   let arg_0 = caps.as_boxed()
-  let raw = c_gst_video_mastering_display_info_from_caps_method_VideoMasteringDisplayInfo(self_h, arg_0)
+  let raw = c_gst_video_mastering_display_info_from_caps_method_VideoMasteringDisplayInfo(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -8530,30 +9163,44 @@ pub fn VideoMasteringDisplayInfo::from_caps(self : VideoMasteringDisplayInfo, ca
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_mastering_display_info_init_method_VideoMasteringDisplayInfo(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_mastering_display_info_init"
+extern "C" fn c_gst_video_mastering_display_info_init_method_VideoMasteringDisplayInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_mastering_display_info_init"
 
 ///|
 /// Initialize @minfo
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideomasteringdisplayinfo.html#gst_video_mastering_display_info_init>
-pub fn VideoMasteringDisplayInfo::init_(self : VideoMasteringDisplayInfo) -> Unit {
+pub fn VideoMasteringDisplayInfo::init_(
+  self : VideoMasteringDisplayInfo,
+) -> Unit {
   let self_h = self.0
-  c_gst_video_mastering_display_info_init_method_VideoMasteringDisplayInfo(self_h)
+  c_gst_video_mastering_display_info_init_method_VideoMasteringDisplayInfo(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_mastering_display_info_is_equal_method_VideoMasteringDisplayInfo(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_mastering_display_info_is_equal"
+extern "C" fn c_gst_video_mastering_display_info_is_equal_method_VideoMasteringDisplayInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_mastering_display_info_is_equal"
 
 ///|
 /// Checks equality between @minfo and @other.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideomasteringdisplayinfo.html#gst_video_mastering_display_info_is_equal>
-pub fn VideoMasteringDisplayInfo::is_equal(self : VideoMasteringDisplayInfo, other : VideoMasteringDisplayInfo) -> Bool {
+pub fn VideoMasteringDisplayInfo::is_equal(
+  self : VideoMasteringDisplayInfo,
+  other : VideoMasteringDisplayInfo,
+) -> Bool {
   let self_h = self.0
   let arg_0 = other.as_boxed()
-  let raw = c_gst_video_mastering_display_info_is_equal_method_VideoMasteringDisplayInfo(self_h, arg_0)
+  let raw = c_gst_video_mastering_display_info_is_equal_method_VideoMasteringDisplayInfo(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -8561,30 +9208,42 @@ pub fn VideoMasteringDisplayInfo::is_equal(self : VideoMasteringDisplayInfo, oth
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_mastering_display_info_to_string_method_VideoMasteringDisplayInfo(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gstvideo_gst_video_mastering_display_info_to_string"
+extern "C" fn c_gst_video_mastering_display_info_to_string_method_VideoMasteringDisplayInfo(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gstvideo_gst_video_mastering_display_info_to_string"
 
 ///|
 /// Convert @minfo to its string representation
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideomasteringdisplayinfo.html#gst_video_mastering_display_info_to_string>
-pub fn VideoMasteringDisplayInfo::to_str(self : VideoMasteringDisplayInfo) -> String {
+pub fn VideoMasteringDisplayInfo::to_str(
+  self : VideoMasteringDisplayInfo,
+) -> String {
   let self_h = self.0
-  let raw = c_gst_video_mastering_display_info_to_string_method_VideoMasteringDisplayInfo(self_h)
+  let raw = c_gst_video_mastering_display_info_to_string_method_VideoMasteringDisplayInfo(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_mastering_display_info_from_string_function_VideoMasteringDisplayInfo(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_mastering_display_info_from_string"
+extern "C" fn c_gst_video_mastering_display_info_from_string_function_VideoMasteringDisplayInfo(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_mastering_display_info_from_string"
 
 ///|
 /// Extract #GstVideoMasteringDisplayInfo from @mastering
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideomasteringdisplayinfo.html#gst_video_mastering_display_info_from_string>
-pub fn VideoMasteringDisplayInfo::from_string(mastering : String) -> VideoMasteringDisplayInfo? {
+pub fn VideoMasteringDisplayInfo::from_string(
+  mastering : String,
+) -> VideoMasteringDisplayInfo? {
   let arg_0 = mastering
-  let raw = c_gst_video_mastering_display_info_from_string_function_VideoMasteringDisplayInfo(arg_0)
+  let raw = c_gst_video_mastering_display_info_from_string_function_VideoMasteringDisplayInfo(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(VideoMasteringDisplayInfo::from_boxed)
 }
@@ -8597,23 +9256,29 @@ pub struct VideoMasteringDisplayInfoCoordinates(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoMasteringDisplayInfoCoordinates` handle.
-pub fn VideoMasteringDisplayInfoCoordinates::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoMasteringDisplayInfoCoordinates {
+pub fn VideoMasteringDisplayInfoCoordinates::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoMasteringDisplayInfoCoordinates {
   VideoMasteringDisplayInfoCoordinates(handle)
 }
 
 ///|
 /// The underlying `GstVideoMasteringDisplayInfoCoordinates` handle.
-pub fn VideoMasteringDisplayInfoCoordinates::as_boxed(self : VideoMasteringDisplayInfoCoordinates) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoMasteringDisplayInfoCoordinates::as_boxed(
+  self : VideoMasteringDisplayInfoCoordinates,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoMasteringDisplayInfoCoordinates with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoMasteringDisplayInfoCoordinates with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoMasteringDisplayInfoCoordinates with equal(self, other) {
+pub impl Eq for VideoMasteringDisplayInfoCoordinates with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8621,7 +9286,10 @@ pub impl Eq for VideoMasteringDisplayInfoCoordinates with equal(self, other) {
 pub extend VideoMasteringDisplayInfoCoordinates with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoMasteringDisplayInfoCoordinates with hash_combine(self, hasher) {
+pub impl Hash for VideoMasteringDisplayInfoCoordinates with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine(self.0)
 }
 
@@ -8629,15 +9297,22 @@ pub impl Hash for VideoMasteringDisplayInfoCoordinates with hash_combine(self, h
 pub extend VideoMasteringDisplayInfoCoordinates with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoMasteringDisplayInfoCoordinates with output(self, logger) {
-  logger.write_string("VideoMasteringDisplayInfoCoordinates@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoMasteringDisplayInfoCoordinates with fn output(
+  self,
+  logger,
+) {
+  logger.write_string(
+    "VideoMasteringDisplayInfoCoordinates@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoMasteringDisplayInfoCoordinates with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoMasteringDisplayInfoCoordinates with to_repr(self) {
+pub impl @debug.Debug for VideoMasteringDisplayInfoCoordinates with fn to_repr(
+  self,
+) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8645,21 +9320,33 @@ pub impl @debug.Debug for VideoMasteringDisplayInfoCoordinates with to_repr(self
 pub extend VideoMasteringDisplayInfoCoordinates with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_VideoMasteringDisplayInfoCoordinates_new_fields(f_x : UInt16, f_y : UInt16) -> @LinuxRuntime.BoxedHandle = "mbt_gstvideo_video_mastering_display_info_coordinates_new_fields"
+extern "C" fn c_VideoMasteringDisplayInfoCoordinates_new_fields(
+  f_x : UInt16,
+  f_y : UInt16,
+) -> @LinuxRuntime.BoxedHandle = "mbt_gstvideo_video_mastering_display_info_coordinates_new_fields"
 
 ///|
 /// A new `mbt_gstvideo_rec_VideoMasteringDisplayInfoCoordinates` from its fields (copied into a boxed value).
-pub fn VideoMasteringDisplayInfoCoordinates::new(x? : UInt16 = 0, y? : UInt16 = 0) -> VideoMasteringDisplayInfoCoordinates {
-  VideoMasteringDisplayInfoCoordinates(c_VideoMasteringDisplayInfoCoordinates_new_fields(x, y))
+pub fn VideoMasteringDisplayInfoCoordinates::new(
+  x~ : UInt16 = 0,
+  y~ : UInt16 = 0,
+) -> VideoMasteringDisplayInfoCoordinates {
+  VideoMasteringDisplayInfoCoordinates(
+    c_VideoMasteringDisplayInfoCoordinates_new_fields(x, y),
+  )
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoMasteringDisplayInfoCoordinates_get_x(h : @LinuxRuntime.BoxedHandle) -> UInt16 = "mbt_gstvideo_video_mastering_display_info_coordinates_get_x"
+extern "C" fn c_VideoMasteringDisplayInfoCoordinates_get_x(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt16 = "mbt_gstvideo_video_mastering_display_info_coordinates_get_x"
 
 ///|
 /// The `x` field of `mbt_gstvideo_rec_VideoMasteringDisplayInfoCoordinates`.
-pub fn VideoMasteringDisplayInfoCoordinates::x(self : VideoMasteringDisplayInfoCoordinates) -> UInt16 {
+pub fn VideoMasteringDisplayInfoCoordinates::x(
+  self : VideoMasteringDisplayInfoCoordinates,
+) -> UInt16 {
   let v = c_VideoMasteringDisplayInfoCoordinates_get_x(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -8667,22 +9354,32 @@ pub fn VideoMasteringDisplayInfoCoordinates::x(self : VideoMasteringDisplayInfoC
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoMasteringDisplayInfoCoordinates_set_x(h : @LinuxRuntime.BoxedHandle, val : UInt16) -> Unit = "mbt_gstvideo_video_mastering_display_info_coordinates_set_x"
+extern "C" fn c_VideoMasteringDisplayInfoCoordinates_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt16,
+) -> Unit = "mbt_gstvideo_video_mastering_display_info_coordinates_set_x"
 
 ///|
 /// Set the `x` field of `mbt_gstvideo_rec_VideoMasteringDisplayInfoCoordinates`.
-pub fn VideoMasteringDisplayInfoCoordinates::set_x(self : VideoMasteringDisplayInfoCoordinates, val : UInt16) -> Unit {
+pub fn VideoMasteringDisplayInfoCoordinates::set_x(
+  self : VideoMasteringDisplayInfoCoordinates,
+  val : UInt16,
+) -> Unit {
   c_VideoMasteringDisplayInfoCoordinates_set_x(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoMasteringDisplayInfoCoordinates_get_y(h : @LinuxRuntime.BoxedHandle) -> UInt16 = "mbt_gstvideo_video_mastering_display_info_coordinates_get_y"
+extern "C" fn c_VideoMasteringDisplayInfoCoordinates_get_y(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt16 = "mbt_gstvideo_video_mastering_display_info_coordinates_get_y"
 
 ///|
 /// The `y` field of `mbt_gstvideo_rec_VideoMasteringDisplayInfoCoordinates`.
-pub fn VideoMasteringDisplayInfoCoordinates::y(self : VideoMasteringDisplayInfoCoordinates) -> UInt16 {
+pub fn VideoMasteringDisplayInfoCoordinates::y(
+  self : VideoMasteringDisplayInfoCoordinates,
+) -> UInt16 {
   let v = c_VideoMasteringDisplayInfoCoordinates_get_y(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -8690,11 +9387,17 @@ pub fn VideoMasteringDisplayInfoCoordinates::y(self : VideoMasteringDisplayInfoC
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoMasteringDisplayInfoCoordinates_set_y(h : @LinuxRuntime.BoxedHandle, val : UInt16) -> Unit = "mbt_gstvideo_video_mastering_display_info_coordinates_set_y"
+extern "C" fn c_VideoMasteringDisplayInfoCoordinates_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt16,
+) -> Unit = "mbt_gstvideo_video_mastering_display_info_coordinates_set_y"
 
 ///|
 /// Set the `y` field of `mbt_gstvideo_rec_VideoMasteringDisplayInfoCoordinates`.
-pub fn VideoMasteringDisplayInfoCoordinates::set_y(self : VideoMasteringDisplayInfoCoordinates, val : UInt16) -> Unit {
+pub fn VideoMasteringDisplayInfoCoordinates::set_y(
+  self : VideoMasteringDisplayInfoCoordinates,
+  val : UInt16,
+) -> Unit {
   c_VideoMasteringDisplayInfoCoordinates_set_y(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -8708,23 +9411,27 @@ pub struct VideoMetaTransform(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoMetaTransform` handle.
-pub fn VideoMetaTransform::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoMetaTransform {
+pub fn VideoMetaTransform::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoMetaTransform {
   VideoMetaTransform(handle)
 }
 
 ///|
 /// The underlying `GstVideoMetaTransform` handle.
-pub fn VideoMetaTransform::as_boxed(self : VideoMetaTransform) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoMetaTransform::as_boxed(
+  self : VideoMetaTransform,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoMetaTransform with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoMetaTransform with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoMetaTransform with equal(self, other) {
+pub impl Eq for VideoMetaTransform with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8732,7 +9439,7 @@ pub impl Eq for VideoMetaTransform with equal(self, other) {
 pub extend VideoMetaTransform with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoMetaTransform with hash_combine(self, hasher) {
+pub impl Hash for VideoMetaTransform with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8740,15 +9447,17 @@ pub impl Hash for VideoMetaTransform with hash_combine(self, hasher) {
 pub extend VideoMetaTransform with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoMetaTransform with output(self, logger) {
-  logger.write_string("VideoMetaTransform@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoMetaTransform with fn output(self, logger) {
+  logger.write_string(
+    "VideoMetaTransform@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoMetaTransform with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoMetaTransform with to_repr(self) {
+pub impl @debug.Debug for VideoMetaTransform with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8765,13 +9474,13 @@ pub fn VideoMetaTransform::new() -> VideoMetaTransform {
 }
 
 ///|
-extern "C" fn c_gst_video_meta_transform_scale_get_quark_function_VideoMetaTransform() -> UInt = "mbt_gstvideo_gst_video_meta_transform_scale_get_quark"
+extern "C" fn c_gst_video_meta_transform_scale_get_quark_function_VideoMetaTransform() -> UInt32 = "mbt_gstvideo_gst_video_meta_transform_scale_get_quark"
 
 ///|
 /// Get the #GQuark for the "gst-video-scale" metadata transform operation.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideometatransform.html#gst_video_meta_transform_scale_get_quark>
-pub fn VideoMetaTransform::scale_get_quark() -> UInt {
+pub fn VideoMetaTransform::scale_get_quark() -> UInt32 {
   let raw = c_gst_video_meta_transform_scale_get_quark_function_VideoMetaTransform()
   raw
 }
@@ -8784,23 +9493,29 @@ pub struct VideoOverlayComposition(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoOverlayComposition` handle.
-pub fn VideoOverlayComposition::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoOverlayComposition {
+pub fn VideoOverlayComposition::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoOverlayComposition {
   VideoOverlayComposition(handle)
 }
 
 ///|
 /// The underlying `GstVideoOverlayComposition` handle.
-pub fn VideoOverlayComposition::as_boxed(self : VideoOverlayComposition) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoOverlayComposition::as_boxed(
+  self : VideoOverlayComposition,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoOverlayComposition with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoOverlayComposition with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoOverlayComposition with equal(self, other) {
+pub impl Eq for VideoOverlayComposition with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -8808,7 +9523,7 @@ pub impl Eq for VideoOverlayComposition with equal(self, other) {
 pub extend VideoOverlayComposition with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoOverlayComposition with hash_combine(self, hasher) {
+pub impl Hash for VideoOverlayComposition with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -8816,15 +9531,17 @@ pub impl Hash for VideoOverlayComposition with hash_combine(self, hasher) {
 pub extend VideoOverlayComposition with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoOverlayComposition with output(self, logger) {
-  logger.write_string("VideoOverlayComposition@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoOverlayComposition with fn output(self, logger) {
+  logger.write_string(
+    "VideoOverlayComposition@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoOverlayComposition with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoOverlayComposition with to_repr(self) {
+pub impl @debug.Debug for VideoOverlayComposition with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -8841,27 +9558,35 @@ pub fn VideoOverlayComposition::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoOverlayComposition with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoOverlayComposition with fn from_boxed(
+  h,
+) {
   VideoOverlayComposition(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoOverlayComposition with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoOverlayComposition with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoOverlayComposition_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_overlay_composition_new_constructor_VideoOverlayComposition(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_composition_new"
+extern "C" fn c_gst_video_overlay_composition_new_constructor_VideoOverlayComposition(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_composition_new"
 
 ///|
 /// Creates a new video overlay composition object to hold one or more
 /// overlay rectangles.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlaycomposition.html#gst_video_overlay_composition_new>
-pub fn VideoOverlayComposition::new(rectangle : VideoOverlayRectangle?) -> VideoOverlayComposition {
+pub fn VideoOverlayComposition::new(
+  rectangle : VideoOverlayRectangle?,
+) -> VideoOverlayComposition {
   let arg_0 = @LinuxRuntime.boxed_or_none(rectangle.map(fn(x) { x.as_boxed() }))
-  let raw = c_gst_video_overlay_composition_new_constructor_VideoOverlayComposition(arg_0)
+  let raw = c_gst_video_overlay_composition_new_constructor_VideoOverlayComposition(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoOverlayComposition::from_boxed(h)
@@ -8871,24 +9596,35 @@ pub fn VideoOverlayComposition::new(rectangle : VideoOverlayRectangle?) -> Video
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_overlay_composition_add_rectangle_method_VideoOverlayComposition(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_overlay_composition_add_rectangle"
+extern "C" fn c_gst_video_overlay_composition_add_rectangle_method_VideoOverlayComposition(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_overlay_composition_add_rectangle"
 
 ///|
 /// Adds an overlay rectangle to an existing overlay composition object. This
 /// must be done right after creating the overlay composition.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlaycomposition.html#gst_video_overlay_composition_add_rectangle>
-pub fn VideoOverlayComposition::add_rectangle(self : VideoOverlayComposition, rectangle : VideoOverlayRectangle) -> Unit {
+pub fn VideoOverlayComposition::add_rectangle(
+  self : VideoOverlayComposition,
+  rectangle : VideoOverlayRectangle,
+) -> Unit {
   let self_h = self.0
   let arg_0 = rectangle.as_boxed()
-  c_gst_video_overlay_composition_add_rectangle_method_VideoOverlayComposition(self_h, arg_0)
+  c_gst_video_overlay_composition_add_rectangle_method_VideoOverlayComposition(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_overlay_composition_blend_method_VideoOverlayComposition(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_overlay_composition_blend"
+extern "C" fn c_gst_video_overlay_composition_blend_method_VideoOverlayComposition(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_overlay_composition_blend"
 
 ///|
 /// Blends the overlay rectangles in @comp on top of the raw video data
@@ -8896,10 +9632,15 @@ extern "C" fn c_gst_video_overlay_composition_blend_method_VideoOverlayCompositi
 /// mapped appropriately.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlaycomposition.html#gst_video_overlay_composition_blend>
-pub fn VideoOverlayComposition::blend(self : VideoOverlayComposition, video_buf : VideoFrame) -> Bool {
+pub fn VideoOverlayComposition::blend(
+  self : VideoOverlayComposition,
+  video_buf : VideoFrame,
+) -> Bool {
   let self_h = self.0
   let arg_0 = video_buf.as_boxed()
-  let raw = c_gst_video_overlay_composition_blend_method_VideoOverlayComposition(self_h, arg_0)
+  let raw = c_gst_video_overlay_composition_blend_method_VideoOverlayComposition(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -8907,7 +9648,9 @@ pub fn VideoOverlayComposition::blend(self : VideoOverlayComposition, video_buf 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_composition_copy_method_VideoOverlayComposition(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_composition_copy"
+extern "C" fn c_gst_video_overlay_composition_copy_method_VideoOverlayComposition(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_composition_copy"
 
 ///|
 /// Makes a copy of @comp and all contained rectangles, so that it is possible
@@ -8915,9 +9658,13 @@ extern "C" fn c_gst_video_overlay_composition_copy_method_VideoOverlayCompositio
 /// rectangles or change the render co-ordinates or render dimension). The
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlaycomposition.html#gst_video_overlay_composition_copy>
-pub fn VideoOverlayComposition::copy(self : VideoOverlayComposition) -> VideoOverlayComposition {
+pub fn VideoOverlayComposition::copy(
+  self : VideoOverlayComposition,
+) -> VideoOverlayComposition {
   let self_h = self.0
-  let raw = c_gst_video_overlay_composition_copy_method_VideoOverlayComposition(self_h)
+  let raw = c_gst_video_overlay_composition_copy_method_VideoOverlayComposition(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoOverlayComposition::from_boxed(h)
@@ -8927,22 +9674,32 @@ pub fn VideoOverlayComposition::copy(self : VideoOverlayComposition) -> VideoOve
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_composition_get_rectangle_method_VideoOverlayComposition(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_composition_get_rectangle"
+extern "C" fn c_gst_video_overlay_composition_get_rectangle_method_VideoOverlayComposition(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_composition_get_rectangle"
 
 ///|
 /// Returns the @n-th #GstVideoOverlayRectangle contained in @comp.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlaycomposition.html#gst_video_overlay_composition_get_rectangle>
-pub fn VideoOverlayComposition::get_rectangle(self : VideoOverlayComposition, n : UInt) -> VideoOverlayRectangle? {
+pub fn VideoOverlayComposition::get_rectangle(
+  self : VideoOverlayComposition,
+  n : UInt32,
+) -> VideoOverlayRectangle? {
   let self_h = self.0
-  let raw = c_gst_video_overlay_composition_get_rectangle_method_VideoOverlayComposition(self_h, n)
+  let raw = c_gst_video_overlay_composition_get_rectangle_method_VideoOverlayComposition(
+    self_h, n,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.adopt_boxed(raw).map(VideoOverlayRectangle::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_composition_get_seqnum_method_VideoOverlayComposition(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_gst_video_overlay_composition_get_seqnum"
+extern "C" fn c_gst_video_overlay_composition_get_seqnum_method_VideoOverlayComposition(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_gst_video_overlay_composition_get_seqnum"
 
 ///|
 /// Returns the sequence number of this composition. Sequence numbers are
@@ -8950,16 +9707,22 @@ extern "C" fn c_gst_video_overlay_composition_get_seqnum_method_VideoOverlayComp
 /// (meaning there will never be a rectangle with the same sequence number as
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlaycomposition.html#gst_video_overlay_composition_get_seqnum>
-pub fn VideoOverlayComposition::seqnum(self : VideoOverlayComposition) -> UInt {
+pub fn VideoOverlayComposition::seqnum(
+  self : VideoOverlayComposition,
+) -> UInt32 {
   let self_h = self.0
-  let raw = c_gst_video_overlay_composition_get_seqnum_method_VideoOverlayComposition(self_h)
+  let raw = c_gst_video_overlay_composition_get_seqnum_method_VideoOverlayComposition(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_composition_make_writable_method_VideoOverlayComposition(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_composition_make_writable"
+extern "C" fn c_gst_video_overlay_composition_make_writable_method_VideoOverlayComposition(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_composition_make_writable"
 
 ///|
 /// Takes ownership of @comp and returns a version of @comp that is writable
@@ -8967,27 +9730,38 @@ extern "C" fn c_gst_video_overlay_composition_make_writable_method_VideoOverlayC
 /// new writable copy of @comp and unref @comp itself. All the contained
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlaycomposition.html#gst_video_overlay_composition_make_writable>
-pub fn VideoOverlayComposition::make_writable(self : VideoOverlayComposition) -> VideoOverlayComposition {
+pub fn VideoOverlayComposition::make_writable(
+  self : VideoOverlayComposition,
+) -> VideoOverlayComposition {
   let self_h = self.0
-  let raw = c_gst_video_overlay_composition_make_writable_method_VideoOverlayComposition(self_h)
+  let raw = c_gst_video_overlay_composition_make_writable_method_VideoOverlayComposition(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoOverlayComposition::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_overlay_composition_make_writable")
+    None =>
+      abort("unexpected NULL from gst_video_overlay_composition_make_writable")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_composition_n_rectangles_method_VideoOverlayComposition(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_gst_video_overlay_composition_n_rectangles"
+extern "C" fn c_gst_video_overlay_composition_n_rectangles_method_VideoOverlayComposition(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_gst_video_overlay_composition_n_rectangles"
 
 ///|
 /// Returns the number of #GstVideoOverlayRectangle<!-- -->s contained in @comp.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlaycomposition.html#gst_video_overlay_composition_n_rectangles>
-pub fn VideoOverlayComposition::n_rectangles(self : VideoOverlayComposition) -> UInt {
+pub fn VideoOverlayComposition::n_rectangles(
+  self : VideoOverlayComposition,
+) -> UInt32 {
   let self_h = self.0
-  let raw = c_gst_video_overlay_composition_n_rectangles_method_VideoOverlayComposition(self_h)
+  let raw = c_gst_video_overlay_composition_n_rectangles_method_VideoOverlayComposition(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
@@ -9000,23 +9774,29 @@ pub struct VideoOverlayCompositionMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoOverlayCompositionMeta` handle.
-pub fn VideoOverlayCompositionMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoOverlayCompositionMeta {
+pub fn VideoOverlayCompositionMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoOverlayCompositionMeta {
   VideoOverlayCompositionMeta(handle)
 }
 
 ///|
 /// The underlying `GstVideoOverlayCompositionMeta` handle.
-pub fn VideoOverlayCompositionMeta::as_boxed(self : VideoOverlayCompositionMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoOverlayCompositionMeta::as_boxed(
+  self : VideoOverlayCompositionMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoOverlayCompositionMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoOverlayCompositionMeta with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoOverlayCompositionMeta with equal(self, other) {
+pub impl Eq for VideoOverlayCompositionMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9024,7 +9804,7 @@ pub impl Eq for VideoOverlayCompositionMeta with equal(self, other) {
 pub extend VideoOverlayCompositionMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoOverlayCompositionMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoOverlayCompositionMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9032,15 +9812,17 @@ pub impl Hash for VideoOverlayCompositionMeta with hash_combine(self, hasher) {
 pub extend VideoOverlayCompositionMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoOverlayCompositionMeta with output(self, logger) {
-  logger.write_string("VideoOverlayCompositionMeta@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoOverlayCompositionMeta with fn output(self, logger) {
+  logger.write_string(
+    "VideoOverlayCompositionMeta@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoOverlayCompositionMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoOverlayCompositionMeta with to_repr(self) {
+pub impl @debug.Debug for VideoOverlayCompositionMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9065,23 +9847,27 @@ pub struct VideoOverlayRectangle(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoOverlayRectangle` handle.
-pub fn VideoOverlayRectangle::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoOverlayRectangle {
+pub fn VideoOverlayRectangle::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoOverlayRectangle {
   VideoOverlayRectangle(handle)
 }
 
 ///|
 /// The underlying `GstVideoOverlayRectangle` handle.
-pub fn VideoOverlayRectangle::as_boxed(self : VideoOverlayRectangle) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoOverlayRectangle::as_boxed(
+  self : VideoOverlayRectangle,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoOverlayRectangle with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoOverlayRectangle with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoOverlayRectangle with equal(self, other) {
+pub impl Eq for VideoOverlayRectangle with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9089,7 +9875,7 @@ pub impl Eq for VideoOverlayRectangle with equal(self, other) {
 pub extend VideoOverlayRectangle with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoOverlayRectangle with hash_combine(self, hasher) {
+pub impl Hash for VideoOverlayRectangle with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9097,15 +9883,17 @@ pub impl Hash for VideoOverlayRectangle with hash_combine(self, hasher) {
 pub extend VideoOverlayRectangle with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoOverlayRectangle with output(self, logger) {
-  logger.write_string("VideoOverlayRectangle@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoOverlayRectangle with fn output(self, logger) {
+  logger.write_string(
+    "VideoOverlayRectangle@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoOverlayRectangle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoOverlayRectangle with to_repr(self) {
+pub impl @debug.Debug for VideoOverlayRectangle with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9122,18 +9910,27 @@ pub fn VideoOverlayRectangle::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoOverlayRectangle with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoOverlayRectangle with fn from_boxed(
+  h,
+) {
   VideoOverlayRectangle(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoOverlayRectangle with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoOverlayRectangle with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoOverlayRectangle_get_type())
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_overlay_rectangle_new_raw_constructor_VideoOverlayRectangle(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : Int, p_3 : UInt, p_4 : UInt, p_5 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_new_raw"
+extern "C" fn c_gst_video_overlay_rectangle_new_raw_constructor_VideoOverlayRectangle(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : UInt32,
+  p_4 : UInt32,
+  p_5 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_new_raw"
 
 ///|
 /// Creates a new video overlay rectangle with ARGB or AYUV pixel data.
@@ -9141,9 +9938,23 @@ extern "C" fn c_gst_video_overlay_rectangle_new_raw_constructor_VideoOverlayRect
 /// on little-endian platforms
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_new_raw>
-pub fn VideoOverlayRectangle::new_raw(pixels : @Gst.Buffer, render_x : Int, render_y : Int, render_width : UInt, render_height : UInt, flags? : VideoOverlayFormatFlags = VideoOverlayFormatFlags::empty()) -> VideoOverlayRectangle {
+pub fn VideoOverlayRectangle::new_raw(
+  pixels : @Gst.Buffer,
+  render_x : Int32,
+  render_y : Int32,
+  render_width : UInt32,
+  render_height : UInt32,
+  flags~ : VideoOverlayFormatFlags = VideoOverlayFormatFlags::empty(),
+) -> VideoOverlayRectangle {
   let arg_0 = pixels.as_boxed()
-  let raw = c_gst_video_overlay_rectangle_new_raw_constructor_VideoOverlayRectangle(arg_0, render_x, render_y, render_width, render_height, flags.raw)
+  let raw = c_gst_video_overlay_rectangle_new_raw_constructor_VideoOverlayRectangle(
+    arg_0,
+    render_x,
+    render_y,
+    render_width,
+    render_height,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoOverlayRectangle::from_boxed(h)
@@ -9153,7 +9964,9 @@ pub fn VideoOverlayRectangle::new_raw(pixels : @Gst.Buffer, render_x : Int, rend
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_copy_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_copy"
+extern "C" fn c_gst_video_overlay_rectangle_copy_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_copy"
 
 ///|
 /// Makes a copy of @rectangle, so that it is possible to modify it
@@ -9161,9 +9974,13 @@ extern "C" fn c_gst_video_overlay_rectangle_copy_method_VideoOverlayRectangle(se
 /// actual overlay pixel data buffers contained in the rectangle are not
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_copy>
-pub fn VideoOverlayRectangle::copy(self : VideoOverlayRectangle) -> VideoOverlayRectangle {
+pub fn VideoOverlayRectangle::copy(
+  self : VideoOverlayRectangle,
+) -> VideoOverlayRectangle {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_copy_method_VideoOverlayRectangle(self_h)
+  let raw = c_gst_video_overlay_rectangle_copy_method_VideoOverlayRectangle(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoOverlayRectangle::from_boxed(h)
@@ -9173,7 +9990,9 @@ pub fn VideoOverlayRectangle::copy(self : VideoOverlayRectangle) -> VideoOverlay
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_flags_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_gst_video_overlay_rectangle_get_flags"
+extern "C" fn c_gst_video_overlay_rectangle_get_flags_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_gst_video_overlay_rectangle_get_flags"
 
 ///|
 /// Retrieves the flags associated with a #GstVideoOverlayRectangle.
@@ -9181,79 +10000,122 @@ extern "C" fn c_gst_video_overlay_rectangle_get_flags_method_VideoOverlayRectang
 /// non premultiplied alpha, for example. By knowing whether the rectangle
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_flags>
-pub fn VideoOverlayRectangle::flags(self : VideoOverlayRectangle) -> VideoOverlayFormatFlags {
+pub fn VideoOverlayRectangle::flags(
+  self : VideoOverlayRectangle,
+) -> VideoOverlayFormatFlags {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_flags_method_VideoOverlayRectangle(self_h)
+  let raw = c_gst_video_overlay_rectangle_get_flags_method_VideoOverlayRectangle(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   VideoOverlayFormatFlags::from_raw(raw)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_global_alpha_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle) -> Float = "mbt_gstvideo_gst_video_overlay_rectangle_get_global_alpha"
+extern "C" fn c_gst_video_overlay_rectangle_get_global_alpha_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Float = "mbt_gstvideo_gst_video_overlay_rectangle_get_global_alpha"
 
 ///|
 /// Retrieves the global-alpha value associated with a #GstVideoOverlayRectangle.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_global_alpha>
-pub fn VideoOverlayRectangle::global_alpha(self : VideoOverlayRectangle) -> Float {
+pub fn VideoOverlayRectangle::global_alpha(
+  self : VideoOverlayRectangle,
+) -> Float {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_global_alpha_method_VideoOverlayRectangle(self_h)
+  let raw = c_gst_video_overlay_rectangle_get_global_alpha_method_VideoOverlayRectangle(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_pixels_argb_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_argb"
+extern "C" fn c_gst_video_overlay_rectangle_get_pixels_argb_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_argb"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_pixels_argb>
-pub fn VideoOverlayRectangle::get_pixels_argb(self : VideoOverlayRectangle, flags : VideoOverlayFormatFlags) -> @Gst.Buffer {
+pub fn VideoOverlayRectangle::get_pixels_argb(
+  self : VideoOverlayRectangle,
+  flags : VideoOverlayFormatFlags,
+) -> @Gst.Buffer {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_pixels_argb_method_VideoOverlayRectangle(self_h, flags.raw)
+  let raw = c_gst_video_overlay_rectangle_get_pixels_argb_method_VideoOverlayRectangle(
+    self_h,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_argb")
+    None =>
+      abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_argb")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_pixels_ayuv_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_ayuv"
+extern "C" fn c_gst_video_overlay_rectangle_get_pixels_ayuv_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_ayuv"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_pixels_ayuv>
-pub fn VideoOverlayRectangle::get_pixels_ayuv(self : VideoOverlayRectangle, flags : VideoOverlayFormatFlags) -> @Gst.Buffer {
+pub fn VideoOverlayRectangle::get_pixels_ayuv(
+  self : VideoOverlayRectangle,
+  flags : VideoOverlayFormatFlags,
+) -> @Gst.Buffer {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_pixels_ayuv_method_VideoOverlayRectangle(self_h, flags.raw)
+  let raw = c_gst_video_overlay_rectangle_get_pixels_ayuv_method_VideoOverlayRectangle(
+    self_h,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_ayuv")
+    None =>
+      abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_ayuv")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_pixels_raw_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_raw"
+extern "C" fn c_gst_video_overlay_rectangle_get_pixels_raw_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_raw"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_pixels_raw>
-pub fn VideoOverlayRectangle::get_pixels_raw(self : VideoOverlayRectangle, flags : VideoOverlayFormatFlags) -> @Gst.Buffer {
+pub fn VideoOverlayRectangle::get_pixels_raw(
+  self : VideoOverlayRectangle,
+  flags : VideoOverlayFormatFlags,
+) -> @Gst.Buffer {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_pixels_raw_method_VideoOverlayRectangle(self_h, flags.raw)
+  let raw = c_gst_video_overlay_rectangle_get_pixels_raw_method_VideoOverlayRectangle(
+    self_h,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_raw")
+    None =>
+      abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_raw")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_argb_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_unscaled_argb"
+extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_argb_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_unscaled_argb"
 
 ///|
 /// Retrieves the pixel data as it is. This is useful if the caller can
@@ -9261,19 +10123,31 @@ extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_argb_method_Vide
 /// need to be scaled to the render dimensions, which can be retrieved using
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_pixels_unscaled_argb>
-pub fn VideoOverlayRectangle::get_pixels_unscaled_argb(self : VideoOverlayRectangle, flags : VideoOverlayFormatFlags) -> @Gst.Buffer {
+pub fn VideoOverlayRectangle::get_pixels_unscaled_argb(
+  self : VideoOverlayRectangle,
+  flags : VideoOverlayFormatFlags,
+) -> @Gst.Buffer {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_pixels_unscaled_argb_method_VideoOverlayRectangle(self_h, flags.raw)
+  let raw = c_gst_video_overlay_rectangle_get_pixels_unscaled_argb_method_VideoOverlayRectangle(
+    self_h,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_unscaled_argb")
+    None =>
+      abort(
+        "unexpected NULL from gst_video_overlay_rectangle_get_pixels_unscaled_argb",
+      )
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_ayuv_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_unscaled_ayuv"
+extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_ayuv_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_unscaled_ayuv"
 
 ///|
 /// Retrieves the pixel data as it is. This is useful if the caller can
@@ -9281,19 +10155,31 @@ extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_ayuv_method_Vide
 /// need to be scaled to the render dimensions, which can be retrieved using
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_pixels_unscaled_ayuv>
-pub fn VideoOverlayRectangle::get_pixels_unscaled_ayuv(self : VideoOverlayRectangle, flags : VideoOverlayFormatFlags) -> @Gst.Buffer {
+pub fn VideoOverlayRectangle::get_pixels_unscaled_ayuv(
+  self : VideoOverlayRectangle,
+  flags : VideoOverlayFormatFlags,
+) -> @Gst.Buffer {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_pixels_unscaled_ayuv_method_VideoOverlayRectangle(self_h, flags.raw)
+  let raw = c_gst_video_overlay_rectangle_get_pixels_unscaled_ayuv_method_VideoOverlayRectangle(
+    self_h,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_unscaled_ayuv")
+    None =>
+      abort(
+        "unexpected NULL from gst_video_overlay_rectangle_get_pixels_unscaled_ayuv",
+      )
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_raw_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_unscaled_raw"
+extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_raw_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_overlay_rectangle_get_pixels_unscaled_raw"
 
 ///|
 /// Retrieves the pixel data as it is. This is useful if the caller can
@@ -9301,36 +10187,65 @@ extern "C" fn c_gst_video_overlay_rectangle_get_pixels_unscaled_raw_method_Video
 /// need to be scaled to the render dimensions, which can be retrieved using
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_pixels_unscaled_raw>
-pub fn VideoOverlayRectangle::get_pixels_unscaled_raw(self : VideoOverlayRectangle, flags : VideoOverlayFormatFlags) -> @Gst.Buffer {
+pub fn VideoOverlayRectangle::get_pixels_unscaled_raw(
+  self : VideoOverlayRectangle,
+  flags : VideoOverlayFormatFlags,
+) -> @Gst.Buffer {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_pixels_unscaled_raw_method_VideoOverlayRectangle(self_h, flags.raw)
+  let raw = c_gst_video_overlay_rectangle_get_pixels_unscaled_raw_method_VideoOverlayRectangle(
+    self_h,
+    flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_overlay_rectangle_get_pixels_unscaled_raw")
+    None =>
+      abort(
+        "unexpected NULL from gst_video_overlay_rectangle_get_pixels_unscaled_raw",
+      )
   }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_video_overlay_rectangle_get_render_rectangle_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_overlay_rectangle_get_render_rectangle"
+extern "C" fn c_gst_video_overlay_rectangle_get_render_rectangle_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_overlay_rectangle_get_render_rectangle"
 
 ///|
 /// Retrieves the render position and render dimension of the overlay
 /// rectangle on the video.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_render_rectangle>
-pub fn VideoOverlayRectangle::render_rectangle(self : VideoOverlayRectangle) -> (Int, Int, UInt, UInt)? {
+pub fn VideoOverlayRectangle::render_rectangle(
+  self : VideoOverlayRectangle,
+) -> (Int32, Int32, UInt32, UInt32)? {
   let self_h = self.0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL]
-  let raw = c_gst_video_overlay_rectangle_get_render_rectangle_method_VideoOverlayRectangle(self_h, out_buf)
+  let raw = c_gst_video_overlay_rectangle_get_render_rectangle_method_VideoOverlayRectangle(
+    self_h, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].to_int(), out_buf[2].to_uint(), out_buf[3].to_uint())) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0].to_int(),
+        out_buf[1].to_int(),
+        out_buf[2].to_uint(),
+        out_buf[3].to_uint(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_get_seqnum_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_gst_video_overlay_rectangle_get_seqnum"
+extern "C" fn c_gst_video_overlay_rectangle_get_seqnum_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_gst_video_overlay_rectangle_get_seqnum"
 
 ///|
 /// Returns the sequence number of this rectangle. Sequence numbers are
@@ -9338,16 +10253,21 @@ extern "C" fn c_gst_video_overlay_rectangle_get_seqnum_method_VideoOverlayRectan
 /// (meaning there will never be a rectangle with the same sequence number as
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_get_seqnum>
-pub fn VideoOverlayRectangle::seqnum(self : VideoOverlayRectangle) -> UInt {
+pub fn VideoOverlayRectangle::seqnum(self : VideoOverlayRectangle) -> UInt32 {
   let self_h = self.0
-  let raw = c_gst_video_overlay_rectangle_get_seqnum_method_VideoOverlayRectangle(self_h)
+  let raw = c_gst_video_overlay_rectangle_get_seqnum_method_VideoOverlayRectangle(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_set_global_alpha_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : Float) -> Unit = "mbt_gstvideo_gst_video_overlay_rectangle_set_global_alpha"
+extern "C" fn c_gst_video_overlay_rectangle_set_global_alpha_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Float,
+) -> Unit = "mbt_gstvideo_gst_video_overlay_rectangle_set_global_alpha"
 
 ///|
 /// Sets the global alpha value associated with a #GstVideoOverlayRectangle. Per-
@@ -9355,15 +10275,26 @@ extern "C" fn c_gst_video_overlay_rectangle_set_global_alpha_method_VideoOverlay
 /// values: 0 <= global_alpha <= 1; 1 to deactivate.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_set_global_alpha>
-pub fn VideoOverlayRectangle::set_global_alpha(self : VideoOverlayRectangle, global_alpha : Float) -> Unit {
+pub fn VideoOverlayRectangle::set_global_alpha(
+  self : VideoOverlayRectangle,
+  global_alpha : Float,
+) -> Unit {
   let self_h = self.0
-  c_gst_video_overlay_rectangle_set_global_alpha_method_VideoOverlayRectangle(self_h, global_alpha)
+  c_gst_video_overlay_rectangle_set_global_alpha_method_VideoOverlayRectangle(
+    self_h, global_alpha,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_rectangle_set_render_rectangle_method_VideoOverlayRectangle(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : Int, p_2 : UInt, p_3 : UInt) -> Unit = "mbt_gstvideo_gst_video_overlay_rectangle_set_render_rectangle"
+extern "C" fn c_gst_video_overlay_rectangle_set_render_rectangle_method_VideoOverlayRectangle(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+) -> Unit = "mbt_gstvideo_gst_video_overlay_rectangle_set_render_rectangle"
 
 ///|
 /// Sets the render position and dimensions of the rectangle on the video.
@@ -9371,9 +10302,17 @@ extern "C" fn c_gst_video_overlay_rectangle_set_render_rectangle_method_VideoOve
 /// in some way (e.g. through scaling or cropping) and need to adjust the
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlayrectangle.html#gst_video_overlay_rectangle_set_render_rectangle>
-pub fn VideoOverlayRectangle::set_render_rectangle(self : VideoOverlayRectangle, render_x : Int, render_y : Int, render_width : UInt, render_height : UInt) -> Unit {
+pub fn VideoOverlayRectangle::set_render_rectangle(
+  self : VideoOverlayRectangle,
+  render_x : Int32,
+  render_y : Int32,
+  render_width : UInt32,
+  render_height : UInt32,
+) -> Unit {
   let self_h = self.0
-  c_gst_video_overlay_rectangle_set_render_rectangle_method_VideoOverlayRectangle(self_h, render_x, render_y, render_width, render_height)
+  c_gst_video_overlay_rectangle_set_render_rectangle_method_VideoOverlayRectangle(
+    self_h, render_x, render_y, render_width, render_height,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
@@ -9385,23 +10324,27 @@ pub struct VideoRectangle(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoRectangle` handle.
-pub fn VideoRectangle::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoRectangle {
+pub fn VideoRectangle::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoRectangle {
   VideoRectangle(handle)
 }
 
 ///|
 /// The underlying `GstVideoRectangle` handle.
-pub fn VideoRectangle::as_boxed(self : VideoRectangle) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoRectangle::as_boxed(
+  self : VideoRectangle,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoRectangle with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoRectangle with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoRectangle with equal(self, other) {
+pub impl Eq for VideoRectangle with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9409,7 +10352,7 @@ pub impl Eq for VideoRectangle with equal(self, other) {
 pub extend VideoRectangle with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoRectangle with hash_combine(self, hasher) {
+pub impl Hash for VideoRectangle with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9417,7 +10360,7 @@ pub impl Hash for VideoRectangle with hash_combine(self, hasher) {
 pub extend VideoRectangle with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoRectangle with output(self, logger) {
+pub impl Show for VideoRectangle with fn output(self, logger) {
   logger.write_string("VideoRectangle@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -9425,7 +10368,7 @@ pub impl Show for VideoRectangle with output(self, logger) {
 pub extend VideoRectangle with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoRectangle with to_repr(self) {
+pub impl @debug.Debug for VideoRectangle with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9433,21 +10376,31 @@ pub impl @debug.Debug for VideoRectangle with to_repr(self) {
 pub extend VideoRectangle with @debug.Debug::{to_repr}
 
 ///|
-extern "C" fn c_VideoRectangle_new_fields(f_x : Int, f_y : Int, f_w : Int, f_h : Int) -> @LinuxRuntime.BoxedHandle = "mbt_gstvideo_video_rectangle_new_fields"
+extern "C" fn c_VideoRectangle_new_fields(
+  f_x : Int32,
+  f_y : Int32,
+  f_w : Int32,
+  f_h : Int32,
+) -> @LinuxRuntime.BoxedHandle = "mbt_gstvideo_video_rectangle_new_fields"
 
 ///|
 /// A new `mbt_gstvideo_rec_VideoRectangle` from its fields (copied into a boxed value).
-pub fn VideoRectangle::new(x? : Int = 0, y? : Int = 0, w? : Int = 0, h? : Int = 0) -> VideoRectangle {
+pub fn VideoRectangle::new(
+  x~ : Int32 = 0,
+  y~ : Int32 = 0,
+  w~ : Int32 = 0,
+  h~ : Int32 = 0,
+) -> VideoRectangle {
   VideoRectangle(c_VideoRectangle_new_fields(x, y, w, h))
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoRectangle_get_x(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_video_rectangle_get_x"
+extern "C" fn c_VideoRectangle_get_x(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_gstvideo_video_rectangle_get_x"
 
 ///|
 /// The `x` field of `mbt_gstvideo_rec_VideoRectangle`.
-pub fn VideoRectangle::x(self : VideoRectangle) -> Int {
+pub fn VideoRectangle::x(self : VideoRectangle) -> Int32 {
   let v = c_VideoRectangle_get_x(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -9455,22 +10408,25 @@ pub fn VideoRectangle::x(self : VideoRectangle) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoRectangle_set_x(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_gstvideo_video_rectangle_set_x"
+extern "C" fn c_VideoRectangle_set_x(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_gstvideo_video_rectangle_set_x"
 
 ///|
 /// Set the `x` field of `mbt_gstvideo_rec_VideoRectangle`.
-pub fn VideoRectangle::set_x(self : VideoRectangle, val : Int) -> Unit {
+pub fn VideoRectangle::set_x(self : VideoRectangle, val : Int32) -> Unit {
   c_VideoRectangle_set_x(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoRectangle_get_y(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_video_rectangle_get_y"
+extern "C" fn c_VideoRectangle_get_y(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_gstvideo_video_rectangle_get_y"
 
 ///|
 /// The `y` field of `mbt_gstvideo_rec_VideoRectangle`.
-pub fn VideoRectangle::y(self : VideoRectangle) -> Int {
+pub fn VideoRectangle::y(self : VideoRectangle) -> Int32 {
   let v = c_VideoRectangle_get_y(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -9478,22 +10434,25 @@ pub fn VideoRectangle::y(self : VideoRectangle) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoRectangle_set_y(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_gstvideo_video_rectangle_set_y"
+extern "C" fn c_VideoRectangle_set_y(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_gstvideo_video_rectangle_set_y"
 
 ///|
 /// Set the `y` field of `mbt_gstvideo_rec_VideoRectangle`.
-pub fn VideoRectangle::set_y(self : VideoRectangle, val : Int) -> Unit {
+pub fn VideoRectangle::set_y(self : VideoRectangle, val : Int32) -> Unit {
   c_VideoRectangle_set_y(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoRectangle_get_w(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_video_rectangle_get_w"
+extern "C" fn c_VideoRectangle_get_w(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_gstvideo_video_rectangle_get_w"
 
 ///|
 /// The `w` field of `mbt_gstvideo_rec_VideoRectangle`.
-pub fn VideoRectangle::w(self : VideoRectangle) -> Int {
+pub fn VideoRectangle::w(self : VideoRectangle) -> Int32 {
   let v = c_VideoRectangle_get_w(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -9501,22 +10460,25 @@ pub fn VideoRectangle::w(self : VideoRectangle) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoRectangle_set_w(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_gstvideo_video_rectangle_set_w"
+extern "C" fn c_VideoRectangle_set_w(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_gstvideo_video_rectangle_set_w"
 
 ///|
 /// Set the `w` field of `mbt_gstvideo_rec_VideoRectangle`.
-pub fn VideoRectangle::set_w(self : VideoRectangle, val : Int) -> Unit {
+pub fn VideoRectangle::set_w(self : VideoRectangle, val : Int32) -> Unit {
   c_VideoRectangle_set_w(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoRectangle_get_h(h : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_video_rectangle_get_h"
+extern "C" fn c_VideoRectangle_get_h(h : @LinuxRuntime.BoxedHandle) -> Int32 = "mbt_gstvideo_video_rectangle_get_h"
 
 ///|
 /// The `h` field of `mbt_gstvideo_rec_VideoRectangle`.
-pub fn VideoRectangle::h(self : VideoRectangle) -> Int {
+pub fn VideoRectangle::h(self : VideoRectangle) -> Int32 {
   let v = c_VideoRectangle_get_h(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -9524,11 +10486,14 @@ pub fn VideoRectangle::h(self : VideoRectangle) -> Int {
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoRectangle_set_h(h : @LinuxRuntime.BoxedHandle, val : Int) -> Unit = "mbt_gstvideo_video_rectangle_set_h"
+extern "C" fn c_VideoRectangle_set_h(
+  h : @LinuxRuntime.BoxedHandle,
+  val : Int32,
+) -> Unit = "mbt_gstvideo_video_rectangle_set_h"
 
 ///|
 /// Set the `h` field of `mbt_gstvideo_rec_VideoRectangle`.
-pub fn VideoRectangle::set_h(self : VideoRectangle, val : Int) -> Unit {
+pub fn VideoRectangle::set_h(self : VideoRectangle, val : Int32) -> Unit {
   c_VideoRectangle_set_h(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
@@ -9541,23 +10506,29 @@ pub struct VideoRegionOfInterestMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoRegionOfInterestMeta` handle.
-pub fn VideoRegionOfInterestMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoRegionOfInterestMeta {
+pub fn VideoRegionOfInterestMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoRegionOfInterestMeta {
   VideoRegionOfInterestMeta(handle)
 }
 
 ///|
 /// The underlying `GstVideoRegionOfInterestMeta` handle.
-pub fn VideoRegionOfInterestMeta::as_boxed(self : VideoRegionOfInterestMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoRegionOfInterestMeta::as_boxed(
+  self : VideoRegionOfInterestMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoRegionOfInterestMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoRegionOfInterestMeta with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoRegionOfInterestMeta with equal(self, other) {
+pub impl Eq for VideoRegionOfInterestMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9565,7 +10536,7 @@ pub impl Eq for VideoRegionOfInterestMeta with equal(self, other) {
 pub extend VideoRegionOfInterestMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoRegionOfInterestMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoRegionOfInterestMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9573,15 +10544,17 @@ pub impl Hash for VideoRegionOfInterestMeta with hash_combine(self, hasher) {
 pub extend VideoRegionOfInterestMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoRegionOfInterestMeta with output(self, logger) {
-  logger.write_string("VideoRegionOfInterestMeta@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoRegionOfInterestMeta with fn output(self, logger) {
+  logger.write_string(
+    "VideoRegionOfInterestMeta@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoRegionOfInterestMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoRegionOfInterestMeta with to_repr(self) {
+pub impl @debug.Debug for VideoRegionOfInterestMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9599,7 +10572,10 @@ pub fn VideoRegionOfInterestMeta::new() -> VideoRegionOfInterestMeta {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_region_of_interest_meta_add_param_method_VideoRegionOfInterestMeta(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_region_of_interest_meta_add_param"
+extern "C" fn c_gst_video_region_of_interest_meta_add_param_method_VideoRegionOfInterestMeta(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_region_of_interest_meta_add_param"
 
 ///|
 /// Attach element-specific parameters to @meta meant to be used by downstream
@@ -9607,27 +10583,40 @@ extern "C" fn c_gst_video_region_of_interest_meta_add_param_method_VideoRegionOf
 /// The name of @s is used to identify the element these parameters are meant for.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoregionofinterestmeta.html#gst_video_region_of_interest_meta_add_param>
-pub fn VideoRegionOfInterestMeta::add_param(self : VideoRegionOfInterestMeta, s : @Gst.Structure) -> Unit {
+pub fn VideoRegionOfInterestMeta::add_param(
+  self : VideoRegionOfInterestMeta,
+  s : @Gst.Structure,
+) -> Unit {
   let self_h = self.0
   let arg_0 = s.as_boxed()
-  c_gst_video_region_of_interest_meta_add_param_method_VideoRegionOfInterestMeta(self_h, arg_0)
+  c_gst_video_region_of_interest_meta_add_param_method_VideoRegionOfInterestMeta(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_region_of_interest_meta_get_param_method_VideoRegionOfInterestMeta(self_h : @LinuxRuntime.BoxedHandle, p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_region_of_interest_meta_get_param"
+extern "C" fn c_gst_video_region_of_interest_meta_get_param_method_VideoRegionOfInterestMeta(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_region_of_interest_meta_get_param"
 
 ///|
 /// Retrieve the parameter for @meta having @name as structure name,
 /// or %NULL if there is none.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoregionofinterestmeta.html#gst_video_region_of_interest_meta_get_param>
-pub fn VideoRegionOfInterestMeta::get_param(self : VideoRegionOfInterestMeta, name : String) -> @Gst.Structure? {
+pub fn VideoRegionOfInterestMeta::get_param(
+  self : VideoRegionOfInterestMeta,
+  name : String,
+) -> @Gst.Structure? {
   let self_h = self.0
   let arg_0 = name
-  let raw = c_gst_video_region_of_interest_meta_get_param_method_VideoRegionOfInterestMeta(self_h, arg_0)
+  let raw = c_gst_video_region_of_interest_meta_get_param_method_VideoRegionOfInterestMeta(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(@Gst.Structure::from_boxed)
@@ -9641,23 +10630,27 @@ pub struct VideoResampler(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoResampler` handle.
-pub fn VideoResampler::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoResampler {
+pub fn VideoResampler::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoResampler {
   VideoResampler(handle)
 }
 
 ///|
 /// The underlying `GstVideoResampler` handle.
-pub fn VideoResampler::as_boxed(self : VideoResampler) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoResampler::as_boxed(
+  self : VideoResampler,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoResampler with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoResampler with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoResampler with equal(self, other) {
+pub impl Eq for VideoResampler with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9665,7 +10658,7 @@ pub impl Eq for VideoResampler with equal(self, other) {
 pub extend VideoResampler with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoResampler with hash_combine(self, hasher) {
+pub impl Hash for VideoResampler with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9673,7 +10666,7 @@ pub impl Hash for VideoResampler with hash_combine(self, hasher) {
 pub extend VideoResampler with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoResampler with output(self, logger) {
+pub impl Show for VideoResampler with fn output(self, logger) {
   logger.write_string("VideoResampler@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -9681,7 +10674,7 @@ pub impl Show for VideoResampler with output(self, logger) {
 pub extend VideoResampler with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoResampler with to_repr(self) {
+pub impl @debug.Debug for VideoResampler with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9699,7 +10692,9 @@ pub fn VideoResampler::new() -> VideoResampler {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_resampler_clear_method_VideoResampler(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_resampler_clear"
+extern "C" fn c_gst_video_resampler_clear_method_VideoResampler(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_resampler_clear"
 
 ///|
 /// Clear a previously initialized #GstVideoResampler @resampler.
@@ -9713,14 +10708,44 @@ pub fn VideoResampler::clear(self : VideoResampler) -> Unit {
 
 ///|
 #borrow(self_h, p_7)
-extern "C" fn c_gst_video_resampler_init_method_VideoResampler(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int, p_1 : UInt, p_2 : UInt, p_3 : UInt, p_4 : Double, p_5 : UInt, p_6 : UInt, p_7 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_resampler_init"
+extern "C" fn c_gst_video_resampler_init_method_VideoResampler(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+  p_4 : Double,
+  p_5 : UInt32,
+  p_6 : UInt32,
+  p_7 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_resampler_init"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoresampler.html#gst_video_resampler_init>
-pub fn VideoResampler::init_(self : VideoResampler, method_ : VideoResamplerMethod, flags : VideoResamplerFlags, n_phases : UInt, n_taps : UInt, shift : Double, in_size : UInt, out_size : UInt, options : @Gst.Structure) -> Bool {
+pub fn VideoResampler::init_(
+  self : VideoResampler,
+  method_ : VideoResamplerMethod,
+  flags : VideoResamplerFlags,
+  n_phases : UInt32,
+  n_taps : UInt32,
+  shift : Double,
+  in_size : UInt32,
+  out_size : UInt32,
+  options : @Gst.Structure,
+) -> Bool {
   let self_h = self.0
   let arg_7 = options.as_boxed()
-  let raw = c_gst_video_resampler_init_method_VideoResampler(self_h, method_.to_raw(), flags.raw, n_phases, n_taps, shift, in_size, out_size, arg_7)
+  let raw = c_gst_video_resampler_init_method_VideoResampler(
+    self_h,
+    method_.to_raw(),
+    flags.raw,
+    n_phases,
+    n_taps,
+    shift,
+    in_size,
+    out_size,
+    arg_7,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_7)
   raw
@@ -9734,23 +10759,29 @@ pub struct VideoSEIUserDataUnregisteredMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoSEIUserDataUnregisteredMeta` handle.
-pub fn VideoSEIUserDataUnregisteredMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoSEIUserDataUnregisteredMeta {
+pub fn VideoSEIUserDataUnregisteredMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoSEIUserDataUnregisteredMeta {
   VideoSEIUserDataUnregisteredMeta(handle)
 }
 
 ///|
 /// The underlying `GstVideoSEIUserDataUnregisteredMeta` handle.
-pub fn VideoSEIUserDataUnregisteredMeta::as_boxed(self : VideoSEIUserDataUnregisteredMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoSEIUserDataUnregisteredMeta::as_boxed(
+  self : VideoSEIUserDataUnregisteredMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoSEIUserDataUnregisteredMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoSEIUserDataUnregisteredMeta with fn as_boxed(
+  self,
+) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoSEIUserDataUnregisteredMeta with equal(self, other) {
+pub impl Eq for VideoSEIUserDataUnregisteredMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9758,7 +10789,10 @@ pub impl Eq for VideoSEIUserDataUnregisteredMeta with equal(self, other) {
 pub extend VideoSEIUserDataUnregisteredMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoSEIUserDataUnregisteredMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoSEIUserDataUnregisteredMeta with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine(self.0)
 }
 
@@ -9766,15 +10800,17 @@ pub impl Hash for VideoSEIUserDataUnregisteredMeta with hash_combine(self, hashe
 pub extend VideoSEIUserDataUnregisteredMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoSEIUserDataUnregisteredMeta with output(self, logger) {
-  logger.write_string("VideoSEIUserDataUnregisteredMeta@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoSEIUserDataUnregisteredMeta with fn output(self, logger) {
+  logger.write_string(
+    "VideoSEIUserDataUnregisteredMeta@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoSEIUserDataUnregisteredMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoSEIUserDataUnregisteredMeta with to_repr(self) {
+pub impl @debug.Debug for VideoSEIUserDataUnregisteredMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9787,7 +10823,9 @@ extern "C" fn c_VideoSEIUserDataUnregisteredMeta_new_zero() -> @LinuxRuntime.Box
 ///|
 /// Allocate a zero-initialized `GstVideoSEIUserDataUnregisteredMeta`.
 pub fn VideoSEIUserDataUnregisteredMeta::new() -> VideoSEIUserDataUnregisteredMeta {
-  VideoSEIUserDataUnregisteredMeta(c_VideoSEIUserDataUnregisteredMeta_new_zero())
+  VideoSEIUserDataUnregisteredMeta(
+    c_VideoSEIUserDataUnregisteredMeta_new_zero(),
+  )
 }
 
 ///|
@@ -9799,23 +10837,27 @@ pub struct VideoTileInfo(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoTileInfo` handle.
-pub fn VideoTileInfo::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoTileInfo {
+pub fn VideoTileInfo::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoTileInfo {
   VideoTileInfo(handle)
 }
 
 ///|
 /// The underlying `GstVideoTileInfo` handle.
-pub fn VideoTileInfo::as_boxed(self : VideoTileInfo) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoTileInfo::as_boxed(
+  self : VideoTileInfo,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoTileInfo with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoTileInfo with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoTileInfo with equal(self, other) {
+pub impl Eq for VideoTileInfo with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9823,7 +10865,7 @@ pub impl Eq for VideoTileInfo with equal(self, other) {
 pub extend VideoTileInfo with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTileInfo with hash_combine(self, hasher) {
+pub impl Hash for VideoTileInfo with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9831,7 +10873,7 @@ pub impl Hash for VideoTileInfo with hash_combine(self, hasher) {
 pub extend VideoTileInfo with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTileInfo with output(self, logger) {
+pub impl Show for VideoTileInfo with fn output(self, logger) {
   logger.write_string("VideoTileInfo@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -9839,7 +10881,7 @@ pub impl Show for VideoTileInfo with output(self, logger) {
 pub extend VideoTileInfo with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTileInfo with to_repr(self) {
+pub impl @debug.Debug for VideoTileInfo with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9863,23 +10905,27 @@ pub struct VideoTimeCode(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoTimeCode` handle.
-pub fn VideoTimeCode::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoTimeCode {
+pub fn VideoTimeCode::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoTimeCode {
   VideoTimeCode(handle)
 }
 
 ///|
 /// The underlying `GstVideoTimeCode` handle.
-pub fn VideoTimeCode::as_boxed(self : VideoTimeCode) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoTimeCode::as_boxed(
+  self : VideoTimeCode,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoTimeCode with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoTimeCode with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoTimeCode with equal(self, other) {
+pub impl Eq for VideoTimeCode with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -9887,7 +10933,7 @@ pub impl Eq for VideoTimeCode with equal(self, other) {
 pub extend VideoTimeCode with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTimeCode with hash_combine(self, hasher) {
+pub impl Hash for VideoTimeCode with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -9895,7 +10941,7 @@ pub impl Hash for VideoTimeCode with hash_combine(self, hasher) {
 pub extend VideoTimeCode with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTimeCode with output(self, logger) {
+pub impl Show for VideoTimeCode with fn output(self, logger) {
   logger.write_string("VideoTimeCode@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -9903,7 +10949,7 @@ pub impl Show for VideoTimeCode with output(self, logger) {
 pub extend VideoTimeCode with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTimeCode with to_repr(self) {
+pub impl @debug.Debug for VideoTimeCode with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -9920,27 +10966,57 @@ pub fn VideoTimeCode::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoTimeCode with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoTimeCode with fn from_boxed(h) {
   VideoTimeCode(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoTimeCode with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoTimeCode with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoTimeCode_get_type())
 }
 
 ///|
 #borrow(p_2)
-extern "C" fn c_gst_video_time_code_new_constructor_VideoTimeCode(p_0 : UInt, p_1 : UInt, p_2 : @LinuxRuntime.BoxedHandle, p_3 : UInt, p_4 : UInt, p_5 : UInt, p_6 : UInt, p_7 : UInt, p_8 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_new"
+extern "C" fn c_gst_video_time_code_new_constructor_VideoTimeCode(
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : UInt32,
+  p_4 : UInt32,
+  p_5 : UInt32,
+  p_6 : UInt32,
+  p_7 : UInt32,
+  p_8 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_new"
 
 ///|
 /// @field_count is 0 for progressive, 1 or 2 for interlaced.
 /// @latest_daiy_jam reference is stolen from caller.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_new>
-pub fn VideoTimeCode::new(fps_n : UInt, fps_d : UInt, latest_daily_jam : @GLib.DateTime, flags : VideoTimeCodeFlags, hours : UInt, minutes : UInt, seconds : UInt, frames : UInt, field_count : UInt) -> VideoTimeCode {
+pub fn VideoTimeCode::new(
+  fps_n : UInt32,
+  fps_d : UInt32,
+  latest_daily_jam : @GLib.DateTime,
+  flags : VideoTimeCodeFlags,
+  hours : UInt32,
+  minutes : UInt32,
+  seconds : UInt32,
+  frames : UInt32,
+  field_count : UInt32,
+) -> VideoTimeCode {
   let arg_2 = latest_daily_jam.as_boxed()
-  let raw = c_gst_video_time_code_new_constructor_VideoTimeCode(fps_n, fps_d, arg_2, flags.raw, hours, minutes, seconds, frames, field_count)
+  let raw = c_gst_video_time_code_new_constructor_VideoTimeCode(
+    fps_n,
+    fps_d,
+    arg_2,
+    flags.raw,
+    hours,
+    minutes,
+    seconds,
+    frames,
+    field_count,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_2)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoTimeCode::from_boxed(h)
@@ -9963,16 +11039,34 @@ pub fn VideoTimeCode::new_empty() -> VideoTimeCode {
 
 ///|
 #borrow(p_2)
-extern "C" fn c_gst_video_time_code_new_from_date_time_constructor_VideoTimeCode(p_0 : UInt, p_1 : UInt, p_2 : @LinuxRuntime.BoxedHandle, p_3 : UInt, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_new_from_date_time"
+extern "C" fn c_gst_video_time_code_new_from_date_time_constructor_VideoTimeCode(
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : UInt32,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_new_from_date_time"
 
 ///|
 /// The resulting config->latest_daily_jam is set to
 /// midnight, and timecode is set to the given time.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_new_from_date_time>
-pub fn VideoTimeCode::new_from_date_time(fps_n : UInt, fps_d : UInt, dt : @GLib.DateTime, flags : VideoTimeCodeFlags, field_count : UInt) -> VideoTimeCode {
+pub fn VideoTimeCode::new_from_date_time(
+  fps_n : UInt32,
+  fps_d : UInt32,
+  dt : @GLib.DateTime,
+  flags : VideoTimeCodeFlags,
+  field_count : UInt32,
+) -> VideoTimeCode {
   let arg_2 = dt.as_boxed()
-  let raw = c_gst_video_time_code_new_from_date_time_constructor_VideoTimeCode(fps_n, fps_d, arg_2, flags.raw, field_count)
+  let raw = c_gst_video_time_code_new_from_date_time_constructor_VideoTimeCode(
+    fps_n,
+    fps_d,
+    arg_2,
+    flags.raw,
+    field_count,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_2)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoTimeCode::from_boxed(h)
@@ -9982,36 +11076,61 @@ pub fn VideoTimeCode::new_from_date_time(fps_n : UInt, fps_d : UInt, dt : @GLib.
 
 ///|
 #borrow(p_2)
-extern "C" fn c_gst_video_time_code_new_from_date_time_full_constructor_VideoTimeCode(p_0 : UInt, p_1 : UInt, p_2 : @LinuxRuntime.BoxedHandle, p_3 : UInt, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_new_from_date_time_full"
+extern "C" fn c_gst_video_time_code_new_from_date_time_full_constructor_VideoTimeCode(
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : UInt32,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_new_from_date_time_full"
 
 ///|
 /// The resulting config->latest_daily_jam is set to
 /// midnight, and timecode is set to the given time.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_new_from_date_time_full>
-pub fn VideoTimeCode::new_from_date_time_full(fps_n : UInt, fps_d : UInt, dt : @GLib.DateTime, flags : VideoTimeCodeFlags, field_count : UInt) -> VideoTimeCode? {
+pub fn VideoTimeCode::new_from_date_time_full(
+  fps_n : UInt32,
+  fps_d : UInt32,
+  dt : @GLib.DateTime,
+  flags : VideoTimeCodeFlags,
+  field_count : UInt32,
+) -> VideoTimeCode? {
   let arg_2 = dt.as_boxed()
-  let raw = c_gst_video_time_code_new_from_date_time_full_constructor_VideoTimeCode(fps_n, fps_d, arg_2, flags.raw, field_count)
+  let raw = c_gst_video_time_code_new_from_date_time_full_constructor_VideoTimeCode(
+    fps_n,
+    fps_d,
+    arg_2,
+    flags.raw,
+    field_count,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_2)
   @LinuxRuntime.adopt_boxed(raw).map(VideoTimeCode::from_boxed)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_time_code_new_from_string_constructor_VideoTimeCode(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_new_from_string"
+extern "C" fn c_gst_video_time_code_new_from_string_constructor_VideoTimeCode(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_new_from_string"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_new_from_string>
 pub fn VideoTimeCode::new_from_string(tc_str : String) -> VideoTimeCode? {
   let arg_0 = tc_str
-  let raw = c_gst_video_time_code_new_from_string_constructor_VideoTimeCode(arg_0)
+  let raw = c_gst_video_time_code_new_from_string_constructor_VideoTimeCode(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(VideoTimeCode::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_add_frames_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle, p_0 : Int64) -> Unit = "mbt_gstvideo_gst_video_time_code_add_frames"
+extern "C" fn c_gst_video_time_code_add_frames_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Int64,
+) -> Unit = "mbt_gstvideo_gst_video_time_code_add_frames"
 
 ///|
 /// Adds or subtracts @frames amount of frames to @tc. tc needs to
@@ -10026,7 +11145,10 @@ pub fn VideoTimeCode::add_frames(self : VideoTimeCode, frames : Int64) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_time_code_add_interval_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_add_interval"
+extern "C" fn c_gst_video_time_code_add_interval_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_add_interval"
 
 ///|
 /// This makes a component-wise addition of @tc_inter to @tc. For example,
@@ -10034,10 +11156,15 @@ extern "C" fn c_gst_video_time_code_add_interval_method_VideoTimeCode(self_h : @
 /// When it comes to drop-frame timecodes,
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_add_interval>
-pub fn VideoTimeCode::add_interval(self : VideoTimeCode, tc_inter : VideoTimeCodeInterval) -> VideoTimeCode? {
+pub fn VideoTimeCode::add_interval(
+  self : VideoTimeCode,
+  tc_inter : VideoTimeCodeInterval,
+) -> VideoTimeCode? {
   let self_h = self.0
   let arg_0 = tc_inter.as_boxed()
-  let raw = c_gst_video_time_code_add_interval_method_VideoTimeCode(self_h, arg_0)
+  let raw = c_gst_video_time_code_add_interval_method_VideoTimeCode(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(VideoTimeCode::from_boxed)
@@ -10045,7 +11172,9 @@ pub fn VideoTimeCode::add_interval(self : VideoTimeCode, tc_inter : VideoTimeCod
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_clear_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_time_code_clear"
+extern "C" fn c_gst_video_time_code_clear_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_time_code_clear"
 
 ///|
 /// Initializes @tc with empty/zero/NULL values and frees any memory
@@ -10060,7 +11189,10 @@ pub fn VideoTimeCode::clear(self : VideoTimeCode) -> Unit {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_time_code_compare_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_time_code_compare"
+extern "C" fn c_gst_video_time_code_compare_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_time_code_compare"
 
 ///|
 /// Compares @tc1 and @tc2. If both have latest daily jam information, it is
@@ -10068,7 +11200,10 @@ extern "C" fn c_gst_video_time_code_compare_method_VideoTimeCode(self_h : @Linux
 /// @tc1 and @tc2 was at the same time. Both time codes must be valid.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_compare>
-pub fn VideoTimeCode::compare(self : VideoTimeCode, tc2 : VideoTimeCode) -> Int {
+pub fn VideoTimeCode::compare(
+  self : VideoTimeCode,
+  tc2 : VideoTimeCode,
+) -> Int32 {
   let self_h = self.0
   let arg_0 = tc2.as_boxed()
   let raw = c_gst_video_time_code_compare_method_VideoTimeCode(self_h, arg_0)
@@ -10079,7 +11214,9 @@ pub fn VideoTimeCode::compare(self : VideoTimeCode, tc2 : VideoTimeCode) -> Int 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_copy_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_copy"
+extern "C" fn c_gst_video_time_code_copy_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_copy"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_copy>
@@ -10095,20 +11232,26 @@ pub fn VideoTimeCode::copy(self : VideoTimeCode) -> VideoTimeCode {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_frames_since_daily_jam_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gstvideo_gst_video_time_code_frames_since_daily_jam"
+extern "C" fn c_gst_video_time_code_frames_since_daily_jam_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gstvideo_gst_video_time_code_frames_since_daily_jam"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_frames_since_daily_jam>
 pub fn VideoTimeCode::frames_since_daily_jam(self : VideoTimeCode) -> UInt64 {
   let self_h = self.0
-  let raw = c_gst_video_time_code_frames_since_daily_jam_method_VideoTimeCode(self_h)
+  let raw = c_gst_video_time_code_frames_since_daily_jam_method_VideoTimeCode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_increment_frame_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_time_code_increment_frame"
+extern "C" fn c_gst_video_time_code_increment_frame_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_time_code_increment_frame"
 
 ///|
 /// Adds one frame to @tc.
@@ -10122,51 +11265,128 @@ pub fn VideoTimeCode::increment_frame(self : VideoTimeCode) -> Unit {
 
 ///|
 #borrow(self_h, p_2)
-extern "C" fn c_gst_video_time_code_init_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt, p_2 : @LinuxRuntime.BoxedHandle, p_3 : UInt, p_4 : UInt, p_5 : UInt, p_6 : UInt, p_7 : UInt, p_8 : UInt) -> Unit = "mbt_gstvideo_gst_video_time_code_init"
+extern "C" fn c_gst_video_time_code_init_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : UInt32,
+  p_4 : UInt32,
+  p_5 : UInt32,
+  p_6 : UInt32,
+  p_7 : UInt32,
+  p_8 : UInt32,
+) -> Unit = "mbt_gstvideo_gst_video_time_code_init"
 
 ///|
 /// @field_count is 0 for progressive, 1 or 2 for interlaced.
 /// @latest_daiy_jam reference is stolen from caller.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_init>
-pub fn VideoTimeCode::init_(self : VideoTimeCode, fps_n : UInt, fps_d : UInt, latest_daily_jam : @GLib.DateTime?, flags : VideoTimeCodeFlags, hours : UInt, minutes : UInt, seconds : UInt, frames : UInt, field_count : UInt) -> Unit {
+pub fn VideoTimeCode::init_(
+  self : VideoTimeCode,
+  fps_n : UInt32,
+  fps_d : UInt32,
+  latest_daily_jam : @GLib.DateTime?,
+  flags : VideoTimeCodeFlags,
+  hours : UInt32,
+  minutes : UInt32,
+  seconds : UInt32,
+  frames : UInt32,
+  field_count : UInt32,
+) -> Unit {
   let self_h = self.0
-  let arg_2 = @LinuxRuntime.boxed_or_none(latest_daily_jam.map(fn(x) { x.as_boxed() }))
-  c_gst_video_time_code_init_method_VideoTimeCode(self_h, fps_n, fps_d, arg_2, flags.raw, hours, minutes, seconds, frames, field_count)
+  let arg_2 = @LinuxRuntime.boxed_or_none(
+    latest_daily_jam.map(fn(x) { x.as_boxed() }),
+  )
+  c_gst_video_time_code_init_method_VideoTimeCode(
+    self_h,
+    fps_n,
+    fps_d,
+    arg_2,
+    flags.raw,
+    hours,
+    minutes,
+    seconds,
+    frames,
+    field_count,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_2)
 }
 
 ///|
 #borrow(self_h, p_2)
-extern "C" fn c_gst_video_time_code_init_from_date_time_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt, p_2 : @LinuxRuntime.BoxedHandle, p_3 : UInt, p_4 : UInt) -> Unit = "mbt_gstvideo_gst_video_time_code_init_from_date_time"
+extern "C" fn c_gst_video_time_code_init_from_date_time_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : UInt32,
+  p_4 : UInt32,
+) -> Unit = "mbt_gstvideo_gst_video_time_code_init_from_date_time"
 
 ///|
 /// The resulting config->latest_daily_jam is set to midnight, and timecode is
 /// set to the given time.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_init_from_date_time>
-pub fn VideoTimeCode::init_from_date_time(self : VideoTimeCode, fps_n : UInt, fps_d : UInt, dt : @GLib.DateTime, flags : VideoTimeCodeFlags, field_count : UInt) -> Unit {
+pub fn VideoTimeCode::init_from_date_time(
+  self : VideoTimeCode,
+  fps_n : UInt32,
+  fps_d : UInt32,
+  dt : @GLib.DateTime,
+  flags : VideoTimeCodeFlags,
+  field_count : UInt32,
+) -> Unit {
   let self_h = self.0
   let arg_2 = dt.as_boxed()
-  c_gst_video_time_code_init_from_date_time_method_VideoTimeCode(self_h, fps_n, fps_d, arg_2, flags.raw, field_count)
+  c_gst_video_time_code_init_from_date_time_method_VideoTimeCode(
+    self_h,
+    fps_n,
+    fps_d,
+    arg_2,
+    flags.raw,
+    field_count,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_2)
 }
 
 ///|
 #borrow(self_h, p_2)
-extern "C" fn c_gst_video_time_code_init_from_date_time_full_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt, p_2 : @LinuxRuntime.BoxedHandle, p_3 : UInt, p_4 : UInt) -> Bool = "mbt_gstvideo_gst_video_time_code_init_from_date_time_full"
+extern "C" fn c_gst_video_time_code_init_from_date_time_full_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : @LinuxRuntime.BoxedHandle,
+  p_3 : UInt32,
+  p_4 : UInt32,
+) -> Bool = "mbt_gstvideo_gst_video_time_code_init_from_date_time_full"
 
 ///|
 /// The resulting config->latest_daily_jam is set to
 /// midnight, and timecode is set to the given time.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_init_from_date_time_full>
-pub fn VideoTimeCode::init_from_date_time_full(self : VideoTimeCode, fps_n : UInt, fps_d : UInt, dt : @GLib.DateTime, flags : VideoTimeCodeFlags, field_count : UInt) -> Bool {
+pub fn VideoTimeCode::init_from_date_time_full(
+  self : VideoTimeCode,
+  fps_n : UInt32,
+  fps_d : UInt32,
+  dt : @GLib.DateTime,
+  flags : VideoTimeCodeFlags,
+  field_count : UInt32,
+) -> Bool {
   let self_h = self.0
   let arg_2 = dt.as_boxed()
-  let raw = c_gst_video_time_code_init_from_date_time_full_method_VideoTimeCode(self_h, fps_n, fps_d, arg_2, flags.raw, field_count)
+  let raw = c_gst_video_time_code_init_from_date_time_full_method_VideoTimeCode(
+    self_h,
+    fps_n,
+    fps_d,
+    arg_2,
+    flags.raw,
+    field_count,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_2)
   raw
@@ -10174,7 +11394,9 @@ pub fn VideoTimeCode::init_from_date_time_full(self : VideoTimeCode, fps_n : UIn
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_is_valid_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_time_code_is_valid"
+extern "C" fn c_gst_video_time_code_is_valid_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_time_code_is_valid"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_is_valid>
@@ -10187,20 +11409,26 @@ pub fn VideoTimeCode::is_valid(self : VideoTimeCode) -> Bool {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_nsec_since_daily_jam_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle) -> UInt64 = "mbt_gstvideo_gst_video_time_code_nsec_since_daily_jam"
+extern "C" fn c_gst_video_time_code_nsec_since_daily_jam_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> UInt64 = "mbt_gstvideo_gst_video_time_code_nsec_since_daily_jam"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_nsec_since_daily_jam>
 pub fn VideoTimeCode::nsec_since_daily_jam(self : VideoTimeCode) -> UInt64 {
   let self_h = self.0
-  let raw = c_gst_video_time_code_nsec_since_daily_jam_method_VideoTimeCode(self_h)
+  let raw = c_gst_video_time_code_nsec_since_daily_jam_method_VideoTimeCode(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_to_date_time_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_to_date_time"
+extern "C" fn c_gst_video_time_code_to_date_time_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_to_date_time"
 
 ///|
 /// The @tc.config->latest_daily_jam is required to be non-NULL.
@@ -10215,7 +11443,9 @@ pub fn VideoTimeCode::to_date_time(self : VideoTimeCode) -> @GLib.DateTime? {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_to_string_method_VideoTimeCode(self_h : @LinuxRuntime.BoxedHandle) -> String = "mbt_gstvideo_gst_video_time_code_to_string"
+extern "C" fn c_gst_video_time_code_to_string_method_VideoTimeCode(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gstvideo_gst_video_time_code_to_string"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecode.html#gst_video_time_code_to_string>
@@ -10235,23 +11465,27 @@ pub struct VideoTimeCodeConfig(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoTimeCodeConfig` handle.
-pub fn VideoTimeCodeConfig::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoTimeCodeConfig {
+pub fn VideoTimeCodeConfig::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoTimeCodeConfig {
   VideoTimeCodeConfig(handle)
 }
 
 ///|
 /// The underlying `GstVideoTimeCodeConfig` handle.
-pub fn VideoTimeCodeConfig::as_boxed(self : VideoTimeCodeConfig) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoTimeCodeConfig::as_boxed(
+  self : VideoTimeCodeConfig,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoTimeCodeConfig with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoTimeCodeConfig with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoTimeCodeConfig with equal(self, other) {
+pub impl Eq for VideoTimeCodeConfig with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10259,7 +11493,7 @@ pub impl Eq for VideoTimeCodeConfig with equal(self, other) {
 pub extend VideoTimeCodeConfig with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTimeCodeConfig with hash_combine(self, hasher) {
+pub impl Hash for VideoTimeCodeConfig with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10267,15 +11501,17 @@ pub impl Hash for VideoTimeCodeConfig with hash_combine(self, hasher) {
 pub extend VideoTimeCodeConfig with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTimeCodeConfig with output(self, logger) {
-  logger.write_string("VideoTimeCodeConfig@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoTimeCodeConfig with fn output(self, logger) {
+  logger.write_string(
+    "VideoTimeCodeConfig@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoTimeCodeConfig with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTimeCodeConfig with to_repr(self) {
+pub impl @debug.Debug for VideoTimeCodeConfig with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10300,23 +11536,27 @@ pub struct VideoTimeCodeInterval(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoTimeCodeInterval` handle.
-pub fn VideoTimeCodeInterval::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoTimeCodeInterval {
+pub fn VideoTimeCodeInterval::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoTimeCodeInterval {
   VideoTimeCodeInterval(handle)
 }
 
 ///|
 /// The underlying `GstVideoTimeCodeInterval` handle.
-pub fn VideoTimeCodeInterval::as_boxed(self : VideoTimeCodeInterval) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoTimeCodeInterval::as_boxed(
+  self : VideoTimeCodeInterval,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoTimeCodeInterval with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoTimeCodeInterval with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoTimeCodeInterval with equal(self, other) {
+pub impl Eq for VideoTimeCodeInterval with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10324,7 +11564,7 @@ pub impl Eq for VideoTimeCodeInterval with equal(self, other) {
 pub extend VideoTimeCodeInterval with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTimeCodeInterval with hash_combine(self, hasher) {
+pub impl Hash for VideoTimeCodeInterval with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10332,15 +11572,17 @@ pub impl Hash for VideoTimeCodeInterval with hash_combine(self, hasher) {
 pub extend VideoTimeCodeInterval with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTimeCodeInterval with output(self, logger) {
-  logger.write_string("VideoTimeCodeInterval@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoTimeCodeInterval with fn output(self, logger) {
+  logger.write_string(
+    "VideoTimeCodeInterval@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoTimeCodeInterval with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTimeCodeInterval with to_repr(self) {
+pub impl @debug.Debug for VideoTimeCodeInterval with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10357,22 +11599,26 @@ pub fn VideoTimeCodeInterval::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoTimeCodeInterval with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoTimeCodeInterval with fn from_boxed(
+  h,
+) {
   VideoTimeCodeInterval(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoTimeCodeInterval with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoTimeCodeInterval with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoTimeCodeInterval_get_type())
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoTimeCodeInterval_get_hours(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_video_time_code_interval_get_hours"
+extern "C" fn c_VideoTimeCodeInterval_get_hours(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_video_time_code_interval_get_hours"
 
 ///|
 /// The `hours` field of `mbt_gstvideo_rec_VideoTimeCodeInterval`.
-pub fn VideoTimeCodeInterval::hours(self : VideoTimeCodeInterval) -> UInt {
+pub fn VideoTimeCodeInterval::hours(self : VideoTimeCodeInterval) -> UInt32 {
   let v = c_VideoTimeCodeInterval_get_hours(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10380,22 +11626,30 @@ pub fn VideoTimeCodeInterval::hours(self : VideoTimeCodeInterval) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoTimeCodeInterval_set_hours(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_gstvideo_video_time_code_interval_set_hours"
+extern "C" fn c_VideoTimeCodeInterval_set_hours(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_gstvideo_video_time_code_interval_set_hours"
 
 ///|
 /// Set the `hours` field of `mbt_gstvideo_rec_VideoTimeCodeInterval`.
-pub fn VideoTimeCodeInterval::set_hours(self : VideoTimeCodeInterval, val : UInt) -> Unit {
+pub fn VideoTimeCodeInterval::set_hours(
+  self : VideoTimeCodeInterval,
+  val : UInt32,
+) -> Unit {
   c_VideoTimeCodeInterval_set_hours(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoTimeCodeInterval_get_minutes(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_video_time_code_interval_get_minutes"
+extern "C" fn c_VideoTimeCodeInterval_get_minutes(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_video_time_code_interval_get_minutes"
 
 ///|
 /// The `minutes` field of `mbt_gstvideo_rec_VideoTimeCodeInterval`.
-pub fn VideoTimeCodeInterval::minutes(self : VideoTimeCodeInterval) -> UInt {
+pub fn VideoTimeCodeInterval::minutes(self : VideoTimeCodeInterval) -> UInt32 {
   let v = c_VideoTimeCodeInterval_get_minutes(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10403,22 +11657,30 @@ pub fn VideoTimeCodeInterval::minutes(self : VideoTimeCodeInterval) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoTimeCodeInterval_set_minutes(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_gstvideo_video_time_code_interval_set_minutes"
+extern "C" fn c_VideoTimeCodeInterval_set_minutes(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_gstvideo_video_time_code_interval_set_minutes"
 
 ///|
 /// Set the `minutes` field of `mbt_gstvideo_rec_VideoTimeCodeInterval`.
-pub fn VideoTimeCodeInterval::set_minutes(self : VideoTimeCodeInterval, val : UInt) -> Unit {
+pub fn VideoTimeCodeInterval::set_minutes(
+  self : VideoTimeCodeInterval,
+  val : UInt32,
+) -> Unit {
   c_VideoTimeCodeInterval_set_minutes(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoTimeCodeInterval_get_seconds(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_video_time_code_interval_get_seconds"
+extern "C" fn c_VideoTimeCodeInterval_get_seconds(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_video_time_code_interval_get_seconds"
 
 ///|
 /// The `seconds` field of `mbt_gstvideo_rec_VideoTimeCodeInterval`.
-pub fn VideoTimeCodeInterval::seconds(self : VideoTimeCodeInterval) -> UInt {
+pub fn VideoTimeCodeInterval::seconds(self : VideoTimeCodeInterval) -> UInt32 {
   let v = c_VideoTimeCodeInterval_get_seconds(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10426,22 +11688,30 @@ pub fn VideoTimeCodeInterval::seconds(self : VideoTimeCodeInterval) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoTimeCodeInterval_set_seconds(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_gstvideo_video_time_code_interval_set_seconds"
+extern "C" fn c_VideoTimeCodeInterval_set_seconds(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_gstvideo_video_time_code_interval_set_seconds"
 
 ///|
 /// Set the `seconds` field of `mbt_gstvideo_rec_VideoTimeCodeInterval`.
-pub fn VideoTimeCodeInterval::set_seconds(self : VideoTimeCodeInterval, val : UInt) -> Unit {
+pub fn VideoTimeCodeInterval::set_seconds(
+  self : VideoTimeCodeInterval,
+  val : UInt32,
+) -> Unit {
   c_VideoTimeCodeInterval_set_seconds(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoTimeCodeInterval_get_frames(h : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_video_time_code_interval_get_frames"
+extern "C" fn c_VideoTimeCodeInterval_get_frames(
+  h : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_video_time_code_interval_get_frames"
 
 ///|
 /// The `frames` field of `mbt_gstvideo_rec_VideoTimeCodeInterval`.
-pub fn VideoTimeCodeInterval::frames(self : VideoTimeCodeInterval) -> UInt {
+pub fn VideoTimeCodeInterval::frames(self : VideoTimeCodeInterval) -> UInt32 {
   let v = c_VideoTimeCodeInterval_get_frames(self.0)
   @LinuxRuntime.keep_alive_boxed(self.0)
   v
@@ -10449,22 +11719,40 @@ pub fn VideoTimeCodeInterval::frames(self : VideoTimeCodeInterval) -> UInt {
 
 ///|
 #borrow(h)
-extern "C" fn c_VideoTimeCodeInterval_set_frames(h : @LinuxRuntime.BoxedHandle, val : UInt) -> Unit = "mbt_gstvideo_video_time_code_interval_set_frames"
+extern "C" fn c_VideoTimeCodeInterval_set_frames(
+  h : @LinuxRuntime.BoxedHandle,
+  val : UInt32,
+) -> Unit = "mbt_gstvideo_video_time_code_interval_set_frames"
 
 ///|
 /// Set the `frames` field of `mbt_gstvideo_rec_VideoTimeCodeInterval`.
-pub fn VideoTimeCodeInterval::set_frames(self : VideoTimeCodeInterval, val : UInt) -> Unit {
+pub fn VideoTimeCodeInterval::set_frames(
+  self : VideoTimeCodeInterval,
+  val : UInt32,
+) -> Unit {
   c_VideoTimeCodeInterval_set_frames(self.0, val)
   @LinuxRuntime.keep_alive_boxed(self.0)
 }
 
 ///|
-extern "C" fn c_gst_video_time_code_interval_new_constructor_VideoTimeCodeInterval(p_0 : UInt, p_1 : UInt, p_2 : UInt, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_interval_new"
+extern "C" fn c_gst_video_time_code_interval_new_constructor_VideoTimeCodeInterval(
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_interval_new"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecodeinterval.html#gst_video_time_code_interval_new>
-pub fn VideoTimeCodeInterval::new(hours : UInt, minutes : UInt, seconds : UInt, frames : UInt) -> VideoTimeCodeInterval {
-  let raw = c_gst_video_time_code_interval_new_constructor_VideoTimeCodeInterval(hours, minutes, seconds, frames)
+pub fn VideoTimeCodeInterval::new(
+  hours : UInt32,
+  minutes : UInt32,
+  seconds : UInt32,
+  frames : UInt32,
+) -> VideoTimeCodeInterval {
+  let raw = c_gst_video_time_code_interval_new_constructor_VideoTimeCodeInterval(
+    hours, minutes, seconds, frames,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoTimeCodeInterval::from_boxed(h)
     None => abort("unexpected NULL from gst_video_time_code_interval_new")
@@ -10473,22 +11761,30 @@ pub fn VideoTimeCodeInterval::new(hours : UInt, minutes : UInt, seconds : UInt, 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_time_code_interval_new_from_string_constructor_VideoTimeCodeInterval(p_0 : String) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_interval_new_from_string"
+extern "C" fn c_gst_video_time_code_interval_new_from_string_constructor_VideoTimeCodeInterval(
+  p_0 : String,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_interval_new_from_string"
 
 ///|
 /// @tc_inter_str must only have ":" as separators.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecodeinterval.html#gst_video_time_code_interval_new_from_string>
-pub fn VideoTimeCodeInterval::new_from_string(tc_inter_str : String) -> VideoTimeCodeInterval? {
+pub fn VideoTimeCodeInterval::new_from_string(
+  tc_inter_str : String,
+) -> VideoTimeCodeInterval? {
   let arg_0 = tc_inter_str
-  let raw = c_gst_video_time_code_interval_new_from_string_constructor_VideoTimeCodeInterval(arg_0)
+  let raw = c_gst_video_time_code_interval_new_from_string_constructor_VideoTimeCodeInterval(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(VideoTimeCodeInterval::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_interval_clear_method_VideoTimeCodeInterval(self_h : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_time_code_interval_clear"
+extern "C" fn c_gst_video_time_code_interval_clear_method_VideoTimeCodeInterval(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_time_code_interval_clear"
 
 ///|
 /// Initializes @tc with empty/zero/NULL values.
@@ -10502,13 +11798,19 @@ pub fn VideoTimeCodeInterval::clear(self : VideoTimeCodeInterval) -> Unit {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_interval_copy_method_VideoTimeCodeInterval(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_interval_copy"
+extern "C" fn c_gst_video_time_code_interval_copy_method_VideoTimeCodeInterval(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_time_code_interval_copy"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecodeinterval.html#gst_video_time_code_interval_copy>
-pub fn VideoTimeCodeInterval::copy(self : VideoTimeCodeInterval) -> VideoTimeCodeInterval {
+pub fn VideoTimeCodeInterval::copy(
+  self : VideoTimeCodeInterval,
+) -> VideoTimeCodeInterval {
   let self_h = self.0
-  let raw = c_gst_video_time_code_interval_copy_method_VideoTimeCodeInterval(self_h)
+  let raw = c_gst_video_time_code_interval_copy_method_VideoTimeCodeInterval(
+    self_h,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoTimeCodeInterval::from_boxed(h)
@@ -10518,15 +11820,29 @@ pub fn VideoTimeCodeInterval::copy(self : VideoTimeCodeInterval) -> VideoTimeCod
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_time_code_interval_init_method_VideoTimeCodeInterval(self_h : @LinuxRuntime.BoxedHandle, p_0 : UInt, p_1 : UInt, p_2 : UInt, p_3 : UInt) -> Unit = "mbt_gstvideo_gst_video_time_code_interval_init"
+extern "C" fn c_gst_video_time_code_interval_init_method_VideoTimeCodeInterval(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+) -> Unit = "mbt_gstvideo_gst_video_time_code_interval_init"
 
 ///|
 /// Initializes @tc with the given values.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideotimecodeinterval.html#gst_video_time_code_interval_init>
-pub fn VideoTimeCodeInterval::init_(self : VideoTimeCodeInterval, hours : UInt, minutes : UInt, seconds : UInt, frames : UInt) -> Unit {
+pub fn VideoTimeCodeInterval::init_(
+  self : VideoTimeCodeInterval,
+  hours : UInt32,
+  minutes : UInt32,
+  seconds : UInt32,
+  frames : UInt32,
+) -> Unit {
   let self_h = self.0
-  c_gst_video_time_code_interval_init_method_VideoTimeCodeInterval(self_h, hours, minutes, seconds, frames)
+  c_gst_video_time_code_interval_init_method_VideoTimeCodeInterval(
+    self_h, hours, minutes, seconds, frames,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
 }
 
@@ -10538,23 +11854,27 @@ pub struct VideoTimeCodeMeta(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoTimeCodeMeta` handle.
-pub fn VideoTimeCodeMeta::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoTimeCodeMeta {
+pub fn VideoTimeCodeMeta::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoTimeCodeMeta {
   VideoTimeCodeMeta(handle)
 }
 
 ///|
 /// The underlying `GstVideoTimeCodeMeta` handle.
-pub fn VideoTimeCodeMeta::as_boxed(self : VideoTimeCodeMeta) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoTimeCodeMeta::as_boxed(
+  self : VideoTimeCodeMeta,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoTimeCodeMeta with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoTimeCodeMeta with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoTimeCodeMeta with equal(self, other) {
+pub impl Eq for VideoTimeCodeMeta with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10562,7 +11882,7 @@ pub impl Eq for VideoTimeCodeMeta with equal(self, other) {
 pub extend VideoTimeCodeMeta with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoTimeCodeMeta with hash_combine(self, hasher) {
+pub impl Hash for VideoTimeCodeMeta with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10570,15 +11890,17 @@ pub impl Hash for VideoTimeCodeMeta with hash_combine(self, hasher) {
 pub extend VideoTimeCodeMeta with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoTimeCodeMeta with output(self, logger) {
-  logger.write_string("VideoTimeCodeMeta@0x\{self.0.addr().to_string(radix=16)}")
+pub impl Show for VideoTimeCodeMeta with fn output(self, logger) {
+  logger.write_string(
+    "VideoTimeCodeMeta@0x\{self.0.addr().to_string(radix=16)}",
+  )
 }
 
 ///|
 pub extend VideoTimeCodeMeta with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoTimeCodeMeta with to_repr(self) {
+pub impl @debug.Debug for VideoTimeCodeMeta with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10603,23 +11925,27 @@ pub struct VideoVBIEncoder(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoVBIEncoder` handle.
-pub fn VideoVBIEncoder::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoVBIEncoder {
+pub fn VideoVBIEncoder::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoVBIEncoder {
   VideoVBIEncoder(handle)
 }
 
 ///|
 /// The underlying `GstVideoVBIEncoder` handle.
-pub fn VideoVBIEncoder::as_boxed(self : VideoVBIEncoder) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoVBIEncoder::as_boxed(
+  self : VideoVBIEncoder,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoVBIEncoder with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoVBIEncoder with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoVBIEncoder with equal(self, other) {
+pub impl Eq for VideoVBIEncoder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10627,7 +11953,7 @@ pub impl Eq for VideoVBIEncoder with equal(self, other) {
 pub extend VideoVBIEncoder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoVBIEncoder with hash_combine(self, hasher) {
+pub impl Hash for VideoVBIEncoder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10635,7 +11961,7 @@ pub impl Hash for VideoVBIEncoder with hash_combine(self, hasher) {
 pub extend VideoVBIEncoder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoVBIEncoder with output(self, logger) {
+pub impl Show for VideoVBIEncoder with fn output(self, logger) {
   logger.write_string("VideoVBIEncoder@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -10643,7 +11969,7 @@ pub impl Show for VideoVBIEncoder with output(self, logger) {
 pub extend VideoVBIEncoder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoVBIEncoder with to_repr(self) {
+pub impl @debug.Debug for VideoVBIEncoder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10660,39 +11986,62 @@ pub fn VideoVBIEncoder::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoVBIEncoder with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoVBIEncoder with fn from_boxed(h) {
   VideoVBIEncoder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoVBIEncoder with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoVBIEncoder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoVBIEncoder_get_type())
 }
 
 ///|
-extern "C" fn c_gst_video_vbi_encoder_new_constructor_VideoVBIEncoder(p_0 : Int, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_vbi_encoder_new"
+extern "C" fn c_gst_video_vbi_encoder_new_constructor_VideoVBIEncoder(
+  p_0 : Int32,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_vbi_encoder_new"
 
 ///|
 /// Create a new #GstVideoVBIEncoder for the specified @format and @pixel_width.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideovbiencoder.html#gst_video_vbi_encoder_new>
-pub fn VideoVBIEncoder::new(format : VideoFormat, pixel_width : UInt) -> VideoVBIEncoder? {
-  let raw = c_gst_video_vbi_encoder_new_constructor_VideoVBIEncoder(format.to_raw(), pixel_width)
+pub fn VideoVBIEncoder::new(
+  format : VideoFormat,
+  pixel_width : UInt32,
+) -> VideoVBIEncoder? {
+  let raw = c_gst_video_vbi_encoder_new_constructor_VideoVBIEncoder(
+    format.to_raw(),
+    pixel_width,
+  )
   @LinuxRuntime.adopt_boxed(raw).map(VideoVBIEncoder::from_boxed)
 }
 
 ///|
 #borrow(self_h, p_3)
-extern "C" fn c_gst_video_vbi_encoder_add_ancillary_method_VideoVBIEncoder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Bool, p_1 : Byte, p_2 : Byte, p_3 : Bytes) -> Bool = "mbt_gstvideo_gst_video_vbi_encoder_add_ancillary"
+extern "C" fn c_gst_video_vbi_encoder_add_ancillary_method_VideoVBIEncoder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Bool,
+  p_1 : Byte,
+  p_2 : Byte,
+  p_3 : Bytes,
+) -> Bool = "mbt_gstvideo_gst_video_vbi_encoder_add_ancillary"
 
 ///|
 /// Stores Video Ancillary data, according to SMPTE-291M specification.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideovbiencoder.html#gst_video_vbi_encoder_add_ancillary>
-pub fn VideoVBIEncoder::add_ancillary(self : VideoVBIEncoder, composite : Bool, did : Byte, sdid_block_number : Byte, data : Bytes) -> Bool {
+pub fn VideoVBIEncoder::add_ancillary(
+  self : VideoVBIEncoder,
+  composite : Bool,
+  did : Byte,
+  sdid_block_number : Byte,
+  data : Bytes,
+) -> Bool {
   let self_h = self.0
   let arg_3 = data
-  let raw = c_gst_video_vbi_encoder_add_ancillary_method_VideoVBIEncoder(self_h, composite, did, sdid_block_number, arg_3)
+  let raw = c_gst_video_vbi_encoder_add_ancillary_method_VideoVBIEncoder(
+    self_h, composite, did, sdid_block_number, arg_3,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
   @LinuxRuntime.keep_alive_bytes(arg_3)
   raw
@@ -10700,7 +12049,9 @@ pub fn VideoVBIEncoder::add_ancillary(self : VideoVBIEncoder, composite : Bool, 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_vbi_encoder_copy_method_VideoVBIEncoder(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_vbi_encoder_copy"
+extern "C" fn c_gst_video_vbi_encoder_copy_method_VideoVBIEncoder(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_vbi_encoder_copy"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideovbiencoder.html#gst_video_vbi_encoder_copy>
@@ -10716,7 +12067,10 @@ pub fn VideoVBIEncoder::copy(self : VideoVBIEncoder) -> VideoVBIEncoder {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_vbi_encoder_write_line_method_VideoVBIEncoder(self_h : @LinuxRuntime.BoxedHandle, p_0 : Byte) -> Unit = "mbt_gstvideo_gst_video_vbi_encoder_write_line"
+extern "C" fn c_gst_video_vbi_encoder_write_line_method_VideoVBIEncoder(
+  self_h : @LinuxRuntime.BoxedHandle,
+  p_0 : Byte,
+) -> Unit = "mbt_gstvideo_gst_video_vbi_encoder_write_line"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideovbiencoder.html#gst_video_vbi_encoder_write_line>
@@ -10735,23 +12089,27 @@ pub struct VideoVBIParser(@LinuxRuntime.BoxedHandle)
 
 ///|
 /// Wrap an owned `GstVideoVBIParser` handle.
-pub fn VideoVBIParser::from_boxed(handle : @LinuxRuntime.BoxedHandle) -> VideoVBIParser {
+pub fn VideoVBIParser::from_boxed(
+  handle : @LinuxRuntime.BoxedHandle,
+) -> VideoVBIParser {
   VideoVBIParser(handle)
 }
 
 ///|
 /// The underlying `GstVideoVBIParser` handle.
-pub fn VideoVBIParser::as_boxed(self : VideoVBIParser) -> @LinuxRuntime.BoxedHandle {
+pub fn VideoVBIParser::as_boxed(
+  self : VideoVBIParser,
+) -> @LinuxRuntime.BoxedHandle {
   self.0
 }
 
 ///|
-pub impl @LinuxRuntime.IsBoxed for VideoVBIParser with as_boxed(self) {
+pub impl @LinuxRuntime.IsBoxed for VideoVBIParser with fn as_boxed(self) {
   self.0
 }
 
 ///|
-pub impl Eq for VideoVBIParser with equal(self, other) {
+pub impl Eq for VideoVBIParser with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -10759,7 +12117,7 @@ pub impl Eq for VideoVBIParser with equal(self, other) {
 pub extend VideoVBIParser with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoVBIParser with hash_combine(self, hasher) {
+pub impl Hash for VideoVBIParser with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -10767,7 +12125,7 @@ pub impl Hash for VideoVBIParser with hash_combine(self, hasher) {
 pub extend VideoVBIParser with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoVBIParser with output(self, logger) {
+pub impl Show for VideoVBIParser with fn output(self, logger) {
   logger.write_string("VideoVBIParser@0x\{self.0.addr().to_string(radix=16)}")
 }
 
@@ -10775,7 +12133,7 @@ pub impl Show for VideoVBIParser with output(self, logger) {
 pub extend VideoVBIParser with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoVBIParser with to_repr(self) {
+pub impl @debug.Debug for VideoVBIParser with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -10792,30 +12150,41 @@ pub fn VideoVBIParser::static_gtype() -> @LinuxRuntime.GType {
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoVBIParser with from_boxed(h) {
+pub impl @LinuxRuntime.BoxedClass for VideoVBIParser with fn from_boxed(h) {
   VideoVBIParser(h)
 }
 
 ///|
-pub impl @LinuxRuntime.BoxedClass for VideoVBIParser with static_gtype() {
+pub impl @LinuxRuntime.BoxedClass for VideoVBIParser with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoVBIParser_get_type())
 }
 
 ///|
-extern "C" fn c_gst_video_vbi_parser_new_constructor_VideoVBIParser(p_0 : Int, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_vbi_parser_new"
+extern "C" fn c_gst_video_vbi_parser_new_constructor_VideoVBIParser(
+  p_0 : Int32,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_vbi_parser_new"
 
 ///|
 /// Create a new #GstVideoVBIParser for the specified @format and @pixel_width.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideovbiparser.html#gst_video_vbi_parser_new>
-pub fn VideoVBIParser::new(format : VideoFormat, pixel_width : UInt) -> VideoVBIParser? {
-  let raw = c_gst_video_vbi_parser_new_constructor_VideoVBIParser(format.to_raw(), pixel_width)
+pub fn VideoVBIParser::new(
+  format : VideoFormat,
+  pixel_width : UInt32,
+) -> VideoVBIParser? {
+  let raw = c_gst_video_vbi_parser_new_constructor_VideoVBIParser(
+    format.to_raw(),
+    pixel_width,
+  )
   @LinuxRuntime.adopt_boxed(raw).map(VideoVBIParser::from_boxed)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_vbi_parser_copy_method_VideoVBIParser(self_h : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_vbi_parser_copy"
+extern "C" fn c_gst_video_vbi_parser_copy_method_VideoVBIParser(
+  self_h : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_vbi_parser_copy"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideovbiparser.html#gst_video_vbi_parser_copy>
@@ -10830,22 +12199,42 @@ pub fn VideoVBIParser::copy(self : VideoVBIParser) -> VideoVBIParser {
 }
 
 ///|
-extern "C" fn c_wrap_box_GstVideo_VideoAncillary_gst_video_vbi_parser_get_ancillary_method_VideoVBIParser_0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gstvideo_video_ancillary"
+extern "C" fn c_wrap_box_GstVideo_VideoAncillary_gst_video_vbi_parser_get_ancillary_method_VideoVBIParser_0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gstvideo_video_ancillary"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_gst_video_vbi_parser_get_ancillary_method_VideoVBIParser(self_h : @LinuxRuntime.BoxedHandle, out_ptrs : FixedArray[UInt64]) -> Int = "mbt_gstvideo_gst_video_vbi_parser_get_ancillary"
+extern "C" fn c_gst_video_vbi_parser_get_ancillary_method_VideoVBIParser(
+  self_h : @LinuxRuntime.BoxedHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Int32 = "mbt_gstvideo_gst_video_vbi_parser_get_ancillary"
 
 ///|
 /// Parse the line provided previously by gst_video_vbi_parser_add_line().
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideovbiparser.html#gst_video_vbi_parser_get_ancillary>
-pub fn VideoVBIParser::ancillary(self : VideoVBIParser) -> (VideoVBIParserResult, VideoAncillary) {
+pub fn VideoVBIParser::ancillary(
+  self : VideoVBIParser,
+) -> (VideoVBIParserResult, VideoAncillary) {
   let self_h = self.0
   let out_ptrs : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_video_vbi_parser_get_ancillary_method_VideoVBIParser(self_h, out_ptrs)
+  let raw = c_gst_video_vbi_parser_get_ancillary_method_VideoVBIParser(
+    self_h, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(self_h)
-  (VideoVBIParserResult::from_raw(raw), @LinuxRuntime.adopt_boxed(c_wrap_box_GstVideo_VideoAncillary_gst_video_vbi_parser_get_ancillary_method_VideoVBIParser_0(out_ptrs[0], 1)).map(VideoAncillary::from_boxed).unwrap())
+  (
+    VideoVBIParserResult::from_raw(raw),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_GstVideo_VideoAncillary_gst_video_vbi_parser_get_ancillary_method_VideoVBIParser_0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(VideoAncillary::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
@@ -10862,43 +12251,49 @@ extern "C" fn c_ColorBalance_get_type() -> UInt64 = "mbt_gstvideo_gst_color_bala
 ///|
 /// Methods of `ColorBalance`, available on it and every subtype; `as_gstvideo_color_balance` upcasts.
 pub(open) trait IsColorBalance: @LinuxRuntime.IsGObject {
-  as_gstvideo_color_balance(Self) -> ColorBalance
+  fn as_gstvideo_color_balance(Self) -> ColorBalance
   /// Get the #GstColorBalanceType of this implementation.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstcolorbalance.html#gst_color_balance_get_balance_type>
-  balance_type(Self) -> ColorBalanceType = _
+  fn balance_type(Self) -> ColorBalanceType = _
   /// Retrieve the current value of the indicated channel, between min_value
   /// and max_value.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstcolorbalance.html#gst_color_balance_get_value>
-  get_value(Self, &IsColorBalanceChannel) -> Int = _
+  fn get_value(Self, &IsColorBalanceChannel) -> Int32 = _
   /// Retrieve a list of the available channels.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstcolorbalance.html#gst_color_balance_list_channels>
-  list_channels(Self) -> Array[ColorBalanceChannel] = _
+  fn list_channels(Self) -> Array[ColorBalanceChannel] = _
   /// Sets the current value of the channel to the passed value, which must
   /// be between min_value and max_value.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstcolorbalance.html#gst_color_balance_set_value>
-  set_value(Self, &IsColorBalanceChannel, Int) -> Unit = _
+  fn set_value(Self, &IsColorBalanceChannel, Int32) -> Unit = _
   /// A helper function called by implementations of the GstColorBalance
   /// interface. It fires the #GstColorBalance::value-changed signal on the
   /// instance, and the #GstColorBalanceChannel::value-changed signal on the
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstcolorbalance.html#gst_color_balance_value_changed>
-  value_changed(Self, &IsColorBalanceChannel, Int) -> Unit = _
+  fn value_changed(Self, &IsColorBalanceChannel, Int32) -> Unit = _
   /// Fired when the value of the indicated channel has changed.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstcolorbalance.html#GstColorBalance::value-changed>
-  connect_value_changed(Self, (ColorBalance, ColorBalanceChannel, Int) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_value_changed(
+    Self,
+    (ColorBalance, ColorBalanceChannel, Int32) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_color_balance_get_balance_type_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstvideo_gst_color_balance_get_balance_type"
+extern "C" fn c_gst_color_balance_get_balance_type_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstvideo_gst_color_balance_get_balance_type"
 
 ///|
-impl IsColorBalance with balance_type(self) {
+impl IsColorBalance with fn balance_type(self) {
   let self_h = self.as_gstvideo_color_balance().0
   let raw = c_gst_color_balance_get_balance_type_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10907,10 +12302,13 @@ impl IsColorBalance with balance_type(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_color_balance_get_value_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstvideo_gst_color_balance_get_value"
+extern "C" fn c_gst_color_balance_get_value_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstvideo_gst_color_balance_get_value"
 
 ///|
-impl IsColorBalance with get_value(self, channel : &IsColorBalanceChannel) {
+impl IsColorBalance with fn get_value(self, channel : &IsColorBalanceChannel) {
   let self_h = self.as_gstvideo_color_balance().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(channel)
   let raw = c_gst_color_balance_get_value_method_(self_h, arg_0)
@@ -10921,10 +12319,12 @@ impl IsColorBalance with get_value(self, channel : &IsColorBalanceChannel) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_color_balance_list_channels_method_(self_h : @LinuxRuntime.GObjectHandle) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_gstvideo_gst_color_balance_list_channels"
+extern "C" fn c_gst_color_balance_list_channels_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> FixedArray[@LinuxRuntime.NullableHandle] = "mbt_gstvideo_gst_color_balance_list_channels"
 
 ///|
-impl IsColorBalance with list_channels(self) {
+impl IsColorBalance with fn list_channels(self) {
   let self_h = self.as_gstvideo_color_balance().0
   let raw = c_gst_color_balance_list_channels_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -10933,10 +12333,18 @@ impl IsColorBalance with list_channels(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_color_balance_set_value_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int) -> Unit = "mbt_gstvideo_gst_color_balance_set_value"
+extern "C" fn c_gst_color_balance_set_value_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_gstvideo_gst_color_balance_set_value"
 
 ///|
-impl IsColorBalance with set_value(self, channel : &IsColorBalanceChannel, value : Int) {
+impl IsColorBalance with fn set_value(
+  self,
+  channel : &IsColorBalanceChannel,
+  value : Int32,
+) {
   let self_h = self.as_gstvideo_color_balance().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(channel)
   c_gst_color_balance_set_value_method_(self_h, arg_0, value)
@@ -10946,10 +12354,18 @@ impl IsColorBalance with set_value(self, channel : &IsColorBalanceChannel, value
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_color_balance_value_changed_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int) -> Unit = "mbt_gstvideo_gst_color_balance_value_changed"
+extern "C" fn c_gst_color_balance_value_changed_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_gstvideo_gst_color_balance_value_changed"
 
 ///|
-impl IsColorBalance with value_changed(self, channel : &IsColorBalanceChannel, value : Int) {
+impl IsColorBalance with fn value_changed(
+  self,
+  channel : &IsColorBalanceChannel,
+  value : Int32,
+) {
   let self_h = self.as_gstvideo_color_balance().0
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(channel)
   c_gst_color_balance_value_changed_method_(self_h, arg_0, value)
@@ -10962,60 +12378,100 @@ impl IsColorBalance with value_changed(self, channel : &IsColorBalanceChannel, v
 extern "C" fn c_connect_sig_void_obj_i32(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, Int) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle, Int) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, Int) -> Unit,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, Int32) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+      Int32,
+    ) -> Unit,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, @LinuxRuntime.GObjectHandle, Int32) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void_obj_i32"
 
 ///|
-impl IsColorBalance with connect_value_changed(self, f, after?) {
+impl IsColorBalance with fn connect_value_changed(self, f, after?) {
   let sig = "value-changed"
   let h = self.as_gstvideo_color_balance().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_obj_i32(h, sig, fn(g, x_self, x_0, x_1) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), @LinuxRuntime.adopt_gobject(x_0).unwrap(), x_1) }, fn(w_self, w_0, w_1) { f(ColorBalance::from_gobject(w_self), ColorBalanceChannel::from_gobject(w_0), w_1) }, aft)
+  let raw_id = c_connect_sig_void_obj_i32(
+    h,
+    sig,
+    fn(g, x_self, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_gobject(x_self).unwrap(),
+        @LinuxRuntime.adopt_gobject(x_0).unwrap(),
+        x_1,
+      )
+    },
+    fn(w_self, w_0, w_1) {
+      f(
+        ColorBalance::from_gobject(w_self),
+        ColorBalanceChannel::from_gobject(w_0),
+        w_1,
+      )
+    },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for ColorBalance with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for ColorBalance with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend ColorBalance with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend ColorBalance with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn ColorBalance::tap(self : ColorBalance, f : (ColorBalance) -> Unit raise?) -> ColorBalance raise? {
+pub fn ColorBalance::tap(
+  self : ColorBalance,
+  f : (ColorBalance) -> Unit raise?,
+) -> ColorBalance raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ColorBalance with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for ColorBalance with fn from_gobject(h) {
   ColorBalance(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ColorBalance with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for ColorBalance with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ColorBalance_get_type())
 }
 
 ///|
-pub extend ColorBalance with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend ColorBalance with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `ColorBalance` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] ColorBalance::cast(obj : S) -> ColorBalance? {
+pub fn[S : @LinuxRuntime.IsGObject] ColorBalance::cast(
+  obj : S,
+) -> ColorBalance? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for ColorBalance with equal(self, other) {
+pub impl Eq for ColorBalance with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -11023,7 +12479,7 @@ pub impl Eq for ColorBalance with equal(self, other) {
 pub extend ColorBalance with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ColorBalance with hash_combine(self, hasher) {
+pub impl Hash for ColorBalance with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -11031,7 +12487,7 @@ pub impl Hash for ColorBalance with hash_combine(self, hasher) {
 pub extend ColorBalance with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ColorBalance with output(self, logger) {
+pub impl Show for ColorBalance with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -11039,7 +12495,7 @@ pub impl Show for ColorBalance with output(self, logger) {
 pub extend ColorBalance with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ColorBalance with to_repr(self) {
+pub impl @debug.Debug for ColorBalance with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -11047,12 +12503,20 @@ pub impl @debug.Debug for ColorBalance with to_repr(self) {
 pub extend ColorBalance with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsColorBalance for ColorBalance with as_gstvideo_color_balance(self) {
+pub impl IsColorBalance for ColorBalance with fn as_gstvideo_color_balance(self) {
   self
 }
 
 ///|
-pub extend ColorBalance with IsColorBalance::{as_gstvideo_color_balance, balance_type, get_value, list_channels, set_value, value_changed, connect_value_changed}
+pub extend ColorBalance with IsColorBalance::{
+  as_gstvideo_color_balance,
+  balance_type,
+  get_value,
+  list_channels,
+  set_value,
+  value_changed,
+  connect_value_changed,
+}
 
 ///|
 /// The Navigation interface is used for creating and injecting navigation
@@ -11068,35 +12532,38 @@ extern "C" fn c_Navigation_get_type() -> UInt64 = "mbt_gstvideo_gst_navigation_g
 ///|
 /// Methods of `Navigation`, available on it and every subtype; `as_gstvideo_navigation` upcasts.
 pub(open) trait IsNavigation: @LinuxRuntime.IsGObject {
-  as_gstvideo_navigation(Self) -> Navigation
+  fn as_gstvideo_navigation(Self) -> Navigation
   /// Sends the indicated command to the navigation interface.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_send_command>
-  send_command(Self, NavigationCommand) -> Unit = _
+  fn send_command(Self, NavigationCommand) -> Unit = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_send_event>
-  send_event(Self, @Gst.Structure) -> Unit = _
+  fn send_event(Self, @Gst.Structure) -> Unit = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_send_key_event>
-  send_key_event(Self, String, String) -> Unit = _
+  fn send_key_event(Self, String, String) -> Unit = _
   /// Sends a mouse event to the navigation interface. Mouse event coordinates
   /// are sent relative to the display space of the related output area. This is
   /// usually the size in pixels of the window associated with the element
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_send_mouse_event>
-  send_mouse_event(Self, String, Int, Double, Double) -> Unit = _
+  fn send_mouse_event(Self, String, Int32, Double, Double) -> Unit = _
   /// Sends a mouse scroll event to the navigation interface. Mouse event coordinates
   /// are sent relative to the display space of the related output area. This is
   /// usually the size in pixels of the window associated with the element
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_send_mouse_scroll_event>
-  send_mouse_scroll_event(Self, Double, Double, Double, Double) -> Unit = _
+  fn send_mouse_scroll_event(Self, Double, Double, Double, Double) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_navigation_send_command_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstvideo_gst_navigation_send_command"
+extern "C" fn c_gst_navigation_send_command_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstvideo_gst_navigation_send_command"
 
 ///|
-impl IsNavigation with send_command(self, command : NavigationCommand) {
+impl IsNavigation with fn send_command(self, command : NavigationCommand) {
   let self_h = self.as_gstvideo_navigation().0
   c_gst_navigation_send_command_method_(self_h, command.to_raw())
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -11104,10 +12571,13 @@ impl IsNavigation with send_command(self, command : NavigationCommand) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_navigation_send_event_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_navigation_send_event"
+extern "C" fn c_gst_navigation_send_event_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_navigation_send_event"
 
 ///|
-impl IsNavigation with send_event(self, structure : @Gst.Structure) {
+impl IsNavigation with fn send_event(self, structure : @Gst.Structure) {
   let self_h = self.as_gstvideo_navigation().0
   let arg_0 = structure.as_boxed()
   c_gst_navigation_send_event_method_(self_h, arg_0)
@@ -11117,10 +12587,14 @@ impl IsNavigation with send_event(self, structure : @Gst.Structure) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_navigation_send_key_event_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : String) -> Unit = "mbt_gstvideo_gst_navigation_send_key_event"
+extern "C" fn c_gst_navigation_send_key_event_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : String,
+) -> Unit = "mbt_gstvideo_gst_navigation_send_key_event"
 
 ///|
-impl IsNavigation with send_key_event(self, event : String, key : String) {
+impl IsNavigation with fn send_key_event(self, event : String, key : String) {
   let self_h = self.as_gstvideo_navigation().0
   let arg_0 = event
   let arg_1 = key
@@ -11132,10 +12606,22 @@ impl IsNavigation with send_key_event(self, event : String, key : String) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_navigation_send_mouse_event_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : String, p_1 : Int, p_2 : Double, p_3 : Double) -> Unit = "mbt_gstvideo_gst_navigation_send_mouse_event"
+extern "C" fn c_gst_navigation_send_mouse_event_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : String,
+  p_1 : Int32,
+  p_2 : Double,
+  p_3 : Double,
+) -> Unit = "mbt_gstvideo_gst_navigation_send_mouse_event"
 
 ///|
-impl IsNavigation with send_mouse_event(self, event : String, button : Int, x : Double, y : Double) {
+impl IsNavigation with fn send_mouse_event(
+  self,
+  event : String,
+  button : Int32,
+  x : Double,
+  y : Double,
+) {
   let self_h = self.as_gstvideo_navigation().0
   let arg_0 = event
   c_gst_navigation_send_mouse_event_method_(self_h, arg_0, button, x, y)
@@ -11145,34 +12631,63 @@ impl IsNavigation with send_mouse_event(self, event : String, button : Int, x : 
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_navigation_send_mouse_scroll_event_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Double, p_1 : Double, p_2 : Double, p_3 : Double) -> Unit = "mbt_gstvideo_gst_navigation_send_mouse_scroll_event"
+extern "C" fn c_gst_navigation_send_mouse_scroll_event_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Double,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Double,
+) -> Unit = "mbt_gstvideo_gst_navigation_send_mouse_scroll_event"
 
 ///|
-impl IsNavigation with send_mouse_scroll_event(self, x : Double, y : Double, delta_x : Double, delta_y : Double) {
+impl IsNavigation with fn send_mouse_scroll_event(
+  self,
+  x : Double,
+  y : Double,
+  delta_x : Double,
+  delta_y : Double,
+) {
   let self_h = self.as_gstvideo_navigation().0
-  c_gst_navigation_send_mouse_scroll_event_method_(self_h, x, y, delta_x, delta_y)
+  c_gst_navigation_send_mouse_scroll_event_method_(
+    self_h, x, y, delta_x, delta_y,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_event_get_coordinates_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_event_get_coordinates"
+extern "C" fn c_gst_navigation_event_get_coordinates_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_event_get_coordinates"
 
 ///|
 /// Try to retrieve x and y coordinates of a #GstNavigation event.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_get_coordinates>
-pub fn Navigation::event_get_coordinates(event : @Gst.Event) -> (Double, Double)? {
+pub fn Navigation::event_get_coordinates(
+  event : @Gst.Event,
+) -> (Double, Double)? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_gst_navigation_event_get_coordinates_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_event_get_coordinates_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double())) } else { None }
+  if raw {
+    Some(
+      (out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double()),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_event_get_type_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_navigation_event_get_type"
+extern "C" fn c_gst_navigation_event_get_type_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_navigation_event_get_type"
 
 ///|
 /// Inspect a #GstEvent and return the #GstNavigationEventType of the event, or
@@ -11186,14 +12701,18 @@ pub fn Navigation::event_get_type(event : @Gst.Event) -> NavigationEventType {
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_command_function_Navigation(p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_command"
+extern "C" fn c_gst_navigation_event_new_command_function_Navigation(
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_command"
 
 ///|
 /// Create a new navigation event given navigation command..
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_command>
 pub fn Navigation::event_new_command(command : NavigationCommand) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_command_function_Navigation(command.to_raw())
+  let raw = c_gst_navigation_event_new_command_function_Navigation(
+    command.to_raw(),
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
     None => abort("unexpected NULL from gst_navigation_event_new_command")
@@ -11202,15 +12721,24 @@ pub fn Navigation::event_new_command(command : NavigationCommand) -> @Gst.Event 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_event_new_key_press_function_Navigation(p_0 : String, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_key_press"
+extern "C" fn c_gst_navigation_event_new_key_press_function_Navigation(
+  p_0 : String,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_key_press"
 
 ///|
 /// Create a new navigation event for the given key press.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_key_press>
-pub fn Navigation::event_new_key_press(key : String, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
+pub fn Navigation::event_new_key_press(
+  key : String,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
   let arg_0 = key
-  let raw = c_gst_navigation_event_new_key_press_function_Navigation(arg_0, state.raw)
+  let raw = c_gst_navigation_event_new_key_press_function_Navigation(
+    arg_0,
+    state.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
@@ -11220,15 +12748,24 @@ pub fn Navigation::event_new_key_press(key : String, state? : NavigationModifier
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_event_new_key_release_function_Navigation(p_0 : String, p_1 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_key_release"
+extern "C" fn c_gst_navigation_event_new_key_release_function_Navigation(
+  p_0 : String,
+  p_1 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_key_release"
 
 ///|
 /// Create a new navigation event for the given key release.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_key_release>
-pub fn Navigation::event_new_key_release(key : String, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
+pub fn Navigation::event_new_key_release(
+  key : String,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
   let arg_0 = key
-  let raw = c_gst_navigation_event_new_key_release_function_Navigation(arg_0, state.raw)
+  let raw = c_gst_navigation_event_new_key_release_function_Navigation(
+    arg_0,
+    state.raw,
+  )
   @LinuxRuntime.keep_alive_string(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
@@ -11237,44 +12774,90 @@ pub fn Navigation::event_new_key_release(key : String, state? : NavigationModifi
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_mouse_button_press_function_Navigation(p_0 : Int, p_1 : Double, p_2 : Double, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_mouse_button_press"
+extern "C" fn c_gst_navigation_event_new_mouse_button_press_function_Navigation(
+  p_0 : Int32,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_mouse_button_press"
 
 ///|
 /// Create a new navigation event for the given key mouse button press.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_mouse_button_press>
-pub fn Navigation::event_new_mouse_button_press(button : Int, x : Double, y : Double, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_mouse_button_press_function_Navigation(button, x, y, state.raw)
+pub fn Navigation::event_new_mouse_button_press(
+  button : Int32,
+  x : Double,
+  y : Double,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_mouse_button_press_function_Navigation(
+    button,
+    x,
+    y,
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
-    None => abort("unexpected NULL from gst_navigation_event_new_mouse_button_press")
+    None =>
+      abort("unexpected NULL from gst_navigation_event_new_mouse_button_press")
   }
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_mouse_button_release_function_Navigation(p_0 : Int, p_1 : Double, p_2 : Double, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_mouse_button_release"
+extern "C" fn c_gst_navigation_event_new_mouse_button_release_function_Navigation(
+  p_0 : Int32,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_mouse_button_release"
 
 ///|
 /// Create a new navigation event for the given key mouse button release.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_mouse_button_release>
-pub fn Navigation::event_new_mouse_button_release(button : Int, x : Double, y : Double, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_mouse_button_release_function_Navigation(button, x, y, state.raw)
+pub fn Navigation::event_new_mouse_button_release(
+  button : Int32,
+  x : Double,
+  y : Double,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_mouse_button_release_function_Navigation(
+    button,
+    x,
+    y,
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
-    None => abort("unexpected NULL from gst_navigation_event_new_mouse_button_release")
+    None =>
+      abort(
+        "unexpected NULL from gst_navigation_event_new_mouse_button_release",
+      )
   }
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_mouse_move_function_Navigation(p_0 : Double, p_1 : Double, p_2 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_mouse_move"
+extern "C" fn c_gst_navigation_event_new_mouse_move_function_Navigation(
+  p_0 : Double,
+  p_1 : Double,
+  p_2 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_mouse_move"
 
 ///|
 /// Create a new navigation event for the new mouse location.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_mouse_move>
-pub fn Navigation::event_new_mouse_move(x : Double, y : Double, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_mouse_move_function_Navigation(x, y, state.raw)
+pub fn Navigation::event_new_mouse_move(
+  x : Double,
+  y : Double,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_mouse_move_function_Navigation(
+    x,
+    y,
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
     None => abort("unexpected NULL from gst_navigation_event_new_mouse_move")
@@ -11282,14 +12865,32 @@ pub fn Navigation::event_new_mouse_move(x : Double, y : Double, state? : Navigat
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_mouse_scroll_function_Navigation(p_0 : Double, p_1 : Double, p_2 : Double, p_3 : Double, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_mouse_scroll"
+extern "C" fn c_gst_navigation_event_new_mouse_scroll_function_Navigation(
+  p_0 : Double,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Double,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_mouse_scroll"
 
 ///|
 /// Create a new navigation event for the mouse scroll.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_mouse_scroll>
-pub fn Navigation::event_new_mouse_scroll(x : Double, y : Double, delta_x : Double, delta_y : Double, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_mouse_scroll_function_Navigation(x, y, delta_x, delta_y, state.raw)
+pub fn Navigation::event_new_mouse_scroll(
+  x : Double,
+  y : Double,
+  delta_x : Double,
+  delta_y : Double,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_mouse_scroll_function_Navigation(
+    x,
+    y,
+    delta_x,
+    delta_y,
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
     None => abort("unexpected NULL from gst_navigation_event_new_mouse_scroll")
@@ -11297,7 +12898,9 @@ pub fn Navigation::event_new_mouse_scroll(x : Double, y : Double, delta_x : Doub
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_touch_cancel_function_Navigation(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_cancel"
+extern "C" fn c_gst_navigation_event_new_touch_cancel_function_Navigation(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_cancel"
 
 ///|
 /// Create a new navigation event signalling that all currently active touch
@@ -11305,8 +12908,12 @@ extern "C" fn c_gst_navigation_event_new_touch_cancel_function_Navigation(p_0 : 
 /// this event might be sent when a swipe passes the threshold to be recognized
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_touch_cancel>
-pub fn Navigation::event_new_touch_cancel(state : NavigationModifierType) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_touch_cancel_function_Navigation(state.raw)
+pub fn Navigation::event_new_touch_cancel(
+  state : NavigationModifierType,
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_touch_cancel_function_Navigation(
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
     None => abort("unexpected NULL from gst_navigation_event_new_touch_cancel")
@@ -11314,14 +12921,32 @@ pub fn Navigation::event_new_touch_cancel(state : NavigationModifierType) -> @Gs
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_touch_down_function_Navigation(p_0 : UInt, p_1 : Double, p_2 : Double, p_3 : Double, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_down"
+extern "C" fn c_gst_navigation_event_new_touch_down_function_Navigation(
+  p_0 : UInt32,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Double,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_down"
 
 ///|
 /// Create a new navigation event for an added touch point.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_touch_down>
-pub fn Navigation::event_new_touch_down(identifier : UInt, x : Double, y : Double, pressure : Double, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_touch_down_function_Navigation(identifier, x, y, pressure, state.raw)
+pub fn Navigation::event_new_touch_down(
+  identifier : UInt32,
+  x : Double,
+  y : Double,
+  pressure : Double,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_touch_down_function_Navigation(
+    identifier,
+    x,
+    y,
+    pressure,
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
     None => abort("unexpected NULL from gst_navigation_event_new_touch_down")
@@ -11329,7 +12954,9 @@ pub fn Navigation::event_new_touch_down(identifier : UInt, x : Double, y : Doubl
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_touch_frame_function_Navigation(p_0 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_frame"
+extern "C" fn c_gst_navigation_event_new_touch_frame_function_Navigation(
+  p_0 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_frame"
 
 ///|
 /// Create a new navigation event signalling the end of a touch frame. Touch
@@ -11337,8 +12964,12 @@ extern "C" fn c_gst_navigation_event_new_touch_frame_function_Navigation(p_0 : U
 /// another touch frame event already should be considered simultaneous.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_touch_frame>
-pub fn Navigation::event_new_touch_frame(state : NavigationModifierType) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_touch_frame_function_Navigation(state.raw)
+pub fn Navigation::event_new_touch_frame(
+  state : NavigationModifierType,
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_touch_frame_function_Navigation(
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
     None => abort("unexpected NULL from gst_navigation_event_new_touch_frame")
@@ -11346,14 +12977,32 @@ pub fn Navigation::event_new_touch_frame(state : NavigationModifierType) -> @Gst
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_touch_motion_function_Navigation(p_0 : UInt, p_1 : Double, p_2 : Double, p_3 : Double, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_motion"
+extern "C" fn c_gst_navigation_event_new_touch_motion_function_Navigation(
+  p_0 : UInt32,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : Double,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_motion"
 
 ///|
 /// Create a new navigation event for a moved touch point.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_touch_motion>
-pub fn Navigation::event_new_touch_motion(identifier : UInt, x : Double, y : Double, pressure : Double, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_touch_motion_function_Navigation(identifier, x, y, pressure, state.raw)
+pub fn Navigation::event_new_touch_motion(
+  identifier : UInt32,
+  x : Double,
+  y : Double,
+  pressure : Double,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_touch_motion_function_Navigation(
+    identifier,
+    x,
+    y,
+    pressure,
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
     None => abort("unexpected NULL from gst_navigation_event_new_touch_motion")
@@ -11361,14 +13010,29 @@ pub fn Navigation::event_new_touch_motion(identifier : UInt, x : Double, y : Dou
 }
 
 ///|
-extern "C" fn c_gst_navigation_event_new_touch_up_function_Navigation(p_0 : UInt, p_1 : Double, p_2 : Double, p_3 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_up"
+extern "C" fn c_gst_navigation_event_new_touch_up_function_Navigation(
+  p_0 : UInt32,
+  p_1 : Double,
+  p_2 : Double,
+  p_3 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_event_new_touch_up"
 
 ///|
 /// Create a new navigation event for a removed touch point.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_new_touch_up>
-pub fn Navigation::event_new_touch_up(identifier : UInt, x : Double, y : Double, state? : NavigationModifierType = NavigationModifierType::empty()) -> @Gst.Event {
-  let raw = c_gst_navigation_event_new_touch_up_function_Navigation(identifier, x, y, state.raw)
+pub fn Navigation::event_new_touch_up(
+  identifier : UInt32,
+  x : Double,
+  y : Double,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> @Gst.Event {
+  let raw = c_gst_navigation_event_new_touch_up_function_Navigation(
+    identifier,
+    x,
+    y,
+    state.raw,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
     None => abort("unexpected NULL from gst_navigation_event_new_touch_up")
@@ -11377,24 +13041,37 @@ pub fn Navigation::event_new_touch_up(identifier : UInt, x : Double, y : Double,
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_event_parse_command_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_command"
+extern "C" fn c_gst_navigation_event_parse_command_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_command"
 
 ///|
 /// Inspect a #GstNavigation command event and retrieve the enum value of the
 /// associated command.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_parse_command>
-pub fn Navigation::event_parse_command(event : @Gst.Event) -> NavigationCommand? {
+pub fn Navigation::event_parse_command(
+  event : @Gst.Event,
+) -> NavigationCommand? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_navigation_event_parse_command_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_event_parse_command_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some(NavigationCommand::from_raw(out_buf[0].to_int())) } else { None }
+  if raw {
+    Some(NavigationCommand::from_raw(out_buf[0].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_event_parse_key_event_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle) -> String = "mbt_gstvideo_gst_navigation_event_parse_key_event"
+extern "C" fn c_gst_navigation_event_parse_key_event_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> String = "mbt_gstvideo_gst_navigation_event_parse_key_event"
 
 ///|
 /// Note: Modifier keys (as defined in #GstNavigationModifierType)
@@ -11411,20 +13088,32 @@ pub fn Navigation::event_parse_key_event(event : @Gst.Event) -> String? {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_event_parse_modifier_state_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_modifier_state"
+extern "C" fn c_gst_navigation_event_parse_modifier_state_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_modifier_state"
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_parse_modifier_state>
-pub fn Navigation::event_parse_modifier_state(event : @Gst.Event, state? : NavigationModifierType = NavigationModifierType::empty()) -> Bool {
+pub fn Navigation::event_parse_modifier_state(
+  event : @Gst.Event,
+  state~ : NavigationModifierType = NavigationModifierType::empty(),
+) -> Bool {
   let arg_0 = event.as_boxed()
-  let raw = c_gst_navigation_event_parse_modifier_state_function_Navigation(arg_0, state.raw)
+  let raw = c_gst_navigation_event_parse_modifier_state_function_Navigation(
+    arg_0,
+    state.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_event_parse_mouse_button_event_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_mouse_button_event"
+extern "C" fn c_gst_navigation_event_parse_mouse_button_event_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_mouse_button_event"
 
 ///|
 /// Retrieve the details of either a #GstNavigation mouse button press event or
@@ -11432,51 +13121,99 @@ extern "C" fn c_gst_navigation_event_parse_mouse_button_event_function_Navigatio
 /// gst_navigation_event_get_type() to retrieve the #GstNavigationEventType.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_parse_mouse_button_event>
-pub fn Navigation::event_parse_mouse_button_event(event : @Gst.Event) -> (Int, Double, Double)? {
+pub fn Navigation::event_parse_mouse_button_event(
+  event : @Gst.Event,
+) -> (Int32, Double, Double)? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
-  let raw = c_gst_navigation_event_parse_mouse_button_event_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_event_parse_mouse_button_event_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].reinterpret_as_double(), out_buf[2].reinterpret_as_double())) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0].to_int(),
+        out_buf[1].reinterpret_as_double(),
+        out_buf[2].reinterpret_as_double(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_event_parse_mouse_move_event_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_mouse_move_event"
+extern "C" fn c_gst_navigation_event_parse_mouse_move_event_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_mouse_move_event"
 
 ///|
 /// Inspect a #GstNavigation mouse movement event and extract the coordinates
 /// of the event.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_parse_mouse_move_event>
-pub fn Navigation::event_parse_mouse_move_event(event : @Gst.Event) -> (Double, Double)? {
+pub fn Navigation::event_parse_mouse_move_event(
+  event : @Gst.Event,
+) -> (Double, Double)? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_gst_navigation_event_parse_mouse_move_event_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_event_parse_mouse_move_event_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double())) } else { None }
+  if raw {
+    Some(
+      (out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double()),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_event_parse_mouse_scroll_event_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_mouse_scroll_event"
+extern "C" fn c_gst_navigation_event_parse_mouse_scroll_event_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_mouse_scroll_event"
 
 ///|
 /// Inspect a #GstNavigation mouse scroll event and extract the coordinates
 /// of the event.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_parse_mouse_scroll_event>
-pub fn Navigation::event_parse_mouse_scroll_event(event : @Gst.Event) -> (Double, Double, Double, Double)? {
+pub fn Navigation::event_parse_mouse_scroll_event(
+  event : @Gst.Event,
+) -> (Double, Double, Double, Double)? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL]
-  let raw = c_gst_navigation_event_parse_mouse_scroll_event_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_event_parse_mouse_scroll_event_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].reinterpret_as_double(), out_buf[1].reinterpret_as_double(), out_buf[2].reinterpret_as_double(), out_buf[3].reinterpret_as_double())) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0].reinterpret_as_double(),
+        out_buf[1].reinterpret_as_double(),
+        out_buf[2].reinterpret_as_double(),
+        out_buf[3].reinterpret_as_double(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_event_parse_touch_event_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_touch_event"
+extern "C" fn c_gst_navigation_event_parse_touch_event_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_touch_event"
 
 ///|
 /// Retrieve the details of a #GstNavigation touch-down or touch-motion event.
@@ -11484,56 +13221,102 @@ extern "C" fn c_gst_navigation_event_parse_touch_event_function_Navigation(p_0 :
 /// to retrieve the #GstNavigationEventType.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_parse_touch_event>
-pub fn Navigation::event_parse_touch_event(event : @Gst.Event) -> (UInt, Double, Double, Double)? {
+pub fn Navigation::event_parse_touch_event(
+  event : @Gst.Event,
+) -> (UInt32, Double, Double, Double)? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL]
-  let raw = c_gst_navigation_event_parse_touch_event_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_event_parse_touch_event_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].to_uint(), out_buf[1].reinterpret_as_double(), out_buf[2].reinterpret_as_double(), out_buf[3].reinterpret_as_double())) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0].to_uint(),
+        out_buf[1].reinterpret_as_double(),
+        out_buf[2].reinterpret_as_double(),
+        out_buf[3].reinterpret_as_double(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_event_parse_touch_up_event_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_touch_up_event"
+extern "C" fn c_gst_navigation_event_parse_touch_up_event_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_event_parse_touch_up_event"
 
 ///|
 /// Retrieve the details of a #GstNavigation touch-up event.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_parse_touch_up_event>
-pub fn Navigation::event_parse_touch_up_event(event : @Gst.Event) -> (UInt, Double, Double)? {
+pub fn Navigation::event_parse_touch_up_event(
+  event : @Gst.Event,
+) -> (UInt32, Double, Double)? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
-  let raw = c_gst_navigation_event_parse_touch_up_event_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_event_parse_touch_up_event_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].to_uint(), out_buf[1].reinterpret_as_double(), out_buf[2].reinterpret_as_double())) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0].to_uint(),
+        out_buf[1].reinterpret_as_double(),
+        out_buf[2].reinterpret_as_double(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_event_set_coordinates_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Double, p_2 : Double) -> Bool = "mbt_gstvideo_gst_navigation_event_set_coordinates"
+extern "C" fn c_gst_navigation_event_set_coordinates_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Double,
+  p_2 : Double,
+) -> Bool = "mbt_gstvideo_gst_navigation_event_set_coordinates"
 
 ///|
 /// Try to set x and y coordinates on a #GstNavigation event. The event must
 /// be writable.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_event_set_coordinates>
-pub fn Navigation::event_set_coordinates(event : @Gst.Event, x : Double, y : Double) -> Bool {
+pub fn Navigation::event_set_coordinates(
+  event : @Gst.Event,
+  x : Double,
+  y : Double,
+) -> Bool {
   let arg_0 = event.as_boxed()
-  let raw = c_gst_navigation_event_set_coordinates_function_Navigation(arg_0, x, y)
+  let raw = c_gst_navigation_event_set_coordinates_function_Navigation(
+    arg_0, x, y,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_message_get_type_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_navigation_message_get_type"
+extern "C" fn c_gst_navigation_message_get_type_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_navigation_message_get_type"
 
 ///|
 /// Check a bus message to see if it is a #GstNavigation event, and return
 /// the #GstNavigationMessageType identifying the type of the message if so.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_message_get_type>
-pub fn Navigation::message_get_type(message : @Gst.Message) -> NavigationMessageType {
+pub fn Navigation::message_get_type(
+  message : @Gst.Message,
+) -> NavigationMessageType {
   let arg_0 = message.as_boxed()
   let raw = c_gst_navigation_message_get_type_function_Navigation(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_0)
@@ -11542,49 +13325,73 @@ pub fn Navigation::message_get_type(message : @Gst.Message) -> NavigationMessage
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_message_new_angles_changed_function_Navigation(p_0 : @LinuxRuntime.GObjectHandle, p_1 : UInt, p_2 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_new_angles_changed"
+extern "C" fn c_gst_navigation_message_new_angles_changed_function_Navigation(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : UInt32,
+  p_2 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_new_angles_changed"
 
 ///|
 /// Creates a new #GstNavigation message with type
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_message_new_angles_changed>
-pub fn Navigation::message_new_angles_changed(src : &@Gst.IsObject, cur_angle : UInt, n_angles : UInt) -> @Gst.Message {
+pub fn Navigation::message_new_angles_changed(
+  src : &@Gst.IsObject,
+  cur_angle : UInt32,
+  n_angles : UInt32,
+) -> @Gst.Message {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(src)
-  let raw = c_gst_navigation_message_new_angles_changed_function_Navigation(arg_0, cur_angle, n_angles)
+  let raw = c_gst_navigation_message_new_angles_changed_function_Navigation(
+    arg_0, cur_angle, n_angles,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Message::from_boxed(h)
-    None => abort("unexpected NULL from gst_navigation_message_new_angles_changed")
+    None =>
+      abort("unexpected NULL from gst_navigation_message_new_angles_changed")
   }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_message_new_commands_changed_function_Navigation(p_0 : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_new_commands_changed"
+extern "C" fn c_gst_navigation_message_new_commands_changed_function_Navigation(
+  p_0 : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_new_commands_changed"
 
 ///|
 /// Creates a new #GstNavigation message with type
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_message_new_commands_changed>
-pub fn Navigation::message_new_commands_changed(src : &@Gst.IsObject) -> @Gst.Message {
+pub fn Navigation::message_new_commands_changed(
+  src : &@Gst.IsObject,
+) -> @Gst.Message {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(src)
-  let raw = c_gst_navigation_message_new_commands_changed_function_Navigation(arg_0)
+  let raw = c_gst_navigation_message_new_commands_changed_function_Navigation(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Message::from_boxed(h)
-    None => abort("unexpected NULL from gst_navigation_message_new_commands_changed")
+    None =>
+      abort("unexpected NULL from gst_navigation_message_new_commands_changed")
   }
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_navigation_message_new_event_function_Navigation(p_0 : @LinuxRuntime.GObjectHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_new_event"
+extern "C" fn c_gst_navigation_message_new_event_function_Navigation(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_new_event"
 
 ///|
 /// Creates a new #GstNavigation message with type
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_message_new_event>
-pub fn Navigation::message_new_event(src : &@Gst.IsObject, event : @Gst.Event) -> @Gst.Message {
+pub fn Navigation::message_new_event(
+  src : &@Gst.IsObject,
+  event : @Gst.Event,
+) -> @Gst.Message {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(src)
   let arg_1 = event.as_boxed()
   let raw = c_gst_navigation_message_new_event_function_Navigation(arg_0, arg_1)
@@ -11598,15 +13405,23 @@ pub fn Navigation::message_new_event(src : &@Gst.IsObject, event : @Gst.Event) -
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_message_new_mouse_over_function_Navigation(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_new_mouse_over"
+extern "C" fn c_gst_navigation_message_new_mouse_over_function_Navigation(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_new_mouse_over"
 
 ///|
 /// Creates a new #GstNavigation message with type
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_message_new_mouse_over>
-pub fn Navigation::message_new_mouse_over(src : &@Gst.IsObject, active : Bool) -> @Gst.Message {
+pub fn Navigation::message_new_mouse_over(
+  src : &@Gst.IsObject,
+  active : Bool,
+) -> @Gst.Message {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(src)
-  let raw = c_gst_navigation_message_new_mouse_over_function_Navigation(arg_0, active)
+  let raw = c_gst_navigation_message_new_mouse_over_function_Navigation(
+    arg_0, active,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Message::from_boxed(h)
@@ -11616,24 +13431,37 @@ pub fn Navigation::message_new_mouse_over(src : &@Gst.IsObject, active : Bool) -
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_message_parse_angles_changed_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_message_parse_angles_changed"
+extern "C" fn c_gst_navigation_message_parse_angles_changed_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_message_parse_angles_changed"
 
 ///|
 /// Parse a #GstNavigation message of type GST_NAVIGATION_MESSAGE_ANGLES_CHANGED
 /// and extract the @cur_angle and @n_angles parameters.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_message_parse_angles_changed>
-pub fn Navigation::message_parse_angles_changed(message : @Gst.Message) -> (UInt, UInt)? {
+pub fn Navigation::message_parse_angles_changed(
+  message : @Gst.Message,
+) -> (UInt32, UInt32)? {
   let arg_0 = message.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_gst_navigation_message_parse_angles_changed_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_message_parse_angles_changed_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].to_uint(), out_buf[1].to_uint())) } else { None }
+  if raw {
+    Some((out_buf[0].to_uint(), out_buf[1].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_message_parse_event_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_parse_event"
+extern "C" fn c_gst_navigation_message_parse_event_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_navigation_message_parse_event"
 
 ///|
 /// Parse a #GstNavigation message of type #GST_NAVIGATION_MESSAGE_EVENT
@@ -11650,7 +13478,10 @@ pub fn Navigation::message_parse_event(message : @Gst.Message) -> @Gst.Event? {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_message_parse_mouse_over_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_message_parse_mouse_over"
+extern "C" fn c_gst_navigation_message_parse_mouse_over_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_message_parse_mouse_over"
 
 ///|
 /// Parse a #GstNavigation message of type #GST_NAVIGATION_MESSAGE_MOUSE_OVER
@@ -11661,14 +13492,22 @@ extern "C" fn c_gst_navigation_message_parse_mouse_over_function_Navigation(p_0 
 pub fn Navigation::message_parse_mouse_over(message : @Gst.Message) -> Bool? {
   let arg_0 = message.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_navigation_message_parse_mouse_over_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_message_parse_mouse_over_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some(out_buf[0] != 0UL) } else { None }
+  if raw {
+    Some(out_buf[0] != 0UL)
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_query_get_type_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_navigation_query_get_type"
+extern "C" fn c_gst_navigation_query_get_type_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_navigation_query_get_type"
 
 ///|
 /// Inspect a #GstQuery and return the #GstNavigationQueryType associated with
@@ -11717,39 +13556,61 @@ pub fn Navigation::query_new_commands() -> @Gst.Query {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_query_parse_angles_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_query_parse_angles"
+extern "C" fn c_gst_navigation_query_parse_angles_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_query_parse_angles"
 
 ///|
 /// Parse the current angle number in the #GstNavigation angles @query into the
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_query_parse_angles>
-pub fn Navigation::query_parse_angles(query : @Gst.Query) -> (UInt, UInt)? {
+pub fn Navigation::query_parse_angles(query : @Gst.Query) -> (UInt32, UInt32)? {
   let arg_0 = query.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_gst_navigation_query_parse_angles_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_query_parse_angles_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].to_uint(), out_buf[1].to_uint())) } else { None }
+  if raw {
+    Some((out_buf[0].to_uint(), out_buf[1].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_query_parse_commands_length_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_query_parse_commands_length"
+extern "C" fn c_gst_navigation_query_parse_commands_length_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_query_parse_commands_length"
 
 ///|
 /// Parse the number of commands in the #GstNavigation commands @query.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_query_parse_commands_length>
-pub fn Navigation::query_parse_commands_length(query : @Gst.Query) -> UInt? {
+pub fn Navigation::query_parse_commands_length(query : @Gst.Query) -> UInt32? {
   let arg_0 = query.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_navigation_query_parse_commands_length_function_Navigation(arg_0, out_buf)
+  let raw = c_gst_navigation_query_parse_commands_length_function_Navigation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some(out_buf[0].to_uint()) } else { None }
+  if raw {
+    Some(out_buf[0].to_uint())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_navigation_query_parse_commands_nth_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_navigation_query_parse_commands_nth"
+extern "C" fn c_gst_navigation_query_parse_commands_nth_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_navigation_query_parse_commands_nth"
 
 ///|
 /// Parse the #GstNavigation command query and retrieve the @nth command from
@@ -11757,71 +13618,109 @@ extern "C" fn c_gst_navigation_query_parse_commands_nth_function_Navigation(p_0 
 /// set to #GST_NAVIGATION_COMMAND_INVALID.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_query_parse_commands_nth>
-pub fn Navigation::query_parse_commands_nth(query : @Gst.Query, nth : UInt) -> NavigationCommand? {
+pub fn Navigation::query_parse_commands_nth(
+  query : @Gst.Query,
+  nth : UInt32,
+) -> NavigationCommand? {
   let arg_0 = query.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_navigation_query_parse_commands_nth_function_Navigation(arg_0, nth, out_buf)
+  let raw = c_gst_navigation_query_parse_commands_nth_function_Navigation(
+    arg_0, nth, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some(NavigationCommand::from_raw(out_buf[0].to_int())) } else { None }
+  if raw {
+    Some(NavigationCommand::from_raw(out_buf[0].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_navigation_query_set_angles_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt, p_2 : UInt) -> Unit = "mbt_gstvideo_gst_navigation_query_set_angles"
+extern "C" fn c_gst_navigation_query_set_angles_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+  p_2 : UInt32,
+) -> Unit = "mbt_gstvideo_gst_navigation_query_set_angles"
 
 ///|
 /// Set the #GstNavigation angles query result field in @query.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_query_set_angles>
-pub fn Navigation::query_set_angles(query : @Gst.Query, cur_angle : UInt, n_angles : UInt) -> Unit {
+pub fn Navigation::query_set_angles(
+  query : @Gst.Query,
+  cur_angle : UInt32,
+  n_angles : UInt32,
+) -> Unit {
   let arg_0 = query.as_boxed()
-  c_gst_navigation_query_set_angles_function_Navigation(arg_0, cur_angle, n_angles)
+  c_gst_navigation_query_set_angles_function_Navigation(
+    arg_0, cur_angle, n_angles,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_navigation_query_set_commandsv_function_Navigation(p_0 : @LinuxRuntime.BoxedHandle, p_1 : FixedArray[Int]) -> Unit = "mbt_gstvideo_gst_navigation_query_set_commandsv"
+extern "C" fn c_gst_navigation_query_set_commandsv_function_Navigation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : FixedArray[Int32],
+) -> Unit = "mbt_gstvideo_gst_navigation_query_set_commandsv"
 
 ///|
 /// Set the #GstNavigation command query result fields in @query. The number
 /// of commands passed must be equal to @n_commands.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstnavigation.html#gst_navigation_query_set_commandsv>
-pub fn Navigation::query_set_commandsv(query : @Gst.Query, cmds : ArrayView[NavigationCommand]) -> Unit {
+pub fn Navigation::query_set_commandsv(
+  query : @Gst.Query,
+  cmds : ArrayView[NavigationCommand],
+) -> Unit {
   let arg_0 = query.as_boxed()
-  let arg_1 = FixedArray::makei((cmds).length(), fn(idx_) { (cmds)[idx_].to_raw() })
+  let arg_1 = FixedArray::makei(cmds.length(), fn(idx_) { cmds[idx_].to_raw() })
   c_gst_navigation_query_set_commandsv_function_Navigation(arg_0, arg_1)
   @LinuxRuntime.keep_alive_boxed(arg_0)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for Navigation with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for Navigation with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend Navigation with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend Navigation with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn Navigation::tap(self : Navigation, f : (Navigation) -> Unit raise?) -> Navigation raise? {
+pub fn Navigation::tap(
+  self : Navigation,
+  f : (Navigation) -> Unit raise?,
+) -> Navigation raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Navigation with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for Navigation with fn from_gobject(h) {
   Navigation(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for Navigation with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for Navigation with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_Navigation_get_type())
 }
 
 ///|
-pub extend Navigation with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend Navigation with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `Navigation` or a subtype (implements it, for interfaces).
@@ -11830,7 +13729,7 @@ pub fn[S : @LinuxRuntime.IsGObject] Navigation::cast(obj : S) -> Navigation? {
 }
 
 ///|
-pub impl Eq for Navigation with equal(self, other) {
+pub impl Eq for Navigation with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -11838,7 +13737,7 @@ pub impl Eq for Navigation with equal(self, other) {
 pub extend Navigation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for Navigation with hash_combine(self, hasher) {
+pub impl Hash for Navigation with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -11846,7 +13745,7 @@ pub impl Hash for Navigation with hash_combine(self, hasher) {
 pub extend Navigation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for Navigation with output(self, logger) {
+pub impl Show for Navigation with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -11854,7 +13753,7 @@ pub impl Show for Navigation with output(self, logger) {
 pub extend Navigation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for Navigation with to_repr(self) {
+pub impl @debug.Debug for Navigation with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -11862,12 +13761,19 @@ pub impl @debug.Debug for Navigation with to_repr(self) {
 pub extend Navigation with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsNavigation for Navigation with as_gstvideo_navigation(self) {
+pub impl IsNavigation for Navigation with fn as_gstvideo_navigation(self) {
   self
 }
 
 ///|
-pub extend Navigation with IsNavigation::{as_gstvideo_navigation, send_command, send_event, send_key_event, send_mouse_event, send_mouse_scroll_event}
+pub extend Navigation with IsNavigation::{
+  as_gstvideo_navigation,
+  send_command,
+  send_event,
+  send_key_event,
+  send_mouse_event,
+  send_mouse_scroll_event,
+}
 
 ///|
 /// The interface allows unified access to control flipping and rotation
@@ -11882,45 +13788,60 @@ extern "C" fn c_VideoDirection_get_type() -> UInt64 = "mbt_gstvideo_gst_video_di
 ///|
 /// Methods of `VideoDirection`, available on it and every subtype; `as_gstvideo_video_direction` upcasts.
 pub(open) trait IsVideoDirection: @LinuxRuntime.IsGObject {
-  as_gstvideo_video_direction(Self) -> VideoDirection
+  fn as_gstvideo_video_direction(Self) -> VideoDirection
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoDirection with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoDirection with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoDirection with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoDirection with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoDirection::tap(self : VideoDirection, f : (VideoDirection) -> Unit raise?) -> VideoDirection raise? {
+pub fn VideoDirection::tap(
+  self : VideoDirection,
+  f : (VideoDirection) -> Unit raise?,
+) -> VideoDirection raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoDirection with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoDirection with fn from_gobject(h) {
   VideoDirection(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoDirection with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoDirection with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoDirection_get_type())
 }
 
 ///|
-pub extend VideoDirection with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoDirection with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoDirection` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoDirection::cast(obj : S) -> VideoDirection? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoDirection::cast(
+  obj : S,
+) -> VideoDirection? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoDirection with equal(self, other) {
+pub impl Eq for VideoDirection with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -11928,7 +13849,7 @@ pub impl Eq for VideoDirection with equal(self, other) {
 pub extend VideoDirection with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoDirection with hash_combine(self, hasher) {
+pub impl Hash for VideoDirection with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -11936,7 +13857,7 @@ pub impl Hash for VideoDirection with hash_combine(self, hasher) {
 pub extend VideoDirection with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoDirection with output(self, logger) {
+pub impl Show for VideoDirection with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -11944,7 +13865,7 @@ pub impl Show for VideoDirection with output(self, logger) {
 pub extend VideoDirection with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoDirection with to_repr(self) {
+pub impl @debug.Debug for VideoDirection with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -11952,7 +13873,9 @@ pub impl @debug.Debug for VideoDirection with to_repr(self) {
 pub extend VideoDirection with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoDirection for VideoDirection with as_gstvideo_video_direction(self) {
+pub impl IsVideoDirection for VideoDirection with fn as_gstvideo_video_direction(
+  self,
+) {
   self
 }
 
@@ -11972,99 +13895,130 @@ extern "C" fn c_VideoOrientation_get_type() -> UInt64 = "mbt_gstvideo_gst_video_
 ///|
 /// Methods of `VideoOrientation`, available on it and every subtype; `as_gstvideo_video_orientation` upcasts.
 pub(open) trait IsVideoOrientation: @LinuxRuntime.IsGObject {
-  as_gstvideo_video_orientation(Self) -> VideoOrientation
+  fn as_gstvideo_video_orientation(Self) -> VideoOrientation
   /// Get the horizontal centering offset from the given object.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_get_hcenter>
-  hcenter(Self) -> Int? = _
+  fn hcenter(Self) -> Int32? = _
   /// Get the horizontal flipping state (%TRUE for flipped) from the given object.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_get_hflip>
-  hflip(Self) -> Bool? = _
+  fn hflip(Self) -> Bool? = _
   /// Get the vertical centering offset from the given object.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_get_vcenter>
-  vcenter(Self) -> Int? = _
+  fn vcenter(Self) -> Int32? = _
   /// Get the vertical flipping state (%TRUE for flipped) from the given object.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_get_vflip>
-  vflip(Self) -> Bool? = _
+  fn vflip(Self) -> Bool? = _
   /// Set the horizontal centering offset for the given object.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_set_hcenter>
-  set_hcenter(Self, Int) -> Bool = _
+  fn set_hcenter(Self, Int32) -> Bool = _
   /// Set the horizontal flipping state (%TRUE for flipped) for the given object.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_set_hflip>
-  set_hflip(Self, Bool) -> Bool = _
+  fn set_hflip(Self, Bool) -> Bool = _
   /// Set the vertical centering offset for the given object.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_set_vcenter>
-  set_vcenter(Self, Int) -> Bool = _
+  fn set_vcenter(Self, Int32) -> Bool = _
   /// Set the vertical flipping state (%TRUE for flipped) for the given object.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_set_vflip>
-  set_vflip(Self, Bool) -> Bool = _
+  fn set_vflip(Self, Bool) -> Bool = _
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_video_orientation_get_hcenter_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_orientation_get_hcenter"
+extern "C" fn c_gst_video_orientation_get_hcenter_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_orientation_get_hcenter"
 
 ///|
-impl IsVideoOrientation with hcenter(self) {
+impl IsVideoOrientation with fn hcenter(self) {
   let self_h = self.as_gstvideo_video_orientation().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_video_orientation_get_hcenter_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_video_orientation_get_hflip_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_orientation_get_hflip"
+extern "C" fn c_gst_video_orientation_get_hflip_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_orientation_get_hflip"
 
 ///|
-impl IsVideoOrientation with hflip(self) {
+impl IsVideoOrientation with fn hflip(self) {
   let self_h = self.as_gstvideo_video_orientation().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_video_orientation_get_hflip_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some(out_buf[0] != 0UL) } else { None }
+  if raw {
+    Some(out_buf[0] != 0UL)
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_video_orientation_get_vcenter_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_orientation_get_vcenter"
+extern "C" fn c_gst_video_orientation_get_vcenter_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_orientation_get_vcenter"
 
 ///|
-impl IsVideoOrientation with vcenter(self) {
+impl IsVideoOrientation with fn vcenter(self) {
   let self_h = self.as_gstvideo_video_orientation().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_video_orientation_get_vcenter_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some(out_buf[0].to_int()) } else { None }
+  if raw {
+    Some(out_buf[0].to_int())
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_video_orientation_get_vflip_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_orientation_get_vflip"
+extern "C" fn c_gst_video_orientation_get_vflip_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_orientation_get_vflip"
 
 ///|
-impl IsVideoOrientation with vflip(self) {
+impl IsVideoOrientation with fn vflip(self) {
   let self_h = self.as_gstvideo_video_orientation().0
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_video_orientation_get_vflip_method_(self_h, out_buf)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  if raw { Some(out_buf[0] != 0UL) } else { None }
+  if raw {
+    Some(out_buf[0] != 0UL)
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_orientation_set_hcenter_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Bool = "mbt_gstvideo_gst_video_orientation_set_hcenter"
+extern "C" fn c_gst_video_orientation_set_hcenter_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_gstvideo_gst_video_orientation_set_hcenter"
 
 ///|
-impl IsVideoOrientation with set_hcenter(self, center : Int) {
+impl IsVideoOrientation with fn set_hcenter(self, center : Int32) {
   let self_h = self.as_gstvideo_video_orientation().0
   let raw = c_gst_video_orientation_set_hcenter_method_(self_h, center)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12073,10 +14027,13 @@ impl IsVideoOrientation with set_hcenter(self, center : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_orientation_set_hflip_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Bool = "mbt_gstvideo_gst_video_orientation_set_hflip"
+extern "C" fn c_gst_video_orientation_set_hflip_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Bool = "mbt_gstvideo_gst_video_orientation_set_hflip"
 
 ///|
-impl IsVideoOrientation with set_hflip(self, flip : Bool) {
+impl IsVideoOrientation with fn set_hflip(self, flip : Bool) {
   let self_h = self.as_gstvideo_video_orientation().0
   let raw = c_gst_video_orientation_set_hflip_method_(self_h, flip)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12085,10 +14042,13 @@ impl IsVideoOrientation with set_hflip(self, flip : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_orientation_set_vcenter_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Bool = "mbt_gstvideo_gst_video_orientation_set_vcenter"
+extern "C" fn c_gst_video_orientation_set_vcenter_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Bool = "mbt_gstvideo_gst_video_orientation_set_vcenter"
 
 ///|
-impl IsVideoOrientation with set_vcenter(self, center : Int) {
+impl IsVideoOrientation with fn set_vcenter(self, center : Int32) {
   let self_h = self.as_gstvideo_video_orientation().0
   let raw = c_gst_video_orientation_set_vcenter_method_(self_h, center)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12097,10 +14057,13 @@ impl IsVideoOrientation with set_vcenter(self, center : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_orientation_set_vflip_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Bool = "mbt_gstvideo_gst_video_orientation_set_vflip"
+extern "C" fn c_gst_video_orientation_set_vflip_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Bool = "mbt_gstvideo_gst_video_orientation_set_vflip"
 
 ///|
-impl IsVideoOrientation with set_vflip(self, flip : Bool) {
+impl IsVideoOrientation with fn set_vflip(self, flip : Bool) {
   let self_h = self.as_gstvideo_video_orientation().0
   let raw = c_gst_video_orientation_set_vflip_method_(self_h, flip)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12109,56 +14072,82 @@ impl IsVideoOrientation with set_vflip(self, flip : Bool) {
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_video_orientation_from_tag_function_VideoOrientation(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_orientation_from_tag"
+extern "C" fn c_gst_video_orientation_from_tag_function_VideoOrientation(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_orientation_from_tag"
 
 ///|
 /// Parses the "image-orientation" tag and transforms it into the
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoorientation.html#gst_video_orientation_from_tag>
-pub fn VideoOrientation::from_tag(taglist : @Gst.TagList) -> VideoOrientationMethod? {
+pub fn VideoOrientation::from_tag(
+  taglist : @Gst.TagList,
+) -> VideoOrientationMethod? {
   let arg_0 = taglist.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL]
-  let raw = c_gst_video_orientation_from_tag_function_VideoOrientation(arg_0, out_buf)
+  let raw = c_gst_video_orientation_from_tag_function_VideoOrientation(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some(VideoOrientationMethod::from_raw(out_buf[0].to_int())) } else { None }
+  if raw {
+    Some(VideoOrientationMethod::from_raw(out_buf[0].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoOrientation with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoOrientation with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoOrientation with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoOrientation with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoOrientation::tap(self : VideoOrientation, f : (VideoOrientation) -> Unit raise?) -> VideoOrientation raise? {
+pub fn VideoOrientation::tap(
+  self : VideoOrientation,
+  f : (VideoOrientation) -> Unit raise?,
+) -> VideoOrientation raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoOrientation with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoOrientation with fn from_gobject(h) {
   VideoOrientation(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoOrientation with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoOrientation with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoOrientation_get_type())
 }
 
 ///|
-pub extend VideoOrientation with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoOrientation with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoOrientation` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoOrientation::cast(obj : S) -> VideoOrientation? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoOrientation::cast(
+  obj : S,
+) -> VideoOrientation? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoOrientation with equal(self, other) {
+pub impl Eq for VideoOrientation with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12166,7 +14155,7 @@ pub impl Eq for VideoOrientation with equal(self, other) {
 pub extend VideoOrientation with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoOrientation with hash_combine(self, hasher) {
+pub impl Hash for VideoOrientation with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12174,7 +14163,7 @@ pub impl Hash for VideoOrientation with hash_combine(self, hasher) {
 pub extend VideoOrientation with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoOrientation with output(self, logger) {
+pub impl Show for VideoOrientation with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -12182,7 +14171,7 @@ pub impl Show for VideoOrientation with output(self, logger) {
 pub extend VideoOrientation with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoOrientation with to_repr(self) {
+pub impl @debug.Debug for VideoOrientation with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12190,12 +14179,24 @@ pub impl @debug.Debug for VideoOrientation with to_repr(self) {
 pub extend VideoOrientation with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoOrientation for VideoOrientation with as_gstvideo_video_orientation(self) {
+pub impl IsVideoOrientation for VideoOrientation with fn as_gstvideo_video_orientation(
+  self,
+) {
   self
 }
 
 ///|
-pub extend VideoOrientation with IsVideoOrientation::{as_gstvideo_video_orientation, hcenter, hflip, vcenter, vflip, set_hcenter, set_hflip, set_vcenter, set_vflip}
+pub extend VideoOrientation with IsVideoOrientation::{
+  as_gstvideo_video_orientation,
+  hcenter,
+  hflip,
+  vcenter,
+  vflip,
+  set_hcenter,
+  set_hflip,
+  set_vcenter,
+  set_vflip,
+}
 
 ///|
 /// The #GstVideoOverlay interface is used for 2 main purposes :
@@ -12209,48 +14210,50 @@ extern "C" fn c_VideoOverlay_get_type() -> UInt64 = "mbt_gstvideo_gst_video_over
 ///|
 /// Methods of `VideoOverlay`, available on it and every subtype; `as_gstvideo_video_overlay` upcasts.
 pub(open) trait IsVideoOverlay: @LinuxRuntime.IsGObject {
-  as_gstvideo_video_overlay(Self) -> VideoOverlay
+  fn as_gstvideo_video_overlay(Self) -> VideoOverlay
   /// Tell an overlay that it has been exposed. This will redraw the current frame
   /// in the drawable even if the pipeline is PAUSED.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlay.html#gst_video_overlay_expose>
-  expose(Self) -> Unit = _
+  fn expose(Self) -> Unit = _
   /// This will post a "have-window-handle" element message on the bus.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlay.html#gst_video_overlay_got_window_handle>
-  got_window_handle(Self, UInt64) -> Unit = _
+  fn got_window_handle(Self, UInt64) -> Unit = _
   /// Tell an overlay that it should handle events from the window system. These
   /// events are forwarded upstream as navigation events. In some window system,
   /// events are not propagated in the window hierarchy if a client is listening
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlay.html#gst_video_overlay_handle_events>
-  handle_events(Self, Bool) -> Unit = _
+  fn handle_events(Self, Bool) -> Unit = _
   /// This will post a "prepare-window-handle" element message on the bus
   /// to give applications an opportunity to call
   /// gst_video_overlay_set_window_handle() before a plugin creates its own
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlay.html#gst_video_overlay_prepare_window_handle>
-  prepare_window_handle(Self) -> Unit = _
+  fn prepare_window_handle(Self) -> Unit = _
   /// Configure a subregion as a video target within the window set by
   /// gst_video_overlay_set_window_handle(). If this is not used or not supported
   /// the video will fill the area of the window set as the overlay to 100%.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlay.html#gst_video_overlay_set_render_rectangle>
-  set_render_rectangle(Self, Int, Int, Int, Int) -> Bool = _
+  fn set_render_rectangle(Self, Int32, Int32, Int32, Int32) -> Bool = _
   /// This will call the video overlay's set_window_handle method. You
   /// should use this method to tell to an overlay to display video output to a
   /// specific window (e.g. an XWindow on X11). Passing 0 as the  @handle will
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlay.html#gst_video_overlay_set_window_handle>
-  set_window_handle(Self, UInt64) -> Unit = _
+  fn set_window_handle(Self, UInt64) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_expose_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstvideo_gst_video_overlay_expose"
+extern "C" fn c_gst_video_overlay_expose_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstvideo_gst_video_overlay_expose"
 
 ///|
-impl IsVideoOverlay with expose(self) {
+impl IsVideoOverlay with fn expose(self) {
   let self_h = self.as_gstvideo_video_overlay().0
   c_gst_video_overlay_expose_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12258,10 +14261,13 @@ impl IsVideoOverlay with expose(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_got_window_handle_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstvideo_gst_video_overlay_got_window_handle"
+extern "C" fn c_gst_video_overlay_got_window_handle_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstvideo_gst_video_overlay_got_window_handle"
 
 ///|
-impl IsVideoOverlay with got_window_handle(self, handle : UInt64) {
+impl IsVideoOverlay with fn got_window_handle(self, handle : UInt64) {
   let self_h = self.as_gstvideo_video_overlay().0
   c_gst_video_overlay_got_window_handle_method_(self_h, handle)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12269,10 +14275,13 @@ impl IsVideoOverlay with got_window_handle(self, handle : UInt64) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_handle_events_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_overlay_handle_events"
+extern "C" fn c_gst_video_overlay_handle_events_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_overlay_handle_events"
 
 ///|
-impl IsVideoOverlay with handle_events(self, handle_events : Bool) {
+impl IsVideoOverlay with fn handle_events(self, handle_events : Bool) {
   let self_h = self.as_gstvideo_video_overlay().0
   c_gst_video_overlay_handle_events_method_(self_h, handle_events)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12280,10 +14289,12 @@ impl IsVideoOverlay with handle_events(self, handle_events : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_prepare_window_handle_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstvideo_gst_video_overlay_prepare_window_handle"
+extern "C" fn c_gst_video_overlay_prepare_window_handle_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstvideo_gst_video_overlay_prepare_window_handle"
 
 ///|
-impl IsVideoOverlay with prepare_window_handle(self) {
+impl IsVideoOverlay with fn prepare_window_handle(self) {
   let self_h = self.as_gstvideo_video_overlay().0
   c_gst_video_overlay_prepare_window_handle_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12291,22 +14302,39 @@ impl IsVideoOverlay with prepare_window_handle(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_set_render_rectangle_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int) -> Bool = "mbt_gstvideo_gst_video_overlay_set_render_rectangle"
+extern "C" fn c_gst_video_overlay_set_render_rectangle_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> Bool = "mbt_gstvideo_gst_video_overlay_set_render_rectangle"
 
 ///|
-impl IsVideoOverlay with set_render_rectangle(self, x : Int, y : Int, width : Int, height : Int) {
+impl IsVideoOverlay with fn set_render_rectangle(
+  self,
+  x : Int32,
+  y : Int32,
+  width : Int32,
+  height : Int32,
+) {
   let self_h = self.as_gstvideo_video_overlay().0
-  let raw = c_gst_video_overlay_set_render_rectangle_method_(self_h, x, y, width, height)
+  let raw = c_gst_video_overlay_set_render_rectangle_method_(
+    self_h, x, y, width, height,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   raw
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_overlay_set_window_handle_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstvideo_gst_video_overlay_set_window_handle"
+extern "C" fn c_gst_video_overlay_set_window_handle_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstvideo_gst_video_overlay_set_window_handle"
 
 ///|
-impl IsVideoOverlay with set_window_handle(self, handle : UInt64) {
+impl IsVideoOverlay with fn set_window_handle(self, handle : UInt64) {
   let self_h = self.as_gstvideo_video_overlay().0
   c_gst_video_overlay_set_window_handle_method_(self_h, handle)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -12314,7 +14342,12 @@ impl IsVideoOverlay with set_window_handle(self, handle : UInt64) {
 
 ///|
 #borrow(p_0, p_3)
-extern "C" fn c_gst_video_overlay_set_property_function_VideoOverlay(p_0 : @LinuxRuntime.GObjectHandle, p_1 : Int, p_2 : UInt, p_3 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_overlay_set_property"
+extern "C" fn c_gst_video_overlay_set_property_function_VideoOverlay(
+  p_0 : @LinuxRuntime.GObjectHandle,
+  p_1 : Int32,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_overlay_set_property"
 
 ///|
 /// This helper shall be used by classes implementing the #GstVideoOverlay
@@ -12322,51 +14355,73 @@ extern "C" fn c_gst_video_overlay_set_property_function_VideoOverlay(p_0 : @Linu
 /// properties. This helper will parse and set the render rectangle calling
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideooverlay.html#gst_video_overlay_set_property>
-pub fn VideoOverlay::set_property(object : &@GObject.IsObject, last_prop_id : Int, property_id : UInt, value : @GObject.Value) -> Bool {
+pub fn VideoOverlay::set_property(
+  object : &@GObject.IsObject,
+  last_prop_id : Int32,
+  property_id : UInt32,
+  value : @GObject.Value,
+) -> Bool {
   let arg_0 = @LinuxRuntime.IsGObject::as_gobject(object)
   let arg_3 = value.as_boxed()
-  let raw = c_gst_video_overlay_set_property_function_VideoOverlay(arg_0, last_prop_id, property_id, arg_3)
+  let raw = c_gst_video_overlay_set_property_function_VideoOverlay(
+    arg_0, last_prop_id, property_id, arg_3,
+  )
   @LinuxRuntime.keep_alive_gobject(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_3)
   raw
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoOverlay with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoOverlay with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoOverlay with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoOverlay with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoOverlay::tap(self : VideoOverlay, f : (VideoOverlay) -> Unit raise?) -> VideoOverlay raise? {
+pub fn VideoOverlay::tap(
+  self : VideoOverlay,
+  f : (VideoOverlay) -> Unit raise?,
+) -> VideoOverlay raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoOverlay with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoOverlay with fn from_gobject(h) {
   VideoOverlay(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoOverlay with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoOverlay with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoOverlay_get_type())
 }
 
 ///|
-pub extend VideoOverlay with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoOverlay with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoOverlay` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoOverlay::cast(obj : S) -> VideoOverlay? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoOverlay::cast(
+  obj : S,
+) -> VideoOverlay? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoOverlay with equal(self, other) {
+pub impl Eq for VideoOverlay with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12374,7 +14429,7 @@ pub impl Eq for VideoOverlay with equal(self, other) {
 pub extend VideoOverlay with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoOverlay with hash_combine(self, hasher) {
+pub impl Hash for VideoOverlay with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12382,7 +14437,7 @@ pub impl Hash for VideoOverlay with hash_combine(self, hasher) {
 pub extend VideoOverlay with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoOverlay with output(self, logger) {
+pub impl Show for VideoOverlay with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -12390,7 +14445,7 @@ pub impl Show for VideoOverlay with output(self, logger) {
 pub extend VideoOverlay with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoOverlay with to_repr(self) {
+pub impl @debug.Debug for VideoOverlay with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12398,12 +14453,20 @@ pub impl @debug.Debug for VideoOverlay with to_repr(self) {
 pub extend VideoOverlay with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoOverlay for VideoOverlay with as_gstvideo_video_overlay(self) {
+pub impl IsVideoOverlay for VideoOverlay with fn as_gstvideo_video_overlay(self) {
   self
 }
 
 ///|
-pub extend VideoOverlay with IsVideoOverlay::{as_gstvideo_video_overlay, expose, got_window_handle, handle_events, prepare_window_handle, set_render_rectangle, set_window_handle}
+pub extend VideoOverlay with IsVideoOverlay::{
+  as_gstvideo_video_overlay,
+  expose,
+  got_window_handle,
+  handle_events,
+  prepare_window_handle,
+  set_render_rectangle,
+  set_window_handle,
+}
 
 ///|
 /// The #GstColorBalanceChannel object represents a parameter
@@ -12418,11 +14481,15 @@ extern "C" fn c_ColorBalanceChannel_get_type() -> UInt64 = "mbt_gstvideo_gst_col
 ///|
 /// Methods of `ColorBalanceChannel`, available on it and every subtype; `as_gstvideo_color_balance_channel` upcasts.
 pub(open) trait IsColorBalanceChannel: @GObject.IsObject {
-  as_gstvideo_color_balance_channel(Self) -> ColorBalanceChannel
+  fn as_gstvideo_color_balance_channel(Self) -> ColorBalanceChannel
   /// Fired when the value of the indicated channel has changed.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstcolorbalancechannel.html#GstColorBalanceChannel::value-changed>
-  connect_value_changed(Self, (ColorBalanceChannel, Int) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId = _
+  fn connect_value_changed(
+    Self,
+    (ColorBalanceChannel, Int32) -> Unit,
+    after? : Bool,
+  ) -> @LinuxRuntime.SignalHandlerId = _
 }
 
 ///|
@@ -12430,60 +14497,91 @@ pub(open) trait IsColorBalanceChannel: @GObject.IsObject {
 extern "C" fn c_connect_sig_void_i32(
   obj : @LinuxRuntime.GObjectHandle,
   name : String,
-  invoke : FuncRef[((@LinuxRuntime.GObjectHandle, Int) -> Unit, @LinuxRuntime.NullableHandle, Int) -> Unit],
-  closure : (@LinuxRuntime.GObjectHandle, Int) -> Unit,
+  invoke : FuncRef[
+    (
+      (@LinuxRuntime.GObjectHandle, Int32) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      Int32,
+    ) -> Unit,
+  ],
+  closure : (@LinuxRuntime.GObjectHandle, Int32) -> Unit,
   after : Bool,
 ) -> UInt64 = "linux_sig_connect_void_i32"
 
 ///|
-impl IsColorBalanceChannel with connect_value_changed(self, f, after?) {
+impl IsColorBalanceChannel with fn connect_value_changed(self, f, after?) {
   let sig = "value-changed"
   let h = self.as_gstvideo_color_balance_channel().0
   let aft = match after {
     Some(v) => v
     None => false
   }
-  let raw_id = c_connect_sig_void_i32(h, sig, fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) }, fn(w_self, w_0) { f(ColorBalanceChannel::from_gobject(w_self), w_0) }, aft)
+  let raw_id = c_connect_sig_void_i32(
+    h,
+    sig,
+    fn(g, x_self, x_0) { g(@LinuxRuntime.adopt_gobject(x_self).unwrap(), x_0) },
+    fn(w_self, w_0) { f(ColorBalanceChannel::from_gobject(w_self), w_0) },
+    aft,
+  )
   @LinuxRuntime.keep_alive_gobject(h)
   @LinuxRuntime.SignalHandlerId::from_raw(raw_id)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for ColorBalanceChannel with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for ColorBalanceChannel with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend ColorBalanceChannel with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend ColorBalanceChannel with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn ColorBalanceChannel::tap(self : ColorBalanceChannel, f : (ColorBalanceChannel) -> Unit raise?) -> ColorBalanceChannel raise? {
+pub fn ColorBalanceChannel::tap(
+  self : ColorBalanceChannel,
+  f : (ColorBalanceChannel) -> Unit raise?,
+) -> ColorBalanceChannel raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ColorBalanceChannel with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for ColorBalanceChannel with fn from_gobject(
+  h,
+) {
   ColorBalanceChannel(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for ColorBalanceChannel with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for ColorBalanceChannel with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_ColorBalanceChannel_get_type())
 }
 
 ///|
-pub extend ColorBalanceChannel with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend ColorBalanceChannel with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `ColorBalanceChannel` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] ColorBalanceChannel::cast(obj : S) -> ColorBalanceChannel? {
+pub fn[S : @LinuxRuntime.IsGObject] ColorBalanceChannel::cast(
+  obj : S,
+) -> ColorBalanceChannel? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for ColorBalanceChannel with equal(self, other) {
+pub impl Eq for ColorBalanceChannel with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12491,7 +14589,7 @@ pub impl Eq for ColorBalanceChannel with equal(self, other) {
 pub extend ColorBalanceChannel with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for ColorBalanceChannel with hash_combine(self, hasher) {
+pub impl Hash for ColorBalanceChannel with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12499,7 +14597,7 @@ pub impl Hash for ColorBalanceChannel with hash_combine(self, hasher) {
 pub extend ColorBalanceChannel with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for ColorBalanceChannel with output(self, logger) {
+pub impl Show for ColorBalanceChannel with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -12507,7 +14605,7 @@ pub impl Show for ColorBalanceChannel with output(self, logger) {
 pub extend ColorBalanceChannel with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for ColorBalanceChannel with to_repr(self) {
+pub impl @debug.Debug for ColorBalanceChannel with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12515,15 +14613,22 @@ pub impl @debug.Debug for ColorBalanceChannel with to_repr(self) {
 pub extend ColorBalanceChannel with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsColorBalanceChannel for ColorBalanceChannel with as_gstvideo_color_balance_channel(self) {
+pub impl IsColorBalanceChannel for ColorBalanceChannel with fn as_gstvideo_color_balance_channel(
+  self,
+) {
   self
 }
 
 ///|
-pub extend ColorBalanceChannel with IsColorBalanceChannel::{as_gstvideo_color_balance_channel, connect_value_changed}
+pub extend ColorBalanceChannel with IsColorBalanceChannel::{
+  as_gstvideo_color_balance_channel,
+  connect_value_changed,
+}
 
 ///|
-pub impl @GObject.IsObject for ColorBalanceChannel with as_gobject_object(self) {
+pub impl @GObject.IsObject for ColorBalanceChannel with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -12532,12 +14637,46 @@ pub impl @GObject.IsObject for ColorBalanceChannel with as_gobject_object(self) 
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn ColorBalanceChannel::connect_notify(self : ColorBalanceChannel, f : (ColorBalanceChannel, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(ColorBalanceChannel::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn ColorBalanceChannel::connect_notify(
+  self : ColorBalanceChannel,
+  f : (ColorBalanceChannel, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        ColorBalanceChannel::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend ColorBalanceChannel with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_, ref_sink, run_dispose, set_property, thaw_notify, unref, watch_closure}
+pub extend ColorBalanceChannel with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  unref,
+  watch_closure,
+}
 
 ///|
 /// VideoAggregator can accept AYUV, ARGB and BGRA video streams. For each of the requested
@@ -12553,65 +14692,83 @@ extern "C" fn c_VideoAggregator_get_type() -> UInt64 = "mbt_gstvideo_gst_video_a
 ///|
 /// Methods of `VideoAggregator`, available on it and every subtype; `as_gstvideo_video_aggregator` upcasts.
 pub(open) trait IsVideoAggregator: @GstBase.IsAggregator {
-  as_gstvideo_video_aggregator(Self) -> VideoAggregator
+  fn as_gstvideo_video_aggregator(Self) -> VideoAggregator
   /// The returned #GstTaskPool is used internally for performing parallel
   /// video format conversions/scaling/etc during the
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoaggregator.html#gst_video_aggregator_get_execution_task_pool>
-  execution_task_pool(Self) -> @Gst.TaskPool = _
+  fn execution_task_pool(Self) -> @Gst.TaskPool = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_aggregator_get_execution_task_pool_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_aggregator_get_execution_task_pool"
+extern "C" fn c_gst_video_aggregator_get_execution_task_pool_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_aggregator_get_execution_task_pool"
 
 ///|
-impl IsVideoAggregator with execution_task_pool(self) {
+impl IsVideoAggregator with fn execution_task_pool(self) {
   let self_h = self.as_gstvideo_video_aggregator().0
   let raw = c_gst_video_aggregator_get_execution_task_pool_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_gobject(raw) {
     Some(h) => @Gst.TaskPool::from_gobject(h)
-    None => abort("unexpected NULL from gst_video_aggregator_get_execution_task_pool")
+    None =>
+      abort("unexpected NULL from gst_video_aggregator_get_execution_task_pool")
   }
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoAggregator with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoAggregator with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoAggregator with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoAggregator with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoAggregator::tap(self : VideoAggregator, f : (VideoAggregator) -> Unit raise?) -> VideoAggregator raise? {
+pub fn VideoAggregator::tap(
+  self : VideoAggregator,
+  f : (VideoAggregator) -> Unit raise?,
+) -> VideoAggregator raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoAggregator with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoAggregator with fn from_gobject(h) {
   VideoAggregator(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoAggregator with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoAggregator with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoAggregator_get_type())
 }
 
 ///|
-pub extend VideoAggregator with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoAggregator with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoAggregator` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoAggregator::cast(obj : S) -> VideoAggregator? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoAggregator::cast(
+  obj : S,
+) -> VideoAggregator? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoAggregator with equal(self, other) {
+pub impl Eq for VideoAggregator with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12619,7 +14776,7 @@ pub impl Eq for VideoAggregator with equal(self, other) {
 pub extend VideoAggregator with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAggregator with hash_combine(self, hasher) {
+pub impl Hash for VideoAggregator with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12627,7 +14784,7 @@ pub impl Hash for VideoAggregator with hash_combine(self, hasher) {
 pub extend VideoAggregator with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAggregator with output(self, logger) {
+pub impl Show for VideoAggregator with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -12635,7 +14792,7 @@ pub impl Show for VideoAggregator with output(self, logger) {
 pub extend VideoAggregator with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAggregator with to_repr(self) {
+pub impl @debug.Debug for VideoAggregator with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12643,15 +14800,22 @@ pub impl @debug.Debug for VideoAggregator with to_repr(self) {
 pub extend VideoAggregator with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoAggregator for VideoAggregator with as_gstvideo_video_aggregator(self) {
+pub impl IsVideoAggregator for VideoAggregator with fn as_gstvideo_video_aggregator(
+  self,
+) {
   self
 }
 
 ///|
-pub extend VideoAggregator with IsVideoAggregator::{as_gstvideo_video_aggregator, execution_task_pool}
+pub extend VideoAggregator with IsVideoAggregator::{
+  as_gstvideo_video_aggregator,
+  execution_task_pool,
+}
 
 ///|
-pub impl @GstBase.IsAggregator for VideoAggregator with as_gstbase_aggregator(self) {
+pub impl @GstBase.IsAggregator for VideoAggregator with fn as_gstbase_aggregator(
+  self,
+) {
   @GstBase.Aggregator::from_gobject(self.0)
 }
 
@@ -12661,15 +14825,48 @@ pub impl @GstBase.IsAggregator for VideoAggregator with as_gstbase_aggregator(se
 /// gst_aggregator_peek_next_sample() at that point.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregator.html#GstAggregator::samples-selected>
-pub fn VideoAggregator::connect_samples_selected(self : VideoAggregator, f : (VideoAggregator, @Gst.Segment, UInt64, UInt64, UInt64, @Gst.Structure?) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GstBase.IsAggregator::connect_samples_selected(self, fn(s, a_0, a_1, a_2, a_3, a_4) { f(VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1, a_2, a_3, a_4) }, after?)
+pub fn VideoAggregator::connect_samples_selected(
+  self : VideoAggregator,
+  f : (VideoAggregator, @Gst.Segment, UInt64, UInt64, UInt64, @Gst.Structure?) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GstBase.IsAggregator::connect_samples_selected(
+    self,
+    fn(s, a_0, a_1, a_2, a_3, a_4) {
+      f(
+        VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+        a_2,
+        a_3,
+        a_4,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregator with @GstBase.IsAggregator::{as_gstbase_aggregator, allocator, buffer_pool, force_live, ignore_inactive_pads, latency, negotiate, peek_next_sample, selected_samples, set_force_live, set_ignore_inactive_pads, set_latency, set_src_caps, simple_get_next_time, update_segment}
+pub extend VideoAggregator with @GstBase.IsAggregator::{
+  as_gstbase_aggregator,
+  allocator,
+  buffer_pool,
+  force_live,
+  ignore_inactive_pads,
+  latency,
+  negotiate,
+  peek_next_sample,
+  selected_samples,
+  set_force_live,
+  set_ignore_inactive_pads,
+  set_latency,
+  set_src_caps,
+  simple_get_next_time,
+  update_segment,
+}
 
 ///|
-pub impl @Gst.IsElement for VideoAggregator with as_gst_element(self) {
+pub impl @Gst.IsElement for VideoAggregator with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -12679,8 +14876,18 @@ pub impl @Gst.IsElement for VideoAggregator with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn VideoAggregator::connect_no_more_pads(self : VideoAggregator, f : (VideoAggregator) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn VideoAggregator::connect_no_more_pads(
+  self : VideoAggregator,
+  f : (VideoAggregator) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -12689,23 +14896,114 @@ pub fn VideoAggregator::connect_no_more_pads(self : VideoAggregator, f : (VideoA
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn VideoAggregator::connect_pad_added(self : VideoAggregator, f : (VideoAggregator, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregator::connect_pad_added(
+  self : VideoAggregator,
+  f : (VideoAggregator, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn VideoAggregator::connect_pad_removed(self : VideoAggregator, f : (VideoAggregator, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregator::connect_pad_removed(
+  self : VideoAggregator,
+  f : (VideoAggregator, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregator with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend VideoAggregator with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoAggregator with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoAggregator with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -12715,23 +15013,68 @@ pub impl @Gst.IsObject for VideoAggregator with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoAggregator::connect_deep_notify(self : VideoAggregator, f : (VideoAggregator, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoAggregator::connect_deep_notify(
+  self : VideoAggregator,
+  f : (VideoAggregator, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregator with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoAggregator with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoAggregator with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoAggregator with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoAggregator with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoAggregator with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoAggregator with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoAggregator with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -12740,12 +15083,42 @@ pub impl @GObject.IsObject for VideoAggregator with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoAggregator::connect_notify(self : VideoAggregator, f : (VideoAggregator, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoAggregator::connect_notify(
+  self : VideoAggregator,
+  f : (VideoAggregator, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregator::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregator with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoAggregator with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// An implementation of GstPad that can be used with #GstVideoAggregator.
@@ -12759,61 +15132,82 @@ extern "C" fn c_VideoAggregatorConvertPad_get_type() -> UInt64 = "mbt_gstvideo_g
 ///|
 /// Methods of `VideoAggregatorConvertPad`, available on it and every subtype; `as_gstvideo_video_aggregator_convert_pad` upcasts.
 pub(open) trait IsVideoAggregatorConvertPad: IsVideoAggregatorPad {
-  as_gstvideo_video_aggregator_convert_pad(Self) -> VideoAggregatorConvertPad
+  fn as_gstvideo_video_aggregator_convert_pad(Self) -> VideoAggregatorConvertPad
   /// Requests the pad to check and update the converter before the next usage to
   /// update for any changes that have happened.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoaggregatorconvertpad.html#gst_video_aggregator_convert_pad_update_conversion_info>
-  update_conversion_info(Self) -> Unit = _
+  fn update_conversion_info(Self) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_aggregator_convert_pad_update_conversion_info_method_(self_h : @LinuxRuntime.GObjectHandle) -> Unit = "mbt_gstvideo_gst_video_aggregator_convert_pad_update_conversion_info"
+extern "C" fn c_gst_video_aggregator_convert_pad_update_conversion_info_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Unit = "mbt_gstvideo_gst_video_aggregator_convert_pad_update_conversion_info"
 
 ///|
-impl IsVideoAggregatorConvertPad with update_conversion_info(self) {
+impl IsVideoAggregatorConvertPad with fn update_conversion_info(self) {
   let self_h = self.as_gstvideo_video_aggregator_convert_pad().0
   c_gst_video_aggregator_convert_pad_update_conversion_info_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoAggregatorConvertPad with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoAggregatorConvertPad with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoAggregatorConvertPad with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoAggregatorConvertPad::tap(self : VideoAggregatorConvertPad, f : (VideoAggregatorConvertPad) -> Unit raise?) -> VideoAggregatorConvertPad raise? {
+pub fn VideoAggregatorConvertPad::tap(
+  self : VideoAggregatorConvertPad,
+  f : (VideoAggregatorConvertPad) -> Unit raise?,
+) -> VideoAggregatorConvertPad raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoAggregatorConvertPad with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoAggregatorConvertPad with fn from_gobject(
+  h,
+) {
   VideoAggregatorConvertPad(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoAggregatorConvertPad with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoAggregatorConvertPad with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoAggregatorConvertPad_get_type())
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoAggregatorConvertPad with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoAggregatorConvertPad` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoAggregatorConvertPad::cast(obj : S) -> VideoAggregatorConvertPad? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoAggregatorConvertPad::cast(
+  obj : S,
+) -> VideoAggregatorConvertPad? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoAggregatorConvertPad with equal(self, other) {
+pub impl Eq for VideoAggregatorConvertPad with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -12821,7 +15215,7 @@ pub impl Eq for VideoAggregatorConvertPad with equal(self, other) {
 pub extend VideoAggregatorConvertPad with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAggregatorConvertPad with hash_combine(self, hasher) {
+pub impl Hash for VideoAggregatorConvertPad with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -12829,7 +15223,7 @@ pub impl Hash for VideoAggregatorConvertPad with hash_combine(self, hasher) {
 pub extend VideoAggregatorConvertPad with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAggregatorConvertPad with output(self, logger) {
+pub impl Show for VideoAggregatorConvertPad with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -12837,7 +15231,7 @@ pub impl Show for VideoAggregatorConvertPad with output(self, logger) {
 pub extend VideoAggregatorConvertPad with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAggregatorConvertPad with to_repr(self) {
+pub impl @debug.Debug for VideoAggregatorConvertPad with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -12845,37 +15239,75 @@ pub impl @debug.Debug for VideoAggregatorConvertPad with to_repr(self) {
 pub extend VideoAggregatorConvertPad with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoAggregatorConvertPad for VideoAggregatorConvertPad with as_gstvideo_video_aggregator_convert_pad(self) {
+pub impl IsVideoAggregatorConvertPad for VideoAggregatorConvertPad with fn as_gstvideo_video_aggregator_convert_pad(
+  self,
+) {
   self
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with IsVideoAggregatorConvertPad::{as_gstvideo_video_aggregator_convert_pad, update_conversion_info}
+pub extend VideoAggregatorConvertPad with IsVideoAggregatorConvertPad::{
+  as_gstvideo_video_aggregator_convert_pad,
+  update_conversion_info,
+}
 
 ///|
-pub impl IsVideoAggregatorPad for VideoAggregatorConvertPad with as_gstvideo_video_aggregator_pad(self) {
+pub impl IsVideoAggregatorPad for VideoAggregatorConvertPad with fn as_gstvideo_video_aggregator_pad(
+  self,
+) {
   VideoAggregatorPad::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with IsVideoAggregatorPad::{as_gstvideo_video_aggregator_pad, current_buffer, prepared_frame, has_current_buffer, set_needs_alpha}
+pub extend VideoAggregatorConvertPad with IsVideoAggregatorPad::{
+  as_gstvideo_video_aggregator_pad,
+  current_buffer,
+  prepared_frame,
+  has_current_buffer,
+  set_needs_alpha,
+}
 
 ///|
-pub impl @GstBase.IsAggregatorPad for VideoAggregatorConvertPad with as_gstbase_aggregator_pad(self) {
+pub impl @GstBase.IsAggregatorPad for VideoAggregatorConvertPad with fn as_gstbase_aggregator_pad(
+  self,
+) {
   @GstBase.AggregatorPad::from_gobject(self.0)
 }
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#GstAggregatorPad::buffer-consumed>
-pub fn VideoAggregatorConvertPad::connect_buffer_consumed(self : VideoAggregatorConvertPad, f : (VideoAggregatorConvertPad, @Gst.Buffer) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GstBase.IsAggregatorPad::connect_buffer_consumed(self, fn(s, a_0) { f(VideoAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorConvertPad::connect_buffer_consumed(
+  self : VideoAggregatorConvertPad,
+  f : (VideoAggregatorConvertPad, @Gst.Buffer) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GstBase.IsAggregatorPad::connect_buffer_consumed(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with @GstBase.IsAggregatorPad::{as_gstbase_aggregator_pad, drop_buffer, has_buffer, is_eos, is_inactive, peek_buffer, pop_buffer}
+pub extend VideoAggregatorConvertPad with @GstBase.IsAggregatorPad::{
+  as_gstbase_aggregator_pad,
+  drop_buffer,
+  has_buffer,
+  is_eos,
+  is_inactive,
+  peek_buffer,
+  pop_buffer,
+}
 
 ///|
-pub impl @Gst.IsPad for VideoAggregatorConvertPad with as_gst_pad(self) {
+pub impl @Gst.IsPad for VideoAggregatorConvertPad with fn as_gst_pad(self) {
   @Gst.Pad::from_gobject(self.0)
 }
 
@@ -12883,23 +15315,119 @@ pub impl @Gst.IsPad for VideoAggregatorConvertPad with as_gst_pad(self) {
 /// Signals that a pad has been linked to the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::linked>
-pub fn VideoAggregatorConvertPad::connect_linked(self : VideoAggregatorConvertPad, f : (VideoAggregatorConvertPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_linked(self, fn(s, a_0) { f(VideoAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorConvertPad::connect_linked(
+  self : VideoAggregatorConvertPad,
+  f : (VideoAggregatorConvertPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_linked(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Signals that a pad has been unlinked from the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::unlinked>
-pub fn VideoAggregatorConvertPad::connect_unlinked(self : VideoAggregatorConvertPad, f : (VideoAggregatorConvertPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_unlinked(self, fn(s, a_0) { f(VideoAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorConvertPad::connect_unlinked(
+  self : VideoAggregatorConvertPad,
+  f : (VideoAggregatorConvertPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_unlinked(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with @Gst.IsPad::{as_gst_pad, activate_mode, can_link, check_reconfigure, create_stream_id, forward, allowed_caps, current_caps, direction, last_flow_return, offset, pad_template, pad_template_caps, parent_element, peer, get_range, single_internal_link, get_sticky_event, stream, stream_id, task_state, has_current_caps, is_active, is_blocked, is_blocking, is_linked, iterate_internal_links, iterate_internal_links_default, link, link_full, link_maybe_ghosting, link_maybe_ghosting_full, mark_reconfigure, needs_reconfigure, pause_task, peer_query, peer_query_accept_caps, peer_query_caps, peer_query_convert, peer_query_duration, peer_query_position, proxy_query_accept_caps, proxy_query_caps, pull_range, query, query_accept_caps, query_caps, query_convert, query_default, query_duration, query_position, remove_probe, set_activate_function_full, set_activatemode_function_full, set_active, set_event_function_full, set_offset, set_query_function_full, set_unlink_function_full, start_task, sticky_events_foreach, stop_task, store_sticky_event, unlink, use_fixed_caps}
+pub extend VideoAggregatorConvertPad with @Gst.IsPad::{
+  as_gst_pad,
+  activate_mode,
+  can_link,
+  check_reconfigure,
+  create_stream_id,
+  forward,
+  allowed_caps,
+  current_caps,
+  direction,
+  last_flow_return,
+  offset,
+  pad_template,
+  pad_template_caps,
+  parent_element,
+  peer,
+  get_range,
+  single_internal_link,
+  get_sticky_event,
+  stream,
+  stream_id,
+  task_state,
+  has_current_caps,
+  is_active,
+  is_blocked,
+  is_blocking,
+  is_linked,
+  iterate_internal_links,
+  iterate_internal_links_default,
+  link,
+  link_full,
+  link_maybe_ghosting,
+  link_maybe_ghosting_full,
+  mark_reconfigure,
+  needs_reconfigure,
+  pause_task,
+  peer_query,
+  peer_query_accept_caps,
+  peer_query_caps,
+  peer_query_convert,
+  peer_query_duration,
+  peer_query_position,
+  proxy_query_accept_caps,
+  proxy_query_caps,
+  pull_range,
+  query,
+  query_accept_caps,
+  query_caps,
+  query_convert,
+  query_default,
+  query_duration,
+  query_position,
+  remove_probe,
+  set_activate_function_full,
+  set_activatemode_function_full,
+  set_active,
+  set_event_function_full,
+  set_offset,
+  set_query_function_full,
+  set_unlink_function_full,
+  start_task,
+  sticky_events_foreach,
+  stop_task,
+  store_sticky_event,
+  unlink,
+  use_fixed_caps,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoAggregatorConvertPad with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoAggregatorConvertPad with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -12909,23 +15437,72 @@ pub impl @Gst.IsObject for VideoAggregatorConvertPad with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoAggregatorConvertPad::connect_deep_notify(self : VideoAggregatorConvertPad, f : (VideoAggregatorConvertPad, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoAggregatorConvertPad::connect_deep_notify(
+  self : VideoAggregatorConvertPad,
+  f : (VideoAggregatorConvertPad, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoAggregatorConvertPad with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoAggregatorConvertPad with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoAggregatorConvertPad with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoAggregatorConvertPad with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoAggregatorConvertPad with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoAggregatorConvertPad with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -12934,12 +15511,44 @@ pub impl @GObject.IsObject for VideoAggregatorConvertPad with as_gobject_object(
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoAggregatorConvertPad::connect_notify(self : VideoAggregatorConvertPad, f : (VideoAggregatorConvertPad, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoAggregatorConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoAggregatorConvertPad::connect_notify(
+  self : VideoAggregatorConvertPad,
+  f : (VideoAggregatorConvertPad, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorConvertPad with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoAggregatorConvertPad with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoaggregatorpad.html>
@@ -12951,64 +15560,72 @@ extern "C" fn c_VideoAggregatorPad_get_type() -> UInt64 = "mbt_gstvideo_gst_vide
 ///|
 /// Methods of `VideoAggregatorPad`, available on it and every subtype; `as_gstvideo_video_aggregator_pad` upcasts.
 pub(open) trait IsVideoAggregatorPad: @GstBase.IsAggregatorPad {
-  as_gstvideo_video_aggregator_pad(Self) -> VideoAggregatorPad
+  fn as_gstvideo_video_aggregator_pad(Self) -> VideoAggregatorPad
   /// Returns the currently queued buffer that is going to be used
   /// for the current output frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoaggregatorpad.html#gst_video_aggregator_pad_get_current_buffer>
-  current_buffer(Self) -> @Gst.Buffer = _
+  fn current_buffer(Self) -> @Gst.Buffer = _
   /// Returns the currently prepared video frame that has to be aggregated into
   /// the current output frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoaggregatorpad.html#gst_video_aggregator_pad_get_prepared_frame>
-  prepared_frame(Self) -> VideoFrame = _
+  fn prepared_frame(Self) -> VideoFrame = _
   /// Checks if the pad currently has a buffer queued that is going to be used
   /// for the current output frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoaggregatorpad.html#gst_video_aggregator_pad_has_current_buffer>
-  has_current_buffer(Self) -> Bool = _
+  fn has_current_buffer(Self) -> Bool = _
   /// Allows selecting that this pad requires an output format with alpha
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoaggregatorpad.html#gst_video_aggregator_pad_set_needs_alpha>
-  set_needs_alpha(Self, Bool) -> Unit = _
+  fn set_needs_alpha(Self, Bool) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_aggregator_pad_get_current_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_aggregator_pad_get_current_buffer"
+extern "C" fn c_gst_video_aggregator_pad_get_current_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_aggregator_pad_get_current_buffer"
 
 ///|
-impl IsVideoAggregatorPad with current_buffer(self) {
+impl IsVideoAggregatorPad with fn current_buffer(self) {
   let self_h = self.as_gstvideo_video_aggregator_pad().0
   let raw = c_gst_video_aggregator_pad_get_current_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_aggregator_pad_get_current_buffer")
+    None =>
+      abort("unexpected NULL from gst_video_aggregator_pad_get_current_buffer")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_aggregator_pad_get_prepared_frame_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_aggregator_pad_get_prepared_frame"
+extern "C" fn c_gst_video_aggregator_pad_get_prepared_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_aggregator_pad_get_prepared_frame"
 
 ///|
-impl IsVideoAggregatorPad with prepared_frame(self) {
+impl IsVideoAggregatorPad with fn prepared_frame(self) {
   let self_h = self.as_gstvideo_video_aggregator_pad().0
   let raw = c_gst_video_aggregator_pad_get_prepared_frame_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoFrame::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_aggregator_pad_get_prepared_frame")
+    None =>
+      abort("unexpected NULL from gst_video_aggregator_pad_get_prepared_frame")
   }
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_aggregator_pad_has_current_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstvideo_gst_video_aggregator_pad_has_current_buffer"
+extern "C" fn c_gst_video_aggregator_pad_has_current_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstvideo_gst_video_aggregator_pad_has_current_buffer"
 
 ///|
-impl IsVideoAggregatorPad with has_current_buffer(self) {
+impl IsVideoAggregatorPad with fn has_current_buffer(self) {
   let self_h = self.as_gstvideo_video_aggregator_pad().0
   let raw = c_gst_video_aggregator_pad_has_current_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13017,51 +15634,71 @@ impl IsVideoAggregatorPad with has_current_buffer(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_aggregator_pad_set_needs_alpha_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_aggregator_pad_set_needs_alpha"
+extern "C" fn c_gst_video_aggregator_pad_set_needs_alpha_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_aggregator_pad_set_needs_alpha"
 
 ///|
-impl IsVideoAggregatorPad with set_needs_alpha(self, needs_alpha : Bool) {
+impl IsVideoAggregatorPad with fn set_needs_alpha(self, needs_alpha : Bool) {
   let self_h = self.as_gstvideo_video_aggregator_pad().0
   c_gst_video_aggregator_pad_set_needs_alpha_method_(self_h, needs_alpha)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoAggregatorPad with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoAggregatorPad with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoAggregatorPad with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoAggregatorPad with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoAggregatorPad::tap(self : VideoAggregatorPad, f : (VideoAggregatorPad) -> Unit raise?) -> VideoAggregatorPad raise? {
+pub fn VideoAggregatorPad::tap(
+  self : VideoAggregatorPad,
+  f : (VideoAggregatorPad) -> Unit raise?,
+) -> VideoAggregatorPad raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoAggregatorPad with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoAggregatorPad with fn from_gobject(
+  h,
+) {
   VideoAggregatorPad(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoAggregatorPad with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoAggregatorPad with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoAggregatorPad_get_type())
 }
 
 ///|
-pub extend VideoAggregatorPad with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoAggregatorPad with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoAggregatorPad` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoAggregatorPad::cast(obj : S) -> VideoAggregatorPad? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoAggregatorPad::cast(
+  obj : S,
+) -> VideoAggregatorPad? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoAggregatorPad with equal(self, other) {
+pub impl Eq for VideoAggregatorPad with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -13069,7 +15706,7 @@ pub impl Eq for VideoAggregatorPad with equal(self, other) {
 pub extend VideoAggregatorPad with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAggregatorPad with hash_combine(self, hasher) {
+pub impl Hash for VideoAggregatorPad with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -13077,7 +15714,7 @@ pub impl Hash for VideoAggregatorPad with hash_combine(self, hasher) {
 pub extend VideoAggregatorPad with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAggregatorPad with output(self, logger) {
+pub impl Show for VideoAggregatorPad with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -13085,7 +15722,7 @@ pub impl Show for VideoAggregatorPad with output(self, logger) {
 pub extend VideoAggregatorPad with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAggregatorPad with to_repr(self) {
+pub impl @debug.Debug for VideoAggregatorPad with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -13093,29 +15730,60 @@ pub impl @debug.Debug for VideoAggregatorPad with to_repr(self) {
 pub extend VideoAggregatorPad with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoAggregatorPad for VideoAggregatorPad with as_gstvideo_video_aggregator_pad(self) {
+pub impl IsVideoAggregatorPad for VideoAggregatorPad with fn as_gstvideo_video_aggregator_pad(
+  self,
+) {
   self
 }
 
 ///|
-pub extend VideoAggregatorPad with IsVideoAggregatorPad::{as_gstvideo_video_aggregator_pad, current_buffer, prepared_frame, has_current_buffer, set_needs_alpha}
+pub extend VideoAggregatorPad with IsVideoAggregatorPad::{
+  as_gstvideo_video_aggregator_pad,
+  current_buffer,
+  prepared_frame,
+  has_current_buffer,
+  set_needs_alpha,
+}
 
 ///|
-pub impl @GstBase.IsAggregatorPad for VideoAggregatorPad with as_gstbase_aggregator_pad(self) {
+pub impl @GstBase.IsAggregatorPad for VideoAggregatorPad with fn as_gstbase_aggregator_pad(
+  self,
+) {
   @GstBase.AggregatorPad::from_gobject(self.0)
 }
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#GstAggregatorPad::buffer-consumed>
-pub fn VideoAggregatorPad::connect_buffer_consumed(self : VideoAggregatorPad, f : (VideoAggregatorPad, @Gst.Buffer) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GstBase.IsAggregatorPad::connect_buffer_consumed(self, fn(s, a_0) { f(VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorPad::connect_buffer_consumed(
+  self : VideoAggregatorPad,
+  f : (VideoAggregatorPad, @Gst.Buffer) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GstBase.IsAggregatorPad::connect_buffer_consumed(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorPad with @GstBase.IsAggregatorPad::{as_gstbase_aggregator_pad, drop_buffer, has_buffer, is_eos, is_inactive, peek_buffer, pop_buffer}
+pub extend VideoAggregatorPad with @GstBase.IsAggregatorPad::{
+  as_gstbase_aggregator_pad,
+  drop_buffer,
+  has_buffer,
+  is_eos,
+  is_inactive,
+  peek_buffer,
+  pop_buffer,
+}
 
 ///|
-pub impl @Gst.IsPad for VideoAggregatorPad with as_gst_pad(self) {
+pub impl @Gst.IsPad for VideoAggregatorPad with fn as_gst_pad(self) {
   @Gst.Pad::from_gobject(self.0)
 }
 
@@ -13123,23 +15791,115 @@ pub impl @Gst.IsPad for VideoAggregatorPad with as_gst_pad(self) {
 /// Signals that a pad has been linked to the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::linked>
-pub fn VideoAggregatorPad::connect_linked(self : VideoAggregatorPad, f : (VideoAggregatorPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_linked(self, fn(s, a_0) { f(VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorPad::connect_linked(
+  self : VideoAggregatorPad,
+  f : (VideoAggregatorPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_linked(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Signals that a pad has been unlinked from the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::unlinked>
-pub fn VideoAggregatorPad::connect_unlinked(self : VideoAggregatorPad, f : (VideoAggregatorPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_unlinked(self, fn(s, a_0) { f(VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorPad::connect_unlinked(
+  self : VideoAggregatorPad,
+  f : (VideoAggregatorPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_unlinked(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorPad with @Gst.IsPad::{as_gst_pad, activate_mode, can_link, check_reconfigure, create_stream_id, forward, allowed_caps, current_caps, direction, last_flow_return, offset, pad_template, pad_template_caps, parent_element, peer, get_range, single_internal_link, get_sticky_event, stream, stream_id, task_state, has_current_caps, is_active, is_blocked, is_blocking, is_linked, iterate_internal_links, iterate_internal_links_default, link, link_full, link_maybe_ghosting, link_maybe_ghosting_full, mark_reconfigure, needs_reconfigure, pause_task, peer_query, peer_query_accept_caps, peer_query_caps, peer_query_convert, peer_query_duration, peer_query_position, proxy_query_accept_caps, proxy_query_caps, pull_range, query, query_accept_caps, query_caps, query_convert, query_default, query_duration, query_position, remove_probe, set_activate_function_full, set_activatemode_function_full, set_active, set_event_function_full, set_offset, set_query_function_full, set_unlink_function_full, start_task, sticky_events_foreach, stop_task, store_sticky_event, unlink, use_fixed_caps}
+pub extend VideoAggregatorPad with @Gst.IsPad::{
+  as_gst_pad,
+  activate_mode,
+  can_link,
+  check_reconfigure,
+  create_stream_id,
+  forward,
+  allowed_caps,
+  current_caps,
+  direction,
+  last_flow_return,
+  offset,
+  pad_template,
+  pad_template_caps,
+  parent_element,
+  peer,
+  get_range,
+  single_internal_link,
+  get_sticky_event,
+  stream,
+  stream_id,
+  task_state,
+  has_current_caps,
+  is_active,
+  is_blocked,
+  is_blocking,
+  is_linked,
+  iterate_internal_links,
+  iterate_internal_links_default,
+  link,
+  link_full,
+  link_maybe_ghosting,
+  link_maybe_ghosting_full,
+  mark_reconfigure,
+  needs_reconfigure,
+  pause_task,
+  peer_query,
+  peer_query_accept_caps,
+  peer_query_caps,
+  peer_query_convert,
+  peer_query_duration,
+  peer_query_position,
+  proxy_query_accept_caps,
+  proxy_query_caps,
+  pull_range,
+  query,
+  query_accept_caps,
+  query_caps,
+  query_convert,
+  query_default,
+  query_duration,
+  query_position,
+  remove_probe,
+  set_activate_function_full,
+  set_activatemode_function_full,
+  set_active,
+  set_event_function_full,
+  set_offset,
+  set_query_function_full,
+  set_unlink_function_full,
+  start_task,
+  sticky_events_foreach,
+  stop_task,
+  store_sticky_event,
+  unlink,
+  use_fixed_caps,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoAggregatorPad with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoAggregatorPad with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -13149,23 +15909,70 @@ pub impl @Gst.IsObject for VideoAggregatorPad with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoAggregatorPad::connect_deep_notify(self : VideoAggregatorPad, f : (VideoAggregatorPad, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoAggregatorPad::connect_deep_notify(
+  self : VideoAggregatorPad,
+  f : (VideoAggregatorPad, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorPad with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoAggregatorPad with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoAggregatorPad with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoAggregatorPad with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoAggregatorPad with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoAggregatorPad with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoAggregatorPad with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoAggregatorPad with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -13174,12 +15981,42 @@ pub impl @GObject.IsObject for VideoAggregatorPad with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoAggregatorPad::connect_notify(self : VideoAggregatorPad, f : (VideoAggregatorPad, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoAggregatorPad::connect_notify(
+  self : VideoAggregatorPad,
+  f : (VideoAggregatorPad, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorPad with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoAggregatorPad with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// An implementation of GstPad that can be used with #GstVideoAggregator.
@@ -13193,45 +16030,64 @@ extern "C" fn c_VideoAggregatorParallelConvertPad_get_type() -> UInt64 = "mbt_gs
 ///|
 /// Methods of `VideoAggregatorParallelConvertPad`, available on it and every subtype; `as_gstvideo_video_aggregator_parallel_convert_pad` upcasts.
 pub(open) trait IsVideoAggregatorParallelConvertPad: IsVideoAggregatorConvertPad {
-  as_gstvideo_video_aggregator_parallel_convert_pad(Self) -> VideoAggregatorParallelConvertPad
+  fn as_gstvideo_video_aggregator_parallel_convert_pad(Self) -> VideoAggregatorParallelConvertPad
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoAggregatorParallelConvertPad with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoAggregatorParallelConvertPad with fn as_gobject(
+  self,
+) {
   self.0
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoAggregatorParallelConvertPad with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoAggregatorParallelConvertPad::tap(self : VideoAggregatorParallelConvertPad, f : (VideoAggregatorParallelConvertPad) -> Unit raise?) -> VideoAggregatorParallelConvertPad raise? {
+pub fn VideoAggregatorParallelConvertPad::tap(
+  self : VideoAggregatorParallelConvertPad,
+  f : (VideoAggregatorParallelConvertPad) -> Unit raise?,
+) -> VideoAggregatorParallelConvertPad raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoAggregatorParallelConvertPad with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoAggregatorParallelConvertPad with fn from_gobject(
+  h,
+) {
   VideoAggregatorParallelConvertPad(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoAggregatorParallelConvertPad with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoAggregatorParallelConvertPad with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoAggregatorParallelConvertPad_get_type())
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoAggregatorParallelConvertPad with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoAggregatorParallelConvertPad` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoAggregatorParallelConvertPad::cast(obj : S) -> VideoAggregatorParallelConvertPad? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoAggregatorParallelConvertPad::cast(
+  obj : S,
+) -> VideoAggregatorParallelConvertPad? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoAggregatorParallelConvertPad with equal(self, other) {
+pub impl Eq for VideoAggregatorParallelConvertPad with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -13239,7 +16095,10 @@ pub impl Eq for VideoAggregatorParallelConvertPad with equal(self, other) {
 pub extend VideoAggregatorParallelConvertPad with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoAggregatorParallelConvertPad with hash_combine(self, hasher) {
+pub impl Hash for VideoAggregatorParallelConvertPad with fn hash_combine(
+  self,
+  hasher,
+) {
   hasher.combine(self.0)
 }
 
@@ -13247,7 +16106,7 @@ pub impl Hash for VideoAggregatorParallelConvertPad with hash_combine(self, hash
 pub extend VideoAggregatorParallelConvertPad with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoAggregatorParallelConvertPad with output(self, logger) {
+pub impl Show for VideoAggregatorParallelConvertPad with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -13255,7 +16114,9 @@ pub impl Show for VideoAggregatorParallelConvertPad with output(self, logger) {
 pub extend VideoAggregatorParallelConvertPad with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoAggregatorParallelConvertPad with to_repr(self) {
+pub impl @debug.Debug for VideoAggregatorParallelConvertPad with fn to_repr(
+  self,
+) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -13263,45 +16124,89 @@ pub impl @debug.Debug for VideoAggregatorParallelConvertPad with to_repr(self) {
 pub extend VideoAggregatorParallelConvertPad with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoAggregatorParallelConvertPad for VideoAggregatorParallelConvertPad with as_gstvideo_video_aggregator_parallel_convert_pad(self) {
+pub impl IsVideoAggregatorParallelConvertPad for VideoAggregatorParallelConvertPad with fn as_gstvideo_video_aggregator_parallel_convert_pad(
+  self,
+) {
   self
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with IsVideoAggregatorParallelConvertPad::{as_gstvideo_video_aggregator_parallel_convert_pad}
+pub extend VideoAggregatorParallelConvertPad with IsVideoAggregatorParallelConvertPad::{
+  as_gstvideo_video_aggregator_parallel_convert_pad,
+}
 
 ///|
-pub impl IsVideoAggregatorConvertPad for VideoAggregatorParallelConvertPad with as_gstvideo_video_aggregator_convert_pad(self) {
+pub impl IsVideoAggregatorConvertPad for VideoAggregatorParallelConvertPad with fn as_gstvideo_video_aggregator_convert_pad(
+  self,
+) {
   VideoAggregatorConvertPad::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with IsVideoAggregatorConvertPad::{as_gstvideo_video_aggregator_convert_pad, update_conversion_info}
+pub extend VideoAggregatorParallelConvertPad with IsVideoAggregatorConvertPad::{
+  as_gstvideo_video_aggregator_convert_pad,
+  update_conversion_info,
+}
 
 ///|
-pub impl IsVideoAggregatorPad for VideoAggregatorParallelConvertPad with as_gstvideo_video_aggregator_pad(self) {
+pub impl IsVideoAggregatorPad for VideoAggregatorParallelConvertPad with fn as_gstvideo_video_aggregator_pad(
+  self,
+) {
   VideoAggregatorPad::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with IsVideoAggregatorPad::{as_gstvideo_video_aggregator_pad, current_buffer, prepared_frame, has_current_buffer, set_needs_alpha}
+pub extend VideoAggregatorParallelConvertPad with IsVideoAggregatorPad::{
+  as_gstvideo_video_aggregator_pad,
+  current_buffer,
+  prepared_frame,
+  has_current_buffer,
+  set_needs_alpha,
+}
 
 ///|
-pub impl @GstBase.IsAggregatorPad for VideoAggregatorParallelConvertPad with as_gstbase_aggregator_pad(self) {
+pub impl @GstBase.IsAggregatorPad for VideoAggregatorParallelConvertPad with fn as_gstbase_aggregator_pad(
+  self,
+) {
   @GstBase.AggregatorPad::from_gobject(self.0)
 }
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/base/gstaggregatorpad.html#GstAggregatorPad::buffer-consumed>
-pub fn VideoAggregatorParallelConvertPad::connect_buffer_consumed(self : VideoAggregatorParallelConvertPad, f : (VideoAggregatorParallelConvertPad, @Gst.Buffer) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GstBase.IsAggregatorPad::connect_buffer_consumed(self, fn(s, a_0) { f(VideoAggregatorParallelConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorParallelConvertPad::connect_buffer_consumed(
+  self : VideoAggregatorParallelConvertPad,
+  f : (VideoAggregatorParallelConvertPad, @Gst.Buffer) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GstBase.IsAggregatorPad::connect_buffer_consumed(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorParallelConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with @GstBase.IsAggregatorPad::{as_gstbase_aggregator_pad, drop_buffer, has_buffer, is_eos, is_inactive, peek_buffer, pop_buffer}
+pub extend VideoAggregatorParallelConvertPad with @GstBase.IsAggregatorPad::{
+  as_gstbase_aggregator_pad,
+  drop_buffer,
+  has_buffer,
+  is_eos,
+  is_inactive,
+  peek_buffer,
+  pop_buffer,
+}
 
 ///|
-pub impl @Gst.IsPad for VideoAggregatorParallelConvertPad with as_gst_pad(self) {
+pub impl @Gst.IsPad for VideoAggregatorParallelConvertPad with fn as_gst_pad(
+  self,
+) {
   @Gst.Pad::from_gobject(self.0)
 }
 
@@ -13309,23 +16214,121 @@ pub impl @Gst.IsPad for VideoAggregatorParallelConvertPad with as_gst_pad(self) 
 /// Signals that a pad has been linked to the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::linked>
-pub fn VideoAggregatorParallelConvertPad::connect_linked(self : VideoAggregatorParallelConvertPad, f : (VideoAggregatorParallelConvertPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_linked(self, fn(s, a_0) { f(VideoAggregatorParallelConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorParallelConvertPad::connect_linked(
+  self : VideoAggregatorParallelConvertPad,
+  f : (VideoAggregatorParallelConvertPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_linked(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorParallelConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
 /// Signals that a pad has been unlinked from the peer pad.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstpad.html#GstPad::unlinked>
-pub fn VideoAggregatorParallelConvertPad::connect_unlinked(self : VideoAggregatorParallelConvertPad, f : (VideoAggregatorParallelConvertPad, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsPad::connect_unlinked(self, fn(s, a_0) { f(VideoAggregatorParallelConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoAggregatorParallelConvertPad::connect_unlinked(
+  self : VideoAggregatorParallelConvertPad,
+  f : (VideoAggregatorParallelConvertPad, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsPad::connect_unlinked(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorParallelConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with @Gst.IsPad::{as_gst_pad, activate_mode, can_link, check_reconfigure, create_stream_id, forward, allowed_caps, current_caps, direction, last_flow_return, offset, pad_template, pad_template_caps, parent_element, peer, get_range, single_internal_link, get_sticky_event, stream, stream_id, task_state, has_current_caps, is_active, is_blocked, is_blocking, is_linked, iterate_internal_links, iterate_internal_links_default, link, link_full, link_maybe_ghosting, link_maybe_ghosting_full, mark_reconfigure, needs_reconfigure, pause_task, peer_query, peer_query_accept_caps, peer_query_caps, peer_query_convert, peer_query_duration, peer_query_position, proxy_query_accept_caps, proxy_query_caps, pull_range, query, query_accept_caps, query_caps, query_convert, query_default, query_duration, query_position, remove_probe, set_activate_function_full, set_activatemode_function_full, set_active, set_event_function_full, set_offset, set_query_function_full, set_unlink_function_full, start_task, sticky_events_foreach, stop_task, store_sticky_event, unlink, use_fixed_caps}
+pub extend VideoAggregatorParallelConvertPad with @Gst.IsPad::{
+  as_gst_pad,
+  activate_mode,
+  can_link,
+  check_reconfigure,
+  create_stream_id,
+  forward,
+  allowed_caps,
+  current_caps,
+  direction,
+  last_flow_return,
+  offset,
+  pad_template,
+  pad_template_caps,
+  parent_element,
+  peer,
+  get_range,
+  single_internal_link,
+  get_sticky_event,
+  stream,
+  stream_id,
+  task_state,
+  has_current_caps,
+  is_active,
+  is_blocked,
+  is_blocking,
+  is_linked,
+  iterate_internal_links,
+  iterate_internal_links_default,
+  link,
+  link_full,
+  link_maybe_ghosting,
+  link_maybe_ghosting_full,
+  mark_reconfigure,
+  needs_reconfigure,
+  pause_task,
+  peer_query,
+  peer_query_accept_caps,
+  peer_query_caps,
+  peer_query_convert,
+  peer_query_duration,
+  peer_query_position,
+  proxy_query_accept_caps,
+  proxy_query_caps,
+  pull_range,
+  query,
+  query_accept_caps,
+  query_caps,
+  query_convert,
+  query_default,
+  query_duration,
+  query_position,
+  remove_probe,
+  set_activate_function_full,
+  set_activatemode_function_full,
+  set_active,
+  set_event_function_full,
+  set_offset,
+  set_query_function_full,
+  set_unlink_function_full,
+  start_task,
+  sticky_events_foreach,
+  stop_task,
+  store_sticky_event,
+  unlink,
+  use_fixed_caps,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoAggregatorParallelConvertPad with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoAggregatorParallelConvertPad with fn as_gst_object(
+  self,
+) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -13335,23 +16338,72 @@ pub impl @Gst.IsObject for VideoAggregatorParallelConvertPad with as_gst_object(
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoAggregatorParallelConvertPad::connect_deep_notify(self : VideoAggregatorParallelConvertPad, f : (VideoAggregatorParallelConvertPad, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoAggregatorParallelConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoAggregatorParallelConvertPad::connect_deep_notify(
+  self : VideoAggregatorParallelConvertPad,
+  f : (VideoAggregatorParallelConvertPad, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoAggregatorParallelConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoAggregatorParallelConvertPad with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoAggregatorParallelConvertPad with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoAggregatorParallelConvertPad with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoAggregatorParallelConvertPad with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoAggregatorParallelConvertPad with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoAggregatorParallelConvertPad with fn as_gobject_object(
+  self,
+) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -13360,12 +16412,44 @@ pub impl @GObject.IsObject for VideoAggregatorParallelConvertPad with as_gobject
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoAggregatorParallelConvertPad::connect_notify(self : VideoAggregatorParallelConvertPad, f : (VideoAggregatorParallelConvertPad, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoAggregatorParallelConvertPad::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoAggregatorParallelConvertPad::connect_notify(
+  self : VideoAggregatorParallelConvertPad,
+  f : (VideoAggregatorParallelConvertPad, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoAggregatorParallelConvertPad::from_gobject(
+          @LinuxRuntime.IsGObject::as_gobject(s),
+        ),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoAggregatorParallelConvertPad with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoAggregatorParallelConvertPad with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideobufferpool.html>
@@ -13377,7 +16461,7 @@ extern "C" fn c_VideoBufferPool_get_type() -> UInt64 = "mbt_gstvideo_gst_video_b
 ///|
 /// Methods of `VideoBufferPool`, available on it and every subtype; `as_gstvideo_video_buffer_pool` upcasts.
 pub(open) trait IsVideoBufferPool: @Gst.IsBufferPool {
-  as_gstvideo_video_buffer_pool(Self) -> VideoBufferPool
+  fn as_gstvideo_video_buffer_pool(Self) -> VideoBufferPool
 }
 
 ///|
@@ -13397,41 +16481,56 @@ pub fn VideoBufferPool::new() -> VideoBufferPool {
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoBufferPool with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoBufferPool with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoBufferPool with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoBufferPool with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoBufferPool::tap(self : VideoBufferPool, f : (VideoBufferPool) -> Unit raise?) -> VideoBufferPool raise? {
+pub fn VideoBufferPool::tap(
+  self : VideoBufferPool,
+  f : (VideoBufferPool) -> Unit raise?,
+) -> VideoBufferPool raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoBufferPool with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoBufferPool with fn from_gobject(h) {
   VideoBufferPool(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoBufferPool with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoBufferPool with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoBufferPool_get_type())
 }
 
 ///|
-pub extend VideoBufferPool with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoBufferPool with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoBufferPool` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoBufferPool::cast(obj : S) -> VideoBufferPool? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoBufferPool::cast(
+  obj : S,
+) -> VideoBufferPool? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoBufferPool with equal(self, other) {
+pub impl Eq for VideoBufferPool with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -13439,7 +16538,7 @@ pub impl Eq for VideoBufferPool with equal(self, other) {
 pub extend VideoBufferPool with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoBufferPool with hash_combine(self, hasher) {
+pub impl Hash for VideoBufferPool with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -13447,7 +16546,7 @@ pub impl Hash for VideoBufferPool with hash_combine(self, hasher) {
 pub extend VideoBufferPool with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoBufferPool with output(self, logger) {
+pub impl Show for VideoBufferPool with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -13455,7 +16554,7 @@ pub impl Show for VideoBufferPool with output(self, logger) {
 pub extend VideoBufferPool with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoBufferPool with to_repr(self) {
+pub impl @debug.Debug for VideoBufferPool with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -13463,23 +16562,37 @@ pub impl @debug.Debug for VideoBufferPool with to_repr(self) {
 pub extend VideoBufferPool with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoBufferPool for VideoBufferPool with as_gstvideo_video_buffer_pool(self) {
+pub impl IsVideoBufferPool for VideoBufferPool with fn as_gstvideo_video_buffer_pool(
+  self,
+) {
   self
 }
 
 ///|
-pub extend VideoBufferPool with IsVideoBufferPool::{as_gstvideo_video_buffer_pool}
+pub extend VideoBufferPool with IsVideoBufferPool::{
+  as_gstvideo_video_buffer_pool,
+}
 
 ///|
-pub impl @Gst.IsBufferPool for VideoBufferPool with as_gst_buffer_pool(self) {
+pub impl @Gst.IsBufferPool for VideoBufferPool with fn as_gst_buffer_pool(self) {
   @Gst.BufferPool::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoBufferPool with @Gst.IsBufferPool::{as_gst_buffer_pool, acquire_buffer, config, options, has_option, is_active, set_active, set_config, set_flushing}
+pub extend VideoBufferPool with @Gst.IsBufferPool::{
+  as_gst_buffer_pool,
+  acquire_buffer,
+  config,
+  options,
+  has_option,
+  is_active,
+  set_active,
+  set_config,
+  set_flushing,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoBufferPool with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoBufferPool with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -13489,23 +16602,68 @@ pub impl @Gst.IsObject for VideoBufferPool with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoBufferPool::connect_deep_notify(self : VideoBufferPool, f : (VideoBufferPool, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoBufferPool::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoBufferPool::connect_deep_notify(
+  self : VideoBufferPool,
+  f : (VideoBufferPool, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoBufferPool::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoBufferPool with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoBufferPool with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoBufferPool with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoBufferPool with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoBufferPool with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoBufferPool with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoBufferPool with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoBufferPool with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -13514,12 +16672,42 @@ pub impl @GObject.IsObject for VideoBufferPool with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoBufferPool::connect_notify(self : VideoBufferPool, f : (VideoBufferPool, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoBufferPool::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoBufferPool::connect_notify(
+  self : VideoBufferPool,
+  f : (VideoBufferPool, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(
+        VideoBufferPool::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoBufferPool with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoBufferPool with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This base class is for video decoders turning encoded data into raw video
@@ -13534,224 +16722,248 @@ extern "C" fn c_VideoDecoder_get_type() -> UInt64 = "mbt_gstvideo_gst_video_deco
 ///|
 /// Methods of `VideoDecoder`, available on it and every subtype; `as_gstvideo_video_decoder` upcasts.
 pub(open) trait IsVideoDecoder: @Gst.IsElement {
-  as_gstvideo_video_decoder(Self) -> VideoDecoder
+  fn as_gstvideo_video_decoder(Self) -> VideoDecoder
   /// Removes next @n_bytes of input data and adds it to currently parsed frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_add_to_frame>
-  add_to_frame(Self, Int) -> Unit = _
+  fn add_to_frame(Self, Int32) -> Unit = _
   /// Helper function that allocates a buffer to hold a video frame for @decoder's
   /// current #GstVideoCodecState.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_allocate_output_buffer>
-  allocate_output_buffer(Self) -> @Gst.Buffer? = _
+  fn allocate_output_buffer(Self) -> @Gst.Buffer? = _
   /// Helper function that allocates a buffer to hold a video frame for @decoder's
   /// current #GstVideoCodecState.  Subclass should already have configured video
   /// state and set src pad caps.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_allocate_output_frame>
-  allocate_output_frame(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
+  fn allocate_output_frame(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
   /// Same as #gst_video_decoder_allocate_output_frame except it allows passing
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_allocate_output_frame_with_params>
-  allocate_output_frame_with_params(Self, VideoCodecFrame, @Gst.BufferPoolAcquireParams) -> @Gst.FlowReturn = _
+  fn allocate_output_frame_with_params(
+    Self,
+    VideoCodecFrame,
+    @Gst.BufferPoolAcquireParams,
+  ) -> @Gst.FlowReturn = _
   /// Similar to gst_video_decoder_finish_frame(), but drops @frame in any
   /// case and posts a QoS message with the frame's details on the bus.
   /// In any case, the frame is considered finished and released.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_drop_frame>
-  drop_frame(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
+  fn drop_frame(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
   /// Drops input data.
   /// The frame is not considered finished until the whole frame
   /// is finished or dropped by the subclass.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_drop_subframe>
-  drop_subframe(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
+  fn drop_subframe(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
   /// @frame should have a valid decoded data buffer, whose metadata fields
   /// are then appropriately set according to frame data and pushed downstream.
   /// If no output data is provided, @frame is considered skipped.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_finish_frame>
-  finish_frame(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
+  fn finish_frame(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
   /// Indicate that a subframe has been finished to be decoded
   /// by the subclass. This method should be called for all subframes
   /// except the last subframe where @gst_video_decoder_finish_frame
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_finish_subframe>
-  finish_subframe(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
+  fn finish_subframe(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
   /// Lets #GstVideoDecoder sub-classes to know the memory @allocator
   /// used by the base class and its @params.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_allocator>
-  allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
+  fn allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_buffer_pool>
-  buffer_pool(Self) -> @Gst.BufferPool? = _
+  fn buffer_pool(Self) -> @Gst.BufferPool? = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_estimate_rate>
-  estimate_rate(Self) -> Int = _
+  fn estimate_rate(Self) -> Int32 = _
   /// Get a pending unfinished #GstVideoCodecFrame
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_frame>
-  get_frame(Self, Int) -> VideoCodecFrame? = _
+  fn get_frame(Self, Int32) -> VideoCodecFrame? = _
   /// Queries the number of the last subframe received by
   /// the decoder baseclass in the @frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_input_subframe_index>
-  get_input_subframe_index(Self, VideoCodecFrame) -> UInt = _
+  fn get_input_subframe_index(Self, VideoCodecFrame) -> UInt32 = _
   /// Query the configured decoder latency. Results will be returned via
   /// @min_latency and @max_latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_latency>
-  latency(Self) -> (UInt64, UInt64) = _
+  fn latency(Self) -> (UInt64, UInt64) = _
   /// Determines maximum possible decoding time for @frame that will
   /// allow it to decode and arrive in time (as determined by QoS events).
   /// In particular, a negative result means decoding in time is no longer possible
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_max_decode_time>
-  get_max_decode_time(Self, VideoCodecFrame) -> Int64 = _
+  fn get_max_decode_time(Self, VideoCodecFrame) -> Int64 = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_max_errors>
-  max_errors(Self) -> Int = _
+  fn max_errors(Self) -> Int32 = _
   /// Queries decoder required format handling.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_needs_format>
-  needs_format(Self) -> Bool = _
+  fn needs_format(Self) -> Bool = _
   /// Queries if the decoder requires a sync point before it starts outputting
   /// data in the beginning.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_needs_sync_point>
-  needs_sync_point(Self) -> Bool = _
+  fn needs_sync_point(Self) -> Bool = _
   /// Get the oldest pending unfinished #GstVideoCodecFrame
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_oldest_frame>
-  oldest_frame(Self) -> VideoCodecFrame? = _
+  fn oldest_frame(Self) -> VideoCodecFrame? = _
   /// Get the #GstVideoCodecState currently describing the output stream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_output_state>
-  output_state(Self) -> VideoCodecState? = _
+  fn output_state(Self) -> VideoCodecState? = _
   /// Queries whether input data is considered packetized or not by the
   /// base class.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_packetized>
-  packetized(Self) -> Bool = _
+  fn packetized(Self) -> Bool = _
   /// Returns the number of bytes previously added to the current frame
   /// by calling gst_video_decoder_add_to_frame().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_pending_frame_size>
-  pending_frame_size(Self) -> UInt64 = _
+  fn pending_frame_size(Self) -> UInt64 = _
   /// Queries the number of subframes in the frame processed by
   /// the decoder baseclass.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_processed_subframe_index>
-  get_processed_subframe_index(Self, VideoCodecFrame) -> UInt = _
+  fn get_processed_subframe_index(Self, VideoCodecFrame) -> UInt32 = _
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_qos_proportion>
-  qos_proportion(Self) -> Double = _
+  fn qos_proportion(Self) -> Double = _
   /// Queries whether input data is considered as subframes or not by the
   /// base class. If FALSE, each input buffer will be considered as a full
   /// frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_get_subframe_mode>
-  subframe_mode(Self) -> Bool = _
+  fn subframe_mode(Self) -> Bool = _
   /// Gathers all data collected for currently parsed frame, gathers corresponding
   /// metadata and passes it along for further processing, i.e. @handle_frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_have_frame>
-  have_frame(Self) -> @Gst.FlowReturn = _
+  fn have_frame(Self) -> @Gst.FlowReturn = _
   /// Indicates that the last subframe has been processed by the decoder
   /// in @frame. This will release the current frame in video decoder
   /// allowing to receive new frames from upstream elements. This method
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_have_last_subframe>
-  have_last_subframe(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
+  fn have_last_subframe(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
   /// Sets the audio decoder tags and how they should be merged with any
   /// upstream stream tags. This will override any tags previously-set
   /// with gst_audio_decoder_merge_tags().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_merge_tags>
-  merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
+  fn merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
   /// Negotiate with downstream elements to currently configured #GstVideoCodecState.
   /// Unmark GST_PAD_FLAG_NEED_RECONFIGURE in any case. But mark it again if
   /// negotiate fails.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_negotiate>
-  negotiate(Self) -> Bool = _
+  fn negotiate(Self) -> Bool = _
   /// Returns caps that express @caps (or sink template caps if @caps == NULL)
   /// restricted to resolution/format/... combinations supported by downstream
   /// elements.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_proxy_getcaps>
-  proxy_getcaps(Self, @Gst.Caps?, filter? : @Gst.Caps) -> @Gst.Caps = _
+  fn proxy_getcaps(Self, @Gst.Caps?, filter? : @Gst.Caps) -> @Gst.Caps = _
   /// Similar to gst_video_decoder_drop_frame(), but simply releases @frame
   /// without any processing other than removing it from list of pending frames,
   /// after which it is considered finished and released.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_release_frame>
-  release_frame(Self, VideoCodecFrame) -> Unit = _
+  fn release_frame(Self, VideoCodecFrame) -> Unit = _
   /// Allows the #GstVideoDecoder subclass to request from the base class that
   /// a new sync should be requested from upstream, and that @frame was the frame
   /// when the subclass noticed that a new sync point is required. A reason for
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_request_sync_point>
-  request_sync_point(Self, VideoCodecFrame, flags? : VideoDecoderRequestSyncPointFlags) -> Unit = _
+  fn request_sync_point(
+    Self,
+    VideoCodecFrame,
+    flags? : VideoDecoderRequestSyncPointFlags,
+  ) -> Unit = _
   /// Allows baseclass to perform byte to time estimated conversion.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_estimate_rate>
-  set_estimate_rate(Self, Bool) -> Unit = _
+  fn set_estimate_rate(Self, Bool) -> Unit = _
   /// Same as #gst_video_decoder_set_output_state() but also allows you to also set
   /// the interlacing mode.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_interlaced_output_state>
-  set_interlaced_output_state(Self, VideoFormat, VideoInterlaceMode, UInt, UInt, reference? : VideoCodecState) -> VideoCodecState? = _
+  fn set_interlaced_output_state(
+    Self,
+    VideoFormat,
+    VideoInterlaceMode,
+    UInt32,
+    UInt32,
+    reference? : VideoCodecState,
+  ) -> VideoCodecState? = _
   /// Lets #GstVideoDecoder sub-classes tell the baseclass what the decoder latency
   /// is. If the provided values changed from previously provided ones, this will
   /// also post a LATENCY message on the bus so the pipeline can reconfigure its
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_latency>
-  set_latency(Self, UInt64, UInt64) -> Unit = _
+  fn set_latency(Self, UInt64, UInt64) -> Unit = _
   /// Sets numbers of tolerated decoder errors, where a tolerated one is then only
   /// warned about, but more than tolerated will lead to fatal error.  You can set
   /// -1 for never returning fatal errors. Default is set to
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_max_errors>
-  set_max_errors(Self, Int) -> Unit = _
+  fn set_max_errors(Self, Int32) -> Unit = _
   /// Configures decoder format needs.  If enabled, subclass needs to be
   /// negotiated with format caps before it can process any data.  It will then
   /// never be handed any data before it has been configured.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_needs_format>
-  set_needs_format(Self, Bool) -> Unit = _
+  fn set_needs_format(Self, Bool) -> Unit = _
   /// Configures whether the decoder requires a sync point before it starts
   /// outputting data in the beginning. If enabled, the base class will discard
   /// all non-sync point frames in the beginning and after a flush and does not
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_needs_sync_point>
-  set_needs_sync_point(Self, Bool) -> Unit = _
+  fn set_needs_sync_point(Self, Bool) -> Unit = _
   /// Creates a new #GstVideoCodecState with the specified @fmt, @width and @height
   /// as the output state for the decoder.
   /// Any previously set output state on @decoder will be replaced by the newly
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_output_state>
-  set_output_state(Self, VideoFormat, UInt, UInt, reference? : VideoCodecState) -> VideoCodecState? = _
+  fn set_output_state(
+    Self,
+    VideoFormat,
+    UInt32,
+    UInt32,
+    reference? : VideoCodecState,
+  ) -> VideoCodecState? = _
   /// Allows baseclass to consider input data as packetized or not. If the
   /// input is packetized, then the @parse method will not be called.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_packetized>
-  set_packetized(Self, Bool) -> Unit = _
+  fn set_packetized(Self, Bool) -> Unit = _
   /// If this is set to TRUE, it informs the base class that the subclass
   /// can receive the data at a granularity lower than one frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_subframe_mode>
-  set_subframe_mode(Self, Bool) -> Unit = _
+  fn set_subframe_mode(Self, Bool) -> Unit = _
   /// Lets #GstVideoDecoder sub-classes decide if they want the sink pad
   /// to use the default pad query handler to reply to accept-caps queries.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideodecoder.html#gst_video_decoder_set_use_default_pad_acceptcaps>
-  set_use_default_pad_acceptcaps(Self, Bool) -> Unit = _
+  fn set_use_default_pad_acceptcaps(Self, Bool) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_add_to_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstvideo_gst_video_decoder_add_to_frame"
+extern "C" fn c_gst_video_decoder_add_to_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_add_to_frame"
 
 ///|
-impl IsVideoDecoder with add_to_frame(self, n_bytes : Int) {
+impl IsVideoDecoder with fn add_to_frame(self, n_bytes : Int32) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_add_to_frame_method_(self_h, n_bytes)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13759,10 +16971,12 @@ impl IsVideoDecoder with add_to_frame(self, n_bytes : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_allocate_output_buffer_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_allocate_output_buffer"
+extern "C" fn c_gst_video_decoder_allocate_output_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_allocate_output_buffer"
 
 ///|
-impl IsVideoDecoder with allocate_output_buffer(self) {
+impl IsVideoDecoder with fn allocate_output_buffer(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_allocate_output_buffer_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13771,10 +16985,13 @@ impl IsVideoDecoder with allocate_output_buffer(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_allocate_output_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_decoder_allocate_output_frame"
+extern "C" fn c_gst_video_decoder_allocate_output_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_allocate_output_frame"
 
 ///|
-impl IsVideoDecoder with allocate_output_frame(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn allocate_output_frame(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_decoder_allocate_output_frame_method_(self_h, arg_0)
@@ -13785,14 +17002,24 @@ impl IsVideoDecoder with allocate_output_frame(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_video_decoder_allocate_output_frame_with_params_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_decoder_allocate_output_frame_with_params"
+extern "C" fn c_gst_video_decoder_allocate_output_frame_with_params_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_allocate_output_frame_with_params"
 
 ///|
-impl IsVideoDecoder with allocate_output_frame_with_params(self, frame : VideoCodecFrame, params : @Gst.BufferPoolAcquireParams) {
+impl IsVideoDecoder with fn allocate_output_frame_with_params(
+  self,
+  frame : VideoCodecFrame,
+  params : @Gst.BufferPoolAcquireParams,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let arg_1 = params.as_boxed()
-  let raw = c_gst_video_decoder_allocate_output_frame_with_params_method_(self_h, arg_0, arg_1)
+  let raw = c_gst_video_decoder_allocate_output_frame_with_params_method_(
+    self_h, arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
@@ -13801,10 +17028,13 @@ impl IsVideoDecoder with allocate_output_frame_with_params(self, frame : VideoCo
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_drop_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_decoder_drop_frame"
+extern "C" fn c_gst_video_decoder_drop_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_drop_frame"
 
 ///|
-impl IsVideoDecoder with drop_frame(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn drop_frame(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_decoder_drop_frame_method_(self_h, arg_0)
@@ -13815,10 +17045,13 @@ impl IsVideoDecoder with drop_frame(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_drop_subframe_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_decoder_drop_subframe"
+extern "C" fn c_gst_video_decoder_drop_subframe_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_drop_subframe"
 
 ///|
-impl IsVideoDecoder with drop_subframe(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn drop_subframe(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_decoder_drop_subframe_method_(self_h, arg_0)
@@ -13829,10 +17062,13 @@ impl IsVideoDecoder with drop_subframe(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_finish_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_decoder_finish_frame"
+extern "C" fn c_gst_video_decoder_finish_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_finish_frame"
 
 ///|
-impl IsVideoDecoder with finish_frame(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn finish_frame(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_decoder_finish_frame_method_(self_h, arg_0)
@@ -13843,10 +17079,13 @@ impl IsVideoDecoder with finish_frame(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_finish_subframe_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_decoder_finish_subframe"
+extern "C" fn c_gst_video_decoder_finish_subframe_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_finish_subframe"
 
 ///|
-impl IsVideoDecoder with finish_subframe(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn finish_subframe(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_decoder_finish_subframe_method_(self_h, arg_0)
@@ -13856,27 +17095,47 @@ impl IsVideoDecoder with finish_subframe(self, frame : VideoCodecFrame) {
 }
 
 ///|
-extern "C" fn c_wrap_box_Gst_AllocationParams_gst_video_decoder_get_allocator_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gst_allocation_params"
+extern "C" fn c_wrap_box_Gst_AllocationParams_gst_video_decoder_get_allocator_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gst_allocation_params"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_gst_video_decoder_get_allocator_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_gstvideo_gst_video_decoder_get_allocator"
+extern "C" fn c_gst_video_decoder_get_allocator_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_gstvideo_gst_video_decoder_get_allocator"
 
 ///|
-impl IsVideoDecoder with allocator(self) {
+impl IsVideoDecoder with fn allocator(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_video_decoder_get_allocator_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.wrap_raw_full(out_ptrs[0]).map(@Gst.Allocator::from_gobject).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Gst_AllocationParams_gst_video_decoder_get_allocator_method__1(out_ptrs[1], 1)).map(@Gst.AllocationParams::from_boxed).unwrap())
+  (
+    @LinuxRuntime.wrap_raw_full(out_ptrs[0])
+    .map(@Gst.Allocator::from_gobject)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Gst_AllocationParams_gst_video_decoder_get_allocator_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@Gst.AllocationParams::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_buffer_pool_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_get_buffer_pool"
+extern "C" fn c_gst_video_decoder_get_buffer_pool_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_get_buffer_pool"
 
 ///|
-impl IsVideoDecoder with buffer_pool(self) {
+impl IsVideoDecoder with fn buffer_pool(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_buffer_pool_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13885,10 +17144,12 @@ impl IsVideoDecoder with buffer_pool(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_estimate_rate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstvideo_gst_video_decoder_get_estimate_rate"
+extern "C" fn c_gst_video_decoder_get_estimate_rate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_get_estimate_rate"
 
 ///|
-impl IsVideoDecoder with estimate_rate(self) {
+impl IsVideoDecoder with fn estimate_rate(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_estimate_rate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13897,10 +17158,13 @@ impl IsVideoDecoder with estimate_rate(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_get_frame"
+extern "C" fn c_gst_video_decoder_get_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_get_frame"
 
 ///|
-impl IsVideoDecoder with get_frame(self, frame_number : Int) {
+impl IsVideoDecoder with fn get_frame(self, frame_number : Int32) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_frame_method_(self_h, frame_number)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13909,10 +17173,16 @@ impl IsVideoDecoder with get_frame(self, frame_number : Int) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_get_input_subframe_index_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_gst_video_decoder_get_input_subframe_index"
+extern "C" fn c_gst_video_decoder_get_input_subframe_index_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_gst_video_decoder_get_input_subframe_index"
 
 ///|
-impl IsVideoDecoder with get_input_subframe_index(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn get_input_subframe_index(
+  self,
+  frame : VideoCodecFrame,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_decoder_get_input_subframe_index_method_(self_h, arg_0)
@@ -13923,10 +17193,13 @@ impl IsVideoDecoder with get_input_subframe_index(self, frame : VideoCodecFrame)
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_video_decoder_get_latency_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gstvideo_gst_video_decoder_get_latency"
+extern "C" fn c_gst_video_decoder_get_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gstvideo_gst_video_decoder_get_latency"
 
 ///|
-impl IsVideoDecoder with latency(self) {
+impl IsVideoDecoder with fn latency(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_video_decoder_get_latency_method_(self_h, out_buf)
@@ -13936,10 +17209,13 @@ impl IsVideoDecoder with latency(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_get_max_decode_time_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_gstvideo_gst_video_decoder_get_max_decode_time"
+extern "C" fn c_gst_video_decoder_get_max_decode_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_gstvideo_gst_video_decoder_get_max_decode_time"
 
 ///|
-impl IsVideoDecoder with get_max_decode_time(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn get_max_decode_time(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_decoder_get_max_decode_time_method_(self_h, arg_0)
@@ -13950,10 +17226,12 @@ impl IsVideoDecoder with get_max_decode_time(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_max_errors_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstvideo_gst_video_decoder_get_max_errors"
+extern "C" fn c_gst_video_decoder_get_max_errors_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_get_max_errors"
 
 ///|
-impl IsVideoDecoder with max_errors(self) {
+impl IsVideoDecoder with fn max_errors(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_max_errors_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13962,10 +17240,12 @@ impl IsVideoDecoder with max_errors(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_needs_format_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstvideo_gst_video_decoder_get_needs_format"
+extern "C" fn c_gst_video_decoder_get_needs_format_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstvideo_gst_video_decoder_get_needs_format"
 
 ///|
-impl IsVideoDecoder with needs_format(self) {
+impl IsVideoDecoder with fn needs_format(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_needs_format_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13974,10 +17254,12 @@ impl IsVideoDecoder with needs_format(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_needs_sync_point_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstvideo_gst_video_decoder_get_needs_sync_point"
+extern "C" fn c_gst_video_decoder_get_needs_sync_point_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstvideo_gst_video_decoder_get_needs_sync_point"
 
 ///|
-impl IsVideoDecoder with needs_sync_point(self) {
+impl IsVideoDecoder with fn needs_sync_point(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_needs_sync_point_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13986,10 +17268,12 @@ impl IsVideoDecoder with needs_sync_point(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_oldest_frame_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_get_oldest_frame"
+extern "C" fn c_gst_video_decoder_get_oldest_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_get_oldest_frame"
 
 ///|
-impl IsVideoDecoder with oldest_frame(self) {
+impl IsVideoDecoder with fn oldest_frame(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_oldest_frame_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -13998,10 +17282,12 @@ impl IsVideoDecoder with oldest_frame(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_output_state_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_get_output_state"
+extern "C" fn c_gst_video_decoder_get_output_state_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_get_output_state"
 
 ///|
-impl IsVideoDecoder with output_state(self) {
+impl IsVideoDecoder with fn output_state(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_output_state_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14010,10 +17296,12 @@ impl IsVideoDecoder with output_state(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_packetized_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstvideo_gst_video_decoder_get_packetized"
+extern "C" fn c_gst_video_decoder_get_packetized_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstvideo_gst_video_decoder_get_packetized"
 
 ///|
-impl IsVideoDecoder with packetized(self) {
+impl IsVideoDecoder with fn packetized(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_packetized_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14022,10 +17310,12 @@ impl IsVideoDecoder with packetized(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_pending_frame_size_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstvideo_gst_video_decoder_get_pending_frame_size"
+extern "C" fn c_gst_video_decoder_get_pending_frame_size_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstvideo_gst_video_decoder_get_pending_frame_size"
 
 ///|
-impl IsVideoDecoder with pending_frame_size(self) {
+impl IsVideoDecoder with fn pending_frame_size(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_pending_frame_size_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14034,13 +17324,21 @@ impl IsVideoDecoder with pending_frame_size(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_get_processed_subframe_index_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> UInt = "mbt_gstvideo_gst_video_decoder_get_processed_subframe_index"
+extern "C" fn c_gst_video_decoder_get_processed_subframe_index_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> UInt32 = "mbt_gstvideo_gst_video_decoder_get_processed_subframe_index"
 
 ///|
-impl IsVideoDecoder with get_processed_subframe_index(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn get_processed_subframe_index(
+  self,
+  frame : VideoCodecFrame,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
-  let raw = c_gst_video_decoder_get_processed_subframe_index_method_(self_h, arg_0)
+  let raw = c_gst_video_decoder_get_processed_subframe_index_method_(
+    self_h, arg_0,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
@@ -14048,10 +17346,12 @@ impl IsVideoDecoder with get_processed_subframe_index(self, frame : VideoCodecFr
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_qos_proportion_method_(self_h : @LinuxRuntime.GObjectHandle) -> Double = "mbt_gstvideo_gst_video_decoder_get_qos_proportion"
+extern "C" fn c_gst_video_decoder_get_qos_proportion_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Double = "mbt_gstvideo_gst_video_decoder_get_qos_proportion"
 
 ///|
-impl IsVideoDecoder with qos_proportion(self) {
+impl IsVideoDecoder with fn qos_proportion(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_qos_proportion_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14060,10 +17360,12 @@ impl IsVideoDecoder with qos_proportion(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_get_subframe_mode_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstvideo_gst_video_decoder_get_subframe_mode"
+extern "C" fn c_gst_video_decoder_get_subframe_mode_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstvideo_gst_video_decoder_get_subframe_mode"
 
 ///|
-impl IsVideoDecoder with subframe_mode(self) {
+impl IsVideoDecoder with fn subframe_mode(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_get_subframe_mode_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14072,10 +17374,12 @@ impl IsVideoDecoder with subframe_mode(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_have_frame_method_(self_h : @LinuxRuntime.GObjectHandle) -> Int = "mbt_gstvideo_gst_video_decoder_have_frame"
+extern "C" fn c_gst_video_decoder_have_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_have_frame"
 
 ///|
-impl IsVideoDecoder with have_frame(self) {
+impl IsVideoDecoder with fn have_frame(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_have_frame_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14084,10 +17388,13 @@ impl IsVideoDecoder with have_frame(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_have_last_subframe_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_decoder_have_last_subframe"
+extern "C" fn c_gst_video_decoder_have_last_subframe_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_decoder_have_last_subframe"
 
 ///|
-impl IsVideoDecoder with have_last_subframe(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn have_last_subframe(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_decoder_have_last_subframe_method_(self_h, arg_0)
@@ -14098,10 +17405,18 @@ impl IsVideoDecoder with have_last_subframe(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_merge_tags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Unit = "mbt_gstvideo_gst_video_decoder_merge_tags"
+extern "C" fn c_gst_video_decoder_merge_tags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_merge_tags"
 
 ///|
-impl IsVideoDecoder with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagMergeMode) {
+impl IsVideoDecoder with fn merge_tags(
+  self,
+  tags : @Gst.TagList?,
+  mode : @Gst.TagMergeMode,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = @LinuxRuntime.boxed_or_none(tags.map(fn(x) { x.as_boxed() }))
   c_gst_video_decoder_merge_tags_method_(self_h, arg_0, mode.to_raw())
@@ -14111,10 +17426,12 @@ impl IsVideoDecoder with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagM
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_negotiate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstvideo_gst_video_decoder_negotiate"
+extern "C" fn c_gst_video_decoder_negotiate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstvideo_gst_video_decoder_negotiate"
 
 ///|
-impl IsVideoDecoder with negotiate(self) {
+impl IsVideoDecoder with fn negotiate(self) {
   let self_h = self.as_gstvideo_video_decoder().0
   let raw = c_gst_video_decoder_negotiate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14123,10 +17440,18 @@ impl IsVideoDecoder with negotiate(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_video_decoder_proxy_getcaps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_proxy_getcaps"
+extern "C" fn c_gst_video_decoder_proxy_getcaps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_proxy_getcaps"
 
 ///|
-impl IsVideoDecoder with proxy_getcaps(self, caps : @Gst.Caps?, filter? : @Gst.Caps) {
+impl IsVideoDecoder with fn proxy_getcaps(
+  self,
+  caps : @Gst.Caps?,
+  filter? : @Gst.Caps,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = @LinuxRuntime.boxed_or_none(caps.map(fn(x) { x.as_boxed() }))
   let arg_1 = @LinuxRuntime.boxed_or_none(filter.map(fn(x) { x.as_boxed() }))
@@ -14142,10 +17467,13 @@ impl IsVideoDecoder with proxy_getcaps(self, caps : @Gst.Caps?, filter? : @Gst.C
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_release_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_decoder_release_frame"
+extern "C" fn c_gst_video_decoder_release_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_release_frame"
 
 ///|
-impl IsVideoDecoder with release_frame(self, frame : VideoCodecFrame) {
+impl IsVideoDecoder with fn release_frame(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
   c_gst_video_decoder_release_frame_method_(self_h, arg_0)
@@ -14155,23 +17483,41 @@ impl IsVideoDecoder with release_frame(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_decoder_request_sync_point_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt) -> Unit = "mbt_gstvideo_gst_video_decoder_request_sync_point"
+extern "C" fn c_gst_video_decoder_request_sync_point_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_request_sync_point"
 
 ///|
-impl IsVideoDecoder with request_sync_point(self, frame : VideoCodecFrame, flags? : VideoDecoderRequestSyncPointFlags) {
+impl IsVideoDecoder with fn request_sync_point(
+  self,
+  frame : VideoCodecFrame,
+  flags? : VideoDecoderRequestSyncPointFlags,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_0 = frame.as_boxed()
-  c_gst_video_decoder_request_sync_point_method_(self_h, arg_0, match flags { Some(f) => f.raw; None => 0U })
+  c_gst_video_decoder_request_sync_point_method_(
+    self_h,
+    arg_0,
+    match flags {
+      Some(f) => f.raw
+      None => 0U
+    },
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_set_estimate_rate_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_decoder_set_estimate_rate"
+extern "C" fn c_gst_video_decoder_set_estimate_rate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_set_estimate_rate"
 
 ///|
-impl IsVideoDecoder with set_estimate_rate(self, enabled : Bool) {
+impl IsVideoDecoder with fn set_estimate_rate(self, enabled : Bool) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_set_estimate_rate_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14179,13 +17525,34 @@ impl IsVideoDecoder with set_estimate_rate(self, enabled : Bool) {
 
 ///|
 #borrow(self_h, p_4)
-extern "C" fn c_gst_video_decoder_set_interlaced_output_state_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : Int, p_2 : UInt, p_3 : UInt, p_4 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_set_interlaced_output_state"
+extern "C" fn c_gst_video_decoder_set_interlaced_output_state_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+  p_4 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_set_interlaced_output_state"
 
 ///|
-impl IsVideoDecoder with set_interlaced_output_state(self, fmt : VideoFormat, interlace_mode : VideoInterlaceMode, width : UInt, height : UInt, reference? : VideoCodecState) {
+impl IsVideoDecoder with fn set_interlaced_output_state(
+  self,
+  fmt : VideoFormat,
+  interlace_mode : VideoInterlaceMode,
+  width : UInt32,
+  height : UInt32,
+  reference? : VideoCodecState,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_4 = @LinuxRuntime.boxed_or_none(reference.map(fn(x) { x.as_boxed() }))
-  let raw = c_gst_video_decoder_set_interlaced_output_state_method_(self_h, fmt.to_raw(), interlace_mode.to_raw(), width, height, arg_4)
+  let raw = c_gst_video_decoder_set_interlaced_output_state_method_(
+    self_h,
+    fmt.to_raw(),
+    interlace_mode.to_raw(),
+    width,
+    height,
+    arg_4,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_4)
   @LinuxRuntime.adopt_boxed(raw).map(VideoCodecState::from_boxed)
@@ -14193,10 +17560,18 @@ impl IsVideoDecoder with set_interlaced_output_state(self, fmt : VideoFormat, in
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_set_latency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gstvideo_gst_video_decoder_set_latency"
+extern "C" fn c_gst_video_decoder_set_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_set_latency"
 
 ///|
-impl IsVideoDecoder with set_latency(self, min_latency : UInt64, max_latency : UInt64) {
+impl IsVideoDecoder with fn set_latency(
+  self,
+  min_latency : UInt64,
+  max_latency : UInt64,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_set_latency_method_(self_h, min_latency, max_latency)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14204,10 +17579,13 @@ impl IsVideoDecoder with set_latency(self, min_latency : UInt64, max_latency : U
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_set_max_errors_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> Unit = "mbt_gstvideo_gst_video_decoder_set_max_errors"
+extern "C" fn c_gst_video_decoder_set_max_errors_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_set_max_errors"
 
 ///|
-impl IsVideoDecoder with set_max_errors(self, num : Int) {
+impl IsVideoDecoder with fn set_max_errors(self, num : Int32) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_set_max_errors_method_(self_h, num)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14215,10 +17593,13 @@ impl IsVideoDecoder with set_max_errors(self, num : Int) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_set_needs_format_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_decoder_set_needs_format"
+extern "C" fn c_gst_video_decoder_set_needs_format_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_set_needs_format"
 
 ///|
-impl IsVideoDecoder with set_needs_format(self, enabled : Bool) {
+impl IsVideoDecoder with fn set_needs_format(self, enabled : Bool) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_set_needs_format_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14226,10 +17607,13 @@ impl IsVideoDecoder with set_needs_format(self, enabled : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_set_needs_sync_point_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_decoder_set_needs_sync_point"
+extern "C" fn c_gst_video_decoder_set_needs_sync_point_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_set_needs_sync_point"
 
 ///|
-impl IsVideoDecoder with set_needs_sync_point(self, enabled : Bool) {
+impl IsVideoDecoder with fn set_needs_sync_point(self, enabled : Bool) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_set_needs_sync_point_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14237,13 +17621,31 @@ impl IsVideoDecoder with set_needs_sync_point(self, enabled : Bool) {
 
 ///|
 #borrow(self_h, p_3)
-extern "C" fn c_gst_video_decoder_set_output_state_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int, p_1 : UInt, p_2 : UInt, p_3 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_set_output_state"
+extern "C" fn c_gst_video_decoder_set_output_state_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_decoder_set_output_state"
 
 ///|
-impl IsVideoDecoder with set_output_state(self, fmt : VideoFormat, width : UInt, height : UInt, reference? : VideoCodecState) {
+impl IsVideoDecoder with fn set_output_state(
+  self,
+  fmt : VideoFormat,
+  width : UInt32,
+  height : UInt32,
+  reference? : VideoCodecState,
+) {
   let self_h = self.as_gstvideo_video_decoder().0
   let arg_3 = @LinuxRuntime.boxed_or_none(reference.map(fn(x) { x.as_boxed() }))
-  let raw = c_gst_video_decoder_set_output_state_method_(self_h, fmt.to_raw(), width, height, arg_3)
+  let raw = c_gst_video_decoder_set_output_state_method_(
+    self_h,
+    fmt.to_raw(),
+    width,
+    height,
+    arg_3,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_3)
   @LinuxRuntime.adopt_boxed(raw).map(VideoCodecState::from_boxed)
@@ -14251,10 +17653,13 @@ impl IsVideoDecoder with set_output_state(self, fmt : VideoFormat, width : UInt,
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_set_packetized_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_decoder_set_packetized"
+extern "C" fn c_gst_video_decoder_set_packetized_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_set_packetized"
 
 ///|
-impl IsVideoDecoder with set_packetized(self, packetized : Bool) {
+impl IsVideoDecoder with fn set_packetized(self, packetized : Bool) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_set_packetized_method_(self_h, packetized)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14262,10 +17667,13 @@ impl IsVideoDecoder with set_packetized(self, packetized : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_set_subframe_mode_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_decoder_set_subframe_mode"
+extern "C" fn c_gst_video_decoder_set_subframe_mode_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_set_subframe_mode"
 
 ///|
-impl IsVideoDecoder with set_subframe_mode(self, subframe_mode : Bool) {
+impl IsVideoDecoder with fn set_subframe_mode(self, subframe_mode : Bool) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_set_subframe_mode_method_(self_h, subframe_mode)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14273,51 +17681,69 @@ impl IsVideoDecoder with set_subframe_mode(self, subframe_mode : Bool) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_decoder_set_use_default_pad_acceptcaps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_decoder_set_use_default_pad_acceptcaps"
+extern "C" fn c_gst_video_decoder_set_use_default_pad_acceptcaps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_decoder_set_use_default_pad_acceptcaps"
 
 ///|
-impl IsVideoDecoder with set_use_default_pad_acceptcaps(self, use_ : Bool) {
+impl IsVideoDecoder with fn set_use_default_pad_acceptcaps(self, use_ : Bool) {
   let self_h = self.as_gstvideo_video_decoder().0
   c_gst_video_decoder_set_use_default_pad_acceptcaps_method_(self_h, use_)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoDecoder with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoDecoder with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoDecoder with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoDecoder with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoDecoder::tap(self : VideoDecoder, f : (VideoDecoder) -> Unit raise?) -> VideoDecoder raise? {
+pub fn VideoDecoder::tap(
+  self : VideoDecoder,
+  f : (VideoDecoder) -> Unit raise?,
+) -> VideoDecoder raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoDecoder with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoDecoder with fn from_gobject(h) {
   VideoDecoder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoDecoder with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoDecoder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoDecoder_get_type())
 }
 
 ///|
-pub extend VideoDecoder with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoDecoder with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoDecoder` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoDecoder::cast(obj : S) -> VideoDecoder? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoDecoder::cast(
+  obj : S,
+) -> VideoDecoder? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoDecoder with equal(self, other) {
+pub impl Eq for VideoDecoder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -14325,7 +17751,7 @@ pub impl Eq for VideoDecoder with equal(self, other) {
 pub extend VideoDecoder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoDecoder with hash_combine(self, hasher) {
+pub impl Hash for VideoDecoder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -14333,7 +17759,7 @@ pub impl Hash for VideoDecoder with hash_combine(self, hasher) {
 pub extend VideoDecoder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoDecoder with output(self, logger) {
+pub impl Show for VideoDecoder with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -14341,7 +17767,7 @@ pub impl Show for VideoDecoder with output(self, logger) {
 pub extend VideoDecoder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoDecoder with to_repr(self) {
+pub impl @debug.Debug for VideoDecoder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -14349,15 +17775,59 @@ pub impl @debug.Debug for VideoDecoder with to_repr(self) {
 pub extend VideoDecoder with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoDecoder for VideoDecoder with as_gstvideo_video_decoder(self) {
+pub impl IsVideoDecoder for VideoDecoder with fn as_gstvideo_video_decoder(self) {
   self
 }
 
 ///|
-pub extend VideoDecoder with IsVideoDecoder::{as_gstvideo_video_decoder, add_to_frame, allocate_output_buffer, allocate_output_frame, allocate_output_frame_with_params, drop_frame, drop_subframe, finish_frame, finish_subframe, allocator, buffer_pool, estimate_rate, get_frame, get_input_subframe_index, latency, get_max_decode_time, max_errors, needs_format, needs_sync_point, oldest_frame, output_state, packetized, pending_frame_size, get_processed_subframe_index, qos_proportion, subframe_mode, have_frame, have_last_subframe, merge_tags, negotiate, proxy_getcaps, release_frame, request_sync_point, set_estimate_rate, set_interlaced_output_state, set_latency, set_max_errors, set_needs_format, set_needs_sync_point, set_output_state, set_packetized, set_subframe_mode, set_use_default_pad_acceptcaps}
+pub extend VideoDecoder with IsVideoDecoder::{
+  as_gstvideo_video_decoder,
+  add_to_frame,
+  allocate_output_buffer,
+  allocate_output_frame,
+  allocate_output_frame_with_params,
+  drop_frame,
+  drop_subframe,
+  finish_frame,
+  finish_subframe,
+  allocator,
+  buffer_pool,
+  estimate_rate,
+  get_frame,
+  get_input_subframe_index,
+  latency,
+  get_max_decode_time,
+  max_errors,
+  needs_format,
+  needs_sync_point,
+  oldest_frame,
+  output_state,
+  packetized,
+  pending_frame_size,
+  get_processed_subframe_index,
+  qos_proportion,
+  subframe_mode,
+  have_frame,
+  have_last_subframe,
+  merge_tags,
+  negotiate,
+  proxy_getcaps,
+  release_frame,
+  request_sync_point,
+  set_estimate_rate,
+  set_interlaced_output_state,
+  set_latency,
+  set_max_errors,
+  set_needs_format,
+  set_needs_sync_point,
+  set_output_state,
+  set_packetized,
+  set_subframe_mode,
+  set_use_default_pad_acceptcaps,
+}
 
 ///|
-pub impl @Gst.IsElement for VideoDecoder with as_gst_element(self) {
+pub impl @Gst.IsElement for VideoDecoder with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -14367,8 +17837,18 @@ pub impl @Gst.IsElement for VideoDecoder with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn VideoDecoder::connect_no_more_pads(self : VideoDecoder, f : (VideoDecoder) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn VideoDecoder::connect_no_more_pads(
+  self : VideoDecoder,
+  f : (VideoDecoder) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -14377,23 +17857,108 @@ pub fn VideoDecoder::connect_no_more_pads(self : VideoDecoder, f : (VideoDecoder
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn VideoDecoder::connect_pad_added(self : VideoDecoder, f : (VideoDecoder, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoDecoder::connect_pad_added(
+  self : VideoDecoder,
+  f : (VideoDecoder, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn VideoDecoder::connect_pad_removed(self : VideoDecoder, f : (VideoDecoder, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoDecoder::connect_pad_removed(
+  self : VideoDecoder,
+  f : (VideoDecoder, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoDecoder with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend VideoDecoder with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoDecoder with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoDecoder with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -14403,23 +17968,68 @@ pub impl @Gst.IsObject for VideoDecoder with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoDecoder::connect_deep_notify(self : VideoDecoder, f : (VideoDecoder, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoDecoder::connect_deep_notify(
+  self : VideoDecoder,
+  f : (VideoDecoder, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoDecoder with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoDecoder with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoDecoder with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoDecoder with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoDecoder with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoDecoder with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoDecoder with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoDecoder with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -14428,12 +18038,39 @@ pub impl @GObject.IsObject for VideoDecoder with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoDecoder::connect_notify(self : VideoDecoder, f : (VideoDecoder, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoDecoder::connect_notify(
+  self : VideoDecoder,
+  f : (VideoDecoder, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(VideoDecoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoDecoder with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoDecoder with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// This base class is for video encoders turning raw video into
@@ -14448,142 +18085,156 @@ extern "C" fn c_VideoEncoder_get_type() -> UInt64 = "mbt_gstvideo_gst_video_enco
 ///|
 /// Methods of `VideoEncoder`, available on it and every subtype; `as_gstvideo_video_encoder` upcasts.
 pub(open) trait IsVideoEncoder: @Gst.IsElement {
-  as_gstvideo_video_encoder(Self) -> VideoEncoder
+  fn as_gstvideo_video_encoder(Self) -> VideoEncoder
   /// Helper function that allocates a buffer to hold an encoded video frame
   /// for @encoder's current #GstVideoCodecState.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_allocate_output_buffer>
-  allocate_output_buffer(Self, UInt64) -> @Gst.Buffer = _
+  fn allocate_output_buffer(Self, UInt64) -> @Gst.Buffer = _
   /// Helper function that allocates a buffer to hold an encoded video frame for @encoder's
   /// current #GstVideoCodecState.  Subclass should already have configured video
   /// state and set src pad caps.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_allocate_output_frame>
-  allocate_output_frame(Self, VideoCodecFrame, UInt64) -> @Gst.FlowReturn = _
+  fn allocate_output_frame(Self, VideoCodecFrame, UInt64) -> @Gst.FlowReturn = _
   /// @frame must have a valid encoded data buffer, whose metadata fields
   /// are then appropriately set according to frame data or no buffer at
   /// all if the frame should be dropped.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_finish_frame>
-  finish_frame(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
+  fn finish_frame(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
   /// If multiple subframes are produced for one input frame then use this method
   /// for each subframe, except for the last one. Before calling this function,
   /// you need to fill frame->output_buffer with the encoded buffer to push.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_finish_subframe>
-  finish_subframe(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
+  fn finish_subframe(Self, VideoCodecFrame) -> @Gst.FlowReturn = _
   /// Lets #GstVideoEncoder sub-classes to know the memory @allocator
   /// used by the base class and its @params.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_get_allocator>
-  allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
+  fn allocator(Self) -> (@Gst.Allocator, @Gst.AllocationParams) = _
   /// Get a pending unfinished #GstVideoCodecFrame
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_get_frame>
-  get_frame(Self, Int) -> VideoCodecFrame? = _
+  fn get_frame(Self, Int32) -> VideoCodecFrame? = _
   /// Query the configured encoding latency. Results will be returned via
   /// @min_latency and @max_latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_get_latency>
-  latency(Self) -> (UInt64, UInt64) = _
+  fn latency(Self) -> (UInt64, UInt64) = _
   /// Determines maximum possible encoding time for @frame that will
   /// allow it to encode and arrive in time (as determined by QoS events).
   /// In particular, a negative result means encoding in time is no longer possible
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_get_max_encode_time>
-  get_max_encode_time(Self, VideoCodecFrame) -> Int64 = _
+  fn get_max_encode_time(Self, VideoCodecFrame) -> Int64 = _
   /// Returns the minimum force-keyunit interval, see gst_video_encoder_set_min_force_key_unit_interval()
   /// for more details.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_get_min_force_key_unit_interval>
-  min_force_key_unit_interval(Self) -> UInt64 = _
+  fn min_force_key_unit_interval(Self) -> UInt64 = _
   /// Get the oldest unfinished pending #GstVideoCodecFrame
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_get_oldest_frame>
-  oldest_frame(Self) -> VideoCodecFrame? = _
+  fn oldest_frame(Self) -> VideoCodecFrame? = _
   /// Get the current #GstVideoCodecState
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_get_output_state>
-  output_state(Self) -> VideoCodecState? = _
+  fn output_state(Self) -> VideoCodecState? = _
   /// Checks if @encoder is currently configured to handle Quality-of-Service
   /// events from downstream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_is_qos_enabled>
-  is_qos_enabled(Self) -> Bool = _
+  fn is_qos_enabled(Self) -> Bool = _
   /// Sets the video encoder tags and how they should be merged with any
   /// upstream stream tags. This will override any tags previously-set
   /// with gst_video_encoder_merge_tags().
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_merge_tags>
-  merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
+  fn merge_tags(Self, @Gst.TagList?, @Gst.TagMergeMode) -> Unit = _
   /// Negotiate with downstream elements to currently configured #GstVideoCodecState.
   /// Unmark GST_PAD_FLAG_NEED_RECONFIGURE in any case. But mark it again if
   /// negotiate fails.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_negotiate>
-  negotiate(Self) -> Bool = _
+  fn negotiate(Self) -> Bool = _
   /// Returns caps that express @caps (or sink template caps if @caps == NULL)
   /// restricted to resolution/format/... combinations supported by downstream
   /// elements (e.g. muxers).
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_proxy_getcaps>
-  proxy_getcaps(Self, @Gst.Caps?, filter? : @Gst.Caps) -> @Gst.Caps = _
+  fn proxy_getcaps(Self, @Gst.Caps?, filter? : @Gst.Caps) -> @Gst.Caps = _
   /// Set the codec headers to be sent downstream whenever requested.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_set_headers>
-  set_headers(Self, @GLib.List) -> Unit = _
+  fn set_headers(Self, @GLib.List) -> Unit = _
   /// Informs baseclass of encoding latency. If the provided values changed from
   /// previously provided ones, this will also post a LATENCY message on the bus
   /// so the pipeline can reconfigure its global latency.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_set_latency>
-  set_latency(Self, UInt64, UInt64) -> Unit = _
+  fn set_latency(Self, UInt64, UInt64) -> Unit = _
   /// Sets the minimum interval for requesting keyframes based on force-keyunit
   /// events. Setting this to 0 will allow to handle every event, setting this to
   /// %GST_CLOCK_TIME_NONE causes force-keyunit events to be ignored.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_set_min_force_key_unit_interval>
-  set_min_force_key_unit_interval(Self, UInt64) -> Unit = _
+  fn set_min_force_key_unit_interval(Self, UInt64) -> Unit = _
   /// Request minimal value for PTS passed to handle_frame.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_set_min_pts>
-  set_min_pts(Self, UInt64) -> Unit = _
+  fn set_min_pts(Self, UInt64) -> Unit = _
   /// Creates a new #GstVideoCodecState with the specified caps as the output state
   /// for the encoder.
   /// Any previously set output state on @encoder will be replaced by the newly
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_set_output_state>
-  set_output_state(Self, @Gst.Caps, reference? : VideoCodecState) -> VideoCodecState? = _
+  fn set_output_state(Self, @Gst.Caps, reference? : VideoCodecState) -> VideoCodecState? = _
   /// Configures @encoder to handle Quality-of-Service events from downstream.
   ///
   /// Docs: <https://gstreamer.freedesktop.org/documentation/video/gstvideoencoder.html#gst_video_encoder_set_qos_enabled>
-  set_qos_enabled(Self, Bool) -> Unit = _
+  fn set_qos_enabled(Self, Bool) -> Unit = _
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_allocate_output_buffer_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_allocate_output_buffer"
+extern "C" fn c_gst_video_encoder_allocate_output_buffer_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_allocate_output_buffer"
 
 ///|
-impl IsVideoEncoder with allocate_output_buffer(self, size : UInt64) {
+impl IsVideoEncoder with fn allocate_output_buffer(self, size : UInt64) {
   let self_h = self.as_gstvideo_video_encoder().0
   let raw = c_gst_video_encoder_allocate_output_buffer_method_(self_h, size)
   @LinuxRuntime.keep_alive_gobject(self_h)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Buffer::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_encoder_allocate_output_buffer")
+    None =>
+      abort("unexpected NULL from gst_video_encoder_allocate_output_buffer")
   }
 }
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_encoder_allocate_output_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt64) -> Int = "mbt_gstvideo_gst_video_encoder_allocate_output_frame"
+extern "C" fn c_gst_video_encoder_allocate_output_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt64,
+) -> Int32 = "mbt_gstvideo_gst_video_encoder_allocate_output_frame"
 
 ///|
-impl IsVideoEncoder with allocate_output_frame(self, frame : VideoCodecFrame, size : UInt64) {
+impl IsVideoEncoder with fn allocate_output_frame(
+  self,
+  frame : VideoCodecFrame,
+  size : UInt64,
+) {
   let self_h = self.as_gstvideo_video_encoder().0
   let arg_0 = frame.as_boxed()
-  let raw = c_gst_video_encoder_allocate_output_frame_method_(self_h, arg_0, size)
+  let raw = c_gst_video_encoder_allocate_output_frame_method_(
+    self_h, arg_0, size,
+  )
   @LinuxRuntime.keep_alive_gobject(self_h)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @Gst.FlowReturn::from_raw(raw)
@@ -14591,10 +18242,13 @@ impl IsVideoEncoder with allocate_output_frame(self, frame : VideoCodecFrame, si
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_encoder_finish_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_encoder_finish_frame"
+extern "C" fn c_gst_video_encoder_finish_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_encoder_finish_frame"
 
 ///|
-impl IsVideoEncoder with finish_frame(self, frame : VideoCodecFrame) {
+impl IsVideoEncoder with fn finish_frame(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_encoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_encoder_finish_frame_method_(self_h, arg_0)
@@ -14605,10 +18259,13 @@ impl IsVideoEncoder with finish_frame(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_encoder_finish_subframe_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int = "mbt_gstvideo_gst_video_encoder_finish_subframe"
+extern "C" fn c_gst_video_encoder_finish_subframe_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int32 = "mbt_gstvideo_gst_video_encoder_finish_subframe"
 
 ///|
-impl IsVideoEncoder with finish_subframe(self, frame : VideoCodecFrame) {
+impl IsVideoEncoder with fn finish_subframe(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_encoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_encoder_finish_subframe_method_(self_h, arg_0)
@@ -14618,27 +18275,48 @@ impl IsVideoEncoder with finish_subframe(self, frame : VideoCodecFrame) {
 }
 
 ///|
-extern "C" fn c_wrap_box_Gst_AllocationParams_gst_video_encoder_get_allocator_method__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gst_allocation_params"
+extern "C" fn c_wrap_box_Gst_AllocationParams_gst_video_encoder_get_allocator_method__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gst_allocation_params"
 
 ///|
 #borrow(self_h, out_ptrs)
-extern "C" fn c_gst_video_encoder_get_allocator_method_(self_h : @LinuxRuntime.GObjectHandle, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_gstvideo_gst_video_encoder_get_allocator"
+extern "C" fn c_gst_video_encoder_get_allocator_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_gstvideo_gst_video_encoder_get_allocator"
 
 ///|
-impl IsVideoEncoder with allocator(self) {
+impl IsVideoEncoder with fn allocator(self) {
   let self_h = self.as_gstvideo_video_encoder().0
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_video_encoder_get_allocator_method_(self_h, out_ptrs)
   @LinuxRuntime.keep_alive_gobject(self_h)
-  (@LinuxRuntime.wrap_raw_full(out_ptrs[0]).map(@Gst.Allocator::from_gobject).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Gst_AllocationParams_gst_video_encoder_get_allocator_method__1(out_ptrs[1], 1)).map(@Gst.AllocationParams::from_boxed).unwrap())
+  (
+    @LinuxRuntime.wrap_raw_full(out_ptrs[0])
+    .map(@Gst.Allocator::from_gobject)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Gst_AllocationParams_gst_video_encoder_get_allocator_method__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@Gst.AllocationParams::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_get_frame_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_get_frame"
+extern "C" fn c_gst_video_encoder_get_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_get_frame"
 
 ///|
-impl IsVideoEncoder with get_frame(self, frame_number : Int) {
+impl IsVideoEncoder with fn get_frame(self, frame_number : Int32) {
   let self_h = self.as_gstvideo_video_encoder().0
   let raw = c_gst_video_encoder_get_frame_method_(self_h, frame_number)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14647,10 +18325,13 @@ impl IsVideoEncoder with get_frame(self, frame_number : Int) {
 
 ///|
 #borrow(self_h, out_buf)
-extern "C" fn c_gst_video_encoder_get_latency_method_(self_h : @LinuxRuntime.GObjectHandle, out_buf : FixedArray[UInt64]) -> Unit = "mbt_gstvideo_gst_video_encoder_get_latency"
+extern "C" fn c_gst_video_encoder_get_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  out_buf : FixedArray[UInt64],
+) -> Unit = "mbt_gstvideo_gst_video_encoder_get_latency"
 
 ///|
-impl IsVideoEncoder with latency(self) {
+impl IsVideoEncoder with fn latency(self) {
   let self_h = self.as_gstvideo_video_encoder().0
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   c_gst_video_encoder_get_latency_method_(self_h, out_buf)
@@ -14660,10 +18341,13 @@ impl IsVideoEncoder with latency(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_encoder_get_max_encode_time_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Int64 = "mbt_gstvideo_gst_video_encoder_get_max_encode_time"
+extern "C" fn c_gst_video_encoder_get_max_encode_time_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Int64 = "mbt_gstvideo_gst_video_encoder_get_max_encode_time"
 
 ///|
-impl IsVideoEncoder with get_max_encode_time(self, frame : VideoCodecFrame) {
+impl IsVideoEncoder with fn get_max_encode_time(self, frame : VideoCodecFrame) {
   let self_h = self.as_gstvideo_video_encoder().0
   let arg_0 = frame.as_boxed()
   let raw = c_gst_video_encoder_get_max_encode_time_method_(self_h, arg_0)
@@ -14674,10 +18358,12 @@ impl IsVideoEncoder with get_max_encode_time(self, frame : VideoCodecFrame) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_get_min_force_key_unit_interval_method_(self_h : @LinuxRuntime.GObjectHandle) -> UInt64 = "mbt_gstvideo_gst_video_encoder_get_min_force_key_unit_interval"
+extern "C" fn c_gst_video_encoder_get_min_force_key_unit_interval_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> UInt64 = "mbt_gstvideo_gst_video_encoder_get_min_force_key_unit_interval"
 
 ///|
-impl IsVideoEncoder with min_force_key_unit_interval(self) {
+impl IsVideoEncoder with fn min_force_key_unit_interval(self) {
   let self_h = self.as_gstvideo_video_encoder().0
   let raw = c_gst_video_encoder_get_min_force_key_unit_interval_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14686,10 +18372,12 @@ impl IsVideoEncoder with min_force_key_unit_interval(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_get_oldest_frame_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_get_oldest_frame"
+extern "C" fn c_gst_video_encoder_get_oldest_frame_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_get_oldest_frame"
 
 ///|
-impl IsVideoEncoder with oldest_frame(self) {
+impl IsVideoEncoder with fn oldest_frame(self) {
   let self_h = self.as_gstvideo_video_encoder().0
   let raw = c_gst_video_encoder_get_oldest_frame_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14698,10 +18386,12 @@ impl IsVideoEncoder with oldest_frame(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_get_output_state_method_(self_h : @LinuxRuntime.GObjectHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_get_output_state"
+extern "C" fn c_gst_video_encoder_get_output_state_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_get_output_state"
 
 ///|
-impl IsVideoEncoder with output_state(self) {
+impl IsVideoEncoder with fn output_state(self) {
   let self_h = self.as_gstvideo_video_encoder().0
   let raw = c_gst_video_encoder_get_output_state_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14710,10 +18400,12 @@ impl IsVideoEncoder with output_state(self) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_is_qos_enabled_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstvideo_gst_video_encoder_is_qos_enabled"
+extern "C" fn c_gst_video_encoder_is_qos_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstvideo_gst_video_encoder_is_qos_enabled"
 
 ///|
-impl IsVideoEncoder with is_qos_enabled(self) {
+impl IsVideoEncoder with fn is_qos_enabled(self) {
   let self_h = self.as_gstvideo_video_encoder().0
   let raw = c_gst_video_encoder_is_qos_enabled_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14722,10 +18414,18 @@ impl IsVideoEncoder with is_qos_enabled(self) {
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_encoder_merge_tags_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> Unit = "mbt_gstvideo_gst_video_encoder_merge_tags"
+extern "C" fn c_gst_video_encoder_merge_tags_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> Unit = "mbt_gstvideo_gst_video_encoder_merge_tags"
 
 ///|
-impl IsVideoEncoder with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagMergeMode) {
+impl IsVideoEncoder with fn merge_tags(
+  self,
+  tags : @Gst.TagList?,
+  mode : @Gst.TagMergeMode,
+) {
   let self_h = self.as_gstvideo_video_encoder().0
   let arg_0 = @LinuxRuntime.boxed_or_none(tags.map(fn(x) { x.as_boxed() }))
   c_gst_video_encoder_merge_tags_method_(self_h, arg_0, mode.to_raw())
@@ -14735,10 +18435,12 @@ impl IsVideoEncoder with merge_tags(self, tags : @Gst.TagList?, mode : @Gst.TagM
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_negotiate_method_(self_h : @LinuxRuntime.GObjectHandle) -> Bool = "mbt_gstvideo_gst_video_encoder_negotiate"
+extern "C" fn c_gst_video_encoder_negotiate_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+) -> Bool = "mbt_gstvideo_gst_video_encoder_negotiate"
 
 ///|
-impl IsVideoEncoder with negotiate(self) {
+impl IsVideoEncoder with fn negotiate(self) {
   let self_h = self.as_gstvideo_video_encoder().0
   let raw = c_gst_video_encoder_negotiate_method_(self_h)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14747,10 +18449,18 @@ impl IsVideoEncoder with negotiate(self) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_video_encoder_proxy_getcaps_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_proxy_getcaps"
+extern "C" fn c_gst_video_encoder_proxy_getcaps_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_proxy_getcaps"
 
 ///|
-impl IsVideoEncoder with proxy_getcaps(self, caps : @Gst.Caps?, filter? : @Gst.Caps) {
+impl IsVideoEncoder with fn proxy_getcaps(
+  self,
+  caps : @Gst.Caps?,
+  filter? : @Gst.Caps,
+) {
   let self_h = self.as_gstvideo_video_encoder().0
   let arg_0 = @LinuxRuntime.boxed_or_none(caps.map(fn(x) { x.as_boxed() }))
   let arg_1 = @LinuxRuntime.boxed_or_none(filter.map(fn(x) { x.as_boxed() }))
@@ -14766,10 +18476,13 @@ impl IsVideoEncoder with proxy_getcaps(self, caps : @Gst.Caps?, filter? : @Gst.C
 
 ///|
 #borrow(self_h, p_0)
-extern "C" fn c_gst_video_encoder_set_headers_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_video_encoder_set_headers"
+extern "C" fn c_gst_video_encoder_set_headers_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_video_encoder_set_headers"
 
 ///|
-impl IsVideoEncoder with set_headers(self, headers : @GLib.List) {
+impl IsVideoEncoder with fn set_headers(self, headers : @GLib.List) {
   let self_h = self.as_gstvideo_video_encoder().0
   let arg_0 = headers.as_boxed()
   c_gst_video_encoder_set_headers_method_(self_h, arg_0)
@@ -14779,10 +18492,18 @@ impl IsVideoEncoder with set_headers(self, headers : @GLib.List) {
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_set_latency_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64, p_1 : UInt64) -> Unit = "mbt_gstvideo_gst_video_encoder_set_latency"
+extern "C" fn c_gst_video_encoder_set_latency_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+  p_1 : UInt64,
+) -> Unit = "mbt_gstvideo_gst_video_encoder_set_latency"
 
 ///|
-impl IsVideoEncoder with set_latency(self, min_latency : UInt64, max_latency : UInt64) {
+impl IsVideoEncoder with fn set_latency(
+  self,
+  min_latency : UInt64,
+  max_latency : UInt64,
+) {
   let self_h = self.as_gstvideo_video_encoder().0
   c_gst_video_encoder_set_latency_method_(self_h, min_latency, max_latency)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14790,10 +18511,16 @@ impl IsVideoEncoder with set_latency(self, min_latency : UInt64, max_latency : U
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_set_min_force_key_unit_interval_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstvideo_gst_video_encoder_set_min_force_key_unit_interval"
+extern "C" fn c_gst_video_encoder_set_min_force_key_unit_interval_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstvideo_gst_video_encoder_set_min_force_key_unit_interval"
 
 ///|
-impl IsVideoEncoder with set_min_force_key_unit_interval(self, interval : UInt64) {
+impl IsVideoEncoder with fn set_min_force_key_unit_interval(
+  self,
+  interval : UInt64,
+) {
   let self_h = self.as_gstvideo_video_encoder().0
   c_gst_video_encoder_set_min_force_key_unit_interval_method_(self_h, interval)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14801,10 +18528,13 @@ impl IsVideoEncoder with set_min_force_key_unit_interval(self, interval : UInt64
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_set_min_pts_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : UInt64) -> Unit = "mbt_gstvideo_gst_video_encoder_set_min_pts"
+extern "C" fn c_gst_video_encoder_set_min_pts_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : UInt64,
+) -> Unit = "mbt_gstvideo_gst_video_encoder_set_min_pts"
 
 ///|
-impl IsVideoEncoder with set_min_pts(self, min_pts : UInt64) {
+impl IsVideoEncoder with fn set_min_pts(self, min_pts : UInt64) {
   let self_h = self.as_gstvideo_video_encoder().0
   c_gst_video_encoder_set_min_pts_method_(self_h, min_pts)
   @LinuxRuntime.keep_alive_gobject(self_h)
@@ -14812,10 +18542,18 @@ impl IsVideoEncoder with set_min_pts(self, min_pts : UInt64) {
 
 ///|
 #borrow(self_h, p_0, p_1)
-extern "C" fn c_gst_video_encoder_set_output_state_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_set_output_state"
+extern "C" fn c_gst_video_encoder_set_output_state_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_encoder_set_output_state"
 
 ///|
-impl IsVideoEncoder with set_output_state(self, caps : @Gst.Caps, reference? : VideoCodecState) {
+impl IsVideoEncoder with fn set_output_state(
+  self,
+  caps : @Gst.Caps,
+  reference? : VideoCodecState,
+) {
   let self_h = self.as_gstvideo_video_encoder().0
   let arg_0 = caps.as_boxed()
   let arg_1 = @LinuxRuntime.boxed_or_none(reference.map(fn(x) { x.as_boxed() }))
@@ -14828,51 +18566,69 @@ impl IsVideoEncoder with set_output_state(self, caps : @Gst.Caps, reference? : V
 
 ///|
 #borrow(self_h)
-extern "C" fn c_gst_video_encoder_set_qos_enabled_method_(self_h : @LinuxRuntime.GObjectHandle, p_0 : Bool) -> Unit = "mbt_gstvideo_gst_video_encoder_set_qos_enabled"
+extern "C" fn c_gst_video_encoder_set_qos_enabled_method_(
+  self_h : @LinuxRuntime.GObjectHandle,
+  p_0 : Bool,
+) -> Unit = "mbt_gstvideo_gst_video_encoder_set_qos_enabled"
 
 ///|
-impl IsVideoEncoder with set_qos_enabled(self, enabled : Bool) {
+impl IsVideoEncoder with fn set_qos_enabled(self, enabled : Bool) {
   let self_h = self.as_gstvideo_video_encoder().0
   c_gst_video_encoder_set_qos_enabled_method_(self_h, enabled)
   @LinuxRuntime.keep_alive_gobject(self_h)
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoEncoder with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoEncoder with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoEncoder with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoEncoder with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoEncoder::tap(self : VideoEncoder, f : (VideoEncoder) -> Unit raise?) -> VideoEncoder raise? {
+pub fn VideoEncoder::tap(
+  self : VideoEncoder,
+  f : (VideoEncoder) -> Unit raise?,
+) -> VideoEncoder raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoEncoder with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoEncoder with fn from_gobject(h) {
   VideoEncoder(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoEncoder with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoEncoder with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoEncoder_get_type())
 }
 
 ///|
-pub extend VideoEncoder with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoEncoder with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoEncoder` or a subtype (implements it, for interfaces).
-pub fn[S : @LinuxRuntime.IsGObject] VideoEncoder::cast(obj : S) -> VideoEncoder? {
+pub fn[S : @LinuxRuntime.IsGObject] VideoEncoder::cast(
+  obj : S,
+) -> VideoEncoder? {
   @LinuxRuntime.cast(obj)
 }
 
 ///|
-pub impl Eq for VideoEncoder with equal(self, other) {
+pub impl Eq for VideoEncoder with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -14880,7 +18636,7 @@ pub impl Eq for VideoEncoder with equal(self, other) {
 pub extend VideoEncoder with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoEncoder with hash_combine(self, hasher) {
+pub impl Hash for VideoEncoder with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -14888,7 +18644,7 @@ pub impl Hash for VideoEncoder with hash_combine(self, hasher) {
 pub extend VideoEncoder with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoEncoder with output(self, logger) {
+pub impl Show for VideoEncoder with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -14896,7 +18652,7 @@ pub impl Show for VideoEncoder with output(self, logger) {
 pub extend VideoEncoder with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoEncoder with to_repr(self) {
+pub impl @debug.Debug for VideoEncoder with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -14904,15 +18660,38 @@ pub impl @debug.Debug for VideoEncoder with to_repr(self) {
 pub extend VideoEncoder with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoEncoder for VideoEncoder with as_gstvideo_video_encoder(self) {
+pub impl IsVideoEncoder for VideoEncoder with fn as_gstvideo_video_encoder(self) {
   self
 }
 
 ///|
-pub extend VideoEncoder with IsVideoEncoder::{as_gstvideo_video_encoder, allocate_output_buffer, allocate_output_frame, finish_frame, finish_subframe, allocator, get_frame, latency, get_max_encode_time, min_force_key_unit_interval, oldest_frame, output_state, is_qos_enabled, merge_tags, negotiate, proxy_getcaps, set_headers, set_latency, set_min_force_key_unit_interval, set_min_pts, set_output_state, set_qos_enabled}
+pub extend VideoEncoder with IsVideoEncoder::{
+  as_gstvideo_video_encoder,
+  allocate_output_buffer,
+  allocate_output_frame,
+  finish_frame,
+  finish_subframe,
+  allocator,
+  get_frame,
+  latency,
+  get_max_encode_time,
+  min_force_key_unit_interval,
+  oldest_frame,
+  output_state,
+  is_qos_enabled,
+  merge_tags,
+  negotiate,
+  proxy_getcaps,
+  set_headers,
+  set_latency,
+  set_min_force_key_unit_interval,
+  set_min_pts,
+  set_output_state,
+  set_qos_enabled,
+}
 
 ///|
-pub impl @Gst.IsElement for VideoEncoder with as_gst_element(self) {
+pub impl @Gst.IsElement for VideoEncoder with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -14922,8 +18701,18 @@ pub impl @Gst.IsElement for VideoEncoder with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn VideoEncoder::connect_no_more_pads(self : VideoEncoder, f : (VideoEncoder) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn VideoEncoder::connect_no_more_pads(
+  self : VideoEncoder,
+  f : (VideoEncoder) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -14932,23 +18721,108 @@ pub fn VideoEncoder::connect_no_more_pads(self : VideoEncoder, f : (VideoEncoder
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn VideoEncoder::connect_pad_added(self : VideoEncoder, f : (VideoEncoder, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoEncoder::connect_pad_added(
+  self : VideoEncoder,
+  f : (VideoEncoder, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn VideoEncoder::connect_pad_removed(self : VideoEncoder, f : (VideoEncoder, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoEncoder::connect_pad_removed(
+  self : VideoEncoder,
+  f : (VideoEncoder, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoEncoder with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend VideoEncoder with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoEncoder with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoEncoder with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -14958,23 +18832,68 @@ pub impl @Gst.IsObject for VideoEncoder with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoEncoder::connect_deep_notify(self : VideoEncoder, f : (VideoEncoder, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoEncoder::connect_deep_notify(
+  self : VideoEncoder,
+  f : (VideoEncoder, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoEncoder with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoEncoder with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoEncoder with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoEncoder with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoEncoder with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoEncoder with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoEncoder with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoEncoder with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -14983,20 +18902,58 @@ pub impl @GObject.IsObject for VideoEncoder with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoEncoder::connect_notify(self : VideoEncoder, f : (VideoEncoder, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoEncoder::connect_notify(
+  self : VideoEncoder,
+  f : (VideoEncoder, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(VideoEncoder::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoEncoder with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoEncoder with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
-pub impl @Gst.IsPreset for VideoEncoder with as_gst_preset(self) {
+pub impl @Gst.IsPreset for VideoEncoder with fn as_gst_preset(self) {
   @Gst.Preset::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoEncoder with @Gst.IsPreset::{as_gst_preset, delete_preset, get_meta, preset_names, property_names, is_editable, load_preset, rename_preset, save_preset, set_meta}
+pub extend VideoEncoder with @Gst.IsPreset::{
+  as_gst_preset,
+  delete_preset,
+  get_meta,
+  preset_names,
+  property_names,
+  is_editable,
+  load_preset,
+  rename_preset,
+  save_preset,
+  set_meta,
+}
 
 ///|
 /// Provides useful functions and a base class for video filters.
@@ -15010,36 +18967,49 @@ extern "C" fn c_VideoFilter_get_type() -> UInt64 = "mbt_gstvideo_gst_video_filte
 ///|
 /// Methods of `VideoFilter`, available on it and every subtype; `as_gstvideo_video_filter` upcasts.
 pub(open) trait IsVideoFilter: @GstBase.IsBaseTransform {
-  as_gstvideo_video_filter(Self) -> VideoFilter
+  fn as_gstvideo_video_filter(Self) -> VideoFilter
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoFilter with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoFilter with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoFilter with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoFilter with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoFilter::tap(self : VideoFilter, f : (VideoFilter) -> Unit raise?) -> VideoFilter raise? {
+pub fn VideoFilter::tap(
+  self : VideoFilter,
+  f : (VideoFilter) -> Unit raise?,
+) -> VideoFilter raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoFilter with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoFilter with fn from_gobject(h) {
   VideoFilter(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoFilter with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoFilter with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoFilter_get_type())
 }
 
 ///|
-pub extend VideoFilter with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoFilter with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoFilter` or a subtype (implements it, for interfaces).
@@ -15048,7 +19018,7 @@ pub fn[S : @LinuxRuntime.IsGObject] VideoFilter::cast(obj : S) -> VideoFilter? {
 }
 
 ///|
-pub impl Eq for VideoFilter with equal(self, other) {
+pub impl Eq for VideoFilter with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -15056,7 +19026,7 @@ pub impl Eq for VideoFilter with equal(self, other) {
 pub extend VideoFilter with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoFilter with hash_combine(self, hasher) {
+pub impl Hash for VideoFilter with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -15064,7 +19034,7 @@ pub impl Hash for VideoFilter with hash_combine(self, hasher) {
 pub extend VideoFilter with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoFilter with output(self, logger) {
+pub impl Show for VideoFilter with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -15072,7 +19042,7 @@ pub impl Show for VideoFilter with output(self, logger) {
 pub extend VideoFilter with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoFilter with to_repr(self) {
+pub impl @debug.Debug for VideoFilter with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -15080,7 +19050,7 @@ pub impl @debug.Debug for VideoFilter with to_repr(self) {
 pub extend VideoFilter with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoFilter for VideoFilter with as_gstvideo_video_filter(self) {
+pub impl IsVideoFilter for VideoFilter with fn as_gstvideo_video_filter(self) {
   self
 }
 
@@ -15088,15 +19058,34 @@ pub impl IsVideoFilter for VideoFilter with as_gstvideo_video_filter(self) {
 pub extend VideoFilter with IsVideoFilter::{as_gstvideo_video_filter}
 
 ///|
-pub impl @GstBase.IsBaseTransform for VideoFilter with as_gstbase_base_transform(self) {
+pub impl @GstBase.IsBaseTransform for VideoFilter with fn as_gstbase_base_transform(
+  self,
+) {
   @GstBase.BaseTransform::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoFilter with @GstBase.IsBaseTransform::{as_gstbase_base_transform, allocator, buffer_pool, is_in_place, is_passthrough, is_qos_enabled, reconfigure, reconfigure_sink, reconfigure_src, set_gap_aware, set_in_place, set_passthrough, set_prefer_passthrough, set_qos_enabled, update_qos, update_src_caps}
+pub extend VideoFilter with @GstBase.IsBaseTransform::{
+  as_gstbase_base_transform,
+  allocator,
+  buffer_pool,
+  is_in_place,
+  is_passthrough,
+  is_qos_enabled,
+  reconfigure,
+  reconfigure_sink,
+  reconfigure_src,
+  set_gap_aware,
+  set_in_place,
+  set_passthrough,
+  set_prefer_passthrough,
+  set_qos_enabled,
+  update_qos,
+  update_src_caps,
+}
 
 ///|
-pub impl @Gst.IsElement for VideoFilter with as_gst_element(self) {
+pub impl @Gst.IsElement for VideoFilter with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -15106,8 +19095,18 @@ pub impl @Gst.IsElement for VideoFilter with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn VideoFilter::connect_no_more_pads(self : VideoFilter, f : (VideoFilter) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn VideoFilter::connect_no_more_pads(
+  self : VideoFilter,
+  f : (VideoFilter) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) {
+      f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)))
+    },
+    after?,
+  )
 }
 
 ///|
@@ -15116,23 +19115,108 @@ pub fn VideoFilter::connect_no_more_pads(self : VideoFilter, f : (VideoFilter) -
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn VideoFilter::connect_pad_added(self : VideoFilter, f : (VideoFilter, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoFilter::connect_pad_added(
+  self : VideoFilter,
+  f : (VideoFilter, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn VideoFilter::connect_pad_removed(self : VideoFilter, f : (VideoFilter, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoFilter::connect_pad_removed(
+  self : VideoFilter,
+  f : (VideoFilter, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoFilter with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend VideoFilter with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoFilter with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoFilter with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -15142,23 +19226,68 @@ pub impl @Gst.IsObject for VideoFilter with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoFilter::connect_deep_notify(self : VideoFilter, f : (VideoFilter, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoFilter::connect_deep_notify(
+  self : VideoFilter,
+  f : (VideoFilter, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoFilter with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoFilter with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoFilter with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoFilter with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoFilter with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoFilter with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoFilter with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoFilter with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -15167,12 +19296,39 @@ pub impl @GObject.IsObject for VideoFilter with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoFilter::connect_notify(self : VideoFilter, f : (VideoFilter, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoFilter::connect_notify(
+  self : VideoFilter,
+  f : (VideoFilter, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(VideoFilter::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoFilter with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoFilter with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 /// Provides useful functions and a base class for video sinks.
@@ -15186,36 +19342,49 @@ extern "C" fn c_VideoSink_get_type() -> UInt64 = "mbt_gstvideo_gst_video_sink_ge
 ///|
 /// Methods of `VideoSink`, available on it and every subtype; `as_gstvideo_video_sink` upcasts.
 pub(open) trait IsVideoSink: @GstBase.IsBaseSink {
-  as_gstvideo_video_sink(Self) -> VideoSink
+  fn as_gstvideo_video_sink(Self) -> VideoSink
 }
 
 ///|
-pub impl @LinuxRuntime.IsGObject for VideoSink with as_gobject(self) {
+pub impl @LinuxRuntime.IsGObject for VideoSink with fn as_gobject(self) {
   self.0
 }
 
 ///|
-pub extend VideoSink with @LinuxRuntime.IsGObject::{as_gobject, type_name, is_a, ref_count, is_floating, addr}
+pub extend VideoSink with @LinuxRuntime.IsGObject::{
+  as_gobject,
+  type_name,
+  is_a,
+  ref_count,
+  is_floating,
+  addr,
+}
 
 ///|
 /// Run `f(self)` for side effects and return `self` for fluent chaining.
-pub fn VideoSink::tap(self : VideoSink, f : (VideoSink) -> Unit raise?) -> VideoSink raise? {
+pub fn VideoSink::tap(
+  self : VideoSink,
+  f : (VideoSink) -> Unit raise?,
+) -> VideoSink raise? {
   f(self)
   self
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoSink with from_gobject(h) {
+pub impl @LinuxRuntime.GObjectClass for VideoSink with fn from_gobject(h) {
   VideoSink(h)
 }
 
 ///|
-pub impl @LinuxRuntime.GObjectClass for VideoSink with static_gtype() {
+pub impl @LinuxRuntime.GObjectClass for VideoSink with fn static_gtype() {
   @LinuxRuntime.GType::from_raw(c_VideoSink_get_type())
 }
 
 ///|
-pub extend VideoSink with @LinuxRuntime.GObjectClass::{from_gobject, static_gtype}
+pub extend VideoSink with @LinuxRuntime.GObjectClass::{
+  from_gobject,
+  static_gtype,
+}
 
 ///|
 /// Checked downcast: `Some` when the runtime type of `obj` is `VideoSink` or a subtype (implements it, for interfaces).
@@ -15224,7 +19393,7 @@ pub fn[S : @LinuxRuntime.IsGObject] VideoSink::cast(obj : S) -> VideoSink? {
 }
 
 ///|
-pub impl Eq for VideoSink with equal(self, other) {
+pub impl Eq for VideoSink with fn equal(self, other) {
   self.0 == other.0
 }
 
@@ -15232,7 +19401,7 @@ pub impl Eq for VideoSink with equal(self, other) {
 pub extend VideoSink with Eq::{equal, not_equal}
 
 ///|
-pub impl Hash for VideoSink with hash_combine(self, hasher) {
+pub impl Hash for VideoSink with fn hash_combine(self, hasher) {
   hasher.combine(self.0)
 }
 
@@ -15240,7 +19409,7 @@ pub impl Hash for VideoSink with hash_combine(self, hasher) {
 pub extend VideoSink with Hash::{hash_combine, hash}
 
 ///|
-pub impl Show for VideoSink with output(self, logger) {
+pub impl Show for VideoSink with fn output(self, logger) {
   logger.write_string(self.0.to_string())
 }
 
@@ -15248,7 +19417,7 @@ pub impl Show for VideoSink with output(self, logger) {
 pub extend VideoSink with Show::{output, to_string}
 
 ///|
-pub impl @debug.Debug for VideoSink with to_repr(self) {
+pub impl @debug.Debug for VideoSink with fn to_repr(self) {
   @debug.Repr::literal(self.to_string())
 }
 
@@ -15256,7 +19425,7 @@ pub impl @debug.Debug for VideoSink with to_repr(self) {
 pub extend VideoSink with @debug.Debug::{to_repr}
 
 ///|
-pub impl IsVideoSink for VideoSink with as_gstvideo_video_sink(self) {
+pub impl IsVideoSink for VideoSink with fn as_gstvideo_video_sink(self) {
   self
 }
 
@@ -15264,15 +19433,49 @@ pub impl IsVideoSink for VideoSink with as_gstvideo_video_sink(self) {
 pub extend VideoSink with IsVideoSink::{as_gstvideo_video_sink}
 
 ///|
-pub impl @GstBase.IsBaseSink for VideoSink with as_gstbase_base_sink(self) {
+pub impl @GstBase.IsBaseSink for VideoSink with fn as_gstbase_base_sink(self) {
   @GstBase.BaseSink::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoSink with @GstBase.IsBaseSink::{as_gstbase_base_sink, do_preroll, blocksize, drop_out_of_segment, last_sample, latency, max_bitrate, max_lateness, processing_deadline, render_delay, stats, sync, throttle_time, ts_offset, is_async_enabled, is_last_sample_enabled, is_qos_enabled, query_latency, set_async_enabled, set_blocksize, set_drop_out_of_segment, set_last_sample_enabled, set_max_bitrate, set_max_lateness, set_processing_deadline, set_qos_enabled, set_render_delay, set_sync, set_throttle_time, set_ts_offset, wait, wait_clock, wait_preroll}
+pub extend VideoSink with @GstBase.IsBaseSink::{
+  as_gstbase_base_sink,
+  do_preroll,
+  blocksize,
+  drop_out_of_segment,
+  last_sample,
+  latency,
+  max_bitrate,
+  max_lateness,
+  processing_deadline,
+  render_delay,
+  stats,
+  sync,
+  throttle_time,
+  ts_offset,
+  is_async_enabled,
+  is_last_sample_enabled,
+  is_qos_enabled,
+  query_latency,
+  set_async_enabled,
+  set_blocksize,
+  set_drop_out_of_segment,
+  set_last_sample_enabled,
+  set_max_bitrate,
+  set_max_lateness,
+  set_processing_deadline,
+  set_qos_enabled,
+  set_render_delay,
+  set_sync,
+  set_throttle_time,
+  set_ts_offset,
+  wait,
+  wait_clock,
+  wait_preroll,
+}
 
 ///|
-pub impl @Gst.IsElement for VideoSink with as_gst_element(self) {
+pub impl @Gst.IsElement for VideoSink with fn as_gst_element(self) {
   @Gst.Element::from_gobject(self.0)
 }
 
@@ -15282,8 +19485,16 @@ pub impl @Gst.IsElement for VideoSink with as_gst_element(self) {
 /// the streaming thread.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::no-more-pads>
-pub fn VideoSink::connect_no_more_pads(self : VideoSink, f : (VideoSink) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_no_more_pads(self, fn(s) { f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) }, after?)
+pub fn VideoSink::connect_no_more_pads(
+  self : VideoSink,
+  f : (VideoSink) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_no_more_pads(
+    self,
+    fn(s) { f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s))) },
+    after?,
+  )
 }
 
 ///|
@@ -15292,23 +19503,108 @@ pub fn VideoSink::connect_no_more_pads(self : VideoSink, f : (VideoSink) -> Unit
 /// mind that if you add new elements to the pipeline in the signal handler
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-added>
-pub fn VideoSink::connect_pad_added(self : VideoSink, f : (VideoSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_added(self, fn(s, a_0) { f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoSink::connect_pad_added(
+  self : VideoSink,
+  f : (VideoSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_added(
+    self,
+    fn(s, a_0) {
+      f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
 /// a #GstPad has been removed from the element
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstelement.html#GstElement::pad-removed>
-pub fn VideoSink::connect_pad_removed(self : VideoSink, f : (VideoSink, @Gst.Pad) -> Unit, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsElement::connect_pad_removed(self, fn(s, a_0) { f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, after?)
+pub fn VideoSink::connect_pad_removed(
+  self : VideoSink,
+  f : (VideoSink, @Gst.Pad) -> Unit,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsElement::connect_pad_removed(
+    self,
+    fn(s, a_0) {
+      f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    after?,
+  )
 }
 
 ///|
-pub extend VideoSink with @Gst.IsElement::{as_gst_element, abort_state, add_pad, add_property_deep_notify_watch, add_property_notify_watch, call_async, change_state, continue_state, create_all_pads, decorate_stream_id, foreach_pad, foreach_sink_pad, foreach_src_pad, base_time, bus, clock, get_compatible_pad, get_compatible_pad_template, get_context, get_context_unlocked, current_clock_time, current_running_time, factory, get_metadata, get_pad_template, pad_template_list, get_request_pad, start_time, get_state, get_static_pad, is_locked_state, iterate_pads, iterate_sink_pads, iterate_src_pads, link, link_filtered, link_pads, link_pads_filtered, link_pads_full, lost_state, no_more_pads, post_message, provide_clock, query, query_convert, query_duration, query_position, release_request_pad, remove_pad, remove_property_notify_watch, request_pad, request_pad_simple, seek, seek_simple, set_base_time, set_bus, set_clock, set_context, set_locked_state, set_start_time, set_state, sync_state_with_parent, unlink, unlink_pads}
+pub extend VideoSink with @Gst.IsElement::{
+  as_gst_element,
+  abort_state,
+  add_pad,
+  add_property_deep_notify_watch,
+  add_property_notify_watch,
+  call_async,
+  change_state,
+  continue_state,
+  create_all_pads,
+  decorate_stream_id,
+  foreach_pad,
+  foreach_sink_pad,
+  foreach_src_pad,
+  base_time,
+  bus,
+  clock,
+  get_compatible_pad,
+  get_compatible_pad_template,
+  get_context,
+  get_context_unlocked,
+  current_clock_time,
+  current_running_time,
+  factory,
+  get_metadata,
+  get_pad_template,
+  pad_template_list,
+  get_request_pad,
+  start_time,
+  get_state,
+  get_static_pad,
+  is_locked_state,
+  iterate_pads,
+  iterate_sink_pads,
+  iterate_src_pads,
+  link,
+  link_filtered,
+  link_pads,
+  link_pads_filtered,
+  link_pads_full,
+  lost_state,
+  no_more_pads,
+  post_message,
+  provide_clock,
+  query,
+  query_convert,
+  query_duration,
+  query_position,
+  release_request_pad,
+  remove_pad,
+  remove_property_notify_watch,
+  request_pad,
+  request_pad_simple,
+  seek,
+  seek_simple,
+  set_base_time,
+  set_bus,
+  set_clock,
+  set_context,
+  set_locked_state,
+  set_start_time,
+  set_state,
+  sync_state_with_parent,
+  unlink,
+  unlink_pads,
+}
 
 ///|
-pub impl @Gst.IsObject for VideoSink with as_gst_object(self) {
+pub impl @Gst.IsObject for VideoSink with fn as_gst_object(self) {
   @Gst.Object::from_gobject(self.0)
 }
 
@@ -15318,23 +19614,68 @@ pub impl @Gst.IsObject for VideoSink with as_gst_object(self) {
 /// the elements contained in that bin.
 ///
 /// Docs: <https://gstreamer.freedesktop.org/documentation/gstreamer/gstobject.html#GstObject::deep-notify>
-pub fn VideoSink::connect_deep_notify(self : VideoSink, f : (VideoSink, @Gst.Object, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @Gst.IsObject::connect_deep_notify(self, fn(s, a_0, a_1) { f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0, a_1) }, detail?, after?)
+pub fn VideoSink::connect_deep_notify(
+  self : VideoSink,
+  f : (VideoSink, @Gst.Object, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @Gst.IsObject::connect_deep_notify(
+    self,
+    fn(s, a_0, a_1) {
+      f(
+        VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)),
+        a_0,
+        a_1,
+      )
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoSink with @Gst.IsObject::{as_gst_object, add_control_binding, default_error, get_control_binding, control_rate, name, parent, path_string, get_value, has_active_control_bindings, has_ancestor, has_as_ancestor, has_as_parent, ref_, remove_control_binding, set_control_binding_disabled, set_control_bindings_disabled, set_control_rate, set_name, set_parent, suggest_next_sync, sync_values, unparent, unref}
+pub extend VideoSink with @Gst.IsObject::{
+  as_gst_object,
+  add_control_binding,
+  default_error,
+  get_control_binding,
+  control_rate,
+  name,
+  parent,
+  path_string,
+  get_value,
+  has_active_control_bindings,
+  has_ancestor,
+  has_as_ancestor,
+  has_as_parent,
+  ref_,
+  remove_control_binding,
+  set_control_binding_disabled,
+  set_control_bindings_disabled,
+  set_control_rate,
+  set_name,
+  set_parent,
+  suggest_next_sync,
+  sync_values,
+  unparent,
+  unref,
+}
 
 ///|
-pub impl @GObject.IsInitiallyUnowned for VideoSink with as_gobject_initially_unowned(self) {
+pub impl @GObject.IsInitiallyUnowned for VideoSink with fn as_gobject_initially_unowned(
+  self,
+) {
   @GObject.InitiallyUnowned::from_gobject(self.0)
 }
 
 ///|
-pub extend VideoSink with @GObject.IsInitiallyUnowned::{as_gobject_initially_unowned}
+pub extend VideoSink with @GObject.IsInitiallyUnowned::{
+  as_gobject_initially_unowned,
+}
 
 ///|
-pub impl @GObject.IsObject for VideoSink with as_gobject_object(self) {
+pub impl @GObject.IsObject for VideoSink with fn as_gobject_object(self) {
   @GObject.Object::from_gobject(self.0)
 }
 
@@ -15343,12 +19684,39 @@ pub impl @GObject.IsObject for VideoSink with as_gobject_object(self) {
 /// its value set through g_object_set_property(), g_object_set(), et al.
 ///
 /// Docs: <https://docs.gtk.org/gobject/signal.Object.notify.html>
-pub fn VideoSink::connect_notify(self : VideoSink, f : (VideoSink, @GObject.ParamSpec) -> Unit, detail? : String, after? : Bool) -> @LinuxRuntime.SignalHandlerId {
-  @GObject.IsObject::connect_notify(self, fn(s, a_0) { f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0) }, detail?, after?)
+pub fn VideoSink::connect_notify(
+  self : VideoSink,
+  f : (VideoSink, @GObject.ParamSpec) -> Unit,
+  detail? : String,
+  after? : Bool,
+) -> @LinuxRuntime.SignalHandlerId {
+  @GObject.IsObject::connect_notify(
+    self,
+    fn(s, a_0) {
+      f(VideoSink::from_gobject(@LinuxRuntime.IsGObject::as_gobject(s)), a_0)
+    },
+    detail?,
+    after?,
+  )
 }
 
 ///|
-pub extend VideoSink with @GObject.IsObject::{as_gobject_object, bind_property, bind_property_with_closures, force_floating, freeze_notify, get_property, gir_is_floating, notify, notify_by_pspec, ref_sink, run_dispose, set_property, thaw_notify, watch_closure}
+pub extend VideoSink with @GObject.IsObject::{
+  as_gobject_object,
+  bind_property,
+  bind_property_with_closures,
+  force_floating,
+  freeze_notify,
+  get_property,
+  gir_is_floating,
+  notify,
+  notify_by_pspec,
+  ref_sink,
+  run_dispose,
+  set_property,
+  thaw_notify,
+  watch_closure,
+}
 
 ///|
 extern "C" fn c_gst_ancillary_meta_api_get_type_function_() -> UInt64 = "mbt_gstvideo_gst_ancillary_meta_api_get_type"
@@ -15361,7 +19729,9 @@ pub fn ancillary_meta_api_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_add_ancillary_meta_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_ancillary_meta"
+extern "C" fn c_gst_buffer_add_ancillary_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_ancillary_meta"
 
 ///|
 /// Adds a new #GstAncillaryMeta to the @buffer. The caller is responsible for setting the appropriate
@@ -15378,14 +19748,29 @@ pub fn buffer_add_ancillary_meta(buffer : @Gst.Buffer) -> AncillaryMeta {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_add_video_afd_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Byte, p_2 : Int, p_3 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_afd_meta"
+extern "C" fn c_gst_buffer_add_video_afd_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Byte,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_afd_meta"
 
 ///|
 /// Attaches #GstVideoAFDMeta metadata to @buffer with the given
 /// parameters.
-pub fn buffer_add_video_afd_meta(buffer : @Gst.Buffer, field : Byte, spec : VideoAFDSpec, afd : VideoAFDValue) -> VideoAFDMeta {
+pub fn buffer_add_video_afd_meta(
+  buffer : @Gst.Buffer,
+  field : Byte,
+  spec : VideoAFDSpec,
+  afd : VideoAFDValue,
+) -> VideoAFDMeta {
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_buffer_add_video_afd_meta_function_(arg_0, field, spec.to_raw(), afd.to_raw())
+  let raw = c_gst_buffer_add_video_afd_meta_function_(
+    arg_0,
+    field,
+    spec.to_raw(),
+    afd.to_raw(),
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoAFDMeta::from_boxed(h)
@@ -15395,31 +19780,52 @@ pub fn buffer_add_video_afd_meta(buffer : @Gst.Buffer, field : Byte, spec : Vide
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_add_video_affine_transformation_meta_function_(p_0 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_affine_transformation_meta"
+extern "C" fn c_gst_buffer_add_video_affine_transformation_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_affine_transformation_meta"
 
 ///|
 /// Attaches GstVideoAffineTransformationMeta metadata to @buffer with
 /// the given parameters.
-pub fn buffer_add_video_affine_transformation_meta(buffer : @Gst.Buffer) -> VideoAffineTransformationMeta {
+pub fn buffer_add_video_affine_transformation_meta(
+  buffer : @Gst.Buffer,
+) -> VideoAffineTransformationMeta {
   let arg_0 = buffer.as_boxed()
   let raw = c_gst_buffer_add_video_affine_transformation_meta_function_(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoAffineTransformationMeta::from_boxed(h)
-    None => abort("unexpected NULL from gst_buffer_add_video_affine_transformation_meta")
+    None =>
+      abort(
+        "unexpected NULL from gst_buffer_add_video_affine_transformation_meta",
+      )
   }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_add_video_bar_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Byte, p_2 : Bool, p_3 : UInt, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_bar_meta"
+extern "C" fn c_gst_buffer_add_video_bar_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Byte,
+  p_2 : Bool,
+  p_3 : UInt32,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_bar_meta"
 
 ///|
 /// Attaches #GstVideoBarMeta metadata to @buffer with the given
 /// parameters.
-pub fn buffer_add_video_bar_meta(buffer : @Gst.Buffer, field : Byte, is_letterbox : Bool, bar_data1 : UInt, bar_data2 : UInt) -> VideoBarMeta {
+pub fn buffer_add_video_bar_meta(
+  buffer : @Gst.Buffer,
+  field : Byte,
+  is_letterbox : Bool,
+  bar_data1 : UInt32,
+  bar_data2 : UInt32,
+) -> VideoBarMeta {
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_buffer_add_video_bar_meta_function_(arg_0, field, is_letterbox, bar_data1, bar_data2)
+  let raw = c_gst_buffer_add_video_bar_meta_function_(
+    arg_0, field, is_letterbox, bar_data1, bar_data2,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoBarMeta::from_boxed(h)
@@ -15429,15 +19835,27 @@ pub fn buffer_add_video_bar_meta(buffer : @Gst.Buffer, field : Byte, is_letterbo
 
 ///|
 #borrow(p_0, p_2)
-extern "C" fn c_gst_buffer_add_video_caption_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : Bytes) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_caption_meta"
+extern "C" fn c_gst_buffer_add_video_caption_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : Bytes,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_caption_meta"
 
 ///|
 /// Attaches #GstVideoCaptionMeta metadata to @buffer with the given
 /// parameters.
-pub fn buffer_add_video_caption_meta(buffer : @Gst.Buffer, caption_type : VideoCaptionType, data : Bytes) -> VideoCaptionMeta {
+pub fn buffer_add_video_caption_meta(
+  buffer : @Gst.Buffer,
+  caption_type : VideoCaptionType,
+  data : Bytes,
+) -> VideoCaptionMeta {
   let arg_0 = buffer.as_boxed()
   let arg_2 = data
-  let raw = c_gst_buffer_add_video_caption_meta_function_(arg_0, caption_type.to_raw(), arg_2)
+  let raw = c_gst_buffer_add_video_caption_meta_function_(
+    arg_0,
+    caption_type.to_raw(),
+    arg_2,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_bytes(arg_2)
   match @LinuxRuntime.adopt_boxed(raw) {
@@ -15448,85 +19866,153 @@ pub fn buffer_add_video_caption_meta(buffer : @Gst.Buffer, caption_type : VideoC
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_buffer_add_video_overlay_composition_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_overlay_composition_meta"
+extern "C" fn c_gst_buffer_add_video_overlay_composition_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_overlay_composition_meta"
 
 ///|
 /// Sets an overlay composition on a buffer. The buffer will obtain its own
 /// reference to the composition, meaning this function does not take ownership
 /// of @comp.
-pub fn buffer_add_video_overlay_composition_meta(buf : @Gst.Buffer, comp? : VideoOverlayComposition) -> VideoOverlayCompositionMeta {
+pub fn buffer_add_video_overlay_composition_meta(
+  buf : @Gst.Buffer,
+  comp? : VideoOverlayComposition,
+) -> VideoOverlayCompositionMeta {
   let arg_0 = buf.as_boxed()
   let arg_1 = @LinuxRuntime.boxed_or_none(comp.map(fn(x) { x.as_boxed() }))
-  let raw = c_gst_buffer_add_video_overlay_composition_meta_function_(arg_0, arg_1)
+  let raw = c_gst_buffer_add_video_overlay_composition_meta_function_(
+    arg_0, arg_1,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoOverlayCompositionMeta::from_boxed(h)
-    None => abort("unexpected NULL from gst_buffer_add_video_overlay_composition_meta")
+    None =>
+      abort(
+        "unexpected NULL from gst_buffer_add_video_overlay_composition_meta",
+      )
   }
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_buffer_add_video_region_of_interest_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : String, p_2 : UInt, p_3 : UInt, p_4 : UInt, p_5 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_region_of_interest_meta"
+extern "C" fn c_gst_buffer_add_video_region_of_interest_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : String,
+  p_2 : UInt32,
+  p_3 : UInt32,
+  p_4 : UInt32,
+  p_5 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_region_of_interest_meta"
 
 ///|
 /// Attaches #GstVideoRegionOfInterestMeta metadata to @buffer with the given
 /// parameters.
-pub fn buffer_add_video_region_of_interest_meta(buffer : @Gst.Buffer, roi_type : String, x : UInt, y : UInt, w : UInt, h : UInt) -> VideoRegionOfInterestMeta {
+pub fn buffer_add_video_region_of_interest_meta(
+  buffer : @Gst.Buffer,
+  roi_type : String,
+  x : UInt32,
+  y : UInt32,
+  w : UInt32,
+  h : UInt32,
+) -> VideoRegionOfInterestMeta {
   let arg_0 = buffer.as_boxed()
   let arg_1 = roi_type
-  let raw = c_gst_buffer_add_video_region_of_interest_meta_function_(arg_0, arg_1, x, y, w, h)
+  let raw = c_gst_buffer_add_video_region_of_interest_meta_function_(
+    arg_0, arg_1, x, y, w, h,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_string(arg_1)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoRegionOfInterestMeta::from_boxed(h)
-    None => abort("unexpected NULL from gst_buffer_add_video_region_of_interest_meta")
+    None =>
+      abort("unexpected NULL from gst_buffer_add_video_region_of_interest_meta")
   }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_add_video_region_of_interest_meta_id_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt, p_2 : UInt, p_3 : UInt, p_4 : UInt, p_5 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_region_of_interest_meta_id"
+extern "C" fn c_gst_buffer_add_video_region_of_interest_meta_id_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+  p_4 : UInt32,
+  p_5 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_region_of_interest_meta_id"
 
 ///|
 /// Attaches #GstVideoRegionOfInterestMeta metadata to @buffer with the given
 /// parameters.
-pub fn buffer_add_video_region_of_interest_meta_id(buffer : @Gst.Buffer, roi_type : UInt, x : UInt, y : UInt, w : UInt, h : UInt) -> VideoRegionOfInterestMeta {
+pub fn buffer_add_video_region_of_interest_meta_id(
+  buffer : @Gst.Buffer,
+  roi_type : UInt32,
+  x : UInt32,
+  y : UInt32,
+  w : UInt32,
+  h : UInt32,
+) -> VideoRegionOfInterestMeta {
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_buffer_add_video_region_of_interest_meta_id_function_(arg_0, roi_type, x, y, w, h)
+  let raw = c_gst_buffer_add_video_region_of_interest_meta_id_function_(
+    arg_0, roi_type, x, y, w, h,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoRegionOfInterestMeta::from_boxed(h)
-    None => abort("unexpected NULL from gst_buffer_add_video_region_of_interest_meta_id")
+    None =>
+      abort(
+        "unexpected NULL from gst_buffer_add_video_region_of_interest_meta_id",
+      )
   }
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_add_video_sei_user_data_unregistered_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Byte, p_2 : Byte, p_3 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_sei_user_data_unregistered_meta"
+extern "C" fn c_gst_buffer_add_video_sei_user_data_unregistered_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Byte,
+  p_2 : Byte,
+  p_3 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_sei_user_data_unregistered_meta"
 
 ///|
 /// Attaches #GstVideoSEIUserDataUnregisteredMeta metadata to @buffer with the given
 /// parameters.
-pub fn buffer_add_video_sei_user_data_unregistered_meta(buffer : @Gst.Buffer, uuid : Byte, data : Byte, size : UInt64) -> VideoSEIUserDataUnregisteredMeta {
+pub fn buffer_add_video_sei_user_data_unregistered_meta(
+  buffer : @Gst.Buffer,
+  uuid : Byte,
+  data : Byte,
+  size : UInt64,
+) -> VideoSEIUserDataUnregisteredMeta {
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_buffer_add_video_sei_user_data_unregistered_meta_function_(arg_0, uuid, data, size)
+  let raw = c_gst_buffer_add_video_sei_user_data_unregistered_meta_function_(
+    arg_0, uuid, data, size,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => VideoSEIUserDataUnregisteredMeta::from_boxed(h)
-    None => abort("unexpected NULL from gst_buffer_add_video_sei_user_data_unregistered_meta")
+    None =>
+      abort(
+        "unexpected NULL from gst_buffer_add_video_sei_user_data_unregistered_meta",
+      )
   }
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_buffer_add_video_time_code_meta_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_time_code_meta"
+extern "C" fn c_gst_buffer_add_video_time_code_meta_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_time_code_meta"
 
 ///|
 /// Attaches #GstVideoTimeCodeMeta metadata to @buffer with the given
 /// parameters.
-pub fn buffer_add_video_time_code_meta(buffer : @Gst.Buffer, tc : VideoTimeCode) -> VideoTimeCodeMeta? {
+pub fn buffer_add_video_time_code_meta(
+  buffer : @Gst.Buffer,
+  tc : VideoTimeCode,
+) -> VideoTimeCodeMeta? {
   let arg_0 = buffer.as_boxed()
   let arg_1 = tc.as_boxed()
   let raw = c_gst_buffer_add_video_time_code_meta_function_(arg_0, arg_1)
@@ -15537,15 +20023,48 @@ pub fn buffer_add_video_time_code_meta(buffer : @Gst.Buffer, tc : VideoTimeCode)
 
 ///|
 #borrow(p_0, p_3)
-extern "C" fn c_gst_buffer_add_video_time_code_meta_full_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : UInt, p_2 : UInt, p_3 : @LinuxRuntime.BoxedHandle, p_4 : UInt, p_5 : UInt, p_6 : UInt, p_7 : UInt, p_8 : UInt, p_9 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_time_code_meta_full"
+extern "C" fn c_gst_buffer_add_video_time_code_meta_full_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : @LinuxRuntime.BoxedHandle,
+  p_4 : UInt32,
+  p_5 : UInt32,
+  p_6 : UInt32,
+  p_7 : UInt32,
+  p_8 : UInt32,
+  p_9 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_add_video_time_code_meta_full"
 
 ///|
 /// Attaches #GstVideoTimeCodeMeta metadata to @buffer with the given
 /// parameters.
-pub fn buffer_add_video_time_code_meta_full(buffer : @Gst.Buffer, fps_n : UInt, fps_d : UInt, latest_daily_jam : @GLib.DateTime, flags : VideoTimeCodeFlags, hours : UInt, minutes : UInt, seconds : UInt, frames : UInt, field_count : UInt) -> VideoTimeCodeMeta? {
+pub fn buffer_add_video_time_code_meta_full(
+  buffer : @Gst.Buffer,
+  fps_n : UInt32,
+  fps_d : UInt32,
+  latest_daily_jam : @GLib.DateTime,
+  flags : VideoTimeCodeFlags,
+  hours : UInt32,
+  minutes : UInt32,
+  seconds : UInt32,
+  frames : UInt32,
+  field_count : UInt32,
+) -> VideoTimeCodeMeta? {
   let arg_0 = buffer.as_boxed()
   let arg_3 = latest_daily_jam.as_boxed()
-  let raw = c_gst_buffer_add_video_time_code_meta_full_function_(arg_0, fps_n, fps_d, arg_3, flags.raw, hours, minutes, seconds, frames, field_count)
+  let raw = c_gst_buffer_add_video_time_code_meta_full_function_(
+    arg_0,
+    fps_n,
+    fps_d,
+    arg_3,
+    flags.raw,
+    hours,
+    minutes,
+    seconds,
+    frames,
+    field_count,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_3)
   @LinuxRuntime.adopt_boxed(raw).map(VideoTimeCodeMeta::from_boxed)
@@ -15553,25 +20072,39 @@ pub fn buffer_add_video_time_code_meta_full(buffer : @Gst.Buffer, fps_n : UInt, 
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_buffer_get_video_region_of_interest_meta_id_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_get_video_region_of_interest_meta_id"
+extern "C" fn c_gst_buffer_get_video_region_of_interest_meta_id_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_buffer_get_video_region_of_interest_meta_id"
 
 ///|
 /// Find the #GstVideoRegionOfInterestMeta on @buffer with the given @id.
-pub fn buffer_get_video_region_of_interest_meta_id(buffer : @Gst.Buffer, id : Int) -> VideoRegionOfInterestMeta? {
+pub fn buffer_get_video_region_of_interest_meta_id(
+  buffer : @Gst.Buffer,
+  id : Int32,
+) -> VideoRegionOfInterestMeta? {
   let arg_0 = buffer.as_boxed()
-  let raw = c_gst_buffer_get_video_region_of_interest_meta_id_function_(arg_0, id)
+  let raw = c_gst_buffer_get_video_region_of_interest_meta_id_function_(
+    arg_0, id,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.adopt_boxed(raw).map(VideoRegionOfInterestMeta::from_boxed)
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_buffer_pool_config_get_video_alignment_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_buffer_pool_config_get_video_alignment"
+extern "C" fn c_gst_buffer_pool_config_get_video_alignment_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_buffer_pool_config_get_video_alignment"
 
 ///|
 /// Get the video alignment from the bufferpool configuration @config in
 /// in @align
-pub fn buffer_pool_config_get_video_alignment(config : @Gst.Structure, align : VideoAlignment) -> Bool {
+pub fn buffer_pool_config_get_video_alignment(
+  config : @Gst.Structure,
+  align : VideoAlignment,
+) -> Bool {
   let arg_0 = config.as_boxed()
   let arg_1 = align.as_boxed()
   let raw = c_gst_buffer_pool_config_get_video_alignment_function_(arg_0, arg_1)
@@ -15582,12 +20115,18 @@ pub fn buffer_pool_config_get_video_alignment(config : @Gst.Structure, align : V
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_buffer_pool_config_set_video_alignment_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle) -> Unit = "mbt_gstvideo_gst_buffer_pool_config_set_video_alignment"
+extern "C" fn c_gst_buffer_pool_config_set_video_alignment_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> Unit = "mbt_gstvideo_gst_buffer_pool_config_set_video_alignment"
 
 ///|
 /// Set the video alignment in @align to the bufferpool configuration
 /// @config
-pub fn buffer_pool_config_set_video_alignment(config : @Gst.Structure, align : VideoAlignment) -> Unit {
+pub fn buffer_pool_config_set_video_alignment(
+  config : @Gst.Structure,
+  align : VideoAlignment,
+) -> Unit {
   let arg_0 = config.as_boxed()
   let arg_1 = align.as_boxed()
   c_gst_buffer_pool_config_set_video_alignment_function_(arg_0, arg_1)
@@ -15597,14 +20136,20 @@ pub fn buffer_pool_config_set_video_alignment(config : @Gst.Structure, align : V
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_is_video_overlay_prepare_window_handle_message_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_is_video_overlay_prepare_window_handle_message"
+extern "C" fn c_gst_is_video_overlay_prepare_window_handle_message_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_is_video_overlay_prepare_window_handle_message"
 
 ///|
 /// Convenience function to check if the given message is a
 /// "prepare-window-handle" message from a #GstVideoOverlay.
-pub fn is_video_overlay_prepare_window_handle_message(msg : @Gst.Message) -> Bool {
+pub fn is_video_overlay_prepare_window_handle_message(
+  msg : @Gst.Message,
+) -> Bool {
   let arg_0 = msg.as_boxed()
-  let raw = c_gst_is_video_overlay_prepare_window_handle_message_function_(arg_0)
+  let raw = c_gst_is_video_overlay_prepare_window_handle_message_function_(
+    arg_0,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   raw
 }
@@ -15638,11 +20183,23 @@ pub fn video_bar_meta_api_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_video_blend_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int, p_3 : Int, p_4 : Float) -> Bool = "mbt_gstvideo_gst_video_blend"
+extern "C" fn c_gst_video_blend_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Float,
+) -> Bool = "mbt_gstvideo_gst_video_blend"
 
 ///|
 /// Lets you blend the @src image into the @dest image
-pub fn video_blend(dest : VideoFrame, src : VideoFrame, x : Int, y : Int, global_alpha : Float) -> Bool {
+pub fn video_blend(
+  dest : VideoFrame,
+  src : VideoFrame,
+  x : Int32,
+  y : Int32,
+  global_alpha : Float,
+) -> Bool {
   let arg_0 = dest.as_boxed()
   let arg_1 = src.as_boxed()
   let raw = c_gst_video_blend_function_(arg_0, arg_1, x, y, global_alpha)
@@ -15652,41 +20209,99 @@ pub fn video_blend(dest : VideoFrame, src : VideoFrame, x : Int, y : Int, global
 }
 
 ///|
-extern "C" fn c_wrap_box_GstVideo_VideoInfo_gst_video_blend_scale_linear_RGBA_function__0(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gstvideo_video_info"
+extern "C" fn c_wrap_box_GstVideo_VideoInfo_gst_video_blend_scale_linear_RGBA_function__0(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gstvideo_video_info"
 
 ///|
-extern "C" fn c_wrap_box_Gst_Buffer_gst_video_blend_scale_linear_RGBA_function__1(addr : UInt64, full : Int) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gst_buffer"
+extern "C" fn c_wrap_box_Gst_Buffer_gst_video_blend_scale_linear_RGBA_function__1(
+  addr : UInt64,
+  full : Int32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_wrap_box_gst_buffer"
 
 ///|
 #borrow(p_0, p_1, out_ptrs)
-extern "C" fn c_gst_video_blend_scale_linear_RGBA_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Int, p_3 : Int, out_ptrs : FixedArray[UInt64]) -> Unit = "mbt_gstvideo_gst_video_blend_scale_linear_RGBA"
+extern "C" fn c_gst_video_blend_scale_linear_RGBA_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Int32,
+  p_3 : Int32,
+  out_ptrs : FixedArray[UInt64],
+) -> Unit = "mbt_gstvideo_gst_video_blend_scale_linear_RGBA"
 
 ///|
 /// Scales a buffer containing RGBA (or AYUV) video. This is an internal
 /// helper function which is used to scale subtitle overlays, and may be
 /// deprecated in the near future. Use #GstVideoScaler to scale video buffers
-pub fn video_blend_scale_linear_rgba(src : VideoInfo, src_buffer : @Gst.Buffer, dest_height : Int, dest_width : Int) -> (VideoInfo, @Gst.Buffer) {
+pub fn video_blend_scale_linear_rgba(
+  src : VideoInfo,
+  src_buffer : @Gst.Buffer,
+  dest_height : Int32,
+  dest_width : Int32,
+) -> (VideoInfo, @Gst.Buffer) {
   let arg_0 = src.as_boxed()
   let arg_1 = src_buffer.as_boxed()
   let out_ptrs : FixedArray[UInt64] = [0UL, 0UL]
-  c_gst_video_blend_scale_linear_RGBA_function_(arg_0, arg_1, dest_height, dest_width, out_ptrs)
+  c_gst_video_blend_scale_linear_RGBA_function_(
+    arg_0, arg_1, dest_height, dest_width, out_ptrs,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
-  (@LinuxRuntime.adopt_boxed(c_wrap_box_GstVideo_VideoInfo_gst_video_blend_scale_linear_RGBA_function__0(out_ptrs[0], 1)).map(VideoInfo::from_boxed).unwrap(), @LinuxRuntime.adopt_boxed(c_wrap_box_Gst_Buffer_gst_video_blend_scale_linear_RGBA_function__1(out_ptrs[1], 1)).map(@Gst.Buffer::from_boxed).unwrap())
+  (
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_GstVideo_VideoInfo_gst_video_blend_scale_linear_RGBA_function__0(
+        out_ptrs[0],
+        1,
+      ),
+    )
+    .map(VideoInfo::from_boxed)
+    .unwrap(),
+    @LinuxRuntime.adopt_boxed(
+      c_wrap_box_Gst_Buffer_gst_video_blend_scale_linear_RGBA_function__1(
+        out_ptrs[1],
+        1,
+      ),
+    )
+    .map(@Gst.Buffer::from_boxed)
+    .unwrap(),
+  )
 }
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_gst_video_calculate_display_ratio_function_(p_0 : UInt, p_1 : UInt, p_2 : UInt, p_3 : UInt, p_4 : UInt, p_5 : UInt, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_calculate_display_ratio"
+extern "C" fn c_gst_video_calculate_display_ratio_function_(
+  p_0 : UInt32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+  p_4 : UInt32,
+  p_5 : UInt32,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_calculate_display_ratio"
 
 ///|
 /// Given the Pixel Aspect Ratio and size of an input video frame, and the
 /// pixel aspect ratio of the intended display device, calculates the actual
 /// display ratio the video will be rendered with.
-pub fn video_calculate_display_ratio(video_width : UInt, video_height : UInt, video_par_n : UInt, video_par_d : UInt, display_par_n : UInt, display_par_d : UInt) -> (UInt, UInt)? {
+pub fn video_calculate_display_ratio(
+  video_width : UInt32,
+  video_height : UInt32,
+  video_par_n : UInt32,
+  video_par_d : UInt32,
+  display_par_n : UInt32,
+  display_par_d : UInt32,
+) -> (UInt32, UInt32)? {
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_gst_video_calculate_display_ratio_function_(video_width, video_height, video_par_n, video_par_d, display_par_n, display_par_d, out_buf)
-  if raw { Some((out_buf[0].to_uint(), out_buf[1].to_uint())) } else { None }
+  let raw = c_gst_video_calculate_display_ratio_function_(
+    video_width, video_height, video_par_n, video_par_d, display_par_n, display_par_d,
+    out_buf,
+  )
+  if raw {
+    Some((out_buf[0].to_uint(), out_buf[1].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
@@ -15700,13 +20315,21 @@ pub fn video_caption_meta_api_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_video_center_rect_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_center_rect"
+extern "C" fn c_gst_video_center_rect_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_center_rect"
 
 ///|
 /// Takes @src rectangle and position it at the center of @dst rectangle with or
 /// without @scaling. It handles clipping if the @src rectangle is bigger than
 /// the @dst one and @scaling is set to FALSE.
-pub fn video_center_rect(src : VideoRectangle, dst : VideoRectangle, scaling : Bool) -> VideoRectangle {
+pub fn video_center_rect(
+  src : VideoRectangle,
+  dst : VideoRectangle,
+  scaling : Bool,
+) -> VideoRectangle {
   let arg_0 = src.as_boxed()
   let arg_1 = dst.as_boxed()
   let raw = c_gst_video_center_rect_function_(arg_0, arg_1, scaling)
@@ -15720,7 +20343,7 @@ pub fn video_center_rect(src : VideoRectangle, dst : VideoRectangle, scaling : B
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_chroma_from_string_function_(p_0 : String) -> UInt = "mbt_gstvideo_gst_video_chroma_from_string"
+extern "C" fn c_gst_video_chroma_from_string_function_(p_0 : String) -> UInt32 = "mbt_gstvideo_gst_video_chroma_from_string"
 
 ///|
 /// Convert @s to a #GstVideoChromaSite
@@ -15732,7 +20355,7 @@ pub fn video_chroma_from_string(s : String) -> VideoChromaSite {
 }
 
 ///|
-extern "C" fn c_gst_video_chroma_to_string_function_(p_0 : UInt) -> String = "mbt_gstvideo_gst_video_chroma_to_string"
+extern "C" fn c_gst_video_chroma_to_string_function_(p_0 : UInt32) -> String = "mbt_gstvideo_gst_video_chroma_to_string"
 
 ///|
 /// Converts @site to its string representation.
@@ -15751,30 +20374,50 @@ pub fn video_codec_alpha_meta_api_get_type() -> @LinuxRuntime.GType {
 }
 
 ///|
-extern "C" fn c_gst_video_color_transfer_decode_function_(p_0 : Int, p_1 : Double) -> Double = "mbt_gstvideo_gst_video_color_transfer_decode"
+extern "C" fn c_gst_video_color_transfer_decode_function_(
+  p_0 : Int32,
+  p_1 : Double,
+) -> Double = "mbt_gstvideo_gst_video_color_transfer_decode"
 
 ///|
-pub fn video_color_transfer_decode(func : VideoTransferFunction, val : Double) -> Double {
+pub fn video_color_transfer_decode(
+  func : VideoTransferFunction,
+  val : Double,
+) -> Double {
   let raw = c_gst_video_color_transfer_decode_function_(func.to_raw(), val)
   raw
 }
 
 ///|
-extern "C" fn c_gst_video_color_transfer_encode_function_(p_0 : Int, p_1 : Double) -> Double = "mbt_gstvideo_gst_video_color_transfer_encode"
+extern "C" fn c_gst_video_color_transfer_encode_function_(
+  p_0 : Int32,
+  p_1 : Double,
+) -> Double = "mbt_gstvideo_gst_video_color_transfer_encode"
 
 ///|
-pub fn video_color_transfer_encode(func : VideoTransferFunction, val : Double) -> Double {
+pub fn video_color_transfer_encode(
+  func : VideoTransferFunction,
+  val : Double,
+) -> Double {
   let raw = c_gst_video_color_transfer_encode_function_(func.to_raw(), val)
   raw
 }
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_video_convert_sample_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt64) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_convert_sample"
+extern "C" fn c_gst_video_convert_sample_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt64,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_convert_sample"
 
 ///|
 /// Converts a raw video buffer into the specified output caps.
-pub fn video_convert_sample(sample : @Gst.Sample, to_caps : @Gst.Caps, timeout : UInt64) -> @Gst.Sample raise @LinuxRuntime.GError {
+pub fn video_convert_sample(
+  sample : @Gst.Sample,
+  to_caps : @Gst.Caps,
+  timeout : UInt64,
+) -> @Gst.Sample raise @LinuxRuntime.GError {
   let arg_0 = sample.as_boxed()
   let arg_1 = to_caps.as_boxed()
   let raw = c_gst_video_convert_sample_function_(arg_0, arg_1, timeout)
@@ -15789,15 +20432,50 @@ pub fn video_convert_sample(sample : @Gst.Sample, to_caps : @Gst.Caps, timeout :
 
 ///|
 #borrow(p_0, p_1, cb_closure)
-extern "C" fn c_gst_video_convert_sample_async_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : @LinuxRuntime.BoxedHandle, p_2 : UInt64, cb_has : Bool, cb_invoke : FuncRef[((@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit, @LinuxRuntime.NullableHandle, @LinuxRuntime.NullableHandle) -> Unit], cb_closure : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit) -> Unit = "mbt_gstvideo_gst_video_convert_sample_async"
+extern "C" fn c_gst_video_convert_sample_async_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : @LinuxRuntime.BoxedHandle,
+  p_2 : UInt64,
+  cb_has : Bool,
+  cb_invoke : FuncRef[
+    (
+      (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit,
+      @LinuxRuntime.NullableHandle,
+      @LinuxRuntime.NullableHandle,
+    ) -> Unit,
+  ],
+  cb_closure : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit,
+) -> Unit = "mbt_gstvideo_gst_video_convert_sample_async"
 
 ///|
 /// Converts a raw video buffer into the specified output caps.
-pub fn video_convert_sample_async(sample : @Gst.Sample, to_caps : @Gst.Caps, timeout : UInt64, callback : (@Gst.Sample, @GLib.GError) -> Unit) -> Unit {
+pub fn video_convert_sample_async(
+  sample : @Gst.Sample,
+  to_caps : @Gst.Caps,
+  timeout : UInt64,
+  callback : (@Gst.Sample, @GLib.GError) -> Unit,
+) -> Unit {
   let arg_0 = sample.as_boxed()
   let arg_1 = to_caps.as_boxed()
-  let cb_wrapped : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit = fn(w_0, w_1) { (callback)(@Gst.Sample::from_boxed(w_0), @GLib.GError::from_boxed(w_1)) }
-  c_gst_video_convert_sample_async_function_(arg_0, arg_1, timeout, true, fn(g, x_0, x_1) { g(@LinuxRuntime.adopt_boxed(x_0).unwrap(), @LinuxRuntime.adopt_boxed(x_1).unwrap()) }, cb_wrapped)
+  let cb_wrapped : (@LinuxRuntime.BoxedHandle, @LinuxRuntime.BoxedHandle) -> Unit = fn(
+    w_0,
+    w_1,
+  ) {
+    callback(@Gst.Sample::from_boxed(w_0), @GLib.GError::from_boxed(w_1))
+  }
+  c_gst_video_convert_sample_async_function_(
+    arg_0,
+    arg_1,
+    timeout,
+    true,
+    fn(g, x_0, x_1) {
+      g(
+        @LinuxRuntime.adopt_boxed(x_0).unwrap(),
+        @LinuxRuntime.adopt_boxed(x_1).unwrap(),
+      )
+    },
+    cb_wrapped,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
   @LinuxRuntime.keep_alive_boxed(arg_1)
 }
@@ -15812,25 +20490,32 @@ pub fn video_crop_meta_api_get_type() -> @LinuxRuntime.GType {
 }
 
 ///|
-extern "C" fn c_gst_video_dma_drm_fourcc_from_format_function_(p_0 : Int) -> UInt = "mbt_gstvideo_gst_video_dma_drm_fourcc_from_format"
+extern "C" fn c_gst_video_dma_drm_fourcc_from_format_function_(
+  p_0 : Int32,
+) -> UInt32 = "mbt_gstvideo_gst_video_dma_drm_fourcc_from_format"
 
 ///|
 /// Converting the video format into dma drm fourcc. If no
 /// matching fourcc found, then DRM_FORMAT_INVALID is returned.
-pub fn video_dma_drm_fourcc_from_format(format : VideoFormat) -> UInt {
+pub fn video_dma_drm_fourcc_from_format(format : VideoFormat) -> UInt32 {
   let raw = c_gst_video_dma_drm_fourcc_from_format_function_(format.to_raw())
   raw
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_video_dma_drm_fourcc_from_string_function_(p_0 : String, out_buf : FixedArray[UInt64]) -> UInt = "mbt_gstvideo_gst_video_dma_drm_fourcc_from_string"
+extern "C" fn c_gst_video_dma_drm_fourcc_from_string_function_(
+  p_0 : String,
+  out_buf : FixedArray[UInt64],
+) -> UInt32 = "mbt_gstvideo_gst_video_dma_drm_fourcc_from_string"
 
 ///|
 /// Convert the @format_str string into the drm fourcc value. The @modifier is
 /// also parsed if we want. Please note that the @format_str should follow the
 /// fourcc:modifier kind style, such as NV12:0x0100000000000002
-pub fn video_dma_drm_fourcc_from_string(format_str : String) -> (UInt, UInt64) {
+pub fn video_dma_drm_fourcc_from_string(
+  format_str : String,
+) -> (UInt32, UInt64) {
   let arg_0 = format_str
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_video_dma_drm_fourcc_from_string_function_(arg_0, out_buf)
@@ -15839,30 +20524,40 @@ pub fn video_dma_drm_fourcc_from_string(format_str : String) -> (UInt, UInt64) {
 }
 
 ///|
-extern "C" fn c_gst_video_dma_drm_fourcc_to_format_function_(p_0 : UInt) -> Int = "mbt_gstvideo_gst_video_dma_drm_fourcc_to_format"
+extern "C" fn c_gst_video_dma_drm_fourcc_to_format_function_(
+  p_0 : UInt32,
+) -> Int32 = "mbt_gstvideo_gst_video_dma_drm_fourcc_to_format"
 
 ///|
 /// Converting a dma drm fourcc into the video format. If no matching
 /// video format found, then GST_VIDEO_FORMAT_UNKNOWN is returned.
-pub fn video_dma_drm_fourcc_to_format(fourcc : UInt) -> VideoFormat {
+pub fn video_dma_drm_fourcc_to_format(fourcc : UInt32) -> VideoFormat {
   let raw = c_gst_video_dma_drm_fourcc_to_format_function_(fourcc)
   VideoFormat::from_raw(raw)
 }
 
 ///|
-extern "C" fn c_gst_video_dma_drm_fourcc_to_string_function_(p_0 : UInt, p_1 : UInt64) -> String = "mbt_gstvideo_gst_video_dma_drm_fourcc_to_string"
+extern "C" fn c_gst_video_dma_drm_fourcc_to_string_function_(
+  p_0 : UInt32,
+  p_1 : UInt64,
+) -> String = "mbt_gstvideo_gst_video_dma_drm_fourcc_to_string"
 
 ///|
 /// Returns a string containing drm kind format, such as
 /// NV12:0x0100000000000002, or NULL otherwise.
-pub fn video_dma_drm_fourcc_to_string(fourcc : UInt, modifier : UInt64) -> String? {
+pub fn video_dma_drm_fourcc_to_string(
+  fourcc : UInt32,
+  modifier : UInt64,
+) -> String? {
   let raw = c_gst_video_dma_drm_fourcc_to_string_function_(fourcc, modifier)
   @LinuxRuntime.string_or_none(raw)
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_event_is_force_key_unit_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_event_is_force_key_unit"
+extern "C" fn c_gst_video_event_is_force_key_unit_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_event_is_force_key_unit"
 
 ///|
 /// Checks if an event is a force key unit event. Returns true for both upstream
@@ -15875,22 +20570,41 @@ pub fn video_event_is_force_key_unit(event : @Gst.Event) -> Bool {
 }
 
 ///|
-extern "C" fn c_gst_video_event_new_downstream_force_key_unit_function_(p_0 : UInt64, p_1 : UInt64, p_2 : UInt64, p_3 : Bool, p_4 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_event_new_downstream_force_key_unit"
+extern "C" fn c_gst_video_event_new_downstream_force_key_unit_function_(
+  p_0 : UInt64,
+  p_1 : UInt64,
+  p_2 : UInt64,
+  p_3 : Bool,
+  p_4 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_event_new_downstream_force_key_unit"
 
 ///|
 /// Creates a new downstream force key unit event. A downstream force key unit
 /// event can be sent down the pipeline to request downstream elements to produce
 /// a key unit. A downstream force key unit event must also be sent when handling
-pub fn video_event_new_downstream_force_key_unit(timestamp : UInt64, stream_time : UInt64, running_time : UInt64, all_headers : Bool, count : UInt) -> @Gst.Event {
-  let raw = c_gst_video_event_new_downstream_force_key_unit_function_(timestamp, stream_time, running_time, all_headers, count)
+pub fn video_event_new_downstream_force_key_unit(
+  timestamp : UInt64,
+  stream_time : UInt64,
+  running_time : UInt64,
+  all_headers : Bool,
+  count : UInt32,
+) -> @Gst.Event {
+  let raw = c_gst_video_event_new_downstream_force_key_unit_function_(
+    timestamp, stream_time, running_time, all_headers, count,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_event_new_downstream_force_key_unit")
+    None =>
+      abort(
+        "unexpected NULL from gst_video_event_new_downstream_force_key_unit",
+      )
   }
 }
 
 ///|
-extern "C" fn c_gst_video_event_new_still_frame_function_(p_0 : Bool) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_event_new_still_frame"
+extern "C" fn c_gst_video_event_new_still_frame_function_(
+  p_0 : Bool,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_event_new_still_frame"
 
 ///|
 /// Creates a new Still Frame event. If @in_still is %TRUE, then the event
@@ -15905,38 +20619,71 @@ pub fn video_event_new_still_frame(in_still : Bool) -> @Gst.Event {
 }
 
 ///|
-extern "C" fn c_gst_video_event_new_upstream_force_key_unit_function_(p_0 : UInt64, p_1 : Bool, p_2 : UInt) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_event_new_upstream_force_key_unit"
+extern "C" fn c_gst_video_event_new_upstream_force_key_unit_function_(
+  p_0 : UInt64,
+  p_1 : Bool,
+  p_2 : UInt32,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_event_new_upstream_force_key_unit"
 
 ///|
 /// Creates a new upstream force key unit event. An upstream force key unit event
 /// can be sent to request upstream elements to produce a key unit.
-pub fn video_event_new_upstream_force_key_unit(running_time : UInt64, all_headers : Bool, count : UInt) -> @Gst.Event {
-  let raw = c_gst_video_event_new_upstream_force_key_unit_function_(running_time, all_headers, count)
+pub fn video_event_new_upstream_force_key_unit(
+  running_time : UInt64,
+  all_headers : Bool,
+  count : UInt32,
+) -> @Gst.Event {
+  let raw = c_gst_video_event_new_upstream_force_key_unit_function_(
+    running_time, all_headers, count,
+  )
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @Gst.Event::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_event_new_upstream_force_key_unit")
+    None =>
+      abort("unexpected NULL from gst_video_event_new_upstream_force_key_unit")
   }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_video_event_parse_downstream_force_key_unit_function_(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_event_parse_downstream_force_key_unit"
+extern "C" fn c_gst_video_event_parse_downstream_force_key_unit_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_event_parse_downstream_force_key_unit"
 
 ///|
 /// Get timestamp, stream-time, running-time, all-headers and count in the force
 /// key unit event. See gst_video_event_new_downstream_force_key_unit() for a
 /// full description of the downstream force key unit event.
-pub fn video_event_parse_downstream_force_key_unit(event : @Gst.Event) -> (UInt64, UInt64, UInt64, Bool, UInt)? {
+pub fn video_event_parse_downstream_force_key_unit(
+  event : @Gst.Event,
+) -> (UInt64, UInt64, UInt64, Bool, UInt32)? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL, 0UL, 0UL]
-  let raw = c_gst_video_event_parse_downstream_force_key_unit_function_(arg_0, out_buf)
+  let raw = c_gst_video_event_parse_downstream_force_key_unit_function_(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0], out_buf[1], out_buf[2], out_buf[3] != 0UL, out_buf[4].to_uint())) } else { None }
+  if raw {
+    Some(
+      (
+        out_buf[0],
+        out_buf[1],
+        out_buf[2],
+        out_buf[3] != 0UL,
+        out_buf[4].to_uint(),
+      ),
+    )
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_video_event_parse_still_frame_function_(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_event_parse_still_frame"
+extern "C" fn c_gst_video_event_parse_still_frame_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_event_parse_still_frame"
 
 ///|
 /// Parse a #GstEvent, identify if it is a Still Frame event, and
@@ -15947,23 +20694,38 @@ pub fn video_event_parse_still_frame(event : @Gst.Event) -> Bool? {
   let out_buf : FixedArray[UInt64] = [0UL]
   let raw = c_gst_video_event_parse_still_frame_function_(arg_0, out_buf)
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some(out_buf[0] != 0UL) } else { None }
+  if raw {
+    Some(out_buf[0] != 0UL)
+  } else {
+    None
+  }
 }
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_video_event_parse_upstream_force_key_unit_function_(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_event_parse_upstream_force_key_unit"
+extern "C" fn c_gst_video_event_parse_upstream_force_key_unit_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_event_parse_upstream_force_key_unit"
 
 ///|
 /// Get running-time, all-headers and count in the force key unit event. See
 /// gst_video_event_new_upstream_force_key_unit() for a full description of the
 /// upstream force key unit event.
-pub fn video_event_parse_upstream_force_key_unit(event : @Gst.Event) -> (UInt64, Bool, UInt)? {
+pub fn video_event_parse_upstream_force_key_unit(
+  event : @Gst.Event,
+) -> (UInt64, Bool, UInt32)? {
   let arg_0 = event.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL, 0UL]
-  let raw = c_gst_video_event_parse_upstream_force_key_unit_function_(arg_0, out_buf)
+  let raw = c_gst_video_event_parse_upstream_force_key_unit_function_(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0], out_buf[1] != 0UL, out_buf[2].to_uint())) } else { None }
+  if raw {
+    Some((out_buf[0], out_buf[1] != 0UL, out_buf[2].to_uint()))
+  } else {
+    None
+  }
 }
 
 ///|
@@ -15977,33 +20739,54 @@ pub fn video_gl_texture_upload_meta_api_get_type() -> @LinuxRuntime.GType {
 
 ///|
 #borrow(out_buf)
-extern "C" fn c_gst_video_guess_framerate_function_(p_0 : UInt64, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_guess_framerate"
+extern "C" fn c_gst_video_guess_framerate_function_(
+  p_0 : UInt64,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_guess_framerate"
 
 ///|
 /// Given the nominal duration of one video frame,
 /// this function will check some standard framerates for
 /// a close match (within 0.1%) and return one if possible,
-pub fn video_guess_framerate(duration : UInt64) -> (Int, Int)? {
+pub fn video_guess_framerate(duration : UInt64) -> (Int32, Int32)? {
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
   let raw = c_gst_video_guess_framerate_function_(duration, out_buf)
-  if raw { Some((out_buf[0].to_int(), out_buf[1].to_int())) } else { None }
+  if raw {
+    Some((out_buf[0].to_int(), out_buf[1].to_int()))
+  } else {
+    None
+  }
 }
 
 ///|
-extern "C" fn c_gst_video_is_common_aspect_ratio_function_(p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int) -> Bool = "mbt_gstvideo_gst_video_is_common_aspect_ratio"
+extern "C" fn c_gst_video_is_common_aspect_ratio_function_(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+) -> Bool = "mbt_gstvideo_gst_video_is_common_aspect_ratio"
 
 ///|
 /// Given a frame's dimensions and pixel aspect ratio, this function will
 /// calculate the frame's aspect ratio and compare it against a set of
 /// common well-known "standard" aspect ratios.
-pub fn video_is_common_aspect_ratio(width : Int, height : Int, par_n : Int, par_d : Int) -> Bool {
-  let raw = c_gst_video_is_common_aspect_ratio_function_(width, height, par_n, par_d)
+pub fn video_is_common_aspect_ratio(
+  width : Int32,
+  height : Int32,
+  par_n : Int32,
+  par_d : Int32,
+) -> Bool {
+  let raw = c_gst_video_is_common_aspect_ratio_function_(
+    width, height, par_n, par_d,
+  )
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_is_dma_drm_caps_function_(p_0 : @LinuxRuntime.BoxedHandle) -> Bool = "mbt_gstvideo_gst_video_is_dma_drm_caps"
+extern "C" fn c_gst_video_is_dma_drm_caps_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+) -> Bool = "mbt_gstvideo_gst_video_is_dma_drm_caps"
 
 ///|
 /// Check whether the @caps is a dma drm kind caps. Please note that
@@ -16017,7 +20800,9 @@ pub fn video_is_dma_drm_caps(caps : @Gst.Caps) -> Bool {
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_make_raw_caps_function_(p_0 : FixedArray[Int]) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_make_raw_caps"
+extern "C" fn c_gst_video_make_raw_caps_function_(
+  p_0 : FixedArray[Int32],
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_make_raw_caps"
 
 ///|
 /// Return a generic raw video caps for formats defined in @formats.
@@ -16025,7 +20810,7 @@ extern "C" fn c_gst_video_make_raw_caps_function_(p_0 : FixedArray[Int]) -> @Lin
 /// see gst_video_formats_raw().
 pub fn video_make_raw_caps(formats : ArrayView[VideoFormat]?) -> @Gst.Caps {
   let arg_0 = match formats {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_].to_raw() })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_].to_raw() })
     None => []
   }
   let raw = c_gst_video_make_raw_caps_function_(arg_0)
@@ -16037,15 +20822,21 @@ pub fn video_make_raw_caps(formats : ArrayView[VideoFormat]?) -> @Gst.Caps {
 
 ///|
 #borrow(p_0, p_1)
-extern "C" fn c_gst_video_make_raw_caps_with_features_function_(p_0 : FixedArray[Int], p_1 : @LinuxRuntime.BoxedHandle) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_make_raw_caps_with_features"
+extern "C" fn c_gst_video_make_raw_caps_with_features_function_(
+  p_0 : FixedArray[Int32],
+  p_1 : @LinuxRuntime.BoxedHandle,
+) -> @LinuxRuntime.NullableHandle = "mbt_gstvideo_gst_video_make_raw_caps_with_features"
 
 ///|
 /// Return a generic raw video caps for formats defined in @formats with features
 /// @features.
 /// If @formats is %NULL returns a caps for all the supported video formats,
-pub fn video_make_raw_caps_with_features(formats : ArrayView[VideoFormat]?, features? : @Gst.CapsFeatures) -> @Gst.Caps {
+pub fn video_make_raw_caps_with_features(
+  formats : ArrayView[VideoFormat]?,
+  features? : @Gst.CapsFeatures,
+) -> @Gst.Caps {
   let arg_0 = match formats {
-    Some(xs) => FixedArray::makei((xs).length(), fn(idx_) { (xs)[idx_].to_raw() })
+    Some(xs) => FixedArray::makei(xs.length(), fn(idx_) { xs[idx_].to_raw() })
     None => []
   }
   let arg_1 = @LinuxRuntime.boxed_or_none(features.map(fn(x) { x.as_boxed() }))
@@ -16074,7 +20865,8 @@ pub fn video_multiview_get_doubled_height_modes() -> @GObject.Value {
   let raw = c_gst_video_multiview_get_doubled_height_modes_function_()
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @GObject.Value::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_multiview_get_doubled_height_modes")
+    None =>
+      abort("unexpected NULL from gst_video_multiview_get_doubled_height_modes")
   }
 }
 
@@ -16086,7 +20878,8 @@ pub fn video_multiview_get_doubled_size_modes() -> @GObject.Value {
   let raw = c_gst_video_multiview_get_doubled_size_modes_function_()
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @GObject.Value::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_multiview_get_doubled_size_modes")
+    None =>
+      abort("unexpected NULL from gst_video_multiview_get_doubled_size_modes")
   }
 }
 
@@ -16098,7 +20891,8 @@ pub fn video_multiview_get_doubled_width_modes() -> @GObject.Value {
   let raw = c_gst_video_multiview_get_doubled_width_modes_function_()
   match @LinuxRuntime.adopt_boxed(raw) {
     Some(h) => @GObject.Value::from_boxed(h)
-    None => abort("unexpected NULL from gst_video_multiview_get_doubled_width_modes")
+    None =>
+      abort("unexpected NULL from gst_video_multiview_get_doubled_width_modes")
   }
 }
 
@@ -16127,25 +20921,55 @@ pub fn video_multiview_get_unpacked_modes() -> @GObject.Value {
 }
 
 ///|
-extern "C" fn c_gst_video_multiview_guess_half_aspect_function_(p_0 : Int, p_1 : UInt, p_2 : UInt, p_3 : UInt, p_4 : UInt) -> Bool = "mbt_gstvideo_gst_video_multiview_guess_half_aspect"
+extern "C" fn c_gst_video_multiview_guess_half_aspect_function_(
+  p_0 : Int32,
+  p_1 : UInt32,
+  p_2 : UInt32,
+  p_3 : UInt32,
+  p_4 : UInt32,
+) -> Bool = "mbt_gstvideo_gst_video_multiview_guess_half_aspect"
 
 ///|
-pub fn video_multiview_guess_half_aspect(mv_mode : VideoMultiviewMode, width : UInt, height : UInt, par_n : UInt, par_d : UInt) -> Bool {
-  let raw = c_gst_video_multiview_guess_half_aspect_function_(mv_mode.to_raw(), width, height, par_n, par_d)
+pub fn video_multiview_guess_half_aspect(
+  mv_mode : VideoMultiviewMode,
+  width : UInt32,
+  height : UInt32,
+  par_n : UInt32,
+  par_d : UInt32,
+) -> Bool {
+  let raw = c_gst_video_multiview_guess_half_aspect_function_(
+    mv_mode.to_raw(),
+    width,
+    height,
+    par_n,
+    par_d,
+  )
   raw
 }
 
 ///|
 #borrow(p_0)
-extern "C" fn c_gst_video_multiview_video_info_change_mode_function_(p_0 : @LinuxRuntime.BoxedHandle, p_1 : Int, p_2 : UInt) -> Unit = "mbt_gstvideo_gst_video_multiview_video_info_change_mode"
+extern "C" fn c_gst_video_multiview_video_info_change_mode_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  p_1 : Int32,
+  p_2 : UInt32,
+) -> Unit = "mbt_gstvideo_gst_video_multiview_video_info_change_mode"
 
 ///|
 /// Utility function that transforms the width/height/PAR
 /// and multiview mode and flags of a #GstVideoInfo into
 /// the requested mode.
-pub fn video_multiview_video_info_change_mode(info : VideoInfo, out_mview_mode : VideoMultiviewMode, out_mview_flags? : VideoMultiviewFlags = VideoMultiviewFlags::empty()) -> Unit {
+pub fn video_multiview_video_info_change_mode(
+  info : VideoInfo,
+  out_mview_mode : VideoMultiviewMode,
+  out_mview_flags~ : VideoMultiviewFlags = VideoMultiviewFlags::empty(),
+) -> Unit {
   let arg_0 = info.as_boxed()
-  c_gst_video_multiview_video_info_change_mode_function_(arg_0, out_mview_mode.to_raw(), out_mview_flags.raw)
+  c_gst_video_multiview_video_info_change_mode_function_(
+    arg_0,
+    out_mview_mode.to_raw(),
+    out_mview_flags.raw,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
 }
 
@@ -16178,26 +21002,55 @@ pub fn video_sei_user_data_unregistered_meta_api_get_type() -> @LinuxRuntime.GTy
 
 ///|
 #borrow(p_0, out_buf)
-extern "C" fn c_gst_video_sei_user_data_unregistered_parse_precision_time_stamp_function_(p_0 : @LinuxRuntime.BoxedHandle, out_buf : FixedArray[UInt64]) -> Bool = "mbt_gstvideo_gst_video_sei_user_data_unregistered_parse_precision_time_stamp"
+extern "C" fn c_gst_video_sei_user_data_unregistered_parse_precision_time_stamp_function_(
+  p_0 : @LinuxRuntime.BoxedHandle,
+  out_buf : FixedArray[UInt64],
+) -> Bool = "mbt_gstvideo_gst_video_sei_user_data_unregistered_parse_precision_time_stamp"
 
 ///|
 /// Parses and returns the Precision Time Stamp (ST 0604) from the SEI User Data Unregistered buffer
-pub fn video_sei_user_data_unregistered_parse_precision_time_stamp(user_data : VideoSEIUserDataUnregisteredMeta) -> (Byte, UInt64)? {
+pub fn video_sei_user_data_unregistered_parse_precision_time_stamp(
+  user_data : VideoSEIUserDataUnregisteredMeta,
+) -> (Byte, UInt64)? {
   let arg_0 = user_data.as_boxed()
   let out_buf : FixedArray[UInt64] = [0UL, 0UL]
-  let raw = c_gst_video_sei_user_data_unregistered_parse_precision_time_stamp_function_(arg_0, out_buf)
+  let raw = c_gst_video_sei_user_data_unregistered_parse_precision_time_stamp_function_(
+    arg_0, out_buf,
+  )
   @LinuxRuntime.keep_alive_boxed(arg_0)
-  if raw { Some((out_buf[0].to_byte(), out_buf[1])) } else { None }
+  if raw {
+    Some((out_buf[0].to_byte(), out_buf[1]))
+  } else {
+    None
+  }
 }
 
 ///|
-extern "C" fn c_gst_video_tile_get_index_function_(p_0 : Int, p_1 : Int, p_2 : Int, p_3 : Int, p_4 : Int) -> UInt = "mbt_gstvideo_gst_video_tile_get_index"
+extern "C" fn c_gst_video_tile_get_index_function_(
+  p_0 : Int32,
+  p_1 : Int32,
+  p_2 : Int32,
+  p_3 : Int32,
+  p_4 : Int32,
+) -> UInt32 = "mbt_gstvideo_gst_video_tile_get_index"
 
 ///|
 /// Get the tile index of the tile at coordinates @x and @y in the tiled
 /// image of @x_tiles by @y_tiles.
-pub fn video_tile_get_index(mode : VideoTileMode, x : Int, y : Int, x_tiles : Int, y_tiles : Int) -> UInt {
-  let raw = c_gst_video_tile_get_index_function_(mode.to_raw(), x, y, x_tiles, y_tiles)
+pub fn video_tile_get_index(
+  mode : VideoTileMode,
+  x : Int32,
+  y : Int32,
+  x_tiles : Int32,
+  y_tiles : Int32,
+) -> UInt32 {
+  let raw = c_gst_video_tile_get_index_function_(
+    mode.to_raw(),
+    x,
+    y,
+    x_tiles,
+    y_tiles,
+  )
   raw
 }
 
