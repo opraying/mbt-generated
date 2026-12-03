@@ -1,0 +1,90 @@
+/// Builder to create `SlideBound` objects.
+/// Docs: <https://developer.android.com/reference/androidx/wear/protolayout/ModifiersBuilders.SlideBound.Builder>
+/// java: androidx.wear.protolayout.ModifiersBuilders$SlideBound$Builder
+pub struct ModifiersBuilders_SlideBound_Builder(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for ModifiersBuilders_SlideBound_Builder with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for ModifiersBuilders_SlideBound_Builder with from_jobject(obj) {
+  ModifiersBuilders_SlideBound_Builder(obj)
+}
+
+pub impl @JniRuntime.JavaObject for ModifiersBuilders_SlideBound_Builder with static_class_name() {
+  Some(b"androidx/wear/protolayout/ModifiersBuilders$SlideBound$Builder")
+}
+
+pub impl Eq for ModifiersBuilders_SlideBound_Builder with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for ModifiersBuilders_SlideBound_Builder with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for ModifiersBuilders_SlideBound_Builder with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend ModifiersBuilders_SlideBound_Builder with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend ModifiersBuilders_SlideBound_Builder with Eq::{equal, not_equal}
+
+pub extend ModifiersBuilders_SlideBound_Builder with Hash::{hash_combine, hash}
+
+pub extend ModifiersBuilders_SlideBound_Builder with Show::{output, to_string}
+
+pub impl @debug.Debug for ModifiersBuilders_SlideBound_Builder with to_repr(self) {
+  @debug.Repr::opaque_("ModifiersBuilders_SlideBound_Builder", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend ModifiersBuilders_SlideBound_Builder with @debug.Debug::{to_repr}
+
+pub(open) trait IsModifiersBuilders_SlideBound_Builder {
+  as_modifiers_builders_slide_bound_builder(Self) -> ModifiersBuilders_SlideBound_Builder
+}
+
+pub impl IsModifiersBuilders_SlideBound_Builder for ModifiersBuilders_SlideBound_Builder with as_modifiers_builders_slide_bound_builder(self) {
+  self
+}
+
+pub extend ModifiersBuilders_SlideBound_Builder with IsModifiersBuilders_SlideBound_Builder::{as_modifiers_builders_slide_bound_builder}
+
+pub impl @JavaLang.IsObject for ModifiersBuilders_SlideBound_Builder with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend ModifiersBuilders_SlideBound_Builder with @JavaLang.IsObject::{as_object}
+
+let m_modifiers_builders_slide_bound_builder__build : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/protolayout/ModifiersBuilders$SlideBound$Builder", b"build", b"()Landroidx/wear/protolayout/ModifiersBuilders$SlideBound;", false)
+/// Builds an instance with values accumulated in this Builder.
+/// Docs: <https://developer.android.com/reference/androidx/wear/protolayout/ModifiersBuilders.SlideBound.Builder#build()>
+pub fn ModifiersBuilders_SlideBound_Builder::build(self : ModifiersBuilders_SlideBound_Builder) -> ModifiersBuilders_SlideBound {
+  let value = m_modifiers_builders_slide_bound_builder__build.invoke_obj_0(self.0)
+  match value {
+    None => {
+      @JniRuntime.abort_null()
+      ModifiersBuilders_SlideBound::from_jobject(@JniRuntime.null_object())
+    }
+    Some(obj) => ModifiersBuilders_SlideBound::from_jobject(obj)
+  }
+}
+
+pub fn[T : @JniRuntime.JavaObject] ModifiersBuilders_SlideBound_Builder::cast(obj : T) -> ModifiersBuilders_SlideBound_Builder? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+
+///|
+/// Proxy implementing `androidx.wear.protolayout.ModifiersBuilders$SlideBound$Builder.build`.
+pub fn ModifiersBuilders_SlideBound_Builder::implement(build : () -> ModifiersBuilders_SlideBound raise?) -> ModifiersBuilders_SlideBound_Builder raise @JniRuntime.JniError {
+  let __proxy = @JniRuntime.implement_sig([b"androidx/wear/protolayout/ModifiersBuilders$SlideBound$Builder"], (__sig, _args) => {
+    if __sig == "build()Landroidx/wear/protolayout/ModifiersBuilders$SlideBound;" {
+      Some(build().as_jobject())
+    } else {
+      None
+    }
+  })
+  ModifiersBuilders_SlideBound_Builder::from_jobject(__proxy)
+}
+

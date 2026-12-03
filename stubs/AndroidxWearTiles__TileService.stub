@@ -1,0 +1,4 @@
+class mbt/sub/androidx/wear/tiles/TileService
+super androidx/wear/tiles/TileService
+ctor ()V
+method onTileRequest (Landroidx/wear/tiles/RequestBuilders$TileRequest;)Lcom/google/common/util/concurrent/ListenableFuture; on_tile_request own

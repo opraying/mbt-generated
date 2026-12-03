@@ -259,3 +259,82 @@ pub fn[T : @JniRuntime.JavaObject] BroadcastReceiver::cast(obj : T) -> Broadcast
   @JniRuntime.cast(obj.as_jobject())
 }
 
+/// MoonBit side of `mbt.sub.android.content.BroadcastReceiver`, a generated Java subclass of this type.
+/// Each method gets the Java object first. A `raise` becomes a
+/// `RuntimeException` in Java. Methods marked `= _` default to nothing (when
+/// void auto-super runs first) or call `super_<method>`.
+pub(open) trait BroadcastReceiverImpl {
+  on_receive(Self, BroadcastReceiver, Context?, Intent?) -> Unit raise
+}
+
+///|
+fn dispatch_broadcast_receiver_impl(
+  target : &BroadcastReceiverImpl,
+  obj : @JniRuntime.JObject,
+  key : String,
+  args : Array[@JniRuntime.JObject?],
+) -> @JniRuntime.JObject? raise {
+  ignore(args)
+  let host : BroadcastReceiver = BroadcastReceiver::from_jobject(obj)
+  match key {
+    "on_receive" => {
+      let a0 = match args[1] {
+        None => None
+        Some(obj) => Some(Context::from_jobject(obj))
+      }
+      let a1 = match args[2] {
+        None => None
+        Some(obj) => Some(Intent::from_jobject(obj))
+      }
+      target.on_receive(host, a0, a1)
+      None
+    }
+    _ => None
+  }
+}
+
+let m_broadcast_receiver_impl_new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"mbt/sub/android/content/BroadcastReceiver", b"<init>", b"(J)V", false)
+/// A new `mbt.sub.android.content.BroadcastReceiver` whose overridden methods call `target`.
+/// The Java object owns `target`: it is released after the object is
+/// collected. Keep a `JWeak`, not the object itself, inside `target`.
+pub fn BroadcastReceiver::from_impl(target : &BroadcastReceiverImpl) -> BroadcastReceiver raise @JniRuntime.JniError {
+  let handle = @JniRuntime.pin_override((obj, key, args) => dispatch_broadcast_receiver_impl(target, obj, key, args))
+  let args = @JniRuntime.Args::make(1)
+  args.set_i64(0, handle)
+  let made = m_broadcast_receiver_impl_new.invoke_new(args)
+  match made {
+    Some(obj) => BroadcastReceiver::from_jobject(obj)
+    None => {
+      @JniRuntime.drop_override(handle)
+      @JniRuntime.check_jni()
+      raise @JniRuntime.JniError::Missing
+    }
+  }
+}
+
+/// Java code that creates `mbt.sub.android.content.BroadcastReceiver` itself (WorkManager, FragmentManager,
+/// a manifest entry) gets its MoonBit side from `make`. One factory per class:
+/// raises `JniError` (`IllegalStateException`) when one is registered already;
+/// use `BroadcastReceiver::replace_impl_factory` to swap it.
+pub fn BroadcastReceiver::register_impl_factory(make : (BroadcastReceiver) -> &BroadcastReceiverImpl raise) -> Unit raise @JniRuntime.JniError {
+  @JniRuntime.register_override_factory("mbt/sub/android/content/BroadcastReceiver", obj => {
+    let target = make(BroadcastReceiver::from_jobject(obj))
+    @JniRuntime.pin_override((stub, key, args) => dispatch_broadcast_receiver_impl(target, stub, key, args))
+  })
+}
+
+/// Installs `make` as the factory of `mbt.sub.android.content.BroadcastReceiver`, replacing an earlier one
+/// (or registering the first). A Java constructor already running the old
+/// factory finishes with it; the old factory is released after.
+pub fn BroadcastReceiver::replace_impl_factory(make : (BroadcastReceiver) -> &BroadcastReceiverImpl raise) -> Unit raise @JniRuntime.JniError {
+  @JniRuntime.replace_override_factory("mbt/sub/android/content/BroadcastReceiver", obj => {
+    let target = make(BroadcastReceiver::from_jobject(obj))
+    @JniRuntime.pin_override((stub, key, args) => dispatch_broadcast_receiver_impl(target, stub, key, args))
+  })
+}
+
+/// `mbt.sub.android.content.BroadcastReceiver`, for `Class` arguments and manifests.
+pub fn BroadcastReceiver::impl_class_name() -> String {
+  "mbt.sub.android.content.BroadcastReceiver"
+}
+

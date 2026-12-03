@@ -1,0 +1,7 @@
+class mbt/sub/android/view/WindowInsetsAnimation$Callback
+super android/view/WindowInsetsAnimation$Callback
+ctor (I)V
+method onPrepare (Landroid/view/WindowInsetsAnimation;)V on_prepare super
+method onStart (Landroid/view/WindowInsetsAnimation;Landroid/view/WindowInsetsAnimation$Bounds;)Landroid/view/WindowInsetsAnimation$Bounds; on_start own
+method onProgress (Landroid/view/WindowInsets;Ljava/util/List;)Landroid/view/WindowInsets; on_progress own
+method onEnd (Landroid/view/WindowInsetsAnimation;)V on_end super

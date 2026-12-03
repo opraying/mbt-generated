@@ -1,0 +1,52 @@
+/// java: android.support.wearable.complications.ComplicationTextTemplate$Builder
+/// shell: name only
+pub struct ComplicationTextTemplate_Builder(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for ComplicationTextTemplate_Builder with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for ComplicationTextTemplate_Builder with from_jobject(obj) {
+  ComplicationTextTemplate_Builder(obj)
+}
+
+pub impl @JniRuntime.JavaObject for ComplicationTextTemplate_Builder with static_class_name() {
+  Some(b"android/support/wearable/complications/ComplicationTextTemplate$Builder")
+}
+
+pub impl Eq for ComplicationTextTemplate_Builder with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for ComplicationTextTemplate_Builder with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for ComplicationTextTemplate_Builder with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend ComplicationTextTemplate_Builder with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend ComplicationTextTemplate_Builder with Eq::{equal, not_equal}
+
+pub extend ComplicationTextTemplate_Builder with Hash::{hash_combine, hash}
+
+pub extend ComplicationTextTemplate_Builder with Show::{output, to_string}
+
+pub impl @debug.Debug for ComplicationTextTemplate_Builder with to_repr(self) {
+  @debug.Repr::opaque_("ComplicationTextTemplate_Builder", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend ComplicationTextTemplate_Builder with @debug.Debug::{to_repr}
+
+pub(open) trait IsComplicationTextTemplate_Builder {
+  as_complication_text_template_builder(Self) -> ComplicationTextTemplate_Builder
+}
+
+pub impl IsComplicationTextTemplate_Builder for ComplicationTextTemplate_Builder with as_complication_text_template_builder(self) {
+  self
+}
+
+pub extend ComplicationTextTemplate_Builder with IsComplicationTextTemplate_Builder::{as_complication_text_template_builder}
+

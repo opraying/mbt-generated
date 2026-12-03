@@ -1,0 +1,58 @@
+/// java: androidx.wear.protolayout.proto.ModifiersProto$FadeInTransition
+/// shell: name only
+pub struct ModifiersProto_FadeInTransition(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for ModifiersProto_FadeInTransition with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for ModifiersProto_FadeInTransition with from_jobject(obj) {
+  ModifiersProto_FadeInTransition(obj)
+}
+
+pub impl @JniRuntime.JavaObject for ModifiersProto_FadeInTransition with static_class_name() {
+  Some(b"androidx/wear/protolayout/proto/ModifiersProto$FadeInTransition")
+}
+
+pub impl Eq for ModifiersProto_FadeInTransition with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for ModifiersProto_FadeInTransition with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for ModifiersProto_FadeInTransition with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend ModifiersProto_FadeInTransition with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend ModifiersProto_FadeInTransition with Eq::{equal, not_equal}
+
+pub extend ModifiersProto_FadeInTransition with Hash::{hash_combine, hash}
+
+pub extend ModifiersProto_FadeInTransition with Show::{output, to_string}
+
+pub impl @debug.Debug for ModifiersProto_FadeInTransition with to_repr(self) {
+  @debug.Repr::opaque_("ModifiersProto_FadeInTransition", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend ModifiersProto_FadeInTransition with @debug.Debug::{to_repr}
+
+pub(open) trait IsModifiersProto_FadeInTransition {
+  as_modifiers_proto_fade_in_transition(Self) -> ModifiersProto_FadeInTransition
+}
+
+pub impl IsModifiersProto_FadeInTransition for ModifiersProto_FadeInTransition with as_modifiers_proto_fade_in_transition(self) {
+  self
+}
+
+pub extend ModifiersProto_FadeInTransition with IsModifiersProto_FadeInTransition::{as_modifiers_proto_fade_in_transition}
+
+pub impl IsModifiersProto_FadeInTransitionOrBuilder for ModifiersProto_FadeInTransition with as_modifiers_proto_fade_in_transition_or_builder(self) {
+  ModifiersProto_FadeInTransitionOrBuilder::from_jobject(self.0)
+}
+
+pub extend ModifiersProto_FadeInTransition with IsModifiersProto_FadeInTransitionOrBuilder::{as_modifiers_proto_fade_in_transition_or_builder}
+

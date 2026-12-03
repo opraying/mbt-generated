@@ -1,0 +1,52 @@
+/// java: androidx.wear.protolayout.expression.proto.FixedProto$FixedInt32OrBuilder
+/// shell: name only
+pub struct FixedProto_FixedInt32OrBuilder(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for FixedProto_FixedInt32OrBuilder with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for FixedProto_FixedInt32OrBuilder with from_jobject(obj) {
+  FixedProto_FixedInt32OrBuilder(obj)
+}
+
+pub impl @JniRuntime.JavaObject for FixedProto_FixedInt32OrBuilder with static_class_name() {
+  Some(b"androidx/wear/protolayout/expression/proto/FixedProto$FixedInt32OrBuilder")
+}
+
+pub impl Eq for FixedProto_FixedInt32OrBuilder with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for FixedProto_FixedInt32OrBuilder with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for FixedProto_FixedInt32OrBuilder with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend FixedProto_FixedInt32OrBuilder with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend FixedProto_FixedInt32OrBuilder with Eq::{equal, not_equal}
+
+pub extend FixedProto_FixedInt32OrBuilder with Hash::{hash_combine, hash}
+
+pub extend FixedProto_FixedInt32OrBuilder with Show::{output, to_string}
+
+pub impl @debug.Debug for FixedProto_FixedInt32OrBuilder with to_repr(self) {
+  @debug.Repr::opaque_("FixedProto_FixedInt32OrBuilder", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend FixedProto_FixedInt32OrBuilder with @debug.Debug::{to_repr}
+
+pub(open) trait IsFixedProto_FixedInt32OrBuilder {
+  as_fixed_proto_fixed_int32or_builder(Self) -> FixedProto_FixedInt32OrBuilder
+}
+
+pub impl IsFixedProto_FixedInt32OrBuilder for FixedProto_FixedInt32OrBuilder with as_fixed_proto_fixed_int32or_builder(self) {
+  self
+}
+
+pub extend FixedProto_FixedInt32OrBuilder with IsFixedProto_FixedInt32OrBuilder::{as_fixed_proto_fixed_int32or_builder}
+

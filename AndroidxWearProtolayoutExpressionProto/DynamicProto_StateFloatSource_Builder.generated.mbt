@@ -1,0 +1,58 @@
+/// java: androidx.wear.protolayout.expression.proto.DynamicProto$StateFloatSource$Builder
+/// shell: name only
+pub struct DynamicProto_StateFloatSource_Builder(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for DynamicProto_StateFloatSource_Builder with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for DynamicProto_StateFloatSource_Builder with from_jobject(obj) {
+  DynamicProto_StateFloatSource_Builder(obj)
+}
+
+pub impl @JniRuntime.JavaObject for DynamicProto_StateFloatSource_Builder with static_class_name() {
+  Some(b"androidx/wear/protolayout/expression/proto/DynamicProto$StateFloatSource$Builder")
+}
+
+pub impl Eq for DynamicProto_StateFloatSource_Builder with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for DynamicProto_StateFloatSource_Builder with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for DynamicProto_StateFloatSource_Builder with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend DynamicProto_StateFloatSource_Builder with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend DynamicProto_StateFloatSource_Builder with Eq::{equal, not_equal}
+
+pub extend DynamicProto_StateFloatSource_Builder with Hash::{hash_combine, hash}
+
+pub extend DynamicProto_StateFloatSource_Builder with Show::{output, to_string}
+
+pub impl @debug.Debug for DynamicProto_StateFloatSource_Builder with to_repr(self) {
+  @debug.Repr::opaque_("DynamicProto_StateFloatSource_Builder", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend DynamicProto_StateFloatSource_Builder with @debug.Debug::{to_repr}
+
+pub(open) trait IsDynamicProto_StateFloatSource_Builder {
+  as_dynamic_proto_state_float_source_builder(Self) -> DynamicProto_StateFloatSource_Builder
+}
+
+pub impl IsDynamicProto_StateFloatSource_Builder for DynamicProto_StateFloatSource_Builder with as_dynamic_proto_state_float_source_builder(self) {
+  self
+}
+
+pub extend DynamicProto_StateFloatSource_Builder with IsDynamicProto_StateFloatSource_Builder::{as_dynamic_proto_state_float_source_builder}
+
+pub impl IsDynamicProto_StateFloatSourceOrBuilder for DynamicProto_StateFloatSource_Builder with as_dynamic_proto_state_float_source_or_builder(self) {
+  DynamicProto_StateFloatSourceOrBuilder::from_jobject(self.0)
+}
+
+pub extend DynamicProto_StateFloatSource_Builder with IsDynamicProto_StateFloatSourceOrBuilder::{as_dynamic_proto_state_float_source_or_builder}
+

@@ -1,0 +1,52 @@
+/// java: androidx.wear.protolayout.expression.proto.DynamicProto$DynamicStringOrBuilder
+/// shell: name only
+pub struct DynamicProto_DynamicStringOrBuilder(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for DynamicProto_DynamicStringOrBuilder with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for DynamicProto_DynamicStringOrBuilder with from_jobject(obj) {
+  DynamicProto_DynamicStringOrBuilder(obj)
+}
+
+pub impl @JniRuntime.JavaObject for DynamicProto_DynamicStringOrBuilder with static_class_name() {
+  Some(b"androidx/wear/protolayout/expression/proto/DynamicProto$DynamicStringOrBuilder")
+}
+
+pub impl Eq for DynamicProto_DynamicStringOrBuilder with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for DynamicProto_DynamicStringOrBuilder with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for DynamicProto_DynamicStringOrBuilder with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend DynamicProto_DynamicStringOrBuilder with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend DynamicProto_DynamicStringOrBuilder with Eq::{equal, not_equal}
+
+pub extend DynamicProto_DynamicStringOrBuilder with Hash::{hash_combine, hash}
+
+pub extend DynamicProto_DynamicStringOrBuilder with Show::{output, to_string}
+
+pub impl @debug.Debug for DynamicProto_DynamicStringOrBuilder with to_repr(self) {
+  @debug.Repr::opaque_("DynamicProto_DynamicStringOrBuilder", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend DynamicProto_DynamicStringOrBuilder with @debug.Debug::{to_repr}
+
+pub(open) trait IsDynamicProto_DynamicStringOrBuilder {
+  as_dynamic_proto_dynamic_string_or_builder(Self) -> DynamicProto_DynamicStringOrBuilder
+}
+
+pub impl IsDynamicProto_DynamicStringOrBuilder for DynamicProto_DynamicStringOrBuilder with as_dynamic_proto_dynamic_string_or_builder(self) {
+  self
+}
+
+pub extend DynamicProto_DynamicStringOrBuilder with IsDynamicProto_DynamicStringOrBuilder::{as_dynamic_proto_dynamic_string_or_builder}
+

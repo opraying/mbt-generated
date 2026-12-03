@@ -1,0 +1,52 @@
+/// java: androidx.wear.watchface.data.WatchFaceColorsWireFormat
+/// shell: name only
+pub struct WatchFaceColorsWireFormat(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for WatchFaceColorsWireFormat with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for WatchFaceColorsWireFormat with from_jobject(obj) {
+  WatchFaceColorsWireFormat(obj)
+}
+
+pub impl @JniRuntime.JavaObject for WatchFaceColorsWireFormat with static_class_name() {
+  Some(b"androidx/wear/watchface/data/WatchFaceColorsWireFormat")
+}
+
+pub impl Eq for WatchFaceColorsWireFormat with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for WatchFaceColorsWireFormat with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for WatchFaceColorsWireFormat with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend WatchFaceColorsWireFormat with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend WatchFaceColorsWireFormat with Eq::{equal, not_equal}
+
+pub extend WatchFaceColorsWireFormat with Hash::{hash_combine, hash}
+
+pub extend WatchFaceColorsWireFormat with Show::{output, to_string}
+
+pub impl @debug.Debug for WatchFaceColorsWireFormat with to_repr(self) {
+  @debug.Repr::opaque_("WatchFaceColorsWireFormat", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend WatchFaceColorsWireFormat with @debug.Debug::{to_repr}
+
+pub(open) trait IsWatchFaceColorsWireFormat {
+  as_watch_face_colors_wire_format(Self) -> WatchFaceColorsWireFormat
+}
+
+pub impl IsWatchFaceColorsWireFormat for WatchFaceColorsWireFormat with as_watch_face_colors_wire_format(self) {
+  self
+}
+
+pub extend WatchFaceColorsWireFormat with IsWatchFaceColorsWireFormat::{as_watch_face_colors_wire_format}
+

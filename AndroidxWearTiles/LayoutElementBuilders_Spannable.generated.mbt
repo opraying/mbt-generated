@@ -1,0 +1,162 @@
+/// A container of `Span` elements.
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable>
+/// java: androidx.wear.tiles.LayoutElementBuilders$Spannable
+pub struct LayoutElementBuilders_Spannable(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for LayoutElementBuilders_Spannable with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for LayoutElementBuilders_Spannable with from_jobject(obj) {
+  LayoutElementBuilders_Spannable(obj)
+}
+
+pub impl @JniRuntime.JavaObject for LayoutElementBuilders_Spannable with static_class_name() {
+  Some(b"androidx/wear/tiles/LayoutElementBuilders$Spannable")
+}
+
+pub impl Eq for LayoutElementBuilders_Spannable with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for LayoutElementBuilders_Spannable with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for LayoutElementBuilders_Spannable with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend LayoutElementBuilders_Spannable with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend LayoutElementBuilders_Spannable with Eq::{equal, not_equal}
+
+pub extend LayoutElementBuilders_Spannable with Hash::{hash_combine, hash}
+
+pub extend LayoutElementBuilders_Spannable with Show::{output, to_string}
+
+pub impl @debug.Debug for LayoutElementBuilders_Spannable with to_repr(self) {
+  @debug.Repr::opaque_("LayoutElementBuilders_Spannable", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend LayoutElementBuilders_Spannable with @debug.Debug::{to_repr}
+
+pub(open) trait IsLayoutElementBuilders_Spannable {
+  as_layout_element_builders_spannable(Self) -> LayoutElementBuilders_Spannable
+}
+
+pub impl IsLayoutElementBuilders_Spannable for LayoutElementBuilders_Spannable with as_layout_element_builders_spannable(self) {
+  self
+}
+
+pub extend LayoutElementBuilders_Spannable with IsLayoutElementBuilders_Spannable::{as_layout_element_builders_spannable}
+
+pub impl IsLayoutElementBuilders_LayoutElement for LayoutElementBuilders_Spannable with as_layout_element_builders_layout_element(self) {
+  LayoutElementBuilders_LayoutElement::from_jobject(self.0)
+}
+
+pub extend LayoutElementBuilders_Spannable with IsLayoutElementBuilders_LayoutElement::{as_layout_element_builders_layout_element}
+
+pub impl @JavaLang.IsObject for LayoutElementBuilders_Spannable with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend LayoutElementBuilders_Spannable with @JavaLang.IsObject::{as_object}
+
+let m_layout_element_builders_spannable__fingerprint : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/LayoutElementBuilders$Spannable", b"getFingerprint", b"()Landroidx/wear/protolayout/expression/Fingerprint;", false)
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable#getFingerprint()>
+pub fn LayoutElementBuilders_Spannable::fingerprint(self : LayoutElementBuilders_Spannable) -> @AndroidxWearProtolayoutExpression.Fingerprint? {
+  let value = m_layout_element_builders_spannable__fingerprint.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(@AndroidxWearProtolayoutExpression.Fingerprint::from_jobject(obj))
+  }
+}
+
+let m_layout_element_builders_spannable__line_height : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/LayoutElementBuilders$Spannable", b"getLineHeight", b"()Landroidx/wear/tiles/DimensionBuilders$SpProp;", false)
+/// Gets the explicit height between lines of text.
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable#getLineHeight()>
+pub fn LayoutElementBuilders_Spannable::line_height(self : LayoutElementBuilders_Spannable) -> DimensionBuilders_SpProp? {
+  let value = m_layout_element_builders_spannable__line_height.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(DimensionBuilders_SpProp::from_jobject(obj))
+  }
+}
+
+let m_layout_element_builders_spannable__max_lines : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/LayoutElementBuilders$Spannable", b"getMaxLines", b"()Landroidx/wear/tiles/TypeBuilders$Int32Prop;", false)
+/// Gets the maximum number of lines that can be represented by the `Spannable` element.
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable#getMaxLines()>
+pub fn LayoutElementBuilders_Spannable::max_lines(self : LayoutElementBuilders_Spannable) -> TypeBuilders_Int32Prop? {
+  let value = m_layout_element_builders_spannable__max_lines.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(TypeBuilders_Int32Prop::from_jobject(obj))
+  }
+}
+
+let m_layout_element_builders_spannable__modifiers : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/LayoutElementBuilders$Spannable", b"getModifiers", b"()Landroidx/wear/tiles/ModifiersBuilders$Modifiers;", false)
+/// Gets `androidx.wear.tiles.ModifiersBuilders.Modifiers` for this element.
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable#getModifiers()>
+pub fn LayoutElementBuilders_Spannable::modifiers(self : LayoutElementBuilders_Spannable) -> ModifiersBuilders_Modifiers? {
+  let value = m_layout_element_builders_spannable__modifiers.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(ModifiersBuilders_Modifiers::from_jobject(obj))
+  }
+}
+
+let m_layout_element_builders_spannable__multiline_alignment : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/LayoutElementBuilders$Spannable", b"getMultilineAlignment", b"()Landroidx/wear/tiles/LayoutElementBuilders$HorizontalAlignmentProp;", false)
+/// Gets alignment of the `Spannable` content within its bounds.
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable#getMultilineAlignment()>
+pub fn LayoutElementBuilders_Spannable::multiline_alignment(self : LayoutElementBuilders_Spannable) -> LayoutElementBuilders_HorizontalAlignmentProp? {
+  let value = m_layout_element_builders_spannable__multiline_alignment.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(LayoutElementBuilders_HorizontalAlignmentProp::from_jobject(obj))
+  }
+}
+
+let m_layout_element_builders_spannable__overflow : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/LayoutElementBuilders$Spannable", b"getOverflow", b"()Landroidx/wear/tiles/LayoutElementBuilders$TextOverflowProp;", false)
+/// Gets how to handle content which overflows the bound of the `Spannable` element.
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable#getOverflow()>
+pub fn LayoutElementBuilders_Spannable::overflow(self : LayoutElementBuilders_Spannable) -> LayoutElementBuilders_TextOverflowProp? {
+  let value = m_layout_element_builders_spannable__overflow.invoke_obj_0(self.0)
+  match value {
+    None => None
+    Some(obj) => Some(LayoutElementBuilders_TextOverflowProp::from_jobject(obj))
+  }
+}
+
+let m_layout_element_builders_spannable__spans : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/LayoutElementBuilders$Spannable", b"getSpans", b"()Ljava/util/List;", false)
+/// Gets the `Span` elements that form this `Spannable`.
+/// signature: ()Ljava/util/List<Landroidx/wear/tiles/LayoutElementBuilders$Span;>;
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable#getSpans()>
+pub fn LayoutElementBuilders_Spannable::spans(self : LayoutElementBuilders_Spannable) -> @JavaUtil.List[LayoutElementBuilders_Span] {
+  let value = m_layout_element_builders_spannable__spans.invoke_obj_0(self.0)
+  match value {
+    None => {
+      @JniRuntime.abort_null()
+      @JavaUtil.List::from_jobject(@JniRuntime.null_object())
+    }
+    Some(obj) => @JavaUtil.List::from_jobject(obj)
+  }
+}
+
+let m_layout_element_builders_spannable__to_layout_element_proto : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"androidx/wear/tiles/LayoutElementBuilders$Spannable", b"toLayoutElementProto", b"()Landroidx/wear/protolayout/proto/LayoutElementProto$LayoutElement;", false)
+/// Docs: <https://developer.android.com/reference/androidx/wear/tiles/LayoutElementBuilders.Spannable#toLayoutElementProto()>
+pub fn LayoutElementBuilders_Spannable::to_layout_element_proto(self : LayoutElementBuilders_Spannable) -> @AndroidxWearProtolayoutProto.LayoutElementProto_LayoutElement {
+  let value = m_layout_element_builders_spannable__to_layout_element_proto.invoke_obj_0(self.0)
+  match value {
+    None => {
+      @JniRuntime.abort_null()
+      @AndroidxWearProtolayoutProto.LayoutElementProto_LayoutElement::from_jobject(@JniRuntime.null_object())
+    }
+    Some(obj) => @AndroidxWearProtolayoutProto.LayoutElementProto_LayoutElement::from_jobject(obj)
+  }
+}
+
+pub fn[T : @JniRuntime.JavaObject] LayoutElementBuilders_Spannable::cast(obj : T) -> LayoutElementBuilders_Spannable? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

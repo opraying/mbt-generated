@@ -1,0 +1,58 @@
+/// java: androidx.wear.protolayout.expression.proto.DynamicProto$DynamicString
+/// shell: name only
+pub struct DynamicProto_DynamicString(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for DynamicProto_DynamicString with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for DynamicProto_DynamicString with from_jobject(obj) {
+  DynamicProto_DynamicString(obj)
+}
+
+pub impl @JniRuntime.JavaObject for DynamicProto_DynamicString with static_class_name() {
+  Some(b"androidx/wear/protolayout/expression/proto/DynamicProto$DynamicString")
+}
+
+pub impl Eq for DynamicProto_DynamicString with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for DynamicProto_DynamicString with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for DynamicProto_DynamicString with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend DynamicProto_DynamicString with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend DynamicProto_DynamicString with Eq::{equal, not_equal}
+
+pub extend DynamicProto_DynamicString with Hash::{hash_combine, hash}
+
+pub extend DynamicProto_DynamicString with Show::{output, to_string}
+
+pub impl @debug.Debug for DynamicProto_DynamicString with to_repr(self) {
+  @debug.Repr::opaque_("DynamicProto_DynamicString", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend DynamicProto_DynamicString with @debug.Debug::{to_repr}
+
+pub(open) trait IsDynamicProto_DynamicString {
+  as_dynamic_proto_dynamic_string(Self) -> DynamicProto_DynamicString
+}
+
+pub impl IsDynamicProto_DynamicString for DynamicProto_DynamicString with as_dynamic_proto_dynamic_string(self) {
+  self
+}
+
+pub extend DynamicProto_DynamicString with IsDynamicProto_DynamicString::{as_dynamic_proto_dynamic_string}
+
+pub impl IsDynamicProto_DynamicStringOrBuilder for DynamicProto_DynamicString with as_dynamic_proto_dynamic_string_or_builder(self) {
+  DynamicProto_DynamicStringOrBuilder::from_jobject(self.0)
+}
+
+pub extend DynamicProto_DynamicString with IsDynamicProto_DynamicStringOrBuilder::{as_dynamic_proto_dynamic_string_or_builder}
+

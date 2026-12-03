@@ -1,0 +1,62 @@
+/// Docs: <https://developer.android.com/reference/androidx/wear/watchface/style/UserStyleSetting.Companion>
+/// java: androidx.wear.watchface.style.UserStyleSetting$Companion
+pub struct UserStyleSetting_Companion(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Companion with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Companion with from_jobject(obj) {
+  UserStyleSetting_Companion(obj)
+}
+
+pub impl @JniRuntime.JavaObject for UserStyleSetting_Companion with static_class_name() {
+  Some(b"androidx/wear/watchface/style/UserStyleSetting$Companion")
+}
+
+pub impl Eq for UserStyleSetting_Companion with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for UserStyleSetting_Companion with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for UserStyleSetting_Companion with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend UserStyleSetting_Companion with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend UserStyleSetting_Companion with Eq::{equal, not_equal}
+
+pub extend UserStyleSetting_Companion with Hash::{hash_combine, hash}
+
+pub extend UserStyleSetting_Companion with Show::{output, to_string}
+
+pub impl @debug.Debug for UserStyleSetting_Companion with to_repr(self) {
+  @debug.Repr::opaque_("UserStyleSetting_Companion", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend UserStyleSetting_Companion with @debug.Debug::{to_repr}
+
+pub(open) trait IsUserStyleSetting_Companion {
+  as_user_style_setting_companion(Self) -> UserStyleSetting_Companion
+}
+
+pub impl IsUserStyleSetting_Companion for UserStyleSetting_Companion with as_user_style_setting_companion(self) {
+  self
+}
+
+pub extend UserStyleSetting_Companion with IsUserStyleSetting_Companion::{as_user_style_setting_companion}
+
+pub impl @JavaLang.IsObject for UserStyleSetting_Companion with as_object(self) {
+  @JavaLang.Object::from_jobject(self.0)
+}
+
+pub extend UserStyleSetting_Companion with @JavaLang.IsObject::{as_object}
+
+pub fn[T : @JniRuntime.JavaObject] UserStyleSetting_Companion::cast(obj : T) -> UserStyleSetting_Companion? {
+  @JniRuntime.cast(obj.as_jobject())
+}
+

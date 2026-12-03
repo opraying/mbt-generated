@@ -1,0 +1,58 @@
+/// java: androidx.wear.protolayout.proto.ActionProto$AndroidDoubleExtra$Builder
+/// shell: name only
+pub struct ActionProto_AndroidDoubleExtra_Builder(@JniRuntime.JObject)
+
+pub impl @JniRuntime.JavaObject for ActionProto_AndroidDoubleExtra_Builder with as_jobject(self) {
+  self.0
+}
+
+pub impl @JniRuntime.JavaObject for ActionProto_AndroidDoubleExtra_Builder with from_jobject(obj) {
+  ActionProto_AndroidDoubleExtra_Builder(obj)
+}
+
+pub impl @JniRuntime.JavaObject for ActionProto_AndroidDoubleExtra_Builder with static_class_name() {
+  Some(b"androidx/wear/protolayout/proto/ActionProto$AndroidDoubleExtra$Builder")
+}
+
+pub impl Eq for ActionProto_AndroidDoubleExtra_Builder with equal(self, other) {
+  self.0 == other.0
+}
+
+pub impl Hash for ActionProto_AndroidDoubleExtra_Builder with hash_combine(self, hasher) {
+  hasher.combine_int(self.0.hash())
+}
+
+pub impl Show for ActionProto_AndroidDoubleExtra_Builder with output(self, logger) {
+  logger.write_string(self.0.to_string())
+}
+
+pub extend ActionProto_AndroidDoubleExtra_Builder with @JniRuntime.JavaObject::{as_jobject, from_jobject, static_class_name, tap}
+
+pub extend ActionProto_AndroidDoubleExtra_Builder with Eq::{equal, not_equal}
+
+pub extend ActionProto_AndroidDoubleExtra_Builder with Hash::{hash_combine, hash}
+
+pub extend ActionProto_AndroidDoubleExtra_Builder with Show::{output, to_string}
+
+pub impl @debug.Debug for ActionProto_AndroidDoubleExtra_Builder with to_repr(self) {
+  @debug.Repr::opaque_("ActionProto_AndroidDoubleExtra_Builder", @debug.Repr::literal(self.0.to_string()))
+}
+
+pub extend ActionProto_AndroidDoubleExtra_Builder with @debug.Debug::{to_repr}
+
+pub(open) trait IsActionProto_AndroidDoubleExtra_Builder {
+  as_action_proto_android_double_extra_builder(Self) -> ActionProto_AndroidDoubleExtra_Builder
+}
+
+pub impl IsActionProto_AndroidDoubleExtra_Builder for ActionProto_AndroidDoubleExtra_Builder with as_action_proto_android_double_extra_builder(self) {
+  self
+}
+
+pub extend ActionProto_AndroidDoubleExtra_Builder with IsActionProto_AndroidDoubleExtra_Builder::{as_action_proto_android_double_extra_builder}
+
+pub impl IsActionProto_AndroidDoubleExtraOrBuilder for ActionProto_AndroidDoubleExtra_Builder with as_action_proto_android_double_extra_or_builder(self) {
+  ActionProto_AndroidDoubleExtraOrBuilder::from_jobject(self.0)
+}
+
+pub extend ActionProto_AndroidDoubleExtra_Builder with IsActionProto_AndroidDoubleExtraOrBuilder::{as_action_proto_android_double_extra_or_builder}
+

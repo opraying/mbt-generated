@@ -1,0 +1,5 @@
+class mbt/sub/androidx/wear/watchface/complications/datasource/ComplicationDataSourceService
+super androidx/wear/watchface/complications/datasource/ComplicationDataSourceService
+ctor ()V
+method onComplicationRequest (Landroidx/wear/watchface/complications/datasource/ComplicationRequest;Landroidx/wear/watchface/complications/datasource/ComplicationDataSourceService$ComplicationRequestListener;)V on_complication_request own
+method getPreviewData (Landroidx/wear/watchface/complications/data/ComplicationType;)Landroidx/wear/watchface/complications/data/ComplicationData; get_preview_data own

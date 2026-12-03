@@ -1,0 +1,9 @@
+class mbt/sub/android/app/Service
+super android/app/Service
+ctor ()V
+method onCreate ()V on_create super
+method onStartCommand (Landroid/content/Intent;II)I on_start_command own
+method onDestroy ()V on_destroy super
+method onTrimMemory (I)V on_trim_memory super
+method onBind (Landroid/content/Intent;)Landroid/os/IBinder; on_bind own
+method onTaskRemoved (Landroid/content/Intent;)V on_task_removed super

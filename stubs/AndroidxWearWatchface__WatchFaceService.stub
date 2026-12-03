@@ -1,0 +1,3 @@
+class mbt/sub/androidx/wear/watchface/WatchFaceService
+super androidx/wear/watchface/WatchFaceService
+ctor ()V
