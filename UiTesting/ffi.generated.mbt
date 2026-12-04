@@ -197,7 +197,7 @@ extern "js" fn ffi_opts_story_options_2(path : @ffi.Js) -> @ffi.Js =
 ///|
 #module("effect/ui/testing/Story")
 extern "js" fn ffi_story_from_log(
-  component : Headless,
+  component : @ffi.Js,
   entries : @ffi.Js,
   options : @ffi.Js,
 ) -> Replay = "fromLog"

@@ -17,7 +17,7 @@
 /// - **Upstream**: `effect/ui/html/BrowserRouter.layer`
 /// - **TS Signature**: `layer(options: Options): Layer<Services, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserRouter#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserRouter.ts#L181
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserRouter.ts#L186
 pub fn[E, RIn] browser_router_layer(
   options : BrowserRouterOptionsHandle,
 ) -> @Effect.Layer[BrowserRouterProvided, E, RIn] {
@@ -40,7 +40,7 @@ pub fn[E, RIn] browser_router_layer(
 /// - **Upstream**: `effect/ui/html/BrowserRouter.layerHash`
 /// - **TS Signature**: `layerHash(options: Omit<Options, "base">): Layer<Services, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserRouter#layerHash
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserRouter.ts#L200
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserRouter.ts#L205
 pub fn[E, RIn] browser_router_layer_hash(
   options : BrowserRouterOptionsHandle,
 ) -> @Effect.Layer[BrowserRouterProvided, E, RIn] {

@@ -7,7 +7,7 @@
 /// - **Upstream**: `effect/ui/testing/Scene.children`
 /// - **TS Signature**: `children<Msg>(view: Node<Msg, any>, component?: Any | { readonly key: string; } | undefined): readonly Child<Msg, any>[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/Scene#children
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Scene.ts#L571
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Scene.ts#L594
 pub fn scene_children(
   view_ : Node,
   component? : SceneComponent,
@@ -34,7 +34,7 @@ pub fn scene_children(
 /// - **Upstream**: `effect/ui/testing/Scene.fallback`
 /// - **TS Signature**: `fallback<Msg>(view: Node<Msg, any>, child: ChildTarget, result: Failure<never, unknown> | Initial<never, unknown>): Node<Msg, any> | undefined`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/Scene#fallback
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Scene.ts#L591
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Scene.ts#L614
 pub fn scene_fallback(
   view_ : Node,
   child : ChildTarget,

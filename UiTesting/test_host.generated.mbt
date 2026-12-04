@@ -7,7 +7,7 @@
 /// - **Upstream**: `effect/ui/testing/TestHost.makeHost`
 /// - **TS Signature**: `makeHost(): Host<TestNode> & { readonly operations: () => readonly string[]; readonly clearOperations: () => void; readonly commits: () => number; readonly onCommit: (listener: () => void) => () => void; readonly mounts: () => readonly TestMount[]; }`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#makeHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L266
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L267
 pub fn test_host_make_host() -> TestHostMakeHostOut {
   ffi_test_host_make_host()
 }
@@ -18,7 +18,7 @@ pub fn test_host_make_host() -> TestHostMakeHostOut {
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost`
 /// - **TS Signature**: `TestHost: Service<TestHost, TestHost>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L393
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L390
 #external
 pub type TestHost
 
@@ -46,7 +46,7 @@ pub impl HasTestHost for @Effect.Provided[TestHost] with fn test_host_cap(self) 
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost`
 /// - **TS Signature**: `TestHost: Service<TestHost, TestHost>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L393
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L390
 pub fn[E, R : HasTestHost] test_host() -> @Effect.Effect[TestHost, E, R] {
   let _cap : (R) -> @Effect.Provided[TestHost] = HasTestHost::test_host_cap
   ignore(_cap)
@@ -59,7 +59,7 @@ pub fn[E, R : HasTestHost] test_host() -> @Effect.Effect[TestHost, E, R] {
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.drain`
 /// - **TS Signature**: `drain(budget: number): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L397
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L394
 pub fn TestHost::drain(self : TestHost, budget : Double) -> Bool {
   @ffi.ffi_to_bool(ffi_svc_test_host_drain(self, budget))
 }
@@ -70,7 +70,7 @@ pub fn TestHost::drain(self : TestHost, budget : Double) -> Bool {
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.busy`
 /// - **TS Signature**: `busy(): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L399
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L396
 pub fn TestHost::busy(self : TestHost) -> Bool {
   @ffi.ffi_to_bool(ffi_svc_test_host_busy(self))
 }
@@ -81,7 +81,7 @@ pub fn TestHost::busy(self : TestHost) -> Bool {
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.ran`
 /// - **TS Signature**: `ran(): number`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L401
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L398
 pub fn TestHost::ran(self : TestHost) -> Double {
   ffi_svc_test_host_ran(self).cast()
 }
@@ -92,7 +92,7 @@ pub fn TestHost::ran(self : TestHost) -> Double {
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.pending`
 /// - **TS Signature**: `pending(): readonly Pending[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L403
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L400
 pub fn TestHost::pending(self : TestHost) -> Array[Pending] {
   let _ja0 : FixedArray[Pending] = ffi_svc_test_host_pending(self).cast()
   Array::from_fixed_array(_ja0)
@@ -104,7 +104,7 @@ pub fn TestHost::pending(self : TestHost) -> Array[Pending] {
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.register`
 /// - **TS Signature**: `register(tree: Tree): () => void`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L406
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L403
 pub fn TestHost::register(
   self : TestHost,
   pending~ : () -> Array[Pending],
@@ -127,7 +127,7 @@ pub fn TestHost::register(
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.problems`
 /// - **TS Signature**: `problems(): readonly Any[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L414
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L409
 pub fn TestHost::problems(self : TestHost) -> Array[UiTestingAny] {
   let _ja0 : FixedArray[UiTestingAny] = ffi_svc_test_host_problems(self).cast()
   Array::from_fixed_array(_ja0)
@@ -139,7 +139,7 @@ pub fn TestHost::problems(self : TestHost) -> Array[UiTestingAny] {
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.report`
 /// - **TS Signature**: `report(problem: Any): void`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L416
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L411
 pub fn TestHost::report(
   self : TestHost,
   tag~ : String,
@@ -159,7 +159,7 @@ pub fn TestHost::report(
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.expectProblem`
 /// - **TS Signature**: `expectProblem(tag: string): readonly Any[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L418
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L413
 pub fn TestHost::expect_problem(
   self : TestHost,
   tag : String,
@@ -176,7 +176,7 @@ pub fn TestHost::expect_problem(
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.failures`
 /// - **TS Signature**: `failures(): readonly ChildFailure[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L420
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L415
 pub fn TestHost::failures(self : TestHost) -> Array[ChildFailure] {
   let _ja0 : FixedArray[ChildFailure] = ffi_svc_test_host_failures(self).cast()
   Array::from_fixed_array(_ja0)
@@ -188,7 +188,7 @@ pub fn TestHost::failures(self : TestHost) -> Array[ChildFailure] {
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.expectFailure`
 /// - **TS Signature**: `expectFailure(path: string): readonly ChildFailure[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L422
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L417
 pub fn TestHost::expect_failure(
   self : TestHost,
   path : String,
@@ -205,7 +205,7 @@ pub fn TestHost::expect_failure(
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.drainingClock`
 /// - **TS Signature**: `drainingClock(clock: Clock, context: Context<never>): Clock`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L424
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L419
 pub fn TestHost::draining_clock(
   self : TestHost,
   current_time_millis_unsafe~ : () -> Double,
@@ -248,7 +248,7 @@ pub fn TestHost::draining_clock(
 /// - **Upstream**: `effect/ui/testing/TestHost.TestHost.trees`
 /// - **TS Signature**: `trees(): ReadonlySet<Tree>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#TestHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L429
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L424
 pub fn TestHost::trees(self : TestHost) -> ReadonlySet {
   ffi_svc_test_host_trees(self).cast()
 }
@@ -270,7 +270,7 @@ pub fn TestHost::trees(self : TestHost) -> ReadonlySet {
 /// - **Upstream**: `effect/ui/testing/TestHost.layer`
 /// - **TS Signature**: `layer(options?: { readonly budget?: number | undefined; readonly logSize?: number | undefined; readonly flush?: Flush | undefined; } | undefined): Layer<Renderer | TestHost, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L600
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L595
 pub fn[E, RIn] test_host_layer(
   budget? : Int32,
   log_size? : Int32,
@@ -308,7 +308,7 @@ pub fn[E, RIn] test_host_layer(
 /// - **Upstream**: `effect/ui/testing/TestHost.mount`
 /// - **TS Signature**: `mount<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never>, props: PropsInput<Props, never, RP>, options?: { readonly fallback?: ((failure: Failure<never, unknown>, h: WithTags<never, {}, V>) => Content<never, RF>) | undefined; readonly query?: QueryOptions | undefined; readonly frames?: ((root: TestRoot<Model, Msg, Events, never>) => string) |…): Effect<TestRoot<Model, Msg, Events, Props>, never, R | RF | RP | Scope | TestHost>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#mount
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L830
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L827
 pub fn[E, R : @Effect.HasScope + HasTestHost] test_host_mount(
   component : Members,
   props : PropsInput,
@@ -340,7 +340,7 @@ pub fn[E, R : @Effect.HasScope + HasTestHost] test_host_mount(
 /// - **Upstream**: `effect/ui/testing/TestHost.setVisible`
 /// - **TS Signature**: `setVisible(visible: boolean): Effect<void, never, TestHost>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#setVisible
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1175
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1173
 pub fn[E, R : HasTestHost] test_host_set_visible(
   visible : Bool,
 ) -> @Effect.Effect[Unit, E, R] {
@@ -357,7 +357,7 @@ pub fn[E, R : HasTestHost] test_host_set_visible(
 /// - **Upstream**: `effect/ui/testing/TestHost.setOnline`
 /// - **TS Signature**: `setOnline(online: boolean): Effect<void, never, TestHost>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#setOnline
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1188
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1186
 pub fn[E, R : HasTestHost] test_host_set_online(
   online : Bool,
 ) -> @Effect.Effect[Unit, E, R] {
@@ -377,7 +377,7 @@ pub fn[E, R : HasTestHost] test_host_set_online(
 /// - **Upstream**: `effect/ui/testing/TestHost.expectProblem`
 /// - **TS Signature**: `expectProblem<Tag extends string>(tag: Tag): Effect<readonly ([Extract<import("effect/ui/testing/TestHost").DrainExhausted, { readonly _tag: Tag; }> | Extract<import("effect/ui/Query").DuplicateKeyInPage, { readonly _tag: Tag; }> | Extract<import("effect/ui/Query").DuplicateName, { readonly…, never, TestHost>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#expectProblem
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1219
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1217
 pub fn[E, R : HasTestHost] test_host_expect_problem(
   tag : String,
 ) -> @Effect.Effect[Array[TestHostExpectProblemResultItem], E, R] {
@@ -411,7 +411,7 @@ pub fn[E, R : HasTestHost] test_host_expect_problem(
 /// - **Upstream**: `effect/ui/testing/TestHost.expectFailure`
 /// - **TS Signature**: `expectFailure(path: string): Effect<readonly ChildFailure[], never, TestHost>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#expectFailure
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1250
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1248
 pub fn[E, R : HasTestHost] test_host_expect_failure(
   path : String,
 ) -> @Effect.Effect[Array[ChildFailure], E, R] {
@@ -434,7 +434,7 @@ pub fn[E, R : HasTestHost] test_host_expect_failure(
 /// - **Upstream**: `effect/ui/testing/TestHost.formatLog`
 /// - **TS Signature**: `formatLog(entries: readonly Entry[]): string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#formatLog
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1274
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1272
 pub fn test_host_format_log(entries : ArrayView[Entry]) -> String {
   ffi_test_host_format_log(@ffi.js(FixedArray::from_array(entries)))
 }
@@ -455,7 +455,7 @@ pub fn test_host_format_log(entries : ArrayView[Entry]) -> String {
 /// - **Upstream**: `effect/ui/testing/TestHost.formatTimeline`
 /// - **TS Signature**: `formatTimeline(entries: readonly Entry[]): string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#formatTimeline
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1312
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L1310
 pub fn test_host_format_timeline(entries : ArrayView[Entry]) -> String {
   ffi_test_host_format_timeline(@ffi.js(FixedArray::from_array(entries)))
 }

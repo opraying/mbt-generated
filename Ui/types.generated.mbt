@@ -251,7 +251,7 @@ pub type Issued
 /// - **Upstream**: `effect/ui/Mount.Issued.name`
 /// - **TS Signature**: `name: string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Mount#Issued
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L143
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L144
 pub fn Issued::name(self : Issued) -> String {
   ffi_get_issued_name(self)
 }
@@ -583,22 +583,6 @@ pub type RouteTo
 pub type ScreensOptions
 
 ///|
-/// Construct a `ScreensOptions` option/configuration handle.
-///
-/// - **Extension**: Generated typed constructor for opaque handle `ScreensOptions`.
-pub fn ScreensOptions::make(
-  entries~ : ArrayView[Entry],
-  screen~ : (HelperBase, Entry) -> @Schema.Unknown,
-) -> ScreensOptions {
-  ffi_make_screens_options(@ffi.js(FixedArray::from_array(entries)), fn(
-    _fx0,
-    _fx1,
-  ) {
-    @ffi.js(screen(_fx0.cast(), _fx1.cast()))
-  }).cast()
-}
-
-///|
 /// - **Extension**: Generated opaque handle for `Ui`.
 #external
 pub type SearchPatch
@@ -607,6 +591,11 @@ pub type SearchPatch
 /// - **Extension**: Generated opaque handle for `Ui`.
 #external
 pub type Send
+
+///|
+/// - **Extension**: Generated opaque handle for `Ui`.
+#external
+pub type SettableSignal
 
 ///|
 /// - **Extension**: Generated opaque handle for `Ui`.
@@ -644,7 +633,7 @@ pub type Tag
 /// - **Upstream**: `effect/ui/Query.Tag._tag`
 /// - **TS Signature**: `_tag: "Tag"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Tag
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1455
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1456
 pub fn Tag::tag(self : Tag) -> String {
   ffi_get_tag_tag(self)
 }
@@ -655,7 +644,7 @@ pub fn Tag::tag(self : Tag) -> String {
 /// - **Upstream**: `effect/ui/Query.Tag.name`
 /// - **TS Signature**: `name: string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Tag
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1456
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1457
 pub fn Tag::name(self : Tag) -> String {
   ffi_get_tag_name(self)
 }

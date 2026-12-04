@@ -17,7 +17,7 @@
 /// - **Upstream**: `effect/ui/html/BrowserHost.makeHost`
 /// - **TS Signature**: `makeHost(document: Document, options?: { readonly warn?: ((message: string) => void) | undefined; } | undefined): Host<Node> & { readonly dispose: () => void; }`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#makeHost
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L207
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L208
 pub fn browser_host_make_host(
   document : DomDocument,
   warn? : (String) -> Unit,
@@ -54,7 +54,7 @@ pub fn browser_host_make_host(
 /// - **Upstream**: `effect/ui/html/BrowserHost.layer`
 /// - **TS Signature**: `layer(options?: { readonly document?: Document | undefined; } | undefined): Layer<Host | Renderer, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L384
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L385
 pub fn[E, RIn] browser_host_layer(
   document? : DomDocument,
 ) -> @Effect.Layer[BrowserHostProvided, E, RIn] {
@@ -87,7 +87,7 @@ pub fn[E, RIn] browser_host_layer(
 /// - **Upstream**: `effect/ui/html/BrowserHost.mount`
 /// - **TS Signature**: `mount<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never> & HtmlRoot<V>, props: PropsInput<Props, never, RP>, container: Element, options?: MountOptions<V, RF, Events> | undefined): Layer<never, never, Exclude<R, import("effect/ui/html/Html").Host> | Exclude<RF, import("effect/ui/html/Html").Host> | Exclude<RP, import("effect/ui/html/Html").Host>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#mount
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L518
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L519
 pub fn[E, RIn] browser_host_mount(
   component : Members,
   props : PropsInput,
@@ -135,7 +135,7 @@ pub fn[E, RIn] browser_host_mount(
 /// - **Upstream**: `effect/ui/html/BrowserHost.mountEffect`
 /// - **TS Signature**: `mountEffect<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never> & HtmlRoot<V>, props: PropsInput<Props, never, RP>, container: Element, options?: MountOptions<V, RF, Events> | undefined): Effect<Root<Model, Msg, Props>, never, Scope | Exclude<R, import("effect/ui/html/Html").Host> | Exclude<RF, import("effect/ui/html/Html").Host> | Exclude<RP, import("effect/ui/html/Html").Host>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#mountEffect
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L557
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L558
 pub fn[E, R : @Effect.HasScope] browser_host_mount_effect(
   component : Members,
   props : PropsInput,
@@ -186,7 +186,7 @@ pub fn[E, R : @Effect.HasScope] browser_host_mount_effect(
 /// - **Upstream**: `effect/ui/html/BrowserHost.defineElement`
 /// - **TS Signature**: `defineElement<Name extends string, Props, Model, Msg, Events extends { readonly _tag: string; }, R, V extends Elements, RF>(tag: string, component: Members<Name, Props, Model, Msg, Events, R, V, any, never> & HtmlRoot<V>, options: DefineElementOptions<Props, V, RF>): Layer<never, never, Exclude<R, import("effect/ui/html/Html").Host> | Exclude<RF, import("effect/ui/html/Html").Host>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#defineElement
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L772
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L767
 pub fn[T, E, RIn] browser_host_define_element(
   tag : String,
   component : Members,
@@ -226,7 +226,7 @@ pub fn[T, E, RIn] browser_host_define_element(
 /// - **Upstream**: `effect/ui/html/BrowserHost.Controllables`
 /// - **TS Signature**: `Controllables: Reference<Controllables>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#Controllables
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1138
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1112
 #external
 pub type Controllables
 
@@ -248,7 +248,7 @@ pub extend Controllables with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/ui/html/BrowserHost.Controllables`
 /// - **TS Signature**: `Controllables: Reference<Controllables>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#Controllables
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1138
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1112
 pub fn[E, R] controllables_override() -> @Effect.Effect[Controllables?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -270,7 +270,7 @@ pub fn[E, R] controllables_override() -> @Effect.Effect[Controllables?, E, R] {
 /// - **Upstream**: `effect/ui/html/BrowserHost.instancesAt`
 /// - **TS Signature**: `instancesAt(root: Controllable, nodes: Iterable<Node>): (ControlledInstance | undefined)[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#instancesAt
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1345
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1300
 pub fn browser_host_instances_at(
   root : Controllable,
   nodes : ArrayView[Node],
@@ -289,7 +289,7 @@ pub fn browser_host_instances_at(
 /// - **Upstream**: `effect/ui/html/BrowserHost.instanceAt`
 /// - **TS Signature**: `instanceAt(root: Controllable, node: Node): ControlledInstance | undefined`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#instanceAt
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1367
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1322
 pub fn browser_host_instance_at(
   root : Controllable,
   node : Node,
@@ -310,7 +310,7 @@ pub fn browser_host_instance_at(
 /// - **Upstream**: `effect/ui/html/BrowserHost.nodesOf`
 /// - **TS Signature**: `nodesOf(root: Controllable, instance: number): readonly Node[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/BrowserHost#nodesOf
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1381
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/BrowserHost.ts#L1336
 pub fn browser_host_nodes_of(
   root : Controllable,
   instance : Double,

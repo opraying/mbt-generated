@@ -6,7 +6,7 @@
 /// - **Upstream**: `effect/ui/Renderer.Renderer`
 /// - **TS Signature**: `Renderer: Service<Renderer, Renderer>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Renderer#Renderer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L460
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L471
 #external
 pub type Renderer
 
@@ -34,7 +34,7 @@ pub impl HasRenderer for @Effect.Provided[Renderer] with fn renderer_cap(self) {
 /// - **Upstream**: `effect/ui/Renderer.Renderer`
 /// - **TS Signature**: `Renderer: Service<Renderer, Renderer>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Renderer#Renderer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L460
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L471
 pub fn[E, R : HasRenderer] renderer() -> @Effect.Effect[Renderer, E, R] {
   let _cap : (R) -> @Effect.Provided[Renderer] = HasRenderer::renderer_cap
   ignore(_cap)
@@ -47,7 +47,7 @@ pub fn[E, R : HasRenderer] renderer() -> @Effect.Effect[Renderer, E, R] {
 /// - **Upstream**: `effect/ui/Renderer.layer`
 /// - **TS Signature**: `layer<Node>(host: Host<Node>): Layer<Renderer, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Renderer#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L480
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L491
 pub fn[E, RIn] renderer_layer(
   host : Host,
 ) -> @Effect.Layer[@Effect.Provided[Renderer], E, RIn] {
@@ -67,7 +67,7 @@ pub fn[E, RIn] renderer_layer(
 /// - **Upstream**: `effect/ui/Renderer.Refs`
 /// - **TS Signature**: `Refs: Service<Refs, Refs>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Renderer#Refs
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L571
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L582
 #external
 pub type Refs
 
@@ -95,7 +95,7 @@ pub impl HasRefs for @Effect.Provided[Refs] with fn refs_cap(self) {
 /// - **Upstream**: `effect/ui/Renderer.Refs`
 /// - **TS Signature**: `Refs: Service<Refs, Refs>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Renderer#Refs
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L571
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L582
 pub fn[E, R : HasRefs] refs() -> @Effect.Effect[Refs, E, R] {
   let _cap : (R) -> @Effect.Provided[Refs] = HasRefs::refs_cap
   ignore(_cap)
@@ -142,7 +142,7 @@ pub fn[A, E, R] Refs::lookup(
 /// - **Upstream**: `effect/ui/Renderer.instanceAt`
 /// - **TS Signature**: `instanceAt(root: Root<unknown, never, never>, node: unknown): Instance | undefined`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Renderer#instanceAt
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L795
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L806
 pub fn[V] renderer_instance_at(
   path~ : String,
   session~ : String,
@@ -193,7 +193,7 @@ pub fn[V] renderer_instance_at(
 /// - **Upstream**: `effect/ui/Renderer.mount`
 /// - **TS Signature**: `mount<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never>, props: PropsInput<Props, never, RP>, container: unknown, options?: { readonly key?: string | undefined; readonly fallback?: ((failure: Failure<never, unknown>, h: WithTags<never, {}, V>) => Content<never, RF>) | undefined; readonly query?: QueryOptions | undefined; readonly head?: boolean | undefined; rea…): Effect<Root<Model, Msg, Props>, never, R | RF | RP | Renderer | Scope | HostOf<V>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Renderer#mount
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L873
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L954
 pub fn[V, E, R : HasRenderer + @Effect.HasScope] renderer_mount(
   component : Members,
   props : PropsInput,
@@ -246,7 +246,7 @@ pub fn[V, E, R : HasRenderer + @Effect.HasScope] renderer_mount(
 /// - **Upstream**: `effect/ui/Renderer.prerender`
 /// - **TS Signature**: `prerender<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never>, props: PropsInput<Props, never, RP>, options?: { readonly budget?: Input | undefined; readonly elements?: "any" | readonly string[] | undefined; readonly key?: string | undefined; readonly static?: boolean | undefined; readonly includeProps?: boolean | undefined; } | undefined): Effect<Prerendered<Model, HeadValue<V>>, never, R | RP>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Renderer#prerender
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L965
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Renderer.ts#L1046
 pub fn[E, R] renderer_prerender(
   component : Members,
   props : PropsInput,

@@ -21,7 +21,7 @@ pub type ChildFailure
 /// - **Upstream**: `effect/ui/testing/TestHost.ChildFailure.path`
 /// - **TS Signature**: `path: string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#ChildFailure
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L443
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L438
 pub fn ChildFailure::path(self : ChildFailure) -> String {
   ffi_get_child_failure_path(self)
 }
@@ -32,7 +32,7 @@ pub fn ChildFailure::path(self : ChildFailure) -> String {
 /// - **Upstream**: `effect/ui/testing/TestHost.ChildFailure.in`
 /// - **TS Signature**: `in: FailedIn`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#ChildFailure
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L991
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L989
 pub fn ChildFailure::in_(self : ChildFailure) -> String {
   ffi_get_child_failure_in_(self)
 }
@@ -43,7 +43,7 @@ pub fn ChildFailure::in_(self : ChildFailure) -> String {
 /// - **Upstream**: `effect/ui/testing/TestHost.ChildFailure.cause`
 /// - **TS Signature**: `cause: Cause<unknown>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestHost#ChildFailure
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L992
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestHost.ts#L990
 pub fn ChildFailure::cause(self : ChildFailure) -> @Effect.CauseRaw {
   ffi_get_child_failure_cause(self).cast()
 }
@@ -74,7 +74,7 @@ pub type Fetch
 /// - **Upstream**: `effect/ui/testing/TestQuery.Fetch.query`
 /// - **TS Signature**: `query: string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#Fetch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L67
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L68
 pub fn Fetch::query(self : Fetch) -> String {
   ffi_get_fetch_query(self)
 }
@@ -85,7 +85,7 @@ pub fn Fetch::query(self : Fetch) -> String {
 /// - **Upstream**: `effect/ui/testing/TestQuery.Fetch.logKey`
 /// - **TS Signature**: `logKey: string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#Fetch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L68
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L69
 pub fn Fetch::log_key(self : Fetch) -> String {
   ffi_get_fetch_log_key(self)
 }
@@ -96,7 +96,7 @@ pub fn Fetch::log_key(self : Fetch) -> String {
 /// - **Upstream**: `effect/ui/testing/TestQuery.Fetch.trigger`
 /// - **TS Signature**: `trigger: Trigger`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#Fetch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L69
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L70
 pub fn Fetch::trigger(self : Fetch) -> String {
   ffi_get_fetch_trigger(self)
 }
@@ -107,7 +107,7 @@ pub fn Fetch::trigger(self : Fetch) -> String {
 /// - **Upstream**: `effect/ui/testing/TestQuery.Fetch.restart`
 /// - **TS Signature**: `restart: boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#Fetch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L70
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L71
 pub fn Fetch::restart(self : Fetch) -> Bool {
   @ffi.ffi_to_bool(ffi_get_fetch_restart(self))
 }
@@ -118,7 +118,7 @@ pub fn Fetch::restart(self : Fetch) -> Bool {
 /// - **Upstream**: `effect/ui/testing/TestQuery.Fetch.stored`
 /// - **TS Signature**: `stored: boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#Fetch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L71
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L72
 pub fn Fetch::stored(self : Fetch) -> Bool {
   @ffi.ffi_to_bool(ffi_get_fetch_stored(self))
 }
@@ -129,7 +129,7 @@ pub fn Fetch::stored(self : Fetch) -> Bool {
 /// - **Upstream**: `effect/ui/testing/TestQuery.Fetch.page`
 /// - **TS Signature**: `page?: number | undefined`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#Fetch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L72
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L73
 pub fn Fetch::page(self : Fetch) -> Double? {
   let _jo0 = ffi_get_fetch_page(self)
   if @ffi.ffi_is_nullish(_jo0) {

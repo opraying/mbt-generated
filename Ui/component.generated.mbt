@@ -13,7 +13,7 @@
 /// - **Upstream**: `effect/ui/Component.isNoop`
 /// - **TS Signature**: `isNoop(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Component#isNoop
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L253
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L255
 pub fn[A] component_is_noop(u : A) -> Bool {
   ffi_component_is_noop(@ffi.js(u))
 }
@@ -35,7 +35,7 @@ pub fn[A] component_is_noop(u : A) -> Bool {
 /// - **Upstream**: `effect/ui/Component.sharedKey`
 /// - **TS Signature**: `sharedKey<Name extends string, V, Rp>(options: { readonly name: Name; readonly schema: Codec<V, any, never, never>; readonly message?: undefined; readonly receives?: undefined; readonly reports?: Codec<Rp, any, never, never> | undefined; }): SharedKey<Name, V, never, Rp, Shared<Name>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Component#sharedKey
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L585
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L587
 pub fn component_shared_key(options : ComponentOptionsHandle) -> SharedKey {
   ffi_component_shared_key(options)
 }
@@ -46,7 +46,7 @@ pub fn component_shared_key(options : ComponentOptionsHandle) -> SharedKey {
 /// - **Upstream**: `effect/ui/Component.isStep`
 /// - **TS Signature**: `isStep(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Component#isStep
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L1428
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L1430
 pub fn[A] component_is_step(u : A) -> Bool {
   ffi_component_is_step(@ffi.js(u))
 }
@@ -57,7 +57,7 @@ pub fn[A] component_is_step(u : A) -> Bool {
 /// - **Upstream**: `effect/ui/Component.isComponent`
 /// - **TS Signature**: `isComponent(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Component#isComponent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L2657
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L2635
 pub fn[A] component_is_component(u : A) -> Bool {
   ffi_component_is_component(@ffi.js(u))
 }
@@ -68,7 +68,7 @@ pub fn[A] component_is_component(u : A) -> Bool {
 /// - **Upstream**: `effect/ui/Component.isHeadless`
 /// - **TS Signature**: `isHeadless(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Component#isHeadless
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L2769
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L2749
 pub fn[A] component_is_headless(u : A) -> Bool {
   ffi_component_is_headless(@ffi.js(u))
 }
@@ -81,7 +81,7 @@ pub fn[A] component_is_headless(u : A) -> Bool {
 /// - **Upstream**: `effect/ui/Component.withElements`
 /// - **TS Signature**: `withElements<V extends Elements>(elements: Vocabulary<V>): Define<V>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Component#withElements
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L4461
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L4581
 pub fn component_with_elements(elements : Vocabulary) -> Define {
   ffi_component_with_elements(elements)
 }
@@ -92,7 +92,7 @@ pub fn component_with_elements(elements : Vocabulary) -> Define {
 /// - **Upstream**: `effect/ui/Component.isLazy`
 /// - **TS Signature**: `isLazy(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Component#isLazy
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L6470
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L6647
 pub fn[A] component_is_lazy(u : A) -> Bool {
   ffi_component_is_lazy(@ffi.js(u))
 }
@@ -112,9 +112,9 @@ pub fn[A] component_is_lazy(u : A) -> Bool {
 /// `load` returns the component, usually from `import()`. The props,
 ///
 /// - **Upstream**: `effect/ui/Component.lazy`
-/// - **TS Signature**: `lazy<C extends Any>(name: string, load: () => Promise<C>): Lazy<Props<C>, Events<C>, Requirements<C>, Slots<C>, KeepAliveOf<C>>`
+/// - **TS Signature**: `lazy<C extends Any>(name: string, load: () => Promise<C>): Lazy<LazyProps<C>, Events<C>, Requirements<C>, Slots<C>, LazyQueries<C>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Component#lazy
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L6545
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Component.ts#L6722
 pub fn component_lazy_(name : String, load : ComponentLoad) -> Lazy {
   ffi_component_lazy_(name, load)
 }

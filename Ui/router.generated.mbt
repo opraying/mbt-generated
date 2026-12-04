@@ -8,16 +8,16 @@
 /// `changes` starts with the current location, then emits each route change.
 /// A change to the `#hash` alone within the same route isn't a route change.
 /// `navigate` takes an href: one the routes parse is pushed (or replaced), and
-/// anything else is a full page load. An href to the current route, with the
-/// same tag and printed route, isn't a navigation: the URL keeps its
-/// undeclared params, only a new `#hash` is written and no sequence is bumped.
-/// `changes` emits the current location again, so the root hears that a link
-/// to its own page was followed. `push` and `replace` of the current route
+/// anything else is a full page load.
+///
+/// A target with the same tag and printed route doesn't start a navigation or
+/// advance `seq`. A push preserves undeclared search parameters and writes a
+/// new entry only when the hash changes. A replace updates the current entry
 ///
 /// - **Upstream**: `effect/ui/Router.Router`
 /// - **TS Signature**: `Router: Service<Router, Router>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L219
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L224
 #external
 pub type Router
 
@@ -45,7 +45,7 @@ pub impl HasRouter for @Effect.Provided[Router] with fn router_cap(self) {
 /// - **Upstream**: `effect/ui/Router.Router`
 /// - **TS Signature**: `Router: Service<Router, Router>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L219
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L224
 pub fn[E, R : HasRouter] router() -> @Effect.Effect[Router, E, R] {
   let _cap : (R) -> @Effect.Provided[Router] = HasRouter::router_cap
   ignore(_cap)
@@ -56,7 +56,7 @@ pub fn[E, R : HasRouter] router() -> @Effect.Effect[Router, E, R] {
 /// - **Upstream**: `effect/ui/Router.Router.location`
 /// - **TS Signature**: `location(): Location`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L221
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L226
 pub fn Router::location(self : Router) -> Location {
   ffi_svc_router_location(self).cast()
 }
@@ -65,7 +65,7 @@ pub fn Router::location(self : Router) -> Location {
 /// - **Upstream**: `effect/ui/Router.Router.navigate`
 /// - **TS Signature**: `navigate(href: string, options?: { readonly replace?: boolean | undefined; } | undefined): Effect<"blocked" | "navigated", never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L224
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L229
 pub fn[E, R] Router::navigate(
   self : Router,
   href : String,
@@ -89,7 +89,7 @@ pub fn[E, R] Router::navigate(
 /// - **Upstream**: `effect/ui/Router.Router.push`
 /// - **TS Signature**: `push(route: { readonly _tag: string; }): Effect<"blocked" | "navigated", never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L228
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L233
 pub fn[E, R] Router::push(
   self : Router,
   tag~ : String,
@@ -103,7 +103,7 @@ pub fn[E, R] Router::push(
 /// - **Upstream**: `effect/ui/Router.Router.replace`
 /// - **TS Signature**: `replace(route: { readonly _tag: string; }): Effect<"blocked" | "navigated", never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L229
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L234
 pub fn[E, R] Router::replace(
   self : Router,
   tag~ : String,
@@ -122,7 +122,7 @@ pub fn[E, R] Router::replace(
 /// - **TS Signature**: `patchSearch(route: { readonly _tag: string; }, patch: Readonly<Record<string, unknown>>, options?: { readonly history?: "push" | "replace" | undefined; readonly scroll?: boolean | undefined; } | undefined): Effect<"blocked" | "navigated" | "stale", never, never>`
 /// - **Allowed `history`**: `"push"` | `"replace"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L235
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L240
 pub fn[E, R] Router::patch_search(
   self : Router,
   tag~ : String,
@@ -153,7 +153,7 @@ pub fn[E, R] Router::patch_search(
 /// - **Upstream**: `effect/ui/Router.Router.load`
 /// - **TS Signature**: `load(href: string): Effect<"blocked" | "navigated", never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L245
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L250
 pub fn[E, R] Router::load(
   self : Router,
   href : String,
@@ -167,7 +167,7 @@ pub fn[E, R] Router::load(
 /// - **Upstream**: `effect/ui/Router.Router.retry`
 /// - **TS Signature**: `retry(attempt: { readonly _tag: "Go"; readonly index: number; } | { readonly _tag: "Load"; readonly href: string; } | { readonly _tag: "Navigate"; readonly href: string; readonly replace: boolean; }): Effect<"blocked" | "navigated", never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L247
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L252
 pub fn[E, R] Router::retry(
   self : Router,
   attempt : RouterAttempt,
@@ -182,7 +182,7 @@ pub fn[E, R] Router::retry(
 /// - **Upstream**: `effect/ui/Router.Router.block`
 /// - **TS Signature**: `block(key: string, onAttempt?: ((attempt: { readonly _tag: "Go"; readonly index: number; } | { readonly _tag: "Load"; readonly href: string; } | { readonly _tag: "Navigate"; readonly href: string; readonly replace: boolean; }) => void) | undefined): Effect<void, never, Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L252
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L257
 pub fn[E, R : @Effect.HasScope] Router::block(
   self : Router,
   key : String,
@@ -208,7 +208,7 @@ pub fn[E, R : @Effect.HasScope] Router::block(
 /// - **Upstream**: `effect/ui/Router.Router.blocked`
 /// - **TS Signature**: `blocked(): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L257
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L262
 pub fn Router::blocked(self : Router) -> Bool {
   @ffi.ffi_to_bool(ffi_svc_router_blocked(self))
 }
@@ -219,7 +219,7 @@ pub fn Router::blocked(self : Router) -> Bool {
 /// - **Upstream**: `effect/ui/Router.Router.reporting`
 /// - **TS Signature**: `reporting(): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L259
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L264
 pub fn Router::reporting(self : Router) -> Bool {
   @ffi.ffi_to_bool(ffi_svc_router_reporting(self))
 }
@@ -234,7 +234,7 @@ pub fn Router::reporting(self : Router) -> Bool {
 /// - **Upstream**: `effect/ui/Router.Router.intent`
 /// - **TS Signature**: `intent(href: string): Effect<void, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Router
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L267
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L272
 pub fn[E, R] Router::intent(
   self : Router,
   href : String,
@@ -249,7 +249,7 @@ pub fn[E, R] Router::intent(
 /// - **Upstream**: `effect/ui/Router.Push`
 /// - **TS Signature**: `Push: typeof Push`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Push
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L312
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L317
 #external
 pub type Push
 
@@ -277,7 +277,7 @@ pub impl HasPush for @Effect.Provided[Push] with fn push_cap(self) {
 /// - **Upstream**: `effect/ui/Router.Push`
 /// - **TS Signature**: `Push: typeof Push`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Push
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L312
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L317
 pub fn[E, R : HasPush] push() -> @Effect.Effect[Push, E, R] {
   let _cap : (R) -> @Effect.Provided[Push] = HasPush::push_cap
   ignore(_cap)
@@ -291,7 +291,7 @@ pub fn[E, R : HasPush] push() -> @Effect.Effect[Push, E, R] {
 /// - **Upstream**: `effect/ui/Router.Replace`
 /// - **TS Signature**: `Replace: typeof Replace`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Replace
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L332
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L337
 #external
 pub type Replace
 
@@ -319,7 +319,7 @@ pub impl HasReplace for @Effect.Provided[Replace] with fn replace_cap(self) {
 /// - **Upstream**: `effect/ui/Router.Replace`
 /// - **TS Signature**: `Replace: typeof Replace`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Replace
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L332
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L337
 pub fn[E, R : HasReplace] replace() -> @Effect.Effect[Replace, E, R] {
   let _cap : (R) -> @Effect.Provided[Replace] = HasReplace::replace_cap
   ignore(_cap)
@@ -331,17 +331,19 @@ pub fn[E, R : HasReplace] replace() -> @Effect.Effect[Replace, E, R] {
 ///
 /// **Details**
 ///
-/// Typed like `push`, and like it does nothing for the current route. A
-/// replace that stays on the page, with the same tag and pathname, settles
-/// quietly: it isn't announced and leaves focus and scroll alone. A search
-/// that a page writes as the user types is better written with `patchSearch`.
-/// The component requires `Replace`. For a route whose tag is known,
-/// `navigable` is shorter.
+/// Accepts the same route values as `push`. Replacing the current route
+/// removes undeclared search parameters without emitting a route change.
+/// A replace that changes the route but keeps the same tag and pathname
+/// settles without announcements or changes to focus or scroll.
+///
+/// Use `patchSearch` to update search parameters as the user types while
+/// preserving undeclared parameters. The component requires `Replace`.
+/// For a route whose tag is known, `navigable` is shorter.
 ///
 /// - **Upstream**: `effect/ui/Router.replace`
 /// - **TS Signature**: `replace<U extends Routes>(_routes: U, route: U["Type"]): Issued<"blocked" | "navigated", Replace, "blocked" | "navigated", "Effect", never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#replace
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L383
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L390
 pub fn[U] router_replace(routes : U, tag~ : String) -> Issued {
   ffi_router_replace(@ffi.js(routes), ffi_opts_router_route(@ffi.js(tag)))
 }
@@ -363,7 +365,7 @@ pub fn[U] router_replace(routes : U, tag~ : String) -> Issued {
 /// - **Upstream**: `effect/ui/Router.navigable`
 /// - **TS Signature**: `navigable<Routes extends Record<string, Any>>(routes: Union<Routes>): Navigable<Routes>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#navigable
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L458
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L465
 pub fn router_navigable(routes : Union) -> Navigable {
   ffi_router_navigable(routes)
 }
@@ -375,7 +377,7 @@ pub fn router_navigable(routes : Union) -> Navigable {
 /// - **Upstream**: `effect/ui/Router.PatchSearch`
 /// - **TS Signature**: `PatchSearch: typeof PatchSearch`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#PatchSearch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L492
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L499
 #external
 pub type PatchSearch
 
@@ -405,7 +407,7 @@ pub impl HasPatchSearch for @Effect.Provided[PatchSearch] with fn patch_search_c
 /// - **Upstream**: `effect/ui/Router.PatchSearch`
 /// - **TS Signature**: `PatchSearch: typeof PatchSearch`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#PatchSearch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L492
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L499
 pub fn[E, R : HasPatchSearch] patch_search() -> @Effect.Effect[
   PatchSearch,
   E,
@@ -434,7 +436,7 @@ pub fn[E, R : HasPatchSearch] patch_search() -> @Effect.Effect[
 /// - **TS Signature**: `patchSearch<U extends Routes, R extends U["Type"]>(_routes: U, route: R, patch: NoInfer<SearchPatch<R>>, options?: { readonly history?: "push" | "replace" | undefined; readonly scroll?: boolean | undefined; } | undefined): Issued<"blocked" | "navigated" | "stale", PatchSearch, "blocked" | "navigated" | "stale", "Effect", never>`
 /// - **Allowed `history`**: `"push"` | `"replace"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#patchSearch
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L567
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L574
 pub fn[U] router_patch_search(
   routes : U,
   tag~ : String,
@@ -465,7 +467,7 @@ pub fn[U] router_patch_search(
 /// - **Upstream**: `effect/ui/Router.Back`
 /// - **TS Signature**: `Back: typeof Back`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Back
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L590
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L597
 #external
 pub type Back
 
@@ -493,7 +495,7 @@ pub impl HasBack for @Effect.Provided[Back] with fn back_cap(self) {
 /// - **Upstream**: `effect/ui/Router.Back`
 /// - **TS Signature**: `Back: typeof Back`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Back
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L590
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L597
 pub fn[E, R : HasBack] back() -> @Effect.Effect[Back, E, R] {
   let _cap : (R) -> @Effect.Provided[Back] = HasBack::back_cap
   ignore(_cap)
@@ -506,7 +508,7 @@ pub fn[E, R : HasBack] back() -> @Effect.Effect[Back, E, R] {
 /// - **Upstream**: `effect/ui/Router.Forward`
 /// - **TS Signature**: `Forward: typeof Forward`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Forward
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L609
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L616
 #external
 pub type Forward
 
@@ -534,7 +536,7 @@ pub impl HasForward for @Effect.Provided[Forward] with fn forward_cap(self) {
 /// - **Upstream**: `effect/ui/Router.Forward`
 /// - **TS Signature**: `Forward: typeof Forward`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Forward
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L609
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L616
 pub fn[E, R : HasForward] forward() -> @Effect.Effect[Forward, E, R] {
   let _cap : (R) -> @Effect.Provided[Forward] = HasForward::forward_cap
   ignore(_cap)
@@ -547,7 +549,7 @@ pub fn[E, R : HasForward] forward() -> @Effect.Effect[Forward, E, R] {
 /// - **Upstream**: `effect/ui/Router.Load`
 /// - **TS Signature**: `Load: typeof Load`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Load
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L628
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L635
 #external
 pub type Load
 
@@ -575,7 +577,7 @@ pub impl HasLoad for @Effect.Provided[Load] with fn load_cap(self) {
 /// - **Upstream**: `effect/ui/Router.Load`
 /// - **TS Signature**: `Load: typeof Load`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Load
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L628
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L635
 pub fn[E, R : HasLoad] load() -> @Effect.Effect[Load, E, R] {
   let _cap : (R) -> @Effect.Provided[Load] = HasLoad::load_cap
   ignore(_cap)
@@ -594,7 +596,7 @@ pub fn[E, R : HasLoad] load() -> @Effect.Effect[Load, E, R] {
 /// - **Upstream**: `effect/ui/Router.Retry`
 /// - **TS Signature**: `Retry: typeof Retry`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Retry
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L680
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L687
 #external
 pub type Retry
 
@@ -622,7 +624,7 @@ pub impl HasRetry for @Effect.Provided[Retry] with fn retry_cap(self) {
 /// - **Upstream**: `effect/ui/Router.Retry`
 /// - **TS Signature**: `Retry: typeof Retry`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#Retry
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L680
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L687
 pub fn[E, R : HasRetry] retry() -> @Effect.Effect[Retry, E, R] {
   let _cap : (R) -> @Effect.Provided[Retry] = HasRetry::retry_cap
   ignore(_cap)
@@ -646,7 +648,7 @@ pub fn[E, R : HasRetry] retry() -> @Effect.Effect[Retry, E, R] {
 /// - **Upstream**: `effect/ui/Router.props`
 /// - **TS Signature**: `props<U extends Routes>(routes: U): Effect<{ readonly route: U["Type"]; }, never, Router>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#props
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L912
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L919
 pub fn[U, E, R : HasRouter] router_props(
   routes : U,
 ) -> @Effect.Effect[RouterPropsResult, E, R] {
@@ -672,7 +674,7 @@ pub fn[U, E, R : HasRouter] router_props(
 /// - **Upstream**: `effect/ui/Router.subscription`
 /// - **TS Signature**: `subscription<U extends Routes, Msg>(routes: U, held: U["Type"], f: (route: U["Type"], location: Location) => Msg): Subscription<Msg, Router>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#subscription
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L1011
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L1018
 pub fn[U, T] router_subscription(
   routes : U,
   tag~ : String,
@@ -692,17 +694,17 @@ pub fn[U, T] router_subscription(
 ///
 /// The Router resolves every href through `routes`: redirects and a trailing
 /// slash are replaced with the canonical URL, and an href the routes don't
-/// parse is a full page load. It implements blocking, history restore and the
-/// settle timing; a host adds scroll, announcements and focus in `onSettled`.
+/// parse is a full page load. The Layer dies if the start URL doesn't resolve;
+/// a `"/*"` route covers URLs under the route base. The Router implements
+/// blocking, history restore and the settle timing; a host adds scroll,
+/// announcements and focus in `onSettled`.
 ///
 /// History restore: unless `restore` is `false`, before leaving an entry,
-/// the Router saves the encoded state of every mounted instance by path: its
-/// Model and query results. It can't save only the page's
 ///
 /// - **Upstream**: `effect/ui/Router.make`
 /// - **TS Signature**: `make(options: Options): Layer<Services, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L1759
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L1870
 pub fn[E, RIn] Router::make(
   options : RouterOptionsHandle,
 ) -> @Effect.Layer[RouterProvided, E, RIn] {
@@ -720,7 +722,7 @@ pub fn[E, RIn] Router::make(
 /// - **Upstream**: `effect/ui/Router.memoryHistory`
 /// - **TS Signature**: `memoryHistory(url?: string | undefined): History & { readonly entries: () => readonly string[]; readonly index: () => number; readonly loaded: () => readonly string[]; }`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Router#memoryHistory
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L2575
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Router.ts#L2697
 pub fn router_memory_history(url? : String) -> RouterMemoryHistoryOut {
   ffi_router_memory_history(
     match url {

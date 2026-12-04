@@ -16,7 +16,7 @@
 /// - **Upstream**: `effect/ui/html/HtmlHydrate.hydrateEffect`
 /// - **TS Signature**: `hydrateEffect<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP, EP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never> & HtmlRoot<V>, props: PropsInput<Props, EP, RP>, container: Element, state: State, options?: Omit<MountOptions<V, RF, Events>, "key"> | undefined): Effect<Root<Model, Msg, Props>, EP, Scope | Exclude<R, import("effect/ui/html/Html").Host> | Exclude<RF, import("effect/ui/html/Html").Host> | Exclude<RP, import("effect/ui/html/Html").Host>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlHydrate#hydrateEffect
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlHydrate.ts#L762
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlHydrate.ts#L765
 pub fn[E, R : @Effect.HasScope] html_hydrate_hydrate_effect(
   component : Members,
   props : PropsInput,
@@ -64,7 +64,7 @@ pub fn[E, R : @Effect.HasScope] html_hydrate_hydrate_effect(
 /// - **Upstream**: `effect/ui/html/HtmlHydrate.hydrate`
 /// - **TS Signature**: `hydrate<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP, EP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never> & HtmlRoot<V>, props: PropsInput<Props, EP, RP>, container: Element, state: State, options?: Omit<MountOptions<V, RF, Events>, "key"> | undefined): Layer<never, EP, Exclude<R, import("effect/ui/html/Html").Host> | Exclude<RF, import("effect/ui/html/Html").Host> | Exclude<RP, import("effect/ui/html/Html").Host>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlHydrate#hydrate
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlHydrate.ts#L881
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlHydrate.ts#L884
 pub fn[E, RIn] html_hydrate_hydrate(
   component : Members,
   props : PropsInput,
@@ -110,7 +110,7 @@ pub fn[E, RIn] html_hydrate_hydrate(
 /// - **Upstream**: `effect/ui/html/HtmlHydrate.decodeProps`
 /// - **TS Signature**: `decodeProps<Props>(component: { readonly props: Codec<Props, any, never, never>; }, state: State): Effect<Props, SchemaError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlHydrate#decodeProps
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlHydrate.ts#L956
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlHydrate.ts#L959
 pub fn[R] html_hydrate_decode_props(
   component : HtmlHydrateComponent,
   state : UiHtmlState,

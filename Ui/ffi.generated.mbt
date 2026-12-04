@@ -304,6 +304,10 @@ extern "js" fn ffi_query_invalidates_entry(
 ) -> Bool = "invalidatesEntry"
 
 ///|
+#module("effect/ui/Query")
+extern "js" fn ffi_query_make_signal(initial : @ffi.Js) -> SettableSignal = "makeSignal"
+
+///|
 #module("effect/ui/Renderer")
 extern "js" fn ffi_renderer_layer(host : Host) -> @ffi.Js = "layer"
 
@@ -566,7 +570,7 @@ extern "js" fn ffi_router_stack_follow(
 extern "js" fn ffi_router_stack_screens(
   h : HelperBase,
   options : ScreensOptions,
-) -> Child = "Screens"
+) -> @ffi.Js = "Screens"
 
 ///|
 #module("effect/ui/Subscription")
@@ -815,18 +819,6 @@ extern "js" fn ffi_make_mount_options_handle(paint : @ffi.Js) -> @ffi.Js =
   #| (paint) => {
   #|   const _o = {};
   #|   if (paint !== undefined) _o["paint"] = paint;
-  #|   return _o;
-  #| }
-
-///|
-extern "js" fn ffi_make_screens_options(
-  entries : @ffi.Js,
-  screen : (@ffi.Js, @ffi.Js) -> @ffi.Js,
-) -> @ffi.Js =
-  #| (entries, screen) => {
-  #|   const _o = {};
-  #|   if (entries !== undefined) _o["entries"] = entries;
-  #|   if (screen !== undefined) _o["screen"] = screen;
   #|   return _o;
   #| }
 

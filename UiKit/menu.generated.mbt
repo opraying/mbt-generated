@@ -17,7 +17,7 @@
 /// - **Upstream**: `effect/ui/kit/Menu.MenuTrigger`
 /// - **TS Signature**: `MenuTrigger<Msg, R>(h: { readonly button: MenuTriggerElement<Msg, never>; }, options: { readonly element?: MenuTriggerElement<Msg, R> | undefined; readonly props: MenuTriggerProps; readonly onPress?: ((press: MenuTriggerPress) => NoInfer<Msg>) | NoInfer<Msg> | undefined; readonly onHover?: ((press: MenuTriggerPress) => NoIn…): MenuTriggerElement<Msg, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/kit/Menu#MenuTrigger
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Menu.ts#L2347
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Menu.ts#L2351
 pub fn menu_trigger(h : MenuH, props~ : Json) -> MenuTriggerElement {
   ffi_menu_trigger(h, ffi_opts_dialog_options(@ffi.ffi_json_to_js(props)))
 }
@@ -35,7 +35,7 @@ pub fn menu_trigger(h : MenuH, props~ : Json) -> MenuTriggerElement {
 /// - **Allowed `sensitivity`**: `"accent"` | `"base"` | `"case"` | `"variant"`
 /// - **Allowed `collation`**: `"big5han"` | `"compat"` | `"default"` | `"dict"` | `"direct"` | `"ducet"` | `"emoji"` | `"eor"` | `"gb2312"` | `"phonebk"` | `"phonetic"` | `"pinyin"` | `"reformed"` | `"searchjl"` | `"stroke"` | `"trad"` | `"unihan"` | `"zhuyin"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/kit/Menu#menuFilter
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Menu.ts#L2453
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Menu.ts#L2457
 pub fn menu_filter(
   usage? : String,
   locale_matcher? : String,

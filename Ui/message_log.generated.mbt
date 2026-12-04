@@ -14,7 +14,7 @@
 /// - **Upstream**: `effect/ui/MessageLog.MessageLog`
 /// - **TS Signature**: `MessageLog: Reference<MessageLog>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#MessageLog
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L67
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L68
 #external
 pub type MessageLog
 
@@ -36,7 +36,7 @@ pub extend MessageLog with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/ui/MessageLog.MessageLog`
 /// - **TS Signature**: `MessageLog: Reference<MessageLog>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#MessageLog
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L67
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L68
 pub fn[E, R] message_log_override() -> @Effect.Effect[MessageLog?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -47,7 +47,7 @@ pub fn[E, R] message_log_override() -> @Effect.Effect[MessageLog?, E, R] {
 /// - **Upstream**: `effect/ui/MessageLog.makeMemory`
 /// - **TS Signature**: `makeMemory(options?: { readonly size?: number | undefined; } | undefined): Memory`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#makeMemory
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L965
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L969
 pub fn message_log_make_memory(size? : Int32) -> Memory {
   ffi_message_log_make_memory(
     ffi_opts_message_log_options(
@@ -65,7 +65,7 @@ pub fn message_log_make_memory(size? : Int32) -> Memory {
 /// - **Upstream**: `effect/ui/MessageLog.memory`
 /// - **TS Signature**: `memory(options?: { readonly size?: number | undefined; } | undefined): Layer<never, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#memory
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L995
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L999
 pub fn[E, RIn] message_log_memory(
   size? : Int32,
 ) -> @Effect.Layer[@Effect.NoEnv, E, RIn] {
@@ -92,7 +92,7 @@ pub fn[E, RIn] message_log_memory(
 /// - **Upstream**: `effect/ui/MessageLog.fanoutAll`
 /// - **TS Signature**: `fanoutAll(logs: readonly MessageLog[]): MessageLog`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#fanoutAll
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1011
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1015
 pub fn message_log_fanout_all(logs : ArrayView[MessageLog]) -> MessageLog {
   ffi_message_log_fanout_all(@ffi.js(FixedArray::from_array(logs))).cast()
 }
@@ -102,15 +102,17 @@ pub fn message_log_fanout_all(logs : ArrayView[MessageLog]) -> MessageLog {
 ///
 /// **Details**
 ///
-/// The other services the Layers provide are kept, such as the
-/// `BrowserHost.Controllables` that `DevTools.layer` provides. When two Layers
-/// provide the same one, the later Layer's wins.
+/// Registers each mounted browser root with every distinct
+/// `BrowserHost.Controllables` registry the Layers provide, including the one
+/// from `DevTools.layer`. Registries are deduplicated by object identity.
+/// Other services are kept; when multiple Layers provide the same service,
+/// the later Layer's wins.
 ///
 /// - **Upstream**: `effect/ui/MessageLog.fanout`
 /// - **TS Signature**: `fanout<Layers extends readonly Layer<never, any, any>[]>(layers: Layers): Layer<never, Error<Layers[number]>, Services<Layers[number]>>`
 /// - **Error Decoding**: Decoded into MoonBit `Error` (`UpstreamError` fallback; user `Error` passes through unchanged).
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#fanout
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1034
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1032
 pub fn[T, RIn] message_log_fanout(
   layers : T,
 ) -> @Effect.Layer[@Effect.NoEnv, Error, RIn] {
@@ -128,7 +130,7 @@ pub fn[T, RIn] message_log_fanout(
 /// - **Upstream**: `effect/ui/MessageLog.isPlaceholder`
 /// - **TS Signature**: `isPlaceholder(value: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#isPlaceholder
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1404
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1409
 pub fn[A] message_log_is_placeholder(value : A) -> Bool {
   ffi_message_log_is_placeholder(@ffi.js(value))
 }
@@ -141,7 +143,7 @@ pub fn[A] message_log_is_placeholder(value : A) -> Bool {
 /// - **Upstream**: `effect/ui/MessageLog.makeEncoder`
 /// - **TS Signature**: `makeEncoder(options?: { readonly maxEntryBytes?: number | undefined; readonly onWarning?: ((message: string) => void) | undefined; } | undefined): Encoder`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#makeEncoder
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1433
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1438
 pub fn message_log_make_encoder(
   max_entry_bytes? : Int32,
   on_warning? : (String) -> Unit,
@@ -173,7 +175,7 @@ pub fn message_log_make_encoder(
 /// - **Upstream**: `effect/ui/MessageLog.encodeCommand`
 /// - **TS Signature**: `encodeCommand(command: Command<any, any>): { readonly _tag: "Effect" | "Interrupt" | "Stream"; readonly name: string; readonly group: string | null; readonly args: Json; }`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#encodeCommand
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1848
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1857
 pub fn message_log_encode_command(
   command : Command,
 ) -> MessageLogEncodeCommandOut {
@@ -189,7 +191,7 @@ pub fn message_log_encode_command(
 /// - **Upstream**: `effect/ui/MessageLog.encodeSend`
 /// - **TS Signature**: `encodeSend(send: Send): { readonly owner: string; readonly message: Json; }`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#encodeSend
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1880
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L1889
 pub fn message_log_encode_send(send : Send) -> MessageLogEncodeSendOut {
   ffi_message_log_encode_send(send)
 }
@@ -202,7 +204,7 @@ pub fn message_log_encode_send(send : Send) -> MessageLogEncodeSendOut {
 /// - **Upstream**: `effect/ui/MessageLog.redactSchema`
 /// - **TS Signature**: `redactSchema(schema: Top): Top`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#redactSchema
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L2142
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L2151
 pub fn message_log_redact_schema(schema : Top) -> Top {
   ffi_message_log_redact_schema(schema)
 }
@@ -214,7 +216,7 @@ pub fn message_log_redact_schema(schema : Top) -> Top {
 /// - **Upstream**: `effect/ui/MessageLog.structural`
 /// - **TS Signature**: `structural(value: unknown, seen?: Set<unknown> | undefined): Json`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#structural
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L2153
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L2162
 pub fn[V] message_log_structural(
   value : V,
   seen? : ArrayView[@Schema.Unknown],
@@ -253,7 +255,7 @@ pub fn[V] message_log_structural(
 /// - **Upstream**: `effect/ui/MessageLog.makeEncoded`
 /// - **TS Signature**: `makeEncoded(onBatch: (batch: readonly WireEntry[]) => Effect<void, never, never>, options?: { readonly maxEntryBytes?: number | undefined; } | undefined): Effect<MessageLog, never, Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#makeEncoded
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L2253
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L2262
 pub fn[E, R : @Effect.HasScope] message_log_make_encoded(
   on_batch : (Array[WireEntry]) -> @Effect.Effect[
     Unit,
@@ -303,7 +305,7 @@ pub fn[E, R : @Effect.HasScope] message_log_make_encoded(
 /// - **TS Signature**: `socket(url: string, options?: { readonly buffer?: number | undefined; readonly maxEntryBytes?: number | undefined; readonly host?: "browser" | "native" | "server" | "terminal" | "test" | undefined; } | undefined): Layer<never, never, WebSocketConstructor>`
 /// - **Allowed `host`**: `"browser"` | `"native"` | `"server"` | `"terminal"` | `"test"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/MessageLog#socket
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L2355
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/MessageLog.ts#L2364
 pub fn[E, RIn : @Socket.HasWebSocketConstructor] message_log_socket(
   url : String,
   buffer? : Int32,

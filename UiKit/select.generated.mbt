@@ -14,7 +14,7 @@
 /// - **Upstream**: `effect/ui/kit/Select.makeSelect`
 /// - **TS Signature**: `makeSelect<V extends string>(options: { readonly value: Codec<V, string, never, never>; }): Headless<{ readonly side?: "bottom" | "inline-end" | "inline-start" | "left" | "right" | "top" | undefined; readonly align?: "center" | "end" | "start" | undefined; readonly sideOffset?: number | undefined; readonly alignOffset?: number | undefined; readonly collisionAvoidance?: { readonly side?: "flip" | "none" | "sh…`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/kit/Select#makeSelect
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Select.ts#L1385
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Select.ts#L1387
 pub fn select_make_select(value~ : @Schema.Schema[String, String]) -> Headless {
   ffi_select_make_select(ffi_opts_combobox_options(@ffi.js(value)))
 }

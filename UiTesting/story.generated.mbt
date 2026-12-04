@@ -16,7 +16,7 @@
 /// - **Upstream**: `effect/ui/testing/Story.make`
 /// - **TS Signature**: `make<C extends AnyComponent>(component: C, props: Props<C>): Effect<Steps<C>, never, Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/Story#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Story.ts#L308
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Story.ts#L401
 pub fn[C, E, R : @Effect.HasScope] story_make(
   component : C,
   props : Props,
@@ -43,7 +43,7 @@ pub fn[C, E, R : @Effect.HasScope] story_make(
 /// - **Upstream**: `effect/ui/testing/Story.check`
 /// - **TS Signature**: `check<C extends AnyComponent, O extends readonly Any[]>(component: C, props: Props<C>, options?: CheckOptions<C, O> | undefined): Effect<void, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/Story#check
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Story.ts#L520
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Story.ts#L613
 pub fn[C, E, R] story_check(
   component : C,
   props : Props,
@@ -103,9 +103,9 @@ pub fn[C, E, R] story_check(
 /// `init` Model, or, given a Scene's record, of the Model `givenChild` set.
 ///
 /// - **Upstream**: `effect/ui/testing/Story.parts`
-/// - **TS Signature**: `parts<Props, Events, Parts, R, Rcv>(component: Headless<Props, Events, Parts, R, Rcv, never, never, never, never>, record: { readonly model: unknown; readonly props: Props; } | { readonly props: Props; }): Parts`
+/// - **TS Signature**: `parts<Props, Events, Parts, R, Rcv>(component: Headless<Props, Events, Parts, R, Rcv, never, never, never, never, unknown, unknown, {}>, record: { readonly model: unknown; readonly props: Props; } | { readonly props: Props; }): Parts`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/Story#parts
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Story.ts#L786
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Story.ts#L879
 pub fn story_parts(
   component : Headless,
   record : StoryRecord,
@@ -128,16 +128,16 @@ pub fn story_parts(
 /// `Schema.toEquivalence`, and Commands by their Wire encoding.
 ///
 /// - **Upstream**: `effect/ui/testing/Story.fromLog`
-/// - **TS Signature**: `fromLog<Props, Events, Rcv>(component: Headless<Props, Events, unknown, unknown, Rcv, never, never, never, never>, entries: readonly ({ readonly _tag: "Hello"; readonly version: number; readonly host: "browser" | "native" | "server" | "terminal" | "test"; } | { readonly _tag: "CommandAwaiting"; readonly seq: number; readonly at: number; readonly session: string…, options?: { readonly path?: string | undefined; } | undefined): Replay<unknown, unknown, Events, {}, Props>`
+/// - **TS Signature**: `fromLog<C extends AnyComponent>(component: C, entries: readonly ({ readonly _tag: "Hello"; readonly version: number; readonly host: "browser" | "native" | "server" | "terminal" | "test"; } | { readonly _tag: "CommandAwaiting"; readonly seq: number; readonly at: number; readonly session: string…, options?: { readonly path?: string | undefined; } | undefined): Replay<Model<C>, Message<C>, Events<C>, { readonly [K in keyof Queries<C>]: QueryResultOf<Queries<C>[K]>; }, Props<C>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/Story#fromLog
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Story.ts#L1038
-pub fn story_from_log(
-  component : Headless,
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Story.ts#L1142
+pub fn[C] story_from_log(
+  component : C,
   entries : ArrayView[StoryEntriesItem],
   path? : String,
 ) -> Replay {
   ffi_story_from_log(
-    component,
+    @ffi.js(component),
     @ffi.js(FixedArray::from_array(entries)),
     ffi_opts_story_options_2(
       match path {

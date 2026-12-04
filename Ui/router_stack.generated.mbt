@@ -7,7 +7,7 @@
 /// - **Upstream**: `effect/ui/RouterStack.Entry`
 /// - **TS Signature**: `Entry<S extends Top>(route: S): Struct<{ readonly id: Number; readonly route: S; }>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/RouterStack#Entry
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L91
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L95
 pub fn[S] router_stack_entry(route : S) -> Struct {
   ffi_router_stack_entry(@ffi.js(route))
 }
@@ -19,7 +19,7 @@ pub fn[S] router_stack_entry(route : S) -> Struct {
 /// - **Upstream**: `effect/ui/RouterStack.Stack`
 /// - **TS Signature**: `Stack<U extends AnyUnion & { readonly Type: { readonly _tag: string; }; } & Top>(routes: U): NonEmptyArray<Struct<{ readonly id: Number; readonly route: U; }>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/RouterStack#Stack
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L113
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L117
 pub fn[U] router_stack_stack(routes : U) -> Array[Struct] {
   let _ja0 : FixedArray[Struct] = ffi_router_stack_stack(@ffi.js(routes)).cast()
   Array::from_fixed_array(_ja0)
@@ -33,7 +33,7 @@ pub fn[U] router_stack_stack(routes : U) -> Array[Struct] {
 /// - **Upstream**: `effect/ui/RouterStack.Navigation`
 /// - **TS Signature**: `Navigation<U extends AnyUnion & { readonly Type: { readonly _tag: string; }; } & Top>(routes: U): Struct<{ readonly route: U; readonly index: Number; readonly id: Number; }>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/RouterStack#Navigation
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L133
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L137
 pub fn[U] router_stack_navigation(routes : U) -> Struct {
   ffi_router_stack_navigation(@ffi.js(routes))
 }
@@ -45,7 +45,7 @@ pub fn[U] router_stack_navigation(routes : U) -> Struct {
 /// - **Upstream**: `effect/ui/RouterStack.layer`
 /// - **TS Signature**: `layer(options: Options): Layer<Services, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/RouterStack#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L183
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L187
 pub fn[E, RIn] router_stack_layer(
   options : RouterStackOptionsHandle,
 ) -> @Effect.Layer[RouterProvided, E, RIn] {
@@ -59,7 +59,7 @@ pub fn[E, RIn] router_stack_layer(
 /// - **Upstream**: `effect/ui/RouterStack.props`
 /// - **TS Signature**: `props<U extends Routes>(routes: U): Effect<{ readonly stack: readonly [Entry<U["Type"]>, ...Entry<U["Type"]>[]]; }, never, Router>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/RouterStack#props
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L214
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L218
 pub fn[U, E, R : HasRouter] router_stack_props(
   routes : U,
 ) -> @Effect.Effect[RouterStackPropsResult, E, R] {
@@ -75,7 +75,7 @@ pub fn[U, E, R : HasRouter] router_stack_props(
 /// - **Upstream**: `effect/ui/RouterStack.subscription`
 /// - **TS Signature**: `subscription<U extends Routes, Msg>(routes: U, held: readonly [Entry<U["Type"]>, ...Entry<U["Type"]>[]], f: (navigation: Navigation<U["Type"]>) => Msg): Subscription<Msg, Router>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/RouterStack#subscription
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L229
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L233
 pub fn[U, T] router_stack_subscription(
   routes : U,
   held : ArrayView[Entry],
@@ -101,7 +101,7 @@ pub fn[U, T] router_stack_subscription(
 /// - **Upstream**: `effect/ui/RouterStack.follow`
 /// - **TS Signature**: `follow<U extends Routes>(routes: U, stack: readonly [Entry<U["Type"]>, ...Entry<U["Type"]>[]], navigation: Navigation<U["Type"]>): readonly [Entry<U["Type"]>, ...Entry<U["Type"]>[]]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/RouterStack#follow
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L258
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L262
 pub fn[U] router_stack_follow(
   routes : U,
   stack : ArrayView[Entry],
@@ -116,8 +116,7 @@ pub fn[U] router_stack_follow(
 }
 
 ///|
-/// Draws the top entry of a stack, and keeps the screens of the entries
-/// below it alive until they leave the stack.
+/// Draws a screen for every entry of a stack, the top one last.
 ///
 /// **Details**
 ///
@@ -125,14 +124,19 @@ pub fn[U] router_stack_follow(
 /// route are two screens. `screen` draws an entry with the screen's own
 /// `h`, so what it draws sends no messages to the stack's parent: draw a
 /// component per route, which navigates with the Router's Commands.
-/// `screen` runs whenever the parent renders.
+/// `screen` runs whenever the parent renders. Place the screens in one
+/// element, such as `h.box.children(RouterStack.Screens(h, options))`.
 ///
-/// A covered screen is parked: its nodes are out of the tree, so it costs
+/// A covered screen stays mounted until it leaves the stack, so Back shows
 ///
 /// - **Upstream**: `effect/ui/RouterStack.Screens`
-/// - **TS Signature**: `Screens<Msg, A, N extends Node<never, unknown>>(h: HelperBase<Msg, unknown>, options: ScreensOptions<A, N>): Child<Msg, Requirements<N>>`
+/// - **TS Signature**: `Screens<Msg, A, N extends Content<never, unknown>>(h: HelperBase<Msg, unknown>, options: ScreensOptions<A, N>): readonly Child<Msg, Requirements<N>>[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/RouterStack#Screens
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L359
-pub fn router_stack_screens(h : HelperBase, options : ScreensOptions) -> Child {
-  ffi_router_stack_screens(h, options)
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/RouterStack.ts#L360
+pub fn router_stack_screens(
+  h : HelperBase,
+  options : ScreensOptions,
+) -> Array[Child] {
+  let _ja0 : FixedArray[Child] = ffi_router_stack_screens(h, options).cast()
+  Array::from_fixed_array(_ja0)
 }

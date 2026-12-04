@@ -431,16 +431,20 @@ extern "js" fn ffi_svc_toaster_close(self_ : Toaster, id : String) -> @ffi.Js =
   #| (self_, id) => self_.close(id)
 
 ///|
-extern "js" fn ffi_opts_toaster_options(slots : @ffi.Js) -> @ffi.Js =
-  #| (slots) => {
+extern "js" fn ffi_opts_toaster_options(
+  key : @ffi.Js,
+  slots : @ffi.Js,
+) -> @ffi.Js =
+  #| (key, slots) => {
   #|   const _o = {};
+  #|   if (key !== undefined) _o["key"] = key;
   #|   if (slots !== undefined) _o["slots"] = slots;
   #|   return Object.keys(_o).length ? _o : undefined;
   #| }
 
 ///|
 #module("effect/ui/kit/Toaster")
-extern "js" fn ffi_toaster_relay(h : ToasterH, options : @ffi.Js) -> Child = "ToasterRelay"
+extern "js" fn ffi_toaster_relay(h : HelperBase, options : @ffi.Js) -> Child = "ToasterRelay"
 
 ///|
 #module("effect/ui/kit/ToggleGroup")

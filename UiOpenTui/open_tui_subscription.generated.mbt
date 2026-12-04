@@ -6,7 +6,7 @@
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiSubscription.GlobalEvents`
 /// - **TS Signature**: `GlobalEvents: Reference<GlobalEvents>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#GlobalEvents
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L56
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L57
 #external
 pub type GlobalEvents
 
@@ -28,7 +28,7 @@ pub extend GlobalEvents with @Effect.UpstreamReference::{
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiSubscription.GlobalEvents`
 /// - **TS Signature**: `GlobalEvents: Reference<GlobalEvents>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#GlobalEvents
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L56
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L57
 pub fn[E, R] global_events_override() -> @Effect.Effect[GlobalEvents?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -45,7 +45,7 @@ pub fn[E, R] global_events_override() -> @Effect.Effect[GlobalEvents?, E, R] {
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiSubscription.onKeyPress`
 /// - **TS Signature**: `onKeyPress<Msg>(handler: Handler<Msg, GlobalPayload<KeyPayload>>, options?: EventOptions | undefined): Subscription<Msg, never>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#onKeyPress
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L145
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L146
 pub fn open_tui_subscription_on_key_press(
   handler : Handler,
   options? : EventOptions,
@@ -65,7 +65,7 @@ pub fn open_tui_subscription_on_key_press(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiSubscription.onKeyRelease`
 /// - **TS Signature**: `onKeyRelease<Msg>(handler: Handler<Msg, GlobalPayload<KeyPayload>>, options?: EventOptions | undefined): Subscription<Msg, never>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#onKeyRelease
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L157
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L158
 pub fn open_tui_subscription_on_key_release(
   handler : Handler,
   options? : EventOptions,
@@ -85,7 +85,7 @@ pub fn open_tui_subscription_on_key_release(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiSubscription.onPaste`
 /// - **TS Signature**: `onPaste<Msg>(handler: Handler<Msg, GlobalPayload<PastePayload>>, options?: EventOptions | undefined): Subscription<Msg, never>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#onPaste
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L169
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L170
 pub fn open_tui_subscription_on_paste(
   handler : Handler,
   options? : EventOptions,
@@ -105,7 +105,7 @@ pub fn open_tui_subscription_on_paste(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiSubscription.onResize`
 /// - **TS Signature**: `onResize<Msg>(handler: Handler<Msg, GlobalPayload<ResizePayload>>): Subscription<Msg, never>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#onResize
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L181
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L182
 pub fn open_tui_subscription_on_resize(
   handler : Handler,
 ) -> @Ui.SubItem[@Schema.Unknown, @Effect.NoEnv] {
@@ -119,7 +119,7 @@ pub fn open_tui_subscription_on_resize(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiSubscription.shortcuts`
 /// - **TS Signature**: `shortcuts<Rows extends readonly Shortcut<unknown>[]>(table: Rows, options?: EventOptions | undefined): Subscription<Rows[number]["message"], never>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#shortcuts
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L193
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiSubscription.ts#L194
 pub fn[T] open_tui_subscription_shortcuts(
   table : T,
   options? : EventOptions,

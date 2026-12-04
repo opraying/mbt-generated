@@ -224,7 +224,7 @@ pub fn[B] native_define_view(make : () -> B, kind : ViewKind) -> B {
 /// - **Upstream**: `@effect/ui-native/Native.ref`
 /// - **TS Signature**: `ref(name: string): Ref<NativeNode>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/native/src/Native.ts#ref
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/native/src/Native.ts#L1833
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/native/src/Native.ts#L1834
 pub fn native_ref_(name : String) -> @Ui.ElemRef[NativeNode] {
   ffi_native_ref_(name).cast()
 }

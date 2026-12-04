@@ -773,6 +773,13 @@ extern "js" fn ffi_markdown_view_(
 
 ///|
 #module("effect/ui/html/MarkdownParser")
+extern "js" fn ffi_markdown_parser_parse_markdown_lenient(
+  input : String,
+  options : @ffi.Js,
+) -> LenientParsed = "parseMarkdownLenient"
+
+///|
+#module("effect/ui/html/MarkdownParser")
 extern "js" fn ffi_markdown_parser_parse_markdown_with_frontmatter(
   input : String,
   options : @ffi.Js,
@@ -940,6 +947,12 @@ extern "js" fn ffi_get_lang_tag(self_ : Lang) -> String =
 ///|
 extern "js" fn ffi_get_lang_code(self_ : Lang) -> String =
   #| (self_) => self_.code
+
+///|
+extern "js" fn ffi_get_lenient_parsed_document(
+  self_ : LenientParsed,
+) -> DomDocument =
+  #| (self_) => self_.document
 
 ///|
 extern "js" fn ffi_get_link_tag(self_ : Link) -> String =

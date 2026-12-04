@@ -6,7 +6,7 @@
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiHost.makeHost`
 /// - **TS Signature**: `makeHost(renderer: CliRenderer, options?: MakeHostOptions | undefined): Host<HostNode>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#makeHost
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L451
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L461
 pub fn[E, R] open_tui_host_make_host(
   renderer : CliRenderer,
   on_title? : (String) -> Unit,
@@ -43,7 +43,7 @@ pub fn[E, R] open_tui_host_make_host(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiHost.layerFromRenderer`
 /// - **TS Signature**: `layerFromRenderer(renderer: CliRenderer, options?: MakeHostOptions | undefined): Layer<Host | Renderer, never, never>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#layerFromRenderer
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L971
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L966
 pub fn[E, RIn] open_tui_host_layer_from_renderer(
   renderer : CliRenderer,
   on_title? : (String) -> Unit,
@@ -78,7 +78,7 @@ pub fn[E, RIn] open_tui_host_layer_from_renderer(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiHost.layer`
 /// - **TS Signature**: `layer(config?: LayerConfig | undefined): Layer<Host | Renderer, never, never>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#layer
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L984
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L979
 pub fn[E, RIn] open_tui_host_layer(
   config? : LayerConfig,
 ) -> @Effect.Layer[OpenTuiHostProvided, E, RIn] {
@@ -99,7 +99,7 @@ pub fn[E, RIn] open_tui_host_layer(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiHost.mountEffect`
 /// - **TS Signature**: `mountEffect<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never> & OpenTuiRoot<V>, props: PropsInput<Props, never, RP>, options?: MountOptions<V, RF, Events> | undefined): Effect<Root<Model, Msg, Props>, never, Scope | Exclude<R, import("@effect/ui-opentui/OpenTui").Host> | Exclude<RF, import("@effect/ui-opentui/OpenTui").Host> | Exclude<RP, import("@effect/ui-opentui/OpenTui").Host>>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#mountEffect
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L1004
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L999
 pub fn[E, R : @Effect.HasScope] open_tui_host_mount_effect(
   component : Members,
   props : PropsInput,
@@ -143,7 +143,7 @@ pub fn[E, R : @Effect.HasScope] open_tui_host_mount_effect(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiHost.mount`
 /// - **TS Signature**: `mount<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never> & OpenTuiRoot<V>, props: PropsInput<Props, never, RP>, options?: MountOptions<V, RF, Events> | undefined): Layer<never, never, Exclude<R, import("@effect/ui-opentui/OpenTui").Host> | Exclude<RF, import("@effect/ui-opentui/OpenTui").Host> | Exclude<RP, import("@effect/ui-opentui/OpenTui").Host>>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#mount
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L1043
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L1038
 pub fn[E, RIn] open_tui_host_mount(
   component : Members,
   props : PropsInput,
@@ -180,7 +180,7 @@ pub fn[E, RIn] open_tui_host_mount(
 /// - **Upstream**: `@effect/ui-opentui/OpenTuiHost.run`
 /// - **TS Signature**: `run<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RF, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never> & OpenTuiRoot<V>, props: PropsInput<Props, never, RP>, options?: MountOptions<V, RF, Events> | undefined): Effect<void, never, Exclude<R, import("@effect/ui-opentui/OpenTui").Host> | Exclude<RF, import("@effect/ui-opentui/OpenTui").Host> | Exclude<RP, import("@effect/ui-opentui/OpenTui").Host>>`
 /// - **API Docs**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#run
-/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L1070
+/// - **Source**: https://github.com/Effect-TS/ui/blob/main/packages/ui/opentui/src/OpenTuiHost.ts#L1065
 pub fn[E, R] open_tui_host_run(
   component : Members,
   props : PropsInput,

@@ -13,7 +13,7 @@
 /// - **Upstream**: `effect/ui/View.children`
 /// - **TS Signature**: `children<Msg>(inputs: readonly Input<Msg, any>[]): Node<Msg, any>[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#children
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L650
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L539
 pub fn view_children(inputs : ArrayView[Input]) -> Array[Node] {
   let _ja0 : FixedArray[Node] = ffi_view_children(
     @ffi.js(FixedArray::from_array(inputs)),
@@ -27,7 +27,7 @@ pub fn view_children(inputs : ArrayView[Input]) -> Array[Node] {
 /// - **Upstream**: `effect/ui/View.isElementBuilder`
 /// - **TS Signature**: `isElementBuilder(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#isElementBuilder
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L700
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L589
 pub fn[A] view_is_element_builder(u : A) -> Bool {
   ffi_view_is_element_builder(@ffi.js(u))
 }
@@ -45,7 +45,7 @@ pub fn[A] view_is_element_builder(u : A) -> Bool {
 /// - **Upstream**: `effect/ui/View.build`
 /// - **TS Signature**: `build<Msg, R, C extends readonly Input<Msg, any>[]>(builder: ElementBuilder<Msg, R, any, any, string>, inputs: C): Element<Msg, R | Requirements<C[number]>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#build
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L729
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L618
 pub fn[C] view_build(builder : ElementBuilder, inputs : C) -> Element {
   ffi_view_build(builder, @ffi.js(inputs))
 }
@@ -58,7 +58,7 @@ pub fn[C] view_build(builder : ElementBuilder, inputs : C) -> Element {
 /// - **Upstream**: `effect/ui/View.withContent`
 /// - **TS Signature**: `withContent<B extends ElementBuilder<any, any, any, any, string>>(builder: B, inputs: readonly Input<any, any>[]): B`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#withContent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L875
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L764
 pub fn[B] view_with_content(builder : B, inputs : ArrayView[Input]) -> B {
   ffi_view_with_content(
     @ffi.js(builder),
@@ -76,7 +76,7 @@ pub fn[B] view_with_content(builder : B, inputs : ArrayView[Input]) -> B {
 /// - **Upstream**: `effect/ui/View.withNoTextContent`
 /// - **TS Signature**: `withNoTextContent<B extends ElementBuilder<any, any, any, any, string>>(builder: B, inputs: readonly Input<any, any>[], vocabulary: Pick<Vocabulary<Elements>, "name" | "textParents">): B`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#withNoTextContent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L902
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L791
 pub fn[B] view_with_no_text_content(
   builder : B,
   inputs : ArrayView[Input],
@@ -103,7 +103,7 @@ pub fn[B] view_with_no_text_content(
 /// - **Upstream**: `effect/ui/View.withFields`
 /// - **TS Signature**: `withFields<B extends ElementBuilder<any, any, any, any, string>>(builder: B, fields: Partial<Pick<ElementBuilder<unknown, never, Record<string, unknown>, unknown, string>, "elementAttrs" | "elementKey" | "elementProps" | "eventOptions" | "handlers" | "mount" | "owned" | "refKey">>): B`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#withFields
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L1008
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L897
 pub fn[B] view_with_fields(
   builder : B,
   element_key? : String,
@@ -148,7 +148,7 @@ pub fn[B] view_with_fields(
 /// - **Upstream**: `effect/ui/View.wrapPart`
 /// - **TS Signature**: `wrapPart<P extends { readonly "~R"?: ((_: never) => unknown) | undefined; }, F extends (...args: any[]) => any>(_part: P, wrapper: F): F & Pick<P, "~R">`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#wrapPart
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L1202
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L1091
 pub fn[P, F] view_wrap_part(part : P, wrapper : F) -> ViewWrapPartOut {
   ffi_view_wrap_part(@ffi.js(part), @ffi.js(wrapper))
 }
@@ -166,7 +166,7 @@ pub fn[P, F] view_wrap_part(part : P, wrapper : F) -> ViewWrapPartOut {
 /// - **Upstream**: `effect/ui/View.shorthand`
 /// - **TS Signature**: `shorthand<B extends ElementBuilder<any, any, any, any, string> & { readonly children: (...inputs: any) => WithRequirements<B, any>; }>(builder: B): Shorthand<B>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#shorthand
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L2027
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L1916
 pub fn[B] view_shorthand(builder : B) -> Shorthand {
   ffi_view_shorthand(@ffi.js(builder))
 }
@@ -179,7 +179,7 @@ pub fn[B] view_shorthand(builder : B) -> Shorthand {
 /// - **Upstream**: `effect/ui/View.nodes`
 /// - **TS Signature**: `nodes<Msg>(node: Node<Msg, any>): Generator<Node<Msg, any>, any, any>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/View#nodes
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L2538
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/View.ts#L2422
 pub fn view_nodes(node : Node) -> Generator {
   ffi_view_nodes(node)
 }

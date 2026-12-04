@@ -25,7 +25,7 @@ pub fn query_infinite_service() -> QueryInfiniteServiceOut {
 /// - **Upstream**: `effect/ui/Query.Tag`
 /// - **TS Signature**: `Tag(name: string): Tag`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Tag
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1454
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1455
 pub fn query_tag(name : String) -> Tag {
   ffi_query_tag(name)
 }
@@ -42,7 +42,7 @@ pub fn query_tag(name : String) -> Tag {
 /// - **Upstream**: `effect/ui/Query.applyPatches`
 /// - **TS Signature**: `applyPatches<R extends Any>(patches: readonly Patch<Any>[], query: R, args: Args<R>, value: Success<R>): Success<R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#applyPatches
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1573
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1574
 pub fn[R] query_apply_patches(
   patches : ArrayView[Patch],
   query : R,
@@ -74,7 +74,7 @@ pub fn[R] query_apply_patches(
 /// - **Upstream**: `effect/ui/Query.invalidatesEntry`
 /// - **TS Signature**: `invalidatesEntry<R extends Any>(run: { readonly invalidates: readonly Target[]; readonly optimistic?: readonly Patch<Any>[] | undefined; }, query: R, args: Args<R>): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#invalidatesEntry
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1628
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1629
 pub fn[R] query_invalidates_entry(
   run : QueryRun,
   query : R,
@@ -92,12 +92,12 @@ pub fn[R] query_invalidates_entry(
 /// When it goes from false to true, and `Connectivity` is true as well, the
 /// cache refetches every watched entry that is stale or whose interval elapsed
 /// meanwhile. While it's false, intervals don't fire. The cache reads it once,
-/// when it's built.
+/// when it's built. A custom host can provide it with `makeSignal`.
 ///
 /// - **Upstream**: `effect/ui/Query.Visibility`
 /// - **TS Signature**: `Visibility: Reference<Signal>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Visibility
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1710
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1711
 #external
 pub type Visibility
 
@@ -119,7 +119,7 @@ pub extend Visibility with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/ui/Query.Visibility`
 /// - **TS Signature**: `Visibility: Reference<Signal>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Visibility
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1710
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1711
 pub fn[E, R] visibility_override() -> @Effect.Effect[Visibility?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -134,12 +134,13 @@ pub fn[E, R] visibility_override() -> @Effect.Effect[Visibility?, E, R] {
 /// refetches every watched entry that is stale or whose interval elapsed
 /// meanwhile. While it's false, intervals don't fire. Being offline never
 /// blocks a fetch: the fetcher fails, and the reconnect refetches. The cache
-/// reads it once, when it's built.
+/// reads it once, when it's built. A custom host can provide it with
+/// `makeSignal`.
 ///
 /// - **Upstream**: `effect/ui/Query.Connectivity`
 /// - **TS Signature**: `Connectivity: Reference<Signal>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Connectivity
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1728
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1730
 #external
 pub type Connectivity
 
@@ -161,7 +162,7 @@ pub extend Connectivity with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/ui/Query.Connectivity`
 /// - **TS Signature**: `Connectivity: Reference<Signal>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Connectivity
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1728
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L1730
 pub fn[E, R] connectivity_override() -> @Effect.Effect[Connectivity?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -183,7 +184,7 @@ pub fn[E, R] connectivity_override() -> @Effect.Effect[Connectivity?, E, R] {
 /// - **Upstream**: `effect/ui/Query.Problems`
 /// - **TS Signature**: `Problems: Reference<(problem: Any) => void>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Problems
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2019
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2021
 #external
 pub type Problems
 
@@ -205,7 +206,7 @@ pub extend Problems with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/ui/Query.Problems`
 /// - **TS Signature**: `Problems: Reference<(problem: Any) => void>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Problems
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2019
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2021
 pub fn[E, R] problems_override() -> @Effect.Effect[Problems?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -216,7 +217,7 @@ pub fn[E, R] problems_override() -> @Effect.Effect[Problems?, E, R] {
 /// - **Upstream**: `effect/ui/Query.Cache`
 /// - **TS Signature**: `Cache: typeof Cache`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Cache
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2028
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2030
 #external
 pub type Cache
 
@@ -244,9 +245,36 @@ pub impl HasCache for @Effect.Provided[Cache] with fn cache_cap(self) {
 /// - **Upstream**: `effect/ui/Query.Cache`
 /// - **TS Signature**: `Cache: typeof Cache`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#Cache
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2028
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2030
 pub fn[E, R : HasCache] cache() -> @Effect.Effect[Cache, E, R] {
   let _cap : (R) -> @Effect.Provided[Cache] = HasCache::cache_cap
   ignore(_cap)
   @Effect.service(HasCache::cache_cap)
+}
+
+///|
+/// Creates a `SettableSignal` with an initial value of `true` unless specified.
+///
+/// **When to use**
+///
+/// Use to provide `Visibility` or `Connectivity` from a host source that only
+/// pushes changes, such as a network listener. A source with a synchronous
+/// read can implement `Signal` directly instead.
+///
+/// **Details**
+///
+/// - `get` returns the last value set, even without subscribers.
+/// - Listeners run in subscription order.
+///
+/// - **Upstream**: `effect/ui/Query.makeSignal`
+/// - **TS Signature**: `makeSignal(initial?: boolean | undefined): SettableSignal`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Query#makeSignal
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Query.ts#L2490
+pub fn query_make_signal(initial? : Bool) -> SettableSignal {
+  ffi_query_make_signal(
+    match initial {
+      Some(_pv) => @ffi.js(_pv)
+      None => @ffi.ffi_undefined()
+    },
+  )
 }

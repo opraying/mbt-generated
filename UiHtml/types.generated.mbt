@@ -682,6 +682,22 @@ pub fn Lang::code(self : Lang) -> String {
 ///|
 /// - **Extension**: Generated opaque handle for `UiHtml`.
 #external
+pub type LenientParsed
+
+///|
+/// Read the `document` field of `LenientParsed`.
+///
+/// - **Upstream**: `effect/ui/html/MarkdownParser.LenientParsed.document`
+/// - **TS Signature**: `document: Document`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/MarkdownParser#LenientParsed
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/MarkdownParser.ts#L96
+pub fn LenientParsed::document(self : LenientParsed) -> DomDocument {
+  ffi_get_lenient_parsed_document(self)
+}
+
+///|
+/// - **Extension**: Generated opaque handle for `UiHtml`.
+#external
 pub type Link
 
 ///|
@@ -837,7 +853,7 @@ pub type Parsed
 /// - **Upstream**: `effect/ui/html/MarkdownParser.Parsed.document`
 /// - **TS Signature**: `document: Document`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/MarkdownParser#Parsed
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/MarkdownParser.ts#L82
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/MarkdownParser.ts#L96
 pub fn Parsed::document(self : Parsed) -> DomDocument {
   ffi_get_parsed_document(self)
 }

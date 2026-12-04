@@ -17,7 +17,7 @@
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.GlobalEvents`
 /// - **TS Signature**: `GlobalEvents: Reference<GlobalEvents>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#GlobalEvents
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L165
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L184
 #external
 pub type GlobalEvents
 
@@ -39,7 +39,7 @@ pub extend GlobalEvents with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.GlobalEvents`
 /// - **TS Signature**: `GlobalEvents: Reference<GlobalEvents>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#GlobalEvents
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L165
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L184
 pub fn[E, R] global_events_override() -> @Effect.Effect[GlobalEvents?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -61,7 +61,7 @@ pub fn[E, R] global_events_override() -> @Effect.Effect[GlobalEvents?, E, R] {
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.onDocument`
 /// - **TS Signature**: `onDocument<K extends keyof DocumentEvents, Msg>(event: K, handler: Handler<Msg, GlobalPayload<DocumentEvents[K]>>, options?: GlobalEventOptions | undefined): Subscription<Msg, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#onDocument
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L323
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L342
 pub fn[K] html_subscription_on_document(
   event : K,
   handler : Handler,
@@ -95,7 +95,7 @@ pub fn[K] html_subscription_on_document(
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.shortcuts`
 /// - **TS Signature**: `shortcuts<Rows extends readonly Shortcut<unknown>[]>(table: Rows, options?: GlobalEventOptions | undefined): Subscription<Rows[number]["message"], never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#shortcuts
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L388
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L407
 pub fn[T] html_subscription_shortcuts(
   table : T,
   capture? : Bool,
@@ -128,7 +128,7 @@ pub fn[T] html_subscription_shortcuts(
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.keySequences`
 /// - **TS Signature**: `keySequences<Rows extends readonly (Sequence<unknown> | Shortcut<unknown>)[]>(table: Rows, options?: KeySequenceOptions | undefined): Subscription<Rows[number]["message"], never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#keySequences
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L483
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L502
 pub fn[T] html_subscription_key_sequences(
   table : T,
   timeout? : @Effect.Duration,
@@ -166,7 +166,7 @@ pub fn[T] html_subscription_key_sequences(
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.holdModal`
 /// - **TS Signature**: `holdModal(element: Element): () => void`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#holdModal
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L555
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L574
 pub fn html_subscription_hold_modal(
   element : Element,
 ) -> HtmlSubscriptionHoldModalOut {
@@ -178,14 +178,17 @@ pub fn html_subscription_hold_modal(
 ///
 /// **Details**
 ///
-/// It works as `onDocument` does, with the key `effect/ui/html/window`.
-/// Its events are the window's `focus` and `blur`, such as to pause a timer
-/// while the user is in another window.
+/// Accepts the same handler forms and options as `onDocument`, with the key
+/// `effect/ui/html/window`. See `WindowEvents` for the events and payloads.
+///
+/// `scroll` and `resize` emit only when an event fires, not on mount. To read
+/// initial page offsets or viewport dimensions, use a `Mount` on an element;
+/// this also runs when hydration adopts the element.
 ///
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.onWindow`
 /// - **TS Signature**: `onWindow<K extends keyof WindowEvents, Msg>(event: K, handler: Handler<Msg, GlobalPayload<WindowEvents[K]>>, options?: GlobalEventOptions | undefined): Subscription<Msg, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#onWindow
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L586
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L608
 pub fn[K] html_subscription_on_window(
   event : K,
   handler : Handler,
@@ -216,7 +219,7 @@ pub fn[K] html_subscription_on_window(
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.onCustomEvent`
 /// - **TS Signature**: `onCustomEvent<Msg>(event: string, handler: Handler<Msg, GlobalPayload<CustomEventPayload>>, options?: GlobalEventOptions | undefined): Subscription<Msg, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#onCustomEvent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L639
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L661
 pub fn html_subscription_on_custom_event(
   event : String,
   handler : Handler,
@@ -251,7 +254,7 @@ pub fn html_subscription_on_custom_event(
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.AnimationFrames`
 /// - **TS Signature**: `AnimationFrames: Reference<AnimationFrames>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#AnimationFrames
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L664
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L686
 #external
 pub type AnimationFrames
 
@@ -273,7 +276,7 @@ pub extend AnimationFrames with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.AnimationFrames`
 /// - **TS Signature**: `AnimationFrames: Reference<AnimationFrames>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#AnimationFrames
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L664
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L686
 pub fn[E, R] animation_frames_override() -> @Effect.Effect[
   AnimationFrames?,
   E,
@@ -299,7 +302,7 @@ pub fn[E, R] animation_frames_override() -> @Effect.Effect[
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.onAnimationFrame`
 /// - **TS Signature**: `onAnimationFrame<Msg>(handler: Handler<Msg, number>): Subscription<Msg, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#onAnimationFrame
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L740
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L762
 pub fn html_subscription_on_animation_frame(
   handler : Handler,
 ) -> @Ui.SubItem[@Schema.Unknown, @Effect.NoEnv] {
@@ -323,7 +326,7 @@ pub fn html_subscription_on_animation_frame(
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.MediaQueries`
 /// - **TS Signature**: `MediaQueries: Reference<MediaQueries>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#MediaQueries
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L801
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L823
 #external
 pub type MediaQueries
 
@@ -345,7 +348,7 @@ pub extend MediaQueries with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.MediaQueries`
 /// - **TS Signature**: `MediaQueries: Reference<MediaQueries>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#MediaQueries
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L801
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L823
 pub fn[E, R] media_queries_override() -> @Effect.Effect[MediaQueries?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -367,7 +370,7 @@ pub fn[E, R] media_queries_override() -> @Effect.Effect[MediaQueries?, E, R] {
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.onMediaQuery`
 /// - **TS Signature**: `onMediaQuery<Msg>(query: string, handler: Handler<Msg, boolean>): Subscription<Msg, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#onMediaQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L906
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L928
 pub fn html_subscription_on_media_query(
   query : String,
   handler : Handler,
@@ -392,7 +395,7 @@ pub fn html_subscription_on_media_query(
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.onVisibility`
 /// - **TS Signature**: `onVisibility<Msg>(handler: Handler<Msg, boolean>): Subscription<Msg, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#onVisibility
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L1014
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L1036
 pub fn html_subscription_on_visibility(
   handler : Handler,
 ) -> @Ui.SubItem[@Schema.Unknown, @Effect.NoEnv] {
@@ -416,7 +419,7 @@ pub fn html_subscription_on_visibility(
 /// - **Upstream**: `effect/ui/html/HtmlSubscription.onConnectivity`
 /// - **TS Signature**: `onConnectivity<Msg>(handler: Handler<Msg, boolean>): Subscription<Msg, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/HtmlSubscription#onConnectivity
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L1082
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/HtmlSubscription.ts#L1104
 pub fn html_subscription_on_connectivity(
   handler : Handler,
 ) -> @Ui.SubItem[@Schema.Unknown, @Effect.NoEnv] {

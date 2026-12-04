@@ -13,7 +13,7 @@
 /// - **Upstream**: `effect/ui/html/Markdown.isAllowedUrl`
 /// - **TS Signature**: `isAllowedUrl(url: string): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/Markdown#isAllowedUrl
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L52
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L53
 pub fn markdown_is_allowed_url(url : String) -> Bool {
   ffi_markdown_is_allowed_url(url)
 }
@@ -34,7 +34,7 @@ pub fn markdown_is_allowed_url(url : String) -> Bool {
 /// - **Allowed `errors`**: `"all"` | `"first"`
 /// - **Allowed `on_excess_property`**: `"error"` | `"ignore"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/Markdown#decodeDocument
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L521
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L528
 pub fn[V] markdown_decode_document(
   input : V,
   errors? : String,
@@ -81,7 +81,7 @@ pub fn[V] markdown_decode_document(
 /// - **Upstream**: `effect/ui/html/Markdown.encodeDocument`
 /// - **TS Signature**: `encodeDocument(document: Document): { readonly blocks: readonly ({ readonly _tag: "Blockquote"; readonly blocks: any; } | { readonly _tag: "CodeBlock"; readonly language: string | null; readonly meta: string | null; readonly value: string; } | { readonly _tag: "Heading"; readonly level: HeadingLevel; readonly content: readonly ({ readonly _tag: "Emphasi…`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/Markdown#encodeDocument
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L544
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L551
 pub fn markdown_encode_document(
   document : DomDocument,
 ) -> MarkdownEncodeDocumentOut {
@@ -101,7 +101,7 @@ pub fn markdown_encode_document(
 /// - **Upstream**: `effect/ui/html/Markdown.islandsFor`
 /// - **TS Signature**: `islandsFor<Definitions extends Readonly<Record<string, IslandDefinition>>, Msg, ViewsByName extends { readonly [Name in keyof Definitions]: (h: H<Msg>, attributes: Definitions[Name]["Type"], content: readonly Content<Msg, never>[], occurrenceIndex: number) => Content<Msg, any>; }>(definitions: Definitions, views: ViewsByName): Readonly<Record<string, IslandView<Msg, IslandRequirements<ViewsByName>>>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/Markdown#islandsFor
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L824
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L836
 pub fn markdown_islands_for(
   definitions : Definitions,
   views : ViewsByName,
@@ -116,7 +116,7 @@ pub fn markdown_islands_for(
 /// - **Upstream**: `effect/ui/html/Markdown.viewBlocks`
 /// - **TS Signature**: `viewBlocks<Msg, R>(h: H<Msg>, document: Document, config?: ViewConfig<Msg, R> | undefined): Content<Msg, R>[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/Markdown#viewBlocks
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L873
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L885
 pub fn markdown_view_blocks(
   h : MarkdownH,
   document : DomDocument,
@@ -141,7 +141,7 @@ pub fn markdown_view_blocks(
 /// - **Upstream**: `effect/ui/html/Markdown.view`
 /// - **TS Signature**: `view<Msg, R>(h: H<Msg>, document: Document, config?: ViewConfig<Msg, R> | undefined): Element<Msg, R, Events, HTMLDivElement, "div">`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/Markdown#view
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L977
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Markdown.ts#L989
 pub fn markdown_view_(
   h : MarkdownH,
   document : DomDocument,

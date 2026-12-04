@@ -176,7 +176,7 @@ pub fn Host::show_picker(self : Host, element : Element) -> Bool {
 /// - **Upstream**: `effect/ui/html/Html.ref`
 /// - **TS Signature**: `ref<K extends "circle" | "clipPath" | "defs" | "ellipse" | "filter" | "foreignObject" | "g" | "image" | "line" | "linearGradient" | "marker" | "mask" | "path" | "pattern" | "polygon" | "polyline" | "radi…>(name: string, _tag: K): Ref<(HTMLElementTagNameMap & Pick<SVGElementTagNameMap, "circle" | "clipPath" | "defs" | "ellipse" | "filter" | "foreignObject" | "g" | "image" | "line" | "linearGradient" | "marker" | "mask" | "path" | "pattern" | "polygon" | "polyline" | "radialGradient" | "rect" | "stop" | "svg" | "symbol" | "text" | "textPath" | "…`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/html/Html#ref
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Html.ts#L2225
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/html/Html.ts#L2226
 pub fn[K] html_ref_(name : String, tag : K) -> @Ui.ElemRef[HtmlRefOut] {
   ffi_html_ref_(name, @ffi.js(tag)).cast()
 }

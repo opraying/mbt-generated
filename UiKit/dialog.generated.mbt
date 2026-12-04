@@ -17,7 +17,7 @@
 /// - **Upstream**: `effect/ui/kit/Dialog.DialogTrigger`
 /// - **TS Signature**: `DialogTrigger<Msg, R>(h: { readonly button: DialogTriggerElement<Msg, never>; }, options: { readonly element?: DialogTriggerElement<Msg, R> | undefined; readonly props: DialogTriggerProps; readonly onPress?: ((press: DialogTriggerPress) => NoInfer<Msg>) | NoInfer<Msg> | undefined; }): DialogTriggerElement<Msg, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/kit/Dialog#DialogTrigger
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Dialog.ts#L1177
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Dialog.ts#L1211
 pub fn dialog_trigger(h : DialogH, props~ : Json) -> DialogTriggerElement {
   ffi_dialog_trigger(h, ffi_opts_dialog_options(@ffi.ffi_json_to_js(props)))
 }

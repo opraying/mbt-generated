@@ -842,11 +842,6 @@ pub fn TimeFieldTimeOfDayPartsOut::second(
 ///|
 /// - **Extension**: Generated opaque handle for `UiKit`.
 #external
-pub type ToasterH
-
-///|
-/// - **Extension**: Generated opaque handle for `UiKit`.
-#external
 pub type TooltipOptionsHandle
 
 ///|

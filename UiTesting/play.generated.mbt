@@ -18,7 +18,7 @@
 /// - **TS Signature**: `make<Name extends string, Props, Model, Msg, Events, R, V extends Elements, RP>(component: Members<Name, Props, Model, Msg, Events, R, V, any, never>, props: PropsInput<Props, never, RP>): Effect<Play<Model, Msg, Events, Props>, StepError, R | RP | Scope | TestHost>`
 /// - **Error Union**: `SettleError | RootCrashed | ChildFailed | ProblemsError` (decoded into MoonBit `Error`; match with `catch`).
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/Play#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Play.ts#L212
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/Play.ts#L223
 pub fn[R : @Effect.HasScope + HasTestHost] Play::make(
   component : Members,
   props : PropsInput,

@@ -159,13 +159,17 @@ pub fn[E, R] Toaster::close(
 /// it once, inside the provider's closure. It draws nothing.
 ///
 /// - **Upstream**: `effect/ui/kit/Toaster.ToasterRelay`
-/// - **TS Signature**: `ToasterRelay<Msg, RF, SC extends object, Ends extends boolean, K extends string>(h: HelperBase<Msg, unknown> & { readonly "~keepAlive"?: Ends | undefined; }, options: { readonly key?: KeepAliveKey<K, Ends> | undefined; readonly onEmit?: ((events: never) => NoInfer<Msg> | undefined) | undefined; readonly onFailure?: ((failure: Failure<never, unknown>) => NoInfer<Msg> | undefined) | undefined; } & { reado…): Child<Msg, Shared<"ToastProvider"> | Toaster | NoInfer<RF> | SlotRequirements<SC>>`
+/// - **TS Signature**: `ToasterRelay<Msg, RF, SC extends object>(h: HelperBase<Msg, unknown>, options: { readonly key?: string | undefined; readonly onEmit?: ((events: never) => NoInfer<Msg> | undefined) | undefined; readonly onFailure?: ((failure: Failure<never, unknown>) => NoInfer<Msg> | undefined) | undefined; } & { readonly props?: {} …): Child<Msg, Shared<"ToastProvider"> | Toaster | NoInfer<RF> | SlotRequirements<SC>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/kit/Toaster#ToasterRelay
 /// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Toaster.ts#L138
-pub fn toaster_relay(h : ToasterH, slots? : Unit) -> Child {
+pub fn toaster_relay(h : HelperBase, key? : String, slots? : Unit) -> Child {
   ffi_toaster_relay(
     h,
     ffi_opts_toaster_options(
+      match key {
+        Some(_ov) => @ffi.js(_ov)
+        None => @ffi.ffi_undefined()
+      },
       match slots {
         Some(_ov) => @ffi.js(_ov)
         None => @ffi.ffi_undefined()

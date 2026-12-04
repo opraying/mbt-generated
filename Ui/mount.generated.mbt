@@ -6,7 +6,7 @@
 /// - **Upstream**: `effect/ui/Mount.isMount`
 /// - **TS Signature**: `isMount(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Mount#isMount
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L368
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L370
 pub fn[A] mount_is_mount(u : A) -> Bool {
   ffi_mount_is_mount(@ffi.js(u))
 }
@@ -17,7 +17,7 @@ pub fn[A] mount_is_mount(u : A) -> Bool {
 /// - **Upstream**: `effect/ui/Mount.isDefinition`
 /// - **TS Signature**: `isDefinition(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Mount#isDefinition
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L377
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L379
 pub fn[A] mount_is_definition(u : A) -> Bool {
   ffi_mount_is_definition(@ffi.js(u))
 }
@@ -39,7 +39,7 @@ pub fn[A] mount_is_definition(u : A) -> Bool {
 /// - **Upstream**: `effect/ui/Mount.make`
 /// - **TS Signature**: `make<Name extends string, In extends ArgsInput, A, Node, R>(name: Name, options: Options<In, Node, R> & NoInfer<Given<"args", In, {}>>, run: (node: Node, args: View<ArgsFields<In>, "Type", TypeOptionalKeys<ArgsFields<In>>, TypeMutableKeys<ArgsFields<In>>>, changes: Stream<View<ArgsFields<In>, "Type", TypeOptionalKeys<ArgsFields<In>>, TypeMutableKeys<ArgsFields<In>>>, never, nev…): Factory<View<ArgsFields<In>, "Type", TypeOptionalKeys<ArgsFields<In>>, TypeMutableKeys<ArgsFields<In>>>, A, Node, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Mount#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L437
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L440
 pub fn mount_make(
   name : String,
   options : MountOptionsHandle,
@@ -65,7 +65,7 @@ pub fn mount_make(
 /// - **Upstream**: `effect/ui/Mount.makeStream`
 /// - **TS Signature**: `makeStream<Name extends string, In extends ArgsInput, A, Node, R>(name: Name, options: Options<In, Node, R> & NoInfer<Given<"args", In, {}>>, run: (node: Node, args: View<ArgsFields<In>, "Type", TypeOptionalKeys<ArgsFields<In>>, TypeMutableKeys<ArgsFields<In>>>, changes: Stream<View<ArgsFields<In>, "Type", TypeOptionalKeys<ArgsFields<In>>, TypeMutableKeys<ArgsFields<In>>>, never, nev…): Factory<View<ArgsFields<In>, "Type", TypeOptionalKeys<ArgsFields<In>>, TypeMutableKeys<ArgsFields<In>>>, A, Node, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Mount#makeStream
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L511
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L514
 pub fn mount_make_stream(
   name : String,
   options : MountOptionsHandle,
@@ -91,7 +91,7 @@ pub fn mount_make_stream(
 /// - **Upstream**: `effect/ui/Mount.map`
 /// - **TS Signature**: `map<A, R, Node, Source, B>(self: Issued<A, R, Node, Source>, f: (a: A) => B): Issued<B, R, Node, Source>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/Mount#map
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L582
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/Mount.ts#L585
 pub fn[A, B] mount_map(issued : Issued, f : (A) -> B) -> Issued {
   ffi_mount_map(issued, fn(_fx) { @ffi.js(f(_fx.cast())) })
 }

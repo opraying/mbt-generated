@@ -17,7 +17,7 @@
 /// - **Upstream**: `effect/ui/kit/Drawer.DrawerProvider`
 /// - **TS Signature**: `DrawerProvider<Msg, RV, RF>(h: HelperBase<Msg, unknown>, options: { readonly key?: string | undefined; readonly onEmit?: ((events: never) => NoInfer<Msg> | undefined) | undefined; readonly onFailure?: ((failure: Failure<never, unknown>) => NoInfer<Msg> | undefined) | undefined; } & { readonly props?: {} …): Child<Msg, NoInfer<RF> | Exclude<RV, Shared<"DrawerProvider">>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/kit/Drawer#DrawerProvider
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Drawer.ts#L1655
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/kit/Drawer.ts#L1660
 pub fn drawer_provider(h : HelperBase, options : DrawerOptionsHandle) -> Child {
   ffi_drawer_provider(h, options)
 }

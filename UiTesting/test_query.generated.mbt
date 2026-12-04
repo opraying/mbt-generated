@@ -6,7 +6,7 @@
 /// - **Upstream**: `effect/ui/testing/TestQuery.TestQuery`
 /// - **TS Signature**: `TestQuery: Service<TestQuery, TestQuery>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#TestQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L131
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L132
 #external
 pub type TestQuery
 
@@ -36,7 +36,7 @@ pub impl HasTestQuery for @Effect.Provided[TestQuery] with fn test_query_cap(
 /// - **Upstream**: `effect/ui/testing/TestQuery.TestQuery`
 /// - **TS Signature**: `TestQuery: Service<TestQuery, TestQuery>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#TestQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L131
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L132
 pub fn[E, R : HasTestQuery] test_query() -> @Effect.Effect[TestQuery, E, R] {
   let _cap : (R) -> @Effect.Provided[TestQuery] = HasTestQuery::test_query_cap
   ignore(_cap)
@@ -49,7 +49,7 @@ pub fn[E, R : HasTestQuery] test_query() -> @Effect.Effect[TestQuery, E, R] {
 /// - **Upstream**: `effect/ui/testing/TestQuery.TestQuery.setVisible`
 /// - **TS Signature**: `setVisible(visible: boolean): void`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#TestQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L133
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L134
 pub fn TestQuery::set_visible(self : TestQuery, visible : Bool) -> Unit {
   ignore(ffi_svc_test_query_set_visible(self, visible))
 }
@@ -60,7 +60,7 @@ pub fn TestQuery::set_visible(self : TestQuery, visible : Bool) -> Unit {
 /// - **Upstream**: `effect/ui/testing/TestQuery.TestQuery.setOnline`
 /// - **TS Signature**: `setOnline(online: boolean): void`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#TestQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L135
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L136
 pub fn TestQuery::set_online(self : TestQuery, online : Bool) -> Unit {
   ignore(ffi_svc_test_query_set_online(self, online))
 }
@@ -71,7 +71,7 @@ pub fn TestQuery::set_online(self : TestQuery, online : Bool) -> Unit {
 /// - **Upstream**: `effect/ui/testing/TestQuery.TestQuery.fetches`
 /// - **TS Signature**: `fetches(): readonly Fetch[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#TestQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L137
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L138
 pub fn TestQuery::fetches(self : TestQuery) -> Array[Fetch] {
   let _ja0 : FixedArray[Fetch] = ffi_svc_test_query_fetches(self).cast()
   Array::from_fixed_array(_ja0)
@@ -83,7 +83,7 @@ pub fn TestQuery::fetches(self : TestQuery) -> Array[Fetch] {
 /// - **Upstream**: `effect/ui/testing/TestQuery.TestQuery.entry`
 /// - **TS Signature**: `entry<R extends Any>(read: R, args: Args<R>): Entry<Success<R>, Error<R>> | undefined`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#TestQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L139
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L140
 pub fn[R] TestQuery::entry(self : TestQuery, read : R, args : Args) -> Entry? {
   let _jo0 = ffi_svc_test_query_entry(self, @ffi.js(read), args)
   if @ffi.ffi_is_nullish(_jo0) {
@@ -99,7 +99,7 @@ pub fn[R] TestQuery::entry(self : TestQuery, read : R, args : Args) -> Entry? {
 /// - **Upstream**: `effect/ui/testing/TestQuery.TestQuery.problems`
 /// - **TS Signature**: `problems(): readonly Any[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#TestQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L144
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L145
 pub fn TestQuery::problems(self : TestQuery) -> Array[UiTestingAny] {
   let _ja0 : FixedArray[UiTestingAny] = ffi_svc_test_query_problems(self).cast()
   Array::from_fixed_array(_ja0)
@@ -111,7 +111,7 @@ pub fn TestQuery::problems(self : TestQuery) -> Array[UiTestingAny] {
 /// - **Upstream**: `effect/ui/testing/TestQuery.TestQuery.expectProblem`
 /// - **TS Signature**: `expectProblem<Tag extends string>(tag: Tag): readonly ([Extract<import("effect/ui/Query").DuplicateKeyInPage, { readonly _tag: Tag; }> | Extract<import("effect/ui/Query").DuplicateName, { readonly _tag: Tag; }> | Extract<import("effect/ui/Query").EncodeFailed, { readonly _tag: Tag; }> | Extract<import("effect/ui/Query").FetchRestarted, { readonly _tag: Tag; }> |…`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#TestQuery
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L146
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L147
 pub fn TestQuery::expect_problem(
   self : TestQuery,
   tag : String,
@@ -139,7 +139,7 @@ pub fn TestQuery::expect_problem(
 /// - **Upstream**: `effect/ui/testing/TestQuery.layer`
 /// - **TS Signature**: `layer(options?: { readonly idleTimeToLive?: Input | undefined; } | undefined): Layer<Cache | TestQuery, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L183
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L184
 pub fn[E, RIn] test_query_layer(
   idle_time_to_live? : @Effect.Duration,
 ) -> @Effect.Layer[TestQueryProvided, E, RIn] {
@@ -166,7 +166,7 @@ pub fn[E, RIn] test_query_layer(
 /// - **Upstream**: `effect/ui/testing/TestQuery.setVisible`
 /// - **TS Signature**: `setVisible(visible: boolean): Effect<void, never, TestQuery>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#setVisible
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L265
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L266
 pub fn[E, R : HasTestQuery] test_query_set_visible(
   visible : Bool,
 ) -> @Effect.Effect[Unit, E, R] {
@@ -186,7 +186,7 @@ pub fn[E, R : HasTestQuery] test_query_set_visible(
 /// - **Upstream**: `effect/ui/testing/TestQuery.setOnline`
 /// - **TS Signature**: `setOnline(online: boolean): Effect<void, never, TestQuery>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#setOnline
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L281
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L282
 pub fn[E, R : HasTestQuery] test_query_set_online(
   online : Bool,
 ) -> @Effect.Effect[Unit, E, R] {
@@ -203,7 +203,7 @@ pub fn[E, R : HasTestQuery] test_query_set_online(
 /// - **Upstream**: `effect/ui/testing/TestQuery.entry`
 /// - **TS Signature**: `entry<R extends Any>(read: R, args: Args<R>): Effect<Entry<Success<R>, Error<R>> | undefined, never, TestQuery>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#entry
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L305
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L306
 pub fn[E, R : HasTestQuery] test_query_entry(
   read : R,
   args : Args,
@@ -236,7 +236,7 @@ pub fn[E, R : HasTestQuery] test_query_entry(
 /// - **Upstream**: `effect/ui/testing/TestQuery.expectProblem`
 /// - **TS Signature**: `expectProblem<Tag extends string>(tag: Tag): Effect<readonly ([Extract<import("effect/ui/Query").DuplicateKeyInPage, { readonly _tag: Tag; }> | Extract<import("effect/ui/Query").DuplicateName, { readonly _tag: Tag; }> | Extract<import("effect/ui/Query").EncodeFailed, { readonly _tag: Tag; }…, never, TestQuery>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ui/testing/TestQuery#expectProblem
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L341
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ui/testing/TestQuery.ts#L342
 pub fn[E, R : HasTestQuery] test_query_expect_problem(
   tag : String,
 ) -> @Effect.Effect[Array[TestQueryExpectProblemResultItem], E, R] {
