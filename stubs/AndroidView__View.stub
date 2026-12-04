@@ -10,6 +10,8 @@ method onWindowFocusChanged (Z)V on_window_focus_changed super
 method onVisibilityChanged (Landroid/view/View;I)V on_visibility_changed super
 method onKeyDown (ILandroid/view/KeyEvent;)Z on_key_down own
 method onKeyUp (ILandroid/view/KeyEvent;)Z on_key_up own
+method onCheckIsTextEditor ()Z on_check_is_text_editor own
+method onCreateInputConnection (Landroid/view/inputmethod/EditorInfo;)Landroid/view/inputmethod/InputConnection; on_create_input_connection own
 method onTouchEvent (Landroid/view/MotionEvent;)Z on_touch_event own
 method onSizeChanged (IIII)V on_size_changed own
 method onDraw (Landroid/graphics/Canvas;)V on_draw own

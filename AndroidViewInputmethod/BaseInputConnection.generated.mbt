@@ -486,3 +486,204 @@ pub fn BaseInputConnection::set_ime_consumes_input(self : BaseInputConnection, i
   self.as_input_connection().set_ime_consumes_input(ime_consumes_input)
 }
 
+/// MoonBit side of `mbt.sub.android.view.inputmethod.BaseInputConnection`, a generated Java subclass of this type.
+/// Each method gets the Java object first. A `raise` becomes a
+/// `RuntimeException` in Java. Methods marked `= _` default to nothing (when
+/// void auto-super runs first) or call `super_<method>`.
+pub(open) trait BaseInputConnectionImpl {
+  commit_text(Self, BaseInputConnection, @JavaLang.CharSequence?, Int) -> Bool raise = _
+  delete_surrounding_text(Self, BaseInputConnection, Int, Int) -> Bool raise = _
+  finish_composing_text(Self, BaseInputConnection) -> Bool raise = _
+  set_composing_text(Self, BaseInputConnection, @JavaLang.CharSequence?, Int) -> Bool raise = _
+}
+
+let m_base_input_connection_super_commit_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/BaseInputConnection", b"commitText", b"(Ljava/lang/CharSequence;I)Z", false)
+
+///|
+/// Calls `super.commitText` non-virtually on `android.view.inputmethod.BaseInputConnection`.
+pub fn BaseInputConnection::super_commit_text(self : BaseInputConnection, a0 : @JavaLang.CharSequence?, a1 : Int) -> Bool raise @JniRuntime.JniError {
+  let super_cls = match @JniRuntime.cached_class(b"android/view/inputmethod/BaseInputConnection") {
+    Some(c) => c
+    None => raise @JniRuntime.JniError::Missing
+  }
+  let args = m_base_input_connection_super_commit_text.borrow_args(2)
+  let held0 = match a0 {
+    None => @JniRuntime.null_object()
+    Some(v) => v.as_jobject()
+  }
+  args.set_obj(0, held0)
+  args.set_i32(1, a1)
+  let value = m_base_input_connection_super_commit_text.invoke_nonvirtual_bool(self.0, super_cls, args)
+  m_base_input_connection_super_commit_text.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.check_jni()
+  value
+}
+
+let m_base_input_connection_super_delete_surrounding_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/BaseInputConnection", b"deleteSurroundingText", b"(II)Z", false)
+
+///|
+/// Calls `super.deleteSurroundingText` non-virtually on `android.view.inputmethod.BaseInputConnection`.
+pub fn BaseInputConnection::super_delete_surrounding_text(self : BaseInputConnection, a0 : Int, a1 : Int) -> Bool raise @JniRuntime.JniError {
+  let super_cls = match @JniRuntime.cached_class(b"android/view/inputmethod/BaseInputConnection") {
+    Some(c) => c
+    None => raise @JniRuntime.JniError::Missing
+  }
+  let args = m_base_input_connection_super_delete_surrounding_text.borrow_args(2)
+  args.set_i32(0, a0)
+  args.set_i32(1, a1)
+  let value = m_base_input_connection_super_delete_surrounding_text.invoke_nonvirtual_bool(self.0, super_cls, args)
+  m_base_input_connection_super_delete_surrounding_text.release_args()
+  @JniRuntime.check_jni()
+  value
+}
+
+let m_base_input_connection_super_finish_composing_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/BaseInputConnection", b"finishComposingText", b"()Z", false)
+
+///|
+/// Calls `super.finishComposingText` non-virtually on `android.view.inputmethod.BaseInputConnection`.
+pub fn BaseInputConnection::super_finish_composing_text(self : BaseInputConnection) -> Bool raise @JniRuntime.JniError {
+  let super_cls = match @JniRuntime.cached_class(b"android/view/inputmethod/BaseInputConnection") {
+    Some(c) => c
+    None => raise @JniRuntime.JniError::Missing
+  }
+  let args = @JniRuntime.Args::make(0)
+  let value = m_base_input_connection_super_finish_composing_text.invoke_nonvirtual_bool(self.0, super_cls, args)
+  @JniRuntime.check_jni()
+  value
+}
+
+let m_base_input_connection_super_set_composing_text : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/inputmethod/BaseInputConnection", b"setComposingText", b"(Ljava/lang/CharSequence;I)Z", false)
+
+///|
+/// Calls `super.setComposingText` non-virtually on `android.view.inputmethod.BaseInputConnection`.
+pub fn BaseInputConnection::super_set_composing_text(self : BaseInputConnection, a0 : @JavaLang.CharSequence?, a1 : Int) -> Bool raise @JniRuntime.JniError {
+  let super_cls = match @JniRuntime.cached_class(b"android/view/inputmethod/BaseInputConnection") {
+    Some(c) => c
+    None => raise @JniRuntime.JniError::Missing
+  }
+  let args = m_base_input_connection_super_set_composing_text.borrow_args(2)
+  let held0 = match a0 {
+    None => @JniRuntime.null_object()
+    Some(v) => v.as_jobject()
+  }
+  args.set_obj(0, held0)
+  args.set_i32(1, a1)
+  let value = m_base_input_connection_super_set_composing_text.invoke_nonvirtual_bool(self.0, super_cls, args)
+  m_base_input_connection_super_set_composing_text.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.check_jni()
+  value
+}
+
+///|
+/// Calls `super.commitText`.
+impl BaseInputConnectionImpl with commit_text(_self, host, a0, a1) {
+  BaseInputConnection::super_commit_text(host, a0, a1)
+}
+
+///|
+/// Calls `super.deleteSurroundingText`.
+impl BaseInputConnectionImpl with delete_surrounding_text(_self, host, a0, a1) {
+  BaseInputConnection::super_delete_surrounding_text(host, a0, a1)
+}
+
+///|
+/// Calls `super.finishComposingText`.
+impl BaseInputConnectionImpl with finish_composing_text(_self, host) {
+  BaseInputConnection::super_finish_composing_text(host)
+}
+
+///|
+/// Calls `super.setComposingText`.
+impl BaseInputConnectionImpl with set_composing_text(_self, host, a0, a1) {
+  BaseInputConnection::super_set_composing_text(host, a0, a1)
+}
+
+///|
+fn dispatch_base_input_connection_impl(
+  target : &BaseInputConnectionImpl,
+  obj : @JniRuntime.JObject,
+  key : String,
+  args : Array[@JniRuntime.JObject?],
+) -> @JniRuntime.JObject? raise {
+  ignore(args)
+  let host : BaseInputConnection = BaseInputConnection::from_jobject(obj)
+  match key {
+    "commit_text" => {
+      let a0 = match args[1] {
+        None => None
+        Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+      }
+      let a1 = @JniRuntime.unbox_int(args[2])
+      Some(@JniRuntime.box_bool(target.commit_text(host, a0, a1)))
+    }
+    "delete_surrounding_text" => {
+      let a0 = @JniRuntime.unbox_int(args[1])
+      let a1 = @JniRuntime.unbox_int(args[2])
+      Some(@JniRuntime.box_bool(target.delete_surrounding_text(host, a0, a1)))
+    }
+    "finish_composing_text" => {
+      Some(@JniRuntime.box_bool(target.finish_composing_text(host)))
+    }
+    "set_composing_text" => {
+      let a0 = match args[1] {
+        None => None
+        Some(obj) => Some(@JavaLang.CharSequence::from_jobject(obj))
+      }
+      let a1 = @JniRuntime.unbox_int(args[2])
+      Some(@JniRuntime.box_bool(target.set_composing_text(host, a0, a1)))
+    }
+    _ => None
+  }
+}
+
+let m_base_input_connection_impl_new : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"mbt/sub/android/view/inputmethod/BaseInputConnection", b"<init>", b"(JLandroid/view/View;Z)V", false)
+/// A new `mbt.sub.android.view.inputmethod.BaseInputConnection` whose overridden methods call `target`.
+/// The Java object owns `target`: it is released after the object is
+/// collected. Keep a `JWeak`, not the object itself, inside `target`.
+pub fn BaseInputConnection::from_impl(target : &BaseInputConnectionImpl, target_view : @AndroidView.View, full_editor : Bool) -> BaseInputConnection raise @JniRuntime.JniError {
+  let handle = @JniRuntime.pin_override((obj, key, args) => dispatch_base_input_connection_impl(target, obj, key, args))
+  let args = @JniRuntime.Args::make(3)
+  args.set_i64(0, handle)
+  let held0 = target_view.as_jobject()
+  args.set_obj(1, held0)
+  args.set_bool(2, full_editor)
+  let made = m_base_input_connection_impl_new.invoke_new(args)
+  @JniRuntime.keepalive(held0)
+  match made {
+    Some(obj) => BaseInputConnection::from_jobject(obj)
+    None => {
+      @JniRuntime.drop_override(handle)
+      @JniRuntime.check_jni()
+      raise @JniRuntime.JniError::Missing
+    }
+  }
+}
+
+/// Java code that creates `mbt.sub.android.view.inputmethod.BaseInputConnection` itself (WorkManager, FragmentManager,
+/// a manifest entry) gets its MoonBit side from `make`. One factory per class:
+/// raises `JniError` (`IllegalStateException`) when one is registered already;
+/// use `BaseInputConnection::replace_impl_factory` to swap it.
+pub fn BaseInputConnection::register_impl_factory(make : (BaseInputConnection) -> &BaseInputConnectionImpl raise) -> Unit raise @JniRuntime.JniError {
+  @JniRuntime.register_override_factory("mbt/sub/android/view/inputmethod/BaseInputConnection", obj => {
+    let target = make(BaseInputConnection::from_jobject(obj))
+    @JniRuntime.pin_override((stub, key, args) => dispatch_base_input_connection_impl(target, stub, key, args))
+  })
+}
+
+/// Installs `make` as the factory of `mbt.sub.android.view.inputmethod.BaseInputConnection`, replacing an earlier one
+/// (or registering the first). A Java constructor already running the old
+/// factory finishes with it; the old factory is released after.
+pub fn BaseInputConnection::replace_impl_factory(make : (BaseInputConnection) -> &BaseInputConnectionImpl raise) -> Unit raise @JniRuntime.JniError {
+  @JniRuntime.replace_override_factory("mbt/sub/android/view/inputmethod/BaseInputConnection", obj => {
+    let target = make(BaseInputConnection::from_jobject(obj))
+    @JniRuntime.pin_override((stub, key, args) => dispatch_base_input_connection_impl(target, stub, key, args))
+  })
+}
+
+/// `mbt.sub.android.view.inputmethod.BaseInputConnection`, for `Class` arguments and manifests.
+pub fn BaseInputConnection::impl_class_name() -> String {
+  "mbt.sub.android.view.inputmethod.BaseInputConnection"
+}
+

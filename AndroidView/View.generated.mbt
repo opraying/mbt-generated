@@ -7663,6 +7663,8 @@ pub(open) trait ViewImpl {
   on_visibility_changed(Self, View, View, Int) -> Unit raise = _
   on_key_down(Self, View, Int, KeyEvent?) -> Bool raise = _
   on_key_up(Self, View, Int, KeyEvent?) -> Bool raise = _
+  on_check_is_text_editor(Self, View) -> Bool raise = _
+  on_create_input_connection(Self, View, @JniRuntime.JObject?) -> @JniRuntime.JObject? raise = _
   on_touch_event(Self, View, MotionEvent?) -> Bool raise = _
   on_size_changed(Self, View, Int, Int, Int, Int) -> Unit raise = _
   on_draw(Self, View, @AndroidGraphics.Canvas) -> Unit raise = _
@@ -7796,6 +7798,46 @@ pub fn View::super_on_key_up(self : View, a0 : Int, a1 : KeyEvent?) -> Bool rais
   @JniRuntime.keepalive(held1)
   @JniRuntime.check_jni()
   value
+}
+
+let m_view_super_on_check_is_text_editor : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onCheckIsTextEditor", b"()Z", false)
+
+///|
+/// Calls `super.onCheckIsTextEditor` non-virtually on `android.view.View`.
+pub fn View::super_on_check_is_text_editor(self : View) -> Bool raise @JniRuntime.JniError {
+  let super_cls = match @JniRuntime.cached_class(b"android/view/View") {
+    Some(c) => c
+    None => raise @JniRuntime.JniError::Missing
+  }
+  let args = @JniRuntime.Args::make(0)
+  let value = m_view_super_on_check_is_text_editor.invoke_nonvirtual_bool(self.0, super_cls, args)
+  @JniRuntime.check_jni()
+  value
+}
+
+let m_view_super_on_create_input_connection : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onCreateInputConnection", b"(Landroid/view/inputmethod/EditorInfo;)Landroid/view/inputmethod/InputConnection;", false)
+
+///|
+/// Calls `super.onCreateInputConnection` non-virtually on `android.view.View`.
+pub fn View::super_on_create_input_connection(self : View, a0 : @JniRuntime.JObject?) -> @JniRuntime.JObject? raise @JniRuntime.JniError {
+  let super_cls = match @JniRuntime.cached_class(b"android/view/View") {
+    Some(c) => c
+    None => raise @JniRuntime.JniError::Missing
+  }
+  let args = m_view_super_on_create_input_connection.borrow_args(1)
+  let held0 = match a0 {
+    None => @JniRuntime.null_object()
+    Some(v) => v.as_jobject()
+  }
+  args.set_obj(0, held0)
+  let value = m_view_super_on_create_input_connection.invoke_nonvirtual_obj(self.0, super_cls, args)
+  m_view_super_on_create_input_connection.release_args()
+  @JniRuntime.keepalive(held0)
+  @JniRuntime.check_jni()
+  match value {
+    None => None
+    Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
+  }
 }
 
 let m_view_super_on_touch_event : @JniRuntime.MemberCell = @JniRuntime.MemberCell::make(b"android/view/View", b"onTouchEvent", b"(Landroid/view/MotionEvent;)Z", false)
@@ -7959,6 +8001,18 @@ impl ViewImpl with on_key_up(_self, host, a0, a1) {
 }
 
 ///|
+/// Calls `super.onCheckIsTextEditor`.
+impl ViewImpl with on_check_is_text_editor(_self, host) {
+  View::super_on_check_is_text_editor(host)
+}
+
+///|
+/// Calls `super.onCreateInputConnection`.
+impl ViewImpl with on_create_input_connection(_self, host, a0) {
+  View::super_on_create_input_connection(host, a0)
+}
+
+///|
 /// Calls `super.onTouchEvent`.
 impl ViewImpl with on_touch_event(_self, host, a0) {
   View::super_on_touch_event(host, a0)
@@ -8059,6 +8113,19 @@ fn dispatch_view_impl(
         Some(obj) => Some(KeyEvent::from_jobject(obj))
       }
       Some(@JniRuntime.box_bool(target.on_key_up(host, a0, a1)))
+    }
+    "on_check_is_text_editor" => {
+      Some(@JniRuntime.box_bool(target.on_check_is_text_editor(host)))
+    }
+    "on_create_input_connection" => {
+      let a0 = match args[1] {
+        None => None
+        Some(obj) => Some(@JniRuntime.JObject::from_jobject(obj))
+      }
+      match target.on_create_input_connection(host, a0) {
+        None => None
+        Some(value) => Some(value.as_jobject())
+      }
     }
     "on_touch_event" => {
       let a0 = match args[1] {

@@ -1,0 +1,7 @@
+class mbt/sub/android/view/inputmethod/BaseInputConnection
+super android/view/inputmethod/BaseInputConnection
+ctor (Landroid/view/View;Z)V
+method commitText (Ljava/lang/CharSequence;I)Z commit_text own
+method deleteSurroundingText (II)Z delete_surrounding_text own
+method finishComposingText ()Z finish_composing_text own
+method setComposingText (Ljava/lang/CharSequence;I)Z set_composing_text own
