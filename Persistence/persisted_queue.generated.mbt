@@ -6,7 +6,7 @@
 /// - **Upstream**: `effect/persistence/PersistedQueue.PersistedQueueFactory`
 /// - **TS Signature**: `PersistedQueueFactory: typeof PersistedQueueFactory`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#PersistedQueueFactory
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L163
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L167
 #external
 pub type PersistedQueueFactory
 
@@ -38,7 +38,7 @@ pub impl HasPersistedQueueFactory for @Effect.Provided[PersistedQueueFactory] wi
 /// - **Upstream**: `effect/persistence/PersistedQueue.PersistedQueueFactory`
 /// - **TS Signature**: `PersistedQueueFactory: typeof PersistedQueueFactory`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#PersistedQueueFactory
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L163
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L167
 pub fn[E, R : HasPersistedQueueFactory] persisted_queue_factory() -> @Effect.Effect[
   PersistedQueueFactory,
   E,
@@ -53,7 +53,7 @@ pub fn[E, R : HasPersistedQueueFactory] persisted_queue_factory() -> @Effect.Eff
 /// - **Upstream**: `effect/persistence/PersistedQueue.PersistedQueueFactory.make`
 /// - **TS Signature**: `make<S extends Constraint>(options: { readonly name: string; readonly schema: S; readonly maxAttempts?: number | undefined; readonly retrySchedule?: Schedule<any, number, never, never> | undefined; }): Effect<PersistedQueue<S["Type"], S["DecodingServices"] | S["EncodingServices"]>, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#PersistedQueueFactory
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L163
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L167
 pub fn[S, E, R] PersistedQueueFactory::make(
   self : PersistedQueueFactory,
   name~ : String,
@@ -92,7 +92,7 @@ pub fn[S, E, R] PersistedQueueFactory::make(
 /// - **Upstream**: `effect/persistence/PersistedQueue.make`
 /// - **TS Signature**: `make<S extends Constraint>(options: { readonly name: string; readonly schema: S; readonly maxAttempts?: number | undefined; readonly retrySchedule?: Schedule<any, number, never, never> | undefined; }): Effect<PersistedQueue<S["Type"], S["DecodingServices"] | S["EncodingServices"]>, never, PersistedQueueFactory>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L200
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L204
 pub fn[S, E, R : HasPersistedQueueFactory] PersistencePersistedQueue::make(
   name~ : String,
   schema~ : S,
@@ -122,7 +122,7 @@ pub fn[S, E, R : HasPersistedQueueFactory] PersistencePersistedQueue::make(
 /// - **Upstream**: `effect/persistence/PersistedQueue.layer`
 /// - **TS Signature**: `layer: Layer<PersistedQueueFactory, never, PersistedQueueStore>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L341
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L345
 pub fn[E, RIn : HasPersistedQueueStore] persisted_queue_layer() -> @Effect.Layer[
   @Effect.Provided[PersistedQueueFactory],
   E,
@@ -152,7 +152,7 @@ pub fn[E, RIn : HasPersistedQueueStore] persisted_queue_layer() -> @Effect.Layer
 /// - **Upstream**: `effect/persistence/PersistedQueue.layerCleanup`
 /// - **TS Signature**: `layerCleanup(options?: { readonly interval?: Input | undefined; readonly timeToLive?: Input | undefined; readonly failedTimeToLive?: Input | undefined; } | undefined): Layer<never, never, PersistedQueueStore>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#layerCleanup
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L365
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L369
 pub fn[E, RIn : HasPersistedQueueStore] persisted_queue_layer_cleanup(
   interval? : @Effect.Duration,
   time_to_live? : @Effect.Duration,
@@ -198,7 +198,7 @@ pub fn[E, RIn : HasPersistedQueueStore] persisted_queue_layer_cleanup(
 /// - **Upstream**: `effect/persistence/PersistedQueue.PersistedQueueStore`
 /// - **TS Signature**: `PersistedQueueStore: typeof PersistedQueueStore`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#PersistedQueueStore
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L530
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L534
 #external
 pub type PersistedQueueStore
 
@@ -228,7 +228,7 @@ pub impl HasPersistedQueueStore for @Effect.Provided[PersistedQueueStore] with f
 /// - **Upstream**: `effect/persistence/PersistedQueue.PersistedQueueStore`
 /// - **TS Signature**: `PersistedQueueStore: typeof PersistedQueueStore`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#PersistedQueueStore
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L530
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L534
 pub fn[E, R : HasPersistedQueueStore] persisted_queue_store() -> @Effect.Effect[
   PersistedQueueStore,
   E,
@@ -257,7 +257,7 @@ pub fn[E, R : HasPersistedQueueStore] persisted_queue_store() -> @Effect.Effect[
 /// - **TS Signature**: `offer(options: { readonly name: string; readonly id: string; readonly element: unknown; readonly isCustomId: boolean; readonly delay?: Duration | undefined; readonly deduplicate?: "untilExecuted" | "untilRemoved" | undefined; }): Effect<void, PersistedQueueError, never>`
 /// - **Allowed `deduplicate`**: `"untilExecuted"` | `"untilRemoved"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#PersistedQueueStore
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L124
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L128
 pub fn[V, R] PersistedQueueStore::offer(
   self : PersistedQueueStore,
   name~ : String,
@@ -308,7 +308,7 @@ pub fn[V, R] PersistedQueueStore::offer(
 /// - **Upstream**: `effect/persistence/PersistedQueue.PersistedQueueStore.take`
 /// - **TS Signature**: `take(options: { readonly name: string; readonly maxAttempts: number; readonly retryDelay: (attempts: number) => Effect<Duration, never, never>; }): Effect<{ readonly id: string; readonly attempts: number; readonly element: unknown; }, PersistedQueueError, Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#PersistedQueueStore
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L148
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L152
 pub fn[R : @Effect.HasScope] PersistedQueueStore::take(
   self : PersistedQueueStore,
   name~ : String,
@@ -342,7 +342,7 @@ pub fn[R : @Effect.HasScope] PersistedQueueStore::take(
 /// - **Upstream**: `effect/persistence/PersistedQueue.PersistedQueueStore.cleanup`
 /// - **TS Signature**: `cleanup(options: { readonly timeToLive: Duration; readonly failedTimeToLive: Duration | undefined; }): Effect<void, PersistedQueueError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#PersistedQueueStore
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L530
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L534
 pub fn[R] PersistedQueueStore::cleanup(
   self : PersistedQueueStore,
   time_to_live~ : @Effect.Duration,
@@ -382,7 +382,7 @@ pub fn[R] PersistedQueueStore::cleanup(
 /// - **Upstream**: `effect/persistence/PersistedQueue.isDeadLetterCause`
 /// - **TS Signature**: `isDeadLetterCause(cause: Cause<unknown>): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#isDeadLetterCause
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L592
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L596
 pub fn persisted_queue_is_dead_letter_cause(cause : @Effect.CauseRaw) -> Bool {
   ffi_persisted_queue_is_dead_letter_cause(@ffi.js(cause))
 }
@@ -402,7 +402,7 @@ pub fn persisted_queue_is_dead_letter_cause(cause : @Effect.CauseRaw) -> Bool {
 /// - **Upstream**: `effect/persistence/PersistedQueue.layerStoreMemory`
 /// - **TS Signature**: `layerStoreMemory: Layer<PersistedQueueStore, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#layerStoreMemory
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L610
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L614
 pub fn[E, RIn] persisted_queue_layer_store_memory() -> @Effect.Layer[
   @Effect.Provided[PersistedQueueStore],
   E,
@@ -428,7 +428,7 @@ pub fn[E, RIn] persisted_queue_layer_store_memory() -> @Effect.Layer[
 /// - **Upstream**: `effect/persistence/PersistedQueue.makeStoreRedis`
 /// - **TS Signature**: `makeStoreRedis(options?: { readonly prefix?: string | undefined; readonly pollInterval?: Input | undefined; readonly lockRefreshInterval?: Input | undefined; readonly lockExpiration?: Input | undefined; } | undefined): Effect<{ readonly offer: (options: { readonly name: string; readonly id: string; readonly element: unknown; readonly isCustomId: boolean; readonly delay?: Duration | undefined; readonly deduplicate?: "untilExecuted" | "untilRemoved" | undefined; …, never, Redis | Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#makeStoreRedis
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L781
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L785
 pub fn[E, R : HasRedis + @Effect.HasScope] persisted_queue_make_store_redis(
   prefix? : String,
   poll_interval? : @Effect.Duration,
@@ -469,7 +469,7 @@ pub fn[E, R : HasRedis + @Effect.HasScope] persisted_queue_make_store_redis(
 /// - **Upstream**: `effect/persistence/PersistedQueue.layerStoreRedis`
 /// - **TS Signature**: `layerStoreRedis(options?: { readonly prefix?: string | undefined; readonly pollInterval?: Input | undefined; readonly lockRefreshInterval?: Input | undefined; readonly lockExpiration?: Input | undefined; } | undefined): Layer<PersistedQueueStore, never, Redis>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#layerStoreRedis
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L1565
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L1569
 pub fn[E, RIn : HasRedis] persisted_queue_layer_store_redis(
   prefix? : String,
   poll_interval? : @Effect.Duration,
@@ -518,7 +518,7 @@ pub fn[E, RIn : HasRedis] persisted_queue_layer_store_redis(
 /// - **Upstream**: `effect/persistence/PersistedQueue.makeStoreSql`
 /// - **TS Signature**: `makeStoreSql(options?: { readonly tableName?: string | undefined; readonly pollInterval?: Input | undefined; readonly lockRefreshInterval?: Input | undefined; readonly lockExpiration?: Input | undefined; } | undefined): Effect<{ readonly offer: (options: { readonly name: string; readonly id: string; readonly element: unknown; readonly isCustomId: boolean; readonly delay?: Duration | undefined; readonly deduplicate?: "untilExecuted" | "untilRemoved" | undefined; …, SqlError, Scope | SqlClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#makeStoreSql
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L1609
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L1622
 pub fn[R : @Effect.HasScope + @Sql.HasSqlClient] persisted_queue_make_store_sql(
   table_name? : String,
   poll_interval? : @Effect.Duration,
@@ -557,12 +557,186 @@ pub fn[R : @Effect.HasScope + @Sql.HasSqlClient] persisted_queue_make_store_sql(
 }
 
 ///|
-/// Provides a SQL-backed `PersistedQueueStore` using `makeStoreSql`.
+/// Creates a SQL-backed `PersistedQueueStore` without running migrations or
+/// checking the schema.
+///
+/// **Details**
+///
+/// First apply migrations with `layerMigrationsSql` or pass `migrationsSql` to
+/// a SQL migrator.
+///
+/// The connection needs `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on the
+/// queue table, plus `USAGE` on its sequence on PostgreSQL.
+///
+/// - **Upstream**: `effect/persistence/PersistedQueue.makeStorageSql`
+/// - **TS Signature**: `makeStorageSql(options?: { readonly tableName?: string | undefined; readonly pollInterval?: Input | undefined; readonly lockRefreshInterval?: Input | undefined; readonly lockExpiration?: Input | undefined; } | undefined): Effect<{ readonly offer: (options: { readonly name: string; readonly id: string; readonly element: unknown; readonly isCustomId: boolean; readonly delay?: Duration | undefined; readonly deduplicate?: "untilExecuted" | "untilRemoved" | undefined; …, never, Scope | SqlClient>`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#makeStorageSql
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L1656
+pub fn[E, R : @Effect.HasScope + @Sql.HasSqlClient] persisted_queue_make_storage_sql(
+  table_name? : String,
+  poll_interval? : @Effect.Duration,
+  lock_refresh_interval? : @Effect.Duration,
+  lock_expiration? : @Effect.Duration,
+) -> @Effect.Effect[PersistedQueueMakeStorageSqlResult, E, R] {
+  let _cap_scope : (R) -> @Effect.Provided[@Effect.Scope] = @Effect.HasScope::scope_cap
+  ignore(_cap_scope)
+  let _cap_sql_client : (R) -> @Effect.Provided[@Sql.SqlClient] = @Sql.HasSqlClient::sql_client_cap
+  ignore(_cap_sql_client)
+  @Effect.unsafe_from_js(
+    ffi_persisted_queue_make_storage_sql(
+      ffi_opts_persisted_queue_options_3(
+        match table_name {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+        match poll_interval {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+        match lock_refresh_interval {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+        match lock_expiration {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+      ),
+    ),
+  )
+}
+
+///|
+/// Returns a migration loader for the SQL queue table, defaulting to
+/// `effect_queue`.
+///
+/// **Details**
+///
+/// Pass the loader to a SQL migrator and set its history table to
+/// `<tableName>_migrations` to share history with `layerMigrationsSql` and
+/// `makeStoreSql`. The loader uses `SqlClient` to select migrations by dialect.
+///
+/// - **Upstream**: `effect/persistence/PersistedQueue.migrationsSql`
+/// - **TS Signature**: `migrationsSql(options?: { readonly tableName?: string | undefined; } | undefined): Effect<readonly ResolvedMigration[], MigrationError, SqlClient>`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#migrationsSql
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L2250
+pub fn[R : @Sql.HasSqlClient] persisted_queue_migrations_sql(
+  table_name? : String,
+) -> @Effect.Effect[Array[@Sql.ResolvedMigration], @Sql.SqlError, R] {
+  let _cap_sql_client : (R) -> @Effect.Provided[@Sql.SqlClient] = @Sql.HasSqlClient::sql_client_cap
+  ignore(_cap_sql_client)
+  @Effect.Effect::decode_error_raw(
+    @Effect.unsafe_from_js(
+      @ffi.ffi_map(
+        ffi_persisted_queue_migrations_sql(
+          ffi_opts_persisted_queue_options_4(
+            match table_name {
+              Some(_ov) => @ffi.js(_ov)
+              None => @ffi.ffi_undefined()
+            },
+          ),
+        ),
+        fn(_ev) {
+          let _ec : Array[@Sql.ResolvedMigration] = {
+            let _ja0 : FixedArray[@Sql.ResolvedMigration] = _ev.cast()
+            Array::from_fixed_array(_ja0)
+          }
+          @ffi.js(_ec)
+        },
+      ),
+    ),
+    @Sql.SqlError::from_raw,
+  )
+}
+
+///|
+/// Runs the SQL queue migrations without providing a store.
+///
+/// **Details**
+///
+/// Use a schema-owner connection during deployment, then start workers with
+/// `layerStorageSql` and the privileges listed in `makeStorageSql`.
+/// Records history in `<tableName>_migrations`. Migration errors become defects.
+///
+/// - **Upstream**: `effect/persistence/PersistedQueue.layerMigrationsSql`
+/// - **TS Signature**: `layerMigrationsSql(options?: { readonly tableName?: string | undefined; } | undefined): Layer<never, never, SqlClient>`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#layerMigrationsSql
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L2522
+pub fn[E, RIn : @Sql.HasSqlClient] persisted_queue_layer_migrations_sql(
+  table_name? : String,
+) -> @Effect.Layer[@Effect.NoEnv, E, RIn] {
+  let _cap_sql_client : (RIn) -> @Effect.Provided[@Sql.SqlClient] = @Sql.HasSqlClient::sql_client_cap
+  ignore(_cap_sql_client)
+  @Effect.unsafe_layer_from_js(
+    ffi_persisted_queue_layer_migrations_sql(
+      ffi_opts_persisted_queue_options_4(
+        match table_name {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+      ),
+    ),
+  )
+}
+
+///|
+/// Provides a SQL-backed `PersistedQueueStore` without running migrations or
+/// checking the schema, using `makeStorageSql`.
+///
+/// **Details**
+///
+/// Apply migrations with `layerMigrationsSql` first. See `makeStorageSql` for
+/// the worker connection's required privileges.
+///
+/// - **Upstream**: `effect/persistence/PersistedQueue.layerStorageSql`
+/// - **TS Signature**: `layerStorageSql(options?: { readonly tableName?: string | undefined; readonly pollInterval?: Input | undefined; readonly lockRefreshInterval?: Input | undefined; readonly lockExpiration?: Input | undefined; } | undefined): Layer<PersistedQueueStore, never, SqlClient>`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#layerStorageSql
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L2539
+pub fn[E, RIn : @Sql.HasSqlClient] persisted_queue_layer_storage_sql(
+  table_name? : String,
+  poll_interval? : @Effect.Duration,
+  lock_refresh_interval? : @Effect.Duration,
+  lock_expiration? : @Effect.Duration,
+) -> @Effect.Layer[@Effect.Provided[PersistedQueueStore], E, RIn] {
+  let _cap_sql_client : (RIn) -> @Effect.Provided[@Sql.SqlClient] = @Sql.HasSqlClient::sql_client_cap
+  ignore(_cap_sql_client)
+  @Effect.unsafe_layer_from_js(
+    ffi_persisted_queue_layer_storage_sql(
+      ffi_opts_persisted_queue_options_3(
+        match table_name {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+        match poll_interval {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+        match lock_refresh_interval {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+        match lock_expiration {
+          Some(_ov) => @ffi.js(_ov)
+          None => @ffi.ffi_undefined()
+        },
+      ),
+    ),
+  )
+}
+
+///|
+/// Runs migrations and provides a SQL-backed `PersistedQueueStore` using
+/// `makeStoreSql`.
+///
+/// **Details**
+///
+/// See `makeStoreSql` for migration privileges and locking. Use
+/// `layerMigrationsSql` and `layerStorageSql` to migrate separately.
 ///
 /// - **Upstream**: `effect/persistence/PersistedQueue.layerStoreSql`
 /// - **TS Signature**: `layerStoreSql(options?: { readonly tableName?: string | undefined; readonly pollInterval?: Input | undefined; readonly lockRefreshInterval?: Input | undefined; readonly lockExpiration?: Input | undefined; } | undefined): Layer<PersistedQueueStore, SqlError, SqlClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/persistence/PersistedQueue#layerStoreSql
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L2447
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/persistence/PersistedQueue.ts#L2564
 pub fn[RIn : @Sql.HasSqlClient] persisted_queue_layer_store_sql(
   table_name? : String,
   poll_interval? : @Effect.Duration,

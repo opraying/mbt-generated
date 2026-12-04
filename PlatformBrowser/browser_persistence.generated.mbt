@@ -3,54 +3,65 @@
 ///|
 /// Creates a `BackingPersistence` layer backed by IndexedDB, optionally using the provided database name.
 ///
-/// **When to use**
-///
-/// Use when composing persistence manually and the lower-level
-/// `BackingPersistence` service should be backed by browser IndexedDB.
-///
 /// **Details**
 ///
 /// The database name defaults to `"effect_persistence"`. Entries are stored by
 /// persistence store id and key in a shared object store, and TTL expiration is
 /// checked when values are read.
 ///
+/// **Gotchas**
+///
+/// Building the layer can fail with `PersistenceError` if IndexedDB cannot be opened.
+/// Acquisition can be interrupted while waiting for an open request.
+///
 /// - **Upstream**: `@effect/platform-browser/BrowserPersistence.layerBackingIndexedDb`
-/// - **TS Signature**: `layerBackingIndexedDb(options?: { readonly database?: string | undefined; } | undefined): Layer<BackingPersistence, never, never>`
+/// - **TS Signature**: `layerBackingIndexedDb(options?: { readonly database?: string | undefined; } | undefined): Layer<BackingPersistence, PersistenceError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-browser/BrowserPersistence#layerBackingIndexedDb
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/browser/src/BrowserPersistence.ts#L46
-pub fn[E, RIn] persistence_layer_backing_indexed_db(
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/browser/src/BrowserPersistence.ts#L43
+pub fn[RIn] persistence_layer_backing_indexed_db(
   database? : String,
-) -> @Effect.Layer[@Effect.NoEnv, E, RIn] {
-  @Effect.unsafe_layer_from_js(
-    ffi_persistence_layer_backing_indexed_db(
-      ffi_opts_browser_key_value_store_options(
-        match database {
-          Some(_ov) => @ffi.js(_ov)
-          None => @ffi.ffi_undefined()
-        },
+) -> @Effect.Layer[@Effect.NoEnv, @Cluster.ClusterError, RIn] {
+  @Effect.Layer::decode_error_raw(
+    @Effect.unsafe_layer_from_js(
+      ffi_persistence_layer_backing_indexed_db(
+        ffi_opts_browser_key_value_store_options(
+          match database {
+            Some(_ov) => @ffi.js(_ov)
+            None => @ffi.ffi_undefined()
+          },
+        ),
       ),
     ),
+    @Cluster.ClusterError::from_raw,
   )
 }
 
 ///|
 /// Creates a `Persistence` layer backed by IndexedDB, optionally using the provided database name.
 ///
+/// **Details**
+///
+/// Building the layer can fail with `PersistenceError` if IndexedDB cannot be opened.
+/// The database name defaults to `"effect_persistence"`.
+///
 /// - **Upstream**: `@effect/platform-browser/BrowserPersistence.layerIndexedDb`
-/// - **TS Signature**: `layerIndexedDb(options?: { readonly database?: string | undefined; } | undefined): Layer<Persistence, never, never>`
+/// - **TS Signature**: `layerIndexedDb(options?: { readonly database?: string | undefined; } | undefined): Layer<Persistence, PersistenceError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-browser/BrowserPersistence#layerIndexedDb
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/browser/src/BrowserPersistence.ts#L82
-pub fn[E, RIn] persistence_layer_indexed_db(
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/browser/src/BrowserPersistence.ts#L87
+pub fn[RIn] persistence_layer_indexed_db(
   database? : String,
-) -> @Effect.Layer[@Effect.NoEnv, E, RIn] {
-  @Effect.unsafe_layer_from_js(
-    ffi_persistence_layer_indexed_db(
-      ffi_opts_browser_key_value_store_options(
-        match database {
-          Some(_ov) => @ffi.js(_ov)
-          None => @ffi.ffi_undefined()
-        },
+) -> @Effect.Layer[@Effect.NoEnv, @Cluster.ClusterError, RIn] {
+  @Effect.Layer::decode_error_raw(
+    @Effect.unsafe_layer_from_js(
+      ffi_persistence_layer_indexed_db(
+        ffi_opts_browser_key_value_store_options(
+          match database {
+            Some(_ov) => @ffi.js(_ov)
+            None => @ffi.ffi_undefined()
+          },
+        ),
       ),
     ),
+    @Cluster.ClusterError::from_raw,
   )
 }

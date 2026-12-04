@@ -485,12 +485,13 @@ extern "js" fn ffi_opts_node_redis_options(
   maint_endpoint_type : @ffi.Js,
   maint_relaxed_command_timeout : @ffi.Js,
   maint_relaxed_socket_timeout : @ffi.Js,
+  metrics : @ffi.Js,
   max_connections : @ffi.Js,
   min_connections : @ffi.Js,
   idle_timeout : @ffi.Js,
   acquire_timeout : @ffi.Js,
 ) -> @ffi.Js =
-  #| (url, socket, username, password, name, database, commandsQueueMaxLength, disableOfflineQueue, opt_readonly, pingInterval, commandOptions, disableClientInfo, clientInfoTag, emitInvalidate, maintNotifications, maintEndpointType, maintRelaxedCommandTimeout, maintRelaxedSocketTimeout, maxConnections, minConnections, idleTimeout, acquireTimeout) => {
+  #| (url, socket, username, password, name, database, commandsQueueMaxLength, disableOfflineQueue, opt_readonly, pingInterval, commandOptions, disableClientInfo, clientInfoTag, emitInvalidate, maintNotifications, maintEndpointType, maintRelaxedCommandTimeout, maintRelaxedSocketTimeout, metrics, maxConnections, minConnections, idleTimeout, acquireTimeout) => {
   #|   const _o = {};
   #|   if (url !== undefined) _o["url"] = url;
   #|   if (socket !== undefined) _o["socket"] = socket;
@@ -510,6 +511,7 @@ extern "js" fn ffi_opts_node_redis_options(
   #|   if (maintEndpointType !== undefined) _o["maintEndpointType"] = maintEndpointType;
   #|   if (maintRelaxedCommandTimeout !== undefined) _o["maintRelaxedCommandTimeout"] = maintRelaxedCommandTimeout;
   #|   if (maintRelaxedSocketTimeout !== undefined) _o["maintRelaxedSocketTimeout"] = maintRelaxedSocketTimeout;
+  #|   if (metrics !== undefined) _o["metrics"] = metrics;
   #|   if (maxConnections !== undefined) _o["maxConnections"] = maxConnections;
   #|   if (minConnections !== undefined) _o["minConnections"] = minConnections;
   #|   if (idleTimeout !== undefined) _o["idleTimeout"] = idleTimeout;

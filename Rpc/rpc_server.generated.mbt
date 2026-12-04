@@ -44,7 +44,7 @@ pub fn[E, R : @Effect.HasScope] server_make_no_serialization(
 /// - **Upstream**: `effect/rpc/RpcServer.make`
 /// - **TS Signature**: `make<Rpcs extends Any>(group: RpcGroup<Rpcs>, options?: { readonly disableTracing?: boolean | undefined; readonly spanPrefix?: string | undefined; readonly spanAttributes?: Record<string, unknown> | undefined; readonly concurrency?: number | "unbounded" | undefined; readonly disableFatalDefects…): Effect<never, never, Protocol | Middleware<Rpcs> | ServicesServer<Rpcs> | ToHandler<Rpcs>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L666
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L698
 pub fn[E, R : HasProtocol] RpcServer::make(
   group : RpcGroup,
   disable_tracing? : Bool,
@@ -97,7 +97,7 @@ pub fn[E, R : HasProtocol] RpcServer::make(
 /// - **Upstream**: `effect/rpc/RpcServer.layer`
 /// - **TS Signature**: `layer<Rpcs extends Any>(group: RpcGroup<Rpcs>, options?: { readonly disableTracing?: boolean | undefined; readonly spanPrefix?: string | undefined; readonly spanAttributes?: Record<string, unknown> | undefined; readonly concurrency?: number | "unbounded" | undefined; readonly disableFatalDefects…): Layer<never, never, Protocol | Middleware<Rpcs> | ServicesServer<Rpcs> | ToHandler<Rpcs>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1058
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1119
 pub fn[E, RIn : HasProtocol] server_layer(
   group : RpcGroup,
   disable_tracing? : Bool,
@@ -154,7 +154,7 @@ pub fn[E, RIn : HasProtocol] server_layer(
 /// - **Upstream**: `effect/rpc/RpcServer.layerHttp`
 /// - **TS Signature**: `layerHttp<Rpcs extends Any>(options: { readonly group: RpcGroup<Rpcs>; readonly path: PathInput; readonly protocol?: "http" | "websocket" | undefined; readonly disableTracing?: boolean | undefined; readonly spanPrefix?: string | undefined; readonly spanAttributes?: Record<str…): Layer<never, never, HttpRouter | RpcSerialization | Middleware<Rpcs> | ServicesServer<Rpcs> | ToHandler<Rpcs>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#layerHttp
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1089
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1151
 pub fn[E, RIn : HasRpcSerialization] server_layer_http(
   options : RpcServerOptionsHandle,
 ) -> @Effect.Layer[@Effect.NoEnv, E, RIn] {
@@ -169,7 +169,7 @@ pub fn[E, RIn : HasRpcSerialization] server_layer_http(
 /// - **Upstream**: `effect/rpc/RpcServer.layerProtocolSocketServer`
 /// - **TS Signature**: `layerProtocolSocketServer: Layer<Protocol, never, RpcSerialization | SocketServer>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#layerProtocolSocketServer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1190
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1253
 pub fn[E, RIn : HasRpcSerialization + @Socket.HasSocketServer] server_layer_protocol_socket_server() -> @Effect.Layer[
   @Effect.Provided[Protocol],
   E,
@@ -189,7 +189,7 @@ pub fn[E, RIn : HasRpcSerialization + @Socket.HasSocketServer] server_layer_prot
 /// - **Upstream**: `effect/rpc/RpcServer.makeProtocolWebsocket`
 /// - **TS Signature**: `makeProtocolWebsocket(options: { readonly path: PathInput; }): Effect<{ readonly run: (f: (clientId: number, data: FromClientEncoded) => Effect<void, never, never>) => Effect<never, never, never>; readonly disconnects: Dequeue<number, never>; readonly send: (clientId: number, response: FromServerEncoded, tra…, never, HttpRouter | RpcSerialization>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#makeProtocolWebsocket
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1240
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1303
 pub fn[E, R : HasRpcSerialization] server_make_protocol_websocket(
   options : RpcServerOptions,
 ) -> @Effect.Effect[RpcServerMakeProtocolWebsocketResult, E, R] {
@@ -204,7 +204,7 @@ pub fn[E, R : HasRpcSerialization] server_make_protocol_websocket(
 /// - **Upstream**: `effect/rpc/RpcServer.layerProtocolWebsocket`
 /// - **TS Signature**: `layerProtocolWebsocket(options: { readonly path: PathInput; }): Layer<Protocol, never, HttpRouter | RpcSerialization>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#layerProtocolWebsocket
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1260
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1323
 pub fn[E, RIn : HasRpcSerialization] server_layer_protocol_websocket(
   options : RpcServerOptions,
 ) -> @Effect.Layer[@Effect.Provided[Protocol], E, RIn] {
@@ -221,7 +221,7 @@ pub fn[E, RIn : HasRpcSerialization] server_layer_protocol_websocket(
 /// - **Upstream**: `effect/rpc/RpcServer.makeProtocolWithHttpEffect`
 /// - **TS Signature**: `makeProtocolWithHttpEffect(options?: { readonly streamBufferSize?: number | "unbounded" | undefined; } | undefined): Effect<{ readonly protocol: { readonly run: (f: (clientId: number, data: FromClientEncoded) => Effect<void, never, never>) => Effect<never, never, never>; readonly disconnects: Dequeue<number, never>; readonly send: (clientId: number, response: F…, never, RpcSerialization>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#makeProtocolWithHttpEffect
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1279
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1342
 pub fn[E, R : HasRpcSerialization] server_make_protocol_with_http_effect(
   options? : RpcServerOptions,
 ) -> @Effect.Effect[RpcServerMakeProtocolWithHttpEffectResult, E, R] {
@@ -244,7 +244,7 @@ pub fn[E, R : HasRpcSerialization] server_make_protocol_with_http_effect(
 /// - **Upstream**: `effect/rpc/RpcServer.makeProtocolHttp`
 /// - **TS Signature**: `makeProtocolHttp(options: { readonly path: PathInput; readonly streamBufferSize?: number | "unbounded" | undefined; }): Effect<{ readonly run: (f: (clientId: number, data: FromClientEncoded) => Effect<void, never, never>) => Effect<never, never, never>; readonly disconnects: Dequeue<number, never>; readonly send: (clientId: number, response: FromServerEncoded, tra…, never, HttpRouter | RpcSerialization>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#makeProtocolHttp
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1469
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1532
 pub fn[E, R : HasRpcSerialization] server_make_protocol_http(
   options : RpcServerOptions,
 ) -> @Effect.Effect[RpcServerMakeProtocolHttpResult, E, R] {
@@ -260,7 +260,7 @@ pub fn[E, R : HasRpcSerialization] server_make_protocol_http(
 /// - **Upstream**: `effect/rpc/RpcServer.layerProtocolHttp`
 /// - **TS Signature**: `layerProtocolHttp(options: { readonly path: PathInput; readonly streamBufferSize?: number | "unbounded" | undefined; }): Layer<Protocol, never, HttpRouter | RpcSerialization>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#layerProtocolHttp
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1491
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1554
 pub fn[E, RIn : HasRpcSerialization] server_layer_protocol_http(
   options : RpcServerOptions,
 ) -> @Effect.Layer[@Effect.Provided[Protocol], E, RIn] {
@@ -287,7 +287,7 @@ pub fn[E, RIn : HasRpcSerialization] server_layer_protocol_http(
 /// - **TS Signature**: `makeProtocolStdio(options?: { readonly onStdinEnd?: "drain" | "interrupt" | undefined; } | undefined): Effect<{ readonly run: (f: (clientId: number, data: FromClientEncoded) => Effect<void, never, never>) => Effect<never, never, never>; readonly disconnects: Dequeue<number, never>; readonly send: (clientId: number, response: FromServerEncoded, tra…, never, RpcSerialization | Scope | Stdio>`
 /// - **Allowed `on_stdin_end`**: `"drain"` | `"interrupt"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#makeProtocolStdio
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1614
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1681
 pub fn[E, R : HasRpcSerialization + @Effect.HasScope + @Providers.HasStdio] server_make_protocol_stdio(
   on_stdin_end? : String,
 ) -> @Effect.Effect[RpcServerMakeProtocolStdioResult, E, R] {
@@ -323,7 +323,7 @@ pub fn[E, R : HasRpcSerialization + @Effect.HasScope + @Providers.HasStdio] serv
 /// - **TS Signature**: `layerProtocolStdio(options?: { readonly onStdinEnd?: "drain" | "interrupt" | undefined; } | undefined): Layer<Protocol, never, RpcSerialization | Stdio>`
 /// - **Allowed `on_stdin_end`**: `"drain"` | `"interrupt"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#layerProtocolStdio
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1709
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1776
 pub fn[E, RIn : HasRpcSerialization + @Providers.HasStdio] server_layer_protocol_stdio(
   on_stdin_end? : String,
 ) -> @Effect.Layer[@Effect.Provided[Protocol], E, RIn] {
@@ -349,7 +349,7 @@ pub fn[E, RIn : HasRpcSerialization + @Providers.HasStdio] server_layer_protocol
 /// - **Upstream**: `effect/rpc/RpcServer.layerProtocolWorkerRunner`
 /// - **TS Signature**: `layerProtocolWorkerRunner: Layer<Protocol, WorkerError, WorkerRunnerPlatform>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/rpc/RpcServer#layerProtocolWorkerRunner
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1789
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/rpc/RpcServer.ts#L1856
 pub fn[RIn] server_layer_protocol_worker_runner() -> @Effect.Layer[
   @Effect.Provided[Protocol],
   @Effect.UpstreamError,

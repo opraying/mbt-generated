@@ -17,7 +17,7 @@
 /// - **Upstream**: `@effect/ai-openai/OpenAiClient.make`
 /// - **TS Signature**: `make(options: Options): Effect<Service, never, HttpClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openai/OpenAiClient#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L206
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L217
 pub fn[E, R : @Http.HasHttpClient] OpenAiClient::make(
   api_key? : @Providers.Redacted[String],
   api_url? : String,
@@ -67,7 +67,7 @@ pub fn[E, R : @Http.HasHttpClient] OpenAiClient::make(
 /// - **Upstream**: `@effect/ai-openai/OpenAiClient.layer`
 /// - **TS Signature**: `layer(options: Options): Layer<OpenAiClient, never, HttpClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openai/OpenAiClient#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L390
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L430
 pub fn[E, RIn : @Http.HasHttpClient] open_ai_client_layer(
   api_key? : @Providers.Redacted[String],
   api_url? : String,
@@ -123,7 +123,7 @@ pub fn[E, RIn : @Http.HasHttpClient] open_ai_client_layer(
 /// - **Upstream**: `@effect/ai-openai/OpenAiClient.layerConfig`
 /// - **TS Signature**: `layerConfig(options?: { readonly apiKey?: Config<Redacted<string> | undefined> | undefined; readonly apiUrl?: Config<string> | undefined; readonly organizationId?: Config<Redacted<string> | undefined> | undefined; readonly projectId?: Config<Redacted<string> | …): Layer<OpenAiClient, ConfigError, HttpClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openai/OpenAiClient#layerConfig
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L414
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L454
 pub fn[RIn : @Http.HasHttpClient] open_ai_client_layer_config(
   api_key? : AiOpenaiConfig,
   api_url? : AiOpenaiConfig,
@@ -182,7 +182,7 @@ pub fn[RIn : @Http.HasHttpClient] open_ai_client_layer_config(
 /// - **Upstream**: `@effect/ai-openai/OpenAiClient.OpenAiSocket`
 /// - **TS Signature**: `OpenAiSocket: typeof OpenAiSocket`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openai/OpenAiClient#OpenAiSocket
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L504
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L544
 #external
 pub type OpenAiSocket
 
@@ -212,7 +212,7 @@ pub impl HasOpenAiSocket for @Effect.Provided[OpenAiSocket] with fn open_ai_sock
 /// - **Upstream**: `@effect/ai-openai/OpenAiClient.OpenAiSocket`
 /// - **TS Signature**: `OpenAiSocket: typeof OpenAiSocket`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openai/OpenAiClient#OpenAiSocket
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L504
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L544
 pub fn[E, R : HasOpenAiSocket] open_ai_socket() -> @Effect.Effect[
   OpenAiSocket,
   E,
@@ -259,7 +259,7 @@ pub fn[R] OpenAiSocket::create_response_stream(
 /// - **Upstream**: `@effect/ai-openai/OpenAiClient.withWebSocketMode`
 /// - **TS Signature**: `withWebSocketMode<A, E, R>(effect: Effect<A, E, R>): Effect<A, E, OpenAiClient | WebSocketConstructor | Exclude<R, OpenAiSocket | ResponseIdTracker>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openai/OpenAiClient#withWebSocketMode
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L787
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L817
 pub fn[A, E, R : HasOpenAiClient + @Socket.HasWebSocketConstructor] open_ai_client_with_web_socket_mode(
   effect : @Effect.Effect[A, E, R],
 ) -> @Effect.Effect[A, E, R] {
@@ -291,7 +291,7 @@ pub fn[A, E, R : HasOpenAiClient + @Socket.HasWebSocketConstructor] open_ai_clie
 /// - **Upstream**: `@effect/ai-openai/OpenAiClient.layerWebSocketMode`
 /// - **TS Signature**: `layerWebSocketMode: Layer<OpenAiSocket | ResponseIdTracker, never, OpenAiClient | WebSocketConstructor>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openai/OpenAiClient#layerWebSocketMode
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L827
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openai/src/OpenAiClient.ts#L857
 pub fn[E, RIn : HasOpenAiClient + @Socket.HasWebSocketConstructor] open_ai_client_layer_web_socket_mode() -> @Effect.Layer[
   @Effect.Provided[OpenAiSocket],
   E,

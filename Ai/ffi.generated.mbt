@@ -556,6 +556,69 @@ extern "js" fn ffi_tool_unsafe_secure_json_parse(text : String) -> @ffi.Js = "un
 extern "js" fn ffi_tool_failure_result_schema(tool : @ffi.Js) -> Union = "failureResultSchema"
 
 ///|
+extern "js" fn ffi_svc_transcription_model_transcribe(
+  self_ : TranscriptionModel,
+  options : TranscribeOptions,
+) -> @ffi.Js =
+  #| (self_, options) => self_.transcribe(options)
+
+///|
+extern "js" fn ffi_opts_transcription_model_options(
+  audio : @ffi.Js,
+  format : @ffi.Js,
+  language : @ffi.Js,
+) -> @ffi.Js =
+  #| (audio, format, language) => {
+  #|   const _o = {};
+  #|   if (audio !== undefined) _o["audio"] = audio;
+  #|   if (format !== undefined) _o["format"] = format;
+  #|   if (language !== undefined) _o["language"] = language;
+  #|   return _o;
+  #| }
+
+///|
+extern "js" fn ffi_svc_transcription_model_transcribe_live(
+  self_ : TranscriptionModel,
+  options : @ffi.Js,
+) -> @ffi.Js =
+  #| (self_, options) => self_.transcribeLive(options)
+
+///|
+fn _gen_try_decode_union_86aa20c5_js(e : @ffi.Js) -> @ffi.Js {
+  if @ffi.ffi_is_mbt_error(e) {
+    e
+  } else {
+    @ffi.js(
+      @Effect.raw_error_or_upstream(e.cast(), _gen_try_decode_union_86aa20c5),
+    )
+  }
+}
+
+///|
+#module("effect/ai/TranscriptionModel")
+extern "js" fn ffi_transcription_model_make(
+  params : TranscriptionModelParams,
+) -> @ffi.Js = "make"
+
+///|
+#module("effect/ai/TranscriptionModel")
+extern "js" fn ffi_transcription_model_transcribe(
+  options : TranscribeOptions,
+) -> @ffi.Js = "transcribe"
+
+///|
+#module("effect/ai/TranscriptionModel")
+extern "js" fn ffi_transcription_model_transcribe_live(
+  options : @ffi.Js,
+) -> @ffi.Js = "transcribeLive"
+
+///|
+#module("effect/ai/TranscriptionModel")
+extern "js" fn ffi_transcription_model_transcribe_live_buffered(
+  options : TranscriptionModelOptionsHandle,
+) -> @ffi.Js = "transcribeLiveBuffered"
+
+///|
 extern "js" fn ffi_opts_workload_identity_options(
   token_url : @ffi.Js,
   identity_token : @ffi.Js,
@@ -574,6 +637,16 @@ extern "js" fn ffi_opts_workload_identity_options(
 ///|
 #module("effect/ai/WorkloadIdentity")
 extern "js" fn ffi_workload_identity_make(options : @ffi.Js) -> @ffi.Js = "make"
+
+///|
+extern "js" fn ffi_make_transcription_model_params(
+  transcribe : (@ffi.Js) -> @ffi.Js,
+) -> @ffi.Js =
+  #| (transcribe) => {
+  #|   const _o = {};
+  #|   if (transcribe !== undefined) _o["transcribe"] = transcribe;
+  #|   return _o;
+  #| }
 
 ///|
 extern "js" fn ffi_get_decide_response_id(self_ : DecideResponse) -> @ffi.Js =
@@ -628,6 +701,30 @@ extern "js" fn ffi_get_reasoning_part_text(self_ : ReasoningPart) -> String =
 ///|
 extern "js" fn ffi_get_reasoning_part_type_(self_ : ReasoningPart) -> String =
   #| (self_) => self_.type
+
+///|
+extern "js" fn ffi_get_segment_update_tag(self_ : SegmentUpdate) -> String =
+  #| (self_) => self_._tag
+
+///|
+extern "js" fn ffi_get_segment_update_id(self_ : SegmentUpdate) -> String =
+  #| (self_) => self_.id
+
+///|
+extern "js" fn ffi_get_segment_update_text(self_ : SegmentUpdate) -> String =
+  #| (self_) => self_.text
+
+///|
+extern "js" fn ffi_get_segment_update_final_(self_ : SegmentUpdate) -> @ffi.Js =
+  #| (self_) => self_.final
+
+///|
+extern "js" fn ffi_get_segment_update_start(self_ : SegmentUpdate) -> @ffi.Js =
+  #| (self_) => self_.start
+
+///|
+extern "js" fn ffi_get_segment_update_end(self_ : SegmentUpdate) -> @ffi.Js =
+  #| (self_) => self_.end
 
 ///|
 extern "js" fn ffi_get_skill_instructions(self_ : Skill) -> String =
@@ -732,3 +829,21 @@ extern "js" fn ffi_get_tool_result_part_provider_executed(
 ///|
 extern "js" fn ffi_get_tool_result_part_type_(self_ : ToolResultPart) -> String =
   #| (self_) => self_.type
+
+///|
+extern "js" fn ffi_get_transcribe_response_text(
+  self_ : TranscribeResponse,
+) -> String =
+  #| (self_) => self_.text
+
+///|
+extern "js" fn ffi_get_transcribe_response_language(
+  self_ : TranscribeResponse,
+) -> @ffi.Js =
+  #| (self_) => self_.language
+
+///|
+extern "js" fn ffi_get_transcribe_response_duration(
+  self_ : TranscribeResponse,
+) -> @ffi.Js =
+  #| (self_) => self_.duration

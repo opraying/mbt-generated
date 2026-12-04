@@ -17,7 +17,7 @@
 /// - **Upstream**: `effect/ai/McpServer.middleware`
 /// - **TS Signature**: `middleware<E extends McpErrorBase, R, EX, RX, Global extends boolean>(middleware: Effect<Fn<never, E, R>, EX, RX>, options?: { readonly global?: Global | undefined; } | undefined): Made<Global, { provides: never; error: E; requires: Exclude<R, McpRequestContext>; layerError: EX; layerRequires: Exclude<RX, Scope>; }>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#middleware
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L505
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L509
 pub fn[E, R] server_middleware(
   middleware : @Effect.Effect[Fn, E, R],
   global? : Bool,
@@ -50,7 +50,7 @@ pub fn[E, R] server_middleware(
 /// - **Upstream**: `effect/ai/McpServer.visibility`
 /// - **TS Signature**: `visibility<E extends McpErrorBase, R, EX, RX, Global extends boolean>(check: Effect<Check<E, R>, EX, RX>, options?: { readonly global?: Global | undefined; } | undefined): Made<Global, { provides: never; error: E; requires: Exclude<R, McpRequestContext>; layerError: EX; layerRequires: Exclude<RX, Scope>; }>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#visibility
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L620
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L624
 pub fn[E, R] server_visibility(
   check : @Effect.Effect[Check, E, R],
   global? : Bool,
@@ -83,7 +83,7 @@ pub fn[E, R] server_visibility(
 /// - **Upstream**: `effect/ai/McpServer.run`
 /// - **TS Signature**: `run(options: { readonly name: string; readonly version: string; readonly instructions?: string | undefined; readonly description?: string | undefined; readonly websiteUrl?: string | undefined; readonly icons?: readonly Icon[] | undefined; readonly prot…): Effect<never, IllegalArgumentError, McpServer | Protocol>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#run
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L1775
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L1814
 pub fn[R : HasMcpServer] server_run(
   options : McpServerOptionsHandle,
 ) -> @Effect.Effect[Unit, @Effect.IllegalArgumentError, R] {
@@ -113,7 +113,7 @@ pub fn[R : HasMcpServer] server_run(
 /// - **TS Signature**: `layer<Protocols extends readonly [ProtocolAdapter<ProtocolVersion, RuntimeDescriptor>, ...ProtocolAdapter<ProtocolVersion, RuntimeDescriptor>[]], RA, RE, RR>(options: { readonly name: string; readonly version: string; readonly instructions?: string | undefined; readonly description?: string | undefined; readonly websiteUrl?: string | undefined; readonly icons?: readonly Icon[] | undefined; readonly prot…): Layer<McpRequest<"Requires", Scope> | McpServer | From<"Requires", Protocols[number] extends StatefulProtocolAdapter ? McpServerClient : never>, RE | IllegalArgumentError, Protocol | Exclude<Without<RR>, McpServer> | From<"Requires", Exclude<Only<"Requires", RR>, ProvidedServices<Protocols, false>>>>`
 /// - **Error Union**: `RE | IllegalArgumentError` (user `Error` passes through unchanged; upstream members decoded into MoonBit `Error`).
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L2629
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L2668
 pub fn[RIn] server_layer(
   options : McpServerOptionsHandle,
 ) -> @Effect.Layer[@Effect.Provided[McpServer], Error, RIn] {
@@ -141,7 +141,7 @@ pub fn[RIn] server_layer(
 /// - **TS Signature**: `layerStdio<Protocols extends readonly [ProtocolAdapter<ProtocolVersion, RuntimeDescriptor>, ...ProtocolAdapter<ProtocolVersion, RuntimeDescriptor>[]], RA, RE, RR>(options: { readonly name: string; readonly version: string; readonly instructions?: string | undefined; readonly description?: string | undefined; readonly websiteUrl?: string | undefined; readonly icons?: readonly Icon[] | undefined; readonly prot…): Layer<McpRequest<"Requires", Scope> | McpServer | From<"Requires", Protocols[number] extends StatefulProtocolAdapter ? McpServerClient : never>, RE | IllegalArgumentError, Stdio | Exclude<Without<RR>, McpServer> | From<"Requires", Exclude<Only<"Requires", RR>, ProvidedServices<Protocols, false>>>>`
 /// - **Error Union**: `RE | IllegalArgumentError` (user `Error` passes through unchanged; upstream members decoded into MoonBit `Error`).
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#layerStdio
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L2726
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L2765
 pub fn[RIn : @Providers.HasStdio] server_layer_stdio(
   options : McpServerOptionsHandle,
 ) -> @Effect.Layer[@Effect.Provided[McpServer], Error, RIn] {
@@ -171,7 +171,7 @@ pub fn[RIn : @Providers.HasStdio] server_layer_stdio(
 /// - **TS Signature**: `layerHttp<Protocols extends readonly [ProtocolAdapter<ProtocolVersion, RuntimeDescriptor>, ...ProtocolAdapter<ProtocolVersion, RuntimeDescriptor>[]], RA, RE, RR>(options: { readonly name: string; readonly version: string; readonly instructions?: string | undefined; readonly description?: string | undefined; readonly websiteUrl?: string | undefined; readonly icons?: readonly Icon[] | undefined; readonly path…): Layer<McpRequest<"Requires", HttpServerRequest> | McpRequest<"Requires", Scope> | McpServer | From<"Requires", Protocols[number] extends StatefulProtocolAdapter ? McpServerClient : never>, RE | IllegalArgumentError, HttpRouter | Exclude<Without<RR>, McpServer> | From<"Requires", Exclude<Only<"Requires", RR>, ProvidedServices<Protocols, true>>>>`
 /// - **Error Union**: `RE | IllegalArgumentError` (user `Error` passes through unchanged; upstream members decoded into MoonBit `Error`).
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#layerHttp
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L2883
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L2931
 pub fn[RIn : @HttpApi.HasHttpRouter] server_layer_http(
   options : McpServerOptionsHandle,
 ) -> @Effect.Layer[@Effect.Provided[McpServer], Error, RIn] {
@@ -201,7 +201,7 @@ pub fn[RIn : @HttpApi.HasHttpRouter] server_layer_http(
 /// - **TS Signature**: `layerHttpRequestScoped<Protocols extends readonly [ProtocolAdapter<ProtocolVersion, StatelessRuntimeDescriptor>, ...ProtocolAdapter<ProtocolVersion, StatelessRuntimeDescriptor>[]], RA, RE, RR>(options: { readonly name: string; readonly version: string; readonly instructions?: string | undefined; readonly description?: string | undefined; readonly websiteUrl?: string | undefined; readonly icons?: readonly Icon[] | undefined; readonly path…): Layer<McpRequest<"Requires", HttpServerRequest> | McpRequest<"Requires", Scope> | McpServer | From<"Requires", Protocols[number] extends StatefulProtocolAdapter ? McpServerClient : never>, RE | IllegalArgumentError, HttpRouter | Exclude<Without<RR>, McpServer> | From<"Requires", Exclude<Only<"Requires", RR>, ProvidedServices<Protocols, true>>>>`
 /// - **Error Union**: `RE | IllegalArgumentError` (user `Error` passes through unchanged; upstream members decoded into MoonBit `Error`).
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#layerHttpRequestScoped
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L2956
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L3005
 pub fn[RIn : @HttpApi.HasHttpRouter] server_layer_http_request_scoped(
   options : McpServerOptionsHandle,
 ) -> @Effect.Layer[@Effect.Provided[McpServer], Error, RIn] {
@@ -225,12 +225,12 @@ pub fn[RIn : @HttpApi.HasHttpRouter] server_layer_http_request_scoped(
 /// client for input with an `input_required` result. Protocols without client
 /// input reject it, as they do for `addTool`.
 ///
-/// A tool's `toModelOutput` supplies the `content` of successful calls while
+/// Tools whose success JSON Schema has a top-level `type: "string"` omit
 ///
 /// - **Upstream**: `effect/ai/McpServer.registerToolkit`
 /// - **TS Signature**: `registerToolkit<Tools extends Record<string, Any>, Names extends keyof Tools>(toolkit: Toolkit<Tools>, options?: ToolkitOptions<Tools, Names>): Effect<void, never, ToolkitRequirements<Tools>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#registerToolkit
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L3414
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L3470
 pub fn[E, R : HasMcpServer] server_register_toolkit(
   toolkit : @Ai.Toolkit,
   options? : ToolkitOptions,
@@ -265,7 +265,7 @@ pub fn[E, R : HasMcpServer] server_register_toolkit(
 /// - **Upstream**: `effect/ai/McpServer.registerToolSource`
 /// - **TS Signature**: `registerToolSource<RList, RCall>(options: ToolSourceOptions<RList, RCall>): Effect<void, never, ToolSourceRequirements<RCall | RList>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#registerToolSource
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L3796
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L3876
 pub fn[E, R] server_register_tool_source(
   options : ToolSourceOptions,
 ) -> @Effect.Effect[Unit, E, R] {
@@ -284,7 +284,7 @@ pub fn[E, R] server_register_tool_source(
 /// - **Upstream**: `effect/ai/McpServer.toolSource`
 /// - **TS Signature**: `toolSource<RList, RCall>(options: ToolSourceOptions<RList, RCall>): Layer<never, never, ToolSourceRequirements<RCall | RList>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#toolSource
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L3844
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L3907
 pub fn[E, RIn] server_tool_source(
   options : ToolSourceOptions,
 ) -> @Effect.Layer[@Effect.NoEnv, E, RIn] {
@@ -297,7 +297,7 @@ pub fn[E, RIn] server_tool_source(
 /// - **Upstream**: `effect/ai/McpServer.registerResource`
 /// - **TS Signature**: `registerResource<E, R>(options: { readonly uri: string; readonly name: string; readonly description?: string | undefined; readonly mimeType?: string | undefined; readonly audience?: readonly ("assistant" | "user")[] | undefined; readonly priority?: number | undefined; re…): Effect<void, never, ResourceRequirements<R>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#registerResource
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L3995
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4058
 pub fn[E, R : HasMcpServer] server_register_resource(
   uri~ : String,
   name~ : String,
@@ -358,7 +358,7 @@ pub fn[E, R : HasMcpServer] server_register_resource(
 /// - **Upstream**: `effect/ai/McpServer.registerSkill`
 /// - **TS Signature**: `registerSkill(skill: Skill, options: SkillRegistration): Effect<void, IllegalArgumentError, McpServer>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#registerSkill
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4326
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4389
 pub fn[R : HasMcpServer] server_register_skill(
   skill : @Ai.Skill,
   uri~ : String,
@@ -390,7 +390,7 @@ pub fn[R : HasMcpServer] server_register_skill(
 /// - **Upstream**: `effect/ai/McpServer.skill`
 /// - **TS Signature**: `skill(skill: Skill, options: SkillRegistration): Layer<never, IllegalArgumentError, McpServer>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#skill
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4465
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4528
 pub fn[RIn : HasMcpServer] server_skill(
   skill : @Ai.Skill,
   uri~ : String,
@@ -426,7 +426,7 @@ pub fn[RIn : HasMcpServer] server_skill(
 /// - **Upstream**: `effect/ai/McpServer.registerPrompt`
 /// - **TS Signature**: `registerPrompt<E, R, Params extends Fields, Completions extends { readonly [K in keyof Params]?: ((input: string, context: { readonly arguments?: { readonly [x: string]: string; } | undefined; } | undefined) => Effect<Params[K]["Type"][], any,…>(options: { readonly name: string; readonly title?: string | undefined; readonly description?: string | undefined; readonly parameters?: Params | undefined; readonly completion?: ValidateCompletions<Completions, Extract<keyof Params, string>> | unde…): Effect<void, never, PromptRequirements<Params, R, Completions>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#registerPrompt
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4565
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4628
 pub fn[E, R : HasMcpServer] server_register_prompt(
   options : McpServerOptionsHandle,
 ) -> @Effect.Effect[Unit, E, R] {
@@ -447,7 +447,7 @@ pub fn[E, R : HasMcpServer] server_register_prompt(
 /// - **Upstream**: `effect/ai/McpServer.elicit`
 /// - **TS Signature**: `elicit<S extends ConstraintEncoder<Record<string, unknown>, unknown>>(options: { readonly message: string; readonly schema: S; }): Effect<S["Type"], ElicitationDeclined, McpServerClient | S["DecodingServices"]>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#elicit
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4707
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4770
 pub fn[S, R] server_elicit(
   message~ : String,
   schema~ : S,
@@ -474,7 +474,7 @@ pub fn[S, R] server_elicit(
 /// - **Upstream**: `effect/ai/McpServer.decodeNameHeader`
 /// - **TS Signature**: `decodeNameHeader(value: string): string | undefined`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/McpServer#decodeNameHeader
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4766
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/McpServer.ts#L4829
 pub fn server_decode_name_header(value : String) -> String? {
   let _jo0 = ffi_server_decode_name_header(value)
   if @ffi.ffi_is_nullish(_jo0) {

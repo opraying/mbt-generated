@@ -257,6 +257,10 @@ extern "js" fn ffi_context_get(self_ : Context, service : Key) -> ContextGetOut 
 
 ///|
 #module("effect/Context")
+extern "js" fn ffi_context_is_service_not_found_error(u : @ffi.Js) -> Bool = "isServiceNotFoundError"
+
+///|
+#module("effect/Context")
 extern "js" fn ffi_context_get_option(
   self_ : Context,
   service : Key,

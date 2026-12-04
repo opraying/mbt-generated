@@ -17,7 +17,7 @@
 /// - **Upstream**: `effect/Metric.CurrentMetricAttributes`
 /// - **TS Signature**: `CurrentMetricAttributes: Reference<Readonly<Record<string, string>>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#CurrentMetricAttributes
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L1623
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L1624
 #external
 pub type CurrentMetricAttributes
 
@@ -39,7 +39,7 @@ pub extend CurrentMetricAttributes with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/Metric.CurrentMetricAttributes`
 /// - **TS Signature**: `CurrentMetricAttributes: Reference<Readonly<Record<string, string>>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#CurrentMetricAttributes
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L1623
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L1624
 pub fn[E, R] current_metric_attributes_override() -> @Effect.Effect[
   CurrentMetricAttributes?,
   E,
@@ -54,7 +54,7 @@ pub fn[E, R] current_metric_attributes_override() -> @Effect.Effect[
 /// - **Upstream**: `effect/Metric.MetricRegistry`
 /// - **TS Signature**: `MetricRegistry: Reference<MetricRegistry>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#MetricRegistry
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L1636
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L1637
 #external
 pub type MetricRegistry
 
@@ -76,7 +76,7 @@ pub extend MetricRegistry with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/Metric.MetricRegistry`
 /// - **TS Signature**: `MetricRegistry: Reference<MetricRegistry>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#MetricRegistry
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L1636
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L1637
 pub fn[E, R] metric_registry_override() -> @Effect.Effect[MetricRegistry?, E, R] {
   @Effect.upstream_reference_override()
 }
@@ -92,7 +92,7 @@ pub fn[E, R] metric_registry_override() -> @Effect.Effect[MetricRegistry?, E, R]
 /// - **Upstream**: `effect/Metric.isMetric`
 /// - **TS Signature**: `isMetric(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#isMetric
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L2126
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L2127
 pub fn[A] metric_is_metric(u : A) -> Bool {
   ffi_metric_is_metric(@ffi.js(u))
 }
@@ -114,7 +114,7 @@ pub fn[A] metric_is_metric(u : A) -> Bool {
 /// - **Upstream**: `effect/Metric.summaryWithTimestamp`
 /// - **TS Signature**: `summaryWithTimestamp(name: string, options: { readonly description?: string | undefined; readonly attributes?: Attributes | undefined; readonly maxAge: Input; readonly maxSize: number; readonly quantiles: readonly number[]; }): Summary<[value: number, timestamp: number]>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#summaryWithTimestamp
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L2833
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L2834
 pub fn metric_summary_with_timestamp(
   name : String,
   description? : String,
@@ -151,7 +151,7 @@ pub fn metric_summary_with_timestamp(
 /// - **Upstream**: `effect/Metric.timer`
 /// - **TS Signature**: `timer(name: string, options?: { readonly description?: string | undefined; readonly attributes?: Attributes | undefined; readonly boundaries?: readonly number[] | undefined; } | undefined): Histogram<Duration>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#timer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L2887
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L2888
 pub fn metric_timer(
   name : String,
   description? : String,
@@ -189,7 +189,7 @@ pub fn metric_timer(
 /// - **Upstream**: `effect/Metric.remove`
 /// - **TS Signature**: `remove<Input, State>(self: Metric<Input, State>): Effect<void, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#remove
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3325
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3317
 pub fn[E, R] Metric::remove(self : Metric) -> @Effect.Effect[Unit, E, R] {
   @Effect.unsafe_from_js(ffi_metric_remove(self))
 }
@@ -206,7 +206,7 @@ pub fn[E, R] Metric::remove(self : Metric) -> @Effect.Effect[Unit, E, R] {
 /// - **Upstream**: `effect/Metric.removeUnsafe`
 /// - **TS Signature**: `removeUnsafe<Input, State>(self: Metric<Input, State>, context: Context<never>): void`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#removeUnsafe
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3343
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3335
 pub fn Metric::remove_unsafe(self : Metric, context : @Effect.Context) -> Unit {
   ffi_metric_remove_unsafe(self, @ffi.js(context))
 }
@@ -228,7 +228,7 @@ pub fn Metric::remove_unsafe(self : Metric, context : @Effect.Context) -> Unit {
 /// - **Upstream**: `effect/Metric.registerUnsafe`
 /// - **TS Signature**: `registerUnsafe<Input, State>(self: Metric<Input, State>, context: Context<never>, hooks: Hooks<Input, State>): Registration`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#registerUnsafe
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3398
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3390
 pub fn[T, U] Metric::register_unsafe(
   self : Metric,
   context : @Effect.Context,
@@ -261,7 +261,7 @@ pub fn[T, U] Metric::register_unsafe(
 /// - **Upstream**: `effect/Metric.mapInput`
 /// - **TS Signature**: `mapInput<Input, State, Input2>(self: Metric<Input, State>, f: (input: Input2, context: Context<never>) => Input): Metric<Input2, State>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#mapInput
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3438
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3430
 pub fn[T, U] Metric::map_input(
   self : Metric,
   f : (T, @Effect.Context) -> U,
@@ -279,7 +279,7 @@ pub fn[T, U] Metric::map_input(
 /// - **Upstream**: `effect/Metric.withConstantInput`
 /// - **TS Signature**: `withConstantInput<Input, State>(self: Metric<Input, State>, input: Input): Metric<unknown, State>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#withConstantInput
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3561
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3553
 pub fn[T] Metric::with_constant_input(self : Metric, input : T) -> Metric {
   ffi_metric_with_constant_input(self, @ffi.js(input))
 }
@@ -296,7 +296,7 @@ pub fn[T] Metric::with_constant_input(self : Metric, input : T) -> Metric {
 /// - **Upstream**: `effect/Metric.withAttributes`
 /// - **TS Signature**: `withAttributes<Input, State>(self: Metric<Input, State>, attributes: Attributes): Metric<Input, State>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#withAttributes
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3699
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3691
 pub fn Metric::with_attributes(
   self : Metric,
   attributes : Attributes,
@@ -321,7 +321,7 @@ pub fn Metric::with_attributes(
 /// - **Upstream**: `effect/Metric.snapshotUnsafe`
 /// - **TS Signature**: `snapshotUnsafe(context: Context<never>): readonly Snapshot[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#snapshotUnsafe
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4004
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L3995
 pub fn metric_snapshot_unsafe(context : @Effect.Context) -> Array[Snapshot] {
   let _ja0 : FixedArray[Snapshot] = ffi_metric_snapshot_unsafe(@ffi.js(context)).cast()
   Array::from_fixed_array(_ja0)
@@ -339,7 +339,7 @@ pub fn metric_snapshot_unsafe(context : @Effect.Context) -> Array[Snapshot] {
 /// - **Upstream**: `effect/Metric.boundariesFromIterable`
 /// - **TS Signature**: `boundariesFromIterable(iterable: Iterable<number>): readonly number[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#boundariesFromIterable
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4094
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4085
 pub fn metric_boundaries_from_iterable(
   iterable : ArrayView[Double],
 ) -> Array[Double] {
@@ -363,7 +363,7 @@ pub fn metric_boundaries_from_iterable(
 /// - **Upstream**: `effect/Metric.linearBoundaries`
 /// - **TS Signature**: `linearBoundaries(options: { readonly start: number; readonly width: number; readonly count: number; }): readonly number[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#linearBoundaries
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4120
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4111
 pub fn metric_linear_boundaries(
   start~ : Double,
   width~ : Double,
@@ -386,7 +386,7 @@ pub fn metric_linear_boundaries(
 /// - **Upstream**: `effect/Metric.exponentialBoundaries`
 /// - **TS Signature**: `exponentialBoundaries(options: { readonly start: number; readonly factor: number; readonly count: number; }): readonly number[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#exponentialBoundaries
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4147
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4138
 pub fn metric_exponential_boundaries(
   start~ : Double,
   factor~ : Double,
@@ -415,7 +415,7 @@ pub fn metric_exponential_boundaries(
 /// - **Upstream**: `effect/Metric.FiberRuntimeMetrics`
 /// - **TS Signature**: `FiberRuntimeMetrics: Reference<FiberRuntimeMetricsService | undefined>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#FiberRuntimeMetrics
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4256
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4247
 #external
 pub type FiberRuntimeMetrics
 
@@ -437,7 +437,7 @@ pub extend FiberRuntimeMetrics with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/Metric.FiberRuntimeMetrics`
 /// - **TS Signature**: `FiberRuntimeMetrics: Reference<FiberRuntimeMetricsService | undefined>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#FiberRuntimeMetrics
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4256
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4247
 pub fn[E, R] fiber_runtime_metrics_override() -> @Effect.Effect[
   FiberRuntimeMetrics?,
   E,
@@ -469,7 +469,7 @@ pub fn[A, E, R] FiberRuntimeMetrics::provide(
 /// - **Upstream**: `effect/Metric.enableRuntimeMetricsLayer`
 /// - **TS Signature**: `enableRuntimeMetricsLayer: Layer<never, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#enableRuntimeMetricsLayer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4320
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4311
 pub fn[E, RIn] metric_enable_runtime_metrics_layer() -> @Effect.Layer[
   @Effect.NoEnv,
   E,
@@ -484,7 +484,7 @@ pub fn[E, RIn] metric_enable_runtime_metrics_layer() -> @Effect.Layer[
 /// - **Upstream**: `effect/Metric.disableRuntimeMetricsLayer`
 /// - **TS Signature**: `disableRuntimeMetricsLayer: Layer<never, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#disableRuntimeMetricsLayer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4360
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4351
 pub fn[E, RIn] metric_disable_runtime_metrics_layer() -> @Effect.Layer[
   @Effect.NoEnv,
   E,
@@ -505,7 +505,7 @@ pub fn[E, RIn] metric_disable_runtime_metrics_layer() -> @Effect.Layer[
 /// - **Upstream**: `effect/Metric.enableRuntimeMetrics`
 /// - **TS Signature**: `enableRuntimeMetrics<A, E, R>(self: Effect<A, E, R>): Effect<A, E, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#enableRuntimeMetrics
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4388
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4379
 pub fn[A, E, R] metric_enable_runtime_metrics(
   effect : @Effect.Effect[A, E, R],
 ) -> @Effect.Effect[A, E, R] {
@@ -523,7 +523,7 @@ pub fn[A, E, R] metric_enable_runtime_metrics(
 /// - **Upstream**: `effect/Metric.disableRuntimeMetrics`
 /// - **TS Signature**: `disableRuntimeMetrics<A, E, R>(self: Effect<A, E, R>): Effect<A, E, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Metric#disableRuntimeMetrics
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4418
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Metric.ts#L4409
 pub fn[A, E, R] metric_disable_runtime_metrics(
   effect : @Effect.Effect[A, E, R],
 ) -> @Effect.Effect[A, E, R] {

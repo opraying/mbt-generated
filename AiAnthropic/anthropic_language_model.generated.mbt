@@ -71,7 +71,7 @@ pub fn[E, R : HasAiAnthropicConfig] ai_anthropic_config() -> @Effect.Effect[
 /// - **Allowed `service_tier`**: `"auto"` | `"standard_only"`
 /// - **Allowed `speed`**: `"fast"` | `"standard"`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-anthropic/AnthropicLanguageModel#model
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/anthropic/src/AnthropicLanguageModel.ts#L704
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/anthropic/src/AnthropicLanguageModel.ts#L705
 pub fn[E, RIn : HasAnthropicClient] anthropic_language_model_model_2(
   model : String,
   cache_control? : Json,
@@ -203,7 +203,7 @@ pub fn[E, RIn : HasAnthropicClient] anthropic_language_model_model_2(
 /// - **Upstream**: `@effect/ai-anthropic/AnthropicLanguageModel.make`
 /// - **TS Signature**: `make(args_0: { readonly model: "claude-fable-5" | "claude-fable-5-1" | "claude-haiku-4-5" | "claude-haiku-4-5-20251001" | "claude-haiku-5-5" | "claude-mythos-5" | "claude-mythos-5-1" | "claude-mythos-preview" | "claude-opus-4-5" | "claude-opus-4-5-2025…): Effect<LanguageModel, never, AnthropicClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-anthropic/AnthropicLanguageModel#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/anthropic/src/AnthropicLanguageModel.ts#L731
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/anthropic/src/AnthropicLanguageModel.ts#L732
 pub fn[E, R : HasAnthropicClient] anthropic_language_model_make_2(
   model~ : String,
   config? : Json,
@@ -235,7 +235,7 @@ pub fn[E, R : HasAnthropicClient] anthropic_language_model_make_2(
 /// - **Upstream**: `@effect/ai-anthropic/AnthropicLanguageModel.layer`
 /// - **TS Signature**: `layer(options: { readonly model: "claude-fable-5" | "claude-fable-5-1" | "claude-haiku-4-5" | "claude-haiku-4-5-20251001" | "claude-haiku-5-5" | "claude-mythos-5" | "claude-mythos-5-1" | "claude-mythos-preview" | "claude-opus-4-5" | "claude-opus-4-5-2025…): Layer<LanguageModel, never, AnthropicClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-anthropic/AnthropicLanguageModel#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/anthropic/src/AnthropicLanguageModel.ts#L842
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/anthropic/src/AnthropicLanguageModel.ts#L843
 pub fn[E, RIn : HasAnthropicClient] anthropic_language_model_layer(
   model~ : String,
   config? : Json,
@@ -272,7 +272,7 @@ pub fn[E, RIn : HasAnthropicClient] anthropic_language_model_layer(
 /// - **Upstream**: `@effect/ai-anthropic/AnthropicLanguageModel.withConfigOverride`
 /// - **TS Signature**: `withConfigOverride<A, E, R>(self: Effect<A, E, R>, overrides: { readonly model?: string | undefined; readonly cache_control?: { readonly ttl?: "1h" | "5m" | undefined; readonly type: "ephemeral"; } | null | undefined; readonly compaction?: { readonly instructions?: string | null | undefined; readonly…): Effect<A, E, Exclude<R, Config>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-anthropic/AnthropicLanguageModel#withConfigOverride
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/anthropic/src/AnthropicLanguageModel.ts#L869
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/anthropic/src/AnthropicLanguageModel.ts#L870
 pub fn[A, E, R] anthropic_language_model_with_config_override(
   effect : @Effect.Effect[A, E, R],
   overrides : AnthropicLanguageModelOverrides,

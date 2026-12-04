@@ -91,7 +91,7 @@ pub type Done
 /// - **Upstream**: `effect/Cause.Done._tag`
 /// - **TS Signature**: `_tag: "Done"`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/Cause#Done
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Cause.ts#L1369
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/Cause.ts#L1372
 pub fn Done::tag(self : Done) -> String {
   ffi_get_done_tag(self)
 }

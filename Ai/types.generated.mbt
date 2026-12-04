@@ -272,6 +272,11 @@ pub type Provider
 ///|
 /// - **Extension**: Generated opaque handle for `Ai`.
 #external
+pub type ProviderResponse
+
+///|
+/// - **Extension**: Generated opaque handle for `Ai`.
+#external
 pub type Provides
 
 ///|
@@ -305,6 +310,87 @@ pub fn ReasoningPart::type_(self : ReasoningPart) -> String {
 /// - **Extension**: Generated opaque handle for `Ai`.
 #external
 pub type Requires
+
+///|
+/// - **Extension**: Generated opaque handle for `Ai`.
+#external
+pub type SegmentUpdate
+
+///|
+/// Read the `_tag` field of `SegmentUpdate`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.SegmentUpdate._tag`
+/// - **TS Signature**: `_tag: "SegmentUpdate"`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#SegmentUpdate
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L260
+pub fn SegmentUpdate::tag(self : SegmentUpdate) -> String {
+  ffi_get_segment_update_tag(self)
+}
+
+///|
+/// Read the `id` field of `SegmentUpdate`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.SegmentUpdate.id`
+/// - **TS Signature**: `id: string`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#SegmentUpdate
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L261
+pub fn SegmentUpdate::id(self : SegmentUpdate) -> String {
+  ffi_get_segment_update_id(self)
+}
+
+///|
+/// Read the `text` field of `SegmentUpdate`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.SegmentUpdate.text`
+/// - **TS Signature**: `text: string`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#SegmentUpdate
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L124
+pub fn SegmentUpdate::text(self : SegmentUpdate) -> String {
+  ffi_get_segment_update_text(self)
+}
+
+///|
+/// Read the `final` field of `SegmentUpdate`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.SegmentUpdate.final`
+/// - **TS Signature**: `final: boolean`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#SegmentUpdate
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L263
+pub fn SegmentUpdate::final_(self : SegmentUpdate) -> Bool {
+  @ffi.ffi_to_bool(ffi_get_segment_update_final_(self))
+}
+
+///|
+/// Read the `start` field of `SegmentUpdate`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.SegmentUpdate.start`
+/// - **TS Signature**: `start?: Duration | undefined`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#SegmentUpdate
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L125
+pub fn SegmentUpdate::start(self : SegmentUpdate) -> @Effect.Duration? {
+  let _jo0 = ffi_get_segment_update_start(self)
+  if @ffi.ffi_is_nullish(_jo0) {
+    None
+  } else {
+    Some(_jo0.cast())
+  }
+}
+
+///|
+/// Read the `end` field of `SegmentUpdate`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.SegmentUpdate.end`
+/// - **TS Signature**: `end?: Duration | undefined`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#SegmentUpdate
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L126
+pub fn SegmentUpdate::end(self : SegmentUpdate) -> @Effect.Duration? {
+  let _jo0 = ffi_get_segment_update_end(self)
+  if @ffi.ffi_is_nullish(_jo0) {
+    None
+  } else {
+    Some(_jo0.cast())
+  }
+}
 
 ///|
 /// - **Extension**: Generated opaque handle for `Ai`.
@@ -611,6 +697,92 @@ pub fn ToolResultPart::provider_executed(self : ToolResultPart) -> Bool {
 pub fn ToolResultPart::type_(self : ToolResultPart) -> String {
   ffi_get_tool_result_part_type_(self)
 }
+
+///|
+/// - **Extension**: Generated opaque handle for `Ai`.
+#external
+pub type TranscribeOptions
+
+///|
+/// - **Extension**: Generated opaque handle for `Ai`.
+#external
+pub type TranscribeResponse
+
+///|
+/// Read the `text` field of `TranscribeResponse`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.TranscribeResponse.text`
+/// - **TS Signature**: `text: string`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#TranscribeResponse
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L124
+pub fn TranscribeResponse::text(self : TranscribeResponse) -> String {
+  ffi_get_transcribe_response_text(self)
+}
+
+///|
+/// Read the `language` field of `TranscribeResponse`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.TranscribeResponse.language`
+/// - **TS Signature**: `language?: string | undefined`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#TranscribeResponse
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L112
+pub fn TranscribeResponse::language(self : TranscribeResponse) -> String? {
+  let _jo0 = ffi_get_transcribe_response_language(self)
+  if @ffi.ffi_is_nullish(_jo0) {
+    None
+  } else {
+    Some(_jo0.cast())
+  }
+}
+
+///|
+/// Read the `duration` field of `TranscribeResponse`.
+///
+/// - **Upstream**: `effect/ai/TranscriptionModel.TranscribeResponse.duration`
+/// - **TS Signature**: `duration?: Duration | undefined`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/ai/TranscriptionModel#TranscribeResponse
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/ai/TranscriptionModel.ts#L159
+pub fn TranscribeResponse::duration(
+  self : TranscribeResponse,
+) -> @Effect.Duration? {
+  let _jo0 = ffi_get_transcribe_response_duration(self)
+  if @ffi.ffi_is_nullish(_jo0) {
+    None
+  } else {
+    Some(_jo0.cast())
+  }
+}
+
+///|
+/// - **Extension**: Generated opaque handle for `Ai`.
+#external
+pub type TranscriptionModelOptionsHandle
+
+///|
+/// - **Extension**: Generated opaque handle for `Ai`.
+#external
+pub type TranscriptionModelParams
+
+///|
+/// Construct a `TranscriptionModelParams` option/configuration handle.
+///
+/// - **Extension**: Generated typed constructor for opaque handle `TranscriptionModelParams`.
+pub fn TranscriptionModelParams::make(
+  transcribe~ : (TranscribeOptions) -> @Effect.Effect[
+    ProviderResponse,
+    AiError,
+    @Effect.NoEnv,
+  ],
+) -> TranscriptionModelParams {
+  ffi_make_transcription_model_params(fn(_fx) {
+    @ffi.js(transcribe(_fx.cast()))
+  }).cast()
+}
+
+///|
+/// - **Extension**: Generated opaque handle for `Ai`.
+#external
+pub type TranscriptionModelTranscribeLiveBufferedElem
 
 ///|
 /// - **Extension**: Generated opaque handle for `Ai`.

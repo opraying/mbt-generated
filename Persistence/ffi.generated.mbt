@@ -307,6 +307,38 @@ extern "js" fn ffi_persisted_queue_make_store_sql(options : @ffi.Js) -> @ffi.Js 
 
 ///|
 #module("effect/persistence/PersistedQueue")
+extern "js" fn ffi_persisted_queue_make_storage_sql(
+  options : @ffi.Js,
+) -> @ffi.Js = "makeStorageSql"
+
+///|
+extern "js" fn ffi_opts_persisted_queue_options_4(
+  table_name : @ffi.Js,
+) -> @ffi.Js =
+  #| (tableName) => {
+  #|   const _o = {};
+  #|   if (tableName !== undefined) _o["tableName"] = tableName;
+  #|   return Object.keys(_o).length ? _o : undefined;
+  #| }
+
+///|
+#module("effect/persistence/PersistedQueue")
+extern "js" fn ffi_persisted_queue_migrations_sql(options : @ffi.Js) -> @ffi.Js = "migrationsSql"
+
+///|
+#module("effect/persistence/PersistedQueue")
+extern "js" fn ffi_persisted_queue_layer_migrations_sql(
+  options : @ffi.Js,
+) -> @ffi.Js = "layerMigrationsSql"
+
+///|
+#module("effect/persistence/PersistedQueue")
+extern "js" fn ffi_persisted_queue_layer_storage_sql(
+  options : @ffi.Js,
+) -> @ffi.Js = "layerStorageSql"
+
+///|
+#module("effect/persistence/PersistedQueue")
 extern "js" fn ffi_persisted_queue_layer_store_sql(
   options : @ffi.Js,
 ) -> @ffi.Js = "layerStoreSql"

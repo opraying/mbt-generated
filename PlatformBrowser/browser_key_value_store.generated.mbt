@@ -45,20 +45,27 @@ pub fn[E, RIn] key_value_store_layer_session_storage() -> @Effect.Layer[
 /// backing object store.
 ///
 /// - **Upstream**: `@effect/platform-browser/BrowserKeyValueStore.layerIndexedDb`
-/// - **TS Signature**: `layerIndexedDb(options?: { readonly database?: string | undefined; } | undefined): Layer<KeyValueStore, never, IndexedDb>`
+/// - **TS Signature**: `layerIndexedDb(options?: { readonly database?: string | undefined; } | undefined): Layer<KeyValueStore, KeyValueStoreError, IndexedDb>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-browser/BrowserKeyValueStore#layerIndexedDb
 /// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/browser/src/BrowserKeyValueStore.ts#L69
-pub fn[E, RIn] key_value_store_layer_indexed_db(
+pub fn[RIn] key_value_store_layer_indexed_db(
   database? : String,
-) -> @Effect.Layer[@Effect.Provided[@Persistence.KeyValueStore], E, RIn] {
-  @Effect.unsafe_layer_from_js(
-    ffi_key_value_store_layer_indexed_db(
-      ffi_opts_browser_key_value_store_options(
-        match database {
-          Some(_ov) => @ffi.js(_ov)
-          None => @ffi.ffi_undefined()
-        },
+) -> @Effect.Layer[
+  @Effect.Provided[@Persistence.KeyValueStore],
+  @Persistence.KeyValueStoreError,
+  RIn,
+] {
+  @Effect.Layer::decode_error_raw(
+    @Effect.unsafe_layer_from_js(
+      ffi_key_value_store_layer_indexed_db(
+        ffi_opts_browser_key_value_store_options(
+          match database {
+            Some(_ov) => @ffi.js(_ov)
+            None => @ffi.ffi_undefined()
+          },
+        ),
       ),
     ),
+    @Persistence.KeyValueStoreError::from_raw,
   )
 }

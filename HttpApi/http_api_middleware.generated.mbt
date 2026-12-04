@@ -6,7 +6,7 @@
 /// - **Upstream**: `effect/http-api/HttpApiMiddleware.isSecurity`
 /// - **TS Signature**: `isSecurity(u: AnyService): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http-api/HttpApiMiddleware#isSecurity
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L50
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L51
 pub fn middleware_is_security(u : AnyService) -> Bool {
   ffi_middleware_is_security(u)
 }
@@ -23,7 +23,7 @@ pub fn middleware_is_security(u : AnyService) -> Bool {
 /// - **Upstream**: `effect/http-api/HttpApiMiddleware.layerSchemaErrorTransform`
 /// - **TS Signature**: `layerSchemaErrorTransform<Id, E extends ErrorConstraint, Requires>(service: Service<Id, HttpApiMiddleware<never, E, Requires>>, transform: (error: HttpApiSchemaError, context: { readonly endpoint: Top; readonly group: Top; }) => Effect<HttpServerResponse, HttpApiSchemaError | ErrorSchemaFromConstraint<E>["Type"], Requires | Provided>): Layer<Id, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http-api/HttpApiMiddleware#layerSchemaErrorTransform
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L493
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L494
 pub fn[E, RIn] middleware_layer_schema_error_transform(
   service : Service,
   transform : HttpApiMiddlewareTransform,
@@ -47,7 +47,7 @@ pub fn[E, RIn] middleware_layer_schema_error_transform(
 /// - **Upstream**: `effect/http-api/HttpApiMiddleware.ProblemDetails`
 /// - **TS Signature**: `ProblemDetails: typeof ProblemDetails`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http-api/HttpApiMiddleware#ProblemDetails
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L553
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L554
 #external
 pub type ProblemDetails
 
@@ -77,7 +77,7 @@ pub impl HasProblemDetails for @Effect.Provided[ProblemDetails] with fn problem_
 /// - **Upstream**: `effect/http-api/HttpApiMiddleware.ProblemDetails`
 /// - **TS Signature**: `ProblemDetails: typeof ProblemDetails`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http-api/HttpApiMiddleware#ProblemDetails
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L553
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L554
 pub fn[E, R : HasProblemDetails] problem_details() -> @Effect.Effect[
   ProblemDetails,
   E,
@@ -104,7 +104,7 @@ pub fn[E, R : HasProblemDetails] problem_details() -> @Effect.Effect[
 /// - **Upstream**: `effect/http-api/HttpApiMiddleware.layerProblemDetails`
 /// - **TS Signature**: `layerProblemDetails(options?: { readonly includeDetails?: boolean | undefined; } | undefined): Layer<ProblemDetails, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http-api/HttpApiMiddleware#layerProblemDetails
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L589
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http-api/HttpApiMiddleware.ts#L590
 pub fn[E, RIn] middleware_layer_problem_details(
   include_details? : Bool,
 ) -> @Effect.Layer[@Effect.Provided[ProblemDetails], E, RIn] {

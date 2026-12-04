@@ -3546,6 +3546,105 @@ extern "js" fn ffi_open_ai_tool_web_search_preview(
 ) -> ProviderDefined = "WebSearchPreview"
 
 ///|
+extern "js" fn ffi_opts_open_ai_transcription_model_config(
+  language : @ffi.Js,
+  prompt : @ffi.Js,
+  response_format : @ffi.Js,
+  temperature : @ffi.Js,
+  include_ : @ffi.Js,
+  timestamp_granularities : @ffi.Js,
+  known_speaker_names : @ffi.Js,
+  known_speaker_references : @ffi.Js,
+  realtime : @ffi.Js,
+) -> @ffi.Js =
+  #| (language, prompt, response_format, temperature, opt_include, timestamp_granularities, known_speaker_names, known_speaker_references, realtime) => {
+  #|   const _o = {};
+  #|   if (language !== undefined) _o["language"] = language;
+  #|   if (prompt !== undefined) _o["prompt"] = prompt;
+  #|   if (response_format !== undefined) _o["response_format"] = response_format;
+  #|   if (temperature !== undefined) _o["temperature"] = temperature;
+  #|   if (opt_include !== undefined) _o["include"] = opt_include;
+  #|   if (timestamp_granularities !== undefined) _o["timestamp_granularities"] = timestamp_granularities;
+  #|   if (known_speaker_names !== undefined) _o["known_speaker_names"] = known_speaker_names;
+  #|   if (known_speaker_references !== undefined) _o["known_speaker_references"] = known_speaker_references;
+  #|   if (realtime !== undefined) _o["realtime"] = realtime;
+  #|   return Object.keys(_o).length ? _o : undefined;
+  #| }
+
+///|
+#module("@effect/ai-openai/OpenAiTranscriptionModel")
+extern "js" fn ffi_open_ai_transcription_model_model(
+  model : String,
+  config : @ffi.Js,
+) -> @ffi.Js = "model"
+
+///|
+#module("@effect/ai-openai/OpenAiTranscriptionModel")
+extern "js" fn ffi_open_ai_transcription_model_model_realtime(
+  model : String,
+  config : @ffi.Js,
+) -> @ffi.Js = "modelRealtime"
+
+///|
+#module("@effect/ai-openai/OpenAiTranscriptionModel")
+extern "js" fn ffi_open_ai_transcription_model_make(
+  options : @ffi.Js,
+) -> @ffi.Js = "make"
+
+///|
+#module("@effect/ai-openai/OpenAiTranscriptionModel")
+extern "js" fn ffi_open_ai_transcription_model_make_realtime(
+  options : @ffi.Js,
+) -> @ffi.Js = "makeRealtime"
+
+///|
+#module("@effect/ai-openai/OpenAiTranscriptionModel")
+extern "js" fn ffi_open_ai_transcription_model_layer(
+  options : @ffi.Js,
+) -> @ffi.Js = "layer"
+
+///|
+#module("@effect/ai-openai/OpenAiTranscriptionModel")
+extern "js" fn ffi_open_ai_transcription_model_layer_realtime(
+  options : @ffi.Js,
+) -> @ffi.Js = "layerRealtime"
+
+///|
+extern "js" fn ffi_opts_open_ai_transcription_model_overrides(
+  model : @ffi.Js,
+  language : @ffi.Js,
+  prompt : @ffi.Js,
+  response_format : @ffi.Js,
+  temperature : @ffi.Js,
+  include_ : @ffi.Js,
+  timestamp_granularities : @ffi.Js,
+  known_speaker_names : @ffi.Js,
+  known_speaker_references : @ffi.Js,
+  realtime : @ffi.Js,
+) -> @ffi.Js =
+  #| (model, language, prompt, response_format, temperature, opt_include, timestamp_granularities, known_speaker_names, known_speaker_references, realtime) => {
+  #|   const _o = {};
+  #|   if (model !== undefined) _o["model"] = model;
+  #|   if (language !== undefined) _o["language"] = language;
+  #|   if (prompt !== undefined) _o["prompt"] = prompt;
+  #|   if (response_format !== undefined) _o["response_format"] = response_format;
+  #|   if (temperature !== undefined) _o["temperature"] = temperature;
+  #|   if (opt_include !== undefined) _o["include"] = opt_include;
+  #|   if (timestamp_granularities !== undefined) _o["timestamp_granularities"] = timestamp_granularities;
+  #|   if (known_speaker_names !== undefined) _o["known_speaker_names"] = known_speaker_names;
+  #|   if (known_speaker_references !== undefined) _o["known_speaker_references"] = known_speaker_references;
+  #|   if (realtime !== undefined) _o["realtime"] = realtime;
+  #|   return Object.keys(_o).length ? _o : undefined;
+  #| }
+
+///|
+#module("@effect/ai-openai/OpenAiTranscriptionModel")
+extern "js" fn ffi_open_ai_transcription_model_with_config_override(
+  self_ : @ffi.Js,
+  overrides : @ffi.Js,
+) -> @ffi.Js = "withConfigOverride"
+
+///|
 extern "js" fn ffi_opts_open_ai_workload_identity_options(
   identity_token : @ffi.Js,
   identity_token_type : @ffi.Js,

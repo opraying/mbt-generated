@@ -311,6 +311,11 @@ pub type Type
 ///|
 /// - **Extension**: Generated opaque handle for `HttpApi`.
 #external
+pub type UnionToIntersection
+
+///|
+/// - **Extension**: Generated opaque handle for `HttpApi`.
+#external
 pub type Upgrade
 
 ///|

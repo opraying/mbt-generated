@@ -99,6 +99,7 @@ pub fn[RIn] redis_layer(
   maint_endpoint_type? : String,
   maint_relaxed_command_timeout? : Double,
   maint_relaxed_socket_timeout? : Double,
+  metrics? : Json,
   max_connections? : Double,
   min_connections? : Double,
   idle_timeout? : @Effect.Duration,
@@ -178,6 +179,10 @@ pub fn[RIn] redis_layer(
           },
           match maint_relaxed_socket_timeout {
             Some(_ov) => @ffi.js(_ov)
+            None => @ffi.ffi_undefined()
+          },
+          match metrics {
+            Some(_ov) => @ffi.ffi_json_to_js(_ov)
             None => @ffi.ffi_undefined()
           },
           match max_connections {

@@ -16,7 +16,7 @@
 /// - **Upstream**: `@effect/ai-openrouter/OpenRouterClient.make`
 /// - **TS Signature**: `make(options: Options): Effect<Service, never, HttpClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openrouter/OpenRouterClient#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openrouter/src/OpenRouterClient.ts#L175
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openrouter/src/OpenRouterClient.ts#L179
 pub fn[E, R : @Http.HasHttpClient] OpenRouterClient::make(
   api_key? : @Providers.Redacted[String],
   api_url? : String,
@@ -66,7 +66,7 @@ pub fn[E, R : @Http.HasHttpClient] OpenRouterClient::make(
 /// - **Upstream**: `@effect/ai-openrouter/OpenRouterClient.layer`
 /// - **TS Signature**: `layer(options: Options): Layer<OpenRouterClient, never, HttpClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openrouter/OpenRouterClient#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openrouter/src/OpenRouterClient.ts#L327
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openrouter/src/OpenRouterClient.ts#L353
 pub fn[E, RIn : @Http.HasHttpClient] open_router_client_layer(
   api_key? : @Providers.Redacted[String],
   api_url? : String,
@@ -122,7 +122,7 @@ pub fn[E, RIn : @Http.HasHttpClient] open_router_client_layer(
 /// - **Upstream**: `@effect/ai-openrouter/OpenRouterClient.layerConfig`
 /// - **TS Signature**: `layerConfig(options?: { readonly apiKey?: Config<Redacted<string> | undefined> | undefined; readonly apiUrl?: Config<string> | undefined; readonly siteReferrer?: Config<string> | undefined; readonly siteTitle?: Config<string> | undefined; readonly transformClie…): Layer<OpenRouterClient, ConfigError, HttpClient>`
 /// - **API Docs**: https://effect.website/docs/v4/api/ai-openrouter/OpenRouterClient#layerConfig
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openrouter/src/OpenRouterClient.ts#L351
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/ai/openrouter/src/OpenRouterClient.ts#L377
 pub fn[RIn : @Http.HasHttpClient] open_router_client_layer_config(
   api_key? : AiOpenrouterConfig,
   api_url? : AiOpenrouterConfig,

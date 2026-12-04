@@ -7,17 +7,17 @@
 /// with the body's exit once both the request and the body have finished.
 /// If the send handler returns an `HttpServerResponse`, such as the `101`
 /// response of an upgraded request, middleware observes it in place of the
-/// handler's response.
+/// handler's response. Pre-response handlers also run on a response that
+/// middleware returns without running `self`.
 ///
 /// **Gotchas**
 ///
 /// `self`, the middleware and `handleResponse` run uninterruptibly, so an
-/// interrupt, which server adapters send on client disconnect and shutdown,
 ///
 /// - **Upstream**: `effect/http/HttpEffect.toHandled`
 /// - **TS Signature**: `toHandled<E, R, EH, RH>(self: Effect<HttpServerResponse, E, R>, handleResponse: (request: HttpServerRequest, response: HttpServerResponse) => Effect<unknown, EH, RH>, middleware?: HttpMiddleware | undefined): Effect<void, never, HttpServerRequest | Exclude<R, import("effect/Scope").Scope> | Exclude<RH, import("effect/Scope").Scope>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#toHandled
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L55
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L56
 pub fn[E, R] effect_to_handled(
   effect : @Effect.Effect[HttpServerResponse, E, R],
   handle_response : (HttpServerRequest, HttpServerResponse) -> @Effect.Effect[
@@ -56,7 +56,7 @@ pub fn[E, R] effect_to_handled(
 /// - **Upstream**: `effect/http/HttpEffect.scopeDisableClose`
 /// - **TS Signature**: `scopeDisableClose(scope: Scope): void`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#scopeDisableClose
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L277
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L291
 pub fn effect_scope_disable_close(scope : @Effect.Scope) -> Unit {
   ffi_effect_scope_disable_close(@ffi.js(scope))
 }
@@ -78,7 +78,7 @@ pub fn effect_scope_disable_close(scope : @Effect.Scope) -> Unit {
 /// - **Upstream**: `effect/http/HttpEffect.scopeTransferToStream`
 /// - **TS Signature**: `scopeTransferToStream(response: HttpServerResponse): HttpServerResponse`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#scopeTransferToStream
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L299
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L313
 pub fn effect_scope_transfer_to_stream(
   response : HttpServerResponse,
 ) -> HttpServerResponse {
@@ -91,7 +91,7 @@ pub fn effect_scope_transfer_to_stream(
 /// - **Upstream**: `effect/http/HttpEffect.appendPreResponseHandler`
 /// - **TS Signature**: `appendPreResponseHandler(handler: PreResponseHandler): Effect<void, never, HttpServerRequest>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#appendPreResponseHandler
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L353
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L367
 pub fn[E, R] effect_append_pre_response_handler(
   handler : PreResponseHandler,
 ) -> @Effect.Effect[Unit, E, R] {
@@ -105,7 +105,7 @@ pub fn[E, R] effect_append_pre_response_handler(
 /// - **Upstream**: `effect/http/HttpEffect.appendPreResponseHandlerUnsafe`
 /// - **TS Signature**: `appendPreResponseHandlerUnsafe(context: Context<never>, handler: PreResponseHandler): void`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#appendPreResponseHandlerUnsafe
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L364
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L378
 pub fn effect_append_pre_response_handler_unsafe(
   context : @Effect.Context,
   handler : PreResponseHandler,
@@ -119,7 +119,7 @@ pub fn effect_append_pre_response_handler_unsafe(
 /// - **Upstream**: `effect/http/HttpEffect.withPreResponseHandler`
 /// - **TS Signature**: `withPreResponseHandler<A, E, R>(self: Effect<A, E, R>, handler: PreResponseHandler): Effect<A, E, R | HttpServerRequest>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#withPreResponseHandler
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L376
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L390
 pub fn[A, E, R] effect_with_pre_response_handler(
   effect : @Effect.Effect[A, E, R],
   handler : PreResponseHandler,
@@ -141,7 +141,7 @@ pub fn[A, E, R] effect_with_pre_response_handler(
 /// - **Upstream**: `effect/http/HttpEffect.toWebHandlerWith`
 /// - **TS Signature**: `toWebHandlerWith<Provided, R, ReqR>(context: Context<Provided>): <E>(self: Effect<HttpServerResponse, E, R>, middleware?: HttpMiddleware | undefined) => [ReqR] extends [never] ? (request: Request, context?: Context<never> | undefined) => Promise<Response> : (request: Request, context: Context<ReqR>) => Promise<Response>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#toWebHandlerWith
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L417
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L431
 pub fn effect_to_web_handler_with(
   context : @Effect.Context,
 ) -> HttpEffectToWebHandlerWithOut {
@@ -149,23 +149,23 @@ pub fn effect_to_web_handler_with(
 }
 
 ///|
-/// Builds a Web `Request` handler from a layer and handler factory, returning the handler with a `dispose` function for the layer scope.
+/// Builds a Web `Request` handler from a layer and handler factory, returning `handler`, `ready`, and `dispose` functions.
 ///
 /// **Details**
 ///
 /// Every call to `dispose` returns the same promise, which resolves once the
 /// layer resources have been released.
 ///
-/// The layer is built immediately, so the cost is paid when the handler is
-/// created rather than on the first request. A layer that performs asynchronous
-/// work while building may still be in progress when the first request arrives,
-/// in which case that request waits for the build to finish. If the build fails,
-/// every request rejects with the build error.
+/// `ready()` returns a promise that resolves once the handler is installed or
+/// rejects with the build error.
+///
+/// Layer construction starts immediately. Requests wait for the build to finish
+/// and reject with the build error if it fails.
 ///
 /// - **Upstream**: `effect/http/HttpEffect.toWebHandlerLayerWith`
-/// - **TS Signature**: `toWebHandlerLayerWith<E, Provided, LE, R, ReqR>(layer: Layer<Provided, LE, never>, options: { readonly toHandler: (context: Context<Provided>) => Effect<Effect<HttpServerResponse, E, R>, LE, never>; readonly middleware?: HttpMiddleware | undefined; readonly memoMap?: MemoMap | undefined; }): { readonly dispose: () => Promise<void>; readonly handler: [ReqR] extends [never] ? (request: Request, context?: Context<never> | undefined) => Promise<Response> : (request: Request, context: Context<ReqR>) => Promise<Response>; }`
+/// - **TS Signature**: `toWebHandlerLayerWith<E, Provided, LE, R, ReqR>(layer: Layer<Provided, LE, never>, options: { readonly toHandler: (context: Context<Provided>) => Effect<Effect<HttpServerResponse, E, R>, LE, never>; readonly middleware?: HttpMiddleware | undefined; readonly memoMap?: MemoMap | undefined; }): { readonly dispose: () => Promise<void>; readonly ready: () => Promise<void>; readonly handler: [ReqR] extends [never] ? (request: Request, context?: Context<never> | undefined) => Promise<Response> : (request: Request, context: Context<ReqR>) => Promise<Response>; }`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#toWebHandlerLayerWith
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L507
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L521
 pub fn[E] effect_to_web_handler_layer_with(
   layer : @Effect.Layer[Provided, E, @Effect.NoEnv],
   to_handler~ : (@Effect.Context) -> @Effect.Effect[
@@ -188,22 +188,23 @@ pub fn[E] effect_to_web_handler_layer_with(
 }
 
 ///|
-/// Builds a Web `Request` handler for an HTTP server effect using a layer to provide its services, returning the handler with a `dispose` function.
+/// Builds a Web `Request` handler for an HTTP server effect using a layer to provide its services, returning `handler`, `ready`, and `dispose` functions.
 ///
 /// **Details**
 ///
-/// The layer is built immediately, so the cost is paid when the handler is
-/// created rather than on the first request. A layer that performs asynchronous
-/// work while building may still be in progress when the first request arrives,
-/// in which case that request waits for the build to finish. If the build fails,
-/// every request rejects with the build error.
+/// Every call to `dispose` returns the same promise, which resolves once the
+/// layer resources have been released.
 ///
-/// **Gotchas**
+/// `ready()` returns a promise that resolves once the handler is installed or
+/// rejects with the build error.
+///
+/// Layer construction starts immediately. Requests wait for the build to finish
+/// and reject with the build error if it fails.
 ///
 /// - **Upstream**: `effect/http/HttpEffect.toWebHandlerLayer`
-/// - **TS Signature**: `toWebHandlerLayer<E, R, Provided, LE, ReqR>(self: Effect<HttpServerResponse, E, R>, layer: Layer<Provided, LE, never>, options?: { readonly middleware?: HttpMiddleware | undefined; readonly memoMap?: MemoMap | undefined; } | undefined): { readonly dispose: () => Promise<void>; readonly handler: [ReqR] extends [never] ? (request: Request, context?: Context<never> | undefined) => Promise<Response> : (request: Request, context: Context<ReqR>) => Promise<Response>; }`
+/// - **TS Signature**: `toWebHandlerLayer<E, R, Provided, LE, ReqR>(self: Effect<HttpServerResponse, E, R>, layer: Layer<Provided, LE, never>, options?: { readonly middleware?: HttpMiddleware | undefined; readonly memoMap?: MemoMap | undefined; } | undefined): { readonly dispose: () => Promise<void>; readonly ready: () => Promise<void>; readonly handler: [ReqR] extends [never] ? (request: Request, context?: Context<never> | undefined) => Promise<Response> : (request: Request, context: Context<ReqR>) => Promise<Response>; }`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#toWebHandlerLayer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L585
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L603
 pub fn[E, R, E2] effect_to_web_handler_layer(
   effect : @Effect.Effect[HttpServerResponse, E, R],
   layer : @Effect.Layer[Provided, E2, @Effect.NoEnv],
@@ -227,7 +228,7 @@ pub fn[E, R, E2] effect_to_web_handler_layer(
 /// - **Upstream**: `effect/http/HttpEffect.fromWebHandler`
 /// - **TS Signature**: `fromWebHandler(handler: (request: Request) => Promise<Response>): Effect<HttpServerResponse, HttpServerError, HttpServerRequest>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpEffect#fromWebHandler
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L613
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpEffect.ts#L632
 pub fn[R] effect_from_web_handler(
   handler : HttpEffectHandler,
 ) -> @Effect.Effect[HttpServerResponse, @Effect.UpstreamError, R] {

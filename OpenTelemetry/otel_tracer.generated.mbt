@@ -6,7 +6,7 @@
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.OtelTracer`
 /// - **TS Signature**: `OtelTracer: typeof OtelTracer`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#OtelTracer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L48
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L49
 #external
 pub type OtelTracer
 
@@ -36,7 +36,7 @@ pub impl HasOtelTracer for @Effect.Provided[OtelTracer] with fn otel_tracer_cap(
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.OtelTracer`
 /// - **TS Signature**: `OtelTracer: typeof OtelTracer`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#OtelTracer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L48
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L49
 pub fn[E, R : HasOtelTracer] otel_tracer() -> @Effect.Effect[OtelTracer, E, R] {
   let _cap : (R) -> @Effect.Provided[OtelTracer] = HasOtelTracer::otel_tracer_cap
   ignore(_cap)
@@ -49,7 +49,7 @@ pub fn[E, R : HasOtelTracer] otel_tracer() -> @Effect.Effect[OtelTracer, E, R] {
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.OtelTracerProvider`
 /// - **TS Signature**: `OtelTracerProvider: typeof OtelTracerProvider`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#OtelTracerProvider
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L60
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L61
 #external
 pub type OtelTracerProvider
 
@@ -79,7 +79,7 @@ pub impl HasOtelTracerProvider for @Effect.Provided[OtelTracerProvider] with fn 
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.OtelTracerProvider`
 /// - **TS Signature**: `OtelTracerProvider: typeof OtelTracerProvider`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#OtelTracerProvider
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L60
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L61
 pub fn[E, R : HasOtelTracerProvider] otel_tracer_provider() -> @Effect.Effect[
   OtelTracerProvider,
   E,
@@ -96,7 +96,7 @@ pub fn[E, R : HasOtelTracerProvider] otel_tracer_provider() -> @Effect.Effect[
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.OtelTraceFlags`
 /// - **TS Signature**: `OtelTraceFlags: typeof OtelTraceFlags`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#OtelTraceFlags
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L72
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L73
 #external
 pub type OtelTraceFlags
 
@@ -126,7 +126,7 @@ pub impl HasOtelTraceFlags for @Effect.Provided[OtelTraceFlags] with fn otel_tra
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.OtelTraceFlags`
 /// - **TS Signature**: `OtelTraceFlags: typeof OtelTraceFlags`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#OtelTraceFlags
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L72
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L73
 pub fn[E, R : HasOtelTraceFlags] otel_trace_flags() -> @Effect.Effect[
   OtelTraceFlags,
   E,
@@ -143,7 +143,7 @@ pub fn[E, R : HasOtelTraceFlags] otel_trace_flags() -> @Effect.Effect[
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.OtelTraceState`
 /// - **TS Signature**: `OtelTraceState: typeof OtelTraceState`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#OtelTraceState
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L84
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L85
 #external
 pub type OtelTraceState
 
@@ -173,7 +173,7 @@ pub impl HasOtelTraceState for @Effect.Provided[OtelTraceState] with fn otel_tra
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.OtelTraceState`
 /// - **TS Signature**: `OtelTraceState: typeof OtelTraceState`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#OtelTraceState
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L84
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L85
 pub fn[E, R : HasOtelTraceState] otel_trace_state() -> @Effect.Effect[
   OtelTraceState,
   E,
@@ -190,7 +190,7 @@ pub fn[E, R : HasOtelTraceState] otel_trace_state() -> @Effect.Effect[
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.makeExternalSpan`
 /// - **TS Signature**: `makeExternalSpan(options: { readonly traceId: string; readonly spanId: string; readonly traceFlags?: number | undefined; readonly traceState?: any; }): ExternalSpan`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#makeExternalSpan
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L135
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L142
 pub fn[V, E, R] otel_tracer_make_external_span(
   trace_id~ : String,
   span_id~ : String,
@@ -223,7 +223,7 @@ pub fn[V, E, R] otel_tracer_make_external_span(
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.layerGlobalProvider`
 /// - **TS Signature**: `layerGlobalProvider: Layer<OtelTracerProvider, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#layerGlobalProvider
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L176
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L183
 pub fn[E, RIn] otel_tracer_layer_global_provider() -> @Effect.Layer[
   @Effect.Provided[OtelTracerProvider],
   E,
@@ -239,7 +239,7 @@ pub fn[E, RIn] otel_tracer_layer_global_provider() -> @Effect.Layer[
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.layerTracer`
 /// - **TS Signature**: `layerTracer: Layer<OtelTracer, never, OtelTracerProvider>`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#layerTracer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L189
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L196
 pub fn[E, RIn : HasOtelTracerProvider] otel_tracer_layer_tracer() -> @Effect.Layer[
   @Effect.Provided[OtelTracer],
   E,
@@ -256,7 +256,7 @@ pub fn[E, RIn : HasOtelTracerProvider] otel_tracer_layer_tracer() -> @Effect.Lay
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.layerGlobalTracer`
 /// - **TS Signature**: `layerGlobalTracer: Layer<OtelTracer, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#layerGlobalTracer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L204
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L211
 pub fn[E, RIn] otel_tracer_layer_global_tracer() -> @Effect.Layer[
   @Effect.Provided[OtelTracer],
   E,
@@ -271,7 +271,7 @@ pub fn[E, RIn] otel_tracer_layer_global_tracer() -> @Effect.Layer[
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.layerGlobal`
 /// - **TS Signature**: `layerGlobal: Layer<OtelTracer, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#layerGlobal
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L215
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L222
 pub fn[E, RIn] otel_tracer_layer_global() -> @Effect.Layer[
   @Effect.Provided[OtelTracer],
   E,
@@ -286,7 +286,7 @@ pub fn[E, RIn] otel_tracer_layer_global() -> @Effect.Layer[
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.layerWithoutOtelTracer`
 /// - **TS Signature**: `layerWithoutOtelTracer: Layer<never, never, OtelTracer>`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#layerWithoutOtelTracer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L226
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L233
 pub fn[E, RIn : HasOtelTracer] otel_tracer_layer_without_otel_tracer() -> @Effect.Layer[
   @Effect.NoEnv,
   E,
@@ -308,7 +308,7 @@ pub fn[E, RIn : HasOtelTracer] otel_tracer_layer_without_otel_tracer() -> @Effec
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.layer`
 /// - **TS Signature**: `layer: Layer<OtelTracer, never, OtelTracerProvider>`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L244
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L251
 pub fn[E, RIn : HasOtelTracerProvider] otel_tracer_layer() -> @Effect.Layer[
   @Effect.Provided[OtelTracer],
   E,
@@ -330,7 +330,7 @@ pub fn[E, RIn : HasOtelTracerProvider] otel_tracer_layer() -> @Effect.Layer[
 /// - **Upstream**: `@effect/opentelemetry/OtelTracer.withSpanContext`
 /// - **TS Signature**: `withSpanContext<A, E, R>(self: Effect<A, E, R>, spanContext: Otel.SpanContext): Effect<A, E, Exclude<R, ParentSpan>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/opentelemetry/OtelTracer#withSpanContext
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L377
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/opentelemetry/src/OtelTracer.ts#L384
 pub fn[A, E, R] otel_tracer_with_span_context(
   effect : @Effect.Effect[A, E, R],
   span_context : SpanContext,

@@ -167,6 +167,14 @@ extern "js" fn ffi_client_url_builder(
 ) -> UrlBuilder = "urlBuilder"
 
 ///|
+#module("effect/http-api/HttpApiClient")
+extern "js" fn ffi_client_security_encode(
+  self_ : @ffi.Js,
+  security : @ffi.Js,
+  credential : UnionToIntersection,
+) -> @ffi.Js = "securityEncode"
+
+///|
 #module("effect/http-api/HttpApiEndpoint")
 extern "js" fn ffi_endpoint_is_http_api_endpoint(u : @ffi.Js) -> Bool = "isHttpApiEndpoint"
 
@@ -176,13 +184,11 @@ extern "js" fn ffi_endpoint_make(method_ : @ffi.Js) -> HttpApiEndpointMakeOut = 
 
 ///|
 extern "js" fn ffi_opts_http_api_endpoint_options(
-  params : @ffi.Js,
   query : @ffi.Js,
   headers : @ffi.Js,
 ) -> @ffi.Js =
-  #| (params, query, headers) => {
+  #| (query, headers) => {
   #|   const _o = {};
-  #|   if (params !== undefined) _o["params"] = params;
   #|   if (query !== undefined) _o["query"] = query;
   #|   if (headers !== undefined) _o["headers"] = headers;
   #|   return Object.keys(_o).length ? _o : undefined;

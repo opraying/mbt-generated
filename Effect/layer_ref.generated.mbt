@@ -15,7 +15,7 @@
 /// `invalidationSchedule` can periodically invalidate it. When `preload` is
 ///
 /// - **Upstream**: `effect/LayerRef.make`
-/// - **TS Signature**: `make<I, E, R, X, Preload extends boolean, SE, SR>(layer: Layer<I, E, R>, options?: { readonly idleTimeToLive?: Input | undefined; readonly preload?: Preload | undefined; readonly invalidationSchedule?: Schedule<X, unknown, SE, SR> | undefined; } | undefined): Effect<LayerRef<I, E>, [Preload] extends [true] ? E : never, R | SR | Scope>`
+/// - **TS Signature**: `make<I, E, R, X, Preload extends boolean | undefined, SE, SR>(layer: Layer<I, E, R>, options?: { readonly idleTimeToLive?: Input | undefined; readonly preload?: Preload | undefined; readonly invalidationSchedule?: Schedule<X, unknown, SE, SR> | undefined; } | undefined): Effect<LayerRef<I, E>, Preload extends true ? E : never, R | SR | Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/LayerRef#make
 /// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/LayerRef.ts#L136
 pub fn[A, E, R : HasScope] LayerRef::make(
@@ -52,7 +52,7 @@ pub fn[A, E, R : HasScope] LayerRef::make(
 /// helpers so callers do not need to access the `LayerRef` value directly.
 ///
 /// - **Upstream**: `effect/LayerRef.Service`
-/// - **TS Signature**: `Service<Self>(): <const Id extends string, I, E, R, X, const Deps extends ReadonlyArray<Layer.Layer<any, any, any>> = [], const Preload extends boolean = false, SE = never, SR = never>(id: Id, options: { readonly layer: Layer<I, E, R>; readonly dependencies?: Deps | undefined; readonly idleTimeToLive?: Input | undefined; readonly prel…`
+/// - **TS Signature**: `Service<Self>(): <const Id extends string, I, E, R, X, const Deps extends ReadonlyArray<Layer.Layer<any, any, any>> = [], const Preload extends boolean | undefined = false, SE = never, SR = never>(id: Id, options: { readonly layer: Layer<I, E, R>; readonly dependencies?: Deps | undefined; readonly idleTimeToLive?: Input | undefined; r…`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/LayerRef#Service
 /// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/LayerRef.ts#L314
 pub fn layer_ref_service() -> LayerRefServiceOut {

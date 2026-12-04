@@ -14,7 +14,7 @@
 /// - **Upstream**: `effect/http/HttpMiddleware.make`
 /// - **TS Signature**: `make<M extends HttpMiddleware>(middleware: M): M`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L138
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L140
 pub fn[M] HttpMiddleware::make(middleware : M) -> M {
   ffi_http_middleware_make(@ffi.js(middleware)).cast()
 }
@@ -25,7 +25,7 @@ pub fn[M] HttpMiddleware::make(middleware : M) -> M {
 /// - **Upstream**: `effect/http/HttpMiddleware.withLoggerDisabled`
 /// - **TS Signature**: `withLoggerDisabled<A, E, R>(self: Effect<A, E, R>): Effect<A, E, R | HttpServerRequest>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#withLoggerDisabled
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L147
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L149
 pub fn[A, E, R] middleware_with_logger_disabled(
   effect : @Effect.Effect[A, E, R],
 ) -> @Effect.Effect[A, E, R] {
@@ -38,7 +38,7 @@ pub fn[A, E, R] middleware_with_logger_disabled(
 /// - **Upstream**: `effect/http/HttpMiddleware.layerTracerDisabledForUrls`
 /// - **TS Signature**: `layerTracerDisabledForUrls(urls: readonly string[]): Layer<never, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#layerTracerDisabledForUrls
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L173
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L175
 pub fn[E, RIn] middleware_layer_tracer_disabled_for_urls(
   urls : ArrayView[String],
 ) -> @Effect.Layer[@Effect.NoEnv, E, RIn] {
@@ -66,7 +66,7 @@ pub fn[E, RIn] middleware_layer_tracer_disabled_for_urls(
 /// - **Upstream**: `effect/http/HttpMiddleware.xForwardedHeaders`
 /// - **TS Signature**: `xForwardedHeaders(options: TrustedProxyOptions): <E, R>(httpApp: Effect<HttpServerResponse, E, R | HttpServerRequest>) => Effect<HttpServerResponse, E, R | HttpServerRequest>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#xForwardedHeaders
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L456
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L507
 pub fn middleware_x_forwarded_headers(
   options : TrustedProxyOptions,
 ) -> HttpMiddlewareXForwardedHeadersOut {
@@ -79,7 +79,7 @@ pub fn middleware_x_forwarded_headers(
 /// - **Upstream**: `effect/http/HttpMiddleware.searchParamsParser`
 /// - **TS Signature**: `searchParamsParser<E, R>(httpApp: Effect<HttpServerResponse, E, R>): Effect<HttpServerResponse, E, HttpServerRequest | Exclude<R, ParsedSearchParams>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#searchParamsParser
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L519
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L570
 pub fn[E, R] middleware_search_params_parser(
   http_app : @Effect.Effect[HttpServerResponse, E, R],
 ) -> @Effect.Effect[HttpServerResponse, E, R] {
@@ -92,7 +92,7 @@ pub fn[E, R] middleware_search_params_parser(
 /// - **Upstream**: `effect/http/HttpMiddleware.cors`
 /// - **TS Signature**: `cors(options?: { readonly allowedOrigins?: Predicate<string> | readonly string[] | undefined; readonly allowedMethods?: readonly string[] | undefined; readonly allowedHeaders?: readonly string[] | undefined; readonly exposedHeaders?: readonly string[] | …): <E, R>(httpApp: Effect<HttpServerResponse, E, R>) => Effect<HttpServerResponse, E, R | HttpServerRequest>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#cors
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L540
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L591
 pub fn[E, R] middleware_cors(
   http_app : @Effect.Effect[HttpServerResponse, E, R],
   allowed_methods? : ArrayView[String],
@@ -133,6 +133,39 @@ pub fn[E, R] middleware_cors(
 }
 
 ///|
+/// Creates middleware that consumes tokens from the supplied `RateLimiter`
+/// before running the HTTP app. Requests over quota receive an empty 429 by default.
+///
+/// **Details**
+///
+/// Each request consumes `tokens` (default `1`) from `key` using `algorithm`
+/// (default `"fixed-window"`). Responses include `RateLimit-Limit` and
+/// `RateLimit-Remaining` token counts and a `RateLimit-Reset` duration in seconds,
+/// rounded up. These headers also apply to responses rendered from errors.
+/// When the quota is exceeded, the middleware skips the app and uses
+/// `exceededResponse` if supplied. Both `Retry-After` and `RateLimit-Reset` then
+/// report the wait until the request would be allowed. For a token bucket,
+///
+/// - **Upstream**: `effect/http/HttpMiddleware.rateLimit`
+/// - **TS Signature**: `rateLimit<E2, R2, E3, R3>(options: { readonly limiter: RateLimiter; readonly limit: number; readonly window: Input; readonly key: (request: HttpServerRequest) => string | Effect<string, E2, R2>; readonly algorithm?: "fixed-window" | "token-bucket" | undefined; readonly toke…): <E, R>(httpApp: Effect<HttpServerResponse, E, R>) => Effect<HttpServerResponse, E | E2 | E3 | RateLimiterError, R | R2 | R3 | HttpServerRequest>`
+/// - **Error Union**: `E | E2 | E3 | RateLimiterError` (user `Error` passes through unchanged; upstream members decoded into MoonBit `Error`).
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#rateLimit
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L779
+pub fn[E : Error, R] middleware_rate_limit(
+  options : HttpMiddlewareOptionsHandle,
+  http_app : @Effect.Effect[HttpServerResponse, E, R],
+) -> @Effect.Effect[HttpServerResponse, Error, R] {
+  let _err_e : (E) -> Unit raise = _e => raise _e
+  ignore(_err_e)
+  @Effect.Effect::decode_error_or_upstream_raw(
+    @Effect.unsafe_from_js(
+      @ffi.ffi_call1(ffi_middleware_rate_limit(options), @ffi.js(http_app)),
+    ),
+    _gen_try_decode_union_none,
+  )
+}
+
+///|
 /// Middleware that compresses HTTP response bodies based on the request's
 /// `Accept-Encoding` header.
 ///
@@ -148,7 +181,7 @@ pub fn[E, R] middleware_cors(
 /// - **Upstream**: `effect/http/HttpMiddleware.compression`
 /// - **TS Signature**: `compression(options?: { readonly algorithms?: readonly CompressionAlgorithm[] | undefined; readonly minSize?: number | undefined; readonly compressible?: ((contentType: string) => boolean) | undefined; readonly levels?: { readonly gzip?: number | undefined; rea…): <E, R>(httpApp: Effect<HttpServerResponse, E, R>) => Effect<HttpServerResponse, E, R | HttpPlatform | HttpServerRequest>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#compression
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L717
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L900
 pub fn[E, R] middleware_compression(
   http_app : @Effect.Effect[HttpServerResponse, E, R],
   algorithms? : ArrayView[CompressionAlgorithm],
@@ -199,7 +232,7 @@ pub fn[E, R] middleware_compression(
 /// - **Upstream**: `effect/http/HttpMiddleware.decompression`
 /// - **TS Signature**: `decompression(options?: { readonly maxDecompressedSize?: Input | undefined; } | undefined): <E, R>(httpApp: Effect<HttpServerResponse, E, R>) => Effect<HttpServerResponse, E, R | HttpServerRequest>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpMiddleware#decompression
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L846
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpMiddleware.ts#L1029
 pub fn[E, R] middleware_decompression(
   http_app : @Effect.Effect[HttpServerResponse, E, R],
   max_decompressed_size? : @FileSystem.ByteSizeInput,

@@ -9,3 +9,8 @@ pub type TestClock
 /// - **Extension**: Generated opaque handle for `Testing`.
 #external
 pub type TestingArbitrary
+
+///|
+/// - **Extension**: Generated opaque handle for `Testing`.
+#external
+pub type TestTerminal

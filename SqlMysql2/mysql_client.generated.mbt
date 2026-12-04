@@ -454,7 +454,7 @@ pub fn[R : @Atom.HasReactivity + @Effect.HasScope] MysqlClient::make(
 /// - **TS Signature**: `layerConfig(config: Config<MysqlClientConfig> | { readonly url?: Config<Redacted<string> | undefined> | { readonly pipe: Config<{ <A>(this: A): A; <A, B = never>(this: A, ab: (_: A) => B): B; <A, B = never, C = never>(this: A, ab: (_: A) => B, bc: (_: B) => C…): Layer<MysqlClient | SqlClient, ConfigError | SqlError, never>`
 /// - **Error Union**: `ConfigError | SqlError` (decoded into MoonBit `Error`; match with `catch`).
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-mysql2/MysqlClient#layerConfig
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/mysql2/src/MysqlClient.ts#L480
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/mysql2/src/MysqlClient.ts#L477
 pub fn[RIn] mysql_client_layer_config(
   config : MysqlClientConfig,
 ) -> @Effect.Layer[@Effect.Provided[@Sql.SqlClient], Error, RIn] {
@@ -471,7 +471,7 @@ pub fn[RIn] mysql_client_layer_config(
 /// - **TS Signature**: `layer(config: MysqlClientConfig): Layer<MysqlClient | SqlClient, ConfigError | SqlError, never>`
 /// - **Error Union**: `ConfigError | SqlError` (decoded into MoonBit `Error`; match with `catch`).
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-mysql2/MysqlClient#layer
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/mysql2/src/MysqlClient.ts#L501
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/mysql2/src/MysqlClient.ts#L498
 pub fn[RIn] mysql_client_layer(
   config : MysqlClientConfig,
 ) -> @Effect.Layer[@Effect.Provided[@Sql.SqlClient], Error, RIn] {
@@ -487,7 +487,7 @@ pub fn[RIn] mysql_client_layer(
 /// - **Upstream**: `@effect/sql-mysql2/MysqlClient.makeCompiler`
 /// - **TS Signature**: `makeCompiler(transform?: ((_: string) => string) | undefined): Compiler`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-mysql2/MysqlClient#makeCompiler
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/mysql2/src/MysqlClient.ts#L518
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/mysql2/src/MysqlClient.ts#L515
 pub fn mysql_client_make_compiler(
   transform? : (String) -> String,
 ) -> @Sql.Compiler {

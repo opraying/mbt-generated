@@ -126,6 +126,60 @@ extern "js" fn ffi_open_router_language_model_with_config_override(
 ) -> @ffi.Js = "withConfigOverride"
 
 ///|
+extern "js" fn ffi_opts_open_router_transcription_model_config(
+  diarize : @ffi.Js,
+  keyterms : @ffi.Js,
+  language : @ffi.Js,
+  provider : @ffi.Js,
+  response_format : @ffi.Js,
+  session_id : @ffi.Js,
+  temperature : @ffi.Js,
+  timestamp_granularities : @ffi.Js,
+  trace : @ffi.Js,
+  user : @ffi.Js,
+) -> @ffi.Js =
+  #| (diarize, keyterms, language, provider, response_format, session_id, temperature, timestamp_granularities, trace, user) => {
+  #|   const _o = {};
+  #|   if (diarize !== undefined) _o["diarize"] = diarize;
+  #|   if (keyterms !== undefined) _o["keyterms"] = keyterms;
+  #|   if (language !== undefined) _o["language"] = language;
+  #|   if (provider !== undefined) _o["provider"] = provider;
+  #|   if (response_format !== undefined) _o["response_format"] = response_format;
+  #|   if (session_id !== undefined) _o["session_id"] = session_id;
+  #|   if (temperature !== undefined) _o["temperature"] = temperature;
+  #|   if (timestamp_granularities !== undefined) _o["timestamp_granularities"] = timestamp_granularities;
+  #|   if (trace !== undefined) _o["trace"] = trace;
+  #|   if (user !== undefined) _o["user"] = user;
+  #|   return Object.keys(_o).length ? _o : undefined;
+  #| }
+
+///|
+#module("@effect/ai-openrouter/OpenRouterTranscriptionModel")
+extern "js" fn ffi_open_router_transcription_model_model(
+  model : String,
+  config : @ffi.Js,
+) -> @ffi.Js = "model"
+
+///|
+#module("@effect/ai-openrouter/OpenRouterTranscriptionModel")
+extern "js" fn ffi_open_router_transcription_model_make(
+  options : @ffi.Js,
+) -> @ffi.Js = "make"
+
+///|
+#module("@effect/ai-openrouter/OpenRouterTranscriptionModel")
+extern "js" fn ffi_open_router_transcription_model_layer(
+  options : @ffi.Js,
+) -> @ffi.Js = "layer"
+
+///|
+#module("@effect/ai-openrouter/OpenRouterTranscriptionModel")
+extern "js" fn ffi_open_router_transcription_model_with_config_override(
+  self_ : @ffi.Js,
+  overrides : @ffi.Js,
+) -> @ffi.Js = "withConfigOverride"
+
+///|
 extern "js" fn ffi_opts_open_router_workload_identity_options(
   identity_token : @ffi.Js,
   federation_policy_id : @ffi.Js,

@@ -3,6 +3,11 @@
 ///|
 /// - **Extension**: Generated opaque handle for `Http`.
 #external
+pub type Baggage
+
+///|
+/// - **Extension**: Generated opaque handle for `Http`.
+#external
 pub type BaseConfig
 
 ///|
@@ -198,6 +203,11 @@ pub type HttpClientResponseMatchStatusOut
 ///|
 /// - **Extension**: Generated opaque handle for `Http`.
 #external
+pub type HttpClientRetryAfterAtMostOut
+
+///|
+/// - **Extension**: Generated opaque handle for `Http`.
+#external
 pub type HttpConfig
 
 ///|
@@ -234,6 +244,11 @@ pub type HttpIncomingMessageSchemaBodyJsonResult
 /// - **Extension**: Generated opaque handle for `Http`.
 #external
 pub type HttpMiddleware
+
+///|
+/// - **Extension**: Generated opaque handle for `Http`.
+#external
+pub type HttpMiddlewareOptionsHandle
 
 ///|
 /// - **Extension**: Generated opaque handle for `Http`.
@@ -381,7 +396,7 @@ pub type Link
 /// - **Upstream**: `effect/http/Headers.Link.target`
 /// - **TS Signature**: `target: string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#Link
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1075
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1086
 pub fn Link::target(self : Link) -> String {
   ffi_get_link_target(self)
 }
@@ -392,7 +407,7 @@ pub fn Link::target(self : Link) -> String {
 /// - **Upstream**: `effect/http/Headers.Link.rel`
 /// - **TS Signature**: `rel: readonly string[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#Link
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1076
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1087
 pub fn Link::rel(self : Link) -> Array[String] {
   let _ja0 : FixedArray[String] = ffi_get_link_rel(self).cast()
   Array::from_fixed_array(_ja0)
@@ -404,7 +419,7 @@ pub fn Link::rel(self : Link) -> Array[String] {
 /// - **Upstream**: `effect/http/Headers.Link.params`
 /// - **TS Signature**: `params: { readonly [name: string]: string; }`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#Link
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1077
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1088
 pub fn Link::params(self : Link) -> Map[String, String] {
   @ffi.ffi_record_to_map(ffi_get_link_params(self), fn(_mv0) { _mv0.cast() })
 }

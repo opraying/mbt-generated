@@ -354,7 +354,7 @@ pub type TextResult
 /// - **Upstream**: `@effect/sql-pg/PgConnection.TextResult.command`
 /// - **TS Signature**: `command: string`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#TextResult
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L195
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L198
 pub fn TextResult::command(self : TextResult) -> String {
   ffi_get_text_result_command(self)
 }
@@ -365,7 +365,7 @@ pub fn TextResult::command(self : TextResult) -> String {
 /// - **Upstream**: `@effect/sql-pg/PgConnection.TextResult.rowCount`
 /// - **TS Signature**: `rowCount: number`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#TextResult
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L196
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L199
 pub fn TextResult::row_count(self : TextResult) -> Double {
   ffi_get_text_result_row_count(self)
 }
@@ -376,7 +376,7 @@ pub fn TextResult::row_count(self : TextResult) -> Double {
 /// - **Upstream**: `@effect/sql-pg/PgConnection.TextResult.oid`
 /// - **TS Signature**: `oid: number | null`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#TextResult
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L197
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L200
 pub fn TextResult::oid(self : TextResult) -> Double? {
   let _jo0 = ffi_get_text_result_oid(self)
   if @ffi.ffi_is_nullish(_jo0) {

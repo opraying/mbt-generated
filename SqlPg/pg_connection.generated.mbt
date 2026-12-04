@@ -6,7 +6,7 @@
 /// - **Upstream**: `@effect/sql-pg/PgConnection.PgConnection`
 /// - **TS Signature**: `PgConnection: Service<PgConnection, PgConnection>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#PgConnection
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L250
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L253
 #external
 pub type PgConnection
 
@@ -36,7 +36,7 @@ pub impl HasPgConnection for @Effect.Provided[PgConnection] with fn pg_connectio
 /// - **Upstream**: `@effect/sql-pg/PgConnection.PgConnection`
 /// - **TS Signature**: `PgConnection: Service<PgConnection, PgConnection>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#PgConnection
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L250
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L253
 pub fn[E, R : HasPgConnection] pg_connection() -> @Effect.Effect[
   PgConnection,
   E,
@@ -55,7 +55,7 @@ pub fn[E, R : HasPgConnection] pg_connection() -> @Effect.Effect[
 /// - **Upstream**: `@effect/sql-pg/PgConnection.PgConnection.stream`
 /// - **TS Signature**: `stream(sql: string, params?: readonly unknown[] | undefined): Stream<Row, SqlError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#PgConnection
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L145
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L148
 pub fn[R] PgConnection::stream(
   self : PgConnection,
   sql : String,
@@ -84,15 +84,14 @@ pub fn[R] PgConnection::stream(
 ///
 /// On interruption, the connection drains to `ReadyForQuery` and sends a
 /// `CancelRequest` if needed. Unless the backend confirms cancellation with
-/// `57014`, a pool retires the session before its next checkout. A retained
-/// checkout and an unpooled session remain exposed to a late cancel.
-/// `statement_timeout` also reports `57014` and can be mistaken for
-/// confirmation.
+/// `57014`, the session is retired so neither the pool nor the current handle
+/// can send another statement on it. `statement_timeout` also reports `57014`
+/// and can be mistaken for confirmation.
 ///
 /// - **Upstream**: `@effect/sql-pg/PgConnection.PgConnection.query`
 /// - **TS Signature**: `query(sql: string, params?: readonly unknown[] | undefined, prepare?: boolean | undefined): Effect<Result, SqlError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#PgConnection
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L281
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L283
 pub fn[R] PgConnection::query(
   self : PgConnection,
   sql : String,
@@ -125,7 +124,7 @@ pub fn[R] PgConnection::query(
 /// - **Upstream**: `@effect/sql-pg/PgConnection.PgConnection.queryValues`
 /// - **TS Signature**: `queryValues(sql: string, params?: readonly unknown[] | undefined, prepare?: boolean | undefined): Effect<readonly (readonly unknown[])[], SqlError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#PgConnection
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L290
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L292
 pub fn[R] PgConnection::query_values(
   self : PgConnection,
   sql : String,
@@ -172,7 +171,7 @@ pub fn[R] PgConnection::query_values(
 /// - **Upstream**: `@effect/sql-pg/PgConnection.PgConnection.queryTextValues`
 /// - **TS Signature**: `queryTextValues(sql: string, params?: readonly unknown[] | undefined, prepare?: boolean | undefined): Effect<TextResult, SqlError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#PgConnection
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L301
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L303
 pub fn[R] PgConnection::query_text_values(
   self : PgConnection,
   sql : String,
@@ -215,7 +214,7 @@ pub fn[R] PgConnection::query_text_values(
 /// - **Upstream**: `@effect/sql-pg/PgConnection.PgConnection.batch`
 /// - **TS Signature**: `batch(statements: readonly BatchStatement[]): Effect<readonly Result[], SqlError, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#PgConnection
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L321
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L323
 pub fn[R] PgConnection::batch(
   self : PgConnection,
   statements : ArrayView[BatchStatement],
@@ -252,7 +251,7 @@ pub fn[R] PgConnection::batch(
 /// - **Upstream**: `@effect/sql-pg/PgConnection.PgConnection.listen`
 /// - **TS Signature**: `listen(channel: string): Effect<Dequeue<Notification, SqlError>, SqlError, Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#PgConnection
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L340
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L342
 pub fn[R : @Effect.HasScope] PgConnection::listen(
   self : PgConnection,
   channel : String,
@@ -282,7 +281,7 @@ pub fn[R : @Effect.HasScope] PgConnection::listen(
 /// - **Upstream**: `@effect/sql-pg/PgConnection.make`
 /// - **TS Signature**: `make(options: Config): Effect<PgConnection, SqlError, Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgConnection#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L379
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgConnection.ts#L385
 pub fn[R : @Effect.HasScope] PgConnection::make(
   options : SqlPgConfig,
 ) -> @Effect.Effect[PgConnection, @Sql.SqlError, R] {

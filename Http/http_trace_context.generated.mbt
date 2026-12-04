@@ -11,7 +11,7 @@
 /// - **Upstream**: `effect/http/HttpTraceContext.toHeaders`
 /// - **TS Signature**: `toHeaders(span: Span): Headers`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#toHeaders
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L44
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L49
 pub fn trace_context_to_headers(span : @Effect.Span) -> Headers {
   ffi_trace_context_to_headers(@ffi.js(span))
 }
@@ -27,7 +27,7 @@ pub fn trace_context_to_headers(span : @Effect.Span) -> Headers {
 /// - **Upstream**: `effect/http/HttpTraceContext.fromHeaders`
 /// - **TS Signature**: `fromHeaders(headers: Headers): Option<ExternalSpan>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#fromHeaders
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L67
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L72
 pub fn trace_context_from_headers(headers : Headers) -> ExternalSpan? {
   let _jo0 = ffi_trace_context_from_headers(headers)
   if @ffi.ffi_option_is_some(_jo0) {
@@ -48,7 +48,7 @@ pub fn trace_context_from_headers(headers : Headers) -> ExternalSpan? {
 /// - **Upstream**: `effect/http/HttpTraceContext.b3`
 /// - **TS Signature**: `b3(headers: Headers): Option<ExternalSpan>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#b3
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L91
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L96
 pub fn trace_context_b3(headers : Headers) -> ExternalSpan? {
   let _jo0 = ffi_trace_context_b3(headers)
   if @ffi.ffi_option_is_some(_jo0) {
@@ -69,7 +69,7 @@ pub fn trace_context_b3(headers : Headers) -> ExternalSpan? {
 /// - **Upstream**: `effect/http/HttpTraceContext.xb3`
 /// - **TS Signature**: `xb3(headers: Headers): Option<ExternalSpan>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#xb3
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L118
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L123
 pub fn trace_context_xb3(headers : Headers) -> ExternalSpan? {
   let _jo0 = ffi_trace_context_xb3(headers)
   if @ffi.ffi_option_is_some(_jo0) {
@@ -90,7 +90,7 @@ pub fn trace_context_xb3(headers : Headers) -> ExternalSpan? {
 /// - **Upstream**: `effect/http/HttpTraceContext.w3c`
 /// - **TS Signature**: `w3c(headers: Headers): Option<ExternalSpan>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#w3c
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L152
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L157
 pub fn trace_context_w3c(headers : Headers) -> ExternalSpan? {
   let _jo0 = ffi_trace_context_w3c(headers)
   if @ffi.ffi_option_is_some(_jo0) {
@@ -98,4 +98,84 @@ pub fn trace_context_w3c(headers : Headers) -> ExternalSpan? {
   } else {
     None
   }
+}
+
+///|
+/// Context reference for current baggage, defaulting to an empty map.
+///
+/// **Details**
+///
+/// Read propagated values without adding a service requirement.
+/// `HttpMiddleware.baggage` sets the reference from incoming headers;
+/// `HttpClient.withBaggage` forwards it to outgoing requests.
+///
+/// **Gotchas**
+///
+/// Baggage is untrusted caller input. Validate it independently before using it
+/// for authorization.
+///
+/// - **Upstream**: `effect/http/HttpTraceContext.CurrentBaggage`
+/// - **TS Signature**: `CurrentBaggage: Reference<Baggage>`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#CurrentBaggage
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L244
+#external
+pub type CurrentBaggage
+
+///|
+pub impl @Effect.UpstreamReference for CurrentBaggage with fn reference_id() {
+  "effect/http/HttpTraceContext/CurrentBaggage"
+}
+
+///|
+pub extend CurrentBaggage with @Effect.UpstreamReference::{
+  reference_id,
+  to_raw_ref_value,
+  from_raw_ref_value,
+}
+
+///|
+/// Read the override of `CurrentBaggage` from the current Effect context (`None` when Effect's default applies).
+///
+/// - **Upstream**: `effect/http/HttpTraceContext.CurrentBaggage`
+/// - **TS Signature**: `CurrentBaggage: Reference<Baggage>`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#CurrentBaggage
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L244
+pub fn[E, R] current_baggage_override() -> @Effect.Effect[CurrentBaggage?, E, R] {
+  @Effect.upstream_reference_override()
+}
+
+///|
+/// Decodes a W3C `baggage` header into baggage entries.
+///
+/// **Details**
+///
+/// Skips members without `=` or a valid token key. Splits on the first `=`
+/// and percent-decodes values as UTF-8, replacing invalid sequences with U+FFFD
+/// and preserving stray `%` characters. The last value wins for duplicate keys.
+///
+/// - **Upstream**: `effect/http/HttpTraceContext.baggageFromHeader`
+/// - **TS Signature**: `baggageFromHeader(header: string): Baggage`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#baggageFromHeader
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L270
+pub fn trace_context_baggage_from_header(header : String) -> Baggage {
+  ffi_trace_context_baggage_from_header(header)
+}
+
+///|
+/// Encodes baggage entries as a W3C `baggage` header value.
+///
+/// **Details**
+///
+/// Values are percent-encoded, with unpaired surrogates replaced by U+FFFD.
+/// Properties are written unchanged unless they contain a `,` or a character
+/// other than a tab or printable ASCII, in which case they are dropped and the
+/// value is kept. Entries whose key is not a valid token are skipped. Returns an
+/// empty string when no entries remain.
+///
+/// - **Upstream**: `effect/http/HttpTraceContext.baggageToHeader`
+/// - **TS Signature**: `baggageToHeader(self: Baggage): string`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpTraceContext#baggageToHeader
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpTraceContext.ts#L302
+pub fn Baggage::baggage_to_header(self : Baggage) -> String {
+  ffi_baggage_baggage_to_header(self)
 }

@@ -458,8 +458,16 @@ extern "js" fn ffi_tar_hardlink(
 extern "js" fn ffi_tar_decode() -> @ffi.Js = "decode"
 
 ///|
+extern "js" fn ffi_opts_tar_options_2(omit_end_of_archive : @ffi.Js) -> @ffi.Js =
+  #| (omitEndOfArchive) => {
+  #|   const _o = {};
+  #|   if (omitEndOfArchive !== undefined) _o["omitEndOfArchive"] = omitEndOfArchive;
+  #|   return Object.keys(_o).length ? _o : undefined;
+  #| }
+
+///|
 #module("effect/encoding/Tar")
-extern "js" fn ffi_tar_encode() -> @ffi.Js = "encode"
+extern "js" fn ffi_tar_encode(options : @ffi.Js) -> @ffi.Js = "encode"
 
 ///|
 #module("effect/encoding/Xml")

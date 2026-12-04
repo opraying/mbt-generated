@@ -96,3 +96,50 @@ extern "js" fn ffi_test_clock_make(options : @ffi.Js) -> @ffi.Js = "make"
 ///|
 #module("effect/testing/TestClock")
 extern "js" fn ffi_test_clock_with(f : (@ffi.Js) -> @ffi.Js) -> @ffi.Js = "testClockWith"
+
+///|
+extern "js" fn ffi_opts_test_terminal_options(
+  columns : @ffi.Js,
+  rows : @ffi.Js,
+  open_ : @ffi.Js,
+) -> @ffi.Js =
+  #| (columns, rows, opt_open) => {
+  #|   const _o = {};
+  #|   if (columns !== undefined) _o["columns"] = columns;
+  #|   if (rows !== undefined) _o["rows"] = rows;
+  #|   if (opt_open !== undefined) _o["open"] = opt_open;
+  #|   return Object.keys(_o).length ? _o : undefined;
+  #| }
+
+///|
+#module("effect/testing/TestTerminal")
+extern "js" fn ffi_test_terminal_make(options : @ffi.Js) -> @ffi.Js = "make"
+
+///|
+#module("effect/testing/TestTerminal")
+extern "js" fn ffi_test_terminal_layer(options : @ffi.Js) -> @ffi.Js = "layer"
+
+///|
+#module("effect/testing/TestTerminal")
+extern "js" fn ffi_test_terminal_input_text(text : String) -> @ffi.Js = "inputText"
+
+///|
+extern "js" fn ffi_opts_test_terminal_modifiers(
+  ctrl : @ffi.Js,
+  meta : @ffi.Js,
+  shift : @ffi.Js,
+) -> @ffi.Js =
+  #| (ctrl, meta, shift) => {
+  #|   const _o = {};
+  #|   if (ctrl !== undefined) _o["ctrl"] = ctrl;
+  #|   if (meta !== undefined) _o["meta"] = meta;
+  #|   if (shift !== undefined) _o["shift"] = shift;
+  #|   return Object.keys(_o).length ? _o : undefined;
+  #| }
+
+///|
+#module("effect/testing/TestTerminal")
+extern "js" fn ffi_test_terminal_input_key(
+  name : String,
+  modifiers : @ffi.Js,
+) -> @ffi.Js = "inputKey"

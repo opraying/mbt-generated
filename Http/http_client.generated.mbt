@@ -516,7 +516,7 @@ pub fn client_make_with(
 /// - **Upstream**: `effect/http/HttpClient.mapRequestInput`
 /// - **TS Signature**: `mapRequestInput<E, R>(self: With<E, R>, f: (a: HttpClientRequest) => HttpClientRequest): With<E, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#mapRequestInput
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1028
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1032
 pub fn With::map_request_input(
   self : With,
   f : (HttpClientRequest) -> HttpClientRequest,
@@ -530,7 +530,7 @@ pub fn With::map_request_input(
 /// - **Upstream**: `effect/http/HttpClient.mapRequestInputEffect`
 /// - **TS Signature**: `mapRequestInputEffect<E, R, E2, R2>(self: With<E, R>, f: (a: HttpClientRequest) => Effect<HttpClientRequest, E2, R2>): With<E | E2, R | R2>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#mapRequestInputEffect
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1065
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1069
 pub fn With::map_request_input_effect(
   self : With,
   f : (HttpClientRequest) -> @Effect.Effect[
@@ -548,7 +548,7 @@ pub fn With::map_request_input_effect(
 /// - **Upstream**: `effect/http/HttpClient.retry`
 /// - **TS Signature**: `retry<E, R, O extends NoExcessProperties<Options<E>, O>>(self: With<E, R>, options: O): With<(O extends { schedule: Schedule<infer _O, infer _I, infer _E, infer _R>; } ? E | _E : O extends { times: number; } ? E : O extends { until: Refinement<E, infer E2 extends E>; } ? E2 : E) | (O extends { while: (...args: any[]) => Effect<infer _A, infer E, infer _R>; } ? E : never) | (O extends { until: (...args: a…`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#retry
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1135
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1139
 pub fn With::retry(self : With, times? : Double) -> With {
   ffi_with_retry(
     self,
@@ -578,7 +578,7 @@ pub fn With::retry(self : With, times? : Double) -> With {
 /// - **Upstream**: `effect/http/HttpClient.timeout`
 /// - **TS Signature**: `timeout<E, R>(self: With<E, R>, duration: Input): With<E | HttpClientError, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#timeout
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1427
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1446
 pub fn[D : @Effect.ToDuration] With::timeout(self : With, duration : D) -> With {
   ffi_with_timeout(self, @ffi.js(duration.to_duration()))
 }
@@ -600,7 +600,7 @@ pub fn[D : @Effect.ToDuration] With::timeout(self : With, duration : D) -> With 
 /// - **Upstream**: `effect/http/HttpClient.withRateLimiter`
 /// - **TS Signature**: `withRateLimiter<E, R>(self: With<E, R>, options: Options & { readonly failsWith: "HttpClientError"; }): With<E | HttpClientError, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#withRateLimiter
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1712
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L1731
 pub fn With::with_rate_limiter(
   self : With,
   options : HttpClientOptionsHandle,
@@ -625,7 +625,7 @@ pub fn With::with_rate_limiter(
 /// - **Upstream**: `effect/http/HttpClient.withCircuitBreaker`
 /// - **TS Signature**: `withCircuitBreaker<E, R, R2>(self: With<E, R>, options: Options<E, R2>): With<E | CircuitBreakerError, R | R2>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#withCircuitBreaker
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2284
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2303
 pub fn With::with_circuit_breaker(
   self : With,
   options : HttpClientOptionsHandle,
@@ -650,7 +650,7 @@ pub fn With::with_circuit_breaker(
 /// - **Upstream**: `effect/http/HttpClient.circuitBreakerClassifier`
 /// - **TS Signature**: `circuitBreakerClassifier<E>(exit: Exit<HttpClientResponse, E>): Effect<Outcome, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#circuitBreakerClassifier
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2574
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2593
 pub fn[E, R] client_circuit_breaker_classifier(
   exit : @Effect.ExitRaw,
 ) -> @Effect.Effect[Outcome, E, R] {
@@ -663,7 +663,7 @@ pub fn[E, R] client_circuit_breaker_classifier(
 /// - **Upstream**: `effect/http/HttpClient.tap`
 /// - **TS Signature**: `tap<E, R, _, E2, R2>(self: With<E, R>, f: (response: HttpClientResponse) => Effect<_, E2, R2>): With<E | E2, R | R2>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#tap
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2806
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2830
 pub fn With::tap(
   self : With,
   f : (HttpClientResponse) -> @Effect.Effect[
@@ -681,7 +681,7 @@ pub fn With::tap(
 /// - **Upstream**: `effect/http/HttpClient.tapError`
 /// - **TS Signature**: `tapError<E, R, _, E2, R2>(self: With<E, R>, f: (e: NoInfer<E>) => Effect<_, E2, R2>): With<E | E2, R | R2>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#tapError
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2843
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2867
 pub fn[E] With::tap_error(
   self : With,
   f : (E) -> @Effect.Effect[Unit, @Schema.Unknown, @Schema.Unknown],
@@ -706,7 +706,7 @@ pub fn[E] With::tap_error(
 /// - **Upstream**: `effect/http/HttpClient.withCookiesRef`
 /// - **TS Signature**: `withCookiesRef<E, R>(self: With<E, R>, ref: Ref<readonly Cookie[]>): With<E, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#withCookiesRef
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2929
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L2953
 pub fn With::with_cookies_ref(
   self : With,
   ref_ : @State.Ref[Array[Cookie]],
@@ -731,9 +731,31 @@ pub fn With::with_cookies_ref(
 /// - **Upstream**: `effect/http/HttpClient.withScope`
 /// - **TS Signature**: `withScope<E, R>(self: With<E, R>): With<E, R | Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#withScope
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3038
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3062
 pub fn With::with_scope(self : With) -> With {
   ffi_with_with_scope(self)
+}
+
+///|
+/// Adds `HttpTraceContext.CurrentBaggage` to outgoing requests as a W3C `baggage` header.
+///
+/// **Details**
+///
+/// Keeps an existing `baggage` header and adds none when the current baggage is empty.
+///
+/// **Gotchas**
+///
+/// Baggage can carry application data. Apply this only within your trust boundary.
+/// `followRedirects` strips baggage on cross-origin redirects; Fetch's automatic
+/// redirects can forward it. With `FetchHttpClient`, provide
+/// `FetchHttpClient.RequestInit` with `{ redirect: "manual" }` and use
+///
+/// - **Upstream**: `effect/http/HttpClient.withBaggage`
+/// - **TS Signature**: `withBaggage<E, R>(self: With<E, R>): With<E, R>`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#withBaggage
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3099
+pub fn With::with_baggage(self : With) -> With {
+  ffi_with_with_baggage(self)
 }
 
 ///|
@@ -742,7 +764,7 @@ pub fn With::with_scope(self : With) -> With {
 /// - **Upstream**: `effect/http/HttpClient.TracerDisabledWhen`
 /// - **TS Signature**: `TracerDisabledWhen: Reference<Predicate<HttpClientRequest>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#TracerDisabledWhen
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3237
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3312
 #external
 pub type TracerDisabledWhen
 
@@ -764,7 +786,7 @@ pub extend TracerDisabledWhen with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/http/HttpClient.TracerDisabledWhen`
 /// - **TS Signature**: `TracerDisabledWhen: Reference<Predicate<HttpClientRequest>>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#TracerDisabledWhen
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3237
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3312
 pub fn[E, R] tracer_disabled_when_override() -> @Effect.Effect[
   TracerDisabledWhen?,
   E,
@@ -784,7 +806,7 @@ pub fn[E, R] tracer_disabled_when_override() -> @Effect.Effect[
 /// - **Upstream**: `effect/http/HttpClient.TracerHeaderFilter`
 /// - **TS Signature**: `TracerHeaderFilter: Reference<(headerName: string, phase: "request" | "response") => boolean>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#TracerHeaderFilter
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3255
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3330
 #external
 pub type TracerHeaderFilter
 
@@ -806,7 +828,7 @@ pub extend TracerHeaderFilter with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/http/HttpClient.TracerHeaderFilter`
 /// - **TS Signature**: `TracerHeaderFilter: Reference<(headerName: string, phase: "request" | "response") => boolean>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#TracerHeaderFilter
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3255
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3330
 pub fn[E, R] tracer_header_filter_override() -> @Effect.Effect[
   TracerHeaderFilter?,
   E,
@@ -832,7 +854,7 @@ pub fn[E, R] tracer_header_filter_override() -> @Effect.Effect[
 /// - **Upstream**: `effect/http/HttpClient.TracerPropagationEnabled`
 /// - **TS Signature**: `TracerPropagationEnabled: Reference<boolean>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#TracerPropagationEnabled
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3280
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3355
 pub(all) struct TracerPropagationEnabled(Bool)
 
 ///|
@@ -861,7 +883,7 @@ pub fn TracerPropagationEnabled::default_value() -> TracerPropagationEnabled {
 /// - **Upstream**: `effect/http/HttpClient.TracerPropagationEnabled`
 /// - **TS Signature**: `TracerPropagationEnabled: Reference<boolean>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#TracerPropagationEnabled
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3280
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3355
 pub fn[E, R] tracer_propagation_enabled() -> @Effect.Effect[
   TracerPropagationEnabled,
   E,
@@ -887,12 +909,16 @@ pub fn[A, E, R] TracerPropagationEnabled::provide(
 ///
 /// **Details**
 ///
-/// Defaults to the request method unchanged.
+/// The second argument carries the request's `template`, the declared path of
+/// an `HttpApiClient` endpoint request such as `/users/:id`, or `undefined`
+/// for other requests. The default returns `GET /users/:id` when there is a
+/// template and the method otherwise. Provide `(request) => request.method` to
+/// use method-only names.
 ///
 /// - **Upstream**: `effect/http/HttpClient.SpanNameGenerator`
-/// - **TS Signature**: `SpanNameGenerator: Reference<(request: HttpClientRequest) => string>`
+/// - **TS Signature**: `SpanNameGenerator: Reference<(request: HttpClientRequest, options: { readonly template: string | undefined; }) => string>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#SpanNameGenerator
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3295
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3374
 #external
 pub type SpanNameGenerator
 
@@ -912,9 +938,9 @@ pub extend SpanNameGenerator with @Effect.UpstreamReference::{
 /// Read the override of `SpanNameGenerator` from the current Effect context (`None` when Effect's default applies).
 ///
 /// - **Upstream**: `effect/http/HttpClient.SpanNameGenerator`
-/// - **TS Signature**: `SpanNameGenerator: Reference<(request: HttpClientRequest) => string>`
+/// - **TS Signature**: `SpanNameGenerator: Reference<(request: HttpClientRequest, options: { readonly template: string | undefined; }) => string>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#SpanNameGenerator
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3295
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3374
 pub fn[E, R] span_name_generator_override() -> @Effect.Effect[
   SpanNameGenerator?,
   E,
@@ -929,7 +955,7 @@ pub fn[E, R] span_name_generator_override() -> @Effect.Effect[
 /// - **Upstream**: `effect/http/HttpClient.layerMergedContext`
 /// - **TS Signature**: `layerMergedContext<E, R>(effect: Effect<HttpClient, E, R>): Layer<HttpClient, E, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#layerMergedContext
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3308
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3391
 pub fn[R, E] client_layer_merged_context(
   effect : @Effect.Effect[HttpClient, E, R],
 ) -> @Effect.Layer[@Effect.Provided[HttpClient], E, R] {
@@ -948,9 +974,33 @@ pub fn[R, E] client_layer_merged_context(
 /// - **Upstream**: `effect/http/HttpClient.isTransientError`
 /// - **TS Signature**: `isTransientError(error: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#isTransientError
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3522
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3605
 pub fn[A] client_is_transient_error(error : A) -> Bool {
   ffi_client_is_transient_error(@ffi.js(error))
+}
+
+///|
+/// Creates a predicate for `Schedule.while` that returns `false` when the
+/// server requests a `Retry-After` delay greater than `max`.
+///
+/// **When to use**
+///
+/// Use with `retryTransient` to stop retries before a long `Retry-After` sleep.
+///
+/// **Details**
+///
+/// Reads the header from an `HttpClientResponse` or the response of an
+/// `HttpClientError`. Returns `true` for delays at or below `max` and for inputs
+/// without a valid header, including application errors. HTTP dates are compared
+///
+/// - **Upstream**: `effect/http/HttpClient.retryAfterAtMost`
+/// - **TS Signature**: `retryAfterAtMost(max: Input): <Input>(metadata: InputMetadata<Input>) => boolean`
+/// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#retryAfterAtMost
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3672
+pub fn[D : @Effect.ToDuration] client_retry_after_at_most(
+  max : D,
+) -> HttpClientRetryAfterAtMostOut {
+  ffi_client_retry_after_at_most(@ffi.js(max.to_duration()))
 }
 
 ///|
@@ -964,7 +1014,7 @@ pub fn[A] client_is_transient_error(error : A) -> Bool {
 /// - **Upstream**: `effect/http/HttpClient.isTransientResponse`
 /// - **TS Signature**: `isTransientResponse(response: HttpClientResponse): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/HttpClient#isTransientResponse
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3570
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/HttpClient.ts#L3714
 pub fn client_is_transient_response(response : HttpClientResponse) -> Bool {
   ffi_client_is_transient_response(response)
 }

@@ -644,11 +644,21 @@ extern "js" fn ffi_with_with_scope(self_ : With) -> With = "withScope"
 
 ///|
 #module("effect/http/HttpClient")
+extern "js" fn ffi_with_with_baggage(self_ : With) -> With = "withBaggage"
+
+///|
+#module("effect/http/HttpClient")
 extern "js" fn ffi_client_layer_merged_context(effect : @ffi.Js) -> @ffi.Js = "layerMergedContext"
 
 ///|
 #module("effect/http/HttpClient")
 extern "js" fn ffi_client_is_transient_error(error : @ffi.Js) -> Bool = "isTransientError"
+
+///|
+#module("effect/http/HttpClient")
+extern "js" fn ffi_client_retry_after_at_most(
+  max : @ffi.Js,
+) -> HttpClientRetryAfterAtMostOut = "retryAfterAtMost"
 
 ///|
 #module("effect/http/HttpClient")
@@ -1208,6 +1218,17 @@ extern "js" fn ffi_opts_http_middleware_options(
 ///|
 #module("effect/http/HttpMiddleware")
 extern "js" fn ffi_middleware_cors(options : @ffi.Js) -> @ffi.Js = "cors"
+
+///|
+#module("effect/http/HttpMiddleware")
+extern "js" fn ffi_middleware_rate_limit(
+  options : HttpMiddlewareOptionsHandle,
+) -> @ffi.Js = "rateLimit"
+
+///|
+fn _gen_try_decode_union_none(_raw : @Effect.RawError) -> Error? {
+  None
+}
 
 ///|
 extern "js" fn ffi_opts_http_middleware_options_2(
@@ -1900,6 +1921,16 @@ extern "js" fn ffi_trace_context_xb3(headers : Headers) -> @ffi.Js = "xb3"
 ///|
 #module("effect/http/HttpTraceContext")
 extern "js" fn ffi_trace_context_w3c(headers : Headers) -> @ffi.Js = "w3c"
+
+///|
+#module("effect/http/HttpTraceContext")
+extern "js" fn ffi_trace_context_baggage_from_header(
+  header : String,
+) -> Baggage = "baggageFromHeader"
+
+///|
+#module("effect/http/HttpTraceContext")
+extern "js" fn ffi_baggage_baggage_to_header(self_ : Baggage) -> String = "baggageToHeader"
 
 ///|
 #module("effect/http/Mime")

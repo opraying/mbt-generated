@@ -62,6 +62,11 @@ pub type Outcome
 ///|
 /// - **Extension**: Generated opaque handle for `Persistence`.
 #external
+pub type PersistedQueueMakeStorageSqlResult
+
+///|
+/// - **Extension**: Generated opaque handle for `Persistence`.
+#external
 pub type PersistedQueueMakeStoreRedisResult
 
 ///|

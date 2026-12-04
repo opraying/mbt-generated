@@ -22,7 +22,7 @@ pub fn[A] tar_is_tar_error(u : A) -> Bool {
 /// - **Upstream**: `effect/encoding/Tar.file`
 /// - **TS Signature**: `file(path: string, content: string | Uint8Array<ArrayBufferLike>, options?: EntryOptions | undefined): Entry<never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/encoding/Tar#file
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L199
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L216
 pub fn tar_file(
   path : String,
   content : String,
@@ -86,7 +86,7 @@ pub fn tar_file(
 /// - **Upstream**: `effect/encoding/Tar.fileStream`
 /// - **TS Signature**: `fileStream<E, R>(path: string, size: number, body: Stream<Uint8Array<ArrayBufferLike>, E, R>, options?: EntryOptions | undefined): Entry<E, R>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/encoding/Tar#fileStream
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L236
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L253
 pub fn[E, R] tar_file_stream(
   path : String,
   size : Double,
@@ -147,7 +147,7 @@ pub fn[E, R] tar_file_stream(
 /// - **Upstream**: `effect/encoding/Tar.directory`
 /// - **TS Signature**: `directory(path: string, options?: EntryOptions | undefined): Entry<never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/encoding/Tar#directory
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L258
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L275
 pub fn tar_directory(
   path : String,
   mode? : Int32,
@@ -199,7 +199,7 @@ pub fn tar_directory(
 /// - **Upstream**: `effect/encoding/Tar.symlink`
 /// - **TS Signature**: `symlink(path: string, target: string, options?: EntryOptions | undefined): Entry<never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/encoding/Tar#symlink
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L271
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L288
 pub fn tar_symlink(
   path : String,
   target : String,
@@ -258,7 +258,7 @@ pub fn tar_symlink(
 /// - **Upstream**: `effect/encoding/Tar.hardlink`
 /// - **TS Signature**: `hardlink(path: string, target: string, options?: EntryOptions | undefined): Entry<never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/encoding/Tar#hardlink
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L288
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L305
 pub fn tar_hardlink(
   path : String,
   target : String,
@@ -323,7 +323,7 @@ pub fn tar_hardlink(
 /// - **Upstream**: `effect/encoding/Tar.decode`
 /// - **TS Signature**: `decode<IE, Done>(): Channel<readonly [Entry<IE | TarError, never>, ...Entry<IE | TarError, never>[]], IE | TarError, Done, readonly [Uint8Array<ArrayBufferLike>, ...Uint8Array<ArrayBufferLike>[]], IE, Done, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/encoding/Tar#decode
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L336
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L353
 pub fn tar_decode() -> @Stream.Channel {
   ffi_tar_decode().cast()
 }
@@ -338,14 +338,21 @@ pub fn tar_decode() -> @Stream.Channel {
 /// header is added only for what USTAR cannot hold: a long or non-ASCII path,
 /// link target, user or group name, a size of 8 GiB or more, a uid or gid above
 /// `2097151`, an mtime outside the USTAR range, or custom `pax` records. The
-/// archive ends with two zero blocks.
-///
-/// Headers, padding and body chunks below 16 KiB are gathered into output chunks
+/// archive ends with two zero blocks by default. Use `omitEndOfArchive: true`
+/// for intermediate fragments when concatenating archives, and `encode()` for
+/// the final fragment.
 ///
 /// - **Upstream**: `effect/encoding/Tar.encode`
-/// - **TS Signature**: `encode<IE, Done, In extends Entry<any, any>>(): Channel<readonly [Uint8Array<ArrayBufferLike>, ...Uint8Array<ArrayBufferLike>[]], IE | TarError | (In extends Entry<infer E, any> ? E : never), Done, readonly [In, ...In[]], IE, Done, In extends Entry<any, infer R> ? R : never>`
+/// - **TS Signature**: `encode<IE, Done, In extends Entry<any, any>>(options?: EncodeOptions | undefined): Channel<readonly [Uint8Array<ArrayBufferLike>, ...Uint8Array<ArrayBufferLike>[]], IE | TarError | (In extends Entry<infer E, any> ? E : never), Done, readonly [In, ...In[]], IE, Done, In extends Entry<any, infer R> ? R : never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/encoding/Tar#encode
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L439
-pub fn tar_encode() -> @Stream.Channel {
-  ffi_tar_encode().cast()
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/encoding/Tar.ts#L458
+pub fn tar_encode(omit_end_of_archive? : Bool) -> @Stream.Channel {
+  ffi_tar_encode(
+    ffi_opts_tar_options_2(
+      match omit_end_of_archive {
+        Some(_ov) => @ffi.js(_ov)
+        None => @ffi.ffi_undefined()
+      },
+    ),
+  ).cast()
 }

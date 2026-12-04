@@ -91,13 +91,14 @@ pub fn[E, R] PgPool::invalidate(
 /// being handed out immediately, but its slot is held until its transport
 /// closes. Closing the scope shuts the pool down and releases every session.
 ///
-/// With `SpanPropagationEnabled`, a statement that waited for a new session gets
-/// a `db.connect` child span covering the part of the connect it waited for.
+/// When tracing is enabled, each session attempt emits a root `sql.connect`
+/// client span. With `SpanPropagationEnabled`, a statement that waited for a
+/// new session gets a `db.connect` child span covering the part of the connect
 ///
 /// - **Upstream**: `@effect/sql-pg/PgPool.make`
 /// - **TS Signature**: `make(options: Config): Effect<PgPool, SqlError, Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/sql-pg/PgPool#make
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgPool.ts#L171
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/sql/pg/src/PgPool.ts#L173
 pub fn[R : @Effect.HasScope] PgPool::make(
   options : SqlPgConfig,
 ) -> @Effect.Effect[PgPool, @Sql.SqlError, R] {

@@ -112,7 +112,7 @@ pub fn headers_is_redacted_name(
 /// - **Upstream**: `effect/http/Headers.CurrentRedactedNames`
 /// - **TS Signature**: `CurrentRedactedNames: Reference<readonly (string | RegExp)[]>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#CurrentRedactedNames
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L713
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L724
 #external
 pub type CurrentRedactedNames
 
@@ -134,7 +134,7 @@ pub extend CurrentRedactedNames with @Effect.UpstreamReference::{
 /// - **Upstream**: `effect/http/Headers.CurrentRedactedNames`
 /// - **TS Signature**: `CurrentRedactedNames: Reference<readonly (string | RegExp)[]>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#CurrentRedactedNames
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L713
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L724
 pub fn[E, R] current_redacted_names_override() -> @Effect.Effect[
   CurrentRedactedNames?,
   E,
@@ -160,7 +160,7 @@ pub fn[A, E, R] CurrentRedactedNames::provide(
 /// - **Upstream**: `effect/http/Headers.isHeaderParseError`
 /// - **TS Signature**: `isHeaderParseError(u: unknown): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#isHeaderParseError
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L796
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L807
 pub fn[A] headers_is_header_parse_error(u : A) -> Bool {
   ffi_headers_is_header_parse_error(@ffi.js(u))
 }
@@ -181,7 +181,7 @@ pub fn[A] headers_is_header_parse_error(u : A) -> Bool {
 /// - **Upstream**: `effect/http/Headers.parseHttpDate`
 /// - **TS Signature**: `parseHttpDate(input: string): Result<Utc, HeaderParseError>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#parseHttpDate
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L871
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L882
 pub fn headers_parse_http_date(
   input : String,
 ) -> Result[@Data.Utc, HeaderParseError] {
@@ -200,7 +200,7 @@ pub fn headers_parse_http_date(
 /// - **Upstream**: `effect/http/Headers.formatHttpDate`
 /// - **TS Signature**: `formatHttpDate(self: DateTime): string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#formatHttpDate
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L886
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L897
 pub fn headers_format_http_date(date_time : @Data.DateTime) -> String {
   ffi_headers_format_http_date(@ffi.js(date_time))
 }
@@ -221,7 +221,7 @@ pub fn headers_format_http_date(date_time : @Data.DateTime) -> String {
 /// - **Upstream**: `effect/http/Headers.retryAfterDuration`
 /// - **TS Signature**: `retryAfterDuration(input: Input): RetryAfter`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#retryAfterDuration
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L953
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L964
 pub fn[D : @Effect.ToDuration] headers_retry_after_duration(
   input : D,
 ) -> RetryAfter {
@@ -234,7 +234,7 @@ pub fn[D : @Effect.ToDuration] headers_retry_after_duration(
 /// - **Upstream**: `effect/http/Headers.retryAfterDateTime`
 /// - **TS Signature**: `retryAfterDateTime(dateTime: Utc): RetryAfter`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#retryAfterDateTime
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L968
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L979
 pub fn headers_retry_after_date_time(date_time : @Data.Utc) -> RetryAfter {
   ffi_headers_retry_after_date_time(@ffi.js(date_time))
 }
@@ -252,7 +252,7 @@ pub fn headers_retry_after_date_time(date_time : @Data.Utc) -> RetryAfter {
 /// - **Upstream**: `effect/http/Headers.parseRetryAfter`
 /// - **TS Signature**: `parseRetryAfter(input: string): Result<RetryAfter, HeaderParseError>`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#parseRetryAfter
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L987
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L998
 pub fn headers_parse_retry_after(
   input : String,
 ) -> Result[RetryAfter, HeaderParseError] {
@@ -276,7 +276,7 @@ pub fn headers_parse_retry_after(
 /// - **Upstream**: `effect/http/Headers.formatRetryAfter`
 /// - **TS Signature**: `formatRetryAfter(self: RetryAfter): string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#formatRetryAfter
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1016
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1027
 pub fn RetryAfter::format_retry_after(self : RetryAfter) -> String {
   ffi_retry_after_format_retry_after(self)
 }
@@ -294,7 +294,7 @@ pub fn RetryAfter::format_retry_after(self : RetryAfter) -> String {
 /// - **Upstream**: `effect/http/Headers.retryAfterDelay`
 /// - **TS Signature**: `retryAfterDelay(self: RetryAfter, now: number): Duration`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#retryAfterDelay
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1035
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1046
 pub fn RetryAfter::retry_after_delay(
   self : RetryAfter,
   now : Double,
@@ -308,7 +308,7 @@ pub fn RetryAfter::retry_after_delay(
 /// - **Upstream**: `effect/http/Headers.RetryAfterEquivalence`
 /// - **TS Signature**: `RetryAfterEquivalence(self: RetryAfter, that: RetryAfter): boolean`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#RetryAfterEquivalence
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1047
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1058
 pub fn RetryAfter::retry_after_equivalence(
   self : RetryAfter,
   that : RetryAfter,
@@ -333,7 +333,7 @@ pub fn RetryAfter::retry_after_equivalence(
 /// - **Upstream**: `effect/http/Headers.parseLink`
 /// - **TS Signature**: `parseLink(input: string): Link[]`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#parseLink
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1119
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1130
 pub fn headers_parse_link(input : String) -> Array[Link] {
   let _ja0 : FixedArray[Link] = ffi_headers_parse_link(input).cast()
   Array::from_fixed_array(_ja0)
@@ -356,7 +356,7 @@ pub fn headers_parse_link(input : String) -> Array[Link] {
 /// - **Upstream**: `effect/http/Headers.formatLink`
 /// - **TS Signature**: `formatLink(links: Iterable<{ readonly target: string; readonly rel: readonly string[]; readonly params?: { readonly [name: string]: string; } | undefined; }>): string`
 /// - **API Docs**: https://effect.website/docs/v4/api/effect/http/Headers#formatLink
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1250
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/effect/src/http/Headers.ts#L1261
 pub fn headers_format_link(links : ArrayView[HeadersLinksItem]) -> String {
   ffi_headers_format_link(@ffi.js(FixedArray::from_array(links)))
 }

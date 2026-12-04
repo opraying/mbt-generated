@@ -174,7 +174,7 @@ pub fn[E, R] undici_options_override() -> @Effect.Effect[UndiciOptions?, E, R] {
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.layerUndiciNoDispatcher`
 /// - **TS Signature**: `layerUndiciNoDispatcher: Layer<HttpClient, never, Dispatcher>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#layerUndiciNoDispatcher
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L539
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L540
 pub fn[E, RIn : HasDispatcher] http_client_layer_undici_no_dispatcher() -> @Effect.Layer[
   @Effect.Provided[@Http.HttpClient],
   E,
@@ -192,7 +192,7 @@ pub fn[E, RIn : HasDispatcher] http_client_layer_undici_no_dispatcher() -> @Effe
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.layerUndici`
 /// - **TS Signature**: `layerUndici: Layer<HttpClient, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#layerUndici
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L553
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L554
 pub fn[E, RIn] http_client_layer_undici() -> @Effect.Layer[
   @Effect.Provided[@Http.HttpClient],
   E,
@@ -218,7 +218,7 @@ pub fn[E, RIn] http_client_layer_undici() -> @Effect.Layer[
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.layerUndiciOptions`
 /// - **TS Signature**: `layerUndiciOptions(options?: Options | undefined): Layer<HttpClient, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#layerUndiciOptions
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L573
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L574
 pub fn[E, RIn] http_client_layer_undici_options(
   options? : NodeHttpClientOptionsHandle,
 ) -> @Effect.Layer[@Effect.Provided[@Http.HttpClient], E, RIn] {
@@ -239,7 +239,7 @@ pub fn[E, RIn] http_client_layer_undici_options(
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.HttpAgent`
 /// - **TS Signature**: `HttpAgent: typeof HttpAgent`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#HttpAgent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L632
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L633
 #external
 pub type HttpAgent
 
@@ -269,7 +269,7 @@ pub impl HasHttpAgent for @Effect.Provided[HttpAgent] with fn http_agent_cap(
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.HttpAgent`
 /// - **TS Signature**: `HttpAgent: typeof HttpAgent`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#HttpAgent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L632
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L633
 pub fn[E, R : HasHttpAgent] http_agent() -> @Effect.Effect[HttpAgent, E, R] {
   let _cap : (R) -> @Effect.Provided[HttpAgent] = HasHttpAgent::http_agent_cap
   ignore(_cap)
@@ -283,7 +283,7 @@ pub fn[E, R : HasHttpAgent] http_agent() -> @Effect.Effect[HttpAgent, E, R] {
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.makeAgent`
 /// - **TS Signature**: `makeAgent(options?: HttpAgentOptions | undefined): Effect<{ readonly http: Agent; readonly https: Agent; }, never, Scope>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#makeAgent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L672
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L673
 pub fn[E, R : @Effect.HasScope] http_client_make_agent(
   options? : HttpAgentOptions,
 ) -> @Effect.Effect[NodeHttpClientMakeAgentResult, E, R] {
@@ -306,7 +306,7 @@ pub fn[E, R : @Effect.HasScope] http_client_make_agent(
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.layerAgentOptions`
 /// - **TS Signature**: `layerAgentOptions(options?: HttpAgentOptions | undefined): Layer<HttpAgent, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#layerAgentOptions
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L693
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L694
 pub fn[E, RIn] http_client_layer_agent_options(
   options? : HttpAgentOptions,
 ) -> @Effect.Layer[@Effect.Provided[HttpAgent], E, RIn] {
@@ -327,7 +327,7 @@ pub fn[E, RIn] http_client_layer_agent_options(
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.layerAgent`
 /// - **TS Signature**: `layerAgent: Layer<HttpAgent, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#layerAgent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L705
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L706
 pub fn[E, RIn] http_client_layer_agent() -> @Effect.Layer[
   @Effect.Provided[HttpAgent],
   E,
@@ -343,7 +343,7 @@ pub fn[E, RIn] http_client_layer_agent() -> @Effect.Layer[
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.layerNodeHttpNoAgent`
 /// - **TS Signature**: `layerNodeHttpNoAgent: Layer<HttpClient, never, HttpAgent>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#layerNodeHttpNoAgent
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L1014
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L1020
 pub fn[E, RIn : HasHttpAgent] http_client_layer_node_http_no_agent() -> @Effect.Layer[
   @Effect.Provided[@Http.HttpClient],
   E,
@@ -361,7 +361,7 @@ pub fn[E, RIn : HasHttpAgent] http_client_layer_node_http_no_agent() -> @Effect.
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.layerNodeHttp`
 /// - **TS Signature**: `layerNodeHttp: Layer<HttpClient, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#layerNodeHttp
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L1028
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L1034
 pub fn[E, RIn] http_client_layer_node_http() -> @Effect.Layer[
   @Effect.Provided[@Http.HttpClient],
   E,
@@ -387,7 +387,7 @@ pub fn[E, RIn] http_client_layer_node_http() -> @Effect.Layer[
 /// - **Upstream**: `@effect/platform-node/NodeHttpClient.layerNodeHttpOptions`
 /// - **TS Signature**: `layerNodeHttpOptions(options?: HttpAgentOptions | undefined): Layer<HttpClient, never, never>`
 /// - **API Docs**: https://effect.website/docs/v4/api/platform-node/NodeHttpClient#layerNodeHttpOptions
-/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L1048
+/// - **Source**: https://github.com/Effect-TS/effect/blob/main/packages/platform/node/src/NodeHttpClient.ts#L1054
 pub fn[E, RIn] http_client_layer_node_http_options(
   options? : HttpAgentOptions,
 ) -> @Effect.Layer[@Effect.Provided[@Http.HttpClient], E, RIn] {
