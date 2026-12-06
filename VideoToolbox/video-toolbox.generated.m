@@ -195,6 +195,8 @@ int32_t VTSessionCopySerializableProperties(void *session, void *allocator, void
 ///|
 int32_t VTCompressionSessionCreate(void *allocator, int32_t width, int32_t height, int32_t codec_type, void *encoder_specification, void *source_image_buffer_attributes, void *compressed_data_allocator, void *output_callback, void *output_callback_ref_con, void **compression_session_out);
 ///|
+void VTCompressionSessionInvalidate(void *session);
+///|
 int32_t VTCompressionSessionEncodeFrame(void *session, void *image_buffer, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *source_frame_refcon, void *info_flags_out);
 ///|
 int32_t VTCompressionSessionEncodeFrameWithOutputHandler(void *session, void *image_buffer, objc2_struct_CMTime presentation_time_stamp, objc2_struct_CMTime duration, void *frame_properties, void *info_flags_out, void *output_handler);
@@ -218,6 +220,8 @@ int32_t VTCompressionSessionEndPass(void *session, void *further_passes_requeste
 int32_t VTCompressionSessionGetTimeRangesForNextPass(void *session, void *time_range_count_out, void *time_range_array_out);
 ///|
 int32_t VTDecompressionSessionCreate(void *allocator, void *video_format_description, void *video_decoder_specification, void *destination_image_buffer_attributes, void *output_callback, void **decompression_session_out);
+///|
+void VTDecompressionSessionInvalidate(void *session);
 ///|
 int32_t VTDecompressionSessionDecodeFrame(void *session, void *sample_buffer, int32_t decode_flags, void *source_frame_ref_con, void *info_flags_out);
 ///|
@@ -1449,6 +1453,13 @@ void *objc2_VTCompressionSessionCreate(void *allocator, int32_t width, int32_t h
 
 ///|
 MOONBIT_FFI_EXPORT
+void objc2_VTCompressionSessionInvalidate(void *session) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  VTCompressionSessionInvalidate(session);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 int32_t objc2_VTCompressionSessionEncodeFrame(void *session, void *image_buffer, int64_t presentation_time_stamp_value, int32_t presentation_time_stamp_timescale, uint32_t presentation_time_stamp_flags, int64_t presentation_time_stamp_epoch, int64_t duration_value, int32_t duration_timescale, uint32_t duration_flags, int64_t duration_epoch, void *frame_properties, void *source_frame_refcon, void *info_flags_out) {
   objc2_struct_CMTime presentation_time_stamp;
   presentation_time_stamp.value = presentation_time_stamp_value;
@@ -1487,6 +1498,7 @@ int32_t objc2_VTCompressionSessionCompleteFrames(void *session, int64_t complete
   complete_until_presentation_time_stamp.timescale = complete_until_presentation_time_stamp_timescale;
   complete_until_presentation_time_stamp.flags = complete_until_presentation_time_stamp_flags;
   complete_until_presentation_time_stamp.epoch = complete_until_presentation_time_stamp_epoch;
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return VTCompressionSessionCompleteFrames(session, complete_until_presentation_time_stamp);
 }
 
@@ -1550,6 +1562,13 @@ void *objc2_VTDecompressionSessionCreate(void *allocator, void *video_format_des
     return 0;
   }
   return decompression_session_out;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+void objc2_VTDecompressionSessionInvalidate(void *session) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  VTDecompressionSessionInvalidate(session);
 }
 
 ///|

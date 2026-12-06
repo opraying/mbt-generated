@@ -10100,7 +10100,7 @@ pub fn vt_compression_session_create(allocator? : @CoreFoundation.CFAllocator, w
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtcompressionsessioninvalidate(_:)
 #borrow(session)
-pub extern "C" fn vt_compression_session_invalidate(session : VTCompressionSession) -> Unit = "VTCompressionSessionInvalidate"
+pub extern "C" fn vt_compression_session_invalidate(session : VTCompressionSession) -> Unit = "objc2_VTCompressionSessionInvalidate"
 
 ///|
 extern "C" fn objc2_ffi_vt_compression_session_get_type_id() -> Int64 = "VTCompressionSessionGetTypeID"
@@ -10721,7 +10721,7 @@ pub fn vt_decompression_session_create(allocator? : @CoreFoundation.CFAllocator,
 ///
 /// Docs: https://developer.apple.com/documentation/videotoolbox/vtdecompressionsessioninvalidate(_:)
 #borrow(session)
-pub extern "C" fn vt_decompression_session_invalidate(session : VTDecompressionSession) -> Unit = "VTDecompressionSessionInvalidate"
+pub extern "C" fn vt_decompression_session_invalidate(session : VTDecompressionSession) -> Unit = "objc2_VTDecompressionSessionInvalidate"
 
 ///|
 extern "C" fn objc2_ffi_vt_decompression_session_get_type_id() -> Int64 = "VTDecompressionSessionGetTypeID"

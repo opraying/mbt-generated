@@ -384,6 +384,7 @@ void objc2_WKSnapshotRefreshBackgroundTask_setTaskCompletedWithDefaultStateResto
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_WKApplicationMain(int32_t argc, void *argv, void *application_delegate_class_name) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return WKApplicationMain(argc, argv, objc2_unwrap(application_delegate_class_name));
 }
 
