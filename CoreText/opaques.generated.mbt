@@ -69,12 +69,12 @@ pub fn CTRun::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTRun? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTRun with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTRun with as_cftype(self) {
   objc2_ctrun_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTRun with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTRun with from_cftype(cf) {
   objc2_ctrun_from_cftype(cf)
 }
 
@@ -89,7 +89,7 @@ pub fn retain_ctrun(p : CTRun) -> @Objc2Runtime.CFRetained[CTRun]? {
 }
 
 ///|
-pub impl Eq for CTRun with fn equal(self, other) {
+pub impl Eq for CTRun with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -163,12 +163,12 @@ pub fn CTFont::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTFont? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFont with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTFont with as_cftype(self) {
   objc2_ctfont_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFont with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTFont with from_cftype(cf) {
   objc2_ctfont_from_cftype(cf)
 }
 
@@ -183,7 +183,7 @@ pub fn retain_ctfont(p : CTFont) -> @Objc2Runtime.CFRetained[CTFont]? {
 }
 
 ///|
-pub impl Eq for CTFont with fn equal(self, other) {
+pub impl Eq for CTFont with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -257,12 +257,12 @@ pub fn CTLine::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTLine? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTLine with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTLine with as_cftype(self) {
   objc2_ctline_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTLine with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTLine with from_cftype(cf) {
   objc2_ctline_from_cftype(cf)
 }
 
@@ -277,7 +277,7 @@ pub fn retain_ctline(p : CTLine) -> @Objc2Runtime.CFRetained[CTLine]? {
 }
 
 ///|
-pub impl Eq for CTLine with fn equal(self, other) {
+pub impl Eq for CTLine with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -351,19 +351,17 @@ pub fn CTFrame::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTFrame? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFrame with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTFrame with as_cftype(self) {
   objc2_ctframe_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFrame with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTFrame with from_cftype(cf) {
   objc2_ctframe_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctframe_retained(
-  p : CTFrame,
-) -> @Objc2Runtime.CFRetained[CTFrame]? {
+pub fn adopt_ctframe_retained(p : CTFrame) -> @Objc2Runtime.CFRetained[CTFrame]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -373,7 +371,7 @@ pub fn retain_ctframe(p : CTFrame) -> @Objc2Runtime.CFRetained[CTFrame]? {
 }
 
 ///|
-pub impl Eq for CTFrame with fn equal(self, other) {
+pub impl Eq for CTFrame with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -424,9 +422,7 @@ extern "C" fn objc2_cttexttab_to_cftype(p : CTTextTab) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cttexttab_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTTextTab = "objc2_assume_object"
+extern "C" fn objc2_cttexttab_from_cftype(p : @Objc2Runtime.CFType) -> CTTextTab = "objc2_assume_object"
 
 ///|
 pub fn CTTextTab::as_cftype(self : CTTextTab) -> @Objc2Runtime.CFType {
@@ -449,19 +445,17 @@ pub fn CTTextTab::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTTextTab? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTTextTab with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTTextTab with as_cftype(self) {
   objc2_cttexttab_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTTextTab with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTTextTab with from_cftype(cf) {
   objc2_cttexttab_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cttexttab_retained(
-  p : CTTextTab,
-) -> @Objc2Runtime.CFRetained[CTTextTab]? {
+pub fn adopt_cttexttab_retained(p : CTTextTab) -> @Objc2Runtime.CFRetained[CTTextTab]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -471,7 +465,7 @@ pub fn retain_cttexttab(p : CTTextTab) -> @Objc2Runtime.CFRetained[CTTextTab]? {
 }
 
 ///|
-pub impl Eq for CTTextTab with fn equal(self, other) {
+pub impl Eq for CTTextTab with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -518,15 +512,11 @@ pub fn CTGlyphInfo::from_ptr(p : @Objc2Runtime.Ptr) -> CTGlyphInfo {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctglyphinfo_to_cftype(
-  p : CTGlyphInfo,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_ctglyphinfo_to_cftype(p : CTGlyphInfo) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctglyphinfo_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTGlyphInfo = "objc2_assume_object"
+extern "C" fn objc2_ctglyphinfo_from_cftype(p : @Objc2Runtime.CFType) -> CTGlyphInfo = "objc2_assume_object"
 
 ///|
 pub fn CTGlyphInfo::as_cftype(self : CTGlyphInfo) -> @Objc2Runtime.CFType {
@@ -549,31 +539,27 @@ pub fn CTGlyphInfo::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTGlyphInfo? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTGlyphInfo with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTGlyphInfo with as_cftype(self) {
   objc2_ctglyphinfo_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTGlyphInfo with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTGlyphInfo with from_cftype(cf) {
   objc2_ctglyphinfo_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctglyphinfo_retained(
-  p : CTGlyphInfo,
-) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
+pub fn adopt_ctglyphinfo_retained(p : CTGlyphInfo) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_ctglyphinfo(
-  p : CTGlyphInfo,
-) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
+pub fn retain_ctglyphinfo(p : CTGlyphInfo) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTGlyphInfo with fn equal(self, other) {
+pub impl Eq for CTGlyphInfo with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -606,9 +592,7 @@ extern "C" fn objc2_cttypesetter_to_ptr(p : CTTypesetter) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cttypesetter_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTTypesetter = "objc2_assume_object"
+extern "C" fn objc2_cttypesetter_from_ptr(p : @Objc2Runtime.Ptr) -> CTTypesetter = "objc2_assume_object"
 
 ///|
 pub fn CTTypesetter::as_ptr(self : CTTypesetter) -> @Objc2Runtime.Ptr {
@@ -622,15 +606,11 @@ pub fn CTTypesetter::from_ptr(p : @Objc2Runtime.Ptr) -> CTTypesetter {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cttypesetter_to_cftype(
-  p : CTTypesetter,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cttypesetter_to_cftype(p : CTTypesetter) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cttypesetter_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTTypesetter = "objc2_assume_object"
+extern "C" fn objc2_cttypesetter_from_cftype(p : @Objc2Runtime.CFType) -> CTTypesetter = "objc2_assume_object"
 
 ///|
 pub fn CTTypesetter::as_cftype(self : CTTypesetter) -> @Objc2Runtime.CFType {
@@ -644,9 +624,7 @@ pub fn CTTypesetter::from_cftype(cf : @Objc2Runtime.CFType) -> CTTypesetter {
 
 ///|
 /// `Some` when `cf` really is a CTTypesetter (`CTTypesetterGetTypeID`).
-pub fn CTTypesetter::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTTypesetter? {
+pub fn CTTypesetter::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTTypesetter? {
   if @Objc2Runtime.cf_is_type(cf, b"CTTypesetterGetTypeID") {
     Some(objc2_cttypesetter_from_cftype(cf))
   } else {
@@ -655,31 +633,27 @@ pub fn CTTypesetter::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTTypesetter with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTTypesetter with as_cftype(self) {
   objc2_cttypesetter_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTTypesetter with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTTypesetter with from_cftype(cf) {
   objc2_cttypesetter_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cttypesetter_retained(
-  p : CTTypesetter,
-) -> @Objc2Runtime.CFRetained[CTTypesetter]? {
+pub fn adopt_cttypesetter_retained(p : CTTypesetter) -> @Objc2Runtime.CFRetained[CTTypesetter]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cttypesetter(
-  p : CTTypesetter,
-) -> @Objc2Runtime.CFRetained[CTTypesetter]? {
+pub fn retain_cttypesetter(p : CTTypesetter) -> @Objc2Runtime.CFRetained[CTTypesetter]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTTypesetter with fn equal(self, other) {
+pub impl Eq for CTTypesetter with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -708,15 +682,11 @@ pub fn adopt_ctframesetter(p : CTFramesetter) -> CTFramesetter? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctframesetter_to_ptr(
-  p : CTFramesetter,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ctframesetter_to_ptr(p : CTFramesetter) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctframesetter_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTFramesetter = "objc2_assume_object"
+extern "C" fn objc2_ctframesetter_from_ptr(p : @Objc2Runtime.Ptr) -> CTFramesetter = "objc2_assume_object"
 
 ///|
 pub fn CTFramesetter::as_ptr(self : CTFramesetter) -> @Objc2Runtime.Ptr {
@@ -730,15 +700,11 @@ pub fn CTFramesetter::from_ptr(p : @Objc2Runtime.Ptr) -> CTFramesetter {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctframesetter_to_cftype(
-  p : CTFramesetter,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_ctframesetter_to_cftype(p : CTFramesetter) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctframesetter_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTFramesetter = "objc2_assume_object"
+extern "C" fn objc2_ctframesetter_from_cftype(p : @Objc2Runtime.CFType) -> CTFramesetter = "objc2_assume_object"
 
 ///|
 pub fn CTFramesetter::as_cftype(self : CTFramesetter) -> @Objc2Runtime.CFType {
@@ -752,9 +718,7 @@ pub fn CTFramesetter::from_cftype(cf : @Objc2Runtime.CFType) -> CTFramesetter {
 
 ///|
 /// `Some` when `cf` really is a CTFramesetter (`CTFramesetterGetTypeID`).
-pub fn CTFramesetter::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTFramesetter? {
+pub fn CTFramesetter::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTFramesetter? {
   if @Objc2Runtime.cf_is_type(cf, b"CTFramesetterGetTypeID") {
     Some(objc2_ctframesetter_from_cftype(cf))
   } else {
@@ -763,31 +727,27 @@ pub fn CTFramesetter::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFramesetter with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTFramesetter with as_cftype(self) {
   objc2_ctframesetter_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFramesetter with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTFramesetter with from_cftype(cf) {
   objc2_ctframesetter_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctframesetter_retained(
-  p : CTFramesetter,
-) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
+pub fn adopt_ctframesetter_retained(p : CTFramesetter) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_ctframesetter(
-  p : CTFramesetter,
-) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
+pub fn retain_ctframesetter(p : CTFramesetter) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTFramesetter with fn equal(self, other) {
+pub impl Eq for CTFramesetter with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -816,15 +776,11 @@ pub fn adopt_ctrundelegate(p : CTRunDelegate) -> CTRunDelegate? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctrundelegate_to_ptr(
-  p : CTRunDelegate,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ctrundelegate_to_ptr(p : CTRunDelegate) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctrundelegate_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTRunDelegate = "objc2_assume_object"
+extern "C" fn objc2_ctrundelegate_from_ptr(p : @Objc2Runtime.Ptr) -> CTRunDelegate = "objc2_assume_object"
 
 ///|
 pub fn CTRunDelegate::as_ptr(self : CTRunDelegate) -> @Objc2Runtime.Ptr {
@@ -838,15 +794,11 @@ pub fn CTRunDelegate::from_ptr(p : @Objc2Runtime.Ptr) -> CTRunDelegate {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctrundelegate_to_cftype(
-  p : CTRunDelegate,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_ctrundelegate_to_cftype(p : CTRunDelegate) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctrundelegate_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTRunDelegate = "objc2_assume_object"
+extern "C" fn objc2_ctrundelegate_from_cftype(p : @Objc2Runtime.CFType) -> CTRunDelegate = "objc2_assume_object"
 
 ///|
 pub fn CTRunDelegate::as_cftype(self : CTRunDelegate) -> @Objc2Runtime.CFType {
@@ -860,9 +812,7 @@ pub fn CTRunDelegate::from_cftype(cf : @Objc2Runtime.CFType) -> CTRunDelegate {
 
 ///|
 /// `Some` when `cf` really is a CTRunDelegate (`CTRunDelegateGetTypeID`).
-pub fn CTRunDelegate::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTRunDelegate? {
+pub fn CTRunDelegate::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTRunDelegate? {
   if @Objc2Runtime.cf_is_type(cf, b"CTRunDelegateGetTypeID") {
     Some(objc2_ctrundelegate_from_cftype(cf))
   } else {
@@ -871,31 +821,27 @@ pub fn CTRunDelegate::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTRunDelegate with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTRunDelegate with as_cftype(self) {
   objc2_ctrundelegate_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTRunDelegate with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTRunDelegate with from_cftype(cf) {
   objc2_ctrundelegate_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctrundelegate_retained(
-  p : CTRunDelegate,
-) -> @Objc2Runtime.CFRetained[CTRunDelegate]? {
+pub fn adopt_ctrundelegate_retained(p : CTRunDelegate) -> @Objc2Runtime.CFRetained[CTRunDelegate]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_ctrundelegate(
-  p : CTRunDelegate,
-) -> @Objc2Runtime.CFRetained[CTRunDelegate]? {
+pub fn retain_ctrundelegate(p : CTRunDelegate) -> @Objc2Runtime.CFRetained[CTRunDelegate]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTRunDelegate with fn equal(self, other) {
+pub impl Eq for CTRunDelegate with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -924,15 +870,11 @@ pub fn adopt_ctfontcollection(p : CTFontCollection) -> CTFontCollection? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctfontcollection_to_ptr(
-  p : CTFontCollection,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ctfontcollection_to_ptr(p : CTFontCollection) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctfontcollection_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTFontCollection = "objc2_assume_object"
+extern "C" fn objc2_ctfontcollection_from_ptr(p : @Objc2Runtime.Ptr) -> CTFontCollection = "objc2_assume_object"
 
 ///|
 pub fn CTFontCollection::as_ptr(self : CTFontCollection) -> @Objc2Runtime.Ptr {
@@ -946,35 +888,25 @@ pub fn CTFontCollection::from_ptr(p : @Objc2Runtime.Ptr) -> CTFontCollection {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctfontcollection_to_cftype(
-  p : CTFontCollection,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_ctfontcollection_to_cftype(p : CTFontCollection) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctfontcollection_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTFontCollection = "objc2_assume_object"
+extern "C" fn objc2_ctfontcollection_from_cftype(p : @Objc2Runtime.CFType) -> CTFontCollection = "objc2_assume_object"
 
 ///|
-pub fn CTFontCollection::as_cftype(
-  self : CTFontCollection,
-) -> @Objc2Runtime.CFType {
+pub fn CTFontCollection::as_cftype(self : CTFontCollection) -> @Objc2Runtime.CFType {
   objc2_ctfontcollection_to_cftype(self)
 }
 
 ///|
-pub fn CTFontCollection::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTFontCollection {
+pub fn CTFontCollection::from_cftype(cf : @Objc2Runtime.CFType) -> CTFontCollection {
   objc2_ctfontcollection_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CTFontCollection (`CTFontCollectionGetTypeID`).
-pub fn CTFontCollection::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTFontCollection? {
+pub fn CTFontCollection::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTFontCollection? {
   if @Objc2Runtime.cf_is_type(cf, b"CTFontCollectionGetTypeID") {
     Some(objc2_ctfontcollection_from_cftype(cf))
   } else {
@@ -983,31 +915,27 @@ pub fn CTFontCollection::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFontCollection with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTFontCollection with as_cftype(self) {
   objc2_ctfontcollection_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFontCollection with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTFontCollection with from_cftype(cf) {
   objc2_ctfontcollection_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctfontcollection_retained(
-  p : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
+pub fn adopt_ctfontcollection_retained(p : CTFontCollection) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_ctfontcollection(
-  p : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
+pub fn retain_ctfontcollection(p : CTFontCollection) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTFontCollection with fn equal(self, other) {
+pub impl Eq for CTFontCollection with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1036,15 +964,11 @@ pub fn adopt_ctfontdescriptor(p : CTFontDescriptor) -> CTFontDescriptor? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctfontdescriptor_to_ptr(
-  p : CTFontDescriptor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ctfontdescriptor_to_ptr(p : CTFontDescriptor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctfontdescriptor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTFontDescriptor = "objc2_assume_object"
+extern "C" fn objc2_ctfontdescriptor_from_ptr(p : @Objc2Runtime.Ptr) -> CTFontDescriptor = "objc2_assume_object"
 
 ///|
 pub fn CTFontDescriptor::as_ptr(self : CTFontDescriptor) -> @Objc2Runtime.Ptr {
@@ -1058,35 +982,25 @@ pub fn CTFontDescriptor::from_ptr(p : @Objc2Runtime.Ptr) -> CTFontDescriptor {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctfontdescriptor_to_cftype(
-  p : CTFontDescriptor,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_ctfontdescriptor_to_cftype(p : CTFontDescriptor) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctfontdescriptor_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTFontDescriptor = "objc2_assume_object"
+extern "C" fn objc2_ctfontdescriptor_from_cftype(p : @Objc2Runtime.CFType) -> CTFontDescriptor = "objc2_assume_object"
 
 ///|
-pub fn CTFontDescriptor::as_cftype(
-  self : CTFontDescriptor,
-) -> @Objc2Runtime.CFType {
+pub fn CTFontDescriptor::as_cftype(self : CTFontDescriptor) -> @Objc2Runtime.CFType {
   objc2_ctfontdescriptor_to_cftype(self)
 }
 
 ///|
-pub fn CTFontDescriptor::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTFontDescriptor {
+pub fn CTFontDescriptor::from_cftype(cf : @Objc2Runtime.CFType) -> CTFontDescriptor {
   objc2_ctfontdescriptor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CTFontDescriptor (`CTFontDescriptorGetTypeID`).
-pub fn CTFontDescriptor::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTFontDescriptor? {
+pub fn CTFontDescriptor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTFontDescriptor? {
   if @Objc2Runtime.cf_is_type(cf, b"CTFontDescriptorGetTypeID") {
     Some(objc2_ctfontdescriptor_from_cftype(cf))
   } else {
@@ -1095,31 +1009,27 @@ pub fn CTFontDescriptor::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFontDescriptor with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTFontDescriptor with as_cftype(self) {
   objc2_ctfontdescriptor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTFontDescriptor with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTFontDescriptor with from_cftype(cf) {
   objc2_ctfontdescriptor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctfontdescriptor_retained(
-  p : CTFontDescriptor,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn adopt_ctfontdescriptor_retained(p : CTFontDescriptor) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_ctfontdescriptor(
-  p : CTFontDescriptor,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn retain_ctfontdescriptor(p : CTFontDescriptor) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTFontDescriptor with fn equal(self, other) {
+pub impl Eq for CTFontDescriptor with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1148,15 +1058,11 @@ pub fn adopt_ctparagraphstyle(p : CTParagraphStyle) -> CTParagraphStyle? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctparagraphstyle_to_ptr(
-  p : CTParagraphStyle,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ctparagraphstyle_to_ptr(p : CTParagraphStyle) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctparagraphstyle_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTParagraphStyle = "objc2_assume_object"
+extern "C" fn objc2_ctparagraphstyle_from_ptr(p : @Objc2Runtime.Ptr) -> CTParagraphStyle = "objc2_assume_object"
 
 ///|
 pub fn CTParagraphStyle::as_ptr(self : CTParagraphStyle) -> @Objc2Runtime.Ptr {
@@ -1170,35 +1076,25 @@ pub fn CTParagraphStyle::from_ptr(p : @Objc2Runtime.Ptr) -> CTParagraphStyle {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctparagraphstyle_to_cftype(
-  p : CTParagraphStyle,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_ctparagraphstyle_to_cftype(p : CTParagraphStyle) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctparagraphstyle_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTParagraphStyle = "objc2_assume_object"
+extern "C" fn objc2_ctparagraphstyle_from_cftype(p : @Objc2Runtime.CFType) -> CTParagraphStyle = "objc2_assume_object"
 
 ///|
-pub fn CTParagraphStyle::as_cftype(
-  self : CTParagraphStyle,
-) -> @Objc2Runtime.CFType {
+pub fn CTParagraphStyle::as_cftype(self : CTParagraphStyle) -> @Objc2Runtime.CFType {
   objc2_ctparagraphstyle_to_cftype(self)
 }
 
 ///|
-pub fn CTParagraphStyle::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTParagraphStyle {
+pub fn CTParagraphStyle::from_cftype(cf : @Objc2Runtime.CFType) -> CTParagraphStyle {
   objc2_ctparagraphstyle_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CTParagraphStyle (`CTParagraphStyleGetTypeID`).
-pub fn CTParagraphStyle::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTParagraphStyle? {
+pub fn CTParagraphStyle::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTParagraphStyle? {
   if @Objc2Runtime.cf_is_type(cf, b"CTParagraphStyleGetTypeID") {
     Some(objc2_ctparagraphstyle_from_cftype(cf))
   } else {
@@ -1207,31 +1103,27 @@ pub fn CTParagraphStyle::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTParagraphStyle with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTParagraphStyle with as_cftype(self) {
   objc2_ctparagraphstyle_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTParagraphStyle with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTParagraphStyle with from_cftype(cf) {
   objc2_ctparagraphstyle_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctparagraphstyle_retained(
-  p : CTParagraphStyle,
-) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
+pub fn adopt_ctparagraphstyle_retained(p : CTParagraphStyle) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_ctparagraphstyle(
-  p : CTParagraphStyle,
-) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
+pub fn retain_ctparagraphstyle(p : CTParagraphStyle) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTParagraphStyle with fn equal(self, other) {
+pub impl Eq for CTParagraphStyle with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1260,15 +1152,11 @@ pub fn adopt_ctrubyannotation(p : CTRubyAnnotation) -> CTRubyAnnotation? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctrubyannotation_to_ptr(
-  p : CTRubyAnnotation,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ctrubyannotation_to_ptr(p : CTRubyAnnotation) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctrubyannotation_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTRubyAnnotation = "objc2_assume_object"
+extern "C" fn objc2_ctrubyannotation_from_ptr(p : @Objc2Runtime.Ptr) -> CTRubyAnnotation = "objc2_assume_object"
 
 ///|
 pub fn CTRubyAnnotation::as_ptr(self : CTRubyAnnotation) -> @Objc2Runtime.Ptr {
@@ -1282,35 +1170,25 @@ pub fn CTRubyAnnotation::from_ptr(p : @Objc2Runtime.Ptr) -> CTRubyAnnotation {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctrubyannotation_to_cftype(
-  p : CTRubyAnnotation,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_ctrubyannotation_to_cftype(p : CTRubyAnnotation) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctrubyannotation_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTRubyAnnotation = "objc2_assume_object"
+extern "C" fn objc2_ctrubyannotation_from_cftype(p : @Objc2Runtime.CFType) -> CTRubyAnnotation = "objc2_assume_object"
 
 ///|
-pub fn CTRubyAnnotation::as_cftype(
-  self : CTRubyAnnotation,
-) -> @Objc2Runtime.CFType {
+pub fn CTRubyAnnotation::as_cftype(self : CTRubyAnnotation) -> @Objc2Runtime.CFType {
   objc2_ctrubyannotation_to_cftype(self)
 }
 
 ///|
-pub fn CTRubyAnnotation::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTRubyAnnotation {
+pub fn CTRubyAnnotation::from_cftype(cf : @Objc2Runtime.CFType) -> CTRubyAnnotation {
   objc2_ctrubyannotation_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CTRubyAnnotation (`CTRubyAnnotationGetTypeID`).
-pub fn CTRubyAnnotation::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTRubyAnnotation? {
+pub fn CTRubyAnnotation::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTRubyAnnotation? {
   if @Objc2Runtime.cf_is_type(cf, b"CTRubyAnnotationGetTypeID") {
     Some(objc2_ctrubyannotation_from_cftype(cf))
   } else {
@@ -1319,31 +1197,27 @@ pub fn CTRubyAnnotation::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTRubyAnnotation with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CTRubyAnnotation with as_cftype(self) {
   objc2_ctrubyannotation_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTRubyAnnotation with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CTRubyAnnotation with from_cftype(cf) {
   objc2_ctrubyannotation_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctrubyannotation_retained(
-  p : CTRubyAnnotation,
-) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
+pub fn adopt_ctrubyannotation_retained(p : CTRubyAnnotation) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_ctrubyannotation(
-  p : CTRubyAnnotation,
-) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
+pub fn retain_ctrubyannotation(p : CTRubyAnnotation) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTRubyAnnotation with fn equal(self, other) {
+pub impl Eq for CTRubyAnnotation with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1359,14 +1233,10 @@ pub extern "C" fn null_ctmutablefontcollection() -> CTMutableFontCollection = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctmutablefontcollection_is_null(
-  p : CTMutableFontCollection,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_ctmutablefontcollection_is_null(p : CTMutableFontCollection) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_ctmutablefontcollection(
-  p : CTMutableFontCollection,
-) -> CTMutableFontCollection? {
+pub fn adopt_ctmutablefontcollection(p : CTMutableFontCollection) -> CTMutableFontCollection? {
   if objc2_ctmutablefontcollection_is_null(p) {
     None
   } else {
@@ -1376,74 +1246,52 @@ pub fn adopt_ctmutablefontcollection(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctmutablefontcollection_to_ptr(
-  p : CTMutableFontCollection,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ctmutablefontcollection_to_ptr(p : CTMutableFontCollection) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctmutablefontcollection_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTMutableFontCollection = "objc2_assume_object"
+extern "C" fn objc2_ctmutablefontcollection_from_ptr(p : @Objc2Runtime.Ptr) -> CTMutableFontCollection = "objc2_assume_object"
 
 ///|
-pub fn CTMutableFontCollection::as_ptr(
-  self : CTMutableFontCollection,
-) -> @Objc2Runtime.Ptr {
+pub fn CTMutableFontCollection::as_ptr(self : CTMutableFontCollection) -> @Objc2Runtime.Ptr {
   objc2_ctmutablefontcollection_to_ptr(self)
 }
 
 ///|
-pub fn CTMutableFontCollection::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CTMutableFontCollection {
+pub fn CTMutableFontCollection::from_ptr(p : @Objc2Runtime.Ptr) -> CTMutableFontCollection {
   objc2_ctmutablefontcollection_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctmutablefontcollection_to_ctfontcollection(
-  p : CTMutableFontCollection,
-) -> CTFontCollection = "objc2_assume_object"
+extern "C" fn objc2_ctmutablefontcollection_to_ctfontcollection(p : CTMutableFontCollection) -> CTFontCollection = "objc2_assume_object"
 
 ///|
-pub fn CTMutableFontCollection::as_ctfontcollection(
-  self : CTMutableFontCollection,
-) -> CTFontCollection {
+pub fn CTMutableFontCollection::as_ctfontcollection(self : CTMutableFontCollection) -> CTFontCollection {
   objc2_ctmutablefontcollection_to_ctfontcollection(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctmutablefontcollection_to_cftype(
-  p : CTMutableFontCollection,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_ctmutablefontcollection_to_cftype(p : CTMutableFontCollection) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ctmutablefontcollection_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CTMutableFontCollection = "objc2_assume_object"
+extern "C" fn objc2_ctmutablefontcollection_from_cftype(p : @Objc2Runtime.CFType) -> CTMutableFontCollection = "objc2_assume_object"
 
 ///|
-pub fn CTMutableFontCollection::as_cftype(
-  self : CTMutableFontCollection,
-) -> @Objc2Runtime.CFType {
+pub fn CTMutableFontCollection::as_cftype(self : CTMutableFontCollection) -> @Objc2Runtime.CFType {
   objc2_ctmutablefontcollection_to_cftype(self)
 }
 
 ///|
-pub fn CTMutableFontCollection::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTMutableFontCollection {
+pub fn CTMutableFontCollection::from_cftype(cf : @Objc2Runtime.CFType) -> CTMutableFontCollection {
   objc2_ctmutablefontcollection_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CTMutableFontCollection (`CTFontCollectionGetTypeID`).
-pub fn CTMutableFontCollection::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CTMutableFontCollection? {
+pub fn CTMutableFontCollection::try_from_cftype(cf : @Objc2Runtime.CFType) -> CTMutableFontCollection? {
   if @Objc2Runtime.cf_is_type(cf, b"CTFontCollectionGetTypeID") {
     Some(objc2_ctmutablefontcollection_from_cftype(cf))
   } else {
@@ -1452,37 +1300,30 @@ pub fn CTMutableFontCollection::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTMutableFontCollection with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CTMutableFontCollection with as_cftype(self) {
   objc2_ctmutablefontcollection_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CTMutableFontCollection with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CTMutableFontCollection with from_cftype(cf) {
   objc2_ctmutablefontcollection_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_ctmutablefontcollection_retained(
-  p : CTMutableFontCollection,
-) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? {
+pub fn adopt_ctmutablefontcollection_retained(p : CTMutableFontCollection) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_ctmutablefontcollection(
-  p : CTMutableFontCollection,
-) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? {
+pub fn retain_ctmutablefontcollection(p : CTMutableFontCollection) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CTMutableFontCollection with fn equal(self, other) {
+pub impl Eq for CTMutableFontCollection with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend CTMutableFontCollection with Eq::{equal, not_equal}
+

@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -47,7 +44,7 @@ pub fn ClDeviceId::from_ptr(p : @Objc2Runtime.Ptr) -> ClDeviceId {
 }
 
 ///|
-pub impl Eq for ClDeviceId with fn equal(self, other) {
+pub impl Eq for ClDeviceId with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -76,15 +73,11 @@ pub fn adopt_cglcontextobj(p : CGLContextObj) -> CGLContextObj? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglcontextobj_to_ptr(
-  p : CGLContextObj,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cglcontextobj_to_ptr(p : CGLContextObj) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglcontextobj_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGLContextObj = "objc2_assume_object"
+extern "C" fn objc2_cglcontextobj_from_ptr(p : @Objc2Runtime.Ptr) -> CGLContextObj = "objc2_assume_object"
 
 ///|
 pub fn CGLContextObj::as_ptr(self : CGLContextObj) -> @Objc2Runtime.Ptr {
@@ -97,7 +90,7 @@ pub fn CGLContextObj::from_ptr(p : @Objc2Runtime.Ptr) -> CGLContextObj {
 }
 
 ///|
-pub impl Eq for CGLContextObj with fn equal(self, other) {
+pub impl Eq for CGLContextObj with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -126,15 +119,11 @@ pub fn adopt_cglpbufferobj(p : CGLPBufferObj) -> CGLPBufferObj? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglpbufferobj_to_ptr(
-  p : CGLPBufferObj,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cglpbufferobj_to_ptr(p : CGLPBufferObj) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglpbufferobj_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGLPBufferObj = "objc2_assume_object"
+extern "C" fn objc2_cglpbufferobj_from_ptr(p : @Objc2Runtime.Ptr) -> CGLPBufferObj = "objc2_assume_object"
 
 ///|
 pub fn CGLPBufferObj::as_ptr(self : CGLPBufferObj) -> @Objc2Runtime.Ptr {
@@ -147,7 +136,7 @@ pub fn CGLPBufferObj::from_ptr(p : @Objc2Runtime.Ptr) -> CGLPBufferObj {
 }
 
 ///|
-pub impl Eq for CGLPBufferObj with fn equal(self, other) {
+pub impl Eq for CGLPBufferObj with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -176,15 +165,11 @@ pub fn adopt_cglsharegroupobj(p : CGLShareGroupObj) -> CGLShareGroupObj? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglsharegroupobj_to_ptr(
-  p : CGLShareGroupObj,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cglsharegroupobj_to_ptr(p : CGLShareGroupObj) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglsharegroupobj_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGLShareGroupObj = "objc2_assume_object"
+extern "C" fn objc2_cglsharegroupobj_from_ptr(p : @Objc2Runtime.Ptr) -> CGLShareGroupObj = "objc2_assume_object"
 
 ///|
 pub fn CGLShareGroupObj::as_ptr(self : CGLShareGroupObj) -> @Objc2Runtime.Ptr {
@@ -197,7 +182,7 @@ pub fn CGLShareGroupObj::from_ptr(p : @Objc2Runtime.Ptr) -> CGLShareGroupObj {
 }
 
 ///|
-pub impl Eq for CGLShareGroupObj with fn equal(self, other) {
+pub impl Eq for CGLShareGroupObj with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -226,15 +211,11 @@ pub fn adopt_cglpixelformatobj(p : CGLPixelFormatObj) -> CGLPixelFormatObj? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglpixelformatobj_to_ptr(
-  p : CGLPixelFormatObj,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cglpixelformatobj_to_ptr(p : CGLPixelFormatObj) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglpixelformatobj_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGLPixelFormatObj = "objc2_assume_object"
+extern "C" fn objc2_cglpixelformatobj_from_ptr(p : @Objc2Runtime.Ptr) -> CGLPixelFormatObj = "objc2_assume_object"
 
 ///|
 pub fn CGLPixelFormatObj::as_ptr(self : CGLPixelFormatObj) -> @Objc2Runtime.Ptr {
@@ -247,7 +228,7 @@ pub fn CGLPixelFormatObj::from_ptr(p : @Objc2Runtime.Ptr) -> CGLPixelFormatObj {
 }
 
 ///|
-pub impl Eq for CGLPixelFormatObj with fn equal(self, other) {
+pub impl Eq for CGLPixelFormatObj with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -276,34 +257,27 @@ pub fn adopt_cglrendererinfoobj(p : CGLRendererInfoObj) -> CGLRendererInfoObj? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglrendererinfoobj_to_ptr(
-  p : CGLRendererInfoObj,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cglrendererinfoobj_to_ptr(p : CGLRendererInfoObj) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cglrendererinfoobj_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGLRendererInfoObj = "objc2_assume_object"
+extern "C" fn objc2_cglrendererinfoobj_from_ptr(p : @Objc2Runtime.Ptr) -> CGLRendererInfoObj = "objc2_assume_object"
 
 ///|
-pub fn CGLRendererInfoObj::as_ptr(
-  self : CGLRendererInfoObj,
-) -> @Objc2Runtime.Ptr {
+pub fn CGLRendererInfoObj::as_ptr(self : CGLRendererInfoObj) -> @Objc2Runtime.Ptr {
   objc2_cglrendererinfoobj_to_ptr(self)
 }
 
 ///|
-pub fn CGLRendererInfoObj::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CGLRendererInfoObj {
+pub fn CGLRendererInfoObj::from_ptr(p : @Objc2Runtime.Ptr) -> CGLRendererInfoObj {
   objc2_cglrendererinfoobj_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CGLRendererInfoObj with fn equal(self, other) {
+pub impl Eq for CGLRendererInfoObj with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend CGLRendererInfoObj with Eq::{equal, not_equal}
+

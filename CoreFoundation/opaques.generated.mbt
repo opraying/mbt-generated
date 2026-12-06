@@ -69,12 +69,12 @@ pub fn CFBag::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFBag? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBag with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFBag with as_cftype(self) {
   objc2_cfbag_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBag with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFBag with from_cftype(cf) {
   objc2_cfbag_from_cftype(cf)
 }
 
@@ -89,7 +89,7 @@ pub fn retain_cfbag(p : CFBag) -> @Objc2Runtime.CFRetained[CFBag]? {
 }
 
 ///|
-pub impl Eq for CFBag with fn equal(self, other) {
+pub impl Eq for CFBag with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -163,12 +163,12 @@ pub fn CFSet::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFSet? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFSet with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFSet with as_cftype(self) {
   objc2_cfset_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFSet with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFSet with from_cftype(cf) {
   objc2_cfset_from_cftype(cf)
 }
 
@@ -183,7 +183,7 @@ pub fn retain_cfset(p : CFSet) -> @Objc2Runtime.CFRetained[CFSet]? {
 }
 
 ///|
-pub impl Eq for CFSet with fn equal(self, other) {
+pub impl Eq for CFSet with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -257,12 +257,12 @@ pub fn CFURL::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFURL? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFURL with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFURL with as_cftype(self) {
   objc2_cfurl_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFURL with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFURL with from_cftype(cf) {
   objc2_cfurl_from_cftype(cf)
 }
 
@@ -277,7 +277,7 @@ pub fn retain_cfurl(p : CFURL) -> @Objc2Runtime.CFRetained[CFURL]? {
 }
 
 ///|
-pub impl Eq for CFURL with fn equal(self, other) {
+pub impl Eq for CFURL with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -351,12 +351,12 @@ pub fn CFData::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFData? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFData with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFData with as_cftype(self) {
   objc2_cfdata_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFData with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFData with from_cftype(cf) {
   objc2_cfdata_from_cftype(cf)
 }
 
@@ -371,7 +371,7 @@ pub fn retain_cfdata(p : CFData) -> @Objc2Runtime.CFRetained[CFData]? {
 }
 
 ///|
-pub impl Eq for CFData with fn equal(self, other) {
+pub impl Eq for CFData with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -445,12 +445,12 @@ pub fn CFDate::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFDate? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFDate with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFDate with as_cftype(self) {
   objc2_cfdate_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFDate with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFDate with from_cftype(cf) {
   objc2_cfdate_from_cftype(cf)
 }
 
@@ -465,7 +465,7 @@ pub fn retain_cfdate(p : CFDate) -> @Objc2Runtime.CFRetained[CFDate]? {
 }
 
 ///|
-pub impl Eq for CFDate with fn equal(self, other) {
+pub impl Eq for CFDate with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -539,12 +539,12 @@ pub fn CFNull::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNull? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNull with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFNull with as_cftype(self) {
   objc2_cfnull_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNull with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFNull with from_cftype(cf) {
   objc2_cfnull_from_cftype(cf)
 }
 
@@ -559,7 +559,7 @@ pub fn retain_cfnull(p : CFNull) -> @Objc2Runtime.CFRetained[CFNull]? {
 }
 
 ///|
-pub impl Eq for CFNull with fn equal(self, other) {
+pub impl Eq for CFNull with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -633,12 +633,12 @@ pub fn CFTree::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFTree? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFTree with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFTree with as_cftype(self) {
   objc2_cftree_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFTree with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFTree with from_cftype(cf) {
   objc2_cftree_from_cftype(cf)
 }
 
@@ -653,7 +653,7 @@ pub fn retain_cftree(p : CFTree) -> @Objc2Runtime.CFRetained[CFTree]? {
 }
 
 ///|
-pub impl Eq for CFTree with fn equal(self, other) {
+pub impl Eq for CFTree with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -727,12 +727,12 @@ pub fn CFUUID::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFUUID? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFUUID with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFUUID with as_cftype(self) {
   objc2_cfuuid_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFUUID with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFUUID with from_cftype(cf) {
   objc2_cfuuid_from_cftype(cf)
 }
 
@@ -747,7 +747,7 @@ pub fn retain_cfuuid(p : CFUUID) -> @Objc2Runtime.CFRetained[CFUUID]? {
 }
 
 ///|
-pub impl Eq for CFUUID with fn equal(self, other) {
+pub impl Eq for CFUUID with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -821,19 +821,17 @@ pub fn CFArray::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFArray? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFArray with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFArray with as_cftype(self) {
   objc2_cfarray_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFArray with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFArray with from_cftype(cf) {
   objc2_cfarray_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfarray_retained(
-  p : CFArray,
-) -> @Objc2Runtime.CFRetained[CFArray]? {
+pub fn adopt_cfarray_retained(p : CFArray) -> @Objc2Runtime.CFRetained[CFArray]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -843,7 +841,7 @@ pub fn retain_cfarray(p : CFArray) -> @Objc2Runtime.CFRetained[CFArray]? {
 }
 
 ///|
-pub impl Eq for CFArray with fn equal(self, other) {
+pub impl Eq for CFArray with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -917,19 +915,17 @@ pub fn CFError::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFError? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFError with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFError with as_cftype(self) {
   objc2_cferror_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFError with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFError with from_cftype(cf) {
   objc2_cferror_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cferror_retained(
-  p : CFError,
-) -> @Objc2Runtime.CFRetained[CFError]? {
+pub fn adopt_cferror_retained(p : CFError) -> @Objc2Runtime.CFRetained[CFError]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -939,7 +935,7 @@ pub fn retain_cferror(p : CFError) -> @Objc2Runtime.CFRetained[CFError]? {
 }
 
 ///|
-pub impl Eq for CFError with fn equal(self, other) {
+pub impl Eq for CFError with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1013,19 +1009,17 @@ pub fn CFBundle::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFBundle? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBundle with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFBundle with as_cftype(self) {
   objc2_cfbundle_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBundle with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFBundle with from_cftype(cf) {
   objc2_cfbundle_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfbundle_retained(
-  p : CFBundle,
-) -> @Objc2Runtime.CFRetained[CFBundle]? {
+pub fn adopt_cfbundle_retained(p : CFBundle) -> @Objc2Runtime.CFRetained[CFBundle]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1035,7 +1029,7 @@ pub fn retain_cfbundle(p : CFBundle) -> @Objc2Runtime.CFRetained[CFBundle]? {
 }
 
 ///|
-pub impl Eq for CFBundle with fn equal(self, other) {
+pub impl Eq for CFBundle with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1109,19 +1103,17 @@ pub fn CFLocale::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFLocale? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFLocale with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFLocale with as_cftype(self) {
   objc2_cflocale_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFLocale with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFLocale with from_cftype(cf) {
   objc2_cflocale_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cflocale_retained(
-  p : CFLocale,
-) -> @Objc2Runtime.CFRetained[CFLocale]? {
+pub fn adopt_cflocale_retained(p : CFLocale) -> @Objc2Runtime.CFRetained[CFLocale]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1131,7 +1123,7 @@ pub fn retain_cflocale(p : CFLocale) -> @Objc2Runtime.CFRetained[CFLocale]? {
 }
 
 ///|
-pub impl Eq for CFLocale with fn equal(self, other) {
+pub impl Eq for CFLocale with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1205,19 +1197,17 @@ pub fn CFNumber::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNumber? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNumber with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFNumber with as_cftype(self) {
   objc2_cfnumber_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNumber with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFNumber with from_cftype(cf) {
   objc2_cfnumber_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfnumber_retained(
-  p : CFNumber,
-) -> @Objc2Runtime.CFRetained[CFNumber]? {
+pub fn adopt_cfnumber_retained(p : CFNumber) -> @Objc2Runtime.CFRetained[CFNumber]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1227,7 +1217,7 @@ pub fn retain_cfnumber(p : CFNumber) -> @Objc2Runtime.CFRetained[CFNumber]? {
 }
 
 ///|
-pub impl Eq for CFNumber with fn equal(self, other) {
+pub impl Eq for CFNumber with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1310,19 +1300,17 @@ pub fn CFPlugIn::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFPlugIn? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFPlugIn with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFPlugIn with as_cftype(self) {
   objc2_cfplugin_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFPlugIn with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFPlugIn with from_cftype(cf) {
   objc2_cfplugin_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfplugin_retained(
-  p : CFPlugIn,
-) -> @Objc2Runtime.CFRetained[CFPlugIn]? {
+pub fn adopt_cfplugin_retained(p : CFPlugIn) -> @Objc2Runtime.CFRetained[CFPlugIn]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1332,7 +1320,7 @@ pub fn retain_cfplugin(p : CFPlugIn) -> @Objc2Runtime.CFRetained[CFPlugIn]? {
 }
 
 ///|
-pub impl Eq for CFPlugIn with fn equal(self, other) {
+pub impl Eq for CFPlugIn with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1406,19 +1394,17 @@ pub fn CFSocket::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFSocket? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFSocket with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFSocket with as_cftype(self) {
   objc2_cfsocket_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFSocket with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFSocket with from_cftype(cf) {
   objc2_cfsocket_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfsocket_retained(
-  p : CFSocket,
-) -> @Objc2Runtime.CFRetained[CFSocket]? {
+pub fn adopt_cfsocket_retained(p : CFSocket) -> @Objc2Runtime.CFRetained[CFSocket]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1428,7 +1414,7 @@ pub fn retain_cfsocket(p : CFSocket) -> @Objc2Runtime.CFRetained[CFSocket]? {
 }
 
 ///|
-pub impl Eq for CFSocket with fn equal(self, other) {
+pub impl Eq for CFSocket with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1502,19 +1488,17 @@ pub fn CFString::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFString? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFString with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFString with as_cftype(self) {
   objc2_cfstring_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFString with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFString with from_cftype(cf) {
   objc2_cfstring_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfstring_retained(
-  p : CFString,
-) -> @Objc2Runtime.CFRetained[CFString]? {
+pub fn adopt_cfstring_retained(p : CFString) -> @Objc2Runtime.CFRetained[CFString]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1524,7 +1508,7 @@ pub fn retain_cfstring(p : CFString) -> @Objc2Runtime.CFRetained[CFString]? {
 }
 
 ///|
-pub impl Eq for CFString with fn equal(self, other) {
+pub impl Eq for CFString with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1575,9 +1559,7 @@ extern "C" fn objc2_cfboolean_to_cftype(p : CFBoolean) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfboolean_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFBoolean = "objc2_assume_object"
+extern "C" fn objc2_cfboolean_from_cftype(p : @Objc2Runtime.CFType) -> CFBoolean = "objc2_assume_object"
 
 ///|
 pub fn CFBoolean::as_cftype(self : CFBoolean) -> @Objc2Runtime.CFType {
@@ -1600,19 +1582,17 @@ pub fn CFBoolean::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFBoolean? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBoolean with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFBoolean with as_cftype(self) {
   objc2_cfboolean_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBoolean with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFBoolean with from_cftype(cf) {
   objc2_cfboolean_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfboolean_retained(
-  p : CFBoolean,
-) -> @Objc2Runtime.CFRetained[CFBoolean]? {
+pub fn adopt_cfboolean_retained(p : CFBoolean) -> @Objc2Runtime.CFRetained[CFBoolean]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1622,7 +1602,7 @@ pub fn retain_cfboolean(p : CFBoolean) -> @Objc2Runtime.CFRetained[CFBoolean]? {
 }
 
 ///|
-pub impl Eq for CFBoolean with fn equal(self, other) {
+pub impl Eq for CFBoolean with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1673,9 +1653,7 @@ extern "C" fn objc2_cfrunloop_to_cftype(p : CFRunLoop) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloop_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFRunLoop = "objc2_assume_object"
+extern "C" fn objc2_cfrunloop_from_cftype(p : @Objc2Runtime.CFType) -> CFRunLoop = "objc2_assume_object"
 
 ///|
 pub fn CFRunLoop::as_cftype(self : CFRunLoop) -> @Objc2Runtime.CFType {
@@ -1698,19 +1676,17 @@ pub fn CFRunLoop::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFRunLoop? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFRunLoop with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFRunLoop with as_cftype(self) {
   objc2_cfrunloop_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFRunLoop with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFRunLoop with from_cftype(cf) {
   objc2_cfrunloop_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfrunloop_retained(
-  p : CFRunLoop,
-) -> @Objc2Runtime.CFRetained[CFRunLoop]? {
+pub fn adopt_cfrunloop_retained(p : CFRunLoop) -> @Objc2Runtime.CFRetained[CFRunLoop]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1720,7 +1696,7 @@ pub fn retain_cfrunloop(p : CFRunLoop) -> @Objc2Runtime.CFRetained[CFRunLoop]? {
 }
 
 ///|
-pub impl Eq for CFRunLoop with fn equal(self, other) {
+pub impl Eq for CFRunLoop with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1771,9 +1747,7 @@ extern "C" fn objc2_cfxmlnode_to_cftype(p : CFXMLNode) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfxmlnode_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFXMLNode = "objc2_assume_object"
+extern "C" fn objc2_cfxmlnode_from_cftype(p : @Objc2Runtime.CFType) -> CFXMLNode = "objc2_assume_object"
 
 ///|
 pub fn CFXMLNode::as_cftype(self : CFXMLNode) -> @Objc2Runtime.CFType {
@@ -1796,19 +1770,17 @@ pub fn CFXMLNode::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFXMLNode? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFXMLNode with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFXMLNode with as_cftype(self) {
   objc2_cfxmlnode_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFXMLNode with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFXMLNode with from_cftype(cf) {
   objc2_cfxmlnode_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfxmlnode_retained(
-  p : CFXMLNode,
-) -> @Objc2Runtime.CFRetained[CFXMLNode]? {
+pub fn adopt_cfxmlnode_retained(p : CFXMLNode) -> @Objc2Runtime.CFRetained[CFXMLNode]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1818,7 +1790,7 @@ pub fn retain_cfxmlnode(p : CFXMLNode) -> @Objc2Runtime.CFRetained[CFXMLNode]? {
 }
 
 ///|
-pub impl Eq for CFXMLNode with fn equal(self, other) {
+pub impl Eq for CFXMLNode with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1878,9 +1850,7 @@ extern "C" fn objc2_cfxmltree_to_cftype(p : CFXMLTree) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfxmltree_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFXMLTree = "objc2_assume_object"
+extern "C" fn objc2_cfxmltree_from_cftype(p : @Objc2Runtime.CFType) -> CFXMLTree = "objc2_assume_object"
 
 ///|
 pub fn CFXMLTree::as_cftype(self : CFXMLTree) -> @Objc2Runtime.CFType {
@@ -1903,19 +1873,17 @@ pub fn CFXMLTree::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFXMLTree? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFXMLTree with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFXMLTree with as_cftype(self) {
   objc2_cfxmltree_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFXMLTree with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFXMLTree with from_cftype(cf) {
   objc2_cfxmltree_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfxmltree_retained(
-  p : CFXMLTree,
-) -> @Objc2Runtime.CFRetained[CFXMLTree]? {
+pub fn adopt_cfxmltree_retained(p : CFXMLTree) -> @Objc2Runtime.CFRetained[CFXMLTree]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1925,7 +1893,7 @@ pub fn retain_cfxmltree(p : CFXMLTree) -> @Objc2Runtime.CFRetained[CFXMLTree]? {
 }
 
 ///|
-pub impl Eq for CFXMLTree with fn equal(self, other) {
+pub impl Eq for CFXMLTree with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1972,15 +1940,11 @@ pub fn CFCalendar::from_ptr(p : @Objc2Runtime.Ptr) -> CFCalendar {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfcalendar_to_cftype(
-  p : CFCalendar,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfcalendar_to_cftype(p : CFCalendar) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfcalendar_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFCalendar = "objc2_assume_object"
+extern "C" fn objc2_cfcalendar_from_cftype(p : @Objc2Runtime.CFType) -> CFCalendar = "objc2_assume_object"
 
 ///|
 pub fn CFCalendar::as_cftype(self : CFCalendar) -> @Objc2Runtime.CFType {
@@ -2003,31 +1967,27 @@ pub fn CFCalendar::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFCalendar? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFCalendar with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFCalendar with as_cftype(self) {
   objc2_cfcalendar_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFCalendar with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFCalendar with from_cftype(cf) {
   objc2_cfcalendar_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfcalendar_retained(
-  p : CFCalendar,
-) -> @Objc2Runtime.CFRetained[CFCalendar]? {
+pub fn adopt_cfcalendar_retained(p : CFCalendar) -> @Objc2Runtime.CFRetained[CFCalendar]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfcalendar(
-  p : CFCalendar,
-) -> @Objc2Runtime.CFRetained[CFCalendar]? {
+pub fn retain_cfcalendar(p : CFCalendar) -> @Objc2Runtime.CFRetained[CFCalendar]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFCalendar with fn equal(self, other) {
+pub impl Eq for CFCalendar with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2074,15 +2034,11 @@ pub fn CFMachPort::from_ptr(p : @Objc2Runtime.Ptr) -> CFMachPort {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmachport_to_cftype(
-  p : CFMachPort,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmachport_to_cftype(p : CFMachPort) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmachport_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMachPort = "objc2_assume_object"
+extern "C" fn objc2_cfmachport_from_cftype(p : @Objc2Runtime.CFType) -> CFMachPort = "objc2_assume_object"
 
 ///|
 pub fn CFMachPort::as_cftype(self : CFMachPort) -> @Objc2Runtime.CFType {
@@ -2105,31 +2061,27 @@ pub fn CFMachPort::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMachPort? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMachPort with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMachPort with as_cftype(self) {
   objc2_cfmachport_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMachPort with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMachPort with from_cftype(cf) {
   objc2_cfmachport_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmachport_retained(
-  p : CFMachPort,
-) -> @Objc2Runtime.CFRetained[CFMachPort]? {
+pub fn adopt_cfmachport_retained(p : CFMachPort) -> @Objc2Runtime.CFRetained[CFMachPort]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmachport(
-  p : CFMachPort,
-) -> @Objc2Runtime.CFRetained[CFMachPort]? {
+pub fn retain_cfmachport(p : CFMachPort) -> @Objc2Runtime.CFRetained[CFMachPort]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMachPort with fn equal(self, other) {
+pub impl Eq for CFMachPort with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2176,15 +2128,11 @@ pub fn CFTimeZone::from_ptr(p : @Objc2Runtime.Ptr) -> CFTimeZone {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cftimezone_to_cftype(
-  p : CFTimeZone,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cftimezone_to_cftype(p : CFTimeZone) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cftimezone_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFTimeZone = "objc2_assume_object"
+extern "C" fn objc2_cftimezone_from_cftype(p : @Objc2Runtime.CFType) -> CFTimeZone = "objc2_assume_object"
 
 ///|
 pub fn CFTimeZone::as_cftype(self : CFTimeZone) -> @Objc2Runtime.CFType {
@@ -2207,31 +2155,27 @@ pub fn CFTimeZone::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFTimeZone? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFTimeZone with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFTimeZone with as_cftype(self) {
   objc2_cftimezone_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFTimeZone with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFTimeZone with from_cftype(cf) {
   objc2_cftimezone_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cftimezone_retained(
-  p : CFTimeZone,
-) -> @Objc2Runtime.CFRetained[CFTimeZone]? {
+pub fn adopt_cftimezone_retained(p : CFTimeZone) -> @Objc2Runtime.CFRetained[CFTimeZone]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cftimezone(
-  p : CFTimeZone,
-) -> @Objc2Runtime.CFRetained[CFTimeZone]? {
+pub fn retain_cftimezone(p : CFTimeZone) -> @Objc2Runtime.CFRetained[CFTimeZone]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFTimeZone with fn equal(self, other) {
+pub impl Eq for CFTimeZone with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2278,15 +2222,11 @@ pub fn CFAllocator::from_ptr(p : @Objc2Runtime.Ptr) -> CFAllocator {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfallocator_to_cftype(
-  p : CFAllocator,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfallocator_to_cftype(p : CFAllocator) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfallocator_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFAllocator = "objc2_assume_object"
+extern "C" fn objc2_cfallocator_from_cftype(p : @Objc2Runtime.CFType) -> CFAllocator = "objc2_assume_object"
 
 ///|
 pub fn CFAllocator::as_cftype(self : CFAllocator) -> @Objc2Runtime.CFType {
@@ -2309,31 +2249,27 @@ pub fn CFAllocator::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFAllocator? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFAllocator with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFAllocator with as_cftype(self) {
   objc2_cfallocator_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFAllocator with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFAllocator with from_cftype(cf) {
   objc2_cfallocator_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfallocator_retained(
-  p : CFAllocator,
-) -> @Objc2Runtime.CFRetained[CFAllocator]? {
+pub fn adopt_cfallocator_retained(p : CFAllocator) -> @Objc2Runtime.CFRetained[CFAllocator]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfallocator(
-  p : CFAllocator,
-) -> @Objc2Runtime.CFRetained[CFAllocator]? {
+pub fn retain_cfallocator(p : CFAllocator) -> @Objc2Runtime.CFRetained[CFAllocator]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFAllocator with fn equal(self, other) {
+pub impl Eq for CFAllocator with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2380,15 +2316,11 @@ pub fn CFBitVector::from_ptr(p : @Objc2Runtime.Ptr) -> CFBitVector {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfbitvector_to_cftype(
-  p : CFBitVector,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfbitvector_to_cftype(p : CFBitVector) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfbitvector_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFBitVector = "objc2_assume_object"
+extern "C" fn objc2_cfbitvector_from_cftype(p : @Objc2Runtime.CFType) -> CFBitVector = "objc2_assume_object"
 
 ///|
 pub fn CFBitVector::as_cftype(self : CFBitVector) -> @Objc2Runtime.CFType {
@@ -2411,31 +2343,27 @@ pub fn CFBitVector::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFBitVector? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBitVector with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFBitVector with as_cftype(self) {
   objc2_cfbitvector_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBitVector with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFBitVector with from_cftype(cf) {
   objc2_cfbitvector_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfbitvector_retained(
-  p : CFBitVector,
-) -> @Objc2Runtime.CFRetained[CFBitVector]? {
+pub fn adopt_cfbitvector_retained(p : CFBitVector) -> @Objc2Runtime.CFRetained[CFBitVector]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfbitvector(
-  p : CFBitVector,
-) -> @Objc2Runtime.CFRetained[CFBitVector]? {
+pub fn retain_cfbitvector(p : CFBitVector) -> @Objc2Runtime.CFRetained[CFBitVector]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFBitVector with fn equal(self, other) {
+pub impl Eq for CFBitVector with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2482,15 +2410,11 @@ pub fn CFXMLParser::from_ptr(p : @Objc2Runtime.Ptr) -> CFXMLParser {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfxmlparser_to_cftype(
-  p : CFXMLParser,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfxmlparser_to_cftype(p : CFXMLParser) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfxmlparser_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFXMLParser = "objc2_assume_object"
+extern "C" fn objc2_cfxmlparser_from_cftype(p : @Objc2Runtime.CFType) -> CFXMLParser = "objc2_assume_object"
 
 ///|
 pub fn CFXMLParser::as_cftype(self : CFXMLParser) -> @Objc2Runtime.CFType {
@@ -2513,31 +2437,27 @@ pub fn CFXMLParser::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFXMLParser? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFXMLParser with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFXMLParser with as_cftype(self) {
   objc2_cfxmlparser_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFXMLParser with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFXMLParser with from_cftype(cf) {
   objc2_cfxmlparser_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfxmlparser_retained(
-  p : CFXMLParser,
-) -> @Objc2Runtime.CFRetained[CFXMLParser]? {
+pub fn adopt_cfxmlparser_retained(p : CFXMLParser) -> @Objc2Runtime.CFRetained[CFXMLParser]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfxmlparser(
-  p : CFXMLParser,
-) -> @Objc2Runtime.CFRetained[CFXMLParser]? {
+pub fn retain_cfxmlparser(p : CFXMLParser) -> @Objc2Runtime.CFRetained[CFXMLParser]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFXMLParser with fn equal(self, other) {
+pub impl Eq for CFXMLParser with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2570,9 +2490,7 @@ extern "C" fn objc2_cfbinaryheap_to_ptr(p : CFBinaryHeap) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfbinaryheap_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFBinaryHeap = "objc2_assume_object"
+extern "C" fn objc2_cfbinaryheap_from_ptr(p : @Objc2Runtime.Ptr) -> CFBinaryHeap = "objc2_assume_object"
 
 ///|
 pub fn CFBinaryHeap::as_ptr(self : CFBinaryHeap) -> @Objc2Runtime.Ptr {
@@ -2586,15 +2504,11 @@ pub fn CFBinaryHeap::from_ptr(p : @Objc2Runtime.Ptr) -> CFBinaryHeap {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfbinaryheap_to_cftype(
-  p : CFBinaryHeap,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfbinaryheap_to_cftype(p : CFBinaryHeap) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfbinaryheap_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFBinaryHeap = "objc2_assume_object"
+extern "C" fn objc2_cfbinaryheap_from_cftype(p : @Objc2Runtime.CFType) -> CFBinaryHeap = "objc2_assume_object"
 
 ///|
 pub fn CFBinaryHeap::as_cftype(self : CFBinaryHeap) -> @Objc2Runtime.CFType {
@@ -2608,9 +2522,7 @@ pub fn CFBinaryHeap::from_cftype(cf : @Objc2Runtime.CFType) -> CFBinaryHeap {
 
 ///|
 /// `Some` when `cf` really is a CFBinaryHeap (`CFBinaryHeapGetTypeID`).
-pub fn CFBinaryHeap::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFBinaryHeap? {
+pub fn CFBinaryHeap::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFBinaryHeap? {
   if @Objc2Runtime.cf_is_type(cf, b"CFBinaryHeapGetTypeID") {
     Some(objc2_cfbinaryheap_from_cftype(cf))
   } else {
@@ -2619,31 +2531,27 @@ pub fn CFBinaryHeap::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBinaryHeap with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFBinaryHeap with as_cftype(self) {
   objc2_cfbinaryheap_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFBinaryHeap with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFBinaryHeap with from_cftype(cf) {
   objc2_cfbinaryheap_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfbinaryheap_retained(
-  p : CFBinaryHeap,
-) -> @Objc2Runtime.CFRetained[CFBinaryHeap]? {
+pub fn adopt_cfbinaryheap_retained(p : CFBinaryHeap) -> @Objc2Runtime.CFRetained[CFBinaryHeap]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfbinaryheap(
-  p : CFBinaryHeap,
-) -> @Objc2Runtime.CFRetained[CFBinaryHeap]? {
+pub fn retain_cfbinaryheap(p : CFBinaryHeap) -> @Objc2Runtime.CFRetained[CFBinaryHeap]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFBinaryHeap with fn equal(self, other) {
+pub impl Eq for CFBinaryHeap with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2676,9 +2584,7 @@ extern "C" fn objc2_cfdictionary_to_ptr(p : CFDictionary) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfdictionary_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFDictionary = "objc2_assume_object"
+extern "C" fn objc2_cfdictionary_from_ptr(p : @Objc2Runtime.Ptr) -> CFDictionary = "objc2_assume_object"
 
 ///|
 pub fn CFDictionary::as_ptr(self : CFDictionary) -> @Objc2Runtime.Ptr {
@@ -2692,15 +2598,11 @@ pub fn CFDictionary::from_ptr(p : @Objc2Runtime.Ptr) -> CFDictionary {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfdictionary_to_cftype(
-  p : CFDictionary,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfdictionary_to_cftype(p : CFDictionary) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfdictionary_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFDictionary = "objc2_assume_object"
+extern "C" fn objc2_cfdictionary_from_cftype(p : @Objc2Runtime.CFType) -> CFDictionary = "objc2_assume_object"
 
 ///|
 pub fn CFDictionary::as_cftype(self : CFDictionary) -> @Objc2Runtime.CFType {
@@ -2714,9 +2616,7 @@ pub fn CFDictionary::from_cftype(cf : @Objc2Runtime.CFType) -> CFDictionary {
 
 ///|
 /// `Some` when `cf` really is a CFDictionary (`CFDictionaryGetTypeID`).
-pub fn CFDictionary::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFDictionary? {
+pub fn CFDictionary::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFDictionary? {
   if @Objc2Runtime.cf_is_type(cf, b"CFDictionaryGetTypeID") {
     Some(objc2_cfdictionary_from_cftype(cf))
   } else {
@@ -2725,31 +2625,27 @@ pub fn CFDictionary::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFDictionary with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFDictionary with as_cftype(self) {
   objc2_cfdictionary_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFDictionary with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFDictionary with from_cftype(cf) {
   objc2_cfdictionary_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfdictionary_retained(
-  p : CFDictionary,
-) -> @Objc2Runtime.CFRetained[CFDictionary]? {
+pub fn adopt_cfdictionary_retained(p : CFDictionary) -> @Objc2Runtime.CFRetained[CFDictionary]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfdictionary(
-  p : CFDictionary,
-) -> @Objc2Runtime.CFRetained[CFDictionary]? {
+pub fn retain_cfdictionary(p : CFDictionary) -> @Objc2Runtime.CFRetained[CFDictionary]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFDictionary with fn equal(self, other) {
+pub impl Eq for CFDictionary with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2782,9 +2678,7 @@ extern "C" fn objc2_cfmutablebag_to_ptr(p : CFMutableBag) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablebag_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableBag = "objc2_assume_object"
+extern "C" fn objc2_cfmutablebag_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableBag = "objc2_assume_object"
 
 ///|
 pub fn CFMutableBag::as_ptr(self : CFMutableBag) -> @Objc2Runtime.Ptr {
@@ -2807,15 +2701,11 @@ pub fn CFMutableBag::as_cfbag(self : CFMutableBag) -> CFBag {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablebag_to_cftype(
-  p : CFMutableBag,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutablebag_to_cftype(p : CFMutableBag) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablebag_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableBag = "objc2_assume_object"
+extern "C" fn objc2_cfmutablebag_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableBag = "objc2_assume_object"
 
 ///|
 pub fn CFMutableBag::as_cftype(self : CFMutableBag) -> @Objc2Runtime.CFType {
@@ -2829,9 +2719,7 @@ pub fn CFMutableBag::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableBag {
 
 ///|
 /// `Some` when `cf` really is a CFMutableBag (`CFBagGetTypeID`).
-pub fn CFMutableBag::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableBag? {
+pub fn CFMutableBag::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableBag? {
   if @Objc2Runtime.cf_is_type(cf, b"CFBagGetTypeID") {
     Some(objc2_cfmutablebag_from_cftype(cf))
   } else {
@@ -2840,31 +2728,27 @@ pub fn CFMutableBag::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableBag with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMutableBag with as_cftype(self) {
   objc2_cfmutablebag_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableBag with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMutableBag with from_cftype(cf) {
   objc2_cfmutablebag_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutablebag_retained(
-  p : CFMutableBag,
-) -> @Objc2Runtime.CFRetained[CFMutableBag]? {
+pub fn adopt_cfmutablebag_retained(p : CFMutableBag) -> @Objc2Runtime.CFRetained[CFMutableBag]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutablebag(
-  p : CFMutableBag,
-) -> @Objc2Runtime.CFRetained[CFMutableBag]? {
+pub fn retain_cfmutablebag(p : CFMutableBag) -> @Objc2Runtime.CFRetained[CFMutableBag]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableBag with fn equal(self, other) {
+pub impl Eq for CFMutableBag with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2897,9 +2781,7 @@ extern "C" fn objc2_cfmutableset_to_ptr(p : CFMutableSet) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableset_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableSet = "objc2_assume_object"
+extern "C" fn objc2_cfmutableset_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableSet = "objc2_assume_object"
 
 ///|
 pub fn CFMutableSet::as_ptr(self : CFMutableSet) -> @Objc2Runtime.Ptr {
@@ -2922,15 +2804,11 @@ pub fn CFMutableSet::as_cfset(self : CFMutableSet) -> CFSet {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableset_to_cftype(
-  p : CFMutableSet,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutableset_to_cftype(p : CFMutableSet) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableset_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableSet = "objc2_assume_object"
+extern "C" fn objc2_cfmutableset_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableSet = "objc2_assume_object"
 
 ///|
 pub fn CFMutableSet::as_cftype(self : CFMutableSet) -> @Objc2Runtime.CFType {
@@ -2944,9 +2822,7 @@ pub fn CFMutableSet::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableSet {
 
 ///|
 /// `Some` when `cf` really is a CFMutableSet (`CFSetGetTypeID`).
-pub fn CFMutableSet::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableSet? {
+pub fn CFMutableSet::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableSet? {
   if @Objc2Runtime.cf_is_type(cf, b"CFSetGetTypeID") {
     Some(objc2_cfmutableset_from_cftype(cf))
   } else {
@@ -2955,31 +2831,27 @@ pub fn CFMutableSet::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableSet with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMutableSet with as_cftype(self) {
   objc2_cfmutableset_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableSet with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMutableSet with from_cftype(cf) {
   objc2_cfmutableset_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutableset_retained(
-  p : CFMutableSet,
-) -> @Objc2Runtime.CFRetained[CFMutableSet]? {
+pub fn adopt_cfmutableset_retained(p : CFMutableSet) -> @Objc2Runtime.CFRetained[CFMutableSet]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutableset(
-  p : CFMutableSet,
-) -> @Objc2Runtime.CFRetained[CFMutableSet]? {
+pub fn retain_cfmutableset(p : CFMutableSet) -> @Objc2Runtime.CFRetained[CFMutableSet]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableSet with fn equal(self, other) {
+pub impl Eq for CFMutableSet with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3012,9 +2884,7 @@ extern "C" fn objc2_cfreadstream_to_ptr(p : CFReadStream) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfreadstream_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFReadStream = "objc2_assume_object"
+extern "C" fn objc2_cfreadstream_from_ptr(p : @Objc2Runtime.Ptr) -> CFReadStream = "objc2_assume_object"
 
 ///|
 pub fn CFReadStream::as_ptr(self : CFReadStream) -> @Objc2Runtime.Ptr {
@@ -3028,15 +2898,11 @@ pub fn CFReadStream::from_ptr(p : @Objc2Runtime.Ptr) -> CFReadStream {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfreadstream_to_cftype(
-  p : CFReadStream,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfreadstream_to_cftype(p : CFReadStream) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfreadstream_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFReadStream = "objc2_assume_object"
+extern "C" fn objc2_cfreadstream_from_cftype(p : @Objc2Runtime.CFType) -> CFReadStream = "objc2_assume_object"
 
 ///|
 pub fn CFReadStream::as_cftype(self : CFReadStream) -> @Objc2Runtime.CFType {
@@ -3050,9 +2916,7 @@ pub fn CFReadStream::from_cftype(cf : @Objc2Runtime.CFType) -> CFReadStream {
 
 ///|
 /// `Some` when `cf` really is a CFReadStream (`CFReadStreamGetTypeID`).
-pub fn CFReadStream::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFReadStream? {
+pub fn CFReadStream::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFReadStream? {
   if @Objc2Runtime.cf_is_type(cf, b"CFReadStreamGetTypeID") {
     Some(objc2_cfreadstream_from_cftype(cf))
   } else {
@@ -3061,31 +2925,27 @@ pub fn CFReadStream::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFReadStream with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFReadStream with as_cftype(self) {
   objc2_cfreadstream_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFReadStream with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFReadStream with from_cftype(cf) {
   objc2_cfreadstream_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfreadstream_retained(
-  p : CFReadStream,
-) -> @Objc2Runtime.CFRetained[CFReadStream]? {
+pub fn adopt_cfreadstream_retained(p : CFReadStream) -> @Objc2Runtime.CFRetained[CFReadStream]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfreadstream(
-  p : CFReadStream,
-) -> @Objc2Runtime.CFRetained[CFReadStream]? {
+pub fn retain_cfreadstream(p : CFReadStream) -> @Objc2Runtime.CFRetained[CFReadStream]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFReadStream with fn equal(self, other) {
+pub impl Eq for CFReadStream with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3114,15 +2974,11 @@ pub fn adopt_cfmessageport(p : CFMessagePort) -> CFMessagePort? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmessageport_to_ptr(
-  p : CFMessagePort,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfmessageport_to_ptr(p : CFMessagePort) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmessageport_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMessagePort = "objc2_assume_object"
+extern "C" fn objc2_cfmessageport_from_ptr(p : @Objc2Runtime.Ptr) -> CFMessagePort = "objc2_assume_object"
 
 ///|
 pub fn CFMessagePort::as_ptr(self : CFMessagePort) -> @Objc2Runtime.Ptr {
@@ -3136,15 +2992,11 @@ pub fn CFMessagePort::from_ptr(p : @Objc2Runtime.Ptr) -> CFMessagePort {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmessageport_to_cftype(
-  p : CFMessagePort,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmessageport_to_cftype(p : CFMessagePort) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmessageport_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMessagePort = "objc2_assume_object"
+extern "C" fn objc2_cfmessageport_from_cftype(p : @Objc2Runtime.CFType) -> CFMessagePort = "objc2_assume_object"
 
 ///|
 pub fn CFMessagePort::as_cftype(self : CFMessagePort) -> @Objc2Runtime.CFType {
@@ -3158,9 +3010,7 @@ pub fn CFMessagePort::from_cftype(cf : @Objc2Runtime.CFType) -> CFMessagePort {
 
 ///|
 /// `Some` when `cf` really is a CFMessagePort (`CFMessagePortGetTypeID`).
-pub fn CFMessagePort::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMessagePort? {
+pub fn CFMessagePort::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMessagePort? {
   if @Objc2Runtime.cf_is_type(cf, b"CFMessagePortGetTypeID") {
     Some(objc2_cfmessageport_from_cftype(cf))
   } else {
@@ -3169,31 +3019,27 @@ pub fn CFMessagePort::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMessagePort with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMessagePort with as_cftype(self) {
   objc2_cfmessageport_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMessagePort with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMessagePort with from_cftype(cf) {
   objc2_cfmessageport_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmessageport_retained(
-  p : CFMessagePort,
-) -> @Objc2Runtime.CFRetained[CFMessagePort]? {
+pub fn adopt_cfmessageport_retained(p : CFMessagePort) -> @Objc2Runtime.CFRetained[CFMessagePort]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmessageport(
-  p : CFMessagePort,
-) -> @Objc2Runtime.CFRetained[CFMessagePort]? {
+pub fn retain_cfmessageport(p : CFMessagePort) -> @Objc2Runtime.CFRetained[CFMessagePort]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMessagePort with fn equal(self, other) {
+pub impl Eq for CFMessagePort with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3222,15 +3068,11 @@ pub fn adopt_cfmutabledata(p : CFMutableData) -> CFMutableData? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledata_to_ptr(
-  p : CFMutableData,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledata_to_ptr(p : CFMutableData) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledata_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableData = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledata_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableData = "objc2_assume_object"
 
 ///|
 pub fn CFMutableData::as_ptr(self : CFMutableData) -> @Objc2Runtime.Ptr {
@@ -3253,15 +3095,11 @@ pub fn CFMutableData::as_cfdata(self : CFMutableData) -> CFData {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledata_to_cftype(
-  p : CFMutableData,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledata_to_cftype(p : CFMutableData) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledata_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableData = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledata_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableData = "objc2_assume_object"
 
 ///|
 pub fn CFMutableData::as_cftype(self : CFMutableData) -> @Objc2Runtime.CFType {
@@ -3275,9 +3113,7 @@ pub fn CFMutableData::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableData {
 
 ///|
 /// `Some` when `cf` really is a CFMutableData (`CFDataGetTypeID`).
-pub fn CFMutableData::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableData? {
+pub fn CFMutableData::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableData? {
   if @Objc2Runtime.cf_is_type(cf, b"CFDataGetTypeID") {
     Some(objc2_cfmutabledata_from_cftype(cf))
   } else {
@@ -3286,31 +3122,27 @@ pub fn CFMutableData::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableData with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMutableData with as_cftype(self) {
   objc2_cfmutabledata_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableData with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMutableData with from_cftype(cf) {
   objc2_cfmutabledata_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutabledata_retained(
-  p : CFMutableData,
-) -> @Objc2Runtime.CFRetained[CFMutableData]? {
+pub fn adopt_cfmutabledata_retained(p : CFMutableData) -> @Objc2Runtime.CFRetained[CFMutableData]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutabledata(
-  p : CFMutableData,
-) -> @Objc2Runtime.CFRetained[CFMutableData]? {
+pub fn retain_cfmutabledata(p : CFMutableData) -> @Objc2Runtime.CFRetained[CFMutableData]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableData with fn equal(self, other) {
+pub impl Eq for CFMutableData with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3339,15 +3171,11 @@ pub fn adopt_cfwritestream(p : CFWriteStream) -> CFWriteStream? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfwritestream_to_ptr(
-  p : CFWriteStream,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfwritestream_to_ptr(p : CFWriteStream) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfwritestream_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFWriteStream = "objc2_assume_object"
+extern "C" fn objc2_cfwritestream_from_ptr(p : @Objc2Runtime.Ptr) -> CFWriteStream = "objc2_assume_object"
 
 ///|
 pub fn CFWriteStream::as_ptr(self : CFWriteStream) -> @Objc2Runtime.Ptr {
@@ -3361,15 +3189,11 @@ pub fn CFWriteStream::from_ptr(p : @Objc2Runtime.Ptr) -> CFWriteStream {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfwritestream_to_cftype(
-  p : CFWriteStream,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfwritestream_to_cftype(p : CFWriteStream) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfwritestream_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFWriteStream = "objc2_assume_object"
+extern "C" fn objc2_cfwritestream_from_cftype(p : @Objc2Runtime.CFType) -> CFWriteStream = "objc2_assume_object"
 
 ///|
 pub fn CFWriteStream::as_cftype(self : CFWriteStream) -> @Objc2Runtime.CFType {
@@ -3383,9 +3207,7 @@ pub fn CFWriteStream::from_cftype(cf : @Objc2Runtime.CFType) -> CFWriteStream {
 
 ///|
 /// `Some` when `cf` really is a CFWriteStream (`CFWriteStreamGetTypeID`).
-pub fn CFWriteStream::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFWriteStream? {
+pub fn CFWriteStream::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFWriteStream? {
   if @Objc2Runtime.cf_is_type(cf, b"CFWriteStreamGetTypeID") {
     Some(objc2_cfwritestream_from_cftype(cf))
   } else {
@@ -3394,31 +3216,27 @@ pub fn CFWriteStream::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFWriteStream with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFWriteStream with as_cftype(self) {
   objc2_cfwritestream_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFWriteStream with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFWriteStream with from_cftype(cf) {
   objc2_cfwritestream_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfwritestream_retained(
-  p : CFWriteStream,
-) -> @Objc2Runtime.CFRetained[CFWriteStream]? {
+pub fn adopt_cfwritestream_retained(p : CFWriteStream) -> @Objc2Runtime.CFRetained[CFWriteStream]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfwritestream(
-  p : CFWriteStream,
-) -> @Objc2Runtime.CFRetained[CFWriteStream]? {
+pub fn retain_cfwritestream(p : CFWriteStream) -> @Objc2Runtime.CFRetained[CFWriteStream]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFWriteStream with fn equal(self, other) {
+pub impl Eq for CFWriteStream with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3447,15 +3265,11 @@ pub fn adopt_cfcharacterset(p : CFCharacterSet) -> CFCharacterSet? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfcharacterset_to_ptr(
-  p : CFCharacterSet,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfcharacterset_to_ptr(p : CFCharacterSet) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfcharacterset_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFCharacterSet = "objc2_assume_object"
+extern "C" fn objc2_cfcharacterset_from_ptr(p : @Objc2Runtime.Ptr) -> CFCharacterSet = "objc2_assume_object"
 
 ///|
 pub fn CFCharacterSet::as_ptr(self : CFCharacterSet) -> @Objc2Runtime.Ptr {
@@ -3469,15 +3283,11 @@ pub fn CFCharacterSet::from_ptr(p : @Objc2Runtime.Ptr) -> CFCharacterSet {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfcharacterset_to_cftype(
-  p : CFCharacterSet,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfcharacterset_to_cftype(p : CFCharacterSet) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfcharacterset_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFCharacterSet = "objc2_assume_object"
+extern "C" fn objc2_cfcharacterset_from_cftype(p : @Objc2Runtime.CFType) -> CFCharacterSet = "objc2_assume_object"
 
 ///|
 pub fn CFCharacterSet::as_cftype(self : CFCharacterSet) -> @Objc2Runtime.CFType {
@@ -3491,9 +3301,7 @@ pub fn CFCharacterSet::from_cftype(cf : @Objc2Runtime.CFType) -> CFCharacterSet 
 
 ///|
 /// `Some` when `cf` really is a CFCharacterSet (`CFCharacterSetGetTypeID`).
-pub fn CFCharacterSet::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFCharacterSet? {
+pub fn CFCharacterSet::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFCharacterSet? {
   if @Objc2Runtime.cf_is_type(cf, b"CFCharacterSetGetTypeID") {
     Some(objc2_cfcharacterset_from_cftype(cf))
   } else {
@@ -3502,31 +3310,27 @@ pub fn CFCharacterSet::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFCharacterSet with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFCharacterSet with as_cftype(self) {
   objc2_cfcharacterset_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFCharacterSet with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFCharacterSet with from_cftype(cf) {
   objc2_cfcharacterset_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfcharacterset_retained(
-  p : CFCharacterSet,
-) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
+pub fn adopt_cfcharacterset_retained(p : CFCharacterSet) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfcharacterset(
-  p : CFCharacterSet,
-) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
+pub fn retain_cfcharacterset(p : CFCharacterSet) -> @Objc2Runtime.CFRetained[CFCharacterSet]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFCharacterSet with fn equal(self, other) {
+pub impl Eq for CFCharacterSet with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3555,15 +3359,11 @@ pub fn adopt_cffilesecurity(p : CFFileSecurity) -> CFFileSecurity? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cffilesecurity_to_ptr(
-  p : CFFileSecurity,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cffilesecurity_to_ptr(p : CFFileSecurity) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cffilesecurity_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFFileSecurity = "objc2_assume_object"
+extern "C" fn objc2_cffilesecurity_from_ptr(p : @Objc2Runtime.Ptr) -> CFFileSecurity = "objc2_assume_object"
 
 ///|
 pub fn CFFileSecurity::as_ptr(self : CFFileSecurity) -> @Objc2Runtime.Ptr {
@@ -3577,15 +3377,11 @@ pub fn CFFileSecurity::from_ptr(p : @Objc2Runtime.Ptr) -> CFFileSecurity {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cffilesecurity_to_cftype(
-  p : CFFileSecurity,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cffilesecurity_to_cftype(p : CFFileSecurity) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cffilesecurity_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFFileSecurity = "objc2_assume_object"
+extern "C" fn objc2_cffilesecurity_from_cftype(p : @Objc2Runtime.CFType) -> CFFileSecurity = "objc2_assume_object"
 
 ///|
 pub fn CFFileSecurity::as_cftype(self : CFFileSecurity) -> @Objc2Runtime.CFType {
@@ -3599,9 +3395,7 @@ pub fn CFFileSecurity::from_cftype(cf : @Objc2Runtime.CFType) -> CFFileSecurity 
 
 ///|
 /// `Some` when `cf` really is a CFFileSecurity (`CFFileSecurityGetTypeID`).
-pub fn CFFileSecurity::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFFileSecurity? {
+pub fn CFFileSecurity::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFFileSecurity? {
   if @Objc2Runtime.cf_is_type(cf, b"CFFileSecurityGetTypeID") {
     Some(objc2_cffilesecurity_from_cftype(cf))
   } else {
@@ -3610,31 +3404,27 @@ pub fn CFFileSecurity::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFFileSecurity with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFFileSecurity with as_cftype(self) {
   objc2_cffilesecurity_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFFileSecurity with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFFileSecurity with from_cftype(cf) {
   objc2_cffilesecurity_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cffilesecurity_retained(
-  p : CFFileSecurity,
-) -> @Objc2Runtime.CFRetained[CFFileSecurity]? {
+pub fn adopt_cffilesecurity_retained(p : CFFileSecurity) -> @Objc2Runtime.CFRetained[CFFileSecurity]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cffilesecurity(
-  p : CFFileSecurity,
-) -> @Objc2Runtime.CFRetained[CFFileSecurity]? {
+pub fn retain_cffilesecurity(p : CFFileSecurity) -> @Objc2Runtime.CFRetained[CFFileSecurity]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFFileSecurity with fn equal(self, other) {
+pub impl Eq for CFFileSecurity with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3663,15 +3453,11 @@ pub fn adopt_cfmutablearray(p : CFMutableArray) -> CFMutableArray? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablearray_to_ptr(
-  p : CFMutableArray,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfmutablearray_to_ptr(p : CFMutableArray) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablearray_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableArray = "objc2_assume_object"
+extern "C" fn objc2_cfmutablearray_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableArray = "objc2_assume_object"
 
 ///|
 pub fn CFMutableArray::as_ptr(self : CFMutableArray) -> @Objc2Runtime.Ptr {
@@ -3694,15 +3480,11 @@ pub fn CFMutableArray::as_cfarray(self : CFMutableArray) -> CFArray {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablearray_to_cftype(
-  p : CFMutableArray,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutablearray_to_cftype(p : CFMutableArray) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablearray_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableArray = "objc2_assume_object"
+extern "C" fn objc2_cfmutablearray_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableArray = "objc2_assume_object"
 
 ///|
 pub fn CFMutableArray::as_cftype(self : CFMutableArray) -> @Objc2Runtime.CFType {
@@ -3716,9 +3498,7 @@ pub fn CFMutableArray::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableArray 
 
 ///|
 /// `Some` when `cf` really is a CFMutableArray (`CFArrayGetTypeID`).
-pub fn CFMutableArray::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableArray? {
+pub fn CFMutableArray::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableArray? {
   if @Objc2Runtime.cf_is_type(cf, b"CFArrayGetTypeID") {
     Some(objc2_cfmutablearray_from_cftype(cf))
   } else {
@@ -3727,31 +3507,27 @@ pub fn CFMutableArray::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableArray with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMutableArray with as_cftype(self) {
   objc2_cfmutablearray_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableArray with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMutableArray with from_cftype(cf) {
   objc2_cfmutablearray_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutablearray_retained(
-  p : CFMutableArray,
-) -> @Objc2Runtime.CFRetained[CFMutableArray]? {
+pub fn adopt_cfmutablearray_retained(p : CFMutableArray) -> @Objc2Runtime.CFRetained[CFMutableArray]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutablearray(
-  p : CFMutableArray,
-) -> @Objc2Runtime.CFRetained[CFMutableArray]? {
+pub fn retain_cfmutablearray(p : CFMutableArray) -> @Objc2Runtime.CFRetained[CFMutableArray]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableArray with fn equal(self, other) {
+pub impl Eq for CFMutableArray with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3780,15 +3556,11 @@ pub fn adopt_cfrunlooptimer(p : CFRunLoopTimer) -> CFRunLoopTimer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunlooptimer_to_ptr(
-  p : CFRunLoopTimer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfrunlooptimer_to_ptr(p : CFRunLoopTimer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunlooptimer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFRunLoopTimer = "objc2_assume_object"
+extern "C" fn objc2_cfrunlooptimer_from_ptr(p : @Objc2Runtime.Ptr) -> CFRunLoopTimer = "objc2_assume_object"
 
 ///|
 pub fn CFRunLoopTimer::as_ptr(self : CFRunLoopTimer) -> @Objc2Runtime.Ptr {
@@ -3802,15 +3574,11 @@ pub fn CFRunLoopTimer::from_ptr(p : @Objc2Runtime.Ptr) -> CFRunLoopTimer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunlooptimer_to_cftype(
-  p : CFRunLoopTimer,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfrunlooptimer_to_cftype(p : CFRunLoopTimer) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunlooptimer_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFRunLoopTimer = "objc2_assume_object"
+extern "C" fn objc2_cfrunlooptimer_from_cftype(p : @Objc2Runtime.CFType) -> CFRunLoopTimer = "objc2_assume_object"
 
 ///|
 pub fn CFRunLoopTimer::as_cftype(self : CFRunLoopTimer) -> @Objc2Runtime.CFType {
@@ -3824,9 +3592,7 @@ pub fn CFRunLoopTimer::from_cftype(cf : @Objc2Runtime.CFType) -> CFRunLoopTimer 
 
 ///|
 /// `Some` when `cf` really is a CFRunLoopTimer (`CFRunLoopTimerGetTypeID`).
-pub fn CFRunLoopTimer::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFRunLoopTimer? {
+pub fn CFRunLoopTimer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFRunLoopTimer? {
   if @Objc2Runtime.cf_is_type(cf, b"CFRunLoopTimerGetTypeID") {
     Some(objc2_cfrunlooptimer_from_cftype(cf))
   } else {
@@ -3835,31 +3601,27 @@ pub fn CFRunLoopTimer::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFRunLoopTimer with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFRunLoopTimer with as_cftype(self) {
   objc2_cfrunlooptimer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFRunLoopTimer with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFRunLoopTimer with from_cftype(cf) {
   objc2_cfrunlooptimer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfrunlooptimer_retained(
-  p : CFRunLoopTimer,
-) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]? {
+pub fn adopt_cfrunlooptimer_retained(p : CFRunLoopTimer) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfrunlooptimer(
-  p : CFRunLoopTimer,
-) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]? {
+pub fn retain_cfrunlooptimer(p : CFRunLoopTimer) -> @Objc2Runtime.CFRetained[CFRunLoopTimer]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFRunLoopTimer with fn equal(self, other) {
+pub impl Eq for CFRunLoopTimer with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3888,15 +3650,11 @@ pub fn adopt_cfdateformatter(p : CFDateFormatter) -> CFDateFormatter? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfdateformatter_to_ptr(
-  p : CFDateFormatter,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfdateformatter_to_ptr(p : CFDateFormatter) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfdateformatter_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFDateFormatter = "objc2_assume_object"
+extern "C" fn objc2_cfdateformatter_from_ptr(p : @Objc2Runtime.Ptr) -> CFDateFormatter = "objc2_assume_object"
 
 ///|
 pub fn CFDateFormatter::as_ptr(self : CFDateFormatter) -> @Objc2Runtime.Ptr {
@@ -3910,35 +3668,25 @@ pub fn CFDateFormatter::from_ptr(p : @Objc2Runtime.Ptr) -> CFDateFormatter {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfdateformatter_to_cftype(
-  p : CFDateFormatter,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfdateformatter_to_cftype(p : CFDateFormatter) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfdateformatter_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFDateFormatter = "objc2_assume_object"
+extern "C" fn objc2_cfdateformatter_from_cftype(p : @Objc2Runtime.CFType) -> CFDateFormatter = "objc2_assume_object"
 
 ///|
-pub fn CFDateFormatter::as_cftype(
-  self : CFDateFormatter,
-) -> @Objc2Runtime.CFType {
+pub fn CFDateFormatter::as_cftype(self : CFDateFormatter) -> @Objc2Runtime.CFType {
   objc2_cfdateformatter_to_cftype(self)
 }
 
 ///|
-pub fn CFDateFormatter::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFDateFormatter {
+pub fn CFDateFormatter::from_cftype(cf : @Objc2Runtime.CFType) -> CFDateFormatter {
   objc2_cfdateformatter_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFDateFormatter (`CFDateFormatterGetTypeID`).
-pub fn CFDateFormatter::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFDateFormatter? {
+pub fn CFDateFormatter::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFDateFormatter? {
   if @Objc2Runtime.cf_is_type(cf, b"CFDateFormatterGetTypeID") {
     Some(objc2_cfdateformatter_from_cftype(cf))
   } else {
@@ -3947,31 +3695,27 @@ pub fn CFDateFormatter::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFDateFormatter with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFDateFormatter with as_cftype(self) {
   objc2_cfdateformatter_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFDateFormatter with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFDateFormatter with from_cftype(cf) {
   objc2_cfdateformatter_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfdateformatter_retained(
-  p : CFDateFormatter,
-) -> @Objc2Runtime.CFRetained[CFDateFormatter]? {
+pub fn adopt_cfdateformatter_retained(p : CFDateFormatter) -> @Objc2Runtime.CFRetained[CFDateFormatter]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfdateformatter(
-  p : CFDateFormatter,
-) -> @Objc2Runtime.CFRetained[CFDateFormatter]? {
+pub fn retain_cfdateformatter(p : CFDateFormatter) -> @Objc2Runtime.CFRetained[CFDateFormatter]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFDateFormatter with fn equal(self, other) {
+pub impl Eq for CFDateFormatter with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4000,15 +3744,11 @@ pub fn adopt_cfmutablestring(p : CFMutableString) -> CFMutableString? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablestring_to_ptr(
-  p : CFMutableString,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfmutablestring_to_ptr(p : CFMutableString) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablestring_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableString = "objc2_assume_object"
+extern "C" fn objc2_cfmutablestring_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableString = "objc2_assume_object"
 
 ///|
 pub fn CFMutableString::as_ptr(self : CFMutableString) -> @Objc2Runtime.Ptr {
@@ -4022,9 +3762,7 @@ pub fn CFMutableString::from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableString {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablestring_to_cfstring(
-  p : CFMutableString,
-) -> CFString = "objc2_assume_object"
+extern "C" fn objc2_cfmutablestring_to_cfstring(p : CFMutableString) -> CFString = "objc2_assume_object"
 
 ///|
 pub fn CFMutableString::as_cfstring(self : CFMutableString) -> CFString {
@@ -4033,35 +3771,25 @@ pub fn CFMutableString::as_cfstring(self : CFMutableString) -> CFString {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablestring_to_cftype(
-  p : CFMutableString,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutablestring_to_cftype(p : CFMutableString) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablestring_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableString = "objc2_assume_object"
+extern "C" fn objc2_cfmutablestring_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableString = "objc2_assume_object"
 
 ///|
-pub fn CFMutableString::as_cftype(
-  self : CFMutableString,
-) -> @Objc2Runtime.CFType {
+pub fn CFMutableString::as_cftype(self : CFMutableString) -> @Objc2Runtime.CFType {
   objc2_cfmutablestring_to_cftype(self)
 }
 
 ///|
-pub fn CFMutableString::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableString {
+pub fn CFMutableString::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableString {
   objc2_cfmutablestring_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFMutableString (`CFStringGetTypeID`).
-pub fn CFMutableString::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableString? {
+pub fn CFMutableString::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableString? {
   if @Objc2Runtime.cf_is_type(cf, b"CFStringGetTypeID") {
     Some(objc2_cfmutablestring_from_cftype(cf))
   } else {
@@ -4070,31 +3798,27 @@ pub fn CFMutableString::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableString with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMutableString with as_cftype(self) {
   objc2_cfmutablestring_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableString with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMutableString with from_cftype(cf) {
   objc2_cfmutablestring_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutablestring_retained(
-  p : CFMutableString,
-) -> @Objc2Runtime.CFRetained[CFMutableString]? {
+pub fn adopt_cfmutablestring_retained(p : CFMutableString) -> @Objc2Runtime.CFRetained[CFMutableString]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutablestring(
-  p : CFMutableString,
-) -> @Objc2Runtime.CFRetained[CFMutableString]? {
+pub fn retain_cfmutablestring(p : CFMutableString) -> @Objc2Runtime.CFRetained[CFMutableString]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableString with fn equal(self, other) {
+pub impl Eq for CFMutableString with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4123,15 +3847,11 @@ pub fn adopt_cfrunloopsource(p : CFRunLoopSource) -> CFRunLoopSource? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloopsource_to_ptr(
-  p : CFRunLoopSource,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfrunloopsource_to_ptr(p : CFRunLoopSource) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloopsource_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFRunLoopSource = "objc2_assume_object"
+extern "C" fn objc2_cfrunloopsource_from_ptr(p : @Objc2Runtime.Ptr) -> CFRunLoopSource = "objc2_assume_object"
 
 ///|
 pub fn CFRunLoopSource::as_ptr(self : CFRunLoopSource) -> @Objc2Runtime.Ptr {
@@ -4145,35 +3865,25 @@ pub fn CFRunLoopSource::from_ptr(p : @Objc2Runtime.Ptr) -> CFRunLoopSource {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloopsource_to_cftype(
-  p : CFRunLoopSource,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfrunloopsource_to_cftype(p : CFRunLoopSource) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloopsource_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFRunLoopSource = "objc2_assume_object"
+extern "C" fn objc2_cfrunloopsource_from_cftype(p : @Objc2Runtime.CFType) -> CFRunLoopSource = "objc2_assume_object"
 
 ///|
-pub fn CFRunLoopSource::as_cftype(
-  self : CFRunLoopSource,
-) -> @Objc2Runtime.CFType {
+pub fn CFRunLoopSource::as_cftype(self : CFRunLoopSource) -> @Objc2Runtime.CFType {
   objc2_cfrunloopsource_to_cftype(self)
 }
 
 ///|
-pub fn CFRunLoopSource::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFRunLoopSource {
+pub fn CFRunLoopSource::from_cftype(cf : @Objc2Runtime.CFType) -> CFRunLoopSource {
   objc2_cfrunloopsource_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFRunLoopSource (`CFRunLoopSourceGetTypeID`).
-pub fn CFRunLoopSource::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFRunLoopSource? {
+pub fn CFRunLoopSource::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFRunLoopSource? {
   if @Objc2Runtime.cf_is_type(cf, b"CFRunLoopSourceGetTypeID") {
     Some(objc2_cfrunloopsource_from_cftype(cf))
   } else {
@@ -4182,31 +3892,27 @@ pub fn CFRunLoopSource::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFRunLoopSource with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFRunLoopSource with as_cftype(self) {
   objc2_cfrunloopsource_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFRunLoopSource with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFRunLoopSource with from_cftype(cf) {
   objc2_cfrunloopsource_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfrunloopsource_retained(
-  p : CFRunLoopSource,
-) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
+pub fn adopt_cfrunloopsource_retained(p : CFRunLoopSource) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfrunloopsource(
-  p : CFRunLoopSource,
-) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
+pub fn retain_cfrunloopsource(p : CFRunLoopSource) -> @Objc2Runtime.CFRetained[CFRunLoopSource]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFRunLoopSource with fn equal(self, other) {
+pub impl Eq for CFRunLoopSource with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4235,15 +3941,11 @@ pub fn adopt_cfurlenumerator(p : CFURLEnumerator) -> CFURLEnumerator? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfurlenumerator_to_ptr(
-  p : CFURLEnumerator,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfurlenumerator_to_ptr(p : CFURLEnumerator) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfurlenumerator_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFURLEnumerator = "objc2_assume_object"
+extern "C" fn objc2_cfurlenumerator_from_ptr(p : @Objc2Runtime.Ptr) -> CFURLEnumerator = "objc2_assume_object"
 
 ///|
 pub fn CFURLEnumerator::as_ptr(self : CFURLEnumerator) -> @Objc2Runtime.Ptr {
@@ -4257,35 +3959,25 @@ pub fn CFURLEnumerator::from_ptr(p : @Objc2Runtime.Ptr) -> CFURLEnumerator {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfurlenumerator_to_cftype(
-  p : CFURLEnumerator,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfurlenumerator_to_cftype(p : CFURLEnumerator) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfurlenumerator_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFURLEnumerator = "objc2_assume_object"
+extern "C" fn objc2_cfurlenumerator_from_cftype(p : @Objc2Runtime.CFType) -> CFURLEnumerator = "objc2_assume_object"
 
 ///|
-pub fn CFURLEnumerator::as_cftype(
-  self : CFURLEnumerator,
-) -> @Objc2Runtime.CFType {
+pub fn CFURLEnumerator::as_cftype(self : CFURLEnumerator) -> @Objc2Runtime.CFType {
   objc2_cfurlenumerator_to_cftype(self)
 }
 
 ///|
-pub fn CFURLEnumerator::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFURLEnumerator {
+pub fn CFURLEnumerator::from_cftype(cf : @Objc2Runtime.CFType) -> CFURLEnumerator {
   objc2_cfurlenumerator_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFURLEnumerator (`CFURLEnumeratorGetTypeID`).
-pub fn CFURLEnumerator::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFURLEnumerator? {
+pub fn CFURLEnumerator::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFURLEnumerator? {
   if @Objc2Runtime.cf_is_type(cf, b"CFURLEnumeratorGetTypeID") {
     Some(objc2_cfurlenumerator_from_cftype(cf))
   } else {
@@ -4294,31 +3986,27 @@ pub fn CFURLEnumerator::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFURLEnumerator with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFURLEnumerator with as_cftype(self) {
   objc2_cfurlenumerator_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFURLEnumerator with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFURLEnumerator with from_cftype(cf) {
   objc2_cfurlenumerator_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfurlenumerator_retained(
-  p : CFURLEnumerator,
-) -> @Objc2Runtime.CFRetained[CFURLEnumerator]? {
+pub fn adopt_cfurlenumerator_retained(p : CFURLEnumerator) -> @Objc2Runtime.CFRetained[CFURLEnumerator]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfurlenumerator(
-  p : CFURLEnumerator,
-) -> @Objc2Runtime.CFRetained[CFURLEnumerator]? {
+pub fn retain_cfurlenumerator(p : CFURLEnumerator) -> @Objc2Runtime.CFRetained[CFURLEnumerator]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFURLEnumerator with fn equal(self, other) {
+pub impl Eq for CFURLEnumerator with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4347,15 +4035,11 @@ pub fn adopt_cffiledescriptor(p : CFFileDescriptor) -> CFFileDescriptor? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cffiledescriptor_to_ptr(
-  p : CFFileDescriptor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cffiledescriptor_to_ptr(p : CFFileDescriptor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cffiledescriptor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFFileDescriptor = "objc2_assume_object"
+extern "C" fn objc2_cffiledescriptor_from_ptr(p : @Objc2Runtime.Ptr) -> CFFileDescriptor = "objc2_assume_object"
 
 ///|
 pub fn CFFileDescriptor::as_ptr(self : CFFileDescriptor) -> @Objc2Runtime.Ptr {
@@ -4369,35 +4053,25 @@ pub fn CFFileDescriptor::from_ptr(p : @Objc2Runtime.Ptr) -> CFFileDescriptor {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cffiledescriptor_to_cftype(
-  p : CFFileDescriptor,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cffiledescriptor_to_cftype(p : CFFileDescriptor) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cffiledescriptor_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFFileDescriptor = "objc2_assume_object"
+extern "C" fn objc2_cffiledescriptor_from_cftype(p : @Objc2Runtime.CFType) -> CFFileDescriptor = "objc2_assume_object"
 
 ///|
-pub fn CFFileDescriptor::as_cftype(
-  self : CFFileDescriptor,
-) -> @Objc2Runtime.CFType {
+pub fn CFFileDescriptor::as_cftype(self : CFFileDescriptor) -> @Objc2Runtime.CFType {
   objc2_cffiledescriptor_to_cftype(self)
 }
 
 ///|
-pub fn CFFileDescriptor::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFFileDescriptor {
+pub fn CFFileDescriptor::from_cftype(cf : @Objc2Runtime.CFType) -> CFFileDescriptor {
   objc2_cffiledescriptor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFFileDescriptor (`CFFileDescriptorGetTypeID`).
-pub fn CFFileDescriptor::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFFileDescriptor? {
+pub fn CFFileDescriptor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFFileDescriptor? {
   if @Objc2Runtime.cf_is_type(cf, b"CFFileDescriptorGetTypeID") {
     Some(objc2_cffiledescriptor_from_cftype(cf))
   } else {
@@ -4406,31 +4080,27 @@ pub fn CFFileDescriptor::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFFileDescriptor with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFFileDescriptor with as_cftype(self) {
   objc2_cffiledescriptor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFFileDescriptor with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFFileDescriptor with from_cftype(cf) {
   objc2_cffiledescriptor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cffiledescriptor_retained(
-  p : CFFileDescriptor,
-) -> @Objc2Runtime.CFRetained[CFFileDescriptor]? {
+pub fn adopt_cffiledescriptor_retained(p : CFFileDescriptor) -> @Objc2Runtime.CFRetained[CFFileDescriptor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cffiledescriptor(
-  p : CFFileDescriptor,
-) -> @Objc2Runtime.CFRetained[CFFileDescriptor]? {
+pub fn retain_cffiledescriptor(p : CFFileDescriptor) -> @Objc2Runtime.CFRetained[CFFileDescriptor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFFileDescriptor with fn equal(self, other) {
+pub impl Eq for CFFileDescriptor with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4459,15 +4129,11 @@ pub fn adopt_cfplugininstance(p : CFPlugInInstance) -> CFPlugInInstance? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfplugininstance_to_ptr(
-  p : CFPlugInInstance,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfplugininstance_to_ptr(p : CFPlugInInstance) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfplugininstance_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFPlugInInstance = "objc2_assume_object"
+extern "C" fn objc2_cfplugininstance_from_ptr(p : @Objc2Runtime.Ptr) -> CFPlugInInstance = "objc2_assume_object"
 
 ///|
 pub fn CFPlugInInstance::as_ptr(self : CFPlugInInstance) -> @Objc2Runtime.Ptr {
@@ -4481,35 +4147,25 @@ pub fn CFPlugInInstance::from_ptr(p : @Objc2Runtime.Ptr) -> CFPlugInInstance {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfplugininstance_to_cftype(
-  p : CFPlugInInstance,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfplugininstance_to_cftype(p : CFPlugInInstance) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfplugininstance_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFPlugInInstance = "objc2_assume_object"
+extern "C" fn objc2_cfplugininstance_from_cftype(p : @Objc2Runtime.CFType) -> CFPlugInInstance = "objc2_assume_object"
 
 ///|
-pub fn CFPlugInInstance::as_cftype(
-  self : CFPlugInInstance,
-) -> @Objc2Runtime.CFType {
+pub fn CFPlugInInstance::as_cftype(self : CFPlugInInstance) -> @Objc2Runtime.CFType {
   objc2_cfplugininstance_to_cftype(self)
 }
 
 ///|
-pub fn CFPlugInInstance::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFPlugInInstance {
+pub fn CFPlugInInstance::from_cftype(cf : @Objc2Runtime.CFType) -> CFPlugInInstance {
   objc2_cfplugininstance_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFPlugInInstance (`CFPlugInInstanceGetTypeID`).
-pub fn CFPlugInInstance::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFPlugInInstance? {
+pub fn CFPlugInInstance::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFPlugInInstance? {
   if @Objc2Runtime.cf_is_type(cf, b"CFPlugInInstanceGetTypeID") {
     Some(objc2_cfplugininstance_from_cftype(cf))
   } else {
@@ -4518,31 +4174,27 @@ pub fn CFPlugInInstance::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFPlugInInstance with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFPlugInInstance with as_cftype(self) {
   objc2_cfplugininstance_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFPlugInInstance with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFPlugInInstance with from_cftype(cf) {
   objc2_cfplugininstance_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfplugininstance_retained(
-  p : CFPlugInInstance,
-) -> @Objc2Runtime.CFRetained[CFPlugInInstance]? {
+pub fn adopt_cfplugininstance_retained(p : CFPlugInInstance) -> @Objc2Runtime.CFRetained[CFPlugInInstance]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfplugininstance(
-  p : CFPlugInInstance,
-) -> @Objc2Runtime.CFRetained[CFPlugInInstance]? {
+pub fn retain_cfplugininstance(p : CFPlugInInstance) -> @Objc2Runtime.CFRetained[CFPlugInInstance]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFPlugInInstance with fn equal(self, other) {
+pub impl Eq for CFPlugInInstance with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4571,15 +4223,11 @@ pub fn adopt_cfnumberformatter(p : CFNumberFormatter) -> CFNumberFormatter? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnumberformatter_to_ptr(
-  p : CFNumberFormatter,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfnumberformatter_to_ptr(p : CFNumberFormatter) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnumberformatter_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFNumberFormatter = "objc2_assume_object"
+extern "C" fn objc2_cfnumberformatter_from_ptr(p : @Objc2Runtime.Ptr) -> CFNumberFormatter = "objc2_assume_object"
 
 ///|
 pub fn CFNumberFormatter::as_ptr(self : CFNumberFormatter) -> @Objc2Runtime.Ptr {
@@ -4593,35 +4241,25 @@ pub fn CFNumberFormatter::from_ptr(p : @Objc2Runtime.Ptr) -> CFNumberFormatter {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnumberformatter_to_cftype(
-  p : CFNumberFormatter,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfnumberformatter_to_cftype(p : CFNumberFormatter) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnumberformatter_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFNumberFormatter = "objc2_assume_object"
+extern "C" fn objc2_cfnumberformatter_from_cftype(p : @Objc2Runtime.CFType) -> CFNumberFormatter = "objc2_assume_object"
 
 ///|
-pub fn CFNumberFormatter::as_cftype(
-  self : CFNumberFormatter,
-) -> @Objc2Runtime.CFType {
+pub fn CFNumberFormatter::as_cftype(self : CFNumberFormatter) -> @Objc2Runtime.CFType {
   objc2_cfnumberformatter_to_cftype(self)
 }
 
 ///|
-pub fn CFNumberFormatter::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFNumberFormatter {
+pub fn CFNumberFormatter::from_cftype(cf : @Objc2Runtime.CFType) -> CFNumberFormatter {
   objc2_cfnumberformatter_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFNumberFormatter (`CFNumberFormatterGetTypeID`).
-pub fn CFNumberFormatter::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFNumberFormatter? {
+pub fn CFNumberFormatter::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNumberFormatter? {
   if @Objc2Runtime.cf_is_type(cf, b"CFNumberFormatterGetTypeID") {
     Some(objc2_cfnumberformatter_from_cftype(cf))
   } else {
@@ -4630,31 +4268,27 @@ pub fn CFNumberFormatter::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNumberFormatter with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFNumberFormatter with as_cftype(self) {
   objc2_cfnumberformatter_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNumberFormatter with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFNumberFormatter with from_cftype(cf) {
   objc2_cfnumberformatter_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfnumberformatter_retained(
-  p : CFNumberFormatter,
-) -> @Objc2Runtime.CFRetained[CFNumberFormatter]? {
+pub fn adopt_cfnumberformatter_retained(p : CFNumberFormatter) -> @Objc2Runtime.CFRetained[CFNumberFormatter]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfnumberformatter(
-  p : CFNumberFormatter,
-) -> @Objc2Runtime.CFRetained[CFNumberFormatter]? {
+pub fn retain_cfnumberformatter(p : CFNumberFormatter) -> @Objc2Runtime.CFRetained[CFNumberFormatter]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFNumberFormatter with fn equal(self, other) {
+pub impl Eq for CFNumberFormatter with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4683,15 +4317,11 @@ pub fn adopt_cfrunloopobserver(p : CFRunLoopObserver) -> CFRunLoopObserver? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloopobserver_to_ptr(
-  p : CFRunLoopObserver,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfrunloopobserver_to_ptr(p : CFRunLoopObserver) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloopobserver_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFRunLoopObserver = "objc2_assume_object"
+extern "C" fn objc2_cfrunloopobserver_from_ptr(p : @Objc2Runtime.Ptr) -> CFRunLoopObserver = "objc2_assume_object"
 
 ///|
 pub fn CFRunLoopObserver::as_ptr(self : CFRunLoopObserver) -> @Objc2Runtime.Ptr {
@@ -4705,35 +4335,25 @@ pub fn CFRunLoopObserver::from_ptr(p : @Objc2Runtime.Ptr) -> CFRunLoopObserver {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloopobserver_to_cftype(
-  p : CFRunLoopObserver,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfrunloopobserver_to_cftype(p : CFRunLoopObserver) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfrunloopobserver_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFRunLoopObserver = "objc2_assume_object"
+extern "C" fn objc2_cfrunloopobserver_from_cftype(p : @Objc2Runtime.CFType) -> CFRunLoopObserver = "objc2_assume_object"
 
 ///|
-pub fn CFRunLoopObserver::as_cftype(
-  self : CFRunLoopObserver,
-) -> @Objc2Runtime.CFType {
+pub fn CFRunLoopObserver::as_cftype(self : CFRunLoopObserver) -> @Objc2Runtime.CFType {
   objc2_cfrunloopobserver_to_cftype(self)
 }
 
 ///|
-pub fn CFRunLoopObserver::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFRunLoopObserver {
+pub fn CFRunLoopObserver::from_cftype(cf : @Objc2Runtime.CFType) -> CFRunLoopObserver {
   objc2_cfrunloopobserver_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFRunLoopObserver (`CFRunLoopObserverGetTypeID`).
-pub fn CFRunLoopObserver::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFRunLoopObserver? {
+pub fn CFRunLoopObserver::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFRunLoopObserver? {
   if @Objc2Runtime.cf_is_type(cf, b"CFRunLoopObserverGetTypeID") {
     Some(objc2_cfrunloopobserver_from_cftype(cf))
   } else {
@@ -4742,31 +4362,27 @@ pub fn CFRunLoopObserver::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFRunLoopObserver with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFRunLoopObserver with as_cftype(self) {
   objc2_cfrunloopobserver_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFRunLoopObserver with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFRunLoopObserver with from_cftype(cf) {
   objc2_cfrunloopobserver_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfrunloopobserver_retained(
-  p : CFRunLoopObserver,
-) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]? {
+pub fn adopt_cfrunloopobserver_retained(p : CFRunLoopObserver) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfrunloopobserver(
-  p : CFRunLoopObserver,
-) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]? {
+pub fn retain_cfrunloopobserver(p : CFRunLoopObserver) -> @Objc2Runtime.CFRetained[CFRunLoopObserver]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFRunLoopObserver with fn equal(self, other) {
+pub impl Eq for CFRunLoopObserver with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4795,15 +4411,11 @@ pub fn adopt_cfstringtokenizer(p : CFStringTokenizer) -> CFStringTokenizer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfstringtokenizer_to_ptr(
-  p : CFStringTokenizer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfstringtokenizer_to_ptr(p : CFStringTokenizer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfstringtokenizer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFStringTokenizer = "objc2_assume_object"
+extern "C" fn objc2_cfstringtokenizer_from_ptr(p : @Objc2Runtime.Ptr) -> CFStringTokenizer = "objc2_assume_object"
 
 ///|
 pub fn CFStringTokenizer::as_ptr(self : CFStringTokenizer) -> @Objc2Runtime.Ptr {
@@ -4817,35 +4429,25 @@ pub fn CFStringTokenizer::from_ptr(p : @Objc2Runtime.Ptr) -> CFStringTokenizer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfstringtokenizer_to_cftype(
-  p : CFStringTokenizer,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfstringtokenizer_to_cftype(p : CFStringTokenizer) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfstringtokenizer_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFStringTokenizer = "objc2_assume_object"
+extern "C" fn objc2_cfstringtokenizer_from_cftype(p : @Objc2Runtime.CFType) -> CFStringTokenizer = "objc2_assume_object"
 
 ///|
-pub fn CFStringTokenizer::as_cftype(
-  self : CFStringTokenizer,
-) -> @Objc2Runtime.CFType {
+pub fn CFStringTokenizer::as_cftype(self : CFStringTokenizer) -> @Objc2Runtime.CFType {
   objc2_cfstringtokenizer_to_cftype(self)
 }
 
 ///|
-pub fn CFStringTokenizer::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFStringTokenizer {
+pub fn CFStringTokenizer::from_cftype(cf : @Objc2Runtime.CFType) -> CFStringTokenizer {
   objc2_cfstringtokenizer_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFStringTokenizer (`CFStringTokenizerGetTypeID`).
-pub fn CFStringTokenizer::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFStringTokenizer? {
+pub fn CFStringTokenizer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFStringTokenizer? {
   if @Objc2Runtime.cf_is_type(cf, b"CFStringTokenizerGetTypeID") {
     Some(objc2_cfstringtokenizer_from_cftype(cf))
   } else {
@@ -4854,31 +4456,27 @@ pub fn CFStringTokenizer::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFStringTokenizer with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFStringTokenizer with as_cftype(self) {
   objc2_cfstringtokenizer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFStringTokenizer with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFStringTokenizer with from_cftype(cf) {
   objc2_cfstringtokenizer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfstringtokenizer_retained(
-  p : CFStringTokenizer,
-) -> @Objc2Runtime.CFRetained[CFStringTokenizer]? {
+pub fn adopt_cfstringtokenizer_retained(p : CFStringTokenizer) -> @Objc2Runtime.CFRetained[CFStringTokenizer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfstringtokenizer(
-  p : CFStringTokenizer,
-) -> @Objc2Runtime.CFRetained[CFStringTokenizer]? {
+pub fn retain_cfstringtokenizer(p : CFStringTokenizer) -> @Objc2Runtime.CFRetained[CFStringTokenizer]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFStringTokenizer with fn equal(self, other) {
+pub impl Eq for CFStringTokenizer with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -4907,61 +4505,43 @@ pub fn adopt_cfattributedstring(p : CFAttributedString) -> CFAttributedString? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfattributedstring_to_ptr(
-  p : CFAttributedString,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfattributedstring_to_ptr(p : CFAttributedString) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfattributedstring_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFAttributedString = "objc2_assume_object"
+extern "C" fn objc2_cfattributedstring_from_ptr(p : @Objc2Runtime.Ptr) -> CFAttributedString = "objc2_assume_object"
 
 ///|
-pub fn CFAttributedString::as_ptr(
-  self : CFAttributedString,
-) -> @Objc2Runtime.Ptr {
+pub fn CFAttributedString::as_ptr(self : CFAttributedString) -> @Objc2Runtime.Ptr {
   objc2_cfattributedstring_to_ptr(self)
 }
 
 ///|
-pub fn CFAttributedString::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFAttributedString {
+pub fn CFAttributedString::from_ptr(p : @Objc2Runtime.Ptr) -> CFAttributedString {
   objc2_cfattributedstring_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfattributedstring_to_cftype(
-  p : CFAttributedString,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfattributedstring_to_cftype(p : CFAttributedString) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfattributedstring_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFAttributedString = "objc2_assume_object"
+extern "C" fn objc2_cfattributedstring_from_cftype(p : @Objc2Runtime.CFType) -> CFAttributedString = "objc2_assume_object"
 
 ///|
-pub fn CFAttributedString::as_cftype(
-  self : CFAttributedString,
-) -> @Objc2Runtime.CFType {
+pub fn CFAttributedString::as_cftype(self : CFAttributedString) -> @Objc2Runtime.CFType {
   objc2_cfattributedstring_to_cftype(self)
 }
 
 ///|
-pub fn CFAttributedString::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFAttributedString {
+pub fn CFAttributedString::from_cftype(cf : @Objc2Runtime.CFType) -> CFAttributedString {
   objc2_cfattributedstring_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFAttributedString (`CFAttributedStringGetTypeID`).
-pub fn CFAttributedString::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFAttributedString? {
+pub fn CFAttributedString::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFAttributedString? {
   if @Objc2Runtime.cf_is_type(cf, b"CFAttributedStringGetTypeID") {
     Some(objc2_cfattributedstring_from_cftype(cf))
   } else {
@@ -4970,31 +4550,27 @@ pub fn CFAttributedString::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFAttributedString with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFAttributedString with as_cftype(self) {
   objc2_cfattributedstring_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFAttributedString with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFAttributedString with from_cftype(cf) {
   objc2_cfattributedstring_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfattributedstring_retained(
-  p : CFAttributedString,
-) -> @Objc2Runtime.CFRetained[CFAttributedString]? {
+pub fn adopt_cfattributedstring_retained(p : CFAttributedString) -> @Objc2Runtime.CFRetained[CFAttributedString]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfattributedstring(
-  p : CFAttributedString,
-) -> @Objc2Runtime.CFRetained[CFAttributedString]? {
+pub fn retain_cfattributedstring(p : CFAttributedString) -> @Objc2Runtime.CFRetained[CFAttributedString]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFAttributedString with fn equal(self, other) {
+pub impl Eq for CFAttributedString with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -5023,74 +4599,52 @@ pub fn adopt_cfmutablebitvector(p : CFMutableBitVector) -> CFMutableBitVector? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablebitvector_to_ptr(
-  p : CFMutableBitVector,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfmutablebitvector_to_ptr(p : CFMutableBitVector) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablebitvector_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableBitVector = "objc2_assume_object"
+extern "C" fn objc2_cfmutablebitvector_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableBitVector = "objc2_assume_object"
 
 ///|
-pub fn CFMutableBitVector::as_ptr(
-  self : CFMutableBitVector,
-) -> @Objc2Runtime.Ptr {
+pub fn CFMutableBitVector::as_ptr(self : CFMutableBitVector) -> @Objc2Runtime.Ptr {
   objc2_cfmutablebitvector_to_ptr(self)
 }
 
 ///|
-pub fn CFMutableBitVector::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableBitVector {
+pub fn CFMutableBitVector::from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableBitVector {
   objc2_cfmutablebitvector_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablebitvector_to_cfbitvector(
-  p : CFMutableBitVector,
-) -> CFBitVector = "objc2_assume_object"
+extern "C" fn objc2_cfmutablebitvector_to_cfbitvector(p : CFMutableBitVector) -> CFBitVector = "objc2_assume_object"
 
 ///|
-pub fn CFMutableBitVector::as_cfbitvector(
-  self : CFMutableBitVector,
-) -> CFBitVector {
+pub fn CFMutableBitVector::as_cfbitvector(self : CFMutableBitVector) -> CFBitVector {
   objc2_cfmutablebitvector_to_cfbitvector(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablebitvector_to_cftype(
-  p : CFMutableBitVector,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutablebitvector_to_cftype(p : CFMutableBitVector) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablebitvector_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableBitVector = "objc2_assume_object"
+extern "C" fn objc2_cfmutablebitvector_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableBitVector = "objc2_assume_object"
 
 ///|
-pub fn CFMutableBitVector::as_cftype(
-  self : CFMutableBitVector,
-) -> @Objc2Runtime.CFType {
+pub fn CFMutableBitVector::as_cftype(self : CFMutableBitVector) -> @Objc2Runtime.CFType {
   objc2_cfmutablebitvector_to_cftype(self)
 }
 
 ///|
-pub fn CFMutableBitVector::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableBitVector {
+pub fn CFMutableBitVector::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableBitVector {
   objc2_cfmutablebitvector_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFMutableBitVector (`CFBitVectorGetTypeID`).
-pub fn CFMutableBitVector::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableBitVector? {
+pub fn CFMutableBitVector::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableBitVector? {
   if @Objc2Runtime.cf_is_type(cf, b"CFBitVectorGetTypeID") {
     Some(objc2_cfmutablebitvector_from_cftype(cf))
   } else {
@@ -5099,31 +4653,27 @@ pub fn CFMutableBitVector::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableBitVector with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMutableBitVector with as_cftype(self) {
   objc2_cfmutablebitvector_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableBitVector with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMutableBitVector with from_cftype(cf) {
   objc2_cfmutablebitvector_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutablebitvector_retained(
-  p : CFMutableBitVector,
-) -> @Objc2Runtime.CFRetained[CFMutableBitVector]? {
+pub fn adopt_cfmutablebitvector_retained(p : CFMutableBitVector) -> @Objc2Runtime.CFRetained[CFMutableBitVector]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutablebitvector(
-  p : CFMutableBitVector,
-) -> @Objc2Runtime.CFRetained[CFMutableBitVector]? {
+pub fn retain_cfmutablebitvector(p : CFMutableBitVector) -> @Objc2Runtime.CFRetained[CFMutableBitVector]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableBitVector with fn equal(self, other) {
+pub impl Eq for CFMutableBitVector with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -5152,61 +4702,43 @@ pub fn adopt_cfusernotification(p : CFUserNotification) -> CFUserNotification? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfusernotification_to_ptr(
-  p : CFUserNotification,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfusernotification_to_ptr(p : CFUserNotification) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfusernotification_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFUserNotification = "objc2_assume_object"
+extern "C" fn objc2_cfusernotification_from_ptr(p : @Objc2Runtime.Ptr) -> CFUserNotification = "objc2_assume_object"
 
 ///|
-pub fn CFUserNotification::as_ptr(
-  self : CFUserNotification,
-) -> @Objc2Runtime.Ptr {
+pub fn CFUserNotification::as_ptr(self : CFUserNotification) -> @Objc2Runtime.Ptr {
   objc2_cfusernotification_to_ptr(self)
 }
 
 ///|
-pub fn CFUserNotification::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFUserNotification {
+pub fn CFUserNotification::from_ptr(p : @Objc2Runtime.Ptr) -> CFUserNotification {
   objc2_cfusernotification_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfusernotification_to_cftype(
-  p : CFUserNotification,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfusernotification_to_cftype(p : CFUserNotification) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfusernotification_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFUserNotification = "objc2_assume_object"
+extern "C" fn objc2_cfusernotification_from_cftype(p : @Objc2Runtime.CFType) -> CFUserNotification = "objc2_assume_object"
 
 ///|
-pub fn CFUserNotification::as_cftype(
-  self : CFUserNotification,
-) -> @Objc2Runtime.CFType {
+pub fn CFUserNotification::as_cftype(self : CFUserNotification) -> @Objc2Runtime.CFType {
   objc2_cfusernotification_to_cftype(self)
 }
 
 ///|
-pub fn CFUserNotification::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFUserNotification {
+pub fn CFUserNotification::from_cftype(cf : @Objc2Runtime.CFType) -> CFUserNotification {
   objc2_cfusernotification_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFUserNotification (`CFUserNotificationGetTypeID`).
-pub fn CFUserNotification::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFUserNotification? {
+pub fn CFUserNotification::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFUserNotification? {
   if @Objc2Runtime.cf_is_type(cf, b"CFUserNotificationGetTypeID") {
     Some(objc2_cfusernotification_from_cftype(cf))
   } else {
@@ -5215,31 +4747,27 @@ pub fn CFUserNotification::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFUserNotification with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFUserNotification with as_cftype(self) {
   objc2_cfusernotification_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFUserNotification with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFUserNotification with from_cftype(cf) {
   objc2_cfusernotification_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfusernotification_retained(
-  p : CFUserNotification,
-) -> @Objc2Runtime.CFRetained[CFUserNotification]? {
+pub fn adopt_cfusernotification_retained(p : CFUserNotification) -> @Objc2Runtime.CFRetained[CFUserNotification]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfusernotification(
-  p : CFUserNotification,
-) -> @Objc2Runtime.CFRetained[CFUserNotification]? {
+pub fn retain_cfusernotification(p : CFUserNotification) -> @Objc2Runtime.CFRetained[CFUserNotification]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFUserNotification with fn equal(self, other) {
+pub impl Eq for CFUserNotification with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -5255,14 +4783,10 @@ pub extern "C" fn null_cfmutabledictionary() -> CFMutableDictionary = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledictionary_is_null(
-  p : CFMutableDictionary,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cfmutabledictionary_is_null(p : CFMutableDictionary) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cfmutabledictionary(
-  p : CFMutableDictionary,
-) -> CFMutableDictionary? {
+pub fn adopt_cfmutabledictionary(p : CFMutableDictionary) -> CFMutableDictionary? {
   if objc2_cfmutabledictionary_is_null(p) {
     None
   } else {
@@ -5272,74 +4796,52 @@ pub fn adopt_cfmutabledictionary(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledictionary_to_ptr(
-  p : CFMutableDictionary,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledictionary_to_ptr(p : CFMutableDictionary) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledictionary_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableDictionary = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledictionary_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableDictionary = "objc2_assume_object"
 
 ///|
-pub fn CFMutableDictionary::as_ptr(
-  self : CFMutableDictionary,
-) -> @Objc2Runtime.Ptr {
+pub fn CFMutableDictionary::as_ptr(self : CFMutableDictionary) -> @Objc2Runtime.Ptr {
   objc2_cfmutabledictionary_to_ptr(self)
 }
 
 ///|
-pub fn CFMutableDictionary::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableDictionary {
+pub fn CFMutableDictionary::from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableDictionary {
   objc2_cfmutabledictionary_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledictionary_to_cfdictionary(
-  p : CFMutableDictionary,
-) -> CFDictionary = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledictionary_to_cfdictionary(p : CFMutableDictionary) -> CFDictionary = "objc2_assume_object"
 
 ///|
-pub fn CFMutableDictionary::as_cfdictionary(
-  self : CFMutableDictionary,
-) -> CFDictionary {
+pub fn CFMutableDictionary::as_cfdictionary(self : CFMutableDictionary) -> CFDictionary {
   objc2_cfmutabledictionary_to_cfdictionary(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledictionary_to_cftype(
-  p : CFMutableDictionary,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledictionary_to_cftype(p : CFMutableDictionary) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutabledictionary_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableDictionary = "objc2_assume_object"
+extern "C" fn objc2_cfmutabledictionary_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableDictionary = "objc2_assume_object"
 
 ///|
-pub fn CFMutableDictionary::as_cftype(
-  self : CFMutableDictionary,
-) -> @Objc2Runtime.CFType {
+pub fn CFMutableDictionary::as_cftype(self : CFMutableDictionary) -> @Objc2Runtime.CFType {
   objc2_cfmutabledictionary_to_cftype(self)
 }
 
 ///|
-pub fn CFMutableDictionary::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableDictionary {
+pub fn CFMutableDictionary::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableDictionary {
   objc2_cfmutabledictionary_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFMutableDictionary (`CFDictionaryGetTypeID`).
-pub fn CFMutableDictionary::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableDictionary? {
+pub fn CFMutableDictionary::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableDictionary? {
   if @Objc2Runtime.cf_is_type(cf, b"CFDictionaryGetTypeID") {
     Some(objc2_cfmutabledictionary_from_cftype(cf))
   } else {
@@ -5348,31 +4850,27 @@ pub fn CFMutableDictionary::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableDictionary with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFMutableDictionary with as_cftype(self) {
   objc2_cfmutabledictionary_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableDictionary with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFMutableDictionary with from_cftype(cf) {
   objc2_cfmutabledictionary_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutabledictionary_retained(
-  p : CFMutableDictionary,
-) -> @Objc2Runtime.CFRetained[CFMutableDictionary]? {
+pub fn adopt_cfmutabledictionary_retained(p : CFMutableDictionary) -> @Objc2Runtime.CFRetained[CFMutableDictionary]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutabledictionary(
-  p : CFMutableDictionary,
-) -> @Objc2Runtime.CFRetained[CFMutableDictionary]? {
+pub fn retain_cfmutabledictionary(p : CFMutableDictionary) -> @Objc2Runtime.CFRetained[CFMutableDictionary]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableDictionary with fn equal(self, other) {
+pub impl Eq for CFMutableDictionary with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -5388,14 +4886,10 @@ pub extern "C" fn null_cfnotificationcenter() -> CFNotificationCenter = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnotificationcenter_is_null(
-  p : CFNotificationCenter,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cfnotificationcenter_is_null(p : CFNotificationCenter) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cfnotificationcenter(
-  p : CFNotificationCenter,
-) -> CFNotificationCenter? {
+pub fn adopt_cfnotificationcenter(p : CFNotificationCenter) -> CFNotificationCenter? {
   if objc2_cfnotificationcenter_is_null(p) {
     None
   } else {
@@ -5405,61 +4899,43 @@ pub fn adopt_cfnotificationcenter(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnotificationcenter_to_ptr(
-  p : CFNotificationCenter,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfnotificationcenter_to_ptr(p : CFNotificationCenter) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnotificationcenter_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFNotificationCenter = "objc2_assume_object"
+extern "C" fn objc2_cfnotificationcenter_from_ptr(p : @Objc2Runtime.Ptr) -> CFNotificationCenter = "objc2_assume_object"
 
 ///|
-pub fn CFNotificationCenter::as_ptr(
-  self : CFNotificationCenter,
-) -> @Objc2Runtime.Ptr {
+pub fn CFNotificationCenter::as_ptr(self : CFNotificationCenter) -> @Objc2Runtime.Ptr {
   objc2_cfnotificationcenter_to_ptr(self)
 }
 
 ///|
-pub fn CFNotificationCenter::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFNotificationCenter {
+pub fn CFNotificationCenter::from_ptr(p : @Objc2Runtime.Ptr) -> CFNotificationCenter {
   objc2_cfnotificationcenter_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnotificationcenter_to_cftype(
-  p : CFNotificationCenter,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfnotificationcenter_to_cftype(p : CFNotificationCenter) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfnotificationcenter_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFNotificationCenter = "objc2_assume_object"
+extern "C" fn objc2_cfnotificationcenter_from_cftype(p : @Objc2Runtime.CFType) -> CFNotificationCenter = "objc2_assume_object"
 
 ///|
-pub fn CFNotificationCenter::as_cftype(
-  self : CFNotificationCenter,
-) -> @Objc2Runtime.CFType {
+pub fn CFNotificationCenter::as_cftype(self : CFNotificationCenter) -> @Objc2Runtime.CFType {
   objc2_cfnotificationcenter_to_cftype(self)
 }
 
 ///|
-pub fn CFNotificationCenter::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFNotificationCenter {
+pub fn CFNotificationCenter::from_cftype(cf : @Objc2Runtime.CFType) -> CFNotificationCenter {
   objc2_cfnotificationcenter_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFNotificationCenter (`CFNotificationCenterGetTypeID`).
-pub fn CFNotificationCenter::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFNotificationCenter? {
+pub fn CFNotificationCenter::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFNotificationCenter? {
   if @Objc2Runtime.cf_is_type(cf, b"CFNotificationCenterGetTypeID") {
     Some(objc2_cfnotificationcenter_from_cftype(cf))
   } else {
@@ -5468,31 +4944,27 @@ pub fn CFNotificationCenter::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNotificationCenter with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CFNotificationCenter with as_cftype(self) {
   objc2_cfnotificationcenter_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFNotificationCenter with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CFNotificationCenter with from_cftype(cf) {
   objc2_cfnotificationcenter_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfnotificationcenter_retained(
-  p : CFNotificationCenter,
-) -> @Objc2Runtime.CFRetained[CFNotificationCenter]? {
+pub fn adopt_cfnotificationcenter_retained(p : CFNotificationCenter) -> @Objc2Runtime.CFRetained[CFNotificationCenter]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfnotificationcenter(
-  p : CFNotificationCenter,
-) -> @Objc2Runtime.CFRetained[CFNotificationCenter]? {
+pub fn retain_cfnotificationcenter(p : CFNotificationCenter) -> @Objc2Runtime.CFRetained[CFNotificationCenter]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFNotificationCenter with fn equal(self, other) {
+pub impl Eq for CFNotificationCenter with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -5508,14 +4980,10 @@ pub extern "C" fn null_cfmutablecharacterset() -> CFMutableCharacterSet = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablecharacterset_is_null(
-  p : CFMutableCharacterSet,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cfmutablecharacterset_is_null(p : CFMutableCharacterSet) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cfmutablecharacterset(
-  p : CFMutableCharacterSet,
-) -> CFMutableCharacterSet? {
+pub fn adopt_cfmutablecharacterset(p : CFMutableCharacterSet) -> CFMutableCharacterSet? {
   if objc2_cfmutablecharacterset_is_null(p) {
     None
   } else {
@@ -5525,74 +4993,52 @@ pub fn adopt_cfmutablecharacterset(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablecharacterset_to_ptr(
-  p : CFMutableCharacterSet,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfmutablecharacterset_to_ptr(p : CFMutableCharacterSet) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablecharacterset_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableCharacterSet = "objc2_assume_object"
+extern "C" fn objc2_cfmutablecharacterset_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableCharacterSet = "objc2_assume_object"
 
 ///|
-pub fn CFMutableCharacterSet::as_ptr(
-  self : CFMutableCharacterSet,
-) -> @Objc2Runtime.Ptr {
+pub fn CFMutableCharacterSet::as_ptr(self : CFMutableCharacterSet) -> @Objc2Runtime.Ptr {
   objc2_cfmutablecharacterset_to_ptr(self)
 }
 
 ///|
-pub fn CFMutableCharacterSet::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableCharacterSet {
+pub fn CFMutableCharacterSet::from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableCharacterSet {
   objc2_cfmutablecharacterset_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablecharacterset_to_cfcharacterset(
-  p : CFMutableCharacterSet,
-) -> CFCharacterSet = "objc2_assume_object"
+extern "C" fn objc2_cfmutablecharacterset_to_cfcharacterset(p : CFMutableCharacterSet) -> CFCharacterSet = "objc2_assume_object"
 
 ///|
-pub fn CFMutableCharacterSet::as_cfcharacterset(
-  self : CFMutableCharacterSet,
-) -> CFCharacterSet {
+pub fn CFMutableCharacterSet::as_cfcharacterset(self : CFMutableCharacterSet) -> CFCharacterSet {
   objc2_cfmutablecharacterset_to_cfcharacterset(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablecharacterset_to_cftype(
-  p : CFMutableCharacterSet,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutablecharacterset_to_cftype(p : CFMutableCharacterSet) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutablecharacterset_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableCharacterSet = "objc2_assume_object"
+extern "C" fn objc2_cfmutablecharacterset_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableCharacterSet = "objc2_assume_object"
 
 ///|
-pub fn CFMutableCharacterSet::as_cftype(
-  self : CFMutableCharacterSet,
-) -> @Objc2Runtime.CFType {
+pub fn CFMutableCharacterSet::as_cftype(self : CFMutableCharacterSet) -> @Objc2Runtime.CFType {
   objc2_cfmutablecharacterset_to_cftype(self)
 }
 
 ///|
-pub fn CFMutableCharacterSet::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableCharacterSet {
+pub fn CFMutableCharacterSet::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableCharacterSet {
   objc2_cfmutablecharacterset_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFMutableCharacterSet (`CFCharacterSetGetTypeID`).
-pub fn CFMutableCharacterSet::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableCharacterSet? {
+pub fn CFMutableCharacterSet::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableCharacterSet? {
   if @Objc2Runtime.cf_is_type(cf, b"CFCharacterSetGetTypeID") {
     Some(objc2_cfmutablecharacterset_from_cftype(cf))
   } else {
@@ -5601,35 +5047,27 @@ pub fn CFMutableCharacterSet::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableCharacterSet with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CFMutableCharacterSet with as_cftype(self) {
   objc2_cfmutablecharacterset_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableCharacterSet with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CFMutableCharacterSet with from_cftype(cf) {
   objc2_cfmutablecharacterset_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutablecharacterset_retained(
-  p : CFMutableCharacterSet,
-) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]? {
+pub fn adopt_cfmutablecharacterset_retained(p : CFMutableCharacterSet) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutablecharacterset(
-  p : CFMutableCharacterSet,
-) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]? {
+pub fn retain_cfmutablecharacterset(p : CFMutableCharacterSet) -> @Objc2Runtime.CFRetained[CFMutableCharacterSet]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableCharacterSet with fn equal(self, other) {
+pub impl Eq for CFMutableCharacterSet with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -5645,14 +5083,10 @@ pub extern "C" fn null_cfmutableattributedstring() -> CFMutableAttributedString 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableattributedstring_is_null(
-  p : CFMutableAttributedString,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cfmutableattributedstring_is_null(p : CFMutableAttributedString) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cfmutableattributedstring(
-  p : CFMutableAttributedString,
-) -> CFMutableAttributedString? {
+pub fn adopt_cfmutableattributedstring(p : CFMutableAttributedString) -> CFMutableAttributedString? {
   if objc2_cfmutableattributedstring_is_null(p) {
     None
   } else {
@@ -5662,74 +5096,52 @@ pub fn adopt_cfmutableattributedstring(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableattributedstring_to_ptr(
-  p : CFMutableAttributedString,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cfmutableattributedstring_to_ptr(p : CFMutableAttributedString) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableattributedstring_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableAttributedString = "objc2_assume_object"
+extern "C" fn objc2_cfmutableattributedstring_from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableAttributedString = "objc2_assume_object"
 
 ///|
-pub fn CFMutableAttributedString::as_ptr(
-  self : CFMutableAttributedString,
-) -> @Objc2Runtime.Ptr {
+pub fn CFMutableAttributedString::as_ptr(self : CFMutableAttributedString) -> @Objc2Runtime.Ptr {
   objc2_cfmutableattributedstring_to_ptr(self)
 }
 
 ///|
-pub fn CFMutableAttributedString::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CFMutableAttributedString {
+pub fn CFMutableAttributedString::from_ptr(p : @Objc2Runtime.Ptr) -> CFMutableAttributedString {
   objc2_cfmutableattributedstring_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableattributedstring_to_cfattributedstring(
-  p : CFMutableAttributedString,
-) -> CFAttributedString = "objc2_assume_object"
+extern "C" fn objc2_cfmutableattributedstring_to_cfattributedstring(p : CFMutableAttributedString) -> CFAttributedString = "objc2_assume_object"
 
 ///|
-pub fn CFMutableAttributedString::as_cfattributedstring(
-  self : CFMutableAttributedString,
-) -> CFAttributedString {
+pub fn CFMutableAttributedString::as_cfattributedstring(self : CFMutableAttributedString) -> CFAttributedString {
   objc2_cfmutableattributedstring_to_cfattributedstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableattributedstring_to_cftype(
-  p : CFMutableAttributedString,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cfmutableattributedstring_to_cftype(p : CFMutableAttributedString) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cfmutableattributedstring_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CFMutableAttributedString = "objc2_assume_object"
+extern "C" fn objc2_cfmutableattributedstring_from_cftype(p : @Objc2Runtime.CFType) -> CFMutableAttributedString = "objc2_assume_object"
 
 ///|
-pub fn CFMutableAttributedString::as_cftype(
-  self : CFMutableAttributedString,
-) -> @Objc2Runtime.CFType {
+pub fn CFMutableAttributedString::as_cftype(self : CFMutableAttributedString) -> @Objc2Runtime.CFType {
   objc2_cfmutableattributedstring_to_cftype(self)
 }
 
 ///|
-pub fn CFMutableAttributedString::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableAttributedString {
+pub fn CFMutableAttributedString::from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableAttributedString {
   objc2_cfmutableattributedstring_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CFMutableAttributedString (`CFAttributedStringGetTypeID`).
-pub fn CFMutableAttributedString::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CFMutableAttributedString? {
+pub fn CFMutableAttributedString::try_from_cftype(cf : @Objc2Runtime.CFType) -> CFMutableAttributedString? {
   if @Objc2Runtime.cf_is_type(cf, b"CFAttributedStringGetTypeID") {
     Some(objc2_cfmutableattributedstring_from_cftype(cf))
   } else {
@@ -5738,37 +5150,30 @@ pub fn CFMutableAttributedString::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableAttributedString with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CFMutableAttributedString with as_cftype(self) {
   objc2_cfmutableattributedstring_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CFMutableAttributedString with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CFMutableAttributedString with from_cftype(cf) {
   objc2_cfmutableattributedstring_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cfmutableattributedstring_retained(
-  p : CFMutableAttributedString,
-) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]? {
+pub fn adopt_cfmutableattributedstring_retained(p : CFMutableAttributedString) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cfmutableattributedstring(
-  p : CFMutableAttributedString,
-) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]? {
+pub fn retain_cfmutableattributedstring(p : CFMutableAttributedString) -> @Objc2Runtime.CFRetained[CFMutableAttributedString]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CFMutableAttributedString with fn equal(self, other) {
+pub impl Eq for CFMutableAttributedString with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend CFMutableAttributedString with Eq::{equal, not_equal}
+

@@ -2,136 +2,90 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate
 pub struct MIDICIProfileResponderDelegate(Object)
 
-///|
-pub fn MIDICIProfileResponderDelegate::from_object(
-  obj : Object,
-) -> MIDICIProfileResponderDelegate {
+pub fn MIDICIProfileResponderDelegate::from_object(obj : Object) -> MIDICIProfileResponderDelegate {
   MIDICIProfileResponderDelegate(obj)
 }
 
-///|
-pub fn MIDICIProfileResponderDelegate::as_object(
-  self : MIDICIProfileResponderDelegate,
-) -> Object {
+pub fn MIDICIProfileResponderDelegate::as_object(self : MIDICIProfileResponderDelegate) -> Object {
   self.0
 }
 
-///|
-pub fn MIDICIProfileResponderDelegate::adopt(
-  p : NullableObject,
-) -> MIDICIProfileResponderDelegate? {
+pub fn MIDICIProfileResponderDelegate::adopt(p : NullableObject) -> MIDICIProfileResponderDelegate? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MIDICIProfileResponderDelegate::from_object(o))
   }
 }
 
-///|
 pub fn MIDICIProfileResponderDelegate::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileResponderDelegate"),
-  )
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIProfileResponderDelegate"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfileResponderDelegate::cast(
-  x : S,
-) -> MIDICIProfileResponderDelegate? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfileResponderDelegate::cast(x : S) -> MIDICIProfileResponderDelegate? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfileResponderDelegate with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfileResponderDelegate with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfileResponderDelegate with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfileResponderDelegate with from_object(obj) {
   MIDICIProfileResponderDelegate::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfileResponderDelegate with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfileResponderDelegate with static_class() {
   MIDICIProfileResponderDelegate::static_class()
 }
 
-///|
 pub extend MIDICIProfileResponderDelegate with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIProfileResponderDelegate with fn equal(self, other) {
+pub impl Eq for MIDICIProfileResponderDelegate with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIProfileResponderDelegate with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIProfileResponderDelegate with fn hash_combine(
-  self,
-  hasher,
-) {
+pub impl Hash for MIDICIProfileResponderDelegate with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIProfileResponderDelegate with Hash::{hash_combine, hash}
 
-///|
-pub impl Show for MIDICIProfileResponderDelegate with fn output(self, logger) {
+pub impl Show for MIDICIProfileResponderDelegate with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIProfileResponderDelegate with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIProfileResponderDelegate {
-  fn as_midiciprofileresponderdelegate(Self) -> MIDICIProfileResponderDelegate
+  as_midiciprofileresponderdelegate(Self) -> MIDICIProfileResponderDelegate
 }
 
-///|
-pub impl IsMIDICIProfileResponderDelegate for MIDICIProfileResponderDelegate with fn as_midiciprofileresponderdelegate(
-  self,
-) {
+pub impl IsMIDICIProfileResponderDelegate for MIDICIProfileResponderDelegate with as_midiciprofileresponderdelegate(self) {
   self
 }
 
-///|
-pub extend MIDICIProfileResponderDelegate with IsMIDICIProfileResponderDelegate::{
-  as_midiciprofileresponderdelegate,
-}
+pub extend MIDICIProfileResponderDelegate with IsMIDICIProfileResponderDelegate::{as_midiciprofileresponderdelegate}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost
 pub struct MIDINetworkHost(Object)
 
-///|
 pub fn MIDINetworkHost::from_object(obj : Object) -> MIDINetworkHost {
   MIDINetworkHost(obj)
 }
 
-///|
 pub fn MIDINetworkHost::as_object(self : MIDINetworkHost) -> Object {
   self.0
 }
 
-///|
-pub fn MIDINetworkHost::as_nsobject(
-  self : MIDINetworkHost,
-) -> @Foundation.NSObject {
+pub fn MIDINetworkHost::as_nsobject(self : MIDINetworkHost) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDINetworkHost::adopt(p : NullableObject) -> MIDINetworkHost? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -139,75 +93,57 @@ pub fn MIDINetworkHost::adopt(p : NullableObject) -> MIDINetworkHost? {
   }
 }
 
-///|
 pub fn MIDINetworkHost::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDINetworkHost"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkHost::cast(
-  x : S,
-) -> MIDINetworkHost? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkHost::cast(x : S) -> MIDINetworkHost? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkHost with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkHost with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkHost with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkHost with from_object(obj) {
   MIDINetworkHost::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkHost with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkHost with static_class() {
   MIDINetworkHost::static_class()
 }
 
-///|
 pub extend MIDINetworkHost with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDINetworkHost with fn equal(self, other) {
+pub impl Eq for MIDINetworkHost with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDINetworkHost with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDINetworkHost with fn hash_combine(self, hasher) {
+pub impl Hash for MIDINetworkHost with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDINetworkHost with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDINetworkHost with fn output(self, logger) {
+pub impl Show for MIDINetworkHost with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDINetworkHost with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDINetworkHost {
-  fn as_midinetworkhost(Self) -> MIDINetworkHost
+  as_midinetworkhost(Self) -> MIDINetworkHost
 }
 
-///|
-pub impl IsMIDINetworkHost for MIDINetworkHost with fn as_midinetworkhost(self) {
+pub impl IsMIDINetworkHost for MIDINetworkHost with as_midinetworkhost(self) {
   self
 }
 
-///|
 pub extend MIDINetworkHost with IsMIDINetworkHost::{as_midinetworkhost}
 
-///|
-pub impl @Foundation.IsNSObject for MIDINetworkHost with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDINetworkHost with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -215,114 +151,76 @@ pub impl @Foundation.IsNSObject for MIDINetworkHost with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkconnection
 pub struct MIDINetworkConnection(Object)
 
-///|
-pub fn MIDINetworkConnection::from_object(
-  obj : Object,
-) -> MIDINetworkConnection {
+pub fn MIDINetworkConnection::from_object(obj : Object) -> MIDINetworkConnection {
   MIDINetworkConnection(obj)
 }
 
-///|
 pub fn MIDINetworkConnection::as_object(self : MIDINetworkConnection) -> Object {
   self.0
 }
 
-///|
-pub fn MIDINetworkConnection::as_nsobject(
-  self : MIDINetworkConnection,
-) -> @Foundation.NSObject {
+pub fn MIDINetworkConnection::as_nsobject(self : MIDINetworkConnection) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDINetworkConnection::adopt(
-  p : NullableObject,
-) -> MIDINetworkConnection? {
+pub fn MIDINetworkConnection::adopt(p : NullableObject) -> MIDINetworkConnection? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MIDINetworkConnection::from_object(o))
   }
 }
 
-///|
 pub fn MIDINetworkConnection::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkConnection::cast(
-  x : S,
-) -> MIDINetworkConnection? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkConnection::cast(x : S) -> MIDINetworkConnection? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkConnection with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkConnection with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkConnection with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkConnection with from_object(obj) {
   MIDINetworkConnection::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkConnection with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkConnection with static_class() {
   MIDINetworkConnection::static_class()
 }
 
-///|
 pub extend MIDINetworkConnection with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDINetworkConnection with fn equal(self, other) {
+pub impl Eq for MIDINetworkConnection with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDINetworkConnection with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDINetworkConnection with fn hash_combine(self, hasher) {
+pub impl Hash for MIDINetworkConnection with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDINetworkConnection with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDINetworkConnection with fn output(self, logger) {
+pub impl Show for MIDINetworkConnection with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDINetworkConnection with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDINetworkConnection {
-  fn as_midinetworkconnection(Self) -> MIDINetworkConnection
+  as_midinetworkconnection(Self) -> MIDINetworkConnection
 }
 
-///|
-pub impl IsMIDINetworkConnection for MIDINetworkConnection with fn as_midinetworkconnection(
-  self,
-) {
+pub impl IsMIDINetworkConnection for MIDINetworkConnection with as_midinetworkconnection(self) {
   self
 }
 
-///|
-pub extend MIDINetworkConnection with IsMIDINetworkConnection::{
-  as_midinetworkconnection,
-}
+pub extend MIDINetworkConnection with IsMIDINetworkConnection::{as_midinetworkconnection}
 
-///|
-pub impl @Foundation.IsNSObject for MIDINetworkConnection with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for MIDINetworkConnection with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -330,24 +228,18 @@ pub impl @Foundation.IsNSObject for MIDINetworkConnection with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession
 pub struct MIDINetworkSession(Object)
 
-///|
 pub fn MIDINetworkSession::from_object(obj : Object) -> MIDINetworkSession {
   MIDINetworkSession(obj)
 }
 
-///|
 pub fn MIDINetworkSession::as_object(self : MIDINetworkSession) -> Object {
   self.0
 }
 
-///|
-pub fn MIDINetworkSession::as_nsobject(
-  self : MIDINetworkSession,
-) -> @Foundation.NSObject {
+pub fn MIDINetworkSession::as_nsobject(self : MIDINetworkSession) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDINetworkSession::adopt(p : NullableObject) -> MIDINetworkSession? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -355,79 +247,57 @@ pub fn MIDINetworkSession::adopt(p : NullableObject) -> MIDINetworkSession? {
   }
 }
 
-///|
 pub fn MIDINetworkSession::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDINetworkSession"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkSession::cast(
-  x : S,
-) -> MIDINetworkSession? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDINetworkSession::cast(x : S) -> MIDINetworkSession? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkSession with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkSession with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkSession with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkSession with from_object(obj) {
   MIDINetworkSession::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDINetworkSession with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDINetworkSession with static_class() {
   MIDINetworkSession::static_class()
 }
 
-///|
 pub extend MIDINetworkSession with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDINetworkSession with fn equal(self, other) {
+pub impl Eq for MIDINetworkSession with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDINetworkSession with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDINetworkSession with fn hash_combine(self, hasher) {
+pub impl Hash for MIDINetworkSession with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDINetworkSession with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDINetworkSession with fn output(self, logger) {
+pub impl Show for MIDINetworkSession with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDINetworkSession with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDINetworkSession {
-  fn as_midinetworksession(Self) -> MIDINetworkSession
+  as_midinetworksession(Self) -> MIDINetworkSession
 }
 
-///|
-pub impl IsMIDINetworkSession for MIDINetworkSession with fn as_midinetworksession(
-  self,
-) {
+pub impl IsMIDINetworkSession for MIDINetworkSession with as_midinetworksession(self) {
   self
 }
 
-///|
 pub extend MIDINetworkSession with IsMIDINetworkSession::{as_midinetworksession}
 
-///|
-pub impl @Foundation.IsNSObject for MIDINetworkSession with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDINetworkSession with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -440,24 +310,18 @@ pub impl @Foundation.IsNSObject for MIDINetworkSession with fn as_nsobject(self)
 /// Docs: https://developer.apple.com/documentation/coremidi/midi2deviceinfo
 pub struct MIDI2DeviceInfo(Object)
 
-///|
 pub fn MIDI2DeviceInfo::from_object(obj : Object) -> MIDI2DeviceInfo {
   MIDI2DeviceInfo(obj)
 }
 
-///|
 pub fn MIDI2DeviceInfo::as_object(self : MIDI2DeviceInfo) -> Object {
   self.0
 }
 
-///|
-pub fn MIDI2DeviceInfo::as_nsobject(
-  self : MIDI2DeviceInfo,
-) -> @Foundation.NSObject {
+pub fn MIDI2DeviceInfo::as_nsobject(self : MIDI2DeviceInfo) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDI2DeviceInfo::adopt(p : NullableObject) -> MIDI2DeviceInfo? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -465,75 +329,57 @@ pub fn MIDI2DeviceInfo::adopt(p : NullableObject) -> MIDI2DeviceInfo? {
   }
 }
 
-///|
 pub fn MIDI2DeviceInfo::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDI2DeviceInfo::cast(
-  x : S,
-) -> MIDI2DeviceInfo? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDI2DeviceInfo::cast(x : S) -> MIDI2DeviceInfo? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDI2DeviceInfo with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDI2DeviceInfo with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDI2DeviceInfo with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDI2DeviceInfo with from_object(obj) {
   MIDI2DeviceInfo::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDI2DeviceInfo with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDI2DeviceInfo with static_class() {
   MIDI2DeviceInfo::static_class()
 }
 
-///|
 pub extend MIDI2DeviceInfo with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDI2DeviceInfo with fn equal(self, other) {
+pub impl Eq for MIDI2DeviceInfo with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDI2DeviceInfo with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDI2DeviceInfo with fn hash_combine(self, hasher) {
+pub impl Hash for MIDI2DeviceInfo with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDI2DeviceInfo with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDI2DeviceInfo with fn output(self, logger) {
+pub impl Show for MIDI2DeviceInfo with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDI2DeviceInfo with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDI2DeviceInfo {
-  fn as_midi2deviceinfo(Self) -> MIDI2DeviceInfo
+  as_midi2deviceinfo(Self) -> MIDI2DeviceInfo
 }
 
-///|
-pub impl IsMIDI2DeviceInfo for MIDI2DeviceInfo with fn as_midi2deviceinfo(self) {
+pub impl IsMIDI2DeviceInfo for MIDI2DeviceInfo with as_midi2deviceinfo(self) {
   self
 }
 
-///|
 pub extend MIDI2DeviceInfo with IsMIDI2DeviceInfo::{as_midi2deviceinfo}
 
-///|
-pub impl @Foundation.IsNSObject for MIDI2DeviceInfo with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDI2DeviceInfo with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -554,24 +400,18 @@ pub impl @Foundation.IsNSObject for MIDI2DeviceInfo with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint
 pub struct MIDIUMPEndpoint(Object)
 
-///|
 pub fn MIDIUMPEndpoint::from_object(obj : Object) -> MIDIUMPEndpoint {
   MIDIUMPEndpoint(obj)
 }
 
-///|
 pub fn MIDIUMPEndpoint::as_object(self : MIDIUMPEndpoint) -> Object {
   self.0
 }
 
-///|
-pub fn MIDIUMPEndpoint::as_nsobject(
-  self : MIDIUMPEndpoint,
-) -> @Foundation.NSObject {
+pub fn MIDIUMPEndpoint::as_nsobject(self : MIDIUMPEndpoint) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDIUMPEndpoint::adopt(p : NullableObject) -> MIDIUMPEndpoint? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -579,75 +419,57 @@ pub fn MIDIUMPEndpoint::adopt(p : NullableObject) -> MIDIUMPEndpoint? {
   }
 }
 
-///|
 pub fn MIDIUMPEndpoint::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPEndpoint::cast(
-  x : S,
-) -> MIDIUMPEndpoint? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPEndpoint::cast(x : S) -> MIDIUMPEndpoint? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpoint with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpoint with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpoint with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpoint with from_object(obj) {
   MIDIUMPEndpoint::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpoint with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpoint with static_class() {
   MIDIUMPEndpoint::static_class()
 }
 
-///|
 pub extend MIDIUMPEndpoint with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDIUMPEndpoint with fn equal(self, other) {
+pub impl Eq for MIDIUMPEndpoint with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDIUMPEndpoint with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDIUMPEndpoint with fn hash_combine(self, hasher) {
+pub impl Hash for MIDIUMPEndpoint with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPEndpoint with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDIUMPEndpoint with fn output(self, logger) {
+pub impl Show for MIDIUMPEndpoint with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPEndpoint with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDIUMPEndpoint {
-  fn as_midiumpendpoint(Self) -> MIDIUMPEndpoint
+  as_midiumpendpoint(Self) -> MIDIUMPEndpoint
 }
 
-///|
-pub impl IsMIDIUMPEndpoint for MIDIUMPEndpoint with fn as_midiumpendpoint(self) {
+pub impl IsMIDIUMPEndpoint for MIDIUMPEndpoint with as_midiumpendpoint(self) {
   self
 }
 
-///|
 pub extend MIDIUMPEndpoint with IsMIDIUMPEndpoint::{as_midiumpendpoint}
 
-///|
-pub impl @Foundation.IsNSObject for MIDIUMPEndpoint with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDIUMPEndpoint with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -662,116 +484,76 @@ pub impl @Foundation.IsNSObject for MIDIUMPEndpoint with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager
 pub struct MIDIUMPEndpointManager(Object)
 
-///|
-pub fn MIDIUMPEndpointManager::from_object(
-  obj : Object,
-) -> MIDIUMPEndpointManager {
+pub fn MIDIUMPEndpointManager::from_object(obj : Object) -> MIDIUMPEndpointManager {
   MIDIUMPEndpointManager(obj)
 }
 
-///|
-pub fn MIDIUMPEndpointManager::as_object(
-  self : MIDIUMPEndpointManager,
-) -> Object {
+pub fn MIDIUMPEndpointManager::as_object(self : MIDIUMPEndpointManager) -> Object {
   self.0
 }
 
-///|
-pub fn MIDIUMPEndpointManager::as_nsobject(
-  self : MIDIUMPEndpointManager,
-) -> @Foundation.NSObject {
+pub fn MIDIUMPEndpointManager::as_nsobject(self : MIDIUMPEndpointManager) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDIUMPEndpointManager::adopt(
-  p : NullableObject,
-) -> MIDIUMPEndpointManager? {
+pub fn MIDIUMPEndpointManager::adopt(p : NullableObject) -> MIDIUMPEndpointManager? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MIDIUMPEndpointManager::from_object(o))
   }
 }
 
-///|
 pub fn MIDIUMPEndpointManager::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPEndpointManager::cast(
-  x : S,
-) -> MIDIUMPEndpointManager? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPEndpointManager::cast(x : S) -> MIDIUMPEndpointManager? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpointManager with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpointManager with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpointManager with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpointManager with from_object(obj) {
   MIDIUMPEndpointManager::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpointManager with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPEndpointManager with static_class() {
   MIDIUMPEndpointManager::static_class()
 }
 
-///|
 pub extend MIDIUMPEndpointManager with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDIUMPEndpointManager with fn equal(self, other) {
+pub impl Eq for MIDIUMPEndpointManager with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDIUMPEndpointManager with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDIUMPEndpointManager with fn hash_combine(self, hasher) {
+pub impl Hash for MIDIUMPEndpointManager with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPEndpointManager with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDIUMPEndpointManager with fn output(self, logger) {
+pub impl Show for MIDIUMPEndpointManager with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPEndpointManager with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDIUMPEndpointManager {
-  fn as_midiumpendpointmanager(Self) -> MIDIUMPEndpointManager
+  as_midiumpendpointmanager(Self) -> MIDIUMPEndpointManager
 }
 
-///|
-pub impl IsMIDIUMPEndpointManager for MIDIUMPEndpointManager with fn as_midiumpendpointmanager(
-  self,
-) {
+pub impl IsMIDIUMPEndpointManager for MIDIUMPEndpointManager with as_midiumpendpointmanager(self) {
   self
 }
 
-///|
-pub extend MIDIUMPEndpointManager with IsMIDIUMPEndpointManager::{
-  as_midiumpendpointmanager,
-}
+pub extend MIDIUMPEndpointManager with IsMIDIUMPEndpointManager::{as_midiumpendpointmanager}
 
-///|
-pub impl @Foundation.IsNSObject for MIDIUMPEndpointManager with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for MIDIUMPEndpointManager with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -789,24 +571,18 @@ pub impl @Foundation.IsNSObject for MIDIUMPEndpointManager with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock
 pub struct MIDIUMPFunctionBlock(Object)
 
-///|
 pub fn MIDIUMPFunctionBlock::from_object(obj : Object) -> MIDIUMPFunctionBlock {
   MIDIUMPFunctionBlock(obj)
 }
 
-///|
 pub fn MIDIUMPFunctionBlock::as_object(self : MIDIUMPFunctionBlock) -> Object {
   self.0
 }
 
-///|
-pub fn MIDIUMPFunctionBlock::as_nsobject(
-  self : MIDIUMPFunctionBlock,
-) -> @Foundation.NSObject {
+pub fn MIDIUMPFunctionBlock::as_nsobject(self : MIDIUMPFunctionBlock) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDIUMPFunctionBlock::adopt(p : NullableObject) -> MIDIUMPFunctionBlock? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -814,85 +590,57 @@ pub fn MIDIUMPFunctionBlock::adopt(p : NullableObject) -> MIDIUMPFunctionBlock? 
   }
 }
 
-///|
 pub fn MIDIUMPFunctionBlock::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPFunctionBlock::cast(
-  x : S,
-) -> MIDIUMPFunctionBlock? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPFunctionBlock::cast(x : S) -> MIDIUMPFunctionBlock? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPFunctionBlock with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPFunctionBlock with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPFunctionBlock with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPFunctionBlock with from_object(obj) {
   MIDIUMPFunctionBlock::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPFunctionBlock with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPFunctionBlock with static_class() {
   MIDIUMPFunctionBlock::static_class()
 }
 
-///|
 pub extend MIDIUMPFunctionBlock with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDIUMPFunctionBlock with fn equal(self, other) {
+pub impl Eq for MIDIUMPFunctionBlock with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDIUMPFunctionBlock with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDIUMPFunctionBlock with fn hash_combine(self, hasher) {
+pub impl Hash for MIDIUMPFunctionBlock with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPFunctionBlock with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDIUMPFunctionBlock with fn output(self, logger) {
+pub impl Show for MIDIUMPFunctionBlock with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPFunctionBlock with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDIUMPFunctionBlock {
-  fn as_midiumpfunctionblock(Self) -> MIDIUMPFunctionBlock
+  as_midiumpfunctionblock(Self) -> MIDIUMPFunctionBlock
 }
 
-///|
-pub impl IsMIDIUMPFunctionBlock for MIDIUMPFunctionBlock with fn as_midiumpfunctionblock(
-  self,
-) {
+pub impl IsMIDIUMPFunctionBlock for MIDIUMPFunctionBlock with as_midiumpfunctionblock(self) {
   self
 }
 
-///|
-pub extend MIDIUMPFunctionBlock with IsMIDIUMPFunctionBlock::{
-  as_midiumpfunctionblock,
-}
+pub extend MIDIUMPFunctionBlock with IsMIDIUMPFunctionBlock::{as_midiumpfunctionblock}
 
-///|
-pub impl @Foundation.IsNSObject for MIDIUMPFunctionBlock with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for MIDIUMPFunctionBlock with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -912,130 +660,84 @@ pub impl @Foundation.IsNSObject for MIDIUMPFunctionBlock with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutableendpoint
 pub struct MIDIUMPMutableEndpoint(Object)
 
-///|
-pub fn MIDIUMPMutableEndpoint::from_object(
-  obj : Object,
-) -> MIDIUMPMutableEndpoint {
+pub fn MIDIUMPMutableEndpoint::from_object(obj : Object) -> MIDIUMPMutableEndpoint {
   MIDIUMPMutableEndpoint(obj)
 }
 
-///|
-pub fn MIDIUMPMutableEndpoint::as_object(
-  self : MIDIUMPMutableEndpoint,
-) -> Object {
+pub fn MIDIUMPMutableEndpoint::as_object(self : MIDIUMPMutableEndpoint) -> Object {
   self.0
 }
 
-///|
-pub fn MIDIUMPMutableEndpoint::as_midiumpendpoint(
-  self : MIDIUMPMutableEndpoint,
-) -> MIDIUMPEndpoint {
+pub fn MIDIUMPMutableEndpoint::as_midiumpendpoint(self : MIDIUMPMutableEndpoint) -> MIDIUMPEndpoint {
   MIDIUMPEndpoint::from_object(self.0)
 }
 
-///|
-pub fn MIDIUMPMutableEndpoint::as_nsobject(
-  self : MIDIUMPMutableEndpoint,
-) -> @Foundation.NSObject {
+pub fn MIDIUMPMutableEndpoint::as_nsobject(self : MIDIUMPMutableEndpoint) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDIUMPMutableEndpoint::adopt(
-  p : NullableObject,
-) -> MIDIUMPMutableEndpoint? {
+pub fn MIDIUMPMutableEndpoint::adopt(p : NullableObject) -> MIDIUMPMutableEndpoint? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MIDIUMPMutableEndpoint::from_object(o))
   }
 }
 
-///|
 pub fn MIDIUMPMutableEndpoint::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPMutableEndpoint::cast(
-  x : S,
-) -> MIDIUMPMutableEndpoint? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPMutableEndpoint::cast(x : S) -> MIDIUMPMutableEndpoint? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableEndpoint with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableEndpoint with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableEndpoint with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableEndpoint with from_object(obj) {
   MIDIUMPMutableEndpoint::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableEndpoint with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableEndpoint with static_class() {
   MIDIUMPMutableEndpoint::static_class()
 }
 
-///|
 pub extend MIDIUMPMutableEndpoint with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDIUMPMutableEndpoint with fn equal(self, other) {
+pub impl Eq for MIDIUMPMutableEndpoint with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDIUMPMutableEndpoint with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDIUMPMutableEndpoint with fn hash_combine(self, hasher) {
+pub impl Hash for MIDIUMPMutableEndpoint with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPMutableEndpoint with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDIUMPMutableEndpoint with fn output(self, logger) {
+pub impl Show for MIDIUMPMutableEndpoint with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPMutableEndpoint with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDIUMPMutableEndpoint {
-  fn as_midiumpmutableendpoint(Self) -> MIDIUMPMutableEndpoint
+  as_midiumpmutableendpoint(Self) -> MIDIUMPMutableEndpoint
 }
 
-///|
-pub impl IsMIDIUMPMutableEndpoint for MIDIUMPMutableEndpoint with fn as_midiumpmutableendpoint(
-  self,
-) {
+pub impl IsMIDIUMPMutableEndpoint for MIDIUMPMutableEndpoint with as_midiumpmutableendpoint(self) {
   self
 }
 
-///|
-pub extend MIDIUMPMutableEndpoint with IsMIDIUMPMutableEndpoint::{
-  as_midiumpmutableendpoint,
-}
+pub extend MIDIUMPMutableEndpoint with IsMIDIUMPMutableEndpoint::{as_midiumpmutableendpoint}
 
-///|
-pub impl IsMIDIUMPEndpoint for MIDIUMPMutableEndpoint with fn as_midiumpendpoint(
-  self,
-) {
+pub impl IsMIDIUMPEndpoint for MIDIUMPMutableEndpoint with as_midiumpendpoint(self) {
   self.as_midiumpendpoint()
 }
 
-///|
-pub impl @Foundation.IsNSObject for MIDIUMPMutableEndpoint with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for MIDIUMPMutableEndpoint with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1053,132 +755,84 @@ pub impl @Foundation.IsNSObject for MIDIUMPMutableEndpoint with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutablefunctionblock
 pub struct MIDIUMPMutableFunctionBlock(Object)
 
-///|
-pub fn MIDIUMPMutableFunctionBlock::from_object(
-  obj : Object,
-) -> MIDIUMPMutableFunctionBlock {
+pub fn MIDIUMPMutableFunctionBlock::from_object(obj : Object) -> MIDIUMPMutableFunctionBlock {
   MIDIUMPMutableFunctionBlock(obj)
 }
 
-///|
-pub fn MIDIUMPMutableFunctionBlock::as_object(
-  self : MIDIUMPMutableFunctionBlock,
-) -> Object {
+pub fn MIDIUMPMutableFunctionBlock::as_object(self : MIDIUMPMutableFunctionBlock) -> Object {
   self.0
 }
 
-///|
-pub fn MIDIUMPMutableFunctionBlock::as_midiumpfunctionblock(
-  self : MIDIUMPMutableFunctionBlock,
-) -> MIDIUMPFunctionBlock {
+pub fn MIDIUMPMutableFunctionBlock::as_midiumpfunctionblock(self : MIDIUMPMutableFunctionBlock) -> MIDIUMPFunctionBlock {
   MIDIUMPFunctionBlock::from_object(self.0)
 }
 
-///|
-pub fn MIDIUMPMutableFunctionBlock::as_nsobject(
-  self : MIDIUMPMutableFunctionBlock,
-) -> @Foundation.NSObject {
+pub fn MIDIUMPMutableFunctionBlock::as_nsobject(self : MIDIUMPMutableFunctionBlock) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDIUMPMutableFunctionBlock::adopt(
-  p : NullableObject,
-) -> MIDIUMPMutableFunctionBlock? {
+pub fn MIDIUMPMutableFunctionBlock::adopt(p : NullableObject) -> MIDIUMPMutableFunctionBlock? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MIDIUMPMutableFunctionBlock::from_object(o))
   }
 }
 
-///|
 pub fn MIDIUMPMutableFunctionBlock::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-  )
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPMutableFunctionBlock::cast(
-  x : S,
-) -> MIDIUMPMutableFunctionBlock? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPMutableFunctionBlock::cast(x : S) -> MIDIUMPMutableFunctionBlock? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableFunctionBlock with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableFunctionBlock with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableFunctionBlock with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableFunctionBlock with from_object(obj) {
   MIDIUMPMutableFunctionBlock::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableFunctionBlock with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPMutableFunctionBlock with static_class() {
   MIDIUMPMutableFunctionBlock::static_class()
 }
 
-///|
 pub extend MIDIUMPMutableFunctionBlock with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDIUMPMutableFunctionBlock with fn equal(self, other) {
+pub impl Eq for MIDIUMPMutableFunctionBlock with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDIUMPMutableFunctionBlock with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDIUMPMutableFunctionBlock with fn hash_combine(self, hasher) {
+pub impl Hash for MIDIUMPMutableFunctionBlock with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPMutableFunctionBlock with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDIUMPMutableFunctionBlock with fn output(self, logger) {
+pub impl Show for MIDIUMPMutableFunctionBlock with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPMutableFunctionBlock with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDIUMPMutableFunctionBlock {
-  fn as_midiumpmutablefunctionblock(Self) -> MIDIUMPMutableFunctionBlock
+  as_midiumpmutablefunctionblock(Self) -> MIDIUMPMutableFunctionBlock
 }
 
-///|
-pub impl IsMIDIUMPMutableFunctionBlock for MIDIUMPMutableFunctionBlock with fn as_midiumpmutablefunctionblock(
-  self,
-) {
+pub impl IsMIDIUMPMutableFunctionBlock for MIDIUMPMutableFunctionBlock with as_midiumpmutablefunctionblock(self) {
   self
 }
 
-///|
-pub extend MIDIUMPMutableFunctionBlock with IsMIDIUMPMutableFunctionBlock::{
-  as_midiumpmutablefunctionblock,
-}
+pub extend MIDIUMPMutableFunctionBlock with IsMIDIUMPMutableFunctionBlock::{as_midiumpmutablefunctionblock}
 
-///|
-pub impl IsMIDIUMPFunctionBlock for MIDIUMPMutableFunctionBlock with fn as_midiumpfunctionblock(
-  self,
-) {
+pub impl IsMIDIUMPFunctionBlock for MIDIUMPMutableFunctionBlock with as_midiumpfunctionblock(self) {
   self.as_midiumpfunctionblock()
 }
 
-///|
-pub impl @Foundation.IsNSObject for MIDIUMPMutableFunctionBlock with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for MIDIUMPMutableFunctionBlock with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1193,22 +847,18 @@ pub impl @Foundation.IsNSObject for MIDIUMPMutableFunctionBlock with fn as_nsobj
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice
 pub struct MIDICIDevice(Object)
 
-///|
 pub fn MIDICIDevice::from_object(obj : Object) -> MIDICIDevice {
   MIDICIDevice(obj)
 }
 
-///|
 pub fn MIDICIDevice::as_object(self : MIDICIDevice) -> Object {
   self.0
 }
 
-///|
 pub fn MIDICIDevice::as_nsobject(self : MIDICIDevice) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDICIDevice::adopt(p : NullableObject) -> MIDICIDevice? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1216,73 +866,57 @@ pub fn MIDICIDevice::adopt(p : NullableObject) -> MIDICIDevice? {
   }
 }
 
-///|
 pub fn MIDICIDevice::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIDevice"))
 }
 
-///|
 pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDevice::cast(x : S) -> MIDICIDevice? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDevice with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDevice with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDevice with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDevice with from_object(obj) {
   MIDICIDevice::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDevice with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDevice with static_class() {
   MIDICIDevice::static_class()
 }
 
-///|
 pub extend MIDICIDevice with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIDevice with fn equal(self, other) {
+pub impl Eq for MIDICIDevice with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIDevice with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIDevice with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICIDevice with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIDevice with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICIDevice with fn output(self, logger) {
+pub impl Show for MIDICIDevice with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIDevice with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIDevice {
-  fn as_midicidevice(Self) -> MIDICIDevice
+  as_midicidevice(Self) -> MIDICIDevice
 }
 
-///|
-pub impl IsMIDICIDevice for MIDICIDevice with fn as_midicidevice(self) {
+pub impl IsMIDICIDevice for MIDICIDevice with as_midicidevice(self) {
   self
 }
 
-///|
 pub extend MIDICIDevice with IsMIDICIDevice::{as_midicidevice}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICIDevice with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDICIDevice with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1320,24 +954,18 @@ pub impl @Foundation.IsNSObject for MIDICIDevice with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile
 pub struct MIDIUMPCIProfile(Object)
 
-///|
 pub fn MIDIUMPCIProfile::from_object(obj : Object) -> MIDIUMPCIProfile {
   MIDIUMPCIProfile(obj)
 }
 
-///|
 pub fn MIDIUMPCIProfile::as_object(self : MIDIUMPCIProfile) -> Object {
   self.0
 }
 
-///|
-pub fn MIDIUMPCIProfile::as_nsobject(
-  self : MIDIUMPCIProfile,
-) -> @Foundation.NSObject {
+pub fn MIDIUMPCIProfile::as_nsobject(self : MIDIUMPCIProfile) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDIUMPCIProfile::adopt(p : NullableObject) -> MIDIUMPCIProfile? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1345,77 +973,57 @@ pub fn MIDIUMPCIProfile::adopt(p : NullableObject) -> MIDIUMPCIProfile? {
   }
 }
 
-///|
 pub fn MIDIUMPCIProfile::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPCIProfile::cast(
-  x : S,
-) -> MIDIUMPCIProfile? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDIUMPCIProfile::cast(x : S) -> MIDIUMPCIProfile? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPCIProfile with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPCIProfile with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPCIProfile with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPCIProfile with from_object(obj) {
   MIDIUMPCIProfile::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDIUMPCIProfile with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDIUMPCIProfile with static_class() {
   MIDIUMPCIProfile::static_class()
 }
 
-///|
 pub extend MIDIUMPCIProfile with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDIUMPCIProfile with fn equal(self, other) {
+pub impl Eq for MIDIUMPCIProfile with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDIUMPCIProfile with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDIUMPCIProfile with fn hash_combine(self, hasher) {
+pub impl Hash for MIDIUMPCIProfile with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPCIProfile with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDIUMPCIProfile with fn output(self, logger) {
+pub impl Show for MIDIUMPCIProfile with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDIUMPCIProfile with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDIUMPCIProfile {
-  fn as_midiumpciprofile(Self) -> MIDIUMPCIProfile
+  as_midiumpciprofile(Self) -> MIDIUMPCIProfile
 }
 
-///|
-pub impl IsMIDIUMPCIProfile for MIDIUMPCIProfile with fn as_midiumpciprofile(
-  self,
-) {
+pub impl IsMIDIUMPCIProfile for MIDIUMPCIProfile with as_midiumpciprofile(self) {
   self
 }
 
-///|
 pub extend MIDIUMPCIProfile with IsMIDIUMPCIProfile::{as_midiumpciprofile}
 
-///|
-pub impl @Foundation.IsNSObject for MIDIUMPCIProfile with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDIUMPCIProfile with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1430,24 +1038,18 @@ pub impl @Foundation.IsNSObject for MIDIUMPCIProfile with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager
 pub struct MIDICIDeviceManager(Object)
 
-///|
 pub fn MIDICIDeviceManager::from_object(obj : Object) -> MIDICIDeviceManager {
   MIDICIDeviceManager(obj)
 }
 
-///|
 pub fn MIDICIDeviceManager::as_object(self : MIDICIDeviceManager) -> Object {
   self.0
 }
 
-///|
-pub fn MIDICIDeviceManager::as_nsobject(
-  self : MIDICIDeviceManager,
-) -> @Foundation.NSObject {
+pub fn MIDICIDeviceManager::as_nsobject(self : MIDICIDeviceManager) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDICIDeviceManager::adopt(p : NullableObject) -> MIDICIDeviceManager? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1455,85 +1057,57 @@ pub fn MIDICIDeviceManager::adopt(p : NullableObject) -> MIDICIDeviceManager? {
   }
 }
 
-///|
 pub fn MIDICIDeviceManager::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDeviceManager::cast(
-  x : S,
-) -> MIDICIDeviceManager? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDeviceManager::cast(x : S) -> MIDICIDeviceManager? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceManager with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceManager with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceManager with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceManager with from_object(obj) {
   MIDICIDeviceManager::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceManager with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceManager with static_class() {
   MIDICIDeviceManager::static_class()
 }
 
-///|
 pub extend MIDICIDeviceManager with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIDeviceManager with fn equal(self, other) {
+pub impl Eq for MIDICIDeviceManager with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIDeviceManager with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIDeviceManager with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICIDeviceManager with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIDeviceManager with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICIDeviceManager with fn output(self, logger) {
+pub impl Show for MIDICIDeviceManager with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIDeviceManager with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIDeviceManager {
-  fn as_midicidevicemanager(Self) -> MIDICIDeviceManager
+  as_midicidevicemanager(Self) -> MIDICIDeviceManager
 }
 
-///|
-pub impl IsMIDICIDeviceManager for MIDICIDeviceManager with fn as_midicidevicemanager(
-  self,
-) {
+pub impl IsMIDICIDeviceManager for MIDICIDeviceManager with as_midicidevicemanager(self) {
   self
 }
 
-///|
-pub extend MIDICIDeviceManager with IsMIDICIDeviceManager::{
-  as_midicidevicemanager,
-}
+pub extend MIDICIDeviceManager with IsMIDICIDeviceManager::{as_midicidevicemanager}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICIDeviceManager with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for MIDICIDeviceManager with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1541,31 +1115,22 @@ pub impl @Foundation.IsNSObject for MIDICIDeviceManager with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo
 pub struct MIDICIDeviceInfo(Object)
 
-///|
 pub fn MIDICIDeviceInfo::from_object(obj : Object) -> MIDICIDeviceInfo {
   MIDICIDeviceInfo(obj)
 }
 
-///|
 pub fn MIDICIDeviceInfo::as_object(self : MIDICIDeviceInfo) -> Object {
   self.0
 }
 
-///|
-pub fn MIDICIDeviceInfo::as_nsobject(
-  self : MIDICIDeviceInfo,
-) -> @Foundation.NSObject {
+pub fn MIDICIDeviceInfo::as_nsobject(self : MIDICIDeviceInfo) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDICIDeviceInfo::as_nssecurecoding(
-  self : MIDICIDeviceInfo,
-) -> @Foundation.NSSecureCoding {
+pub fn MIDICIDeviceInfo::as_nssecurecoding(self : MIDICIDeviceInfo) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
 pub fn MIDICIDeviceInfo::adopt(p : NullableObject) -> MIDICIDeviceInfo? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1573,77 +1138,57 @@ pub fn MIDICIDeviceInfo::adopt(p : NullableObject) -> MIDICIDeviceInfo? {
   }
 }
 
-///|
 pub fn MIDICIDeviceInfo::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDeviceInfo::cast(
-  x : S,
-) -> MIDICIDeviceInfo? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDeviceInfo::cast(x : S) -> MIDICIDeviceInfo? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceInfo with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceInfo with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceInfo with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceInfo with from_object(obj) {
   MIDICIDeviceInfo::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceInfo with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDeviceInfo with static_class() {
   MIDICIDeviceInfo::static_class()
 }
 
-///|
 pub extend MIDICIDeviceInfo with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIDeviceInfo with fn equal(self, other) {
+pub impl Eq for MIDICIDeviceInfo with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIDeviceInfo with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIDeviceInfo with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICIDeviceInfo with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIDeviceInfo with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICIDeviceInfo with fn output(self, logger) {
+pub impl Show for MIDICIDeviceInfo with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIDeviceInfo with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIDeviceInfo {
-  fn as_midicideviceinfo(Self) -> MIDICIDeviceInfo
+  as_midicideviceinfo(Self) -> MIDICIDeviceInfo
 }
 
-///|
-pub impl IsMIDICIDeviceInfo for MIDICIDeviceInfo with fn as_midicideviceinfo(
-  self,
-) {
+pub impl IsMIDICIDeviceInfo for MIDICIDeviceInfo with as_midicideviceinfo(self) {
   self
 }
 
-///|
 pub extend MIDICIDeviceInfo with IsMIDICIDeviceInfo::{as_midicideviceinfo}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICIDeviceInfo with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDICIDeviceInfo with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1651,31 +1196,22 @@ pub impl @Foundation.IsNSObject for MIDICIDeviceInfo with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode
 pub struct MIDICIDiscoveredNode(Object)
 
-///|
 pub fn MIDICIDiscoveredNode::from_object(obj : Object) -> MIDICIDiscoveredNode {
   MIDICIDiscoveredNode(obj)
 }
 
-///|
 pub fn MIDICIDiscoveredNode::as_object(self : MIDICIDiscoveredNode) -> Object {
   self.0
 }
 
-///|
-pub fn MIDICIDiscoveredNode::as_nsobject(
-  self : MIDICIDiscoveredNode,
-) -> @Foundation.NSObject {
+pub fn MIDICIDiscoveredNode::as_nsobject(self : MIDICIDiscoveredNode) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDICIDiscoveredNode::as_nssecurecoding(
-  self : MIDICIDiscoveredNode,
-) -> @Foundation.NSSecureCoding {
+pub fn MIDICIDiscoveredNode::as_nssecurecoding(self : MIDICIDiscoveredNode) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
 pub fn MIDICIDiscoveredNode::adopt(p : NullableObject) -> MIDICIDiscoveredNode? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1683,85 +1219,57 @@ pub fn MIDICIDiscoveredNode::adopt(p : NullableObject) -> MIDICIDiscoveredNode? 
   }
 }
 
-///|
 pub fn MIDICIDiscoveredNode::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDiscoveredNode::cast(
-  x : S,
-) -> MIDICIDiscoveredNode? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDiscoveredNode::cast(x : S) -> MIDICIDiscoveredNode? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveredNode with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveredNode with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveredNode with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveredNode with from_object(obj) {
   MIDICIDiscoveredNode::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveredNode with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveredNode with static_class() {
   MIDICIDiscoveredNode::static_class()
 }
 
-///|
 pub extend MIDICIDiscoveredNode with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIDiscoveredNode with fn equal(self, other) {
+pub impl Eq for MIDICIDiscoveredNode with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIDiscoveredNode with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIDiscoveredNode with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICIDiscoveredNode with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIDiscoveredNode with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICIDiscoveredNode with fn output(self, logger) {
+pub impl Show for MIDICIDiscoveredNode with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIDiscoveredNode with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIDiscoveredNode {
-  fn as_midicidiscoverednode(Self) -> MIDICIDiscoveredNode
+  as_midicidiscoverednode(Self) -> MIDICIDiscoveredNode
 }
 
-///|
-pub impl IsMIDICIDiscoveredNode for MIDICIDiscoveredNode with fn as_midicidiscoverednode(
-  self,
-) {
+pub impl IsMIDICIDiscoveredNode for MIDICIDiscoveredNode with as_midicidiscoverednode(self) {
   self
 }
 
-///|
-pub extend MIDICIDiscoveredNode with IsMIDICIDiscoveredNode::{
-  as_midicidiscoverednode,
-}
+pub extend MIDICIDiscoveredNode with IsMIDICIDiscoveredNode::{as_midicidiscoverednode}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICIDiscoveredNode with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for MIDICIDiscoveredNode with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1780,29 +1288,22 @@ pub impl @Foundation.IsNSObject for MIDICIDiscoveredNode with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofile
 pub struct MIDICIProfile(Object)
 
-///|
 pub fn MIDICIProfile::from_object(obj : Object) -> MIDICIProfile {
   MIDICIProfile(obj)
 }
 
-///|
 pub fn MIDICIProfile::as_object(self : MIDICIProfile) -> Object {
   self.0
 }
 
-///|
 pub fn MIDICIProfile::as_nsobject(self : MIDICIProfile) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDICIProfile::as_nssecurecoding(
-  self : MIDICIProfile,
-) -> @Foundation.NSSecureCoding {
+pub fn MIDICIProfile::as_nssecurecoding(self : MIDICIProfile) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
 pub fn MIDICIProfile::adopt(p : NullableObject) -> MIDICIProfile? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1810,75 +1311,57 @@ pub fn MIDICIProfile::adopt(p : NullableObject) -> MIDICIProfile? {
   }
 }
 
-///|
 pub fn MIDICIProfile::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIProfile"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfile::cast(
-  x : S,
-) -> MIDICIProfile? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfile::cast(x : S) -> MIDICIProfile? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfile with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfile with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfile with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfile with from_object(obj) {
   MIDICIProfile::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfile with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfile with static_class() {
   MIDICIProfile::static_class()
 }
 
-///|
 pub extend MIDICIProfile with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIProfile with fn equal(self, other) {
+pub impl Eq for MIDICIProfile with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIProfile with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIProfile with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICIProfile with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIProfile with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICIProfile with fn output(self, logger) {
+pub impl Show for MIDICIProfile with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIProfile with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIProfile {
-  fn as_midiciprofile(Self) -> MIDICIProfile
+  as_midiciprofile(Self) -> MIDICIProfile
 }
 
-///|
-pub impl IsMIDICIProfile for MIDICIProfile with fn as_midiciprofile(self) {
+pub impl IsMIDICIProfile for MIDICIProfile with as_midiciprofile(self) {
   self
 }
 
-///|
 pub extend MIDICIProfile with IsMIDICIProfile::{as_midiciprofile}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICIProfile with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDICIProfile with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1886,31 +1369,22 @@ pub impl @Foundation.IsNSObject for MIDICIProfile with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilestate
 pub struct MIDICIProfileState(Object)
 
-///|
 pub fn MIDICIProfileState::from_object(obj : Object) -> MIDICIProfileState {
   MIDICIProfileState(obj)
 }
 
-///|
 pub fn MIDICIProfileState::as_object(self : MIDICIProfileState) -> Object {
   self.0
 }
 
-///|
-pub fn MIDICIProfileState::as_nsobject(
-  self : MIDICIProfileState,
-) -> @Foundation.NSObject {
+pub fn MIDICIProfileState::as_nsobject(self : MIDICIProfileState) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDICIProfileState::as_nssecurecoding(
-  self : MIDICIProfileState,
-) -> @Foundation.NSSecureCoding {
+pub fn MIDICIProfileState::as_nssecurecoding(self : MIDICIProfileState) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
 pub fn MIDICIProfileState::adopt(p : NullableObject) -> MIDICIProfileState? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -1918,79 +1392,57 @@ pub fn MIDICIProfileState::adopt(p : NullableObject) -> MIDICIProfileState? {
   }
 }
 
-///|
 pub fn MIDICIProfileState::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIProfileState"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfileState::cast(
-  x : S,
-) -> MIDICIProfileState? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIProfileState::cast(x : S) -> MIDICIProfileState? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfileState with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfileState with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfileState with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfileState with from_object(obj) {
   MIDICIProfileState::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIProfileState with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIProfileState with static_class() {
   MIDICIProfileState::static_class()
 }
 
-///|
 pub extend MIDICIProfileState with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIProfileState with fn equal(self, other) {
+pub impl Eq for MIDICIProfileState with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIProfileState with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIProfileState with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICIProfileState with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIProfileState with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICIProfileState with fn output(self, logger) {
+pub impl Show for MIDICIProfileState with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIProfileState with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIProfileState {
-  fn as_midiciprofilestate(Self) -> MIDICIProfileState
+  as_midiciprofilestate(Self) -> MIDICIProfileState
 }
 
-///|
-pub impl IsMIDICIProfileState for MIDICIProfileState with fn as_midiciprofilestate(
-  self,
-) {
+pub impl IsMIDICIProfileState for MIDICIProfileState with as_midiciprofilestate(self) {
   self
 }
 
-///|
 pub extend MIDICIProfileState with IsMIDICIProfileState::{as_midiciprofilestate}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICIProfileState with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDICIProfileState with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1998,22 +1450,18 @@ pub impl @Foundation.IsNSObject for MIDICIProfileState with fn as_nsobject(self)
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession
 pub struct MIDICISession(Object)
 
-///|
 pub fn MIDICISession::from_object(obj : Object) -> MIDICISession {
   MIDICISession(obj)
 }
 
-///|
 pub fn MIDICISession::as_object(self : MIDICISession) -> Object {
   self.0
 }
 
-///|
 pub fn MIDICISession::as_nsobject(self : MIDICISession) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDICISession::adopt(p : NullableObject) -> MIDICISession? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -2021,75 +1469,57 @@ pub fn MIDICISession::adopt(p : NullableObject) -> MIDICISession? {
   }
 }
 
-///|
 pub fn MIDICISession::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICISession"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICISession::cast(
-  x : S,
-) -> MIDICISession? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICISession::cast(x : S) -> MIDICISession? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICISession with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDICISession with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICISession with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDICISession with from_object(obj) {
   MIDICISession::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICISession with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICISession with static_class() {
   MIDICISession::static_class()
 }
 
-///|
 pub extend MIDICISession with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICISession with fn equal(self, other) {
+pub impl Eq for MIDICISession with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICISession with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICISession with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICISession with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICISession with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICISession with fn output(self, logger) {
+pub impl Show for MIDICISession with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICISession with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICISession {
-  fn as_midicisession(Self) -> MIDICISession
+  as_midicisession(Self) -> MIDICISession
 }
 
-///|
-pub impl IsMIDICISession for MIDICISession with fn as_midicisession(self) {
+pub impl IsMIDICISession for MIDICISession with as_midicisession(self) {
   self
 }
 
-///|
 pub extend MIDICISession with IsMIDICISession::{as_midicisession}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICISession with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDICISession with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -2097,116 +1527,76 @@ pub impl @Foundation.IsNSObject for MIDICISession with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverymanager
 pub struct MIDICIDiscoveryManager(Object)
 
-///|
-pub fn MIDICIDiscoveryManager::from_object(
-  obj : Object,
-) -> MIDICIDiscoveryManager {
+pub fn MIDICIDiscoveryManager::from_object(obj : Object) -> MIDICIDiscoveryManager {
   MIDICIDiscoveryManager(obj)
 }
 
-///|
-pub fn MIDICIDiscoveryManager::as_object(
-  self : MIDICIDiscoveryManager,
-) -> Object {
+pub fn MIDICIDiscoveryManager::as_object(self : MIDICIDiscoveryManager) -> Object {
   self.0
 }
 
-///|
-pub fn MIDICIDiscoveryManager::as_nsobject(
-  self : MIDICIDiscoveryManager,
-) -> @Foundation.NSObject {
+pub fn MIDICIDiscoveryManager::as_nsobject(self : MIDICIDiscoveryManager) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn MIDICIDiscoveryManager::adopt(
-  p : NullableObject,
-) -> MIDICIDiscoveryManager? {
+pub fn MIDICIDiscoveryManager::adopt(p : NullableObject) -> MIDICIDiscoveryManager? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(MIDICIDiscoveryManager::from_object(o))
   }
 }
 
-///|
 pub fn MIDICIDiscoveryManager::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDiscoveryManager::cast(
-  x : S,
-) -> MIDICIDiscoveryManager? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIDiscoveryManager::cast(x : S) -> MIDICIDiscoveryManager? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveryManager with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveryManager with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveryManager with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveryManager with from_object(obj) {
   MIDICIDiscoveryManager::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveryManager with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIDiscoveryManager with static_class() {
   MIDICIDiscoveryManager::static_class()
 }
 
-///|
 pub extend MIDICIDiscoveryManager with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIDiscoveryManager with fn equal(self, other) {
+pub impl Eq for MIDICIDiscoveryManager with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIDiscoveryManager with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIDiscoveryManager with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICIDiscoveryManager with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIDiscoveryManager with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICIDiscoveryManager with fn output(self, logger) {
+pub impl Show for MIDICIDiscoveryManager with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIDiscoveryManager with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIDiscoveryManager {
-  fn as_midicidiscoverymanager(Self) -> MIDICIDiscoveryManager
+  as_midicidiscoverymanager(Self) -> MIDICIDiscoveryManager
 }
 
-///|
-pub impl IsMIDICIDiscoveryManager for MIDICIDiscoveryManager with fn as_midicidiscoverymanager(
-  self,
-) {
+pub impl IsMIDICIDiscoveryManager for MIDICIDiscoveryManager with as_midicidiscoverymanager(self) {
   self
 }
 
-///|
-pub extend MIDICIDiscoveryManager with IsMIDICIDiscoveryManager::{
-  as_midicidiscoverymanager,
-}
+pub extend MIDICIDiscoveryManager with IsMIDICIDiscoveryManager::{as_midicidiscoverymanager}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICIDiscoveryManager with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for MIDICIDiscoveryManager with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -2214,24 +1604,18 @@ pub impl @Foundation.IsNSObject for MIDICIDiscoveryManager with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder
 pub struct MIDICIResponder(Object)
 
-///|
 pub fn MIDICIResponder::from_object(obj : Object) -> MIDICIResponder {
   MIDICIResponder(obj)
 }
 
-///|
 pub fn MIDICIResponder::as_object(self : MIDICIResponder) -> Object {
   self.0
 }
 
-///|
-pub fn MIDICIResponder::as_nsobject(
-  self : MIDICIResponder,
-) -> @Foundation.NSObject {
+pub fn MIDICIResponder::as_nsobject(self : MIDICIResponder) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn MIDICIResponder::adopt(p : NullableObject) -> MIDICIResponder? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -2239,163 +1623,96 @@ pub fn MIDICIResponder::adopt(p : NullableObject) -> MIDICIResponder? {
   }
 }
 
-///|
 pub fn MIDICIResponder::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"MIDICIResponder"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] MIDICIResponder::cast(
-  x : S,
-) -> MIDICIResponder? {
+pub fn[S : @Objc2Runtime.ObjCObject] MIDICIResponder::cast(x : S) -> MIDICIResponder? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIResponder with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIResponder with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIResponder with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for MIDICIResponder with from_object(obj) {
   MIDICIResponder::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for MIDICIResponder with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for MIDICIResponder with static_class() {
   MIDICIResponder::static_class()
 }
 
-///|
 pub extend MIDICIResponder with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for MIDICIResponder with fn equal(self, other) {
+pub impl Eq for MIDICIResponder with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend MIDICIResponder with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for MIDICIResponder with fn hash_combine(self, hasher) {
+pub impl Hash for MIDICIResponder with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend MIDICIResponder with Hash::{hash_combine}
 
-///|
-pub impl Show for MIDICIResponder with fn output(self, logger) {
+pub impl Show for MIDICIResponder with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend MIDICIResponder with Show::{output, to_string}
 
-///|
 pub(open) trait IsMIDICIResponder {
-  fn as_midiciresponder(Self) -> MIDICIResponder
+  as_midiciresponder(Self) -> MIDICIResponder
 }
 
-///|
-pub impl IsMIDICIResponder for MIDICIResponder with fn as_midiciresponder(self) {
+pub impl IsMIDICIResponder for MIDICIResponder with as_midiciresponder(self) {
   self
 }
 
-///|
 pub extend MIDICIResponder with IsMIDICIResponder::{as_midiciresponder}
 
-///|
-pub impl @Foundation.IsNSObject for MIDICIResponder with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for MIDICIResponder with as_nsobject(self) {
   self.as_nsobject()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate/connectinitiator(_:with:)
-pub fn MIDICIProfileResponderDelegate::connect_initiator(
-  self : MIDICIProfileResponderDelegate,
-  initiator_muid : @Foundation.NSNumber,
-  with_device_info~ : MIDICIDeviceInfo,
-) -> Bool {
+pub fn MIDICIProfileResponderDelegate::connect_initiator(self : MIDICIProfileResponderDelegate, initiator_muid : @Foundation.NSNumber, with_device_info~ : MIDICIDeviceInfo) -> Bool {
   let device_info = with_device_info
-  @Objc2Runtime.msg_send_bool_id_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"connectInitiator:withDeviceInfo:"),
-    initiator_muid.as_object(),
-    device_info.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_id(self.as_object(), @Objc2Runtime.sel_register(b"connectInitiator:withDeviceInfo:"), initiator_muid.as_object(), device_info.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate/initiatordisconnected(_:)
-pub fn MIDICIProfileResponderDelegate::initiator_disconnected(
-  self : MIDICIProfileResponderDelegate,
-  initiator_muid : @Foundation.NSNumber,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"initiatorDisconnected:"),
-    initiator_muid.as_object(),
-  )
+pub fn MIDICIProfileResponderDelegate::initiator_disconnected(self : MIDICIProfileResponderDelegate, initiator_muid : @Foundation.NSNumber) -> Unit {
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"initiatorDisconnected:"), initiator_muid.as_object())
 }
 
 ///|
 #borrow(obj, a_profile)
-extern "C" fn midiciprofileresponderdelegate_willSetProfile_onChannel_enabled_(
-  obj : Object,
-  a_profile : Object,
-  channel : Int32,
-  should_enable : Bool,
-) -> Bool = "objc2_MIDICIProfileResponderDelegate_willSetProfile_onChannel_enabled_"
+extern "C" fn midiciprofileresponderdelegate_willSetProfile_onChannel_enabled_(obj : Object, a_profile : Object, channel : Int32, should_enable : Bool) -> Bool = "objc2_MIDICIProfileResponderDelegate_willSetProfile_onChannel_enabled_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate/willsetprofile(_:onchannel:enabled:)
-pub fn MIDICIProfileResponderDelegate::will_set_profile(
-  self : MIDICIProfileResponderDelegate,
-  a_profile : MIDICIProfile,
-  on_channel~ : Int32,
-  enabled~ : Bool,
-) -> Bool {
+pub fn MIDICIProfileResponderDelegate::will_set_profile(self : MIDICIProfileResponderDelegate, a_profile : MIDICIProfile, on_channel~ : Int32, enabled~ : Bool) -> Bool {
   let channel = on_channel
   let should_enable = enabled
-  midiciprofileresponderdelegate_willSetProfile_onChannel_enabled_(
-    self.as_object(),
-    a_profile.as_object(),
-    channel,
-    should_enable,
-  )
+  midiciprofileresponderdelegate_willSetProfile_onChannel_enabled_(self.as_object(), a_profile.as_object(), channel, should_enable)
 }
 
 ///|
 #borrow(obj, a_profile, in_data)
-extern "C" fn midiciprofileresponderdelegate_handleDataForProfile_onChannel_data_(
-  obj : Object,
-  a_profile : Object,
-  channel : Int32,
-  in_data : Object,
-) -> Unit = "objc2_MIDICIProfileResponderDelegate_handleDataForProfile_onChannel_data_"
+extern "C" fn midiciprofileresponderdelegate_handleDataForProfile_onChannel_data_(obj : Object, a_profile : Object, channel : Int32, in_data : Object) -> Unit = "objc2_MIDICIProfileResponderDelegate_handleDataForProfile_onChannel_data_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofileresponderdelegate/handledata(for:onchannel:data:)
-pub fn MIDICIProfileResponderDelegate::handle_data_for_profile(
-  self : MIDICIProfileResponderDelegate,
-  a_profile : MIDICIProfile,
-  on_channel~ : Int32,
-  data~ : @Foundation.NSData,
-) -> Unit {
+pub fn MIDICIProfileResponderDelegate::handle_data_for_profile(self : MIDICIProfileResponderDelegate, a_profile : MIDICIProfile, on_channel~ : Int32, data~ : @Foundation.NSData) -> Unit {
   let channel = on_channel
   let in_data = data
-  midiciprofileresponderdelegate_handleDataForProfile_onChannel_data_(
-    self.as_object(),
-    a_profile.as_object(),
-    channel,
-    in_data.as_object(),
-  )
+  midiciprofileresponderdelegate_handleDataForProfile_onChannel_data_(self.as_object(), a_profile.as_object(), channel, in_data.as_object())
 }
 
 ///|
-
 ///|
 /// Create an anonymous `NSObject` conforming to `MIDICIProfileResponderDelegate` configured with
 /// `MIDICIProfileResponderDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -2403,146 +1720,75 @@ pub fn MIDICIProfileResponderDelegate::handle_data_for_profile(
 pub fn MIDICIProfileResponderDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> MIDICIProfileResponderDelegate {
-  let decl = configure(
-    @Objc2Runtime.ClassDecl::anonymous().conform(
-      "MIDICIProfileResponderDelegate",
-    ),
-  )
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("MIDICIProfileResponderDelegate"))
   MIDICIProfileResponderDelegate::from_object(
-    @Objc2Runtime.nonnull_result(
-      decl.instance(),
-      "MIDICIProfileResponderDelegate::implement",
-    ),
+    @Objc2Runtime.nonnull_result(decl.instance(), "MIDICIProfileResponderDelegate::implement"),
   )
 }
-
 ///|
-
 ///|
 /// Implement `-connectInitiator:withDeviceInfo:` (protocol `MIDICIProfileResponderDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn MIDICIProfileResponderDelegate::on_connect_initiator(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (MIDICIProfileResponderDelegate, @Foundation.NSNumber, MIDICIDeviceInfo) -> Bool,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("MIDICIProfileResponderDelegate")
-  .with_methods(fn(m) {
+pub fn MIDICIProfileResponderDelegate::on_connect_initiator(decl : @Objc2Runtime.ClassDecl, f : (MIDICIProfileResponderDelegate, @Foundation.NSNumber, MIDICIDeviceInfo) -> Bool) -> @Objc2Runtime.ClassDecl {
+  decl.conform("MIDICIProfileResponderDelegate").with_methods(fn(m) {
     m.add_bool_id_id("connectInitiator:withDeviceInfo:", fn(me, a0, a1) {
       guard a0 is Some(a0) else { return false }
       guard a1 is Some(a1) else { return false }
-      f(
-        MIDICIProfileResponderDelegate::from_object(me),
-        @Foundation.NSNumber::from_object(a0),
-        MIDICIDeviceInfo::from_object(a1),
-      )
+      f(MIDICIProfileResponderDelegate::from_object(me), @Foundation.NSNumber::from_object(a0), MIDICIDeviceInfo::from_object(a1))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-initiatorDisconnected:` (protocol `MIDICIProfileResponderDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn MIDICIProfileResponderDelegate::on_initiator_disconnected(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (MIDICIProfileResponderDelegate, @Foundation.NSNumber) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("MIDICIProfileResponderDelegate")
-  .with_methods(fn(m) {
+pub fn MIDICIProfileResponderDelegate::on_initiator_disconnected(decl : @Objc2Runtime.ClassDecl, f : (MIDICIProfileResponderDelegate, @Foundation.NSNumber) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("MIDICIProfileResponderDelegate").with_methods(fn(m) {
     m.add_void_id("initiatorDisconnected:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
-      f(
-        MIDICIProfileResponderDelegate::from_object(me),
-        @Foundation.NSNumber::from_object(a0),
-      )
+      f(MIDICIProfileResponderDelegate::from_object(me), @Foundation.NSNumber::from_object(a0))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-willSetProfile:onChannel:enabled:` (protocol `MIDICIProfileResponderDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`B@:@sB`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn MIDICIProfileResponderDelegate::on_will_set_profile(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (MIDICIProfileResponderDelegate, MIDICIProfile, Int32, Bool) -> Bool,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("MIDICIProfileResponderDelegate")
-  .with_methods(fn(m) {
-    m.add_invocation("willSetProfile:onChannel:enabled:", b"B@:@sB", fn(
-      me,
-      inv,
-    ) {
+pub fn MIDICIProfileResponderDelegate::on_will_set_profile(decl : @Objc2Runtime.ClassDecl, f : (MIDICIProfileResponderDelegate, MIDICIProfile, Int, Bool) -> Bool) -> @Objc2Runtime.ClassDecl {
+  decl.conform("MIDICIProfileResponderDelegate").with_methods(fn(m) {
+    m.add_invocation("willSetProfile:onChannel:enabled:", b"B@:@sB", fn(me, inv) {
       guard inv.arg_object(0) is Some(a0) else { return }
       let a0 = MIDICIProfile::from_object(a0)
-      let r = f(
-        MIDICIProfileResponderDelegate::from_object(me),
-        a0,
-        inv.arg_int(1).to_int(),
-        inv.arg_bool(2),
-      )
+      let r = f(MIDICIProfileResponderDelegate::from_object(me), a0, inv.arg_int(1).to_int(), inv.arg_bool(2))
       inv.set_return_int(if r { 1L } else { 0L })
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-handleDataForProfile:onChannel:data:` (protocol `MIDICIProfileResponderDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@s@`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn MIDICIProfileResponderDelegate::on_handle_data_for_profile(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (MIDICIProfileResponderDelegate, MIDICIProfile, Int32, @Foundation.NSData) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("MIDICIProfileResponderDelegate")
-  .with_methods(fn(m) {
-    m.add_invocation("handleDataForProfile:onChannel:data:", b"v@:@s@", fn(
-      me,
-      inv,
-    ) {
+pub fn MIDICIProfileResponderDelegate::on_handle_data_for_profile(decl : @Objc2Runtime.ClassDecl, f : (MIDICIProfileResponderDelegate, MIDICIProfile, Int, @Foundation.NSData) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("MIDICIProfileResponderDelegate").with_methods(fn(m) {
+    m.add_invocation("handleDataForProfile:onChannel:data:", b"v@:@s@", fn(me, inv) {
       guard inv.arg_object(0) is Some(a0) else { return }
       let a0 = MIDICIProfile::from_object(a0)
       guard inv.arg_object(2) is Some(a2) else { return }
       let a2 = @Foundation.NSData::from_object(a2)
-      f(
-        MIDICIProfileResponderDelegate::from_object(me),
-        a0,
-        inv.arg_int(1).to_int(),
-        a2,
-      )
+      f(MIDICIProfileResponderDelegate::from_object(me), a0, inv.arg_int(1).to_int(), a2)
     })
   })
 }
-
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/init(name:address:port:)
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDINetworkHost::host_with_name_address(
-  name : S,
-  address : S2,
-  port~ : UInt64,
-) -> MIDINetworkHost? {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDINetworkHost::host_with_name_address(name : S, address : S2, port~ : UInt64) -> MIDINetworkHost? {
   let name = name.to_nsstring()
   let address = address.to_nsstring()
-  match
-    @Objc2Runtime.msg_send_id_id_id_i64_class(
-      @Objc2Runtime.class_get(b"MIDINetworkHost"),
-      @Objc2Runtime.sel_register(b"hostWithName:address:port:"),
-      name.as_object(),
-      address.as_object(),
-      port.reinterpret_as_int64(),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_id_id_i64_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"hostWithName:address:port:"), name.as_object(), address.as_object(), port.reinterpret_as_int64(), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(MIDINetworkHost::from_object(o))
   }
@@ -2550,50 +1796,18 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDINetworkHost:
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/init(name:netservice:)
-pub fn[S : @Foundation.ToNSString] MIDINetworkHost::host_with_name(
-  name : S,
-  net_service~ : @Foundation.NSNetService,
-) -> MIDINetworkHost {
+pub fn[S : @Foundation.ToNSString] MIDINetworkHost::host_with_name(name : S, net_service~ : @Foundation.NSNetService) -> MIDINetworkHost {
   let name = name.to_nsstring()
-  MIDINetworkHost::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_id_class(
-        @Objc2Runtime.class_get(b"MIDINetworkHost"),
-        @Objc2Runtime.sel_register(b"hostWithName:netService:"),
-        name.as_object(),
-        net_service.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkHost::hostWithName:netService:",
-    ),
-  )
+  MIDINetworkHost::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"hostWithName:netService:"), name.as_object(), net_service.as_object(), @Objc2Runtime.Other), "MIDINetworkHost::hostWithName:netService:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/init(name:netservicename:netservicedomain:)
-pub fn[
-  S : @Foundation.ToNSString,
-  S2 : @Foundation.ToNSString,
-  S3 : @Foundation.ToNSString,
-] MIDINetworkHost::host_with_name_net_service_name(
-  name : S,
-  net_service_name : S2,
-  net_service_domain~ : S3,
-) -> MIDINetworkHost? {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString, S3 : @Foundation.ToNSString] MIDINetworkHost::host_with_name_net_service_name(name : S, net_service_name : S2, net_service_domain~ : S3) -> MIDINetworkHost? {
   let name = name.to_nsstring()
   let net_service_name = net_service_name.to_nsstring()
   let net_service_domain = net_service_domain.to_nsstring()
-  match
-    @Objc2Runtime.msg_send_id_id_id_id_class(
-      @Objc2Runtime.class_get(b"MIDINetworkHost"),
-      @Objc2Runtime.sel_register(
-        b"hostWithName:netServiceName:netServiceDomain:",
-      ),
-      name.as_object(),
-      net_service_name.as_object(),
-      net_service_domain.as_object(),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_id_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"hostWithName:netServiceName:netServiceDomain:"), name.as_object(), net_service_name.as_object(), net_service_domain.as_object(), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(MIDINetworkHost::from_object(o))
   }
@@ -2601,165 +1815,86 @@ pub fn[
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/hassameaddress(as:)
-pub fn MIDINetworkHost::has_same_address_as(
-  self : MIDINetworkHost,
-  other : MIDINetworkHost,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"hasSameAddressAs:"),
-    other.as_object(),
-  )
+pub fn MIDINetworkHost::has_same_address_as(self : MIDINetworkHost, other : MIDINetworkHost) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"hasSameAddressAs:"), other.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/name
 pub fn MIDINetworkHost::name(self : MIDINetworkHost) -> String {
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"name"),
-    @Objc2Runtime.Other,
-    "MIDINetworkHost::name",
-  )
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other, "MIDINetworkHost::name")
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/address
 pub fn MIDINetworkHost::address(self : MIDINetworkHost) -> String {
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"address"),
-    @Objc2Runtime.Other,
-    "MIDINetworkHost::address",
-  )
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"address"), @Objc2Runtime.Other, "MIDINetworkHost::address")
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/port
 pub fn MIDINetworkHost::port(self : MIDINetworkHost) -> UInt64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"port"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"port"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/netservicename
 pub fn MIDINetworkHost::net_service_name(self : MIDINetworkHost) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"netServiceName"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"netServiceName"), @Objc2Runtime.Other)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkhost/netservicedomain
 pub fn MIDINetworkHost::net_service_domain(self : MIDINetworkHost) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"netServiceDomain"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"netServiceDomain"), @Objc2Runtime.Other)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDINetworkHost::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDINetworkHost::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn MIDINetworkHost::init(self : MIDINetworkHost) -> MIDINetworkHost {
-  MIDINetworkHost::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "MIDINetworkHost::init",
-    ),
-  )
+  MIDINetworkHost::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MIDINetworkHost::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDINetworkHost::new() -> MIDINetworkHost {
-  MIDINetworkHost::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkHost"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDINetworkHost::new",
-    ),
-  )
+  MIDINetworkHost::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDINetworkHost::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDINetworkHost::alloc() -> MIDINetworkHost {
-  MIDINetworkHost::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkHost"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDINetworkHost::alloc",
-    ),
-  )
+  MIDINetworkHost::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDINetworkHost::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn MIDINetworkHost::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDINetworkHost::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDINetworkHost::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDINetworkHost::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDINetworkHost"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDINetworkHost::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2768,375 +1903,199 @@ pub fn MIDINetworkHost::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDINetworkHost::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDINetworkHost::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDINetworkHost::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDINetworkHost::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDINetworkHost::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDINetworkHost::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDINetworkHost::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDINetworkHost"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDINetworkHost::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDINetworkHost"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDINetworkHost::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDINetworkHost::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDINetworkHost::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDINetworkHost::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDINetworkHost::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDINetworkHost::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDINetworkHost::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDINetworkHost::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDINetworkHost::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDINetworkHost::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDINetworkHost"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkHost::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDINetworkHost::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDINetworkHost::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDINetworkHost::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDINetworkHost::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDINetworkHost::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDINetworkHost::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkHost"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkHost::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDINetworkHost::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDINetworkHost::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDINetworkHost::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkHost"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkHost"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkconnection/init(host:)
-pub fn MIDINetworkConnection::connection_with_host(
-  host : MIDINetworkHost,
-) -> MIDINetworkConnection {
-  MIDINetworkConnection::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-        @Objc2Runtime.sel_register(b"connectionWithHost:"),
-        host.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkConnection::connectionWithHost:",
-    ),
-  )
+pub fn MIDINetworkConnection::connection_with_host(host : MIDINetworkHost) -> MIDINetworkConnection {
+  MIDINetworkConnection::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"connectionWithHost:"), host.as_object(), @Objc2Runtime.Other), "MIDINetworkConnection::connectionWithHost:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkconnection/host
-pub fn MIDINetworkConnection::host(
-  self : MIDINetworkConnection,
-) -> MIDINetworkHost {
-  MIDINetworkHost::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"host"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkConnection::host",
-    ),
-  )
+pub fn MIDINetworkConnection::host(self : MIDINetworkConnection) -> MIDINetworkHost {
+  MIDINetworkHost::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"host"), @Objc2Runtime.Other), "MIDINetworkConnection::host"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDINetworkConnection::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDINetworkConnection::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn MIDINetworkConnection::init(
-  self : MIDINetworkConnection,
-) -> MIDINetworkConnection {
-  MIDINetworkConnection::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "MIDINetworkConnection::init",
-    ),
-  )
+pub fn MIDINetworkConnection::init(self : MIDINetworkConnection) -> MIDINetworkConnection {
+  MIDINetworkConnection::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MIDINetworkConnection::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDINetworkConnection::new() -> MIDINetworkConnection {
-  MIDINetworkConnection::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDINetworkConnection::new",
-    ),
-  )
+  MIDINetworkConnection::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDINetworkConnection::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDINetworkConnection::alloc() -> MIDINetworkConnection {
-  MIDINetworkConnection::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDINetworkConnection::alloc",
-    ),
-  )
+  MIDINetworkConnection::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDINetworkConnection::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDINetworkConnection::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDINetworkConnection::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDINetworkConnection::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDINetworkConnection::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDINetworkConnection::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDINetworkConnection::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3145,543 +2104,289 @@ pub fn MIDINetworkConnection::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDINetworkConnection::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDINetworkConnection::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDINetworkConnection::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDINetworkConnection::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDINetworkConnection::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDINetworkConnection::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDINetworkConnection::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDINetworkConnection::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDINetworkConnection::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDINetworkConnection::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDINetworkConnection::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDINetworkConnection::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDINetworkConnection::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDINetworkConnection::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDINetworkConnection::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDINetworkConnection::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkConnection::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDINetworkConnection::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDINetworkConnection::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDINetworkConnection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkConnection::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDINetworkConnection::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDINetworkConnection::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDINetworkConnection::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkConnection"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkConnection"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/default()
 pub fn MIDINetworkSession::default_session() -> MIDINetworkSession {
-  MIDINetworkSession::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkSession"),
-        @Objc2Runtime.sel_register(b"defaultSession"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkSession::defaultSession",
-    ),
-  )
+  MIDINetworkSession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"defaultSession"), @Objc2Runtime.Other), "MIDINetworkSession::defaultSession"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/isenabled
 pub fn MIDINetworkSession::is_enabled(self : MIDINetworkSession) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"isEnabled"),
-  )
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isEnabled"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/isenabled
-pub fn MIDINetworkSession::set_enabled(
-  self : MIDINetworkSession,
-  value : Bool,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setEnabled:"),
-    value,
-  )
+pub fn MIDINetworkSession::set_enabled(self : MIDINetworkSession, value : Bool) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setEnabled:"), value)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/networkport
 pub fn MIDINetworkSession::network_port(self : MIDINetworkSession) -> UInt64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"networkPort"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"networkPort"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/networkname
 pub fn MIDINetworkSession::network_name(self : MIDINetworkSession) -> String {
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"networkName"),
-    @Objc2Runtime.Other,
-    "MIDINetworkSession::networkName",
-  )
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"networkName"), @Objc2Runtime.Other, "MIDINetworkSession::networkName")
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/localname
 pub fn MIDINetworkSession::local_name(self : MIDINetworkSession) -> String {
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"localName"),
-    @Objc2Runtime.Other,
-    "MIDINetworkSession::localName",
-  )
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"localName"), @Objc2Runtime.Other, "MIDINetworkSession::localName")
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/connectionpolicy
-pub fn MIDINetworkSession::connection_policy(
-  self : MIDINetworkSession,
-) -> MIDINetworkConnectionPolicy {
-  (
-    @Objc2Runtime.enum_from_i64(
-      @Objc2Runtime.msg_send_i64(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"connectionPolicy"),
-      ),
-    ) : MIDINetworkConnectionPolicy)
+pub fn MIDINetworkSession::connection_policy(self : MIDINetworkSession) -> MIDINetworkConnectionPolicy {
+  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"connectionPolicy"))) : MIDINetworkConnectionPolicy)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/connectionpolicy
-pub fn MIDINetworkSession::set_connection_policy(
-  self : MIDINetworkSession,
-  value : MIDINetworkConnectionPolicy,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setConnectionPolicy:"),
-    @Objc2Runtime.enum_to_i64(value),
-  )
+pub fn MIDINetworkSession::set_connection_policy(self : MIDINetworkSession, value : MIDINetworkConnectionPolicy) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setConnectionPolicy:"), @Objc2Runtime.enum_to_i64(value))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/contacts()
-pub fn MIDINetworkSession::contacts(
-  self : MIDINetworkSession,
-) -> @Foundation.NSSetOf[MIDINetworkHost] {
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"contacts"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkSession::contacts",
-    ),
-  )
+pub fn MIDINetworkSession::contacts(self : MIDINetworkSession) -> @Foundation.NSSetOf[MIDINetworkHost] {
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"contacts"), @Objc2Runtime.Other), "MIDINetworkSession::contacts"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/addcontact(_:)
-pub fn MIDINetworkSession::add_contact(
-  self : MIDINetworkSession,
-  contact : MIDINetworkHost,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"addContact:"),
-    contact.as_object(),
-  )
+pub fn MIDINetworkSession::add_contact(self : MIDINetworkSession, contact : MIDINetworkHost) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"addContact:"), contact.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/removecontact(_:)
-pub fn MIDINetworkSession::remove_contact(
-  self : MIDINetworkSession,
-  contact : MIDINetworkHost,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"removeContact:"),
-    contact.as_object(),
-  )
+pub fn MIDINetworkSession::remove_contact(self : MIDINetworkSession, contact : MIDINetworkHost) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"removeContact:"), contact.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/connections()
-pub fn MIDINetworkSession::connections(
-  self : MIDINetworkSession,
-) -> @Foundation.NSSetOf[MIDINetworkConnection] {
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"connections"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkSession::connections",
-    ),
-  )
+pub fn MIDINetworkSession::connections(self : MIDINetworkSession) -> @Foundation.NSSetOf[MIDINetworkConnection] {
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"connections"), @Objc2Runtime.Other), "MIDINetworkSession::connections"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/addconnection(_:)
-pub fn MIDINetworkSession::add_connection(
-  self : MIDINetworkSession,
-  connection : MIDINetworkConnection,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"addConnection:"),
-    connection.as_object(),
-  )
+pub fn MIDINetworkSession::add_connection(self : MIDINetworkSession, connection : MIDINetworkConnection) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"addConnection:"), connection.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/removeconnection(_:)
-pub fn MIDINetworkSession::remove_connection(
-  self : MIDINetworkSession,
-  connection : MIDINetworkConnection,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"removeConnection:"),
-    connection.as_object(),
-  )
+pub fn MIDINetworkSession::remove_connection(self : MIDINetworkSession, connection : MIDINetworkConnection) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"removeConnection:"), connection.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/sourceendpoint()
-pub fn MIDINetworkSession::source_endpoint(self : MIDINetworkSession) -> UInt32 {
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"sourceEndpoint"),
-  ).reinterpret_as_uint()
+pub fn MIDINetworkSession::source_endpoint(self : MIDINetworkSession) -> UInt {
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"sourceEndpoint"))).reinterpret_as_uint()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworksession/destinationendpoint()
-pub fn MIDINetworkSession::destination_endpoint(
-  self : MIDINetworkSession,
-) -> UInt32 {
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"destinationEndpoint"),
-  ).reinterpret_as_uint()
+pub fn MIDINetworkSession::destination_endpoint(self : MIDINetworkSession) -> UInt {
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"destinationEndpoint"))).reinterpret_as_uint()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDINetworkSession::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDINetworkSession::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn MIDINetworkSession::init(
-  self : MIDINetworkSession,
-) -> MIDINetworkSession {
-  MIDINetworkSession::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "MIDINetworkSession::init",
-    ),
-  )
+pub fn MIDINetworkSession::init(self : MIDINetworkSession) -> MIDINetworkSession {
+  MIDINetworkSession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MIDINetworkSession::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDINetworkSession::new() -> MIDINetworkSession {
-  MIDINetworkSession::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkSession"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDINetworkSession::new",
-    ),
-  )
+  MIDINetworkSession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDINetworkSession::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDINetworkSession::alloc() -> MIDINetworkSession {
-  MIDINetworkSession::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkSession"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDINetworkSession::alloc",
-    ),
-  )
+  MIDINetworkSession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDINetworkSession::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDINetworkSession::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDINetworkSession::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDINetworkSession::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDINetworkSession::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDINetworkSession::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDINetworkSession"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDINetworkSession::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3690,244 +2395,145 @@ pub fn MIDINetworkSession::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDINetworkSession::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDINetworkSession::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDINetworkSession::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDINetworkSession::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDINetworkSession::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDINetworkSession::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDINetworkSession::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDINetworkSession"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDINetworkSession::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDINetworkSession"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDINetworkSession::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDINetworkSession::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDINetworkSession::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDINetworkSession::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDINetworkSession::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDINetworkSession::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDINetworkSession::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDINetworkSession::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDINetworkSession::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDINetworkSession::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDINetworkSession"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkSession::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDINetworkSession::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDINetworkSession::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDINetworkSession::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDINetworkSession::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDINetworkSession::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDINetworkSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDINetworkSession"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDINetworkSession::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDINetworkSession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDINetworkSession::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDINetworkSession::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDINetworkSession"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDINetworkSession"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
 #borrow(obj)
 extern "C" fn midi2deviceinfo_manufacturerID_pack(obj : Object) -> Int32 = "objc2_MIDI2DeviceInfo_manufacturerID_pack"
 
-///|
 /// The MIDI System Exclusive ID of the device manufacturer, up to 3-Bytes.
 ///
 /// One-byte SysEx IDs use only the least significant byte (e.g., Apple's System Exclusive ID, 0x11).
@@ -3935,18 +2541,10 @@ extern "C" fn midi2deviceinfo_manufacturerID_pack(obj : Object) -> Int32 = "objc
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midi2deviceinfo/manufacturerid
-pub fn MIDI2DeviceInfo::manufacturer_id(
-  self : MIDI2DeviceInfo,
-) -> (Byte, Byte, Byte) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::manufacturer_id", 150000, 180000, 0, 0, 20000, 180000,
-  )
+pub fn MIDI2DeviceInfo::manufacturer_id(self : MIDI2DeviceInfo) -> (Byte, Byte, Byte) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::manufacturer_id", 150000, 180000, 0, 0, 20000, 180000)
   let objc2_v0 = midi2deviceinfo_manufacturerID_pack(self.as_object())
-  (
-    objc2_v0.to_byte(),
-    @Objc2Runtime.lane_i32(1).to_byte(),
-    @Objc2Runtime.lane_i32(2).to_byte(),
-  )
+  ((objc2_v0).to_byte(), (@Objc2Runtime.lane_i32(1)).to_byte(), (@Objc2Runtime.lane_i32(2)).to_byte())
 }
 
 ///|
@@ -3955,16 +2553,9 @@ pub fn MIDI2DeviceInfo::manufacturer_id(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midi2deviceinfo/family
-pub fn MIDI2DeviceInfo::family(
-  self : MIDI2DeviceInfo,
-) -> UInt16 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::family", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"family"),
-  ).to_uint16()
+pub fn MIDI2DeviceInfo::family(self : MIDI2DeviceInfo) -> UInt16 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::family", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"family"))).to_uint16()
 }
 
 ///|
@@ -3973,59 +2564,30 @@ pub fn MIDI2DeviceInfo::family(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midi2deviceinfo/modelnumber
-pub fn MIDI2DeviceInfo::model_number(
-  self : MIDI2DeviceInfo,
-) -> UInt16 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::model_number", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"modelNumber"),
-  ).to_uint16()
+pub fn MIDI2DeviceInfo::model_number(self : MIDI2DeviceInfo) -> UInt16 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::model_number", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"modelNumber"))).to_uint16()
 }
 
 ///|
 #borrow(obj)
 extern "C" fn midi2deviceinfo_revisionLevel_pack(obj : Object) -> Int32 = "objc2_MIDI2DeviceInfo_revisionLevel_pack"
 
-///|
 /// The version number of a device model number.
 ///
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midi2deviceinfo/revisionlevel
-pub fn MIDI2DeviceInfo::revision_level(
-  self : MIDI2DeviceInfo,
-) -> (Byte, Byte, Byte, Byte) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::revision_level", 150000, 180000, 0, 0, 20000, 180000,
-  )
+pub fn MIDI2DeviceInfo::revision_level(self : MIDI2DeviceInfo) -> (Byte, Byte, Byte, Byte) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::revision_level", 150000, 180000, 0, 0, 20000, 180000)
   let objc2_v0 = midi2deviceinfo_revisionLevel_pack(self.as_object())
-  (
-    objc2_v0.to_byte(),
-    @Objc2Runtime.lane_i32(1).to_byte(),
-    @Objc2Runtime.lane_i32(2).to_byte(),
-    @Objc2Runtime.lane_i32(3).to_byte(),
-  )
+  ((objc2_v0).to_byte(), (@Objc2Runtime.lane_i32(1)).to_byte(), (@Objc2Runtime.lane_i32(2)).to_byte(), (@Objc2Runtime.lane_i32(3)).to_byte())
 }
 
 ///|
 #borrow(obj)
-extern "C" fn midi2deviceinfo_initWithManufacturerID_family_modelNumber_revisionLevel_(
-  obj : Object,
-  manufacturer_id_f0 : Int32,
-  manufacturer_id_f1 : Int32,
-  manufacturer_id_f2 : Int32,
-  family : Int32,
-  model_number : Int32,
-  revision_level_f0 : Int32,
-  revision_level_f1 : Int32,
-  revision_level_f2 : Int32,
-  revision_level_f3 : Int32,
-) -> NullableObject = "objc2_MIDI2DeviceInfo_initWithManufacturerID_family_modelNumber_revisionLevel_"
+extern "C" fn midi2deviceinfo_initWithManufacturerID_family_modelNumber_revisionLevel_(obj : Object, manufacturer_id_f0 : Int32, manufacturer_id_f1 : Int32, manufacturer_id_f2 : Int32, family : Int32, model_number : Int32, revision_level_f0 : Int32, revision_level_f1 : Int32, revision_level_f2 : Int32, revision_level_f3 : Int32) -> NullableObject = "objc2_MIDI2DeviceInfo_initWithManufacturerID_family_modelNumber_revisionLevel_"
 
-///|
 /// The initializer for constructing the MIDI2DeviceInfo object.
 ///
 /// Parameters:
@@ -4040,34 +2602,9 @@ extern "C" fn midi2deviceinfo_initWithManufacturerID_family_modelNumber_revision
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midi2deviceinfo/init(manufacturerid:family:modelnumber:revisionlevel:)
-pub fn MIDI2DeviceInfo::init_with_manufacturer_id(
-  self : MIDI2DeviceInfo,
-  manufacturer_id : (Byte, Byte, Byte),
-  family~ : UInt16,
-  model_number~ : UInt16,
-  revision_level~ : (Byte, Byte, Byte, Byte),
-) -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::init_with_manufacturer_id_family_model_number_revision_level",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDI2DeviceInfo::from_object(
-    @Objc2Runtime.nonnull_object(
-      midi2deviceinfo_initWithManufacturerID_family_modelNumber_revisionLevel_(
-        self.as_object(),
-        manufacturer_id.0.to_int(),
-        manufacturer_id.1.to_int(),
-        manufacturer_id.2.to_int(),
-        family.to_int(),
-        model_number.to_int(),
-        revision_level.0.to_int(),
-        revision_level.1.to_int(),
-        revision_level.2.to_int(),
-        revision_level.3.to_int(),
-      ),
-      "MIDI2DeviceInfo::initWithManufacturerID:family:modelNumber:revisionLevel:",
-    ),
-  )
+pub fn MIDI2DeviceInfo::init_with_manufacturer_id(self : MIDI2DeviceInfo, manufacturer_id : (Byte, Byte, Byte), family~ : UInt16, model_number~ : UInt16, revision_level~ : (Byte, Byte, Byte, Byte)) -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::init_with_manufacturer_id_family_model_number_revision_level", 150000, 180000, 0, 0, 20000, 180000)
+  MIDI2DeviceInfo::from_object(@Objc2Runtime.nonnull_object(midi2deviceinfo_initWithManufacturerID_family_modelNumber_revisionLevel_(self.as_object(), manufacturer_id.0.to_int(), manufacturer_id.1.to_int(), manufacturer_id.2.to_int(), family.to_int(), model_number.to_int(), revision_level.0.to_int(), revision_level.1.to_int(), revision_level.2.to_int(), revision_level.3.to_int()), "MIDI2DeviceInfo::initWithManufacturerID:family:modelNumber:revisionLevel:"))
 }
 
 ///|
@@ -4075,13 +2612,8 @@ pub fn MIDI2DeviceInfo::init_with_manufacturer_id(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDI2DeviceInfo::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -4089,13 +2621,8 @@ pub fn MIDI2DeviceInfo::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDI2DeviceInfo::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
@@ -4103,19 +2630,8 @@ pub fn MIDI2DeviceInfo::initialize() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDI2DeviceInfo::new() -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDI2DeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDI2DeviceInfo::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDI2DeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDI2DeviceInfo::new"))
 }
 
 ///|
@@ -4123,74 +2639,35 @@ pub fn MIDI2DeviceInfo::new() -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDI2DeviceInfo::alloc() -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDI2DeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDI2DeviceInfo::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDI2DeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDI2DeviceInfo::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDI2DeviceInfo::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::instances_respond_to_selector", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDI2DeviceInfo::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDI2DeviceInfo::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDI2DeviceInfo::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDI2DeviceInfo::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::instance_method_signature_for_selector", 150000, 180000, 0,
-    0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDI2DeviceInfo::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4200,51 +2677,27 @@ pub fn MIDI2DeviceInfo::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDI2DeviceInfo::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDI2DeviceInfo::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDI2DeviceInfo::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDI2DeviceInfo::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDI2DeviceInfo::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDI2DeviceInfo::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -4252,13 +2705,8 @@ pub fn MIDI2DeviceInfo::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDI2DeviceInfo::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -4266,13 +2714,8 @@ pub fn MIDI2DeviceInfo::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDI2DeviceInfo::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -4280,13 +2723,8 @@ pub fn MIDI2DeviceInfo::superclass() -> Class raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDI2DeviceInfo::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -4295,15 +2733,8 @@ pub fn MIDI2DeviceInfo::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDI2DeviceInfo::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDI2DeviceInfo::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDI2DeviceInfo::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -4316,15 +2747,8 @@ pub fn MIDI2DeviceInfo::description() -> String? raise @Objc2Runtime.CocoaError 
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDI2DeviceInfo::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDI2DeviceInfo::debug_description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDI2DeviceInfo::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -4336,78 +2760,39 @@ pub fn MIDI2DeviceInfo::debug_description() -> String? raise @Objc2Runtime.Cocoa
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDI2DeviceInfo::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDI2DeviceInfo::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDI2DeviceInfo::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::cancel_previous_perform_requests_with_target", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -4415,14 +2800,8 @@ pub fn MIDI2DeviceInfo::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDI2DeviceInfo::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::access_instance_variables_directly", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -4430,39 +2809,19 @@ pub fn MIDI2DeviceInfo::access_instance_variables_directly() -> Bool raise @Objc
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDI2DeviceInfo::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDI2DeviceInfo::key_paths_for_values_affecting_value_for_key", 150000, 180000,
-      0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDI2DeviceInfo::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDI2DeviceInfo::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDI2DeviceInfo::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -4471,67 +2830,31 @@ pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::key_paths_for_values_affecti
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::automatically_notifies_observers_for_key", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDI2DeviceInfo::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::set_keys_trigger_change_notifications_for_dependent_key", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDI2DeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDI2DeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDI2DeviceInfo::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0,
-      20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDI2DeviceInfo::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDI2DeviceInfo::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDI2DeviceInfo::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -4541,13 +2864,8 @@ pub fn MIDI2DeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDI2DeviceInfo::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDI2DeviceInfo::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDI2DeviceInfo"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDI2DeviceInfo::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDI2DeviceInfo"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -4558,18 +2876,9 @@ pub fn MIDI2DeviceInfo::class_for_keyed_unarchiver() -> Class raise @Objc2Runtim
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/name
-pub fn MIDIUMPEndpoint::name(
-  self : MIDIUMPEndpoint,
-) -> String raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::name", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"name"),
-    @Objc2Runtime.Other,
-    "MIDIUMPEndpoint::name",
-  )
+pub fn MIDIUMPEndpoint::name(self : MIDIUMPEndpoint) -> String raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::name", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other, "MIDIUMPEndpoint::name")
 }
 
 ///|
@@ -4578,19 +2887,9 @@ pub fn MIDIUMPEndpoint::name(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/midiprotocol
-pub fn MIDIUMPEndpoint::midi_protocol(
-  self : MIDIUMPEndpoint,
-) -> MIDIProtocolID raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::midi_protocol", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  (
-    @Objc2Runtime.enum_from_i32(
-      @Objc2Runtime.msg_send_i32(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"MIDIProtocol"),
-      ),
-    ) : MIDIProtocolID)
+pub fn MIDIUMPEndpoint::midi_protocol(self : MIDIUMPEndpoint) -> MIDIProtocolID raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::midi_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"MIDIProtocol"))) : MIDIProtocolID)
 }
 
 ///|
@@ -4599,18 +2898,9 @@ pub fn MIDIUMPEndpoint::midi_protocol(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/supportedmidiprotocols
-pub fn MIDIUMPEndpoint::supported_midi_protocols(
-  self : MIDIUMPEndpoint,
-) -> @Objc2Runtime.Bitflags[MIDIUMPProtocolOptions] raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::supported_midi_protocols", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.Bitflags::from_bits(
-    @Objc2Runtime.msg_send_i32(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"supportedMIDIProtocols"),
-    ).to_int64(),
-  )
+pub fn MIDIUMPEndpoint::supported_midi_protocols(self : MIDIUMPEndpoint) -> @Objc2Runtime.Bitflags[MIDIUMPProtocolOptions] raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::supported_midi_protocols", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.Bitflags::from_bits((@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"supportedMIDIProtocols"))).to_int64())
 }
 
 ///|
@@ -4619,16 +2909,9 @@ pub fn MIDIUMPEndpoint::supported_midi_protocols(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/mididestination
-pub fn MIDIUMPEndpoint::midi_destination(
-  self : MIDIUMPEndpoint,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::midi_destination", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"MIDIDestination"),
-  ).reinterpret_as_uint()
+pub fn MIDIUMPEndpoint::midi_destination(self : MIDIUMPEndpoint) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::midi_destination", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"MIDIDestination"))).reinterpret_as_uint()
 }
 
 ///|
@@ -4637,16 +2920,9 @@ pub fn MIDIUMPEndpoint::midi_destination(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/midisource
-pub fn MIDIUMPEndpoint::midi_source(
-  self : MIDIUMPEndpoint,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::midi_source", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"MIDISource"),
-  ).reinterpret_as_uint()
+pub fn MIDIUMPEndpoint::midi_source(self : MIDIUMPEndpoint) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::midi_source", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"MIDISource"))).reinterpret_as_uint()
 }
 
 ///|
@@ -4655,22 +2931,9 @@ pub fn MIDIUMPEndpoint::midi_source(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/deviceinfo
-pub fn MIDIUMPEndpoint::device_info(
-  self : MIDIUMPEndpoint,
-) -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::device_info", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDI2DeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"deviceInfo"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDIUMPEndpoint::deviceInfo",
-    ),
-  )
+pub fn MIDIUMPEndpoint::device_info(self : MIDIUMPEndpoint) -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::device_info", 150000, 180000, 0, 0, 20000, 180000)
+  MIDI2DeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"deviceInfo"), @Objc2Runtime.Other), "MIDIUMPEndpoint::deviceInfo"))
 }
 
 ///|
@@ -4680,18 +2943,9 @@ pub fn MIDIUMPEndpoint::device_info(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/productinstanceid
-pub fn MIDIUMPEndpoint::product_instance_id(
-  self : MIDIUMPEndpoint,
-) -> String raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::product_instance_id", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"productInstanceID"),
-    @Objc2Runtime.Other,
-    "MIDIUMPEndpoint::productInstanceID",
-  )
+pub fn MIDIUMPEndpoint::product_instance_id(self : MIDIUMPEndpoint) -> String raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::product_instance_id", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"productInstanceID"), @Objc2Runtime.Other, "MIDIUMPEndpoint::productInstanceID")
 }
 
 ///|
@@ -4700,16 +2954,9 @@ pub fn MIDIUMPEndpoint::product_instance_id(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/hasstaticfunctionblocks
-pub fn MIDIUMPEndpoint::has_static_function_blocks(
-  self : MIDIUMPEndpoint,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::has_static_function_blocks", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"hasStaticFunctionBlocks"),
-  )
+pub fn MIDIUMPEndpoint::has_static_function_blocks(self : MIDIUMPEndpoint) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::has_static_function_blocks", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"hasStaticFunctionBlocks"))
 }
 
 ///|
@@ -4718,17 +2965,9 @@ pub fn MIDIUMPEndpoint::has_static_function_blocks(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/hasjrtsreceivecapability
-pub fn MIDIUMPEndpoint::has_jrts_receive_capability(
-  self : MIDIUMPEndpoint,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::has_jrts_receive_capability", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"hasJRTSReceiveCapability"),
-  )
+pub fn MIDIUMPEndpoint::has_jrts_receive_capability(self : MIDIUMPEndpoint) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::has_jrts_receive_capability", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"hasJRTSReceiveCapability"))
 }
 
 ///|
@@ -4737,17 +2976,9 @@ pub fn MIDIUMPEndpoint::has_jrts_receive_capability(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/hasjrtstransmitcapability
-pub fn MIDIUMPEndpoint::has_jrts_transmit_capability(
-  self : MIDIUMPEndpoint,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::has_jrts_transmit_capability", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"hasJRTSTransmitCapability"),
-  )
+pub fn MIDIUMPEndpoint::has_jrts_transmit_capability(self : MIDIUMPEndpoint) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::has_jrts_transmit_capability", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"hasJRTSTransmitCapability"))
 }
 
 ///|
@@ -4756,16 +2987,9 @@ pub fn MIDIUMPEndpoint::has_jrts_transmit_capability(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/endpointtype
-pub fn MIDIUMPEndpoint::endpoint_type(
-  self : MIDIUMPEndpoint,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::endpoint_type", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"endpointType"),
-  )
+pub fn MIDIUMPEndpoint::endpoint_type(self : MIDIUMPEndpoint) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::endpoint_type", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"endpointType"))
 }
 
 ///|
@@ -4774,23 +2998,10 @@ pub fn MIDIUMPEndpoint::endpoint_type(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/functionblocks
-pub fn MIDIUMPEndpoint::function_blocks(
-  self : MIDIUMPEndpoint,
-) -> @Foundation.NSArrayOf[MIDIUMPFunctionBlock] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPEndpoint::function_blocks(self : MIDIUMPEndpoint) -> @Foundation.NSArrayOf[MIDIUMPFunctionBlock] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpoint::function_blocks", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_object(
-          self.as_object(),
-          @Objc2Runtime.sel_register(b"functionBlocks"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPEndpoint::functionBlocks",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPEndpoint::function_blocks", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"functionBlocks"), @Objc2Runtime.Other), "MIDIUMPEndpoint::functionBlocks"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -4801,19 +3012,10 @@ pub fn MIDIUMPEndpoint::function_blocks(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpoint/functionblocks
-pub fn MIDIUMPEndpoint::set_function_blocks(
-  self : MIDIUMPEndpoint,
-  value : @Foundation.NSArrayOf[MIDIUMPFunctionBlock],
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::set_function_blocks", 150000, 180000, 0, 0, 20000, 180000,
-  )
+pub fn MIDIUMPEndpoint::set_function_blocks(self : MIDIUMPEndpoint, value : @Foundation.NSArrayOf[MIDIUMPFunctionBlock]) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::set_function_blocks", 150000, 180000, 0, 0, 20000, 180000)
   let value : @Foundation.NSArray = value.as_nsarray()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setFunctionBlocks:"),
-    value.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setFunctionBlocks:"), value.as_object())
 }
 
 ///|
@@ -4821,13 +3023,8 @@ pub fn MIDIUMPEndpoint::set_function_blocks(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDIUMPEndpoint::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -4835,13 +3032,8 @@ pub fn MIDIUMPEndpoint::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDIUMPEndpoint::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
@@ -4849,19 +3041,8 @@ pub fn MIDIUMPEndpoint::initialize() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDIUMPEndpoint::new() -> MIDIUMPEndpoint raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPEndpoint::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDIUMPEndpoint::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPEndpoint::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDIUMPEndpoint::new"))
 }
 
 ///|
@@ -4869,74 +3050,35 @@ pub fn MIDIUMPEndpoint::new() -> MIDIUMPEndpoint raise @Objc2Runtime.CocoaError 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDIUMPEndpoint::alloc() -> MIDIUMPEndpoint raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPEndpoint::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDIUMPEndpoint::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPEndpoint::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDIUMPEndpoint::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDIUMPEndpoint::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::instances_respond_to_selector", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDIUMPEndpoint::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDIUMPEndpoint::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDIUMPEndpoint::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDIUMPEndpoint::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::instance_method_signature_for_selector", 150000, 180000, 0,
-    0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPEndpoint::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4946,51 +3088,27 @@ pub fn MIDIUMPEndpoint::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDIUMPEndpoint::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDIUMPEndpoint::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDIUMPEndpoint::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDIUMPEndpoint::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDIUMPEndpoint::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDIUMPEndpoint::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -4998,13 +3116,8 @@ pub fn MIDIUMPEndpoint::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDIUMPEndpoint::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -5012,13 +3125,8 @@ pub fn MIDIUMPEndpoint::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDIUMPEndpoint::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -5026,13 +3134,8 @@ pub fn MIDIUMPEndpoint::superclass() -> Class raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDIUMPEndpoint::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -5041,15 +3144,8 @@ pub fn MIDIUMPEndpoint::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDIUMPEndpoint::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpoint::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPEndpoint::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -5062,15 +3158,8 @@ pub fn MIDIUMPEndpoint::description() -> String? raise @Objc2Runtime.CocoaError 
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDIUMPEndpoint::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpoint::debug_description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPEndpoint::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -5082,78 +3171,39 @@ pub fn MIDIUMPEndpoint::debug_description() -> String? raise @Objc2Runtime.Cocoa
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDIUMPEndpoint::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDIUMPEndpoint::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDIUMPEndpoint::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::cancel_previous_perform_requests_with_target", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -5161,14 +3211,8 @@ pub fn MIDIUMPEndpoint::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDIUMPEndpoint::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::access_instance_variables_directly", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -5176,39 +3220,19 @@ pub fn MIDIUMPEndpoint::access_instance_variables_directly() -> Bool raise @Objc
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDIUMPEndpoint::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpoint::key_paths_for_values_affecting_value_for_key", 150000, 180000,
-      0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPEndpoint::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPEndpoint::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDIUMPEndpoint::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -5217,67 +3241,31 @@ pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::key_paths_for_values_affecti
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::automatically_notifies_observers_for_key", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpoint::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::set_keys_trigger_change_notifications_for_dependent_key", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDIUMPEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpoint::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0,
-      20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPEndpoint::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPEndpoint::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDIUMPEndpoint::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -5287,13 +3275,8 @@ pub fn MIDIUMPEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSAr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDIUMPEndpoint::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpoint::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpoint"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpoint::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPEndpoint"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -5306,19 +3289,8 @@ pub fn MIDIUMPEndpoint::class_for_keyed_unarchiver() -> Class raise @Objc2Runtim
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager/shared
 pub fn MIDIUMPEndpointManager::shared_instance() -> MIDIUMPEndpointManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::shared_instance", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPEndpointManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-        @Objc2Runtime.sel_register(b"sharedInstance"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDIUMPEndpointManager::sharedInstance",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::shared_instance", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPEndpointManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"sharedInstance"), @Objc2Runtime.Other), "MIDIUMPEndpointManager::sharedInstance"))
 }
 
 ///|
@@ -5327,23 +3299,10 @@ pub fn MIDIUMPEndpointManager::shared_instance() -> MIDIUMPEndpointManager raise
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager/umpendpoints
-pub fn MIDIUMPEndpointManager::ump_endpoints(
-  self : MIDIUMPEndpointManager,
-) -> @Foundation.NSArrayOf[MIDIUMPEndpoint] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPEndpointManager::ump_endpoints(self : MIDIUMPEndpointManager) -> @Foundation.NSArrayOf[MIDIUMPEndpoint] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpointManager::ump_endpoints", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_object(
-          self.as_object(),
-          @Objc2Runtime.sel_register(b"UMPEndpoints"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPEndpointManager::UMPEndpoints",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPEndpointManager::ump_endpoints", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"UMPEndpoints"), @Objc2Runtime.Other), "MIDIUMPEndpointManager::UMPEndpoints"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -5353,13 +3312,8 @@ pub fn MIDIUMPEndpointManager::ump_endpoints(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDIUMPEndpointManager::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -5367,35 +3321,17 @@ pub fn MIDIUMPEndpointManager::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDIUMPEndpointManager::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn MIDIUMPEndpointManager::init(
-  self : MIDIUMPEndpointManager,
-) -> MIDIUMPEndpointManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::init", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPEndpointManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "MIDIUMPEndpointManager::init",
-    ),
-  )
+pub fn MIDIUMPEndpointManager::init(self : MIDIUMPEndpointManager) -> MIDIUMPEndpointManager raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::init", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPEndpointManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MIDIUMPEndpointManager::init"))
 }
 
 ///|
@@ -5403,19 +3339,8 @@ pub fn MIDIUMPEndpointManager::init(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDIUMPEndpointManager::new() -> MIDIUMPEndpointManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPEndpointManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDIUMPEndpointManager::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPEndpointManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDIUMPEndpointManager::new"))
 }
 
 ///|
@@ -5423,75 +3348,35 @@ pub fn MIDIUMPEndpointManager::new() -> MIDIUMPEndpointManager raise @Objc2Runti
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDIUMPEndpointManager::alloc() -> MIDIUMPEndpointManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPEndpointManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDIUMPEndpointManager::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPEndpointManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDIUMPEndpointManager::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDIUMPEndpointManager::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::instances_respond_to_selector", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDIUMPEndpointManager::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDIUMPEndpointManager::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::conforms_to_protocol", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDIUMPEndpointManager::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDIUMPEndpointManager::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::instance_method_signature_for_selector", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPEndpointManager::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -5501,54 +3386,27 @@ pub fn MIDIUMPEndpointManager::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDIUMPEndpointManager::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::is_subclass_of_class", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDIUMPEndpointManager::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDIUMPEndpointManager::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::resolve_class_method", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDIUMPEndpointManager::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDIUMPEndpointManager::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::resolve_instance_method", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDIUMPEndpointManager::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -5556,13 +3414,8 @@ pub fn MIDIUMPEndpointManager::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDIUMPEndpointManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -5570,13 +3423,8 @@ pub fn MIDIUMPEndpointManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDIUMPEndpointManager::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -5584,13 +3432,8 @@ pub fn MIDIUMPEndpointManager::superclass() -> Class raise @Objc2Runtime.CocoaEr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDIUMPEndpointManager::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -5599,15 +3442,8 @@ pub fn MIDIUMPEndpointManager::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDIUMPEndpointManager::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpointManager::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPEndpointManager::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -5620,15 +3456,8 @@ pub fn MIDIUMPEndpointManager::description() -> String? raise @Objc2Runtime.Coco
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDIUMPEndpointManager::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpointManager::debug_description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPEndpointManager::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -5640,78 +3469,39 @@ pub fn MIDIUMPEndpointManager::debug_description() -> String? raise @Objc2Runtim
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDIUMPEndpointManager::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDIUMPEndpointManager::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDIUMPEndpointManager::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -5719,14 +3509,8 @@ pub fn MIDIUMPEndpointManager::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDIUMPEndpointManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::access_instance_variables_directly", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -5734,39 +3518,19 @@ pub fn MIDIUMPEndpointManager::access_instance_variables_directly() -> Bool rais
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDIUMPEndpointManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpointManager::key_paths_for_values_affecting_value_for_key", 150000,
-      180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPEndpointManager::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPEndpointManager::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDIUMPEndpointManager::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -5775,67 +3539,31 @@ pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::key_paths_for_values_
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::automatically_notifies_observers_for_key", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPEndpointManager::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::set_keys_trigger_change_notifications_for_dependent_key",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDIUMPEndpointManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPEndpointManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPEndpointManager::class_fallbacks_for_keyed_archiver", 150000, 180000,
-      0, 0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPEndpointManager::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPEndpointManager::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDIUMPEndpointManager::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -5845,14 +3573,8 @@ pub fn MIDIUMPEndpointManager::class_fallbacks_for_keyed_archiver() -> @Foundati
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDIUMPEndpointManager::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPEndpointManager::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPEndpointManager"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPEndpointManager::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPEndpointManager"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -5861,18 +3583,9 @@ pub fn MIDIUMPEndpointManager::class_for_keyed_unarchiver() -> Class raise @Objc
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/name
-pub fn MIDIUMPFunctionBlock::name(
-  self : MIDIUMPFunctionBlock,
-) -> String raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::name", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"name"),
-    @Objc2Runtime.Other,
-    "MIDIUMPFunctionBlock::name",
-  )
+pub fn MIDIUMPFunctionBlock::name(self : MIDIUMPFunctionBlock) -> String raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::name", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other, "MIDIUMPFunctionBlock::name")
 }
 
 ///|
@@ -5881,16 +3594,9 @@ pub fn MIDIUMPFunctionBlock::name(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/functionblockid
-pub fn MIDIUMPFunctionBlock::function_block_id(
-  self : MIDIUMPFunctionBlock,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::function_block_id", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"functionBlockID"),
-  )
+pub fn MIDIUMPFunctionBlock::function_block_id(self : MIDIUMPFunctionBlock) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::function_block_id", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"functionBlockID"))
 }
 
 ///|
@@ -5899,19 +3605,9 @@ pub fn MIDIUMPFunctionBlock::function_block_id(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/direction
-pub fn MIDIUMPFunctionBlock::direction(
-  self : MIDIUMPFunctionBlock,
-) -> MIDIUMPFunctionBlockDirection raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::direction", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  (
-    @Objc2Runtime.enum_from_i32(
-      @Objc2Runtime.msg_send_i32(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"direction"),
-      ),
-    ) : MIDIUMPFunctionBlockDirection)
+pub fn MIDIUMPFunctionBlock::direction(self : MIDIUMPFunctionBlock) -> MIDIUMPFunctionBlockDirection raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::direction", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"direction"))) : MIDIUMPFunctionBlockDirection)
 }
 
 ///|
@@ -5920,16 +3616,9 @@ pub fn MIDIUMPFunctionBlock::direction(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/firstgroup
-pub fn MIDIUMPFunctionBlock::first_group(
-  self : MIDIUMPFunctionBlock,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::first_group", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"firstGroup"),
-  )
+pub fn MIDIUMPFunctionBlock::first_group(self : MIDIUMPFunctionBlock) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::first_group", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"firstGroup"))
 }
 
 ///|
@@ -5938,16 +3627,9 @@ pub fn MIDIUMPFunctionBlock::first_group(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/totalgroupsspanned
-pub fn MIDIUMPFunctionBlock::total_groups_spanned(
-  self : MIDIUMPFunctionBlock,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::total_groups_spanned", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"totalGroupsSpanned"),
-  )
+pub fn MIDIUMPFunctionBlock::total_groups_spanned(self : MIDIUMPFunctionBlock) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::total_groups_spanned", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"totalGroupsSpanned"))
 }
 
 ///|
@@ -5956,16 +3638,9 @@ pub fn MIDIUMPFunctionBlock::total_groups_spanned(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/maxsysex8streams
-pub fn MIDIUMPFunctionBlock::max_sys_ex8_streams(
-  self : MIDIUMPFunctionBlock,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::max_sys_ex8_streams", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"maxSysEx8Streams"),
-  )
+pub fn MIDIUMPFunctionBlock::max_sys_ex8_streams(self : MIDIUMPFunctionBlock) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::max_sys_ex8_streams", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"maxSysEx8Streams"))
 }
 
 ///|
@@ -5974,19 +3649,9 @@ pub fn MIDIUMPFunctionBlock::max_sys_ex8_streams(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/midi1info
-pub fn MIDIUMPFunctionBlock::midi1_info(
-  self : MIDIUMPFunctionBlock,
-) -> MIDIUMPFunctionBlockMIDI1Info raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::midi1_info", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  (
-    @Objc2Runtime.enum_from_i32(
-      @Objc2Runtime.msg_send_i32(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"MIDI1Info"),
-      ),
-    ) : MIDIUMPFunctionBlockMIDI1Info)
+pub fn MIDIUMPFunctionBlock::midi1_info(self : MIDIUMPFunctionBlock) -> MIDIUMPFunctionBlockMIDI1Info raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::midi1_info", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"MIDI1Info"))) : MIDIUMPFunctionBlockMIDI1Info)
 }
 
 ///|
@@ -5995,19 +3660,9 @@ pub fn MIDIUMPFunctionBlock::midi1_info(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/uihint
-pub fn MIDIUMPFunctionBlock::ui_hint(
-  self : MIDIUMPFunctionBlock,
-) -> MIDIUMPFunctionBlockUIHint raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::ui_hint", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  (
-    @Objc2Runtime.enum_from_i32(
-      @Objc2Runtime.msg_send_i32(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"UIHint"),
-      ),
-    ) : MIDIUMPFunctionBlockUIHint)
+pub fn MIDIUMPFunctionBlock::ui_hint(self : MIDIUMPFunctionBlock) -> MIDIUMPFunctionBlockUIHint raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::ui_hint", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.enum_from_i32(@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"UIHint"))) : MIDIUMPFunctionBlockUIHint)
 }
 
 ///|
@@ -6018,18 +3673,9 @@ pub fn MIDIUMPFunctionBlock::ui_hint(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/umpendpoint
-pub fn MIDIUMPFunctionBlock::ump_endpoint(
-  self : MIDIUMPFunctionBlock,
-) -> MIDIUMPEndpoint? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::ump_endpoint", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"UMPEndpoint"),
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPFunctionBlock::ump_endpoint(self : MIDIUMPFunctionBlock) -> MIDIUMPEndpoint? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::ump_endpoint", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"UMPEndpoint"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(MIDIUMPEndpoint::from_object(o))
   }
@@ -6045,18 +3691,9 @@ pub fn MIDIUMPFunctionBlock::ump_endpoint(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/midicidevice
-pub fn MIDIUMPFunctionBlock::midi_ci_device(
-  self : MIDIUMPFunctionBlock,
-) -> MIDICIDevice? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::midi_ci_device", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"midiCIDevice"),
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPFunctionBlock::midi_ci_device(self : MIDIUMPFunctionBlock) -> MIDICIDevice? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::midi_ci_device", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"midiCIDevice"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(MIDICIDevice::from_object(o))
   }
@@ -6068,16 +3705,9 @@ pub fn MIDIUMPFunctionBlock::midi_ci_device(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblock/isenabled
-pub fn MIDIUMPFunctionBlock::is_enabled(
-  self : MIDIUMPFunctionBlock,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::is_enabled", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"isEnabled"),
-  )
+pub fn MIDIUMPFunctionBlock::is_enabled(self : MIDIUMPFunctionBlock) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::is_enabled", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isEnabled"))
 }
 
 ///|
@@ -6085,13 +3715,8 @@ pub fn MIDIUMPFunctionBlock::is_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDIUMPFunctionBlock::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -6099,13 +3724,8 @@ pub fn MIDIUMPFunctionBlock::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDIUMPFunctionBlock::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
@@ -6113,19 +3733,8 @@ pub fn MIDIUMPFunctionBlock::initialize() -> Unit raise @Objc2Runtime.CocoaError
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDIUMPFunctionBlock::new() -> MIDIUMPFunctionBlock raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPFunctionBlock::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDIUMPFunctionBlock::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPFunctionBlock::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDIUMPFunctionBlock::new"))
 }
 
 ///|
@@ -6133,74 +3742,35 @@ pub fn MIDIUMPFunctionBlock::new() -> MIDIUMPFunctionBlock raise @Objc2Runtime.C
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDIUMPFunctionBlock::alloc() -> MIDIUMPFunctionBlock raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPFunctionBlock::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDIUMPFunctionBlock::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPFunctionBlock::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDIUMPFunctionBlock::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDIUMPFunctionBlock::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::instances_respond_to_selector", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDIUMPFunctionBlock::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDIUMPFunctionBlock::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDIUMPFunctionBlock::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDIUMPFunctionBlock::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::instance_method_signature_for_selector", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPFunctionBlock::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -6210,52 +3780,27 @@ pub fn MIDIUMPFunctionBlock::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDIUMPFunctionBlock::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDIUMPFunctionBlock::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDIUMPFunctionBlock::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDIUMPFunctionBlock::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDIUMPFunctionBlock::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::resolve_instance_method", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDIUMPFunctionBlock::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -6263,13 +3808,8 @@ pub fn MIDIUMPFunctionBlock::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDIUMPFunctionBlock::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -6277,13 +3817,8 @@ pub fn MIDIUMPFunctionBlock::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDIUMPFunctionBlock::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -6291,13 +3826,8 @@ pub fn MIDIUMPFunctionBlock::superclass() -> Class raise @Objc2Runtime.CocoaErro
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDIUMPFunctionBlock::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -6306,15 +3836,8 @@ pub fn MIDIUMPFunctionBlock::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDIUMPFunctionBlock::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPFunctionBlock::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPFunctionBlock::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -6327,15 +3850,8 @@ pub fn MIDIUMPFunctionBlock::description() -> String? raise @Objc2Runtime.CocoaE
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDIUMPFunctionBlock::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPFunctionBlock::debug_description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPFunctionBlock::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -6347,78 +3863,39 @@ pub fn MIDIUMPFunctionBlock::debug_description() -> String? raise @Objc2Runtime.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDIUMPFunctionBlock::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDIUMPFunctionBlock::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDIUMPFunctionBlock::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -6426,14 +3903,8 @@ pub fn MIDIUMPFunctionBlock::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDIUMPFunctionBlock::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::access_instance_variables_directly", 150000, 180000, 0,
-    0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -6441,39 +3912,19 @@ pub fn MIDIUMPFunctionBlock::access_instance_variables_directly() -> Bool raise 
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDIUMPFunctionBlock::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPFunctionBlock::key_paths_for_values_affecting_value_for_key", 150000,
-      180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPFunctionBlock::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPFunctionBlock::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDIUMPFunctionBlock::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -6482,67 +3933,31 @@ pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::key_paths_for_values_af
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::automatically_notifies_observers_for_key", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPFunctionBlock::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::set_keys_trigger_change_notifications_for_dependent_key",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDIUMPFunctionBlock::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPFunctionBlock::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPFunctionBlock::class_fallbacks_for_keyed_archiver", 150000, 180000,
-      0, 0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPFunctionBlock::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPFunctionBlock::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDIUMPFunctionBlock::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -6552,14 +3967,8 @@ pub fn MIDIUMPFunctionBlock::class_fallbacks_for_keyed_archiver() -> @Foundation
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDIUMPFunctionBlock::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPFunctionBlock::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPFunctionBlock::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPFunctionBlock"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -6568,24 +3977,10 @@ pub fn MIDIUMPFunctionBlock::class_for_keyed_unarchiver() -> Class raise @Objc2R
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutableendpoint/mutablefunctionblocks
-pub fn MIDIUMPMutableEndpoint::mutable_function_blocks(
-  self : MIDIUMPMutableEndpoint,
-) -> @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPMutableEndpoint::mutable_function_blocks(self : MIDIUMPMutableEndpoint) -> @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableEndpoint::mutable_function_blocks", 150000, 180000, 0, 0, 20000,
-      180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_object(
-          self.as_object(),
-          @Objc2Runtime.sel_register(b"mutableFunctionBlocks"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPMutableEndpoint::mutableFunctionBlocks",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::mutable_function_blocks", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"mutableFunctionBlocks"), @Objc2Runtime.Other), "MIDIUMPMutableEndpoint::mutableFunctionBlocks"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -6596,20 +3991,10 @@ pub fn MIDIUMPMutableEndpoint::mutable_function_blocks(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutableendpoint/mutablefunctionblocks
-pub fn MIDIUMPMutableEndpoint::set_mutable_function_blocks(
-  self : MIDIUMPMutableEndpoint,
-  value : @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock],
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::set_mutable_function_blocks", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
+pub fn MIDIUMPMutableEndpoint::set_mutable_function_blocks(self : MIDIUMPMutableEndpoint, value : @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock]) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::set_mutable_function_blocks", 150000, 180000, 0, 0, 20000, 180000)
   let value : @Foundation.NSArray = value.as_nsarray()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setMutableFunctionBlocks:"),
-    value.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setMutableFunctionBlocks:"), value.as_object())
 }
 
 ///|
@@ -6618,16 +4003,9 @@ pub fn MIDIUMPMutableEndpoint::set_mutable_function_blocks(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutableendpoint/isenabled
-pub fn MIDIUMPMutableEndpoint::is_enabled(
-  self : MIDIUMPMutableEndpoint,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::is_enabled", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"isEnabled"),
-  )
+pub fn MIDIUMPMutableEndpoint::is_enabled(self : MIDIUMPMutableEndpoint) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::is_enabled", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isEnabled"))
 }
 
 ///|
@@ -6648,64 +4026,23 @@ pub fn MIDIUMPMutableEndpoint::is_enabled(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutableendpoint/init(name:deviceinfo:productinstanceid:midiprotocol:destinationcallback:)-1bsgt
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDIUMPMutableEndpoint::init_with_name(
-  self : MIDIUMPMutableEndpoint,
-  name : S,
-  device_info~ : MIDI2DeviceInfo,
-  product_instance_id~ : S2,
-  midi_protocol~ : MIDIProtocolID,
-  destination_callback~ : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
-) -> MIDIUMPMutableEndpoint? raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDIUMPMutableEndpoint::init_with_name(self : MIDIUMPMutableEndpoint, name : S, device_info~ : MIDI2DeviceInfo, product_instance_id~ : S2, midi_protocol~ : MIDIProtocolID, destination_callback~ : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> MIDIUMPMutableEndpoint? raise @Objc2Runtime.CocoaError {
   let name = name.to_nsstring()
   let product_instance_id = product_instance_id.to_nsstring()
-  MIDIUMPMutableEndpoint::init_with_name_raw(
-    self,
-    name,
-    device_info~,
-    product_instance_id~,
-    midi_protocol~,
-    destination_callback=objc2_blk_v_of_ptr_ptr(destination_callback).unwrap(),
-  )
+  MIDIUMPMutableEndpoint::init_with_name_raw(self, name, device_info=device_info, product_instance_id=product_instance_id, midi_protocol=midi_protocol, destination_callback=objc2_blk_v_of_ptr_ptr(destination_callback).unwrap())
 }
 
 ///|
 #borrow(obj, name, device_info, product_instance_id, destination_callback)
-extern "C" fn midiumpmutableendpoint_initWithName_deviceInfo_productInstanceID_MIDIProtocol_destinationCallback_(
-  obj : Object,
-  name : Object,
-  device_info : Object,
-  product_instance_id : Object,
-  midi_protocol : Int32,
-  destination_callback : @Objc2Runtime.Block,
-) -> NullableObject = "objc2_MIDIUMPMutableEndpoint_initWithName_deviceInfo_productInstanceID_MIDIProtocol_destinationCallback_"
+extern "C" fn midiumpmutableendpoint_initWithName_deviceInfo_productInstanceID_MIDIProtocol_destinationCallback_(obj : Object, name : Object, device_info : Object, product_instance_id : Object, midi_protocol : Int32, destination_callback : @Objc2Runtime.Block) -> NullableObject = "objc2_MIDIUMPMutableEndpoint_initWithName_deviceInfo_productInstanceID_MIDIProtocol_destinationCallback_"
 
-///|
 /// Raw form of `init_with_name_device_info_product_instance_id_midi_protocol_destination_callback`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDIUMPMutableEndpoint::init_with_name_raw(
-  self : MIDIUMPMutableEndpoint,
-  name : S,
-  device_info~ : MIDI2DeviceInfo,
-  product_instance_id~ : S2,
-  midi_protocol~ : MIDIProtocolID,
-  destination_callback~ : @Objc2Runtime.Block,
-) -> MIDIUMPMutableEndpoint? raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDIUMPMutableEndpoint::init_with_name_raw(self : MIDIUMPMutableEndpoint, name : S, device_info~ : MIDI2DeviceInfo, product_instance_id~ : S2, midi_protocol~ : MIDIProtocolID, destination_callback~ : @Objc2Runtime.Block) -> MIDIUMPMutableEndpoint? raise @Objc2Runtime.CocoaError {
   let name = name.to_nsstring()
   let product_instance_id = product_instance_id.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::init_with_name_device_info_product_instance_id_midi_protocol_destination_callback",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPMutableEndpoint::adopt(
-    midiumpmutableendpoint_initWithName_deviceInfo_productInstanceID_MIDIProtocol_destinationCallback_(
-      self.as_object(),
-      name.as_object(),
-      device_info.as_object(),
-      product_instance_id.as_object(),
-      @Objc2Runtime.enum_to_i32(midi_protocol),
-      destination_callback,
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::init_with_name_device_info_product_instance_id_midi_protocol_destination_callback", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPMutableEndpoint::adopt(midiumpmutableendpoint_initWithName_deviceInfo_productInstanceID_MIDIProtocol_destinationCallback_(self.as_object(), name.as_object(), device_info.as_object(), product_instance_id.as_object(), @Objc2Runtime.enum_to_i32(midi_protocol), destination_callback))
 }
 
 ///|
@@ -6722,21 +4059,10 @@ pub fn[S : @Foundation.ToNSString, S2 : @Foundation.ToNSString] MIDIUMPMutableEn
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutableendpoint/setname(_:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::set_name(
-  self : MIDIUMPMutableEndpoint,
-  name : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::set_name(self : MIDIUMPMutableEndpoint, name : S) -> Unit raise @Objc2Runtime.CocoaError {
   let name = name.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::set_name", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  ignore(
-    @Objc2Runtime.msg_send_bool_id_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"setName:error:"),
-      name.as_object(),
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::set_name", 150000, 180000, 0, 0, 20000, 180000)
+  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setName:error:"), name.as_object()))
   @Objc2Runtime.check_nserror()
 }
 
@@ -6757,24 +4083,10 @@ pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::set_name(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutableendpoint/registerfunctionblocks(_:markasstatic:)
-pub fn MIDIUMPMutableEndpoint::register_function_blocks(
-  self : MIDIUMPMutableEndpoint,
-  function_blocks : @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock],
-  mark_as_static~ : Bool,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::register_function_blocks_mark_as_static", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
+pub fn MIDIUMPMutableEndpoint::register_function_blocks(self : MIDIUMPMutableEndpoint, function_blocks : @Foundation.NSArrayOf[MIDIUMPMutableFunctionBlock], mark_as_static~ : Bool) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::register_function_blocks_mark_as_static", 150000, 180000, 0, 0, 20000, 180000)
   let function_blocks : @Foundation.NSArray = function_blocks.as_nsarray()
-  ignore(
-    @Objc2Runtime.msg_send_bool_id_bool_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"registerFunctionBlocks:markAsStatic:error:"),
-      function_blocks.as_object(),
-      mark_as_static,
-    ),
-  )
+  ignore(@Objc2Runtime.msg_send_bool_id_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"registerFunctionBlocks:markAsStatic:error:"), function_blocks.as_object(), mark_as_static))
   @Objc2Runtime.check_nserror()
 }
 
@@ -6794,20 +4106,9 @@ pub fn MIDIUMPMutableEndpoint::register_function_blocks(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutableendpoint/setenabled(_:)
-pub fn MIDIUMPMutableEndpoint::set_enabled(
-  self : MIDIUMPMutableEndpoint,
-  is_enabled : Bool,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::set_enabled", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  ignore(
-    @Objc2Runtime.msg_send_bool_bool_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"setEnabled:error:"),
-      is_enabled,
-    ),
-  )
+pub fn MIDIUMPMutableEndpoint::set_enabled(self : MIDIUMPMutableEndpoint, is_enabled : Bool) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::set_enabled", 150000, 180000, 0, 0, 20000, 180000)
+  ignore(@Objc2Runtime.msg_send_bool_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"setEnabled:error:"), is_enabled))
   @Objc2Runtime.check_nserror()
 }
 
@@ -6816,13 +4117,8 @@ pub fn MIDIUMPMutableEndpoint::set_enabled(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDIUMPMutableEndpoint::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -6830,35 +4126,17 @@ pub fn MIDIUMPMutableEndpoint::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDIUMPMutableEndpoint::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn MIDIUMPMutableEndpoint::init(
-  self : MIDIUMPMutableEndpoint,
-) -> MIDIUMPMutableEndpoint raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::init", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPMutableEndpoint::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "MIDIUMPMutableEndpoint::init",
-    ),
-  )
+pub fn MIDIUMPMutableEndpoint::init(self : MIDIUMPMutableEndpoint) -> MIDIUMPMutableEndpoint raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::init", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPMutableEndpoint::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MIDIUMPMutableEndpoint::init"))
 }
 
 ///|
@@ -6866,19 +4144,8 @@ pub fn MIDIUMPMutableEndpoint::init(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDIUMPMutableEndpoint::new() -> MIDIUMPMutableEndpoint raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPMutableEndpoint::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDIUMPMutableEndpoint::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPMutableEndpoint::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDIUMPMutableEndpoint::new"))
 }
 
 ///|
@@ -6886,75 +4153,35 @@ pub fn MIDIUMPMutableEndpoint::new() -> MIDIUMPMutableEndpoint raise @Objc2Runti
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDIUMPMutableEndpoint::alloc() -> MIDIUMPMutableEndpoint raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPMutableEndpoint::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDIUMPMutableEndpoint::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPMutableEndpoint::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDIUMPMutableEndpoint::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDIUMPMutableEndpoint::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::instances_respond_to_selector", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDIUMPMutableEndpoint::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDIUMPMutableEndpoint::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::conforms_to_protocol", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDIUMPMutableEndpoint::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDIUMPMutableEndpoint::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::instance_method_signature_for_selector", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPMutableEndpoint::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -6964,54 +4191,27 @@ pub fn MIDIUMPMutableEndpoint::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDIUMPMutableEndpoint::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::is_subclass_of_class", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDIUMPMutableEndpoint::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDIUMPMutableEndpoint::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::resolve_class_method", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDIUMPMutableEndpoint::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDIUMPMutableEndpoint::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::resolve_instance_method", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDIUMPMutableEndpoint::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -7019,13 +4219,8 @@ pub fn MIDIUMPMutableEndpoint::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDIUMPMutableEndpoint::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -7033,13 +4228,8 @@ pub fn MIDIUMPMutableEndpoint::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDIUMPMutableEndpoint::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -7047,13 +4237,8 @@ pub fn MIDIUMPMutableEndpoint::superclass() -> Class raise @Objc2Runtime.CocoaEr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDIUMPMutableEndpoint::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -7062,15 +4247,8 @@ pub fn MIDIUMPMutableEndpoint::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDIUMPMutableEndpoint::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableEndpoint::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -7083,15 +4261,8 @@ pub fn MIDIUMPMutableEndpoint::description() -> String? raise @Objc2Runtime.Coco
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDIUMPMutableEndpoint::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableEndpoint::debug_description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -7103,78 +4274,39 @@ pub fn MIDIUMPMutableEndpoint::debug_description() -> String? raise @Objc2Runtim
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDIUMPMutableEndpoint::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDIUMPMutableEndpoint::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDIUMPMutableEndpoint::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -7182,14 +4314,8 @@ pub fn MIDIUMPMutableEndpoint::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDIUMPMutableEndpoint::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::access_instance_variables_directly", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -7197,39 +4323,19 @@ pub fn MIDIUMPMutableEndpoint::access_instance_variables_directly() -> Bool rais
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDIUMPMutableEndpoint::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableEndpoint::key_paths_for_values_affecting_value_for_key", 150000,
-      180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPMutableEndpoint::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDIUMPMutableEndpoint::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -7238,67 +4344,31 @@ pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::key_paths_for_values_
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::automatically_notifies_observers_for_key", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableEndpoint::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::set_keys_trigger_change_notifications_for_dependent_key",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDIUMPMutableEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPMutableEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableEndpoint::class_fallbacks_for_keyed_archiver", 150000, 180000,
-      0, 0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPMutableEndpoint::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDIUMPMutableEndpoint::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -7308,14 +4378,8 @@ pub fn MIDIUMPMutableEndpoint::class_fallbacks_for_keyed_archiver() -> @Foundati
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDIUMPMutableEndpoint::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableEndpoint::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableEndpoint::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPMutableEndpoint"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -7324,18 +4388,9 @@ pub fn MIDIUMPMutableEndpoint::class_for_keyed_unarchiver() -> Class raise @Objc
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutablefunctionblock/umpendpoint
-pub fn MIDIUMPMutableFunctionBlock::ump_endpoint(
-  self : MIDIUMPMutableFunctionBlock,
-) -> MIDIUMPMutableEndpoint? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::ump_endpoint", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"UMPEndpoint"),
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPMutableFunctionBlock::ump_endpoint(self : MIDIUMPMutableFunctionBlock) -> MIDIUMPMutableEndpoint? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::ump_endpoint", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"UMPEndpoint"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(MIDIUMPMutableEndpoint::from_object(o))
   }
@@ -7343,19 +4398,8 @@ pub fn MIDIUMPMutableFunctionBlock::ump_endpoint(
 
 ///|
 #borrow(obj, name)
-extern "C" fn midiumpmutablefunctionblock_initWithName_direction_firstGroup_totalGroupsSpanned_maxSysEx8Streams_MIDI1Info_UIHint_isEnabled_(
-  obj : Object,
-  name : Object,
-  direction : Int32,
-  first_group : Int32,
-  total_groups_spanned : Int32,
-  max_sys_ex8_streams : Int32,
-  midi1_info : Int32,
-  ui_hint : Int32,
-  is_enabled : Bool,
-) -> NullableObject = "objc2_MIDIUMPMutableFunctionBlock_initWithName_direction_firstGroup_totalGroupsSpanned_maxSysEx8Streams_MIDI1Info_UIHint_isEnabled_"
+extern "C" fn midiumpmutablefunctionblock_initWithName_direction_firstGroup_totalGroupsSpanned_maxSysEx8Streams_MIDI1Info_UIHint_isEnabled_(obj : Object, name : Object, direction : Int32, first_group : Int32, total_groups_spanned : Int32, max_sys_ex8_streams : Int32, midi1_info : Int32, ui_hint : Int32, is_enabled : Bool) -> NullableObject = "objc2_MIDIUMPMutableFunctionBlock_initWithName_direction_firstGroup_totalGroupsSpanned_maxSysEx8Streams_MIDI1Info_UIHint_isEnabled_"
 
-///|
 /// The initializer for constructing a Function Block.
 ///
 /// Parameters:
@@ -7374,35 +4418,10 @@ extern "C" fn midiumpmutablefunctionblock_initWithName_direction_firstGroup_tota
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutablefunctionblock/init(name:direction:firstgroup:totalgroupsspanned:maxsysex8streams:midi1info:uihint:isenabled:)-2izkf
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::init_with_name(
-  self : MIDIUMPMutableFunctionBlock,
-  name : S,
-  direction~ : MIDIUMPFunctionBlockDirection,
-  first_group~ : Int32,
-  total_groups_spanned~ : Int32,
-  max_sys_ex8_streams~ : Int32,
-  midi1_info~ : MIDIUMPFunctionBlockMIDI1Info,
-  ui_hint~ : MIDIUMPFunctionBlockUIHint,
-  is_enabled~ : Bool,
-) -> MIDIUMPMutableFunctionBlock? raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::init_with_name(self : MIDIUMPMutableFunctionBlock, name : S, direction~ : MIDIUMPFunctionBlockDirection, first_group~ : Int32, total_groups_spanned~ : Int32, max_sys_ex8_streams~ : Int32, midi1_info~ : MIDIUMPFunctionBlockMIDI1Info, ui_hint~ : MIDIUMPFunctionBlockUIHint, is_enabled~ : Bool) -> MIDIUMPMutableFunctionBlock? raise @Objc2Runtime.CocoaError {
   let name = name.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::init_with_name_direction_first_group_total_groups_spanned_max_sys_ex8_streams_midi1_info_ui_hint_is_enabled",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPMutableFunctionBlock::adopt(
-    midiumpmutablefunctionblock_initWithName_direction_firstGroup_totalGroupsSpanned_maxSysEx8Streams_MIDI1Info_UIHint_isEnabled_(
-      self.as_object(),
-      name.as_object(),
-      @Objc2Runtime.enum_to_i32(direction),
-      first_group,
-      total_groups_spanned,
-      max_sys_ex8_streams,
-      @Objc2Runtime.enum_to_i32(midi1_info),
-      @Objc2Runtime.enum_to_i32(ui_hint),
-      is_enabled,
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::init_with_name_direction_first_group_total_groups_spanned_max_sys_ex8_streams_midi1_info_ui_hint_is_enabled", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPMutableFunctionBlock::adopt(midiumpmutablefunctionblock_initWithName_direction_firstGroup_totalGroupsSpanned_maxSysEx8Streams_MIDI1Info_UIHint_isEnabled_(self.as_object(), name.as_object(), @Objc2Runtime.enum_to_i32(direction), first_group, total_groups_spanned, max_sys_ex8_streams, @Objc2Runtime.enum_to_i32(midi1_info), @Objc2Runtime.enum_to_i32(ui_hint), is_enabled))
 }
 
 ///|
@@ -7421,20 +4440,9 @@ pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::init_with_name(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutablefunctionblock/setenabled(_:)
-pub fn MIDIUMPMutableFunctionBlock::set_enabled(
-  self : MIDIUMPMutableFunctionBlock,
-  is_enabled : Bool,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::set_enabled", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  ignore(
-    @Objc2Runtime.msg_send_bool_bool_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"setEnabled:error:"),
-      is_enabled,
-    ),
-  )
+pub fn MIDIUMPMutableFunctionBlock::set_enabled(self : MIDIUMPMutableFunctionBlock, is_enabled : Bool) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::set_enabled", 150000, 180000, 0, 0, 20000, 180000)
+  ignore(@Objc2Runtime.msg_send_bool_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"setEnabled:error:"), is_enabled))
   @Objc2Runtime.check_nserror()
 }
 
@@ -7453,35 +4461,17 @@ pub fn MIDIUMPMutableFunctionBlock::set_enabled(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutablefunctionblock/setname(_:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::set_name(
-  self : MIDIUMPMutableFunctionBlock,
-  name : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::set_name(self : MIDIUMPMutableFunctionBlock, name : S) -> Unit raise @Objc2Runtime.CocoaError {
   let name = name.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::set_name", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  ignore(
-    @Objc2Runtime.msg_send_bool_id_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"setName:error:"),
-      name.as_object(),
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::set_name", 150000, 180000, 0, 0, 20000, 180000)
+  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setName:error:"), name.as_object()))
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj)
-extern "C" fn midiumpmutablefunctionblock_reconfigureWithFirstGroup_direction_MIDI1Info_UIHint_error_(
-  obj : Object,
-  first_group : Int32,
-  direction : Int32,
-  midi1_info : Int32,
-  ui_hint : Int32,
-) -> Bool = "objc2_MIDIUMPMutableFunctionBlock_reconfigureWithFirstGroup_direction_MIDI1Info_UIHint_error_"
+extern "C" fn midiumpmutablefunctionblock_reconfigureWithFirstGroup_direction_MIDI1Info_UIHint_error_(obj : Object, first_group : Int32, direction : Int32, midi1_info : Int32, ui_hint : Int32) -> Bool = "objc2_MIDIUMPMutableFunctionBlock_reconfigureWithFirstGroup_direction_MIDI1Info_UIHint_error_"
 
-///|
 /// Reconfigure a Function Block.
 ///
 /// Parameters:
@@ -7499,26 +4489,9 @@ extern "C" fn midiumpmutablefunctionblock_reconfigureWithFirstGroup_direction_MI
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpmutablefunctionblock/reconfigure(firstgroup:direction:midi1info:uihint:)
-pub fn MIDIUMPMutableFunctionBlock::reconfigure_with_first_group(
-  self : MIDIUMPMutableFunctionBlock,
-  first_group : Int32,
-  direction~ : MIDIUMPFunctionBlockDirection,
-  midi1_info~ : MIDIUMPFunctionBlockMIDI1Info,
-  ui_hint~ : MIDIUMPFunctionBlockUIHint,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::reconfigure_with_first_group_direction_midi1_info_ui_hint",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  ignore(
-    midiumpmutablefunctionblock_reconfigureWithFirstGroup_direction_MIDI1Info_UIHint_error_(
-      self.as_object(),
-      first_group,
-      @Objc2Runtime.enum_to_i32(direction),
-      @Objc2Runtime.enum_to_i32(midi1_info),
-      @Objc2Runtime.enum_to_i32(ui_hint),
-    ),
-  )
+pub fn MIDIUMPMutableFunctionBlock::reconfigure_with_first_group(self : MIDIUMPMutableFunctionBlock, first_group : Int32, direction~ : MIDIUMPFunctionBlockDirection, midi1_info~ : MIDIUMPFunctionBlockMIDI1Info, ui_hint~ : MIDIUMPFunctionBlockUIHint) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::reconfigure_with_first_group_direction_midi1_info_ui_hint", 150000, 180000, 0, 0, 20000, 180000)
+  ignore(midiumpmutablefunctionblock_reconfigureWithFirstGroup_direction_MIDI1Info_UIHint_error_(self.as_object(), first_group, @Objc2Runtime.enum_to_i32(direction), @Objc2Runtime.enum_to_i32(midi1_info), @Objc2Runtime.enum_to_i32(ui_hint)))
   @Objc2Runtime.check_nserror()
 }
 
@@ -7527,13 +4500,8 @@ pub fn MIDIUMPMutableFunctionBlock::reconfigure_with_first_group(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDIUMPMutableFunctionBlock::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -7541,13 +4509,8 @@ pub fn MIDIUMPMutableFunctionBlock::load() -> Unit raise @Objc2Runtime.CocoaErro
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDIUMPMutableFunctionBlock::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
@@ -7555,19 +4518,8 @@ pub fn MIDIUMPMutableFunctionBlock::initialize() -> Unit raise @Objc2Runtime.Coc
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDIUMPMutableFunctionBlock::new() -> MIDIUMPMutableFunctionBlock raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPMutableFunctionBlock::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDIUMPMutableFunctionBlock::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPMutableFunctionBlock::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDIUMPMutableFunctionBlock::new"))
 }
 
 ///|
@@ -7575,75 +4527,35 @@ pub fn MIDIUMPMutableFunctionBlock::new() -> MIDIUMPMutableFunctionBlock raise @
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDIUMPMutableFunctionBlock::alloc() -> MIDIUMPMutableFunctionBlock raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPMutableFunctionBlock::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDIUMPMutableFunctionBlock::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPMutableFunctionBlock::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDIUMPMutableFunctionBlock::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDIUMPMutableFunctionBlock::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::instances_respond_to_selector", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDIUMPMutableFunctionBlock::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDIUMPMutableFunctionBlock::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::conforms_to_protocol", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDIUMPMutableFunctionBlock::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDIUMPMutableFunctionBlock::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::instance_method_signature_for_selector", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPMutableFunctionBlock::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -7653,54 +4565,27 @@ pub fn MIDIUMPMutableFunctionBlock::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDIUMPMutableFunctionBlock::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::is_subclass_of_class", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDIUMPMutableFunctionBlock::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDIUMPMutableFunctionBlock::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::resolve_class_method", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDIUMPMutableFunctionBlock::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDIUMPMutableFunctionBlock::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::resolve_instance_method", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDIUMPMutableFunctionBlock::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -7708,13 +4593,8 @@ pub fn MIDIUMPMutableFunctionBlock::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDIUMPMutableFunctionBlock::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -7722,13 +4602,8 @@ pub fn MIDIUMPMutableFunctionBlock::hash() -> UInt64 raise @Objc2Runtime.CocoaEr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDIUMPMutableFunctionBlock::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -7736,13 +4611,8 @@ pub fn MIDIUMPMutableFunctionBlock::superclass() -> Class raise @Objc2Runtime.Co
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDIUMPMutableFunctionBlock::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -7751,15 +4621,8 @@ pub fn MIDIUMPMutableFunctionBlock::class() -> Class raise @Objc2Runtime.CocoaEr
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDIUMPMutableFunctionBlock::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableFunctionBlock::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -7772,16 +4635,8 @@ pub fn MIDIUMPMutableFunctionBlock::description() -> String? raise @Objc2Runtime
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDIUMPMutableFunctionBlock::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableFunctionBlock::debug_description", 150000, 180000, 0, 0, 20000,
-      180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -7793,78 +4648,39 @@ pub fn MIDIUMPMutableFunctionBlock::debug_description() -> String? raise @Objc2R
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDIUMPMutableFunctionBlock::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDIUMPMutableFunctionBlock::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDIUMPMutableFunctionBlock::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -7872,14 +4688,8 @@ pub fn MIDIUMPMutableFunctionBlock::cancel_previous_perform_requests_with_target
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDIUMPMutableFunctionBlock::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::access_instance_variables_directly", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -7887,40 +4697,19 @@ pub fn MIDIUMPMutableFunctionBlock::access_instance_variables_directly() -> Bool
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDIUMPMutableFunctionBlock::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::use_stored_accessor", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableFunctionBlock::key_paths_for_values_affecting_value_for_key",
-      150000, 180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPMutableFunctionBlock::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDIUMPMutableFunctionBlock::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -7929,67 +4718,31 @@ pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::key_paths_for_va
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::automatically_notifies_observers_for_key", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPMutableFunctionBlock::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::set_keys_trigger_change_notifications_for_dependent_key",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDIUMPMutableFunctionBlock::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPMutableFunctionBlock::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPMutableFunctionBlock::class_fallbacks_for_keyed_archiver", 150000,
-      180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPMutableFunctionBlock::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDIUMPMutableFunctionBlock::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -7999,14 +4752,8 @@ pub fn MIDIUMPMutableFunctionBlock::class_fallbacks_for_keyed_archiver() -> @Fou
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDIUMPMutableFunctionBlock::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPMutableFunctionBlock::class_for_keyed_unarchiver", 150000, 180000, 0,
-    0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPMutableFunctionBlock::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPMutableFunctionBlock"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -8015,22 +4762,9 @@ pub fn MIDIUMPMutableFunctionBlock::class_for_keyed_unarchiver() -> Class raise 
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/deviceinfo
-pub fn MIDICIDevice::device_info(
-  self : MIDICIDevice,
-) -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::device_info", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDI2DeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"deviceInfo"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDevice::deviceInfo",
-    ),
-  )
+pub fn MIDICIDevice::device_info(self : MIDICIDevice) -> MIDI2DeviceInfo raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::device_info", 150000, 180000, 0, 0, 20000, 180000)
+  MIDI2DeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"deviceInfo"), @Objc2Runtime.Other), "MIDICIDevice::deviceInfo"))
 }
 
 ///|
@@ -8039,16 +4773,9 @@ pub fn MIDICIDevice::device_info(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/muid
-pub fn MIDICIDevice::muid(
-  self : MIDICIDevice,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::muid", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"MUID"),
-  ).reinterpret_as_uint()
+pub fn MIDICIDevice::muid(self : MIDICIDevice) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::muid", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"MUID"))).reinterpret_as_uint()
 }
 
 ///|
@@ -8057,16 +4784,9 @@ pub fn MIDICIDevice::muid(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/supportsprotocolnegotiation
-pub fn MIDICIDevice::supports_protocol_negotiation(
-  self : MIDICIDevice,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::supports_protocol_negotiation", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsProtocolNegotiation"),
-  )
+pub fn MIDICIDevice::supports_protocol_negotiation(self : MIDICIDevice) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::supports_protocol_negotiation", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"supportsProtocolNegotiation"))
 }
 
 ///|
@@ -8075,17 +4795,9 @@ pub fn MIDICIDevice::supports_protocol_negotiation(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/supportsprofileconfiguration
-pub fn MIDICIDevice::supports_profile_configuration(
-  self : MIDICIDevice,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::supports_profile_configuration", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsProfileConfiguration"),
-  )
+pub fn MIDICIDevice::supports_profile_configuration(self : MIDICIDevice) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::supports_profile_configuration", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"supportsProfileConfiguration"))
 }
 
 ///|
@@ -8094,16 +4806,9 @@ pub fn MIDICIDevice::supports_profile_configuration(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/supportspropertyexchange
-pub fn MIDICIDevice::supports_property_exchange(
-  self : MIDICIDevice,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::supports_property_exchange", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsPropertyExchange"),
-  )
+pub fn MIDICIDevice::supports_property_exchange(self : MIDICIDevice) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::supports_property_exchange", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"supportsPropertyExchange"))
 }
 
 ///|
@@ -8112,16 +4817,9 @@ pub fn MIDICIDevice::supports_property_exchange(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/supportsprocessinquiry
-pub fn MIDICIDevice::supports_process_inquiry(
-  self : MIDICIDevice,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::supports_process_inquiry", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsProcessInquiry"),
-  )
+pub fn MIDICIDevice::supports_process_inquiry(self : MIDICIDevice) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::supports_process_inquiry", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"supportsProcessInquiry"))
 }
 
 ///|
@@ -8130,16 +4828,9 @@ pub fn MIDICIDevice::supports_process_inquiry(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/maxsysexsize
-pub fn MIDICIDevice::max_sys_ex_size(
-  self : MIDICIDevice,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::max_sys_ex_size", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"maxSysExSize"),
-  ).reinterpret_as_uint64()
+pub fn MIDICIDevice::max_sys_ex_size(self : MIDICIDevice) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::max_sys_ex_size", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"maxSysExSize"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -8148,17 +4839,9 @@ pub fn MIDICIDevice::max_sys_ex_size(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/maxpropertyexchangerequests
-pub fn MIDICIDevice::max_property_exchange_requests(
-  self : MIDICIDevice,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::max_property_exchange_requests", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"maxPropertyExchangeRequests"),
-  ).reinterpret_as_uint64()
+pub fn MIDICIDevice::max_property_exchange_requests(self : MIDICIDevice) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::max_property_exchange_requests", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"maxPropertyExchangeRequests"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -8167,16 +4850,9 @@ pub fn MIDICIDevice::max_property_exchange_requests(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/devicetype
-pub fn MIDICIDevice::device_type(
-  self : MIDICIDevice,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::device_type", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"deviceType"),
-  )
+pub fn MIDICIDevice::device_type(self : MIDICIDevice) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::device_type", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"deviceType"))
 }
 
 ///|
@@ -8185,23 +4861,10 @@ pub fn MIDICIDevice::device_type(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevice/profiles
-pub fn MIDICIDevice::profiles(
-  self : MIDICIDevice,
-) -> @Foundation.NSArrayOf[MIDIUMPCIProfile] raise @Objc2Runtime.CocoaError {
+pub fn MIDICIDevice::profiles(self : MIDICIDevice) -> @Foundation.NSArrayOf[MIDIUMPCIProfile] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDICIDevice::profiles", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_object(
-          self.as_object(),
-          @Objc2Runtime.sel_register(b"profiles"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDICIDevice::profiles",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDICIDevice::profiles", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"profiles"), @Objc2Runtime.Other), "MIDICIDevice::profiles"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -8211,13 +4874,8 @@ pub fn MIDICIDevice::profiles(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICIDevice::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -8225,13 +4883,8 @@ pub fn MIDICIDevice::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICIDevice::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
@@ -8239,19 +4892,8 @@ pub fn MIDICIDevice::initialize() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICIDevice::new() -> MIDICIDevice raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDICIDevice::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDevice"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICIDevice::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDICIDevice::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICIDevice::new"))
 }
 
 ///|
@@ -8259,73 +4901,35 @@ pub fn MIDICIDevice::new() -> MIDICIDevice raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICIDevice::alloc() -> MIDICIDevice raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDICIDevice::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDevice"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICIDevice::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDICIDevice::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICIDevice::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDICIDevice::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDICIDevice::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICIDevice::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICIDevice::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICIDevice::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::instance_method_signature_for_selector", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICIDevice"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICIDevice::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -8335,51 +4939,27 @@ pub fn MIDICIDevice::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDICIDevice::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDICIDevice::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDICIDevice::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDICIDevice::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDICIDevice::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDICIDevice::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -8387,13 +4967,8 @@ pub fn MIDICIDevice::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICIDevice::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDICIDevice::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -8401,13 +4976,8 @@ pub fn MIDICIDevice::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICIDevice::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -8415,13 +4985,8 @@ pub fn MIDICIDevice::superclass() -> Class raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICIDevice::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -8430,15 +4995,8 @@ pub fn MIDICIDevice::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICIDevice::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDICIDevice::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDevice"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDICIDevice::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -8451,15 +5009,8 @@ pub fn MIDICIDevice::description() -> String? raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICIDevice::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDICIDevice::debug_description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDevice"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDICIDevice::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -8471,78 +5022,39 @@ pub fn MIDICIDevice::debug_description() -> String? raise @Objc2Runtime.CocoaErr
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICIDevice::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDICIDevice::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDICIDevice::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICIDevice::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDICIDevice::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICIDevice::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::cancel_previous_perform_requests_with_target", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICIDevice::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDevice::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -8550,14 +5062,8 @@ pub fn MIDICIDevice::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICIDevice::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::access_instance_variables_directly", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -8565,39 +5071,19 @@ pub fn MIDICIDevice::access_instance_variables_directly() -> Bool raise @Objc2Ru
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICIDevice::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDevice::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDICIDevice::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDICIDevice::key_paths_for_values_affecting_value_for_key", 150000, 180000,
-      0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDICIDevice"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDICIDevice::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDICIDevice::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICIDevice::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -8606,67 +5092,31 @@ pub fn[S : @Foundation.ToNSString] MIDICIDevice::key_paths_for_values_affecting_
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDevice::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDICIDevice::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::automatically_notifies_observers_for_key", 150000, 180000, 0,
-    0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICIDevice::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDICIDevice::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::set_keys_trigger_change_notifications_for_dependent_key", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICIDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDICIDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDICIDevice::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000,
-      180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDICIDevice"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDICIDevice::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDICIDevice::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICIDevice::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -8676,13 +5126,8 @@ pub fn MIDICIDevice::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArray
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICIDevice::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDevice::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDevice"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDICIDevice::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDevice"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -8691,18 +5136,9 @@ pub fn MIDICIDevice::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.C
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile/name
-pub fn MIDIUMPCIProfile::name(
-  self : MIDIUMPCIProfile,
-) -> String raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::name", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"name"),
-    @Objc2Runtime.Other,
-    "MIDIUMPCIProfile::name",
-  )
+pub fn MIDIUMPCIProfile::name(self : MIDIUMPCIProfile) -> String raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::name", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other, "MIDIUMPCIProfile::name")
 }
 
 ///|
@@ -8711,16 +5147,9 @@ pub fn MIDIUMPCIProfile::name(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile/profiletype
-pub fn MIDIUMPCIProfile::profile_type(
-  self : MIDIUMPCIProfile,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::profile_type", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"profileType"),
-  )
+pub fn MIDIUMPCIProfile::profile_type(self : MIDIUMPCIProfile) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::profile_type", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"profileType"))
 }
 
 ///|
@@ -8731,16 +5160,9 @@ pub fn MIDIUMPCIProfile::profile_type(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile/groupoffset
-pub fn MIDIUMPCIProfile::group_offset(
-  self : MIDIUMPCIProfile,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::group_offset", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"groupOffset"),
-  )
+pub fn MIDIUMPCIProfile::group_offset(self : MIDIUMPCIProfile) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::group_offset", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"groupOffset"))
 }
 
 ///|
@@ -8749,16 +5171,9 @@ pub fn MIDIUMPCIProfile::group_offset(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile/firstchannel
-pub fn MIDIUMPCIProfile::first_channel(
-  self : MIDIUMPCIProfile,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::first_channel", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"firstChannel"),
-  )
+pub fn MIDIUMPCIProfile::first_channel(self : MIDIUMPCIProfile) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::first_channel", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"firstChannel"))
 }
 
 ///|
@@ -8768,16 +5183,9 @@ pub fn MIDIUMPCIProfile::first_channel(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile/enabledchannelcount
-pub fn MIDIUMPCIProfile::enabled_channel_count(
-  self : MIDIUMPCIProfile,
-) -> UInt16 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::enabled_channel_count", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"enabledChannelCount"),
-  ).to_uint16()
+pub fn MIDIUMPCIProfile::enabled_channel_count(self : MIDIUMPCIProfile) -> UInt16 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::enabled_channel_count", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"enabledChannelCount"))).to_uint16()
 }
 
 ///|
@@ -8786,16 +5194,9 @@ pub fn MIDIUMPCIProfile::enabled_channel_count(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile/totalchannelcount
-pub fn MIDIUMPCIProfile::total_channel_count(
-  self : MIDIUMPCIProfile,
-) -> UInt16 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::total_channel_count", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"totalChannelCount"),
-  ).to_uint16()
+pub fn MIDIUMPCIProfile::total_channel_count(self : MIDIUMPCIProfile) -> UInt16 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::total_channel_count", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"totalChannelCount"))).to_uint16()
 }
 
 ///|
@@ -8804,27 +5205,15 @@ pub fn MIDIUMPCIProfile::total_channel_count(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile/isenabled
-pub fn MIDIUMPCIProfile::is_enabled(
-  self : MIDIUMPCIProfile,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::is_enabled", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"isEnabled"),
-  )
+pub fn MIDIUMPCIProfile::is_enabled(self : MIDIUMPCIProfile) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::is_enabled", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"isEnabled"))
 }
 
 ///|
 #borrow(obj)
-extern "C" fn midiumpciprofile_setProfileState_enabledChannelCount_error_(
-  obj : Object,
-  is_enabled : Bool,
-  enabled_channel_count : Int32,
-) -> Bool = "objc2_MIDIUMPCIProfile_setProfileState_enabledChannelCount_error_"
+extern "C" fn midiumpciprofile_setProfileState_enabledChannelCount_error_(obj : Object, is_enabled : Bool, enabled_channel_count : Int32) -> Bool = "objc2_MIDIUMPCIProfile_setProfileState_enabledChannelCount_error_"
 
-///|
 /// Issue a Set Profile On or Set Profile Off request on this profile using the MIDI server's
 ///       MUID.
 ///
@@ -8843,22 +5232,9 @@ extern "C" fn midiumpciprofile_setProfileState_enabledChannelCount_error_(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciprofile/setprofilestate(_:enabledchannelcount:)
-pub fn MIDIUMPCIProfile::set_profile_state(
-  self : MIDIUMPCIProfile,
-  is_enabled : Bool,
-  enabled_channel_count~ : UInt16,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::set_profile_state_enabled_channel_count", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  ignore(
-    midiumpciprofile_setProfileState_enabledChannelCount_error_(
-      self.as_object(),
-      is_enabled,
-      enabled_channel_count.to_int(),
-    ),
-  )
+pub fn MIDIUMPCIProfile::set_profile_state(self : MIDIUMPCIProfile, is_enabled : Bool, enabled_channel_count~ : UInt16) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::set_profile_state_enabled_channel_count", 150000, 180000, 0, 0, 20000, 180000)
+  ignore(midiumpciprofile_setProfileState_enabledChannelCount_error_(self.as_object(), is_enabled, enabled_channel_count.to_int()))
   @Objc2Runtime.check_nserror()
 }
 
@@ -8867,13 +5243,8 @@ pub fn MIDIUMPCIProfile::set_profile_state(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDIUMPCIProfile::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -8881,13 +5252,8 @@ pub fn MIDIUMPCIProfile::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDIUMPCIProfile::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
@@ -8895,19 +5261,8 @@ pub fn MIDIUMPCIProfile::initialize() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDIUMPCIProfile::new() -> MIDIUMPCIProfile raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPCIProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDIUMPCIProfile::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPCIProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDIUMPCIProfile::new"))
 }
 
 ///|
@@ -8915,74 +5270,35 @@ pub fn MIDIUMPCIProfile::new() -> MIDIUMPCIProfile raise @Objc2Runtime.CocoaErro
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDIUMPCIProfile::alloc() -> MIDIUMPCIProfile raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDIUMPCIProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDIUMPCIProfile::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDIUMPCIProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDIUMPCIProfile::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDIUMPCIProfile::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::instances_respond_to_selector", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDIUMPCIProfile::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDIUMPCIProfile::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDIUMPCIProfile::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDIUMPCIProfile::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::instance_method_signature_for_selector", 150000, 180000, 0,
-    0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDIUMPCIProfile::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -8992,51 +5308,27 @@ pub fn MIDIUMPCIProfile::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDIUMPCIProfile::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDIUMPCIProfile::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDIUMPCIProfile::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDIUMPCIProfile::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDIUMPCIProfile::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDIUMPCIProfile::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -9044,13 +5336,8 @@ pub fn MIDIUMPCIProfile::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDIUMPCIProfile::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -9058,13 +5345,8 @@ pub fn MIDIUMPCIProfile::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDIUMPCIProfile::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -9072,13 +5354,8 @@ pub fn MIDIUMPCIProfile::superclass() -> Class raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDIUMPCIProfile::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -9087,15 +5364,8 @@ pub fn MIDIUMPCIProfile::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDIUMPCIProfile::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPCIProfile::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPCIProfile::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -9108,15 +5378,8 @@ pub fn MIDIUMPCIProfile::description() -> String? raise @Objc2Runtime.CocoaError
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDIUMPCIProfile::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDIUMPCIProfile::debug_description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDIUMPCIProfile::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -9128,78 +5391,39 @@ pub fn MIDIUMPCIProfile::debug_description() -> String? raise @Objc2Runtime.Coco
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDIUMPCIProfile::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDIUMPCIProfile::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDIUMPCIProfile::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::cancel_previous_perform_requests_with_target", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -9207,14 +5431,8 @@ pub fn MIDIUMPCIProfile::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDIUMPCIProfile::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::access_instance_variables_directly", 150000, 180000, 0, 0,
-    20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -9222,39 +5440,19 @@ pub fn MIDIUMPCIProfile::access_instance_variables_directly() -> Bool raise @Obj
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDIUMPCIProfile::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPCIProfile::key_paths_for_values_affecting_value_for_key", 150000, 180000,
-      0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPCIProfile::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPCIProfile::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDIUMPCIProfile::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -9263,67 +5461,31 @@ pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::key_paths_for_values_affect
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::automatically_notifies_observers_for_key", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDIUMPCIProfile::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::set_keys_trigger_change_notifications_for_dependent_key",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDIUMPCIProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDIUMPCIProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDIUMPCIProfile::class_fallbacks_for_keyed_archiver", 150000, 180000, 0,
-      0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDIUMPCIProfile::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDIUMPCIProfile::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDIUMPCIProfile::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -9333,14 +5495,8 @@ pub fn MIDIUMPCIProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSA
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDIUMPCIProfile::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDIUMPCIProfile::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDIUMPCIProfile"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDIUMPCIProfile::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDIUMPCIProfile"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -9356,19 +5512,8 @@ pub fn MIDIUMPCIProfile::class_for_keyed_unarchiver() -> Class raise @Objc2Runti
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager/shared
 pub fn MIDICIDeviceManager::shared_instance() -> MIDICIDeviceManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::shared_instance", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDICIDeviceManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-        @Objc2Runtime.sel_register(b"sharedInstance"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDeviceManager::sharedInstance",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::shared_instance", 150000, 180000, 0, 0, 20000, 180000)
+  MIDICIDeviceManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"sharedInstance"), @Objc2Runtime.Other), "MIDICIDeviceManager::sharedInstance"))
 }
 
 ///|
@@ -9377,24 +5522,10 @@ pub fn MIDICIDeviceManager::shared_instance() -> MIDICIDeviceManager raise @Objc
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager/discoveredcidevices
-pub fn MIDICIDeviceManager::discovered_ci_devices(
-  self : MIDICIDeviceManager,
-) -> @Foundation.NSArrayOf[MIDICIDevice] raise @Objc2Runtime.CocoaError {
+pub fn MIDICIDeviceManager::discovered_ci_devices(self : MIDICIDeviceManager) -> @Foundation.NSArrayOf[MIDICIDevice] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDICIDeviceManager::discovered_ci_devices", 150000, 180000, 0, 0, 20000,
-      180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_object(
-          self.as_object(),
-          @Objc2Runtime.sel_register(b"discoveredCIDevices"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDICIDeviceManager::discoveredCIDevices",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDICIDeviceManager::discovered_ci_devices", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"discoveredCIDevices"), @Objc2Runtime.Other), "MIDICIDeviceManager::discoveredCIDevices"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -9404,13 +5535,8 @@ pub fn MIDICIDeviceManager::discovered_ci_devices(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICIDeviceManager::load() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::load", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::load", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
@@ -9418,35 +5544,17 @@ pub fn MIDICIDeviceManager::load() -> Unit raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICIDeviceManager::initialize() -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::initialize", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::initialize", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn MIDICIDeviceManager::init(
-  self : MIDICIDeviceManager,
-) -> MIDICIDeviceManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::init", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDICIDeviceManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "MIDICIDeviceManager::init",
-    ),
-  )
+pub fn MIDICIDeviceManager::init(self : MIDICIDeviceManager) -> MIDICIDeviceManager raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::init", 150000, 180000, 0, 0, 20000, 180000)
+  MIDICIDeviceManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MIDICIDeviceManager::init"))
 }
 
 ///|
@@ -9454,19 +5562,8 @@ pub fn MIDICIDeviceManager::init(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICIDeviceManager::new() -> MIDICIDeviceManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::new", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDICIDeviceManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICIDeviceManager::new",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::new", 150000, 180000, 0, 0, 20000, 180000)
+  MIDICIDeviceManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICIDeviceManager::new"))
 }
 
 ///|
@@ -9474,74 +5571,35 @@ pub fn MIDICIDeviceManager::new() -> MIDICIDeviceManager raise @Objc2Runtime.Coc
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICIDeviceManager::alloc() -> MIDICIDeviceManager raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::alloc", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  MIDICIDeviceManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICIDeviceManager::alloc",
-    ),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::alloc", 150000, 180000, 0, 0, 20000, 180000)
+  MIDICIDeviceManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICIDeviceManager::alloc"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDICIDeviceManager::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::instances_respond_to_selector", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDICIDeviceManager::instances_respond_to_selector(a_selector : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::instances_respond_to_selector", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICIDeviceManager::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICIDeviceManager::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::conforms_to_protocol", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICIDeviceManager::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::instance_method_signature_for_selector", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICIDeviceManager::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::instance_method_signature_for_selector", 150000, 180000, 0, 0, 20000, 180000)
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -9551,52 +5609,27 @@ pub fn MIDICIDeviceManager::instance_method_signature_for_selector(
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
-pub fn MIDICIDeviceManager::is_subclass_of_class(
-  a_class : Class,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+pub fn MIDICIDeviceManager::is_subclass_of_class(a_class : Class) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::is_subclass_of_class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
-pub fn MIDICIDeviceManager::resolve_class_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+pub fn MIDICIDeviceManager::resolve_class_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::resolve_class_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
-pub fn MIDICIDeviceManager::resolve_instance_method(
-  sel : Sel,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::resolve_instance_method", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+pub fn MIDICIDeviceManager::resolve_instance_method(sel : Sel) -> Bool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::resolve_instance_method", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
@@ -9604,13 +5637,8 @@ pub fn MIDICIDeviceManager::resolve_instance_method(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICIDeviceManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::hash", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  @Objc2Runtime.require_os("MIDICIDeviceManager::hash", 150000, 180000, 0, 0, 20000, 180000)
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
@@ -9618,13 +5646,8 @@ pub fn MIDICIDeviceManager::hash() -> UInt64 raise @Objc2Runtime.CocoaError {
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICIDeviceManager::superclass() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::superclass", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::superclass", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
@@ -9632,13 +5655,8 @@ pub fn MIDICIDeviceManager::superclass() -> Class raise @Objc2Runtime.CocoaError
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICIDeviceManager::class() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::class", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::class", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
@@ -9647,15 +5665,8 @@ pub fn MIDICIDeviceManager::class() -> Class raise @Objc2Runtime.CocoaError {
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICIDeviceManager::description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDICIDeviceManager::description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-        @Objc2Runtime.sel_register(b"description"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDICIDeviceManager::description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -9668,15 +5679,8 @@ pub fn MIDICIDeviceManager::description() -> String? raise @Objc2Runtime.CocoaEr
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICIDeviceManager::debug_description() -> String? raise @Objc2Runtime.CocoaError {
   ({
-    @Objc2Runtime.require_os(
-      "MIDICIDeviceManager::debug_description", 150000, 180000, 0, 0, 20000, 180000,
-    )
-    match
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-        @Objc2Runtime.sel_register(b"debugDescription"),
-        @Objc2Runtime.Other,
-      ) {
+    @Objc2Runtime.require_os("MIDICIDeviceManager::debug_description", 150000, 180000, 0, 0, 20000, 180000)
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSString::from_object(o))
     }
@@ -9688,78 +5692,39 @@ pub fn MIDICIDeviceManager::debug_description() -> String? raise @Objc2Runtime.C
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICIDeviceManager::version() -> Int64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
-pub fn MIDICIDeviceManager::set_version(
-  a_version : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::set_version", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+pub fn MIDICIDeviceManager::set_version(a_version : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::set_version", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
   let an_argument = object
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::cancel_previous_perform_requests_with_target_selector_object",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::cancel_previous_perform_requests_with_target_selector_object", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::cancel_previous_perform_requests_with_target", 150000,
-    180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_os("MIDICIDeviceManager::cancel_previous_perform_requests_with_target", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
@@ -9767,14 +5732,8 @@ pub fn MIDICIDeviceManager::cancel_previous_perform_requests_with_target(
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICIDeviceManager::access_instance_variables_directly() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::access_instance_variables_directly", 150000, 180000, 0,
-    0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::access_instance_variables_directly", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
@@ -9782,39 +5741,19 @@ pub fn MIDICIDeviceManager::access_instance_variables_directly() -> Bool raise @
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICIDeviceManager::use_stored_accessor() -> Bool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::use_stored_accessor", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
   let objc2_untyped : @Foundation.NSSet = {
-    @Objc2Runtime.require_os(
-      "MIDICIDeviceManager::key_paths_for_values_affecting_value_for_key", 150000,
-      180000, 0, 0, 20000, 180000,
-    )
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id_id_class(
-          @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-          @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-          key.as_object(),
-          @Objc2Runtime.Other,
-        ),
-        "MIDICIDeviceManager::keyPathsForValuesAffectingValueForKey:",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDICIDeviceManager::key_paths_for_values_affecting_value_for_key", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICIDeviceManager::keyPathsForValuesAffectingValueForKey:"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
@@ -9823,67 +5762,31 @@ pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::key_paths_for_values_aff
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::automatically_notifies_observers_for_key(key : S) -> Bool raise @Objc2Runtime.CocoaError {
   let key = key.to_nsstring()
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::automatically_notifies_observers_for_key", 150000, 180000,
-    0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::automatically_notifies_observers_for_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceManager::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit raise @Objc2Runtime.CocoaError {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::set_keys_trigger_change_notifications_for_dependent_key",
-    150000, 180000, 0, 0, 20000, 180000,
-  )
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::set_keys_trigger_change_notifications_for_dependent_key", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Since: macOS 15.0, iOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICIDeviceManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] raise @Objc2Runtime.CocoaError {
+pub fn MIDICIDeviceManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSArray = {
-    @Objc2Runtime.require_os(
-      "MIDICIDeviceManager::class_fallbacks_for_keyed_archiver", 150000, 180000,
-      0, 0, 20000, 180000,
-    )
-    @Foundation.NSArray::from_object(
-      @Objc2Runtime.nonnull_result(
-        @Objc2Runtime.msg_send_id(
-          @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-          @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-          @Objc2Runtime.Other,
-        ),
-        "MIDICIDeviceManager::classFallbacksForKeyedArchiver",
-      ),
-    )
+    @Objc2Runtime.require_os("MIDICIDeviceManager::class_fallbacks_for_keyed_archiver", 150000, 180000, 0, 0, 20000, 180000)
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICIDeviceManager::classFallbacksForKeyedArchiver"))
   }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
@@ -9893,221 +5796,96 @@ pub fn MIDICIDeviceManager::class_fallbacks_for_keyed_archiver() -> @Foundation.
 ///
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICIDeviceManager::class_for_keyed_unarchiver() -> Class raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_os(
-    "MIDICIDeviceManager::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000,
-    180000,
-  )
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceManager"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.require_os("MIDICIDeviceManager::class_for_keyed_unarchiver", 150000, 180000, 0, 0, 20000, 180000)
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDeviceManager"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/manufacturerid
-pub fn MIDICIDeviceInfo::manufacturer_id(
-  self : MIDICIDeviceInfo,
-) -> @Foundation.NSData {
-  @Foundation.NSData::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"manufacturerID"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDeviceInfo::manufacturerID",
-    ),
-  )
+pub fn MIDICIDeviceInfo::manufacturer_id(self : MIDICIDeviceInfo) -> @Foundation.NSData {
+  @Foundation.NSData::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"manufacturerID"), @Objc2Runtime.Other), "MIDICIDeviceInfo::manufacturerID"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/family
 pub fn MIDICIDeviceInfo::family(self : MIDICIDeviceInfo) -> @Foundation.NSData {
-  @Foundation.NSData::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"family"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDeviceInfo::family",
-    ),
-  )
+  @Foundation.NSData::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"family"), @Objc2Runtime.Other), "MIDICIDeviceInfo::family"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/modelnumber
-pub fn MIDICIDeviceInfo::model_number(
-  self : MIDICIDeviceInfo,
-) -> @Foundation.NSData {
-  @Foundation.NSData::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"modelNumber"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDeviceInfo::modelNumber",
-    ),
-  )
+pub fn MIDICIDeviceInfo::model_number(self : MIDICIDeviceInfo) -> @Foundation.NSData {
+  @Foundation.NSData::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"modelNumber"), @Objc2Runtime.Other), "MIDICIDeviceInfo::modelNumber"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/revisionlevel
-pub fn MIDICIDeviceInfo::revision_level(
-  self : MIDICIDeviceInfo,
-) -> @Foundation.NSData {
-  @Foundation.NSData::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"revisionLevel"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDeviceInfo::revisionLevel",
-    ),
-  )
+pub fn MIDICIDeviceInfo::revision_level(self : MIDICIDeviceInfo) -> @Foundation.NSData {
+  @Foundation.NSData::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"revisionLevel"), @Objc2Runtime.Other), "MIDICIDeviceInfo::revisionLevel"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/mididestination
-pub fn MIDICIDeviceInfo::midi_destination(self : MIDICIDeviceInfo) -> UInt32 {
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"midiDestination"),
-  ).reinterpret_as_uint()
+pub fn MIDICIDeviceInfo::midi_destination(self : MIDICIDeviceInfo) -> UInt {
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"midiDestination"))).reinterpret_as_uint()
 }
 
 ///|
 #borrow(obj, manufacturer, family, model_number, revision_level)
-extern "C" fn midicideviceinfo_initWithDestination_manufacturer_family_model_revision_(
-  obj : Object,
-  midi_destination : Int32,
-  manufacturer : Object,
-  family : Object,
-  model_number : Object,
-  revision_level : Object,
-) -> NullableObject = "objc2_MIDICIDeviceInfo_initWithDestination_manufacturer_family_model_revision_"
+extern "C" fn midicideviceinfo_initWithDestination_manufacturer_family_model_revision_(obj : Object, midi_destination : Int32, manufacturer : Object, family : Object, model_number : Object, revision_level : Object) -> NullableObject = "objc2_MIDICIDeviceInfo_initWithDestination_manufacturer_family_model_revision_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicideviceinfo/init(destination:manufacturer:family:model:revision:)
-pub fn MIDICIDeviceInfo::init_with_destination(
-  self : MIDICIDeviceInfo,
-  midi_destination : UInt32,
-  manufacturer~ : @Foundation.NSData,
-  family~ : @Foundation.NSData,
-  model~ : @Foundation.NSData,
-  revision~ : @Foundation.NSData,
-) -> MIDICIDeviceInfo {
+pub fn MIDICIDeviceInfo::init_with_destination(self : MIDICIDeviceInfo, midi_destination : UInt, manufacturer~ : @Foundation.NSData, family~ : @Foundation.NSData, model~ : @Foundation.NSData, revision~ : @Foundation.NSData) -> MIDICIDeviceInfo {
   let model_number = model
   let revision_level = revision
-  MIDICIDeviceInfo::from_object(
-    @Objc2Runtime.nonnull_object(
-      midicideviceinfo_initWithDestination_manufacturer_family_model_revision_(
-        self.as_object(),
-        midi_destination.reinterpret_as_int(),
-        manufacturer.as_object(),
-        family.as_object(),
-        model_number.as_object(),
-        revision_level.as_object(),
-      ),
-      "MIDICIDeviceInfo::initWithDestination:manufacturer:family:model:revision:",
-    ),
-  )
+  MIDICIDeviceInfo::from_object(@Objc2Runtime.nonnull_object(midicideviceinfo_initWithDestination_manufacturer_family_model_revision_(self.as_object(), midi_destination.reinterpret_as_int(), manufacturer.as_object(), family.as_object(), model_number.as_object(), revision_level.as_object()), "MIDICIDeviceInfo::initWithDestination:manufacturer:family:model:revision:"))
 }
 
 ///|
 pub fn MIDICIDeviceInfo::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICIDeviceInfo::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICIDeviceInfo::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICIDeviceInfo::new() -> MIDICIDeviceInfo {
-  MIDICIDeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICIDeviceInfo::new",
-    ),
-  )
+  MIDICIDeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICIDeviceInfo::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICIDeviceInfo::alloc() -> MIDICIDeviceInfo {
-  MIDICIDeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICIDeviceInfo::alloc",
-    ),
-  )
+  MIDICIDeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICIDeviceInfo::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDICIDeviceInfo::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDICIDeviceInfo::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICIDeviceInfo::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICIDeviceInfo::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICIDeviceInfo::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICIDeviceInfo::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -10116,419 +5894,225 @@ pub fn MIDICIDeviceInfo::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDICIDeviceInfo::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDICIDeviceInfo::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDICIDeviceInfo::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICIDeviceInfo::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICIDeviceInfo::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICIDeviceInfo::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICIDeviceInfo::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICIDeviceInfo::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICIDeviceInfo::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDICIDeviceInfo::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICIDeviceInfo::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICIDeviceInfo::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICIDeviceInfo::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDeviceInfo::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICIDeviceInfo::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDICIDeviceInfo::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICIDeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDeviceInfo::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDICIDeviceInfo::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICIDeviceInfo::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICIDeviceInfo::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDeviceInfo"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDeviceInfo"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `MIDICIDeviceInfo::alloc()` then `MIDICIDeviceInfo::init_with_destination_manufacturer_family_model_revision`.
-pub fn MIDICIDeviceInfo::new_with_destination(
-  midi_destination : UInt32,
-  manufacturer~ : @Foundation.NSData,
-  family~ : @Foundation.NSData,
-  model~ : @Foundation.NSData,
-  revision~ : @Foundation.NSData,
-) -> MIDICIDeviceInfo {
+pub fn MIDICIDeviceInfo::new_with_destination(midi_destination : UInt, manufacturer~ : @Foundation.NSData, family~ : @Foundation.NSData, model~ : @Foundation.NSData, revision~ : @Foundation.NSData) -> MIDICIDeviceInfo {
   let model_number = model
   let revision_level = revision
-  MIDICIDeviceInfo::init_with_destination(
-    MIDICIDeviceInfo::alloc(),
-    midi_destination,
-    manufacturer~,
-    family~,
-    model=model_number,
-    revision=revision_level,
-  )
+  MIDICIDeviceInfo::init_with_destination(MIDICIDeviceInfo::alloc(), midi_destination, manufacturer=manufacturer, family=family, model=model_number, revision=revision_level)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/destination
-pub fn MIDICIDiscoveredNode::destination(self : MIDICIDiscoveredNode) -> UInt32 {
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"destination"),
-  ).reinterpret_as_uint()
+pub fn MIDICIDiscoveredNode::destination(self : MIDICIDiscoveredNode) -> UInt {
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"destination"))).reinterpret_as_uint()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/deviceinfo
-pub fn MIDICIDiscoveredNode::device_info(
-  self : MIDICIDiscoveredNode,
-) -> MIDICIDeviceInfo {
-  MIDICIDeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"deviceInfo"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDiscoveredNode::deviceInfo",
-    ),
-  )
+pub fn MIDICIDiscoveredNode::device_info(self : MIDICIDiscoveredNode) -> MIDICIDeviceInfo {
+  MIDICIDeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"deviceInfo"), @Objc2Runtime.Other), "MIDICIDiscoveredNode::deviceInfo"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/supportsprofiles
-pub fn MIDICIDiscoveredNode::supports_profiles(
-  self : MIDICIDiscoveredNode,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsProfiles"),
-  )
+pub fn MIDICIDiscoveredNode::supports_profiles(self : MIDICIDiscoveredNode) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"supportsProfiles"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/supportsproperties
-pub fn MIDICIDiscoveredNode::supports_properties(
-  self : MIDICIDiscoveredNode,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsProperties"),
-  )
+pub fn MIDICIDiscoveredNode::supports_properties(self : MIDICIDiscoveredNode) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"supportsProperties"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverednode/maximumsysexsize
-pub fn MIDICIDiscoveredNode::maximum_sys_ex_size(
-  self : MIDICIDiscoveredNode,
-) -> @Foundation.NSNumber {
-  @Foundation.NSNumber::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"maximumSysExSize"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDiscoveredNode::maximumSysExSize",
-    ),
-  )
+pub fn MIDICIDiscoveredNode::maximum_sys_ex_size(self : MIDICIDiscoveredNode) -> @Foundation.NSNumber {
+  @Foundation.NSNumber::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"maximumSysExSize"), @Objc2Runtime.Other), "MIDICIDiscoveredNode::maximumSysExSize"))
 }
 
 ///|
 pub fn MIDICIDiscoveredNode::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICIDiscoveredNode::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICIDiscoveredNode::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICIDiscoveredNode::new() -> MIDICIDiscoveredNode {
-  MIDICIDiscoveredNode::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICIDiscoveredNode::new",
-    ),
-  )
+  MIDICIDiscoveredNode::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICIDiscoveredNode::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICIDiscoveredNode::alloc() -> MIDICIDiscoveredNode {
-  MIDICIDiscoveredNode::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICIDiscoveredNode::alloc",
-    ),
-  )
+  MIDICIDiscoveredNode::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICIDiscoveredNode::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDICIDiscoveredNode::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDICIDiscoveredNode::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICIDiscoveredNode::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICIDiscoveredNode::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICIDiscoveredNode::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICIDiscoveredNode::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -10537,237 +6121,139 @@ pub fn MIDICIDiscoveredNode::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDICIDiscoveredNode::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDICIDiscoveredNode::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDICIDiscoveredNode::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICIDiscoveredNode::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICIDiscoveredNode::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICIDiscoveredNode::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICIDiscoveredNode::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICIDiscoveredNode::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICIDiscoveredNode::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDICIDiscoveredNode::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICIDiscoveredNode::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICIDiscoveredNode::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICIDiscoveredNode::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDiscoveredNode::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICIDiscoveredNode::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveredNode::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICIDiscoveredNode::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDiscoveredNode::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDICIDiscoveredNode::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICIDiscoveredNode::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICIDiscoveredNode::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveredNode"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDiscoveredNode"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -10775,12 +6261,7 @@ pub fn MIDICIDiscoveredNode::class_for_keyed_unarchiver() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofile/name
 pub fn MIDICIProfile::name(self : MIDICIProfile) -> String {
-  @Objc2Runtime.msg_send_str_nonnull(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"name"),
-    @Objc2Runtime.Other,
-    "MIDICIProfile::name",
-  )
+  @Objc2Runtime.msg_send_str_nonnull(self.as_object(), @Objc2Runtime.sel_register(b"name"), @Objc2Runtime.Other, "MIDICIProfile::name")
 }
 
 ///|
@@ -10788,149 +6269,67 @@ pub fn MIDICIProfile::name(self : MIDICIProfile) -> String {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofile/profileid
 pub fn MIDICIProfile::profile_id(self : MIDICIProfile) -> @Foundation.NSData {
-  @Foundation.NSData::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"profileID"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIProfile::profileID",
-    ),
-  )
+  @Foundation.NSData::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"profileID"), @Objc2Runtime.Other), "MIDICIProfile::profileID"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofile/init(data:)
-pub fn MIDICIProfile::init_with_data(
-  self : MIDICIProfile,
-  data : @Foundation.NSData,
-) -> MIDICIProfile {
-  MIDICIProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initWithData:"),
-        data.as_object(),
-        @Objc2Runtime.Init,
-      ),
-      "MIDICIProfile::initWithData:",
-    ),
-  )
+pub fn MIDICIProfile::init_with_data(self : MIDICIProfile, data : @Foundation.NSData) -> MIDICIProfile {
+  MIDICIProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithData:"), data.as_object(), @Objc2Runtime.Init), "MIDICIProfile::initWithData:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofile/init(data:name:)
-pub fn[S : @Foundation.ToNSString] MIDICIProfile::init_with_data_name(
-  self : MIDICIProfile,
-  data : @Foundation.NSData,
-  in_name : S,
-) -> MIDICIProfile {
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::init_with_data_name(self : MIDICIProfile, data : @Foundation.NSData, in_name : S) -> MIDICIProfile {
   let in_name = in_name.to_nsstring()
-  MIDICIProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initWithData:name:"),
-        data.as_object(),
-        in_name.as_object(),
-        @Objc2Runtime.Init,
-      ),
-      "MIDICIProfile::initWithData:name:",
-    ),
-  )
+  MIDICIProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithData:name:"), data.as_object(), in_name.as_object(), @Objc2Runtime.Init), "MIDICIProfile::initWithData:name:"))
 }
 
 ///|
 pub fn MIDICIProfile::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICIProfile::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICIProfile::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICIProfile::new() -> MIDICIProfile {
-  MIDICIProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIProfile"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICIProfile::new",
-    ),
-  )
+  MIDICIProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICIProfile::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICIProfile::alloc() -> MIDICIProfile {
-  MIDICIProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIProfile"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICIProfile::alloc",
-    ),
-  )
+  MIDICIProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICIProfile::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn MIDICIProfile::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICIProfile::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICIProfile::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICIProfile::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICIProfile"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICIProfile::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -10939,241 +6338,142 @@ pub fn MIDICIProfile::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDICIProfile::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDICIProfile::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDICIProfile::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICIProfile::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICIProfile::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICIProfile::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICIProfile::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIProfile"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICIProfile::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIProfile"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICIProfile::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDICIProfile::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICIProfile::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDICIProfile::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICIProfile::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICIProfile::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICIProfile::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICIProfile::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIProfile::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDICIProfile"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIProfile::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICIProfile::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIProfile::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICIProfile::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICIProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIProfile"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIProfile::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDICIProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICIProfile::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICIProfile::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIProfile"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIProfile"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `MIDICIProfile::alloc()` then `MIDICIProfile::init_with_data`.
 pub fn MIDICIProfile::new_with_data(data : @Foundation.NSData) -> MIDICIProfile {
@@ -11181,13 +6481,9 @@ pub fn MIDICIProfile::new_with_data(data : @Foundation.NSData) -> MIDICIProfile 
 }
 
 ///|
-
 ///|
 /// `MIDICIProfile::alloc()` then `MIDICIProfile::init_with_data_name`.
-pub fn[S : @Foundation.ToNSString] MIDICIProfile::new_with_data_name(
-  data : @Foundation.NSData,
-  in_name : S,
-) -> MIDICIProfile {
+pub fn[S : @Foundation.ToNSString] MIDICIProfile::new_with_data_name(data : @Foundation.NSData, in_name : S) -> MIDICIProfile {
   let in_name = in_name.to_nsstring()
   MIDICIProfile::init_with_data_name(MIDICIProfile::alloc(), data, in_name)
 }
@@ -11195,198 +6491,94 @@ pub fn[S : @Foundation.ToNSString] MIDICIProfile::new_with_data_name(
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilestate/midichannel
 pub fn MIDICIProfileState::midi_channel(self : MIDICIProfileState) -> Int32 {
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"midiChannel"),
-  )
+  @Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"midiChannel"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilestate/enabledprofiles
-pub fn MIDICIProfileState::enabled_profiles(
-  self : MIDICIProfileState,
-) -> @Foundation.NSArrayOf[MIDICIProfile] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"enabledProfiles"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIProfileState::enabledProfiles",
-    ),
-  )
+pub fn MIDICIProfileState::enabled_profiles(self : MIDICIProfileState) -> @Foundation.NSArrayOf[MIDICIProfile] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"enabledProfiles"), @Objc2Runtime.Other), "MIDICIProfileState::enabledProfiles"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilestate/disabledprofiles
-pub fn MIDICIProfileState::disabled_profiles(
-  self : MIDICIProfileState,
-) -> @Foundation.NSArrayOf[MIDICIProfile] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"disabledProfiles"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIProfileState::disabledProfiles",
-    ),
-  )
+pub fn MIDICIProfileState::disabled_profiles(self : MIDICIProfileState) -> @Foundation.NSArrayOf[MIDICIProfile] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"disabledProfiles"), @Objc2Runtime.Other), "MIDICIProfileState::disabledProfiles"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 #borrow(obj, enabled, disabled)
-extern "C" fn midiciprofilestate_initWithChannel_enabledProfiles_disabledProfiles_(
-  obj : Object,
-  midi_channel_num : Int32,
-  enabled : Object,
-  disabled : Object,
-) -> NullableObject = "objc2_MIDICIProfileState_initWithChannel_enabledProfiles_disabledProfiles_"
+extern "C" fn midiciprofilestate_initWithChannel_enabledProfiles_disabledProfiles_(obj : Object, midi_channel_num : Int32, enabled : Object, disabled : Object) -> NullableObject = "objc2_MIDICIProfileState_initWithChannel_enabledProfiles_disabledProfiles_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilestate/init(channel:enabledprofiles:disabledprofiles:)
-pub fn MIDICIProfileState::init_with_channel(
-  self : MIDICIProfileState,
-  midi_channel_num : Int32,
-  enabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile],
-  disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile],
-) -> MIDICIProfileState {
+pub fn MIDICIProfileState::init_with_channel(self : MIDICIProfileState, midi_channel_num : Int32, enabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile], disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile]) -> MIDICIProfileState {
   let enabled = enabled_profiles
   let disabled = disabled_profiles
   let enabled : @Foundation.NSArray = enabled.as_nsarray()
   let disabled : @Foundation.NSArray = disabled.as_nsarray()
-  MIDICIProfileState::from_object(
-    @Objc2Runtime.nonnull_object(
-      midiciprofilestate_initWithChannel_enabledProfiles_disabledProfiles_(
-        self.as_object(),
-        midi_channel_num,
-        enabled.as_object(),
-        disabled.as_object(),
-      ),
-      "MIDICIProfileState::initWithChannel:enabledProfiles:disabledProfiles:",
-    ),
-  )
+  MIDICIProfileState::from_object(@Objc2Runtime.nonnull_object(midiciprofilestate_initWithChannel_enabledProfiles_disabledProfiles_(self.as_object(), midi_channel_num, enabled.as_object(), disabled.as_object()), "MIDICIProfileState::initWithChannel:enabledProfiles:disabledProfiles:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilestate/init(enabledprofiles:disabledprofiles:)
-pub fn MIDICIProfileState::init_with_enabled_profiles(
-  self : MIDICIProfileState,
-  enabled : @Foundation.NSArrayOf[MIDICIProfile],
-  disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile],
-) -> MIDICIProfileState {
+pub fn MIDICIProfileState::init_with_enabled_profiles(self : MIDICIProfileState, enabled : @Foundation.NSArrayOf[MIDICIProfile], disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile]) -> MIDICIProfileState {
   let disabled = disabled_profiles
   let enabled : @Foundation.NSArray = enabled.as_nsarray()
   let disabled : @Foundation.NSArray = disabled.as_nsarray()
-  MIDICIProfileState::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initWithEnabledProfiles:disabledProfiles:"),
-        enabled.as_object(),
-        disabled.as_object(),
-        @Objc2Runtime.Init,
-      ),
-      "MIDICIProfileState::initWithEnabledProfiles:disabledProfiles:",
-    ),
-  )
+  MIDICIProfileState::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithEnabledProfiles:disabledProfiles:"), enabled.as_object(), disabled.as_object(), @Objc2Runtime.Init), "MIDICIProfileState::initWithEnabledProfiles:disabledProfiles:"))
 }
 
 ///|
 pub fn MIDICIProfileState::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICIProfileState::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICIProfileState::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICIProfileState::new() -> MIDICIProfileState {
-  MIDICIProfileState::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIProfileState"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICIProfileState::new",
-    ),
-  )
+  MIDICIProfileState::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICIProfileState::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICIProfileState::alloc() -> MIDICIProfileState {
-  MIDICIProfileState::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIProfileState"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICIProfileState::alloc",
-    ),
-  )
+  MIDICIProfileState::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICIProfileState::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDICIProfileState::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDICIProfileState::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICIProfileState::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICIProfileState::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICIProfileState::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICIProfileState"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICIProfileState::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -11395,669 +6587,326 @@ pub fn MIDICIProfileState::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDICIProfileState::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDICIProfileState::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDICIProfileState::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICIProfileState::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICIProfileState::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICIProfileState::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICIProfileState::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIProfileState"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICIProfileState::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIProfileState"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICIProfileState::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDICIProfileState::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICIProfileState::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDICIProfileState::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICIProfileState::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICIProfileState::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICIProfileState::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICIProfileState::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIProfileState::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDICIProfileState::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDICIProfileState"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIProfileState::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICIProfileState::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIProfileState::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDICIProfileState::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICIProfileState::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDICIProfileState::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICIProfileState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIProfileState"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIProfileState::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDICIProfileState::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICIProfileState::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICIProfileState::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIProfileState"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIProfileState"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `MIDICIProfileState::alloc()` then `MIDICIProfileState::init_with_channel_enabled_profiles_disabled_profiles`.
-pub fn MIDICIProfileState::new_with_channel(
-  midi_channel_num : Int32,
-  enabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile],
-  disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile],
-) -> MIDICIProfileState {
+pub fn MIDICIProfileState::new_with_channel(midi_channel_num : Int32, enabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile], disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile]) -> MIDICIProfileState {
   let enabled = enabled_profiles
   let disabled = disabled_profiles
-  MIDICIProfileState::init_with_channel(
-    MIDICIProfileState::alloc(),
-    midi_channel_num,
-    enabled_profiles=enabled,
-    disabled_profiles=disabled,
-  )
+  MIDICIProfileState::init_with_channel(MIDICIProfileState::alloc(), midi_channel_num, enabled_profiles=enabled, disabled_profiles=disabled)
 }
 
 ///|
-
 ///|
 /// `MIDICIProfileState::alloc()` then `MIDICIProfileState::init_with_enabled_profiles_disabled_profiles`.
-pub fn MIDICIProfileState::new_with_enabled_profiles(
-  enabled : @Foundation.NSArrayOf[MIDICIProfile],
-  disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile],
-) -> MIDICIProfileState {
+pub fn MIDICIProfileState::new_with_enabled_profiles(enabled : @Foundation.NSArrayOf[MIDICIProfile], disabled_profiles~ : @Foundation.NSArrayOf[MIDICIProfile]) -> MIDICIProfileState {
   let disabled = disabled_profiles
-  MIDICIProfileState::init_with_enabled_profiles(
-    MIDICIProfileState::alloc(),
-    enabled,
-    disabled_profiles=disabled,
-  )
+  MIDICIProfileState::init_with_enabled_profiles(MIDICIProfileState::alloc(), enabled, disabled_profiles=disabled)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/init(discoverednode:datareadyhandler:disconnecthandler:)
-pub fn MIDICISession::init_with_discovered_node(
-  self : MIDICISession,
-  discovered_node : MIDICIDiscoveredNode,
-  data_ready_handler~ : () -> Unit,
-  disconnect_handler~ : (MIDICISession, @Objc2Runtime.CocoaError) -> Unit,
-) -> MIDICISession {
+pub fn MIDICISession::init_with_discovered_node(self : MIDICISession, discovered_node : MIDICIDiscoveredNode, data_ready_handler~ : () -> Unit, disconnect_handler~ : (MIDICISession, @Objc2Runtime.CocoaError) -> Unit) -> MIDICISession {
   let handler = data_ready_handler
-  MIDICISession::init_with_discovered_node_raw(
-    self,
-    discovered_node,
-    data_ready_handler=@Objc2Runtime.block_void(handler).unwrap(),
-    disconnect_handler=@Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) {
-      disconnect_handler(
-        MIDICISession::from_object(objc2_b0.unwrap()),
-        @Objc2Runtime.CocoaError::from_object(objc2_b1).unwrap(),
-      )
-    }).unwrap(),
-  )
+  MIDICISession::init_with_discovered_node_raw(self, discovered_node, data_ready_handler=@Objc2Runtime.block_void(handler).unwrap(), disconnect_handler=@Objc2Runtime.block_id_id(fn(objc2_b0, objc2_b1) { disconnect_handler(MIDICISession::from_object(objc2_b0.unwrap()), @Objc2Runtime.CocoaError::from_object(objc2_b1).unwrap()) }).unwrap())
 }
 
 ///|
 /// Raw form of `init_with_discovered_node_data_ready_handler_disconnect_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn MIDICISession::init_with_discovered_node_raw(
-  self : MIDICISession,
-  discovered_node : MIDICIDiscoveredNode,
-  data_ready_handler~ : @Objc2Runtime.Block,
-  disconnect_handler~ : @Objc2Runtime.Block,
-) -> MIDICISession {
+pub fn MIDICISession::init_with_discovered_node_raw(self : MIDICISession, discovered_node : MIDICIDiscoveredNode, data_ready_handler~ : @Objc2Runtime.Block, disconnect_handler~ : @Objc2Runtime.Block) -> MIDICISession {
   let handler = data_ready_handler
-  MIDICISession::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(
-          b"initWithDiscoveredNode:dataReadyHandler:disconnectHandler:",
-        ),
-        discovered_node.as_object(),
-        @Objc2Runtime.block_as_object(handler),
-        @Objc2Runtime.block_as_object(disconnect_handler),
-        @Objc2Runtime.Init,
-      ),
-      "MIDICISession::initWithDiscoveredNode:dataReadyHandler:disconnectHandler:",
-    ),
-  )
+  MIDICISession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithDiscoveredNode:dataReadyHandler:disconnectHandler:"), discovered_node.as_object(), @Objc2Runtime.block_as_object(handler), @Objc2Runtime.block_as_object(disconnect_handler), @Objc2Runtime.Init), "MIDICISession::initWithDiscoveredNode:dataReadyHandler:disconnectHandler:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/mididestination
-pub fn MIDICISession::midi_destination(self : MIDICISession) -> UInt32 {
-  @Objc2Runtime.msg_send_i32(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"midiDestination"),
-  ).reinterpret_as_uint()
+pub fn MIDICISession::midi_destination(self : MIDICISession) -> UInt {
+  (@Objc2Runtime.msg_send_i32(self.as_object(), @Objc2Runtime.sel_register(b"midiDestination"))).reinterpret_as_uint()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/supportsprofilecapability
 pub fn MIDICISession::supports_profile_capability(self : MIDICISession) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsProfileCapability"),
-  )
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"supportsProfileCapability"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/supportspropertycapability
-pub fn MIDICISession::supports_property_capability(
-  self : MIDICISession,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsPropertyCapability"),
-  )
+pub fn MIDICISession::supports_property_capability(self : MIDICISession) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"supportsPropertyCapability"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/deviceinfo
 pub fn MIDICISession::device_info(self : MIDICISession) -> MIDICIDeviceInfo {
-  MIDICIDeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"deviceInfo"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICISession::deviceInfo",
-    ),
-  )
+  MIDICIDeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"deviceInfo"), @Objc2Runtime.Other), "MIDICISession::deviceInfo"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/maxsysexsize
-pub fn MIDICISession::max_sys_ex_size(
-  self : MIDICISession,
-) -> @Foundation.NSNumber {
-  @Foundation.NSNumber::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"maxSysExSize"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICISession::maxSysExSize",
-    ),
-  )
+pub fn MIDICISession::max_sys_ex_size(self : MIDICISession) -> @Foundation.NSNumber {
+  @Foundation.NSNumber::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"maxSysExSize"), @Objc2Runtime.Other), "MIDICISession::maxSysExSize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/maxpropertyrequests
-pub fn MIDICISession::max_property_requests(
-  self : MIDICISession,
-) -> @Foundation.NSNumber {
-  @Foundation.NSNumber::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"maxPropertyRequests"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICISession::maxPropertyRequests",
-    ),
-  )
+pub fn MIDICISession::max_property_requests(self : MIDICISession) -> @Foundation.NSNumber {
+  @Foundation.NSNumber::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"maxPropertyRequests"), @Objc2Runtime.Other), "MIDICISession::maxPropertyRequests"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilestate(forchannel:)
-pub fn MIDICISession::profile_state_for_channel(
-  self : MIDICISession,
-  channel : Int32,
-) -> MIDICIProfileState {
-  MIDICIProfileState::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_i32(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"profileStateForChannel:"),
-        channel,
-        @Objc2Runtime.Other,
-      ),
-      "MIDICISession::profileStateForChannel:",
-    ),
-  )
+pub fn MIDICISession::profile_state_for_channel(self : MIDICISession, channel : Int32) -> MIDICIProfileState {
+  MIDICIProfileState::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_i32(self.as_object(), @Objc2Runtime.sel_register(b"profileStateForChannel:"), channel, @Objc2Runtime.Other), "MIDICISession::profileStateForChannel:"))
 }
 
 ///|
 #borrow(obj, profile)
-extern "C" fn midicisession_enableProfile_onChannel_error_(
-  obj : Object,
-  profile : Object,
-  channel : Int32,
-) -> Bool = "objc2_MIDICISession_enableProfile_onChannel_error_"
+extern "C" fn midicisession_enableProfile_onChannel_error_(obj : Object, profile : Object, channel : Int32) -> Bool = "objc2_MIDICISession_enableProfile_onChannel_error_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/enable(_:onchannel:)
-pub fn MIDICISession::enable_profile(
-  self : MIDICISession,
-  profile : MIDICIProfile,
-  on_channel~ : Int32,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDICISession::enable_profile(self : MIDICISession, profile : MIDICIProfile, on_channel~ : Int32) -> Unit raise @Objc2Runtime.CocoaError {
   let channel = on_channel
-  ignore(
-    midicisession_enableProfile_onChannel_error_(
-      self.as_object(),
-      profile.as_object(),
-      channel,
-    ),
-  )
+  ignore(midicisession_enableProfile_onChannel_error_(self.as_object(), profile.as_object(), channel))
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, profile)
-extern "C" fn midicisession_disableProfile_onChannel_error_(
-  obj : Object,
-  profile : Object,
-  channel : Int32,
-) -> Bool = "objc2_MIDICISession_disableProfile_onChannel_error_"
+extern "C" fn midicisession_disableProfile_onChannel_error_(obj : Object, profile : Object, channel : Int32) -> Bool = "objc2_MIDICISession_disableProfile_onChannel_error_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/disableprofile(_:onchannel:)
-pub fn MIDICISession::disable_profile(
-  self : MIDICISession,
-  profile : MIDICIProfile,
-  on_channel~ : Int32,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn MIDICISession::disable_profile(self : MIDICISession, profile : MIDICIProfile, on_channel~ : Int32) -> Unit raise @Objc2Runtime.CocoaError {
   let channel = on_channel
-  ignore(
-    midicisession_disableProfile_onChannel_error_(
-      self.as_object(),
-      profile.as_object(),
-      channel,
-    ),
-  )
+  ignore(midicisession_disableProfile_onChannel_error_(self.as_object(), profile.as_object(), channel))
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, profile, profile_specific_data)
-extern "C" fn midicisession_sendProfile_onChannel_profileData_(
-  obj : Object,
-  profile : Object,
-  channel : Int32,
-  profile_specific_data : Object,
-) -> Bool = "objc2_MIDICISession_sendProfile_onChannel_profileData_"
+extern "C" fn midicisession_sendProfile_onChannel_profileData_(obj : Object, profile : Object, channel : Int32, profile_specific_data : Object) -> Bool = "objc2_MIDICISession_sendProfile_onChannel_profileData_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/send(_:onchannel:profiledata:)
-pub fn MIDICISession::send_profile(
-  self : MIDICISession,
-  profile : MIDICIProfile,
-  on_channel~ : Int32,
-  profile_data~ : @Foundation.NSData,
-) -> Bool {
+pub fn MIDICISession::send_profile(self : MIDICISession, profile : MIDICIProfile, on_channel~ : Int32, profile_data~ : @Foundation.NSData) -> Bool {
   let channel = on_channel
   let profile_specific_data = profile_data
-  midicisession_sendProfile_onChannel_profileData_(
-    self.as_object(),
-    profile.as_object(),
-    channel,
-    profile_specific_data.as_object(),
-  )
+  midicisession_sendProfile_onChannel_profileData_(self.as_object(), profile.as_object(), channel, profile_specific_data.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilechangedcallback
-pub fn MIDICISession::profile_changed_callback(
-  self : MIDICISession,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.msg_send_block(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"profileChangedCallback"),
-  )
+pub fn MIDICISession::profile_changed_callback(self : MIDICISession) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.msg_send_block(self.as_object(), @Objc2Runtime.sel_register(b"profileChangedCallback"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilechangedcallback
-pub fn MIDICISession::set_profile_changed_callback(
-  self : MIDICISession,
-  value : (MIDICISession, Byte, MIDICIProfile, Bool) -> Unit,
-) -> Unit {
-  MIDICISession::set_profile_changed_callback_raw(
-    self,
-    objc2_blk_v_of_id_u8_id_bool(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) {
-      value(
-        MIDICISession::from_object(objc2_b0.unwrap()),
-        objc2_b1.to_byte(),
-        MIDICIProfile::from_object(objc2_b2.unwrap()),
-        objc2_b3,
-      )
-    }).unwrap(),
-  )
+pub fn MIDICISession::set_profile_changed_callback(self : MIDICISession, value : (MIDICISession, Byte, MIDICIProfile, Bool) -> Unit) -> Unit {
+  MIDICISession::set_profile_changed_callback_raw(self, objc2_blk_v_of_id_u8_id_bool(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) { value(MIDICISession::from_object(objc2_b0.unwrap()), objc2_b1.to_byte(), MIDICIProfile::from_object(objc2_b2.unwrap()), objc2_b3) }).unwrap())
 }
 
 ///|
 /// Raw form of `set_profile_changed_callback`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn MIDICISession::set_profile_changed_callback_raw(
-  self : MIDICISession,
-  value : @Objc2Runtime.Block,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setProfileChangedCallback:"),
-    @Objc2Runtime.block_as_object(value),
-  )
+pub fn MIDICISession::set_profile_changed_callback_raw(self : MIDICISession, value : @Objc2Runtime.Block) -> Unit {
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setProfileChangedCallback:"), @Objc2Runtime.block_as_object(value))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilespecificdatahandler
-pub fn MIDICISession::profile_specific_data_handler(
-  self : MIDICISession,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.msg_send_block(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"profileSpecificDataHandler"),
-  )
+pub fn MIDICISession::profile_specific_data_handler(self : MIDICISession) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.msg_send_block(self.as_object(), @Objc2Runtime.sel_register(b"profileSpecificDataHandler"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicisession/profilespecificdatahandler
-pub fn MIDICISession::set_profile_specific_data_handler(
-  self : MIDICISession,
-  value : (MIDICISession, Byte, MIDICIProfile, @Foundation.NSData) -> Unit,
-) -> Unit {
-  MIDICISession::set_profile_specific_data_handler_raw(
-    self,
-    objc2_blk_v_of_id_u8_id_id(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) {
-      value(
-        MIDICISession::from_object(objc2_b0.unwrap()),
-        objc2_b1.to_byte(),
-        MIDICIProfile::from_object(objc2_b2.unwrap()),
-        @Foundation.NSData::from_object(objc2_b3.unwrap()),
-      )
-    }).unwrap(),
-  )
+pub fn MIDICISession::set_profile_specific_data_handler(self : MIDICISession, value : (MIDICISession, Byte, MIDICIProfile, @Foundation.NSData) -> Unit) -> Unit {
+  MIDICISession::set_profile_specific_data_handler_raw(self, objc2_blk_v_of_id_u8_id_id(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3) { value(MIDICISession::from_object(objc2_b0.unwrap()), objc2_b1.to_byte(), MIDICIProfile::from_object(objc2_b2.unwrap()), @Foundation.NSData::from_object(objc2_b3.unwrap())) }).unwrap())
 }
 
 ///|
 /// Raw form of `set_profile_specific_data_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn MIDICISession::set_profile_specific_data_handler_raw(
-  self : MIDICISession,
-  value : @Objc2Runtime.Block,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setProfileSpecificDataHandler:"),
-    @Objc2Runtime.block_as_object(value),
-  )
+pub fn MIDICISession::set_profile_specific_data_handler_raw(self : MIDICISession, value : @Objc2Runtime.Block) -> Unit {
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setProfileSpecificDataHandler:"), @Objc2Runtime.block_as_object(value))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICISession::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICISession::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICISession::new() -> MIDICISession {
-  MIDICISession::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICISession"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICISession::new",
-    ),
-  )
+  MIDICISession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICISession::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICISession::alloc() -> MIDICISession {
-  MIDICISession::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICISession"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICISession::alloc",
-    ),
-  )
+  MIDICISession::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICISession::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn MIDICISession::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICISession::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICISession::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICISession::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICISession"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICISession::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -12066,418 +6915,221 @@ pub fn MIDICISession::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDICISession::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDICISession::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDICISession::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICISession::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICISession::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICISession::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICISession::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICISession"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICISession::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICISession"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICISession::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDICISession::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICISession::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDICISession::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICISession::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICISession::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICISession::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICISession::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICISession::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDICISession::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDICISession"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICISession::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICISession::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICISession::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDICISession::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICISession::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDICISession::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICISession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICISession"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICISession::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDICISession::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICISession::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICISession::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICISession"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICISession"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `MIDICISession::alloc()` then `MIDICISession::init_with_discovered_node_data_ready_handler_disconnect_handler`.
-pub fn MIDICISession::new_with_discovered_node(
-  discovered_node : MIDICIDiscoveredNode,
-  data_ready_handler~ : () -> Unit,
-  disconnect_handler~ : (MIDICISession, @Objc2Runtime.CocoaError) -> Unit,
-) -> MIDICISession {
+pub fn MIDICISession::new_with_discovered_node(discovered_node : MIDICIDiscoveredNode, data_ready_handler~ : () -> Unit, disconnect_handler~ : (MIDICISession, @Objc2Runtime.CocoaError) -> Unit) -> MIDICISession {
   let handler = data_ready_handler
-  MIDICISession::init_with_discovered_node(
-    MIDICISession::alloc(),
-    discovered_node,
-    data_ready_handler=handler,
-    disconnect_handler~,
-  )
+  MIDICISession::init_with_discovered_node(MIDICISession::alloc(), discovered_node, data_ready_handler=handler, disconnect_handler=disconnect_handler)
 }
 
 ///|
-
 ///|
 /// `MIDICISession::alloc()` then `MIDICISession::init_with_discovered_node_data_ready_handler_disconnect_handler_raw`.
-pub fn MIDICISession::new_with_discovered_node_data_ready_handler_disconnect_handler_raw(
-  discovered_node : MIDICIDiscoveredNode,
-  handler : @Objc2Runtime.Block,
-  disconnect_handler : @Objc2Runtime.Block,
-) -> MIDICISession {
-  MIDICISession::init_with_discovered_node_raw(
-    MIDICISession::alloc(),
-    discovered_node,
-    data_ready_handler=handler,
-    disconnect_handler~,
-  )
+pub fn MIDICISession::new_with_discovered_node_data_ready_handler_disconnect_handler_raw(discovered_node : MIDICIDiscoveredNode, handler : @Objc2Runtime.Block, disconnect_handler : @Objc2Runtime.Block) -> MIDICISession {
+  MIDICISession::init_with_discovered_node_raw(MIDICISession::alloc(), discovered_node, data_ready_handler=handler, disconnect_handler=disconnect_handler)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverymanager/sharedinstance()
 pub fn MIDICIDiscoveryManager::shared_instance() -> MIDICIDiscoveryManager {
-  MIDICIDiscoveryManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-        @Objc2Runtime.sel_register(b"sharedInstance"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDiscoveryManager::sharedInstance",
-    ),
-  )
+  MIDICIDiscoveryManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"sharedInstance"), @Objc2Runtime.Other), "MIDICIDiscoveryManager::sharedInstance"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidiscoverymanager/discover(handler:)
-pub fn MIDICIDiscoveryManager::discover_with_handler(
-  self : MIDICIDiscoveryManager,
-  completed_handler : (@Foundation.NSArray) -> Unit,
-) -> Unit {
-  MIDICIDiscoveryManager::discover_with_handler_raw(
-    self,
-    @Objc2Runtime.block_id(fn(objc2_b0) {
-      completed_handler(@Foundation.NSArray::from_object(objc2_b0.unwrap()))
-    }).unwrap(),
-  )
+pub fn MIDICIDiscoveryManager::discover_with_handler(self : MIDICIDiscoveryManager, completed_handler : (@Foundation.NSArray) -> Unit) -> Unit {
+  MIDICIDiscoveryManager::discover_with_handler_raw(self, @Objc2Runtime.block_id(fn(objc2_b0) { completed_handler(@Foundation.NSArray::from_object(objc2_b0.unwrap())) }).unwrap())
 }
 
 ///|
 /// Raw form of `discover_with_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn MIDICIDiscoveryManager::discover_with_handler_raw(
-  self : MIDICIDiscoveryManager,
-  completed_handler : @Objc2Runtime.Block,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"discoverWithHandler:"),
-    @Objc2Runtime.block_as_object(completed_handler),
-  )
+pub fn MIDICIDiscoveryManager::discover_with_handler_raw(self : MIDICIDiscoveryManager, completed_handler : @Objc2Runtime.Block) -> Unit {
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"discoverWithHandler:"), @Objc2Runtime.block_as_object(completed_handler))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICIDiscoveryManager::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICIDiscoveryManager::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
-pub fn MIDICIDiscoveryManager::init(
-  self : MIDICIDiscoveryManager,
-) -> MIDICIDiscoveryManager {
-  MIDICIDiscoveryManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "MIDICIDiscoveryManager::init",
-    ),
-  )
+pub fn MIDICIDiscoveryManager::init(self : MIDICIDiscoveryManager) -> MIDICIDiscoveryManager {
+  MIDICIDiscoveryManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "MIDICIDiscoveryManager::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICIDiscoveryManager::new() -> MIDICIDiscoveryManager {
-  MIDICIDiscoveryManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICIDiscoveryManager::new",
-    ),
-  )
+  MIDICIDiscoveryManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICIDiscoveryManager::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICIDiscoveryManager::alloc() -> MIDICIDiscoveryManager {
-  MIDICIDiscoveryManager::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICIDiscoveryManager::alloc",
-    ),
-  )
+  MIDICIDiscoveryManager::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICIDiscoveryManager::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn MIDICIDiscoveryManager::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn MIDICIDiscoveryManager::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICIDiscoveryManager::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICIDiscoveryManager::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICIDiscoveryManager::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICIDiscoveryManager::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -12486,479 +7138,248 @@ pub fn MIDICIDiscoveryManager::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDICIDiscoveryManager::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDICIDiscoveryManager::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDICIDiscoveryManager::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICIDiscoveryManager::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICIDiscoveryManager::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICIDiscoveryManager::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICIDiscoveryManager::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICIDiscoveryManager::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICIDiscoveryManager::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDICIDiscoveryManager::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICIDiscoveryManager::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICIDiscoveryManager::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICIDiscoveryManager::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDiscoveryManager::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICIDiscoveryManager::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDICIDiscoveryManager::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICIDiscoveryManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIDiscoveryManager::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDICIDiscoveryManager::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICIDiscoveryManager::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICIDiscoveryManager::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIDiscoveryManager"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIDiscoveryManager"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/initiators
-pub fn MIDICIResponder::initiators(
-  self : MIDICIResponder,
-) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initiators"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIResponder::initiators",
-    ),
-  )
+pub fn MIDICIResponder::initiators(self : MIDICIResponder) -> @Foundation.NSArrayOf[@Foundation.NSNumber] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"initiators"), @Objc2Runtime.Other), "MIDICIResponder::initiators"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/profiledelegate
-pub fn MIDICIResponder::profile_delegate(
-  self : MIDICIResponder,
-) -> MIDICIProfileResponderDelegate {
-  MIDICIProfileResponderDelegate::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"profileDelegate"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIResponder::profileDelegate",
-    ),
-  )
+pub fn MIDICIResponder::profile_delegate(self : MIDICIResponder) -> MIDICIProfileResponderDelegate {
+  MIDICIProfileResponderDelegate::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"profileDelegate"), @Objc2Runtime.Other), "MIDICIResponder::profileDelegate"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/deviceinfo
 pub fn MIDICIResponder::device_info(self : MIDICIResponder) -> MIDICIDeviceInfo {
-  MIDICIDeviceInfo::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"deviceInfo"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIResponder::deviceInfo",
-    ),
-  )
+  MIDICIDeviceInfo::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"deviceInfo"), @Objc2Runtime.Other), "MIDICIResponder::deviceInfo"))
 }
 
 ///|
 #borrow(obj, device_info, delegate, profile_list)
-extern "C" fn midiciresponder_initWithDeviceInfo_profileDelegate_profileStates_supportProperties_(
-  obj : Object,
-  device_info : Object,
-  delegate : Object,
-  profile_list : Object,
-  properties_supported : Bool,
-) -> NullableObject = "objc2_MIDICIResponder_initWithDeviceInfo_profileDelegate_profileStates_supportProperties_"
+extern "C" fn midiciresponder_initWithDeviceInfo_profileDelegate_profileStates_supportProperties_(obj : Object, device_info : Object, delegate : Object, profile_list : Object, properties_supported : Bool) -> NullableObject = "objc2_MIDICIResponder_initWithDeviceInfo_profileDelegate_profileStates_supportProperties_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/init(deviceinfo:profiledelegate:profilestates:supportproperties:)
-pub fn MIDICIResponder::init_with_device_info(
-  self : MIDICIResponder,
-  device_info : MIDICIDeviceInfo,
-  profile_delegate~ : MIDICIProfileResponderDelegate,
-  profile_states~ : @Foundation.NSObject,
-  support_properties~ : Bool,
-) -> MIDICIResponder {
+pub fn MIDICIResponder::init_with_device_info(self : MIDICIResponder, device_info : MIDICIDeviceInfo, profile_delegate~ : MIDICIProfileResponderDelegate, profile_states~ : @Foundation.NSObject, support_properties~ : Bool) -> MIDICIResponder {
   let delegate = profile_delegate
   let profile_list = profile_states
   let properties_supported = support_properties
-  MIDICIResponder::from_object(
-    @Objc2Runtime.nonnull_object(
-      midiciresponder_initWithDeviceInfo_profileDelegate_profileStates_supportProperties_(
-        self.as_object(),
-        device_info.as_object(),
-        delegate.as_object(),
-        profile_list.as_object(),
-        properties_supported,
-      ),
-      "MIDICIResponder::initWithDeviceInfo:profileDelegate:profileStates:supportProperties:",
-    ),
-  )
+  MIDICIResponder::from_object(@Objc2Runtime.nonnull_object(midiciresponder_initWithDeviceInfo_profileDelegate_profileStates_supportProperties_(self.as_object(), device_info.as_object(), delegate.as_object(), profile_list.as_object(), properties_supported), "MIDICIResponder::initWithDeviceInfo:profileDelegate:profileStates:supportProperties:"))
 }
 
 ///|
 #borrow(obj, a_profile)
-extern "C" fn midiciresponder_notifyProfile_onChannel_isEnabled_(
-  obj : Object,
-  a_profile : Object,
-  channel : Int32,
-  enabled_state : Bool,
-) -> Bool = "objc2_MIDICIResponder_notifyProfile_onChannel_isEnabled_"
+extern "C" fn midiciresponder_notifyProfile_onChannel_isEnabled_(obj : Object, a_profile : Object, channel : Int32, enabled_state : Bool) -> Bool = "objc2_MIDICIResponder_notifyProfile_onChannel_isEnabled_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/notify(_:onchannel:isenabled:)
-pub fn MIDICIResponder::notify_profile(
-  self : MIDICIResponder,
-  a_profile : MIDICIProfile,
-  on_channel~ : Int32,
-  is_enabled~ : Bool,
-) -> Bool {
+pub fn MIDICIResponder::notify_profile(self : MIDICIResponder, a_profile : MIDICIProfile, on_channel~ : Int32, is_enabled~ : Bool) -> Bool {
   let channel = on_channel
   let enabled_state = is_enabled
-  midiciresponder_notifyProfile_onChannel_isEnabled_(
-    self.as_object(),
-    a_profile.as_object(),
-    channel,
-    enabled_state,
-  )
+  midiciresponder_notifyProfile_onChannel_isEnabled_(self.as_object(), a_profile.as_object(), channel, enabled_state)
 }
 
 ///|
 #borrow(obj, a_profile, profile_specific_data)
-extern "C" fn midiciresponder_sendProfile_onChannel_profileData_(
-  obj : Object,
-  a_profile : Object,
-  channel : Int32,
-  profile_specific_data : Object,
-) -> Bool = "objc2_MIDICIResponder_sendProfile_onChannel_profileData_"
+extern "C" fn midiciresponder_sendProfile_onChannel_profileData_(obj : Object, a_profile : Object, channel : Int32, profile_specific_data : Object) -> Bool = "objc2_MIDICIResponder_sendProfile_onChannel_profileData_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/send(_:onchannel:profiledata:)
-pub fn MIDICIResponder::send_profile(
-  self : MIDICIResponder,
-  a_profile : MIDICIProfile,
-  on_channel~ : Int32,
-  profile_data~ : @Foundation.NSData,
-) -> Bool {
+pub fn MIDICIResponder::send_profile(self : MIDICIResponder, a_profile : MIDICIProfile, on_channel~ : Int32, profile_data~ : @Foundation.NSData) -> Bool {
   let channel = on_channel
   let profile_specific_data = profile_data
-  midiciresponder_sendProfile_onChannel_profileData_(
-    self.as_object(),
-    a_profile.as_object(),
-    channel,
-    profile_specific_data.as_object(),
-  )
+  midiciresponder_sendProfile_onChannel_profileData_(self.as_object(), a_profile.as_object(), channel, profile_specific_data.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/start()
 pub fn MIDICIResponder::start(self : MIDICIResponder) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"start"),
-  )
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"start"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciresponder/stop()
 pub fn MIDICIResponder::stop(self : MIDICIResponder) -> Unit {
-  @Objc2Runtime.msg_send_void(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"stop"),
-  )
+  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"stop"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn MIDICIResponder::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn MIDICIResponder::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn MIDICIResponder::new() -> MIDICIResponder {
-  MIDICIResponder::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIResponder"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "MIDICIResponder::new",
-    ),
-  )
+  MIDICIResponder::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "MIDICIResponder::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn MIDICIResponder::alloc() -> MIDICIResponder {
-  MIDICIResponder::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIResponder"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "MIDICIResponder::alloc",
-    ),
-  )
+  MIDICIResponder::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "MIDICIResponder::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn MIDICIResponder::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn MIDICIResponder::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn MIDICIResponder::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn MIDICIResponder::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"MIDICIResponder"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn MIDICIResponder::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -12967,259 +7388,149 @@ pub fn MIDICIResponder::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn MIDICIResponder::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn MIDICIResponder::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn MIDICIResponder::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn MIDICIResponder::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn MIDICIResponder::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn MIDICIResponder::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn MIDICIResponder::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIResponder"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn MIDICIResponder::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"MIDICIResponder"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn MIDICIResponder::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn MIDICIResponder::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn MIDICIResponder::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn MIDICIResponder::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn MIDICIResponder::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn MIDICIResponder::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn MIDICIResponder::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn MIDICIResponder::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIResponder::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] MIDICIResponder::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"MIDICIResponder"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIResponder::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "MIDICIResponder::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] MIDICIResponder::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] MIDICIResponder::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] MIDICIResponder::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] MIDICIResponder::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn MIDICIResponder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"MIDICIResponder"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "MIDICIResponder::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn MIDICIResponder::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "MIDICIResponder::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn MIDICIResponder::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"MIDICIResponder"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"MIDICIResponder"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `MIDICIResponder::alloc()` then `MIDICIResponder::init_with_device_info_profile_delegate_profile_states_support_properties`.
-pub fn MIDICIResponder::new_with_device_info(
-  device_info : MIDICIDeviceInfo,
-  profile_delegate~ : MIDICIProfileResponderDelegate,
-  profile_states~ : @Foundation.NSObject,
-  support_properties~ : Bool,
-) -> MIDICIResponder {
+pub fn MIDICIResponder::new_with_device_info(device_info : MIDICIDeviceInfo, profile_delegate~ : MIDICIProfileResponderDelegate, profile_states~ : @Foundation.NSObject, support_properties~ : Bool) -> MIDICIResponder {
   let delegate = profile_delegate
   let profile_list = profile_states
   let properties_supported = support_properties
-  MIDICIResponder::init_with_device_info(
-    MIDICIResponder::alloc(),
-    device_info,
-    profile_delegate=delegate,
-    profile_states=profile_list,
-    support_properties=properties_supported,
-  )
+  MIDICIResponder::init_with_device_info(MIDICIResponder::alloc(), device_info, profile_delegate=delegate, profile_states=profile_list, support_properties=properties_supported)
 }
 
 ///|
@@ -13238,133 +7549,97 @@ pub enum MIDIUMPProtocolOptions {}
 /// C enum `MIDIObjectType`. Cases are `MIDIObjectType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDIObjectType(Int32)
+pub(all) struct MIDIObjectType(Int)
 
-///|
 pub extend MIDIObjectType with Eq::{equal, not_equal}
 
-///|
 pub extend MIDIObjectType with Hash::{hash, hash_combine}
 
-///|
 pub extend MIDIObjectType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDIObjectType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDIObjectType with fn output(self, logger) {
+pub impl Show for MIDIObjectType with output(self, logger) {
   logger.write_string("MIDIObjectType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDIObjectType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIObjectType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDIObjectType with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIObjectType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDIObjectType with from_raw(raw) {
   MIDIObjectType(raw.to_int())
 }
 
-///|
 pub extend MIDIObjectType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDIProtocolID`. Cases are `MIDIProtocolID::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDIProtocolID(Int32)
+pub(all) struct MIDIProtocolID(Int)
 
-///|
 pub extend MIDIProtocolID with Eq::{equal, not_equal}
 
-///|
 pub extend MIDIProtocolID with Hash::{hash, hash_combine}
 
-///|
 pub extend MIDIProtocolID with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDIProtocolID with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDIProtocolID with fn output(self, logger) {
+pub impl Show for MIDIProtocolID with output(self, logger) {
   logger.write_string("MIDIProtocolID(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDIProtocolID with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIProtocolID with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDIProtocolID with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIProtocolID with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDIProtocolID with from_raw(raw) {
   MIDIProtocolID(raw.to_int())
 }
 
-///|
 pub extend MIDIProtocolID with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDINotificationMessageID`. Cases are `MIDINotificationMessageID::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDINotificationMessageID(Int32)
+pub(all) struct MIDINotificationMessageID(Int)
 
-///|
 pub extend MIDINotificationMessageID with Eq::{equal, not_equal}
 
-///|
 pub extend MIDINotificationMessageID with Hash::{hash, hash_combine}
 
-///|
-pub extend MIDINotificationMessageID with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend MIDINotificationMessageID with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDINotificationMessageID with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDINotificationMessageID with fn output(self, logger) {
+pub impl Show for MIDINotificationMessageID with output(self, logger) {
   logger.write_string("MIDINotificationMessageID(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDINotificationMessageID with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDINotificationMessageID with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDINotificationMessageID with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDINotificationMessageID with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDINotificationMessageID with from_raw(raw) {
   MIDINotificationMessageID(raw.to_int())
 }
 
-///|
-pub extend MIDINotificationMessageID with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend MIDINotificationMessageID with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDITransformType`. Cases are `MIDITransformType::<case>()`; the raw C constants stay
@@ -13372,452 +7647,319 @@ pub extend MIDINotificationMessageID with @Objc2Runtime.CEnum::{
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct MIDITransformType(UInt16)
 
-///|
 pub extend MIDITransformType with Eq::{equal, not_equal}
 
-///|
 pub extend MIDITransformType with Hash::{hash, hash_combine}
 
-///|
 pub extend MIDITransformType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDITransformType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDITransformType with fn output(self, logger) {
+pub impl Show for MIDITransformType with output(self, logger) {
   logger.write_string("MIDITransformType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDITransformType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDITransformType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDITransformType with to_raw(self) {
   self.0.to_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDITransformType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDITransformType with from_raw(raw) {
   MIDITransformType(raw.to_int().to_uint16())
 }
 
-///|
 pub extend MIDITransformType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDIMessageType`. Cases are `MIDIMessageType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDIMessageType(UInt32)
+pub(all) struct MIDIMessageType(UInt)
 
-///|
 pub extend MIDIMessageType with Eq::{equal, not_equal}
 
-///|
 pub extend MIDIMessageType with Hash::{hash, hash_combine}
 
-///|
 pub extend MIDIMessageType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDIMessageType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDIMessageType with fn output(self, logger) {
+pub impl Show for MIDIMessageType with output(self, logger) {
   logger.write_string("MIDIMessageType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDIMessageType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIMessageType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDIMessageType with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIMessageType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDIMessageType with from_raw(raw) {
   MIDIMessageType(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend MIDIMessageType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDICVStatus`. Cases are `MIDICVStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDICVStatus(UInt32)
+pub(all) struct MIDICVStatus(UInt)
 
-///|
 pub extend MIDICVStatus with Eq::{equal, not_equal}
 
-///|
 pub extend MIDICVStatus with Hash::{hash, hash_combine}
 
-///|
 pub extend MIDICVStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDICVStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDICVStatus with fn output(self, logger) {
+pub impl Show for MIDICVStatus with output(self, logger) {
   logger.write_string("MIDICVStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDICVStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDICVStatus with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDICVStatus with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDICVStatus with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDICVStatus with from_raw(raw) {
   MIDICVStatus(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend MIDICVStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDISystemStatus`. Cases are `MIDISystemStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDISystemStatus(UInt32)
+pub(all) struct MIDISystemStatus(UInt)
 
-///|
 pub extend MIDISystemStatus with Eq::{equal, not_equal}
 
-///|
 pub extend MIDISystemStatus with Hash::{hash, hash_combine}
 
-///|
 pub extend MIDISystemStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDISystemStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDISystemStatus with fn output(self, logger) {
+pub impl Show for MIDISystemStatus with output(self, logger) {
   logger.write_string("MIDISystemStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDISystemStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDISystemStatus with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDISystemStatus with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDISystemStatus with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDISystemStatus with from_raw(raw) {
   MIDISystemStatus(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend MIDISystemStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDISysExStatus`. Cases are `MIDISysExStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDISysExStatus(UInt32)
+pub(all) struct MIDISysExStatus(UInt)
 
-///|
 pub extend MIDISysExStatus with Eq::{equal, not_equal}
 
-///|
 pub extend MIDISysExStatus with Hash::{hash, hash_combine}
 
-///|
 pub extend MIDISysExStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDISysExStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDISysExStatus with fn output(self, logger) {
+pub impl Show for MIDISysExStatus with output(self, logger) {
   logger.write_string("MIDISysExStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDISysExStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDISysExStatus with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDISysExStatus with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDISysExStatus with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDISysExStatus with from_raw(raw) {
   MIDISysExStatus(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend MIDISysExStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDIUtilityStatus`. Cases are `MIDIUtilityStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDIUtilityStatus(UInt32)
+pub(all) struct MIDIUtilityStatus(UInt)
 
-///|
 pub extend MIDIUtilityStatus with Eq::{equal, not_equal}
 
-///|
 pub extend MIDIUtilityStatus with Hash::{hash, hash_combine}
 
-///|
 pub extend MIDIUtilityStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDIUtilityStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDIUtilityStatus with fn output(self, logger) {
+pub impl Show for MIDIUtilityStatus with output(self, logger) {
   logger.write_string("MIDIUtilityStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDIUtilityStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIUtilityStatus with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDIUtilityStatus with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIUtilityStatus with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for MIDIUtilityStatus with from_raw(raw) {
   MIDIUtilityStatus(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend MIDIUtilityStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `UMPStreamMessageStatus`. Cases are `UMPStreamMessageStatus::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct UMPStreamMessageStatus(UInt32)
+pub(all) struct UMPStreamMessageStatus(UInt)
 
-///|
 pub extend UMPStreamMessageStatus with Eq::{equal, not_equal}
 
-///|
 pub extend UMPStreamMessageStatus with Hash::{hash, hash_combine}
 
-///|
-pub extend UMPStreamMessageStatus with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend UMPStreamMessageStatus with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend UMPStreamMessageStatus with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for UMPStreamMessageStatus with fn output(self, logger) {
+pub impl Show for UMPStreamMessageStatus with output(self, logger) {
   logger.write_string("UMPStreamMessageStatus(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend UMPStreamMessageStatus with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for UMPStreamMessageStatus with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for UMPStreamMessageStatus with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for UMPStreamMessageStatus with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for UMPStreamMessageStatus with from_raw(raw) {
   UMPStreamMessageStatus(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend UMPStreamMessageStatus with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDIUMPFunctionBlockMIDI1Info`. Cases are `MIDIUMPFunctionBlockMIDI1Info::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDIUMPFunctionBlockMIDI1Info(Int32)
+pub(all) struct MIDIUMPFunctionBlockMIDI1Info(Int)
 
-///|
 pub extend MIDIUMPFunctionBlockMIDI1Info with Eq::{equal, not_equal}
 
-///|
 pub extend MIDIUMPFunctionBlockMIDI1Info with Hash::{hash, hash_combine}
 
-///|
-pub extend MIDIUMPFunctionBlockMIDI1Info with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend MIDIUMPFunctionBlockMIDI1Info with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDIUMPFunctionBlockMIDI1Info with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDIUMPFunctionBlockMIDI1Info with fn output(self, logger) {
+pub impl Show for MIDIUMPFunctionBlockMIDI1Info with output(self, logger) {
   logger.write_string("MIDIUMPFunctionBlockMIDI1Info(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDIUMPFunctionBlockMIDI1Info with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockMIDI1Info with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockMIDI1Info with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockMIDI1Info with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockMIDI1Info with from_raw(raw) {
   MIDIUMPFunctionBlockMIDI1Info(raw.to_int())
 }
 
-///|
-pub extend MIDIUMPFunctionBlockMIDI1Info with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend MIDIUMPFunctionBlockMIDI1Info with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDIUMPFunctionBlockUIHint`. Cases are `MIDIUMPFunctionBlockUIHint::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDIUMPFunctionBlockUIHint(Int32)
+pub(all) struct MIDIUMPFunctionBlockUIHint(Int)
 
-///|
 pub extend MIDIUMPFunctionBlockUIHint with Eq::{equal, not_equal}
 
-///|
 pub extend MIDIUMPFunctionBlockUIHint with Hash::{hash, hash_combine}
 
-///|
-pub extend MIDIUMPFunctionBlockUIHint with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend MIDIUMPFunctionBlockUIHint with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDIUMPFunctionBlockUIHint with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDIUMPFunctionBlockUIHint with fn output(self, logger) {
+pub impl Show for MIDIUMPFunctionBlockUIHint with output(self, logger) {
   logger.write_string("MIDIUMPFunctionBlockUIHint(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDIUMPFunctionBlockUIHint with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockUIHint with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockUIHint with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockUIHint with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockUIHint with from_raw(raw) {
   MIDIUMPFunctionBlockUIHint(raw.to_int())
 }
 
-///|
-pub extend MIDIUMPFunctionBlockUIHint with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend MIDIUMPFunctionBlockUIHint with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDIUMPFunctionBlockDirection`. Cases are `MIDIUMPFunctionBlockDirection::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct MIDIUMPFunctionBlockDirection(Int32)
+pub(all) struct MIDIUMPFunctionBlockDirection(Int)
 
-///|
 pub extend MIDIUMPFunctionBlockDirection with Eq::{equal, not_equal}
 
-///|
 pub extend MIDIUMPFunctionBlockDirection with Hash::{hash, hash_combine}
 
-///|
-pub extend MIDIUMPFunctionBlockDirection with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend MIDIUMPFunctionBlockDirection with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDIUMPFunctionBlockDirection with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDIUMPFunctionBlockDirection with fn output(self, logger) {
+pub impl Show for MIDIUMPFunctionBlockDirection with output(self, logger) {
   logger.write_string("MIDIUMPFunctionBlockDirection(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDIUMPFunctionBlockDirection with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockDirection with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockDirection with to_raw(self) {
   self.0.to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockDirection with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for MIDIUMPFunctionBlockDirection with from_raw(raw) {
   MIDIUMPFunctionBlockDirection(raw.to_int())
 }
 
-///|
-pub extend MIDIUMPFunctionBlockDirection with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend MIDIUMPFunctionBlockDirection with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `MIDINetworkConnectionPolicy`. Cases are `MIDINetworkConnectionPolicy::<case>()`; the raw C constants stay
@@ -13825,117 +7967,95 @@ pub extend MIDIUMPFunctionBlockDirection with @Objc2Runtime.CEnum::{
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct MIDINetworkConnectionPolicy(UInt64)
 
-///|
 pub extend MIDINetworkConnectionPolicy with Eq::{equal, not_equal}
 
-///|
 pub extend MIDINetworkConnectionPolicy with Hash::{hash, hash_combine}
 
-///|
-pub extend MIDINetworkConnectionPolicy with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend MIDINetworkConnectionPolicy with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend MIDINetworkConnectionPolicy with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for MIDINetworkConnectionPolicy with fn output(self, logger) {
+pub impl Show for MIDINetworkConnectionPolicy with output(self, logger) {
   logger.write_string("MIDINetworkConnectionPolicy(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend MIDINetworkConnectionPolicy with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDINetworkConnectionPolicy with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for MIDINetworkConnectionPolicy with to_raw(self) {
   self.0.reinterpret_as_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for MIDINetworkConnectionPolicy with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for MIDINetworkConnectionPolicy with from_raw(raw) {
   MIDINetworkConnectionPolicy(raw.reinterpret_as_uint64())
 }
 
-///|
-pub extend MIDINetworkConnectionPolicy with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend MIDINetworkConnectionPolicy with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiinvalidclient
-pub let kMIDIInvalidClient : Int32 = -10830
+pub let kMIDIInvalidClient : Int = -10830
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiinvalidport
-pub let kMIDIInvalidPort : Int32 = -10831
+pub let kMIDIInvalidPort : Int = -10831
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiwrongendpointtype
-pub let kMIDIWrongEndpointType : Int32 = -10832
+pub let kMIDIWrongEndpointType : Int = -10832
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidinoconnection
-pub let kMIDINoConnection : Int32 = -10833
+pub let kMIDINoConnection : Int = -10833
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiunknownendpoint
-pub let kMIDIUnknownEndpoint : Int32 = -10834
+pub let kMIDIUnknownEndpoint : Int = -10834
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiunknownproperty
-pub let kMIDIUnknownProperty : Int32 = -10835
+pub let kMIDIUnknownProperty : Int = -10835
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiwrongpropertytype
-pub let kMIDIWrongPropertyType : Int32 = -10836
+pub let kMIDIWrongPropertyType : Int = -10836
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidinocurrentsetup
-pub let kMIDINoCurrentSetup : Int32 = -10837
+pub let kMIDINoCurrentSetup : Int = -10837
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidimessagesenderr
-pub let kMIDIMessageSendErr : Int32 = -10838
+pub let kMIDIMessageSendErr : Int = -10838
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiserverstarterr
-pub let kMIDIServerStartErr : Int32 = -10839
+pub let kMIDIServerStartErr : Int = -10839
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidisetupformaterr
-pub let kMIDISetupFormatErr : Int32 = -10840
+pub let kMIDISetupFormatErr : Int = -10840
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiwrongthread
-pub let kMIDIWrongThread : Int32 = -10841
+pub let kMIDIWrongThread : Int = -10841
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiobjectnotfound
-pub let kMIDIObjectNotFound : Int32 = -10842
+pub let kMIDIObjectNotFound : Int = -10842
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiidnotunique
-pub let kMIDIIDNotUnique : Int32 = -10843
+pub let kMIDIIDNotUnique : Int = -10843
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidinotpermitted
-pub let kMIDINotPermitted : Int32 = -10844
+pub let kMIDINotPermitted : Int = -10844
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiunknownerror
-pub let kMIDIUnknownError : Int32 = -10845
+pub let kMIDIUnknownError : Int = -10845
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/other
@@ -13943,9 +8063,8 @@ pub fn MIDIObjectType::other() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_Other)
 }
 
-///|
 /// Raw value of `MIDIObjectType::other()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_Other : Int32 = -1
+pub let kMIDIObjectType_Other : Int = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/device
@@ -13953,9 +8072,8 @@ pub fn MIDIObjectType::device() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_Device)
 }
 
-///|
 /// Raw value of `MIDIObjectType::device()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_Device : Int32 = 0
+pub let kMIDIObjectType_Device : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/entity
@@ -13963,9 +8081,8 @@ pub fn MIDIObjectType::entity() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_Entity)
 }
 
-///|
 /// Raw value of `MIDIObjectType::entity()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_Entity : Int32 = 1
+pub let kMIDIObjectType_Entity : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/source
@@ -13973,9 +8090,8 @@ pub fn MIDIObjectType::source() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_Source)
 }
 
-///|
 /// Raw value of `MIDIObjectType::source()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_Source : Int32 = 2
+pub let kMIDIObjectType_Source : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/destination
@@ -13983,9 +8099,8 @@ pub fn MIDIObjectType::destination() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_Destination)
 }
 
-///|
 /// Raw value of `MIDIObjectType::destination()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_Destination : Int32 = 3
+pub let kMIDIObjectType_Destination : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/externaldevice
@@ -13993,9 +8108,8 @@ pub fn MIDIObjectType::external_device() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_ExternalDevice)
 }
 
-///|
 /// Raw value of `MIDIObjectType::external_device()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_ExternalDevice : Int32 = 16
+pub let kMIDIObjectType_ExternalDevice : Int = 16
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/externalentity
@@ -14003,9 +8117,8 @@ pub fn MIDIObjectType::external_entity() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_ExternalEntity)
 }
 
-///|
 /// Raw value of `MIDIObjectType::external_entity()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_ExternalEntity : Int32 = 17
+pub let kMIDIObjectType_ExternalEntity : Int = 17
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/externalsource
@@ -14013,9 +8126,8 @@ pub fn MIDIObjectType::external_source() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_ExternalSource)
 }
 
-///|
 /// Raw value of `MIDIObjectType::external_source()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_ExternalSource : Int32 = 18
+pub let kMIDIObjectType_ExternalSource : Int = 18
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjecttype/externaldestination
@@ -14023,13 +8135,12 @@ pub fn MIDIObjectType::external_destination() -> MIDIObjectType {
   MIDIObjectType(kMIDIObjectType_ExternalDestination)
 }
 
-///|
 /// Raw value of `MIDIObjectType::external_destination()` (usable as a `match` pattern on `.0`).
-pub let kMIDIObjectType_ExternalDestination : Int32 = 19
+pub let kMIDIObjectType_ExternalDestination : Int = 19
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidiinvaliduniqueid
-pub let kMIDIInvalidUniqueID : Int32 = 0
+pub let kMIDIInvalidUniqueID : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiprotocolid/kmidiprotocol_1_0
@@ -14037,9 +8148,8 @@ pub fn MIDIProtocolID::k_midi_protocol_1_0() -> MIDIProtocolID {
   MIDIProtocolID(kMIDIProtocol_1_0)
 }
 
-///|
 /// Raw value of `MIDIProtocolID::k_midi_protocol_1_0()` (usable as a `match` pattern on `.0`).
-pub let kMIDIProtocol_1_0 : Int32 = 1
+pub let kMIDIProtocol_1_0 : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiprotocolid/kmidiprotocol_2_0
@@ -14047,9 +8157,8 @@ pub fn MIDIProtocolID::k_midi_protocol_2_0() -> MIDIProtocolID {
   MIDIProtocolID(kMIDIProtocol_2_0)
 }
 
-///|
 /// Raw value of `MIDIProtocolID::k_midi_protocol_2_0()` (usable as a `match` pattern on `.0`).
-pub let kMIDIProtocol_2_0 : Int32 = 2
+pub let kMIDIProtocol_2_0 : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinotificationmessageid/msgsetupchanged
@@ -14057,9 +8166,8 @@ pub fn MIDINotificationMessageID::msg_setup_changed() -> MIDINotificationMessage
   MIDINotificationMessageID(kMIDIMsgSetupChanged)
 }
 
-///|
 /// Raw value of `MIDINotificationMessageID::msg_setup_changed()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMsgSetupChanged : Int32 = 1
+pub let kMIDIMsgSetupChanged : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinotificationmessageid/msgobjectadded
@@ -14067,9 +8175,8 @@ pub fn MIDINotificationMessageID::msg_object_added() -> MIDINotificationMessageI
   MIDINotificationMessageID(kMIDIMsgObjectAdded)
 }
 
-///|
 /// Raw value of `MIDINotificationMessageID::msg_object_added()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMsgObjectAdded : Int32 = 2
+pub let kMIDIMsgObjectAdded : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinotificationmessageid/msgobjectremoved
@@ -14077,9 +8184,8 @@ pub fn MIDINotificationMessageID::msg_object_removed() -> MIDINotificationMessag
   MIDINotificationMessageID(kMIDIMsgObjectRemoved)
 }
 
-///|
 /// Raw value of `MIDINotificationMessageID::msg_object_removed()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMsgObjectRemoved : Int32 = 3
+pub let kMIDIMsgObjectRemoved : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinotificationmessageid/msgpropertychanged
@@ -14087,9 +8193,8 @@ pub fn MIDINotificationMessageID::msg_property_changed() -> MIDINotificationMess
   MIDINotificationMessageID(kMIDIMsgPropertyChanged)
 }
 
-///|
 /// Raw value of `MIDINotificationMessageID::msg_property_changed()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMsgPropertyChanged : Int32 = 4
+pub let kMIDIMsgPropertyChanged : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinotificationmessageid/msgthruconnectionschanged
@@ -14097,9 +8202,8 @@ pub fn MIDINotificationMessageID::msg_thru_connections_changed() -> MIDINotifica
   MIDINotificationMessageID(kMIDIMsgThruConnectionsChanged)
 }
 
-///|
 /// Raw value of `MIDINotificationMessageID::msg_thru_connections_changed()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMsgThruConnectionsChanged : Int32 = 5
+pub let kMIDIMsgThruConnectionsChanged : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinotificationmessageid/msgserialportownerchanged
@@ -14107,9 +8211,8 @@ pub fn MIDINotificationMessageID::msg_serial_port_owner_changed() -> MIDINotific
   MIDINotificationMessageID(kMIDIMsgSerialPortOwnerChanged)
 }
 
-///|
 /// Raw value of `MIDINotificationMessageID::msg_serial_port_owner_changed()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMsgSerialPortOwnerChanged : Int32 = 6
+pub let kMIDIMsgSerialPortOwnerChanged : Int = 6
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinotificationmessageid/msgioerror
@@ -14117,9 +8220,8 @@ pub fn MIDINotificationMessageID::msg_io_error() -> MIDINotificationMessageID {
   MIDINotificationMessageID(kMIDIMsgIOError)
 }
 
-///|
 /// Raw value of `MIDINotificationMessageID::msg_io_error()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMsgIOError : Int32 = 7
+pub let kMIDIMsgIOError : Int = 7
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinotificationmessageid/msginternalstart
@@ -14127,9 +8229,8 @@ pub fn MIDINotificationMessageID::msg_internal_start() -> MIDINotificationMessag
   MIDINotificationMessageID(kMIDIMsgInternalStart)
 }
 
-///|
 /// Raw value of `MIDINotificationMessageID::msg_internal_start()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMsgInternalStart : Int32 = 4096
+pub let kMIDIMsgInternalStart : Int = 4096
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/miditransformtype/none
@@ -14137,7 +8238,6 @@ pub fn MIDITransformType::none() -> MIDITransformType {
   MIDITransformType(kMIDITransform_None)
 }
 
-///|
 /// Raw value of `MIDITransformType::none()` (usable as a `match` pattern on `.0`).
 pub let kMIDITransform_None : UInt16 = 0
 
@@ -14147,7 +8247,6 @@ pub fn MIDITransformType::filter_out() -> MIDITransformType {
   MIDITransformType(kMIDITransform_FilterOut)
 }
 
-///|
 /// Raw value of `MIDITransformType::filter_out()` (usable as a `match` pattern on `.0`).
 pub let kMIDITransform_FilterOut : UInt16 = 1
 
@@ -14157,7 +8256,6 @@ pub fn MIDITransformType::map_control() -> MIDITransformType {
   MIDITransformType(kMIDITransform_MapControl)
 }
 
-///|
 /// Raw value of `MIDITransformType::map_control()` (usable as a `match` pattern on `.0`).
 pub let kMIDITransform_MapControl : UInt16 = 2
 
@@ -14167,7 +8265,6 @@ pub fn MIDITransformType::add() -> MIDITransformType {
   MIDITransformType(kMIDITransform_Add)
 }
 
-///|
 /// Raw value of `MIDITransformType::add()` (usable as a `match` pattern on `.0`).
 pub let kMIDITransform_Add : UInt16 = 8
 
@@ -14177,7 +8274,6 @@ pub fn MIDITransformType::scale() -> MIDITransformType {
   MIDITransformType(kMIDITransform_Scale)
 }
 
-///|
 /// Raw value of `MIDITransformType::scale()` (usable as a `match` pattern on `.0`).
 pub let kMIDITransform_Scale : UInt16 = 9
 
@@ -14187,7 +8283,6 @@ pub fn MIDITransformType::min_value() -> MIDITransformType {
   MIDITransformType(kMIDITransform_MinValue)
 }
 
-///|
 /// Raw value of `MIDITransformType::min_value()` (usable as a `match` pattern on `.0`).
 pub let kMIDITransform_MinValue : UInt16 = 10
 
@@ -14197,7 +8292,6 @@ pub fn MIDITransformType::max_value() -> MIDITransformType {
   MIDITransformType(kMIDITransform_MaxValue)
 }
 
-///|
 /// Raw value of `MIDITransformType::max_value()` (usable as a `match` pattern on `.0`).
 pub let kMIDITransform_MaxValue : UInt16 = 11
 
@@ -14207,37 +8301,36 @@ pub fn MIDITransformType::map_value() -> MIDITransformType {
   MIDITransformType(kMIDITransform_MapValue)
 }
 
-///|
 /// Raw value of `MIDITransformType::map_value()` (usable as a `match` pattern on `.0`).
 pub let kMIDITransform_MapValue : UInt16 = 12
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidithruconnection_maxendpoints
-pub let kMIDIThruConnection_MaxEndpoints : UInt32 = 8U
+pub let kMIDIThruConnection_MaxEndpoints : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/miditransformcontroltype/controltype_7bit
-pub let kMIDIControlType_7Bit : Int32 = 0
+pub let kMIDIControlType_7Bit : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/miditransformcontroltype/controltype_14bit
-pub let kMIDIControlType_14Bit : Int32 = 1
+pub let kMIDIControlType_14Bit : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/miditransformcontroltype/controltype_7bitrpn
-pub let kMIDIControlType_7BitRPN : Int32 = 2
+pub let kMIDIControlType_7BitRPN : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/miditransformcontroltype/controltype_14bitrpn
-pub let kMIDIControlType_14BitRPN : Int32 = 3
+pub let kMIDIControlType_14BitRPN : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/miditransformcontroltype/controltype_7bitnrpn
-pub let kMIDIControlType_7BitNRPN : Int32 = 4
+pub let kMIDIControlType_7BitNRPN : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/miditransformcontroltype/controltype_14bitnrpn
-pub let kMIDIControlType_14BitNRPN : Int32 = 5
+pub let kMIDIControlType_14BitNRPN : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/utility
@@ -14245,9 +8338,8 @@ pub fn MIDIMessageType::utility() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeUtility)
 }
 
-///|
 /// Raw value of `MIDIMessageType::utility()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeUtility : UInt32 = 0U
+pub let kMIDIMessageTypeUtility : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/system
@@ -14255,9 +8347,8 @@ pub fn MIDIMessageType::system() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeSystem)
 }
 
-///|
 /// Raw value of `MIDIMessageType::system()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeSystem : UInt32 = 1U
+pub let kMIDIMessageTypeSystem : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/channelvoice1
@@ -14265,9 +8356,8 @@ pub fn MIDIMessageType::channel_voice1() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeChannelVoice1)
 }
 
-///|
 /// Raw value of `MIDIMessageType::channel_voice1()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeChannelVoice1 : UInt32 = 2U
+pub let kMIDIMessageTypeChannelVoice1 : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/sysex
@@ -14275,9 +8365,8 @@ pub fn MIDIMessageType::sys_ex() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeSysEx)
 }
 
-///|
 /// Raw value of `MIDIMessageType::sys_ex()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeSysEx : UInt32 = 3U
+pub let kMIDIMessageTypeSysEx : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/channelvoice2
@@ -14285,9 +8374,8 @@ pub fn MIDIMessageType::channel_voice2() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeChannelVoice2)
 }
 
-///|
 /// Raw value of `MIDIMessageType::channel_voice2()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeChannelVoice2 : UInt32 = 4U
+pub let kMIDIMessageTypeChannelVoice2 : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/data128
@@ -14295,9 +8383,8 @@ pub fn MIDIMessageType::data128() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeData128)
 }
 
-///|
 /// Raw value of `MIDIMessageType::data128()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeData128 : UInt32 = 5U
+pub let kMIDIMessageTypeData128 : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/flexdata
@@ -14305,9 +8392,8 @@ pub fn MIDIMessageType::flex_data() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeFlexData)
 }
 
-///|
 /// Raw value of `MIDIMessageType::flex_data()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeFlexData : UInt32 = 13U
+pub let kMIDIMessageTypeFlexData : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/unknownf
@@ -14315,9 +8401,8 @@ pub fn MIDIMessageType::unknown_f() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeUnknownF)
 }
 
-///|
 /// Raw value of `MIDIMessageType::unknown_f()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeUnknownF : UInt32 = 15U
+pub let kMIDIMessageTypeUnknownF : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/stream
@@ -14325,9 +8410,8 @@ pub fn MIDIMessageType::stream() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeStream)
 }
 
-///|
 /// Raw value of `MIDIMessageType::stream()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeStream : UInt32 = 15U
+pub let kMIDIMessageTypeStream : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midimessagetype/invalid
@@ -14335,9 +8419,8 @@ pub fn MIDIMessageType::invalid() -> MIDIMessageType {
   MIDIMessageType(kMIDIMessageTypeInvalid)
 }
 
-///|
 /// Raw value of `MIDIMessageType::invalid()` (usable as a `match` pattern on `.0`).
-pub let kMIDIMessageTypeInvalid : UInt32 = 255U
+pub let kMIDIMessageTypeInvalid : UInt = 255U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/noteoff
@@ -14345,9 +8428,8 @@ pub fn MIDICVStatus::note_off() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusNoteOff)
 }
 
-///|
 /// Raw value of `MIDICVStatus::note_off()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusNoteOff : UInt32 = 8U
+pub let kMIDICVStatusNoteOff : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/noteon
@@ -14355,9 +8437,8 @@ pub fn MIDICVStatus::note_on() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusNoteOn)
 }
 
-///|
 /// Raw value of `MIDICVStatus::note_on()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusNoteOn : UInt32 = 9U
+pub let kMIDICVStatusNoteOn : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/polypressure
@@ -14365,9 +8446,8 @@ pub fn MIDICVStatus::poly_pressure() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusPolyPressure)
 }
 
-///|
 /// Raw value of `MIDICVStatus::poly_pressure()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusPolyPressure : UInt32 = 10U
+pub let kMIDICVStatusPolyPressure : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/controlchange
@@ -14375,9 +8455,8 @@ pub fn MIDICVStatus::control_change() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusControlChange)
 }
 
-///|
 /// Raw value of `MIDICVStatus::control_change()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusControlChange : UInt32 = 11U
+pub let kMIDICVStatusControlChange : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/programchange
@@ -14385,9 +8464,8 @@ pub fn MIDICVStatus::program_change() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusProgramChange)
 }
 
-///|
 /// Raw value of `MIDICVStatus::program_change()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusProgramChange : UInt32 = 12U
+pub let kMIDICVStatusProgramChange : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/channelpressure
@@ -14395,9 +8473,8 @@ pub fn MIDICVStatus::channel_pressure() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusChannelPressure)
 }
 
-///|
 /// Raw value of `MIDICVStatus::channel_pressure()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusChannelPressure : UInt32 = 13U
+pub let kMIDICVStatusChannelPressure : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/pitchbend
@@ -14405,9 +8482,8 @@ pub fn MIDICVStatus::pitch_bend() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusPitchBend)
 }
 
-///|
 /// Raw value of `MIDICVStatus::pitch_bend()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusPitchBend : UInt32 = 14U
+pub let kMIDICVStatusPitchBend : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/registeredpnc
@@ -14415,9 +8491,8 @@ pub fn MIDICVStatus::registered_pnc() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusRegisteredPNC)
 }
 
-///|
 /// Raw value of `MIDICVStatus::registered_pnc()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusRegisteredPNC : UInt32 = 0U
+pub let kMIDICVStatusRegisteredPNC : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/assignablepnc
@@ -14425,9 +8500,8 @@ pub fn MIDICVStatus::assignable_pnc() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusAssignablePNC)
 }
 
-///|
 /// Raw value of `MIDICVStatus::assignable_pnc()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusAssignablePNC : UInt32 = 1U
+pub let kMIDICVStatusAssignablePNC : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/registeredcontrol
@@ -14435,9 +8509,8 @@ pub fn MIDICVStatus::registered_control() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusRegisteredControl)
 }
 
-///|
 /// Raw value of `MIDICVStatus::registered_control()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusRegisteredControl : UInt32 = 2U
+pub let kMIDICVStatusRegisteredControl : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/assignablecontrol
@@ -14445,9 +8518,8 @@ pub fn MIDICVStatus::assignable_control() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusAssignableControl)
 }
 
-///|
 /// Raw value of `MIDICVStatus::assignable_control()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusAssignableControl : UInt32 = 3U
+pub let kMIDICVStatusAssignableControl : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/relregisteredcontrol
@@ -14455,9 +8527,8 @@ pub fn MIDICVStatus::rel_registered_control() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusRelRegisteredControl)
 }
 
-///|
 /// Raw value of `MIDICVStatus::rel_registered_control()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusRelRegisteredControl : UInt32 = 4U
+pub let kMIDICVStatusRelRegisteredControl : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/relassignablecontrol
@@ -14465,9 +8536,8 @@ pub fn MIDICVStatus::rel_assignable_control() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusRelAssignableControl)
 }
 
-///|
 /// Raw value of `MIDICVStatus::rel_assignable_control()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusRelAssignableControl : UInt32 = 5U
+pub let kMIDICVStatusRelAssignableControl : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/pernotepitchbend
@@ -14475,9 +8545,8 @@ pub fn MIDICVStatus::per_note_pitch_bend() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusPerNotePitchBend)
 }
 
-///|
 /// Raw value of `MIDICVStatus::per_note_pitch_bend()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusPerNotePitchBend : UInt32 = 6U
+pub let kMIDICVStatusPerNotePitchBend : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicvstatus/pernotemgmt
@@ -14485,9 +8554,8 @@ pub fn MIDICVStatus::per_note_mgmt() -> MIDICVStatus {
   MIDICVStatus(kMIDICVStatusPerNoteMgmt)
 }
 
-///|
 /// Raw value of `MIDICVStatus::per_note_mgmt()` (usable as a `match` pattern on `.0`).
-pub let kMIDICVStatusPerNoteMgmt : UInt32 = 15U
+pub let kMIDICVStatusPerNoteMgmt : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statusstartofexclusive
@@ -14495,9 +8563,8 @@ pub fn MIDISystemStatus::status_start_of_exclusive() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusStartOfExclusive)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_start_of_exclusive()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusStartOfExclusive : UInt32 = 240U
+pub let kMIDIStatusStartOfExclusive : UInt = 240U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statusendofexclusive
@@ -14505,9 +8572,8 @@ pub fn MIDISystemStatus::status_end_of_exclusive() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusEndOfExclusive)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_end_of_exclusive()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusEndOfExclusive : UInt32 = 247U
+pub let kMIDIStatusEndOfExclusive : UInt = 247U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statusmtc
@@ -14515,9 +8581,8 @@ pub fn MIDISystemStatus::status_mtc() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusMTC)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_mtc()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusMTC : UInt32 = 241U
+pub let kMIDIStatusMTC : UInt = 241U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statussongpospointer
@@ -14525,9 +8590,8 @@ pub fn MIDISystemStatus::status_song_pos_pointer() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusSongPosPointer)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_song_pos_pointer()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusSongPosPointer : UInt32 = 242U
+pub let kMIDIStatusSongPosPointer : UInt = 242U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statussongselect
@@ -14535,9 +8599,8 @@ pub fn MIDISystemStatus::status_song_select() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusSongSelect)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_song_select()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusSongSelect : UInt32 = 243U
+pub let kMIDIStatusSongSelect : UInt = 243U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statustunerequest
@@ -14545,9 +8608,8 @@ pub fn MIDISystemStatus::status_tune_request() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusTuneRequest)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_tune_request()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusTuneRequest : UInt32 = 246U
+pub let kMIDIStatusTuneRequest : UInt = 246U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statustimingclock
@@ -14555,9 +8617,8 @@ pub fn MIDISystemStatus::status_timing_clock() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusTimingClock)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_timing_clock()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusTimingClock : UInt32 = 248U
+pub let kMIDIStatusTimingClock : UInt = 248U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statusstart
@@ -14565,9 +8626,8 @@ pub fn MIDISystemStatus::status_start() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusStart)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_start()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusStart : UInt32 = 250U
+pub let kMIDIStatusStart : UInt = 250U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statuscontinue
@@ -14575,9 +8635,8 @@ pub fn MIDISystemStatus::status_continue() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusContinue)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_continue()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusContinue : UInt32 = 251U
+pub let kMIDIStatusContinue : UInt = 251U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statusstop
@@ -14585,9 +8644,8 @@ pub fn MIDISystemStatus::status_stop() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusStop)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_stop()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusStop : UInt32 = 252U
+pub let kMIDIStatusStop : UInt = 252U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statusactivesending
@@ -14595,9 +8653,8 @@ pub fn MIDISystemStatus::status_active_sending() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusActiveSending)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_active_sending()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusActiveSending : UInt32 = 254U
+pub let kMIDIStatusActiveSending : UInt = 254U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statusactivesensing
@@ -14605,9 +8662,8 @@ pub fn MIDISystemStatus::status_active_sensing() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusActiveSensing)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_active_sensing()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusActiveSensing : UInt32 = 254U
+pub let kMIDIStatusActiveSensing : UInt = 254U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisystemstatus/statussystemreset
@@ -14615,9 +8671,8 @@ pub fn MIDISystemStatus::status_system_reset() -> MIDISystemStatus {
   MIDISystemStatus(kMIDIStatusSystemReset)
 }
 
-///|
 /// Raw value of `MIDISystemStatus::status_system_reset()` (usable as a `match` pattern on `.0`).
-pub let kMIDIStatusSystemReset : UInt32 = 255U
+pub let kMIDIStatusSystemReset : UInt = 255U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisysexstatus/complete
@@ -14625,9 +8680,8 @@ pub fn MIDISysExStatus::complete() -> MIDISysExStatus {
   MIDISysExStatus(kMIDISysExStatusComplete)
 }
 
-///|
 /// Raw value of `MIDISysExStatus::complete()` (usable as a `match` pattern on `.0`).
-pub let kMIDISysExStatusComplete : UInt32 = 0U
+pub let kMIDISysExStatusComplete : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisysexstatus/start
@@ -14635,9 +8689,8 @@ pub fn MIDISysExStatus::start() -> MIDISysExStatus {
   MIDISysExStatus(kMIDISysExStatusStart)
 }
 
-///|
 /// Raw value of `MIDISysExStatus::start()` (usable as a `match` pattern on `.0`).
-pub let kMIDISysExStatusStart : UInt32 = 1U
+pub let kMIDISysExStatusStart : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisysexstatus/continue
@@ -14645,9 +8698,8 @@ pub fn MIDISysExStatus::continue_() -> MIDISysExStatus {
   MIDISysExStatus(kMIDISysExStatusContinue)
 }
 
-///|
 /// Raw value of `MIDISysExStatus::continue_()` (usable as a `match` pattern on `.0`).
-pub let kMIDISysExStatusContinue : UInt32 = 2U
+pub let kMIDISysExStatusContinue : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisysexstatus/end
@@ -14655,9 +8707,8 @@ pub fn MIDISysExStatus::end() -> MIDISysExStatus {
   MIDISysExStatus(kMIDISysExStatusEnd)
 }
 
-///|
 /// Raw value of `MIDISysExStatus::end()` (usable as a `match` pattern on `.0`).
-pub let kMIDISysExStatusEnd : UInt32 = 3U
+pub let kMIDISysExStatusEnd : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisysexstatus/mixeddatasetheader
@@ -14665,9 +8716,8 @@ pub fn MIDISysExStatus::mixed_data_set_header() -> MIDISysExStatus {
   MIDISysExStatus(kMIDISysExStatusMixedDataSetHeader)
 }
 
-///|
 /// Raw value of `MIDISysExStatus::mixed_data_set_header()` (usable as a `match` pattern on `.0`).
-pub let kMIDISysExStatusMixedDataSetHeader : UInt32 = 8U
+pub let kMIDISysExStatusMixedDataSetHeader : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midisysexstatus/mixeddatasetpayload
@@ -14675,9 +8725,8 @@ pub fn MIDISysExStatus::mixed_data_set_payload() -> MIDISysExStatus {
   MIDISysExStatus(kMIDISysExStatusMixedDataSetPayload)
 }
 
-///|
 /// Raw value of `MIDISysExStatus::mixed_data_set_payload()` (usable as a `match` pattern on `.0`).
-pub let kMIDISysExStatusMixedDataSetPayload : UInt32 = 9U
+pub let kMIDISysExStatusMixedDataSetPayload : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiutilitystatus/noop
@@ -14685,9 +8734,8 @@ pub fn MIDIUtilityStatus::noop() -> MIDIUtilityStatus {
   MIDIUtilityStatus(kMIDIUtilityStatusNOOP)
 }
 
-///|
 /// Raw value of `MIDIUtilityStatus::noop()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUtilityStatusNOOP : UInt32 = 0U
+pub let kMIDIUtilityStatusNOOP : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiutilitystatus/jitterreductionclock
@@ -14695,9 +8743,8 @@ pub fn MIDIUtilityStatus::jitter_reduction_clock() -> MIDIUtilityStatus {
   MIDIUtilityStatus(kMIDIUtilityStatusJitterReductionClock)
 }
 
-///|
 /// Raw value of `MIDIUtilityStatus::jitter_reduction_clock()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUtilityStatusJitterReductionClock : UInt32 = 1U
+pub let kMIDIUtilityStatusJitterReductionClock : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiutilitystatus/jitterreductiontimestamp
@@ -14705,9 +8752,8 @@ pub fn MIDIUtilityStatus::jitter_reduction_timestamp() -> MIDIUtilityStatus {
   MIDIUtilityStatus(kMIDIUtilityStatusJitterReductionTimestamp)
 }
 
-///|
 /// Raw value of `MIDIUtilityStatus::jitter_reduction_timestamp()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUtilityStatusJitterReductionTimestamp : UInt32 = 2U
+pub let kMIDIUtilityStatusJitterReductionTimestamp : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiutilitystatus/deltaclockstampticksperquarternote
@@ -14715,9 +8761,8 @@ pub fn MIDIUtilityStatus::delta_clockstamp_ticks_per_quarter_note() -> MIDIUtili
   MIDIUtilityStatus(kMIDIUtilityStatusDeltaClockstampTicksPerQuarterNote)
 }
 
-///|
 /// Raw value of `MIDIUtilityStatus::delta_clockstamp_ticks_per_quarter_note()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUtilityStatusDeltaClockstampTicksPerQuarterNote : UInt32 = 3U
+pub let kMIDIUtilityStatusDeltaClockstampTicksPerQuarterNote : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiutilitystatus/tickssincelastevent
@@ -14725,9 +8770,8 @@ pub fn MIDIUtilityStatus::ticks_since_last_event() -> MIDIUtilityStatus {
   MIDIUtilityStatus(kMIDIUtilityStatusTicksSinceLastEvent)
 }
 
-///|
 /// Raw value of `MIDIUtilityStatus::ticks_since_last_event()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUtilityStatusTicksSinceLastEvent : UInt32 = 4U
+pub let kMIDIUtilityStatusTicksSinceLastEvent : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/endpointdiscovery
@@ -14735,9 +8779,8 @@ pub fn UMPStreamMessageStatus::endpoint_discovery() -> UMPStreamMessageStatus {
   UMPStreamMessageStatus(kUMPStreamMessageStatusEndpointDiscovery)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::endpoint_discovery()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusEndpointDiscovery : UInt32 = 0U
+pub let kUMPStreamMessageStatusEndpointDiscovery : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/endpointinfonotification
@@ -14745,9 +8788,8 @@ pub fn UMPStreamMessageStatus::endpoint_info_notification() -> UMPStreamMessageS
   UMPStreamMessageStatus(kUMPStreamMessageStatusEndpointInfoNotification)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::endpoint_info_notification()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusEndpointInfoNotification : UInt32 = 1U
+pub let kUMPStreamMessageStatusEndpointInfoNotification : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/deviceidentitynotification
@@ -14755,9 +8797,8 @@ pub fn UMPStreamMessageStatus::device_identity_notification() -> UMPStreamMessag
   UMPStreamMessageStatus(kUMPStreamMessageStatusDeviceIdentityNotification)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::device_identity_notification()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusDeviceIdentityNotification : UInt32 = 2U
+pub let kUMPStreamMessageStatusDeviceIdentityNotification : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/endpointnamenotification
@@ -14765,9 +8806,8 @@ pub fn UMPStreamMessageStatus::endpoint_name_notification() -> UMPStreamMessageS
   UMPStreamMessageStatus(kUMPStreamMessageStatusEndpointNameNotification)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::endpoint_name_notification()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusEndpointNameNotification : UInt32 = 3U
+pub let kUMPStreamMessageStatusEndpointNameNotification : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/productinstanceidnotification
@@ -14775,9 +8815,8 @@ pub fn UMPStreamMessageStatus::product_instance_id_notification() -> UMPStreamMe
   UMPStreamMessageStatus(kUMPStreamMessageStatusProductInstanceIDNotification)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::product_instance_id_notification()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusProductInstanceIDNotification : UInt32 = 4U
+pub let kUMPStreamMessageStatusProductInstanceIDNotification : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/streamconfigurationrequest
@@ -14785,9 +8824,8 @@ pub fn UMPStreamMessageStatus::stream_configuration_request() -> UMPStreamMessag
   UMPStreamMessageStatus(kUMPStreamMessageStatusStreamConfigurationRequest)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::stream_configuration_request()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusStreamConfigurationRequest : UInt32 = 5U
+pub let kUMPStreamMessageStatusStreamConfigurationRequest : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/streamconfigurationnotification
@@ -14795,9 +8833,8 @@ pub fn UMPStreamMessageStatus::stream_configuration_notification() -> UMPStreamM
   UMPStreamMessageStatus(kUMPStreamMessageStatusStreamConfigurationNotification)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::stream_configuration_notification()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusStreamConfigurationNotification : UInt32 = 6U
+pub let kUMPStreamMessageStatusStreamConfigurationNotification : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/functionblockdiscovery
@@ -14805,9 +8842,8 @@ pub fn UMPStreamMessageStatus::function_block_discovery() -> UMPStreamMessageSta
   UMPStreamMessageStatus(kUMPStreamMessageStatusFunctionBlockDiscovery)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::function_block_discovery()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusFunctionBlockDiscovery : UInt32 = 16U
+pub let kUMPStreamMessageStatusFunctionBlockDiscovery : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/functionblockinfonotification
@@ -14815,9 +8851,8 @@ pub fn UMPStreamMessageStatus::function_block_info_notification() -> UMPStreamMe
   UMPStreamMessageStatus(kUMPStreamMessageStatusFunctionBlockInfoNotification)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::function_block_info_notification()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusFunctionBlockInfoNotification : UInt32 = 17U
+pub let kUMPStreamMessageStatusFunctionBlockInfoNotification : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/functionblocknamenotification
@@ -14825,9 +8860,8 @@ pub fn UMPStreamMessageStatus::function_block_name_notification() -> UMPStreamMe
   UMPStreamMessageStatus(kUMPStreamMessageStatusFunctionBlockNameNotification)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::function_block_name_notification()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusFunctionBlockNameNotification : UInt32 = 18U
+pub let kUMPStreamMessageStatusFunctionBlockNameNotification : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/startofclip
@@ -14835,9 +8869,8 @@ pub fn UMPStreamMessageStatus::start_of_clip() -> UMPStreamMessageStatus {
   UMPStreamMessageStatus(kUMPStreamMessageStatusStartOfClip)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::start_of_clip()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusStartOfClip : UInt32 = 32U
+pub let kUMPStreamMessageStatusStartOfClip : UInt = 32U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessagestatus/endofclip
@@ -14845,47 +8878,40 @@ pub fn UMPStreamMessageStatus::end_of_clip() -> UMPStreamMessageStatus {
   UMPStreamMessageStatus(kUMPStreamMessageStatusEndOfClip)
 }
 
-///|
 /// Raw value of `UMPStreamMessageStatus::end_of_clip()` (usable as a `match` pattern on `.0`).
-pub let kUMPStreamMessageStatusEndOfClip : UInt32 = 33U
+pub let kUMPStreamMessageStatusEndOfClip : UInt = 33U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinoteattribute/none
-pub let kMIDINoteAttributeNone : Int32 = 0
+pub let kMIDINoteAttributeNone : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinoteattribute/manufacturerspecific
-pub let kMIDINoteAttributeManufacturerSpecific : Int32 = 1
+pub let kMIDINoteAttributeManufacturerSpecific : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinoteattribute/profilespecific
-pub let kMIDINoteAttributeProfileSpecific : Int32 = 2
+pub let kMIDINoteAttributeProfileSpecific : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinoteattribute/pitch
-pub let kMIDINoteAttributePitch : Int32 = 3
+pub let kMIDINoteAttributePitch : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiprogramchangeoptions/bankvalid
-pub fn MIDIProgramChangeOptions::bank_valid() -> @Objc2Runtime.Bitflags[
-  MIDIProgramChangeOptions,
-] {
+pub fn MIDIProgramChangeOptions::bank_valid() -> @Objc2Runtime.Bitflags[MIDIProgramChangeOptions] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midipernotemanagementoptions/reset
-pub fn MIDIPerNoteManagementOptions::reset() -> @Objc2Runtime.Bitflags[
-  MIDIPerNoteManagementOptions,
-] {
+pub fn MIDIPerNoteManagementOptions::reset() -> @Objc2Runtime.Bitflags[MIDIPerNoteManagementOptions] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midipernotemanagementoptions/detach
-pub fn MIDIPerNoteManagementOptions::detach() -> @Objc2Runtime.Bitflags[
-  MIDIPerNoteManagementOptions,
-] {
+pub fn MIDIPerNoteManagementOptions::detach() -> @Objc2Runtime.Bitflags[MIDIPerNoteManagementOptions] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
@@ -14895,33 +8921,26 @@ pub fn MIDIUMPFunctionBlockMIDI1Info::not_midi1() -> MIDIUMPFunctionBlockMIDI1In
   MIDIUMPFunctionBlockMIDI1Info(kMIDIUMPFunctionBlockMIDI1InfoNotMIDI1)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockMIDI1Info::not_midi1()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockMIDI1InfoNotMIDI1 : Int32 = 0
+pub let kMIDIUMPFunctionBlockMIDI1InfoNotMIDI1 : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockmidi1info/unrestrictedbandwidth
 pub fn MIDIUMPFunctionBlockMIDI1Info::unrestricted_bandwidth() -> MIDIUMPFunctionBlockMIDI1Info {
-  MIDIUMPFunctionBlockMIDI1Info(
-    kMIDIUMPFunctionBlockMIDI1InfoUnrestrictedBandwidth,
-  )
+  MIDIUMPFunctionBlockMIDI1Info(kMIDIUMPFunctionBlockMIDI1InfoUnrestrictedBandwidth)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockMIDI1Info::unrestricted_bandwidth()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockMIDI1InfoUnrestrictedBandwidth : Int32 = 1
+pub let kMIDIUMPFunctionBlockMIDI1InfoUnrestrictedBandwidth : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockmidi1info/restrictedbandwidth
 pub fn MIDIUMPFunctionBlockMIDI1Info::restricted_bandwidth() -> MIDIUMPFunctionBlockMIDI1Info {
-  MIDIUMPFunctionBlockMIDI1Info(
-    kMIDIUMPFunctionBlockMIDI1InfoRestrictedBandwidth,
-  )
+  MIDIUMPFunctionBlockMIDI1Info(kMIDIUMPFunctionBlockMIDI1InfoRestrictedBandwidth)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockMIDI1Info::restricted_bandwidth()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockMIDI1InfoRestrictedBandwidth : Int32 = 2
+pub let kMIDIUMPFunctionBlockMIDI1InfoRestrictedBandwidth : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockuihint/unknown
@@ -14929,9 +8948,8 @@ pub fn MIDIUMPFunctionBlockUIHint::unknown() -> MIDIUMPFunctionBlockUIHint {
   MIDIUMPFunctionBlockUIHint(kMIDIUMPFunctionBlockUIHintUnknown)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockUIHint::unknown()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockUIHintUnknown : Int32 = 0
+pub let kMIDIUMPFunctionBlockUIHintUnknown : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockuihint/receiver
@@ -14939,9 +8957,8 @@ pub fn MIDIUMPFunctionBlockUIHint::receiver() -> MIDIUMPFunctionBlockUIHint {
   MIDIUMPFunctionBlockUIHint(kMIDIUMPFunctionBlockUIHintReceiver)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockUIHint::receiver()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockUIHintReceiver : Int32 = 1
+pub let kMIDIUMPFunctionBlockUIHintReceiver : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockuihint/sender
@@ -14949,9 +8966,8 @@ pub fn MIDIUMPFunctionBlockUIHint::sender() -> MIDIUMPFunctionBlockUIHint {
   MIDIUMPFunctionBlockUIHint(kMIDIUMPFunctionBlockUIHintSender)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockUIHint::sender()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockUIHintSender : Int32 = 2
+pub let kMIDIUMPFunctionBlockUIHintSender : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockuihint/senderreceiver
@@ -14959,9 +8975,8 @@ pub fn MIDIUMPFunctionBlockUIHint::sender_receiver() -> MIDIUMPFunctionBlockUIHi
   MIDIUMPFunctionBlockUIHint(kMIDIUMPFunctionBlockUIHintSenderReceiver)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockUIHint::sender_receiver()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockUIHintSenderReceiver : Int32 = 3
+pub let kMIDIUMPFunctionBlockUIHintSenderReceiver : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockdirection/unknown
@@ -14969,9 +8984,8 @@ pub fn MIDIUMPFunctionBlockDirection::unknown() -> MIDIUMPFunctionBlockDirection
   MIDIUMPFunctionBlockDirection(kMIDIUMPFunctionBlockDirectionUnknown)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockDirection::unknown()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockDirectionUnknown : Int32 = 0
+pub let kMIDIUMPFunctionBlockDirectionUnknown : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockdirection/input
@@ -14979,9 +8993,8 @@ pub fn MIDIUMPFunctionBlockDirection::input() -> MIDIUMPFunctionBlockDirection {
   MIDIUMPFunctionBlockDirection(kMIDIUMPFunctionBlockDirectionInput)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockDirection::input()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockDirectionInput : Int32 = 1
+pub let kMIDIUMPFunctionBlockDirectionInput : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockdirection/output
@@ -14989,9 +9002,8 @@ pub fn MIDIUMPFunctionBlockDirection::output_2() -> MIDIUMPFunctionBlockDirectio
   MIDIUMPFunctionBlockDirection(kMIDIUMPFunctionBlockDirectionOutput)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockDirection::output_2()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockDirectionOutput : Int32 = 2
+pub let kMIDIUMPFunctionBlockDirectionOutput : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpfunctionblockdirection/bidirectional
@@ -14999,241 +9011,232 @@ pub fn MIDIUMPFunctionBlockDirection::bidirectional() -> MIDIUMPFunctionBlockDir
   MIDIUMPFunctionBlockDirection(kMIDIUMPFunctionBlockDirectionBidirectional)
 }
 
-///|
 /// Raw value of `MIDIUMPFunctionBlockDirection::bidirectional()` (usable as a `match` pattern on `.0`).
-pub let kMIDIUMPFunctionBlockDirectionBidirectional : Int32 = 3
+pub let kMIDIUMPFunctionBlockDirectionBidirectional : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessageformat/complete
-pub let kUMPStreamMessageFormatComplete : Int32 = 0
+pub let kUMPStreamMessageFormatComplete : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessageformat/start
-pub let kUMPStreamMessageFormatStart : Int32 = 1
+pub let kUMPStreamMessageFormatStart : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessageformat/continuing
-pub let kUMPStreamMessageFormatContinuing : Int32 = 2
+pub let kUMPStreamMessageFormatContinuing : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/umpstreammessageformat/end
-pub let kUMPStreamMessageFormatEnd : Int32 = 3
+pub let kUMPStreamMessageFormatEnd : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicicategoryoptions/protocolnegotiation
-pub fn MIDICICategoryOptions::protocol_negotiation() -> @Objc2Runtime.Bitflags[
-  MIDICICategoryOptions,
-] {
+pub fn MIDICICategoryOptions::protocol_negotiation() -> @Objc2Runtime.Bitflags[MIDICICategoryOptions] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicicategoryoptions/profileconfigurationsupported
-pub fn MIDICICategoryOptions::profile_configuration_supported() -> @Objc2Runtime.Bitflags[
-  MIDICICategoryOptions,
-] {
+pub fn MIDICICategoryOptions::profile_configuration_supported() -> @Objc2Runtime.Bitflags[MIDICICategoryOptions] {
   @Objc2Runtime.Bitflags::new(4L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicicategoryoptions/propertyexchangesupported
-pub fn MIDICICategoryOptions::property_exchange_supported() -> @Objc2Runtime.Bitflags[
-  MIDICICategoryOptions,
-] {
+pub fn MIDICICategoryOptions::property_exchange_supported() -> @Objc2Runtime.Bitflags[MIDICICategoryOptions] {
   @Objc2Runtime.Bitflags::new(8L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicicategoryoptions/processinquirysupported
-pub fn MIDICICategoryOptions::process_inquiry_supported() -> @Objc2Runtime.Bitflags[
-  MIDICICategoryOptions,
-] {
+pub fn MIDICICategoryOptions::process_inquiry_supported() -> @Objc2Runtime.Bitflags[MIDICICategoryOptions] {
   @Objc2Runtime.Bitflags::new(16L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicetype/unknown
-pub let kMIDICIDeviceTypeUnknown : Int32 = 0
+pub let kMIDICIDeviceTypeUnknown : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicetype/legacymidi1
-pub let kMIDICIDeviceTypeLegacyMIDI1 : Int32 = 1
+pub let kMIDICIDeviceTypeLegacyMIDI1 : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicetype/virtual
-pub let kMIDICIDeviceTypeVirtual : Int32 = 2
+pub let kMIDICIDeviceTypeVirtual : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicetype/usbmidi
-pub let kMIDICIDeviceTypeUSBMIDI : Int32 = 3
+pub let kMIDICIDeviceTypeUSBMIDI : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/profileinquiry
-pub let kMIDICIProfileMessageTypeProfileInquiry : Int32 = 32
+pub let kMIDICIProfileMessageTypeProfileInquiry : Int = 32
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/replytoprofileinquiry
-pub let kMIDICIProfileMessageTypeReplyToProfileInquiry : Int32 = 33
+pub let kMIDICIProfileMessageTypeReplyToProfileInquiry : Int = 33
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/setprofileon
-pub let kMIDICIProfileMessageTypeSetProfileOn : Int32 = 34
+pub let kMIDICIProfileMessageTypeSetProfileOn : Int = 34
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/setprofileoff
-pub let kMIDICIProfileMessageTypeSetProfileOff : Int32 = 35
+pub let kMIDICIProfileMessageTypeSetProfileOff : Int = 35
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/profileenabledreport
-pub let kMIDICIProfileMessageTypeProfileEnabledReport : Int32 = 36
+pub let kMIDICIProfileMessageTypeProfileEnabledReport : Int = 36
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/profiledisabledreport
-pub let kMIDICIProfileMessageTypeProfileDisabledReport : Int32 = 37
+pub let kMIDICIProfileMessageTypeProfileDisabledReport : Int = 37
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/profileadded
-pub let kMIDICIProfileMessageTypeProfileAdded : Int32 = 38
+pub let kMIDICIProfileMessageTypeProfileAdded : Int = 38
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/profileremoved
-pub let kMIDICIProfileMessageTypeProfileRemoved : Int32 = 39
+pub let kMIDICIProfileMessageTypeProfileRemoved : Int = 39
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/detailsinquiry
-pub let kMIDICIProfileMessageTypeDetailsInquiry : Int32 = 40
+pub let kMIDICIProfileMessageTypeDetailsInquiry : Int = 40
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/replytodetailsinquiry
-pub let kMIDICIProfileMessageTypeReplyToDetailsInquiry : Int32 = 41
+pub let kMIDICIProfileMessageTypeReplyToDetailsInquiry : Int = 41
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofilemessagetype/profilespecificdata
-pub let kMIDICIProfileMessageTypeProfileSpecificData : Int32 = 47
+pub let kMIDICIProfileMessageTypeProfileSpecificData : Int = 47
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/inquirypropertyexchangecapabilities
-pub let kMIDICIPropertyExchangeMessageTypeInquiryPropertyExchangeCapabilities : Int32 = 48
+pub let kMIDICIPropertyExchangeMessageTypeInquiryPropertyExchangeCapabilities : Int = 48
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/replytopropertyexchangecapabilities
-pub let kMIDICIPropertyExchangeMessageTypeReplyToPropertyExchangeCapabilities : Int32 = 49
+pub let kMIDICIPropertyExchangeMessageTypeReplyToPropertyExchangeCapabilities : Int = 49
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/inquiryhaspropertydata_reserved
-pub let kMIDICIPropertyExchangeMessageTypeInquiryHasPropertyData_Reserved : Int32 = 50
+pub let kMIDICIPropertyExchangeMessageTypeInquiryHasPropertyData_Reserved : Int = 50
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/inquiryreplytohaspropertydata_reserved
-pub let kMIDICIPropertyExchangeMessageTypeInquiryReplyToHasPropertyData_Reserved : Int32 = 51
+pub let kMIDICIPropertyExchangeMessageTypeInquiryReplyToHasPropertyData_Reserved : Int = 51
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/inquirygetpropertydata
-pub let kMIDICIPropertyExchangeMessageTypeInquiryGetPropertyData : Int32 = 52
+pub let kMIDICIPropertyExchangeMessageTypeInquiryGetPropertyData : Int = 52
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/replytogetproperty
-pub let kMIDICIPropertyExchangeMessageTypeReplyToGetProperty : Int32 = 53
+pub let kMIDICIPropertyExchangeMessageTypeReplyToGetProperty : Int = 53
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/inquirysetpropertydata
-pub let kMIDICIPropertyExchangeMessageTypeInquirySetPropertyData : Int32 = 54
+pub let kMIDICIPropertyExchangeMessageTypeInquirySetPropertyData : Int = 54
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/replytosetpropertydata
-pub let kMIDICIPropertyExchangeMessageTypeReplyToSetPropertyData : Int32 = 55
+pub let kMIDICIPropertyExchangeMessageTypeReplyToSetPropertyData : Int = 55
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/subscription
-pub let kMIDICIPropertyExchangeMessageTypeSubscription : Int32 = 56
+pub let kMIDICIPropertyExchangeMessageTypeSubscription : Int = 56
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/replytosubscription
-pub let kMIDICIPropertyExchangeMessageTypeReplyToSubscription : Int32 = 57
+pub let kMIDICIPropertyExchangeMessageTypeReplyToSubscription : Int = 57
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicipropertyexchangemessagetype/notify
-pub let kMIDICIPropertyExchangeMessageTypeNotify : Int32 = 63
+pub let kMIDICIPropertyExchangeMessageTypeNotify : Int = 63
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprocessinquirymessagetype/inquiryprocessinquirycapabilities
-pub let kMIDICIProcessInquiryMessageTypeInquiryProcessInquiryCapabilities : Int32 = 64
+pub let kMIDICIProcessInquiryMessageTypeInquiryProcessInquiryCapabilities : Int = 64
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprocessinquirymessagetype/replytoprocessinquirycapabilities
-pub let kMIDICIProcessInquiryMessageTypeReplyToProcessInquiryCapabilities : Int32 = 65
+pub let kMIDICIProcessInquiryMessageTypeReplyToProcessInquiryCapabilities : Int = 65
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprocessinquirymessagetype/inquirymidimessagereport
-pub let kMIDICIProcessInquiryMessageTypeInquiryMIDIMessageReport : Int32 = 66
+pub let kMIDICIProcessInquiryMessageTypeInquiryMIDIMessageReport : Int = 66
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprocessinquirymessagetype/replytomidimessagereport
-pub let kMIDICIProcessInquiryMessageTypeReplyToMIDIMessageReport : Int32 = 67
+pub let kMIDICIProcessInquiryMessageTypeReplyToMIDIMessageReport : Int = 67
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprocessinquirymessagetype/endofmidimessagereport
-pub let kMIDICIProcessInquiryMessageTypeEndOfMIDIMessageReport : Int32 = 68
+pub let kMIDICIProcessInquiryMessageTypeEndOfMIDIMessageReport : Int = 68
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicimanagementmessagetype/discovery
-pub let kMIDICIManagementMessageTypeDiscovery : Int32 = 112
+pub let kMIDICIManagementMessageTypeDiscovery : Int = 112
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicimanagementmessagetype/replytodiscovery
-pub let kMIDICIManagementMessageTypeReplyToDiscovery : Int32 = 113
+pub let kMIDICIManagementMessageTypeReplyToDiscovery : Int = 113
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicimanagementmessagetype/inquiryendpointinformation
-pub let kMIDICIManagementMessageTypeInquiryEndpointInformation : Int32 = 114
+pub let kMIDICIManagementMessageTypeInquiryEndpointInformation : Int = 114
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicimanagementmessagetype/replytoendpointinformation
-pub let kMIDICIManagementMessageTypeReplyToEndpointInformation : Int32 = 115
+pub let kMIDICIManagementMessageTypeReplyToEndpointInformation : Int = 115
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicimanagementmessagetype/midiciack
-pub let kMIDICIManagementMessageTypeMIDICIACK : Int32 = 125
+pub let kMIDICIManagementMessageTypeMIDICIACK : Int = 125
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicimanagementmessagetype/invalidatemuid
-pub let kMIDICIManagementMessageTypeInvalidateMUID : Int32 = 126
+pub let kMIDICIManagementMessageTypeInvalidateMUID : Int = 126
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midicimanagementmessagetype/midinak
-pub let kMIDICIManagementMessageTypeMIDICINAK : Int32 = 127
+pub let kMIDICIManagementMessageTypeMIDICINAK : Int = 127
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofiletype/singlechannel
-pub let kMIDICIProfileTypeSingleChannel : Int32 = 1
+pub let kMIDICIProfileTypeSingleChannel : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofiletype/group
-pub let kMIDICIProfileTypeGroup : Int32 = 2
+pub let kMIDICIProfileTypeGroup : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofiletype/functionblock
-pub let kMIDICIProfileTypeFunctionBlock : Int32 = 3
+pub let kMIDICIProfileTypeFunctionBlock : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiciprofiletype/multichannel
-pub let kMIDICIProfileTypeMultichannel : Int32 = 4
+pub let kMIDICIProfileTypeMultichannel : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciobjectbackingtype/unknown
-pub let kMIDIUMPCIObjectBackingTypeUnknown : Int32 = 0
+pub let kMIDIUMPCIObjectBackingTypeUnknown : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciobjectbackingtype/virtual
-pub let kMIDIUMPCIObjectBackingTypeVirtual : Int32 = 1
+pub let kMIDIUMPCIObjectBackingTypeVirtual : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciobjectbackingtype/driverdevice
-pub let kMIDIUMPCIObjectBackingTypeDriverDevice : Int32 = 2
+pub let kMIDIUMPCIObjectBackingTypeDriverDevice : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpciobjectbackingtype/usbmidi
-pub let kMIDIUMPCIObjectBackingTypeUSBMIDI : Int32 = 3
+pub let kMIDIUMPCIObjectBackingTypeUSBMIDI : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkconnectionpolicy/noone
@@ -15241,7 +9244,6 @@ pub fn MIDINetworkConnectionPolicy::no_one() -> MIDINetworkConnectionPolicy {
   MIDINetworkConnectionPolicy(MIDINetworkConnectionPolicy_NoOne)
 }
 
-///|
 /// Raw value of `MIDINetworkConnectionPolicy::no_one()` (usable as a `match` pattern on `.0`).
 pub const MIDINetworkConnectionPolicy_NoOne : UInt64 = 0UL
 
@@ -15251,7 +9253,6 @@ pub fn MIDINetworkConnectionPolicy::hosts_in_contact_list() -> MIDINetworkConnec
   MIDINetworkConnectionPolicy(MIDINetworkConnectionPolicy_HostsInContactList)
 }
 
-///|
 /// Raw value of `MIDINetworkConnectionPolicy::hosts_in_contact_list()` (usable as a `match` pattern on `.0`).
 pub const MIDINetworkConnectionPolicy_HostsInContactList : UInt64 = 1UL
 
@@ -15261,35 +9262,25 @@ pub fn MIDINetworkConnectionPolicy::anyone() -> MIDINetworkConnectionPolicy {
   MIDINetworkConnectionPolicy(MIDINetworkConnectionPolicy_Anyone)
 }
 
-///|
 /// Raw value of `MIDINetworkConnectionPolicy::anyone()` (usable as a `match` pattern on `.0`).
 pub const MIDINetworkConnectionPolicy_Anyone : UInt64 = 2UL
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpprotocoloptions/midi1
-pub fn MIDIUMPProtocolOptions::midi1() -> @Objc2Runtime.Bitflags[
-  MIDIUMPProtocolOptions,
-] {
+pub fn MIDIUMPProtocolOptions::midi1() -> @Objc2Runtime.Bitflags[MIDIUMPProtocolOptions] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpprotocoloptions/midi2
-pub fn MIDIUMPProtocolOptions::midi2() -> @Objc2Runtime.Bitflags[
-  MIDIUMPProtocolOptions,
-] {
+pub fn MIDIUMPProtocolOptions::midi2() -> @Objc2Runtime.Bitflags[MIDIUMPProtocolOptions] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 #borrow(name, notify_proc, notify_ref_con)
-extern "C" fn objc2_ffi_midi_client_create(
-  name : @CoreFoundation.CFString,
-  notify_proc : @Objc2Runtime.Ptr,
-  notify_ref_con : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDIClientCreate"
+extern "C" fn objc2_ffi_midi_client_create(name : @CoreFoundation.CFString, notify_proc : @Objc2Runtime.Ptr, notify_ref_con : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDIClientCreate"
 
-///|
 /// Creates a MIDIClient object.
 ///
 /// Parameters:
@@ -15309,15 +9300,11 @@ extern "C" fn objc2_ffi_midi_client_create(
 ///   MIDIClientCreate was first called.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiclientcreate(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_client_create_status(
-  name : S,
-  notify_proc : @Objc2Runtime.Ptr,
-  notify_ref_con : @Objc2Runtime.Ptr,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create_status(name : S, notify_proc : @Objc2Runtime.Ptr, notify_ref_con : @Objc2Runtime.Ptr) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("midi_client_create_status", b"MIDIClientCreate")
   let objc2_r = objc2_ffi_midi_client_create(name, notify_proc, notify_ref_con)
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -15342,16 +9329,10 @@ pub fn[S : @CoreFoundation.AsCFString] midi_client_create_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiclientcreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_client_create_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_client_create(
-  name : S,
-  notify_proc : @Objc2Runtime.Ptr,
-  notify_ref_con : @Objc2Runtime.Ptr,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create(name : S, notify_proc : @Objc2Runtime.Ptr, notify_ref_con : @Objc2Runtime.Ptr) -> UInt raise {
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("midi_client_create", b"MIDIClientCreate")
-  let (objc2_s, objc2_r0) = midi_client_create_status(
-    name, notify_proc, notify_ref_con,
-  )
+  let (objc2_s, objc2_r0) = midi_client_create_status(name, notify_proc, notify_ref_con)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
@@ -15374,40 +9355,23 @@ pub fn[S : @CoreFoundation.AsCFString] midi_client_create(
 ///   Thread-safety is the block's responsibility.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiclientcreatewithblock(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block(
-  name : S,
-  notify_block : (@Objc2Runtime.Ptr) -> Unit,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block(name : S, notify_block : (@Objc2Runtime.Ptr) -> Unit) -> UInt raise {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_client_create_with_block", b"MIDIClientCreateWithBlock",
-  )
-  midi_client_create_with_block_raw(
-    name,
-    objc2_blk_v_of_ptr(notify_block).unwrap(),
-  )
+  @Objc2Runtime.require_symbol("midi_client_create_with_block", b"MIDIClientCreateWithBlock")
+  midi_client_create_with_block_raw(name, objc2_blk_v_of_ptr(notify_block).unwrap())
 }
 
 ///|
 #borrow(name, notify_block)
-extern "C" fn objc2_ffi_midi_client_create_with_block(
-  name : @CoreFoundation.CFString,
-  notify_block : @Objc2Runtime.Block,
-) -> Int32 = "objc2_MIDIClientCreateWithBlock"
+extern "C" fn objc2_ffi_midi_client_create_with_block(name : @CoreFoundation.CFString, notify_block : @Objc2Runtime.Block) -> Int32 = "objc2_MIDIClientCreateWithBlock"
 
-///|
 /// Raw form of `midi_client_create_with_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block_raw_status(
-  name : S,
-  notify_block : @Objc2Runtime.Block,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block_raw_status(name : S, notify_block : @Objc2Runtime.Block) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_client_create_with_block_raw_status", b"MIDIClientCreateWithBlock",
-  )
+  @Objc2Runtime.require_symbol("midi_client_create_with_block_raw_status", b"MIDIClientCreateWithBlock")
   let objc2_r = objc2_ffi_midi_client_create_with_block(name, notify_block)
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -15415,17 +9379,10 @@ pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block_raw_status(
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_client_create_with_block_raw_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block_raw(
-  name : S,
-  notify_block : @Objc2Runtime.Block,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block_raw(name : S, notify_block : @Objc2Runtime.Block) -> UInt raise {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_client_create_with_block_raw", b"MIDIClientCreateWithBlock",
-  )
-  let (objc2_s, objc2_r0) = midi_client_create_with_block_raw_status(
-    name, notify_block,
-  )
+  @Objc2Runtime.require_symbol("midi_client_create_with_block_raw", b"MIDIClientCreateWithBlock")
+  let (objc2_s, objc2_r0) = midi_client_create_with_block_raw_status(name, notify_block)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
@@ -15433,7 +9390,6 @@ pub fn[S : @CoreFoundation.AsCFString] midi_client_create_with_block_raw(
 ///|
 extern "C" fn objc2_ffi_midi_client_dispose(client : Int32) -> Int32 = "objc2_MIDIClientDispose"
 
-///|
 /// Disposes a MIDIClient object.
 ///
 /// Parameters:
@@ -15450,12 +9406,8 @@ extern "C" fn objc2_ffi_midi_client_dispose(client : Int32) -> Int32 = "objc2_MI
 ///   disposing all of an application's MIDIClients is strongly discouraged.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiclientdispose(_:)
-pub fn midi_client_dispose_status(
-  client : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_client_dispose_status", b"MIDIClientDispose",
-  )
+pub fn midi_client_dispose_status(client : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_client_dispose_status", b"MIDIClientDispose")
   objc2_ffi_midi_client_dispose(client.reinterpret_as_int())
 }
 
@@ -15478,12 +9430,9 @@ pub fn midi_client_dispose_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiclientdispose(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_client_dispose_status` returns the raw code.
-pub fn midi_client_dispose(client : UInt32) -> Unit raise {
+pub fn midi_client_dispose(client : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_client_dispose", b"MIDIClientDispose")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_client_dispose_status(client),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_client_dispose_status(client))
 }
 
 ///|
@@ -15513,53 +9462,23 @@ pub fn midi_client_dispose(client : UInt32) -> Unit raise {
 ///   readBlock will be called on a separate high-priority thread owned by CoreMIDI.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiinputportcreatewithprotocol(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol(
-  client : UInt32,
-  port_name : S,
-  protocol : MIDIProtocolID,
-  receive_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol(client : UInt, port_name : S, protocol : MIDIProtocolID, receive_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt raise {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_input_port_create_with_protocol", b"MIDIInputPortCreateWithProtocol",
-  )
-  midi_input_port_create_with_protocol_raw(
-    client,
-    port_name,
-    protocol,
-    objc2_blk_v_of_ptr_ptr(receive_block).unwrap(),
-  )
+  @Objc2Runtime.require_symbol("midi_input_port_create_with_protocol", b"MIDIInputPortCreateWithProtocol")
+  midi_input_port_create_with_protocol_raw(client, port_name, protocol, objc2_blk_v_of_ptr_ptr(receive_block).unwrap())
 }
 
 ///|
 #borrow(port_name, receive_block)
-extern "C" fn objc2_ffi_midi_input_port_create_with_protocol(
-  client : Int32,
-  port_name : @CoreFoundation.CFString,
-  protocol : Int32,
-  receive_block : @Objc2Runtime.Block,
-) -> Int32 = "objc2_MIDIInputPortCreateWithProtocol"
+extern "C" fn objc2_ffi_midi_input_port_create_with_protocol(client : Int32, port_name : @CoreFoundation.CFString, protocol : Int32, receive_block : @Objc2Runtime.Block) -> Int32 = "objc2_MIDIInputPortCreateWithProtocol"
 
-///|
 /// Raw form of `midi_input_port_create_with_protocol`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol_raw_status(
-  client : UInt32,
-  port_name : S,
-  protocol : MIDIProtocolID,
-  receive_block : @Objc2Runtime.Block,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol_raw_status(client : UInt, port_name : S, protocol : MIDIProtocolID, receive_block : @Objc2Runtime.Block) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_input_port_create_with_protocol_raw_status", b"MIDIInputPortCreateWithProtocol",
-  )
-  let objc2_r = objc2_ffi_midi_input_port_create_with_protocol(
-    client.reinterpret_as_int(),
-    port_name,
-    @Objc2Runtime.enum_to_i32(protocol),
-    receive_block,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  @Objc2Runtime.require_symbol("midi_input_port_create_with_protocol_raw_status", b"MIDIInputPortCreateWithProtocol")
+  let objc2_r = objc2_ffi_midi_input_port_create_with_protocol(client.reinterpret_as_int(), port_name, @Objc2Runtime.enum_to_i32(protocol), receive_block)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -15567,33 +9486,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol_raw_
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_input_port_create_with_protocol_raw_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol_raw(
-  client : UInt32,
-  port_name : S,
-  protocol : MIDIProtocolID,
-  receive_block : @Objc2Runtime.Block,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_protocol_raw(client : UInt, port_name : S, protocol : MIDIProtocolID, receive_block : @Objc2Runtime.Block) -> UInt raise {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_input_port_create_with_protocol_raw", b"MIDIInputPortCreateWithProtocol",
-  )
-  let (objc2_s, objc2_r0) = midi_input_port_create_with_protocol_raw_status(
-    client, port_name, protocol, receive_block,
-  )
+  @Objc2Runtime.require_symbol("midi_input_port_create_with_protocol_raw", b"MIDIInputPortCreateWithProtocol")
+  let (objc2_s, objc2_r0) = midi_input_port_create_with_protocol_raw_status(client, port_name, protocol, receive_block)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
 #borrow(port_name, read_proc, ref_con)
-extern "C" fn objc2_ffi_midi_input_port_create(
-  client : Int32,
-  port_name : @CoreFoundation.CFString,
-  read_proc : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDIInputPortCreate"
+extern "C" fn objc2_ffi_midi_input_port_create(client : Int32, port_name : @CoreFoundation.CFString, read_proc : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDIInputPortCreate"
 
-///|
 /// Creates an input port through which the client may receive
 ///         incoming MIDI messages from any MIDI source.
 ///
@@ -15619,23 +9523,11 @@ extern "C" fn objc2_ffi_midi_input_port_create(
 ///   readProc will be called on a separate high-priority thread owned by CoreMIDI.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiinputportcreate(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_status(
-  client : UInt32,
-  port_name : S,
-  read_proc : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_status(client : UInt, port_name : S, read_proc : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_input_port_create_status", b"MIDIInputPortCreate",
-  )
-  let objc2_r = objc2_ffi_midi_input_port_create(
-    client.reinterpret_as_int(),
-    port_name,
-    read_proc,
-    ref_con,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  @Objc2Runtime.require_symbol("midi_input_port_create_status", b"MIDIInputPortCreate")
+  let objc2_r = objc2_ffi_midi_input_port_create(client.reinterpret_as_int(), port_name, read_proc, ref_con)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -15666,17 +9558,10 @@ pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiinputportcreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_input_port_create_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create(
-  client : UInt32,
-  port_name : S,
-  read_proc : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create(client : UInt, port_name : S, read_proc : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> UInt raise {
   let port_name = port_name.as_cfstring()
   @Objc2Runtime.require_symbol("midi_input_port_create", b"MIDIInputPortCreate")
-  let (objc2_s, objc2_r0) = midi_input_port_create_status(
-    client, port_name, read_proc, ref_con,
-  )
+  let (objc2_s, objc2_r0) = midi_input_port_create_status(client, port_name, read_proc, ref_con)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
@@ -15705,48 +9590,23 @@ pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create(
 ///   readBlock will be called on a separate high-priority thread owned by CoreMIDI.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiinputportcreatewithblock(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block(
-  client : UInt32,
-  port_name : S,
-  read_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block(client : UInt, port_name : S, read_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt raise {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_input_port_create_with_block", b"MIDIInputPortCreateWithBlock",
-  )
-  midi_input_port_create_with_block_raw(
-    client,
-    port_name,
-    objc2_blk_v_of_ptr_ptr(read_block).unwrap(),
-  )
+  @Objc2Runtime.require_symbol("midi_input_port_create_with_block", b"MIDIInputPortCreateWithBlock")
+  midi_input_port_create_with_block_raw(client, port_name, objc2_blk_v_of_ptr_ptr(read_block).unwrap())
 }
 
 ///|
 #borrow(port_name, read_block)
-extern "C" fn objc2_ffi_midi_input_port_create_with_block(
-  client : Int32,
-  port_name : @CoreFoundation.CFString,
-  read_block : @Objc2Runtime.Block,
-) -> Int32 = "objc2_MIDIInputPortCreateWithBlock"
+extern "C" fn objc2_ffi_midi_input_port_create_with_block(client : Int32, port_name : @CoreFoundation.CFString, read_block : @Objc2Runtime.Block) -> Int32 = "objc2_MIDIInputPortCreateWithBlock"
 
-///|
 /// Raw form of `midi_input_port_create_with_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block_raw_status(
-  client : UInt32,
-  port_name : S,
-  read_block : @Objc2Runtime.Block,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block_raw_status(client : UInt, port_name : S, read_block : @Objc2Runtime.Block) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_input_port_create_with_block_raw_status", b"MIDIInputPortCreateWithBlock",
-  )
-  let objc2_r = objc2_ffi_midi_input_port_create_with_block(
-    client.reinterpret_as_int(),
-    port_name,
-    read_block,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  @Objc2Runtime.require_symbol("midi_input_port_create_with_block_raw_status", b"MIDIInputPortCreateWithBlock")
+  let objc2_r = objc2_ffi_midi_input_port_create_with_block(client.reinterpret_as_int(), port_name, read_block)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -15754,30 +9614,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block_raw_sta
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_input_port_create_with_block_raw_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block_raw(
-  client : UInt32,
-  port_name : S,
-  read_block : @Objc2Runtime.Block,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_input_port_create_with_block_raw(client : UInt, port_name : S, read_block : @Objc2Runtime.Block) -> UInt raise {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_input_port_create_with_block_raw", b"MIDIInputPortCreateWithBlock",
-  )
-  let (objc2_s, objc2_r0) = midi_input_port_create_with_block_raw_status(
-    client, port_name, read_block,
-  )
+  @Objc2Runtime.require_symbol("midi_input_port_create_with_block_raw", b"MIDIInputPortCreateWithBlock")
+  let (objc2_s, objc2_r0) = midi_input_port_create_with_block_raw_status(client, port_name, read_block)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
 #borrow(port_name)
-extern "C" fn objc2_ffi_midi_output_port_create(
-  client : Int32,
-  port_name : @CoreFoundation.CFString,
-) -> Int32 = "objc2_MIDIOutputPortCreate"
+extern "C" fn objc2_ffi_midi_output_port_create(client : Int32, port_name : @CoreFoundation.CFString) -> Int32 = "objc2_MIDIOutputPortCreate"
 
-///|
 /// Creates an output port through which the client may send
 ///         outgoing MIDI messages to any MIDI destination.
 ///
@@ -15800,19 +9648,11 @@ extern "C" fn objc2_ffi_midi_output_port_create(
 ///   multiple simultaneous MIDI streams to the same destination.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midioutputportcreate(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_output_port_create_status(
-  client : UInt32,
-  port_name : S,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_output_port_create_status(client : UInt, port_name : S) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_output_port_create_status", b"MIDIOutputPortCreate",
-  )
-  let objc2_r = objc2_ffi_midi_output_port_create(
-    client.reinterpret_as_int(),
-    port_name,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  @Objc2Runtime.require_symbol("midi_output_port_create_status", b"MIDIOutputPortCreate")
+  let objc2_r = objc2_ffi_midi_output_port_create(client.reinterpret_as_int(), port_name)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -15840,14 +9680,9 @@ pub fn[S : @CoreFoundation.AsCFString] midi_output_port_create_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midioutputportcreate(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_output_port_create_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_output_port_create(
-  client : UInt32,
-  port_name : S,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_output_port_create(client : UInt, port_name : S) -> UInt raise {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_output_port_create", b"MIDIOutputPortCreate",
-  )
+  @Objc2Runtime.require_symbol("midi_output_port_create", b"MIDIOutputPortCreate")
   let (objc2_s, objc2_r0) = midi_output_port_create_status(client, port_name)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
@@ -15856,7 +9691,6 @@ pub fn[S : @CoreFoundation.AsCFString] midi_output_port_create(
 ///|
 extern "C" fn objc2_ffi_midi_port_dispose(port : Int32) -> Int32 = "objc2_MIDIPortDispose"
 
-///|
 /// Disposes a MIDIPort object.
 ///
 /// Parameters:
@@ -15870,9 +9704,7 @@ extern "C" fn objc2_ffi_midi_port_dispose(port : Int32) -> Int32 = "objc2_MIDIPo
 ///   client's ports are automatically disposed at that time.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiportdispose(_:)
-pub fn midi_port_dispose_status(
-  port : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn midi_port_dispose_status(port : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_port_dispose_status", b"MIDIPortDispose")
   objc2_ffi_midi_port_dispose(port.reinterpret_as_int())
 }
@@ -15893,23 +9725,15 @@ pub fn midi_port_dispose_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiportdispose(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_port_dispose_status` returns the raw code.
-pub fn midi_port_dispose(port : UInt32) -> Unit raise {
+pub fn midi_port_dispose(port : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_port_dispose", b"MIDIPortDispose")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_port_dispose_status(port),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_port_dispose_status(port))
 }
 
 ///|
 #borrow(conn_ref_con)
-extern "C" fn objc2_ffi_midi_port_connect_source(
-  port : Int32,
-  source : Int32,
-  conn_ref_con : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDIPortConnectSource"
+extern "C" fn objc2_ffi_midi_port_connect_source(port : Int32, source : Int32, conn_ref_con : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDIPortConnectSource"
 
-///|
 /// Establishes a connection from a source to a client's input port.
 ///
 /// Parameters:
@@ -15925,19 +9749,9 @@ extern "C" fn objc2_ffi_midi_port_connect_source(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiportconnectsource(_:_:_:)
-pub fn midi_port_connect_source_status(
-  port : UInt32,
-  source : UInt32,
-  conn_ref_con : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_port_connect_source_status", b"MIDIPortConnectSource",
-  )
-  objc2_ffi_midi_port_connect_source(
-    port.reinterpret_as_int(),
-    source.reinterpret_as_int(),
-    conn_ref_con,
-  )
+pub fn midi_port_connect_source_status(port : UInt, source : UInt, conn_ref_con : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_port_connect_source_status", b"MIDIPortConnectSource")
+  objc2_ffi_midi_port_connect_source(port.reinterpret_as_int(), source.reinterpret_as_int(), conn_ref_con)
 }
 
 ///|
@@ -15958,27 +9772,14 @@ pub fn midi_port_connect_source_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiportconnectsource(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_port_connect_source_status` returns the raw code.
-pub fn midi_port_connect_source(
-  port : UInt32,
-  source : UInt32,
-  conn_ref_con : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_port_connect_source", b"MIDIPortConnectSource",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_port_connect_source_status(port, source, conn_ref_con),
-  )
+pub fn midi_port_connect_source(port : UInt, source : UInt, conn_ref_con : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_port_connect_source", b"MIDIPortConnectSource")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_port_connect_source_status(port, source, conn_ref_con))
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_port_disconnect_source(
-  port : Int32,
-  source : Int32,
-) -> Int32 = "objc2_MIDIPortDisconnectSource"
+extern "C" fn objc2_ffi_midi_port_disconnect_source(port : Int32, source : Int32) -> Int32 = "objc2_MIDIPortDisconnectSource"
 
-///|
 /// Closes a previously-established source-to-input port
 ///         connection.
 ///
@@ -15992,17 +9793,9 @@ extern "C" fn objc2_ffi_midi_port_disconnect_source(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiportdisconnectsource(_:_:)
-pub fn midi_port_disconnect_source_status(
-  port : UInt32,
-  source : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_port_disconnect_source_status", b"MIDIPortDisconnectSource",
-  )
-  objc2_ffi_midi_port_disconnect_source(
-    port.reinterpret_as_int(),
-    source.reinterpret_as_int(),
-  )
+pub fn midi_port_disconnect_source_status(port : UInt, source : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_port_disconnect_source_status", b"MIDIPortDisconnectSource")
+  objc2_ffi_midi_port_disconnect_source(port.reinterpret_as_int(), source.reinterpret_as_int())
 }
 
 ///|
@@ -16021,23 +9814,14 @@ pub fn midi_port_disconnect_source_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiportdisconnectsource(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_port_disconnect_source_status` returns the raw code.
-pub fn midi_port_disconnect_source(
-  port : UInt32,
-  source : UInt32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_port_disconnect_source", b"MIDIPortDisconnectSource",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_port_disconnect_source_status(port, source),
-  )
+pub fn midi_port_disconnect_source(port : UInt, source : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_port_disconnect_source", b"MIDIPortDisconnectSource")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_port_disconnect_source_status(port, source))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_get_number_of_devices() -> Int64 = "objc2_MIDIGetNumberOfDevices"
 
-///|
 /// Returns the number of devices in the system.
 ///
 /// Returns: The number of devices in the system, or 0 if an error
@@ -16045,16 +9829,13 @@ extern "C" fn objc2_ffi_midi_get_number_of_devices() -> Int64 = "objc2_MIDIGetNu
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetnumberofdevices()
 pub fn midi_get_number_of_devices() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_get_number_of_devices", b"MIDIGetNumberOfDevices",
-  )
-  objc2_ffi_midi_get_number_of_devices().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("midi_get_number_of_devices", b"MIDIGetNumberOfDevices")
+  (objc2_ffi_midi_get_number_of_devices()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_get_device(device_index0 : Int64) -> Int32 = "objc2_MIDIGetDevice"
 
-///|
 /// Returns one of the devices in the system.
 ///
 /// Parameters:
@@ -16080,19 +9861,14 @@ extern "C" fn objc2_ffi_midi_get_device(device_index0 : Int64) -> Int32 = "objc2
 ///   entities to locate endpoints.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetdevice(_:)
-pub fn midi_get_device(
-  device_index0 : UInt64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn midi_get_device(device_index0 : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_get_device", b"MIDIGetDevice")
-  objc2_ffi_midi_get_device(device_index0.reinterpret_as_int64()).reinterpret_as_uint()
+  (objc2_ffi_midi_get_device(device_index0.reinterpret_as_int64())).reinterpret_as_uint()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_device_get_number_of_entities(
-  device : Int32,
-) -> Int64 = "objc2_MIDIDeviceGetNumberOfEntities"
+extern "C" fn objc2_ffi_midi_device_get_number_of_entities(device : Int32) -> Int64 = "objc2_MIDIDeviceGetNumberOfEntities"
 
-///|
 /// Returns the number of entities in a given device.
 ///
 /// Parameters:
@@ -16103,22 +9879,14 @@ extern "C" fn objc2_ffi_midi_device_get_number_of_entities(
 ///         error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicegetnumberofentities(_:)
-pub fn midi_device_get_number_of_entities(
-  device : UInt32,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_device_get_number_of_entities", b"MIDIDeviceGetNumberOfEntities",
-  )
-  objc2_ffi_midi_device_get_number_of_entities(device.reinterpret_as_int()).reinterpret_as_uint64()
+pub fn midi_device_get_number_of_entities(device : UInt) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_device_get_number_of_entities", b"MIDIDeviceGetNumberOfEntities")
+  (objc2_ffi_midi_device_get_number_of_entities(device.reinterpret_as_int())).reinterpret_as_uint64()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_device_get_entity(
-  device : Int32,
-  entity_index0 : Int64,
-) -> Int32 = "objc2_MIDIDeviceGetEntity"
+extern "C" fn objc2_ffi_midi_device_get_entity(device : Int32, entity_index0 : Int64) -> Int32 = "objc2_MIDIDeviceGetEntity"
 
-///|
 /// Returns one of a given device's entities.
 ///
 /// Parameters:
@@ -16131,23 +9899,14 @@ extern "C" fn objc2_ffi_midi_device_get_entity(
 /// Returns: A reference to an entity, or NULL if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicegetentity(_:_:)
-pub fn midi_device_get_entity(
-  device : UInt32,
-  entity_index0 : UInt64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn midi_device_get_entity(device : UInt, entity_index0 : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_device_get_entity", b"MIDIDeviceGetEntity")
-  objc2_ffi_midi_device_get_entity(
-    device.reinterpret_as_int(),
-    entity_index0.reinterpret_as_int64(),
-  ).reinterpret_as_uint()
+  (objc2_ffi_midi_device_get_entity(device.reinterpret_as_int(), entity_index0.reinterpret_as_int64())).reinterpret_as_uint()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_entity_get_number_of_sources(
-  entity : Int32,
-) -> Int64 = "objc2_MIDIEntityGetNumberOfSources"
+extern "C" fn objc2_ffi_midi_entity_get_number_of_sources(entity : Int32) -> Int64 = "objc2_MIDIEntityGetNumberOfSources"
 
-///|
 /// Returns the number of sources in a given entity.
 ///
 /// Parameters:
@@ -16158,22 +9917,14 @@ extern "C" fn objc2_ffi_midi_entity_get_number_of_sources(
 ///         error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midientitygetnumberofsources(_:)
-pub fn midi_entity_get_number_of_sources(
-  entity : UInt32,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_entity_get_number_of_sources", b"MIDIEntityGetNumberOfSources",
-  )
-  objc2_ffi_midi_entity_get_number_of_sources(entity.reinterpret_as_int()).reinterpret_as_uint64()
+pub fn midi_entity_get_number_of_sources(entity : UInt) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_entity_get_number_of_sources", b"MIDIEntityGetNumberOfSources")
+  (objc2_ffi_midi_entity_get_number_of_sources(entity.reinterpret_as_int())).reinterpret_as_uint64()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_entity_get_source(
-  entity : Int32,
-  source_index0 : Int64,
-) -> Int32 = "objc2_MIDIEntityGetSource"
+extern "C" fn objc2_ffi_midi_entity_get_source(entity : Int32, source_index0 : Int64) -> Int32 = "objc2_MIDIEntityGetSource"
 
-///|
 /// Returns one of a given entity's sources.
 ///
 /// Parameters:
@@ -16186,23 +9937,14 @@ extern "C" fn objc2_ffi_midi_entity_get_source(
 /// Returns: A reference to a source, or NULL if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midientitygetsource(_:_:)
-pub fn midi_entity_get_source(
-  entity : UInt32,
-  source_index0 : UInt64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn midi_entity_get_source(entity : UInt, source_index0 : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_entity_get_source", b"MIDIEntityGetSource")
-  objc2_ffi_midi_entity_get_source(
-    entity.reinterpret_as_int(),
-    source_index0.reinterpret_as_int64(),
-  ).reinterpret_as_uint()
+  (objc2_ffi_midi_entity_get_source(entity.reinterpret_as_int(), source_index0.reinterpret_as_int64())).reinterpret_as_uint()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_entity_get_number_of_destinations(
-  entity : Int32,
-) -> Int64 = "objc2_MIDIEntityGetNumberOfDestinations"
+extern "C" fn objc2_ffi_midi_entity_get_number_of_destinations(entity : Int32) -> Int64 = "objc2_MIDIEntityGetNumberOfDestinations"
 
-///|
 /// Returns the number of destinations in a given entity.
 ///
 /// Parameters:
@@ -16213,22 +9955,14 @@ extern "C" fn objc2_ffi_midi_entity_get_number_of_destinations(
 ///         if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midientitygetnumberofdestinations(_:)
-pub fn midi_entity_get_number_of_destinations(
-  entity : UInt32,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_entity_get_number_of_destinations", b"MIDIEntityGetNumberOfDestinations",
-  )
-  objc2_ffi_midi_entity_get_number_of_destinations(entity.reinterpret_as_int()).reinterpret_as_uint64()
+pub fn midi_entity_get_number_of_destinations(entity : UInt) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_entity_get_number_of_destinations", b"MIDIEntityGetNumberOfDestinations")
+  (objc2_ffi_midi_entity_get_number_of_destinations(entity.reinterpret_as_int())).reinterpret_as_uint64()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_entity_get_destination(
-  entity : Int32,
-  dest_index0 : Int64,
-) -> Int32 = "objc2_MIDIEntityGetDestination"
+extern "C" fn objc2_ffi_midi_entity_get_destination(entity : Int32, dest_index0 : Int64) -> Int32 = "objc2_MIDIEntityGetDestination"
 
-///|
 /// Returns one of a given entity's destinations.
 ///
 /// Parameters:
@@ -16241,23 +9975,14 @@ extern "C" fn objc2_ffi_midi_entity_get_destination(
 /// Returns: A reference to a destination, or NULL if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midientitygetdestination(_:_:)
-pub fn midi_entity_get_destination(
-  entity : UInt32,
-  dest_index0 : UInt64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_entity_get_destination", b"MIDIEntityGetDestination",
-  )
-  objc2_ffi_midi_entity_get_destination(
-    entity.reinterpret_as_int(),
-    dest_index0.reinterpret_as_int64(),
-  ).reinterpret_as_uint()
+pub fn midi_entity_get_destination(entity : UInt, dest_index0 : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_entity_get_destination", b"MIDIEntityGetDestination")
+  (objc2_ffi_midi_entity_get_destination(entity.reinterpret_as_int(), dest_index0.reinterpret_as_int64())).reinterpret_as_uint()
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_entity_get_device(in_entity : Int32) -> Int32 = "objc2_MIDIEntityGetDevice"
 
-///|
 /// Returns an entity's device.
 ///
 /// Parameters:
@@ -16267,14 +9992,10 @@ extern "C" fn objc2_ffi_midi_entity_get_device(in_entity : Int32) -> Int32 = "ob
 ///   On successful return, the entity's owning device.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midientitygetdevice(_:_:)
-pub fn midi_entity_get_device_status(
-  in_entity : UInt32,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_entity_get_device_status", b"MIDIEntityGetDevice",
-  )
+pub fn midi_entity_get_device_status(in_entity : UInt) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_entity_get_device_status", b"MIDIEntityGetDevice")
   let objc2_r = objc2_ffi_midi_entity_get_device(in_entity.reinterpret_as_int())
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -16289,7 +10010,7 @@ pub fn midi_entity_get_device_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midientitygetdevice(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_entity_get_device_status` returns the raw code first.
-pub fn midi_entity_get_device(in_entity : UInt32) -> UInt32 raise {
+pub fn midi_entity_get_device(in_entity : UInt) -> UInt raise {
   @Objc2Runtime.require_symbol("midi_entity_get_device", b"MIDIEntityGetDevice")
   let (objc2_s, objc2_r0) = midi_entity_get_device_status(in_entity)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -16299,7 +10020,6 @@ pub fn midi_entity_get_device(in_entity : UInt32) -> UInt32 raise {
 ///|
 extern "C" fn objc2_ffi_midi_get_number_of_sources() -> Int64 = "objc2_MIDIGetNumberOfSources"
 
-///|
 /// Returns the number of sources in the system.
 ///
 /// Returns: The number of sources in the system, or 0 if an error
@@ -16307,16 +10027,13 @@ extern "C" fn objc2_ffi_midi_get_number_of_sources() -> Int64 = "objc2_MIDIGetNu
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetnumberofsources()
 pub fn midi_get_number_of_sources() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_get_number_of_sources", b"MIDIGetNumberOfSources",
-  )
-  objc2_ffi_midi_get_number_of_sources().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("midi_get_number_of_sources", b"MIDIGetNumberOfSources")
+  (objc2_ffi_midi_get_number_of_sources()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_get_source(source_index0 : Int64) -> Int32 = "objc2_MIDIGetSource"
 
-///|
 /// Returns one of the sources in the system.
 ///
 /// Parameters:
@@ -16327,17 +10044,14 @@ extern "C" fn objc2_ffi_midi_get_source(source_index0 : Int64) -> Int32 = "objc2
 /// Returns: A reference to a source, or NULL if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetsource(_:)
-pub fn midi_get_source(
-  source_index0 : UInt64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn midi_get_source(source_index0 : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_get_source", b"MIDIGetSource")
-  objc2_ffi_midi_get_source(source_index0.reinterpret_as_int64()).reinterpret_as_uint()
+  (objc2_ffi_midi_get_source(source_index0.reinterpret_as_int64())).reinterpret_as_uint()
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_get_number_of_destinations() -> Int64 = "objc2_MIDIGetNumberOfDestinations"
 
-///|
 /// Returns the number of destinations in the system.
 ///
 /// Returns: The number of destinations in the system, or 0 if an error
@@ -16345,16 +10059,13 @@ extern "C" fn objc2_ffi_midi_get_number_of_destinations() -> Int64 = "objc2_MIDI
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetnumberofdestinations()
 pub fn midi_get_number_of_destinations() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_get_number_of_destinations", b"MIDIGetNumberOfDestinations",
-  )
-  objc2_ffi_midi_get_number_of_destinations().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("midi_get_number_of_destinations", b"MIDIGetNumberOfDestinations")
+  (objc2_ffi_midi_get_number_of_destinations()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_get_destination(dest_index0 : Int64) -> Int32 = "objc2_MIDIGetDestination"
 
-///|
 /// Returns one of the destinations in the system.
 ///
 /// Parameters:
@@ -16365,17 +10076,14 @@ extern "C" fn objc2_ffi_midi_get_destination(dest_index0 : Int64) -> Int32 = "ob
 /// Returns: A reference to a destination, or NULL if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetdestination(_:)
-pub fn midi_get_destination(
-  dest_index0 : UInt64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn midi_get_destination(dest_index0 : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_get_destination", b"MIDIGetDestination")
-  objc2_ffi_midi_get_destination(dest_index0.reinterpret_as_int64()).reinterpret_as_uint()
+  (objc2_ffi_midi_get_destination(dest_index0.reinterpret_as_int64())).reinterpret_as_uint()
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_endpoint_get_entity(in_endpoint : Int32) -> Int32 = "objc2_MIDIEndpointGetEntity"
 
-///|
 /// Returns an endpoint's entity.
 ///
 /// Parameters:
@@ -16387,16 +10095,10 @@ extern "C" fn objc2_ffi_midi_endpoint_get_entity(in_endpoint : Int32) -> Int32 =
 ///   Virtual sources and destinations don't have entities.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiendpointgetentity(_:_:)
-pub fn midi_endpoint_get_entity_status(
-  in_endpoint : UInt32,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_endpoint_get_entity_status", b"MIDIEndpointGetEntity",
-  )
-  let objc2_r = objc2_ffi_midi_endpoint_get_entity(
-    in_endpoint.reinterpret_as_int(),
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+pub fn midi_endpoint_get_entity_status(in_endpoint : UInt) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_endpoint_get_entity_status", b"MIDIEndpointGetEntity")
+  let objc2_r = objc2_ffi_midi_endpoint_get_entity(in_endpoint.reinterpret_as_int())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -16413,10 +10115,8 @@ pub fn midi_endpoint_get_entity_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiendpointgetentity(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_endpoint_get_entity_status` returns the raw code first.
-pub fn midi_endpoint_get_entity(in_endpoint : UInt32) -> UInt32 raise {
-  @Objc2Runtime.require_symbol(
-    "midi_endpoint_get_entity", b"MIDIEndpointGetEntity",
-  )
+pub fn midi_endpoint_get_entity(in_endpoint : UInt) -> UInt raise {
+  @Objc2Runtime.require_symbol("midi_endpoint_get_entity", b"MIDIEndpointGetEntity")
   let (objc2_s, objc2_r0) = midi_endpoint_get_entity_status(in_endpoint)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
@@ -16457,53 +10157,23 @@ pub fn midi_endpoint_get_entity(in_endpoint : UInt32) -> UInt32 raise {
 ///   received.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididestinationcreatewithprotocol(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol(
-  client : UInt32,
-  name : S,
-  protocol : MIDIProtocolID,
-  read_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol(client : UInt, name : S, protocol : MIDIProtocolID, read_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt raise {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_destination_create_with_protocol", b"MIDIDestinationCreateWithProtocol",
-  )
-  midi_destination_create_with_protocol_raw(
-    client,
-    name,
-    protocol,
-    objc2_blk_v_of_ptr_ptr(read_block).unwrap(),
-  )
+  @Objc2Runtime.require_symbol("midi_destination_create_with_protocol", b"MIDIDestinationCreateWithProtocol")
+  midi_destination_create_with_protocol_raw(client, name, protocol, objc2_blk_v_of_ptr_ptr(read_block).unwrap())
 }
 
 ///|
 #borrow(name, read_block)
-extern "C" fn objc2_ffi_midi_destination_create_with_protocol(
-  client : Int32,
-  name : @CoreFoundation.CFString,
-  protocol : Int32,
-  read_block : @Objc2Runtime.Block,
-) -> Int32 = "objc2_MIDIDestinationCreateWithProtocol"
+extern "C" fn objc2_ffi_midi_destination_create_with_protocol(client : Int32, name : @CoreFoundation.CFString, protocol : Int32, read_block : @Objc2Runtime.Block) -> Int32 = "objc2_MIDIDestinationCreateWithProtocol"
 
-///|
 /// Raw form of `midi_destination_create_with_protocol`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol_raw_status(
-  client : UInt32,
-  name : S,
-  protocol : MIDIProtocolID,
-  read_block : @Objc2Runtime.Block,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol_raw_status(client : UInt, name : S, protocol : MIDIProtocolID, read_block : @Objc2Runtime.Block) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_destination_create_with_protocol_raw_status", b"MIDIDestinationCreateWithProtocol",
-  )
-  let objc2_r = objc2_ffi_midi_destination_create_with_protocol(
-    client.reinterpret_as_int(),
-    name,
-    @Objc2Runtime.enum_to_i32(protocol),
-    read_block,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  @Objc2Runtime.require_symbol("midi_destination_create_with_protocol_raw_status", b"MIDIDestinationCreateWithProtocol")
+  let objc2_r = objc2_ffi_midi_destination_create_with_protocol(client.reinterpret_as_int(), name, @Objc2Runtime.enum_to_i32(protocol), read_block)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -16511,33 +10181,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol_raw
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_destination_create_with_protocol_raw_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol_raw(
-  client : UInt32,
-  name : S,
-  protocol : MIDIProtocolID,
-  read_block : @Objc2Runtime.Block,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_protocol_raw(client : UInt, name : S, protocol : MIDIProtocolID, read_block : @Objc2Runtime.Block) -> UInt raise {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_destination_create_with_protocol_raw", b"MIDIDestinationCreateWithProtocol",
-  )
-  let (objc2_s, objc2_r0) = midi_destination_create_with_protocol_raw_status(
-    client, name, protocol, read_block,
-  )
+  @Objc2Runtime.require_symbol("midi_destination_create_with_protocol_raw", b"MIDIDestinationCreateWithProtocol")
+  let (objc2_s, objc2_r0) = midi_destination_create_with_protocol_raw_status(client, name, protocol, read_block)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
 #borrow(name, read_proc, ref_con)
-extern "C" fn objc2_ffi_midi_destination_create(
-  client : Int32,
-  name : @CoreFoundation.CFString,
-  read_proc : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDIDestinationCreate"
+extern "C" fn objc2_ffi_midi_destination_create(client : Int32, name : @CoreFoundation.CFString, read_proc : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDIDestinationCreate"
 
-///|
 /// Creates a virtual destination in a client.
 ///
 /// Parameters:
@@ -16571,23 +10226,11 @@ extern "C" fn objc2_ffi_midi_destination_create(
 ///   received.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididestinationcreate(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_status(
-  client : UInt32,
-  name : S,
-  read_proc : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_status(client : UInt, name : S, read_proc : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_destination_create_status", b"MIDIDestinationCreate",
-  )
-  let objc2_r = objc2_ffi_midi_destination_create(
-    client.reinterpret_as_int(),
-    name,
-    read_proc,
-    ref_con,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  @Objc2Runtime.require_symbol("midi_destination_create_status", b"MIDIDestinationCreate")
+  let objc2_r = objc2_ffi_midi_destination_create(client.reinterpret_as_int(), name, read_proc, ref_con)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -16626,19 +10269,10 @@ pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/mididestinationcreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_destination_create_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_destination_create(
-  client : UInt32,
-  name : S,
-  read_proc : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create(client : UInt, name : S, read_proc : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> UInt raise {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_destination_create", b"MIDIDestinationCreate",
-  )
-  let (objc2_s, objc2_r0) = midi_destination_create_status(
-    client, name, read_proc, ref_con,
-  )
+  @Objc2Runtime.require_symbol("midi_destination_create", b"MIDIDestinationCreate")
+  let (objc2_s, objc2_r0) = midi_destination_create_status(client, name, read_proc, ref_con)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
@@ -16675,48 +10309,23 @@ pub fn[S : @CoreFoundation.AsCFString] midi_destination_create(
 ///   received.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididestinationcreatewithblock(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block(
-  client : UInt32,
-  name : S,
-  read_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block(client : UInt, name : S, read_block : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> UInt raise {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_destination_create_with_block", b"MIDIDestinationCreateWithBlock",
-  )
-  midi_destination_create_with_block_raw(
-    client,
-    name,
-    objc2_blk_v_of_ptr_ptr(read_block).unwrap(),
-  )
+  @Objc2Runtime.require_symbol("midi_destination_create_with_block", b"MIDIDestinationCreateWithBlock")
+  midi_destination_create_with_block_raw(client, name, objc2_blk_v_of_ptr_ptr(read_block).unwrap())
 }
 
 ///|
 #borrow(name, read_block)
-extern "C" fn objc2_ffi_midi_destination_create_with_block(
-  client : Int32,
-  name : @CoreFoundation.CFString,
-  read_block : @Objc2Runtime.Block,
-) -> Int32 = "objc2_MIDIDestinationCreateWithBlock"
+extern "C" fn objc2_ffi_midi_destination_create_with_block(client : Int32, name : @CoreFoundation.CFString, read_block : @Objc2Runtime.Block) -> Int32 = "objc2_MIDIDestinationCreateWithBlock"
 
-///|
 /// Raw form of `midi_destination_create_with_block`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block_raw_status(
-  client : UInt32,
-  name : S,
-  read_block : @Objc2Runtime.Block,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block_raw_status(client : UInt, name : S, read_block : @Objc2Runtime.Block) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_destination_create_with_block_raw_status", b"MIDIDestinationCreateWithBlock",
-  )
-  let objc2_r = objc2_ffi_midi_destination_create_with_block(
-    client.reinterpret_as_int(),
-    name,
-    read_block,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  @Objc2Runtime.require_symbol("midi_destination_create_with_block_raw_status", b"MIDIDestinationCreateWithBlock")
+  let objc2_r = objc2_ffi_midi_destination_create_with_block(client.reinterpret_as_int(), name, read_block)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -16724,31 +10333,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block_raw_st
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_destination_create_with_block_raw_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block_raw(
-  client : UInt32,
-  name : S,
-  read_block : @Objc2Runtime.Block,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_destination_create_with_block_raw(client : UInt, name : S, read_block : @Objc2Runtime.Block) -> UInt raise {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_destination_create_with_block_raw", b"MIDIDestinationCreateWithBlock",
-  )
-  let (objc2_s, objc2_r0) = midi_destination_create_with_block_raw_status(
-    client, name, read_block,
-  )
+  @Objc2Runtime.require_symbol("midi_destination_create_with_block_raw", b"MIDIDestinationCreateWithBlock")
+  let (objc2_s, objc2_r0) = midi_destination_create_with_block_raw_status(client, name, read_block)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_midi_source_create_with_protocol(
-  client : Int32,
-  name : @CoreFoundation.CFString,
-  protocol : Int32,
-) -> Int32 = "objc2_MIDISourceCreateWithProtocol"
+extern "C" fn objc2_ffi_midi_source_create_with_protocol(client : Int32, name : @CoreFoundation.CFString, protocol : Int32) -> Int32 = "objc2_MIDISourceCreateWithProtocol"
 
-///|
 /// Creates a virtual source in a client.
 ///
 /// Parameters:
@@ -16778,21 +10374,11 @@ extern "C" fn objc2_ffi_midi_source_create_with_protocol(
 /// persistent references to your virtual source more easily.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisourcecreatewithprotocol(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_source_create_with_protocol_status(
-  client : UInt32,
-  name : S,
-  protocol : MIDIProtocolID,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_source_create_with_protocol_status(client : UInt, name : S, protocol : MIDIProtocolID) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_source_create_with_protocol_status", b"MIDISourceCreateWithProtocol",
-  )
-  let objc2_r = objc2_ffi_midi_source_create_with_protocol(
-    client.reinterpret_as_int(),
-    name,
-    @Objc2Runtime.enum_to_i32(protocol),
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  @Objc2Runtime.require_symbol("midi_source_create_with_protocol_status", b"MIDISourceCreateWithProtocol")
+  let objc2_r = objc2_ffi_midi_source_create_with_protocol(client.reinterpret_as_int(), name, @Objc2Runtime.enum_to_i32(protocol))
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -16827,30 +10413,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_source_create_with_protocol_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisourcecreatewithprotocol(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_source_create_with_protocol_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_source_create_with_protocol(
-  client : UInt32,
-  name : S,
-  protocol : MIDIProtocolID,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_source_create_with_protocol(client : UInt, name : S, protocol : MIDIProtocolID) -> UInt raise {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_source_create_with_protocol", b"MIDISourceCreateWithProtocol",
-  )
-  let (objc2_s, objc2_r0) = midi_source_create_with_protocol_status(
-    client, name, protocol,
-  )
+  @Objc2Runtime.require_symbol("midi_source_create_with_protocol", b"MIDISourceCreateWithProtocol")
+  let (objc2_s, objc2_r0) = midi_source_create_with_protocol_status(client, name, protocol)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_midi_source_create(
-  client : Int32,
-  name : @CoreFoundation.CFString,
-) -> Int32 = "objc2_MIDISourceCreate"
+extern "C" fn objc2_ffi_midi_source_create(client : Int32, name : @CoreFoundation.CFString) -> Int32 = "objc2_MIDISourceCreate"
 
-///|
 /// Creates a virtual source in a client.
 ///
 /// Parameters:
@@ -16876,14 +10450,11 @@ extern "C" fn objc2_ffi_midi_source_create(
 ///   persistent references to your virtual source more easily.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisourcecreate(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_source_create_status(
-  client : UInt32,
-  name : S,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_source_create_status(client : UInt, name : S) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("midi_source_create_status", b"MIDISourceCreate")
   let objc2_r = objc2_ffi_midi_source_create(client.reinterpret_as_int(), name)
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -16914,10 +10485,7 @@ pub fn[S : @CoreFoundation.AsCFString] midi_source_create_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisourcecreate(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_source_create_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_source_create(
-  client : UInt32,
-  name : S,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_source_create(client : UInt, name : S) -> UInt raise {
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("midi_source_create", b"MIDISourceCreate")
   let (objc2_s, objc2_r0) = midi_source_create_status(client, name)
@@ -16928,7 +10496,6 @@ pub fn[S : @CoreFoundation.AsCFString] midi_source_create(
 ///|
 extern "C" fn objc2_ffi_midi_endpoint_dispose(endpt : Int32) -> Int32 = "objc2_MIDIEndpointDispose"
 
-///|
 /// Disposes a virtual source or destination your client created.
 ///
 /// Parameters:
@@ -16938,12 +10505,8 @@ extern "C" fn objc2_ffi_midi_endpoint_dispose(endpt : Int32) -> Int32 = "objc2_M
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiendpointdispose(_:)
-pub fn midi_endpoint_dispose_status(
-  endpt : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_endpoint_dispose_status", b"MIDIEndpointDispose",
-  )
+pub fn midi_endpoint_dispose_status(endpt : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_endpoint_dispose_status", b"MIDIEndpointDispose")
   objc2_ffi_midi_endpoint_dispose(endpt.reinterpret_as_int())
 }
 
@@ -16959,18 +10522,14 @@ pub fn midi_endpoint_dispose_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiendpointdispose(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_endpoint_dispose_status` returns the raw code.
-pub fn midi_endpoint_dispose(endpt : UInt32) -> Unit raise {
+pub fn midi_endpoint_dispose(endpt : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_endpoint_dispose", b"MIDIEndpointDispose")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_endpoint_dispose_status(endpt),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_endpoint_dispose_status(endpt))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_get_number_of_external_devices() -> Int64 = "objc2_MIDIGetNumberOfExternalDevices"
 
-///|
 /// Returns the number of external MIDI devices in the system.
 ///
 /// Returns: The number of external devices in the system, or 0 if an error
@@ -16982,18 +10541,13 @@ extern "C" fn objc2_ffi_midi_get_number_of_external_devices() -> Int64 = "objc2_
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetnumberofexternaldevices()
 pub fn midi_get_number_of_external_devices() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_get_number_of_external_devices", b"MIDIGetNumberOfExternalDevices",
-  )
-  objc2_ffi_midi_get_number_of_external_devices().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("midi_get_number_of_external_devices", b"MIDIGetNumberOfExternalDevices")
+  (objc2_ffi_midi_get_number_of_external_devices()).reinterpret_as_uint64()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_get_external_device(
-  device_index0 : Int64,
-) -> Int32 = "objc2_MIDIGetExternalDevice"
+extern "C" fn objc2_ffi_midi_get_external_device(device_index0 : Int64) -> Int32 = "objc2_MIDIGetExternalDevice"
 
-///|
 /// Returns one of the external devices in the system.
 ///
 /// Parameters:
@@ -17006,23 +10560,15 @@ extern "C" fn objc2_ffi_midi_get_external_device(
 ///   Use this to enumerate the external devices in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetexternaldevice(_:)
-pub fn midi_get_external_device(
-  device_index0 : UInt64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_get_external_device", b"MIDIGetExternalDevice",
-  )
-  objc2_ffi_midi_get_external_device(device_index0.reinterpret_as_int64()).reinterpret_as_uint()
+pub fn midi_get_external_device(device_index0 : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_get_external_device", b"MIDIGetExternalDevice")
+  (objc2_ffi_midi_get_external_device(device_index0.reinterpret_as_int64())).reinterpret_as_uint()
 }
 
 ///|
 #borrow(property_id)
-extern "C" fn objc2_ffi_midi_object_get_integer_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-) -> Int32 = "objc2_MIDIObjectGetIntegerProperty"
+extern "C" fn objc2_ffi_midi_object_get_integer_property(obj : Int32, property_id : @CoreFoundation.CFString) -> Int32 = "objc2_MIDIObjectGetIntegerProperty"
 
-///|
 /// Gets an object's integer-type property.
 ///
 /// Parameters:
@@ -17038,18 +10584,10 @@ extern "C" fn objc2_ffi_midi_object_get_integer_property(
 ///   (See the MIDIObjectRef documentation for information about properties.)
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetintegerproperty(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_object_get_integer_property_status(
-  obj : UInt32,
-  property_id : S,
-) -> (Int32, Int32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_integer_property_status(obj : UInt, property_id : S) -> (Int32, Int32) raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_integer_property_status", b"MIDIObjectGetIntegerProperty",
-  )
-  let objc2_r = objc2_ffi_midi_object_get_integer_property(
-    obj.reinterpret_as_int(),
-    property_id,
-  )
+  @Objc2Runtime.require_symbol("midi_object_get_integer_property_status", b"MIDIObjectGetIntegerProperty")
+  let objc2_r = objc2_ffi_midi_object_get_integer_property(obj.reinterpret_as_int(), property_id)
   (objc2_r, @Objc2Runtime.lane_i32(0))
 }
 
@@ -17071,30 +10609,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_object_get_integer_property_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetintegerproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_get_integer_property_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_get_integer_property(
-  obj : UInt32,
-  property_id : S,
-) -> Int32 raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_integer_property(obj : UInt, property_id : S) -> Int32 raise {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_integer_property", b"MIDIObjectGetIntegerProperty",
-  )
-  let (objc2_s, objc2_r0) = midi_object_get_integer_property_status(
-    obj, property_id,
-  )
+  @Objc2Runtime.require_symbol("midi_object_get_integer_property", b"MIDIObjectGetIntegerProperty")
+  let (objc2_s, objc2_r0) = midi_object_get_integer_property_status(obj, property_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
 #borrow(property_id)
-extern "C" fn objc2_ffi_midi_object_set_integer_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-  value : Int32,
-) -> Int32 = "objc2_MIDIObjectSetIntegerProperty"
+extern "C" fn objc2_ffi_midi_object_set_integer_property(obj : Int32, property_id : @CoreFoundation.CFString, value : Int32) -> Int32 = "objc2_MIDIObjectSetIntegerProperty"
 
-///|
 /// Sets an object's integer-type property.
 ///
 /// Parameters:
@@ -17110,20 +10636,10 @@ extern "C" fn objc2_ffi_midi_object_set_integer_property(
 ///   (See the MIDIObjectRef documentation for information about properties.)
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectsetintegerproperty(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_object_set_integer_property_status(
-  obj : UInt32,
-  property_id : S,
-  value : Int32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_set_integer_property_status(obj : UInt, property_id : S, value : Int32) -> Int32 raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_set_integer_property_status", b"MIDIObjectSetIntegerProperty",
-  )
-  objc2_ffi_midi_object_set_integer_property(
-    obj.reinterpret_as_int(),
-    property_id,
-    value,
-  )
+  @Objc2Runtime.require_symbol("midi_object_set_integer_property_status", b"MIDIObjectSetIntegerProperty")
+  objc2_ffi_midi_object_set_integer_property(obj.reinterpret_as_int(), property_id, value)
 }
 
 ///|
@@ -17144,29 +10660,16 @@ pub fn[S : @CoreFoundation.AsCFString] midi_object_set_integer_property_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectsetintegerproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_set_integer_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_set_integer_property(
-  obj : UInt32,
-  property_id : S,
-  value : Int32,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_set_integer_property(obj : UInt, property_id : S, value : Int32) -> Unit raise {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_set_integer_property", b"MIDIObjectSetIntegerProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_object_set_integer_property_status(obj, property_id, value),
-  )
+  @Objc2Runtime.require_symbol("midi_object_set_integer_property", b"MIDIObjectSetIntegerProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_object_set_integer_property_status(obj, property_id, value))
 }
 
 ///|
 #borrow(property_id)
-extern "C" fn objc2_ffi_midi_object_get_string_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_MIDIObjectGetStringProperty"
+extern "C" fn objc2_ffi_midi_object_get_string_property(obj : Int32, property_id : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_MIDIObjectGetStringProperty"
 
-///|
 /// Gets an object's string-type property.
 ///
 /// Parameters:
@@ -17182,26 +10685,15 @@ extern "C" fn objc2_ffi_midi_object_get_string_property(
 ///   (See the MIDIObjectRef documentation for information about properties.)
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetstringproperty(_:_:_:)
-fn objc2_st_midi_object_get_string_property(
-  obj : UInt32,
-  property_id : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString {
-  objc2_ffi_midi_object_get_string_property(
-    obj.reinterpret_as_int(),
-    property_id,
-  )
+fn objc2_st_midi_object_get_string_property(obj : UInt, property_id : @CoreFoundation.CFString) -> @CoreFoundation.CFString {
+  objc2_ffi_midi_object_get_string_property(obj.reinterpret_as_int(), property_id)
 }
 
 ///|
 /// Raw form of `midi_object_get_string_property`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_get_string_property_status(
-  obj : UInt32,
-  property_id : S,
-) -> (Int32, @CoreFoundation.CFString) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_string_property_status(obj : UInt, property_id : S) -> (Int, @CoreFoundation.CFString) raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_string_property_status", b"MIDIObjectGetStringProperty",
-  )
+  @Objc2Runtime.require_symbol("midi_object_get_string_property_status", b"MIDIObjectGetStringProperty")
   let objc2_v = objc2_st_midi_object_get_string_property(obj, property_id)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -17224,30 +10716,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_object_get_string_property_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetstringproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_get_string_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_get_string_property(
-  obj : UInt32,
-  property_id : S,
-) -> @CoreFoundation.CFString raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_string_property(obj : UInt, property_id : S) -> @CoreFoundation.CFString raise {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_string_property", b"MIDIObjectGetStringProperty",
-  )
-  let (objc2_s, objc2_v) = midi_object_get_string_property_status(
-    obj, property_id,
-  )
+  @Objc2Runtime.require_symbol("midi_object_get_string_property", b"MIDIObjectGetStringProperty")
+  let (objc2_s, objc2_v) = midi_object_get_string_property_status(obj, property_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(property_id, str)
-extern "C" fn objc2_ffi_midi_object_set_string_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-  str : @CoreFoundation.CFString,
-) -> Int32 = "objc2_MIDIObjectSetStringProperty"
+extern "C" fn objc2_ffi_midi_object_set_string_property(obj : Int32, property_id : @CoreFoundation.CFString, str : @CoreFoundation.CFString) -> Int32 = "objc2_MIDIObjectSetStringProperty"
 
-///|
 /// Sets an object's string-type property.
 ///
 /// Parameters:
@@ -17263,21 +10743,11 @@ extern "C" fn objc2_ffi_midi_object_set_string_property(
 ///   (See the MIDIObjectRef documentation for information about properties.)
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectsetstringproperty(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_object_set_string_property_status(
-  obj : UInt32,
-  property_id : S,
-  str : S2,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_object_set_string_property_status(obj : UInt, property_id : S, str : S2) -> Int32 raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
   let str = str.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_set_string_property_status", b"MIDIObjectSetStringProperty",
-  )
-  objc2_ffi_midi_object_set_string_property(
-    obj.reinterpret_as_int(),
-    property_id,
-    str,
-  )
+  @Objc2Runtime.require_symbol("midi_object_set_string_property_status", b"MIDIObjectSetStringProperty")
+  objc2_ffi_midi_object_set_string_property(obj.reinterpret_as_int(), property_id, str)
 }
 
 ///|
@@ -17298,30 +10768,17 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_obj
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectsetstringproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_set_string_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_object_set_string_property(
-  obj : UInt32,
-  property_id : S,
-  str : S2,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_object_set_string_property(obj : UInt, property_id : S, str : S2) -> Unit raise {
   let property_id = property_id.as_cfstring()
   let str = str.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_set_string_property", b"MIDIObjectSetStringProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_object_set_string_property_status(obj, property_id, str),
-  )
+  @Objc2Runtime.require_symbol("midi_object_set_string_property", b"MIDIObjectSetStringProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_object_set_string_property_status(obj, property_id, str))
 }
 
 ///|
 #borrow(property_id)
-extern "C" fn objc2_ffi_midi_object_get_data_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFData = "objc2_MIDIObjectGetDataProperty"
+extern "C" fn objc2_ffi_midi_object_get_data_property(obj : Int32, property_id : @CoreFoundation.CFString) -> @CoreFoundation.CFData = "objc2_MIDIObjectGetDataProperty"
 
-///|
 /// Gets an object's data-type property.
 ///
 /// (See the MIDIObjectRef documentation for information
@@ -17338,23 +10795,15 @@ extern "C" fn objc2_ffi_midi_object_get_data_property(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetdataproperty(_:_:_:)
-fn objc2_st_midi_object_get_data_property(
-  obj : UInt32,
-  property_id : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFData {
+fn objc2_st_midi_object_get_data_property(obj : UInt, property_id : @CoreFoundation.CFString) -> @CoreFoundation.CFData {
   objc2_ffi_midi_object_get_data_property(obj.reinterpret_as_int(), property_id)
 }
 
 ///|
 /// Raw form of `midi_object_get_data_property`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_get_data_property_status(
-  obj : UInt32,
-  property_id : S,
-) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_data_property_status(obj : UInt, property_id : S) -> (Int, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_data_property_status", b"MIDIObjectGetDataProperty",
-  )
+  @Objc2Runtime.require_symbol("midi_object_get_data_property_status", b"MIDIObjectGetDataProperty")
   let objc2_v = objc2_st_midi_object_get_data_property(obj, property_id)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -17378,30 +10827,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_object_get_data_property_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetdataproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_get_data_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_get_data_property(
-  obj : UInt32,
-  property_id : S,
-) -> @CoreFoundation.CFData raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_data_property(obj : UInt, property_id : S) -> @CoreFoundation.CFData raise {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_data_property", b"MIDIObjectGetDataProperty",
-  )
-  let (objc2_s, objc2_v) = midi_object_get_data_property_status(
-    obj, property_id,
-  )
+  @Objc2Runtime.require_symbol("midi_object_get_data_property", b"MIDIObjectGetDataProperty")
+  let (objc2_s, objc2_v) = midi_object_get_data_property_status(obj, property_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(property_id, data)
-extern "C" fn objc2_ffi_midi_object_set_data_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-  data : @CoreFoundation.CFData,
-) -> Int32 = "objc2_MIDIObjectSetDataProperty"
+extern "C" fn objc2_ffi_midi_object_set_data_property(obj : Int32, property_id : @CoreFoundation.CFString, data : @CoreFoundation.CFData) -> Int32 = "objc2_MIDIObjectSetDataProperty"
 
-///|
 /// Sets an object's data-type property.
 ///
 /// Parameters:
@@ -17417,21 +10854,11 @@ extern "C" fn objc2_ffi_midi_object_set_data_property(
 ///   (See the MIDIObjectRef documentation for information about properties.)
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectsetdataproperty(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] midi_object_set_data_property_status(
-  obj : UInt32,
-  property_id : S,
-  data : S2,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] midi_object_set_data_property_status(obj : UInt, property_id : S, data : S2) -> Int32 raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
   let data = data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "midi_object_set_data_property_status", b"MIDIObjectSetDataProperty",
-  )
-  objc2_ffi_midi_object_set_data_property(
-    obj.reinterpret_as_int(),
-    property_id,
-    data,
-  )
+  @Objc2Runtime.require_symbol("midi_object_set_data_property_status", b"MIDIObjectSetDataProperty")
+  objc2_ffi_midi_object_set_data_property(obj.reinterpret_as_int(), property_id, data)
 }
 
 ///|
@@ -17452,30 +10879,17 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] midi_objec
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectsetdataproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_set_data_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] midi_object_set_data_property(
-  obj : UInt32,
-  property_id : S,
-  data : S2,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFData] midi_object_set_data_property(obj : UInt, property_id : S, data : S2) -> Unit raise {
   let property_id = property_id.as_cfstring()
   let data = data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "midi_object_set_data_property", b"MIDIObjectSetDataProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_object_set_data_property_status(obj, property_id, data),
-  )
+  @Objc2Runtime.require_symbol("midi_object_set_data_property", b"MIDIObjectSetDataProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_object_set_data_property_status(obj, property_id, data))
 }
 
 ///|
 #borrow(property_id)
-extern "C" fn objc2_ffi_midi_object_get_dictionary_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFDictionary = "objc2_MIDIObjectGetDictionaryProperty"
+extern "C" fn objc2_ffi_midi_object_get_dictionary_property(obj : Int32, property_id : @CoreFoundation.CFString) -> @CoreFoundation.CFDictionary = "objc2_MIDIObjectGetDictionaryProperty"
 
-///|
 /// Gets an object's dictionary-type property.
 ///
 /// Parameters:
@@ -17491,26 +10905,15 @@ extern "C" fn objc2_ffi_midi_object_get_dictionary_property(
 ///   (See the MIDIObjectRef documentation for information about properties.)
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetdictionaryproperty(_:_:_:)
-fn objc2_st_midi_object_get_dictionary_property(
-  obj : UInt32,
-  property_id : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFDictionary {
-  objc2_ffi_midi_object_get_dictionary_property(
-    obj.reinterpret_as_int(),
-    property_id,
-  )
+fn objc2_st_midi_object_get_dictionary_property(obj : UInt, property_id : @CoreFoundation.CFString) -> @CoreFoundation.CFDictionary {
+  objc2_ffi_midi_object_get_dictionary_property(obj.reinterpret_as_int(), property_id)
 }
 
 ///|
 /// Raw form of `midi_object_get_dictionary_property`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_get_dictionary_property_status(
-  obj : UInt32,
-  property_id : S,
-) -> (Int32, @CoreFoundation.CFDictionary) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_dictionary_property_status(obj : UInt, property_id : S) -> (Int, @CoreFoundation.CFDictionary) raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_dictionary_property_status", b"MIDIObjectGetDictionaryProperty",
-  )
+  @Objc2Runtime.require_symbol("midi_object_get_dictionary_property_status", b"MIDIObjectGetDictionaryProperty")
   let objc2_v = objc2_st_midi_object_get_dictionary_property(obj, property_id)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -17533,30 +10936,18 @@ pub fn[S : @CoreFoundation.AsCFString] midi_object_get_dictionary_property_statu
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetdictionaryproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_get_dictionary_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_get_dictionary_property(
-  obj : UInt32,
-  property_id : S,
-) -> @CoreFoundation.CFDictionary raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_get_dictionary_property(obj : UInt, property_id : S) -> @CoreFoundation.CFDictionary raise {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_dictionary_property", b"MIDIObjectGetDictionaryProperty",
-  )
-  let (objc2_s, objc2_v) = midi_object_get_dictionary_property_status(
-    obj, property_id,
-  )
+  @Objc2Runtime.require_symbol("midi_object_get_dictionary_property", b"MIDIObjectGetDictionaryProperty")
+  let (objc2_s, objc2_v) = midi_object_get_dictionary_property_status(obj, property_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(property_id, dict)
-extern "C" fn objc2_ffi_midi_object_set_dictionary_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-  dict : @CoreFoundation.CFDictionary,
-) -> Int32 = "objc2_MIDIObjectSetDictionaryProperty"
+extern "C" fn objc2_ffi_midi_object_set_dictionary_property(obj : Int32, property_id : @CoreFoundation.CFString, dict : @CoreFoundation.CFDictionary) -> Int32 = "objc2_MIDIObjectSetDictionaryProperty"
 
-///|
 /// Sets an object's dictionary-type property.
 ///
 /// Parameters:
@@ -17572,21 +10963,11 @@ extern "C" fn objc2_ffi_midi_object_set_dictionary_property(
 ///   (See the MIDIObjectRef documentation for information about properties.)
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectsetdictionaryproperty(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] midi_object_set_dictionary_property_status(
-  obj : UInt32,
-  property_id : S,
-  dict : S2,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] midi_object_set_dictionary_property_status(obj : UInt, property_id : S, dict : S2) -> Int32 raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
   let dict = dict.as_cfdictionary()
-  @Objc2Runtime.require_symbol(
-    "midi_object_set_dictionary_property_status", b"MIDIObjectSetDictionaryProperty",
-  )
-  objc2_ffi_midi_object_set_dictionary_property(
-    obj.reinterpret_as_int(),
-    property_id,
-    dict,
-  )
+  @Objc2Runtime.require_symbol("midi_object_set_dictionary_property_status", b"MIDIObjectSetDictionaryProperty")
+  objc2_ffi_midi_object_set_dictionary_property(obj.reinterpret_as_int(), property_id, dict)
 }
 
 ///|
@@ -17607,29 +10988,16 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] midi
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectsetdictionaryproperty(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_set_dictionary_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] midi_object_set_dictionary_property(
-  obj : UInt32,
-  property_id : S,
-  dict : S2,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] midi_object_set_dictionary_property(obj : UInt, property_id : S, dict : S2) -> Unit raise {
   let property_id = property_id.as_cfstring()
   let dict = dict.as_cfdictionary()
-  @Objc2Runtime.require_symbol(
-    "midi_object_set_dictionary_property", b"MIDIObjectSetDictionaryProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_object_set_dictionary_property_status(obj, property_id, dict),
-  )
+  @Objc2Runtime.require_symbol("midi_object_set_dictionary_property", b"MIDIObjectSetDictionaryProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_object_set_dictionary_property_status(obj, property_id, dict))
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_object_get_properties(
-  obj : Int32,
-  deep : Bool,
-) -> CFType = "objc2_MIDIObjectGetProperties"
+extern "C" fn objc2_ffi_midi_object_get_properties(obj : Int32, deep : Bool) -> CFType = "objc2_MIDIObjectGetProperties"
 
-///|
 /// Gets all of an object's properties.
 ///
 /// Parameters:
@@ -17650,19 +11018,14 @@ extern "C" fn objc2_ffi_midi_object_get_properties(
 ///   Properties which an object inherits from its owning object (if any) are not included.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetproperties(_:_:_:)
-fn objc2_st_midi_object_get_properties(obj : UInt32, deep : Bool) -> CFType {
+fn objc2_st_midi_object_get_properties(obj : UInt, deep : Bool) -> CFType {
   objc2_ffi_midi_object_get_properties(obj.reinterpret_as_int(), deep)
 }
 
 ///|
 /// Raw form of `midi_object_get_properties`: the `OSStatus` (0 = success) and the result.
-pub fn midi_object_get_properties_status(
-  obj : UInt32,
-  deep : Bool,
-) -> (Int32, CFType) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_properties_status", b"MIDIObjectGetProperties",
-  )
+pub fn midi_object_get_properties_status(obj : UInt, deep : Bool) -> (Int, CFType) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_object_get_properties_status", b"MIDIObjectGetProperties")
   let objc2_v = objc2_st_midi_object_get_properties(obj, deep)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -17690,10 +11053,8 @@ pub fn midi_object_get_properties_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectgetproperties(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_get_properties_status` returns the raw code.
-pub fn midi_object_get_properties(obj : UInt32, deep : Bool) -> CFType raise {
-  @Objc2Runtime.require_symbol(
-    "midi_object_get_properties", b"MIDIObjectGetProperties",
-  )
+pub fn midi_object_get_properties(obj : UInt, deep : Bool) -> CFType raise {
+  @Objc2Runtime.require_symbol("midi_object_get_properties", b"MIDIObjectGetProperties")
   let (objc2_s, objc2_v) = midi_object_get_properties_status(obj, deep)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -17701,12 +11062,8 @@ pub fn midi_object_get_properties(obj : UInt32, deep : Bool) -> CFType raise {
 
 ///|
 #borrow(property_id)
-extern "C" fn objc2_ffi_midi_object_remove_property(
-  obj : Int32,
-  property_id : @CoreFoundation.CFString,
-) -> Int32 = "objc2_MIDIObjectRemoveProperty"
+extern "C" fn objc2_ffi_midi_object_remove_property(obj : Int32, property_id : @CoreFoundation.CFString) -> Int32 = "objc2_MIDIObjectRemoveProperty"
 
-///|
 /// Removes an object's property.
 ///
 /// Parameters:
@@ -17718,14 +11075,9 @@ extern "C" fn objc2_ffi_midi_object_remove_property(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectremoveproperty(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_object_remove_property_status(
-  obj : UInt32,
-  property_id : S,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_remove_property_status(obj : UInt, property_id : S) -> Int32 raise @Objc2Runtime.CocoaError {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_remove_property_status", b"MIDIObjectRemoveProperty",
-  )
+  @Objc2Runtime.require_symbol("midi_object_remove_property_status", b"MIDIObjectRemoveProperty")
   objc2_ffi_midi_object_remove_property(obj.reinterpret_as_int(), property_id)
 }
 
@@ -17743,26 +11095,15 @@ pub fn[S : @CoreFoundation.AsCFString] midi_object_remove_property_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectremoveproperty(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_remove_property_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_object_remove_property(
-  obj : UInt32,
-  property_id : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_object_remove_property(obj : UInt, property_id : S) -> Unit raise {
   let property_id = property_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_object_remove_property", b"MIDIObjectRemoveProperty",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_object_remove_property_status(obj, property_id),
-  )
+  @Objc2Runtime.require_symbol("midi_object_remove_property", b"MIDIObjectRemoveProperty")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_object_remove_property_status(obj, property_id))
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_object_find_by_unique_id(
-  in_unique_id : Int32,
-) -> Int32 = "objc2_MIDIObjectFindByUniqueID"
+extern "C" fn objc2_ffi_midi_object_find_by_unique_id(in_unique_id : Int32) -> Int32 = "objc2_MIDIObjectFindByUniqueID"
 
-///|
 /// Locates a device, external device, entity, or endpoint
 ///         by its uniqueID.
 ///
@@ -17784,18 +11125,10 @@ extern "C" fn objc2_ffi_midi_object_find_by_unique_id(
 ///         is no object with the specified uniqueID.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectfindbyuniqueid(_:_:_:)
-pub fn midi_object_find_by_unique_id_status(
-  in_unique_id : Int32,
-) -> (Int32, UInt32, Int32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_object_find_by_unique_id_status", b"MIDIObjectFindByUniqueID",
-  )
+pub fn midi_object_find_by_unique_id_status(in_unique_id : Int32) -> (Int32, UInt, Int32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_object_find_by_unique_id_status", b"MIDIObjectFindByUniqueID")
   let objc2_r = objc2_ffi_midi_object_find_by_unique_id(in_unique_id)
-  (
-    objc2_r,
-    @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
-    @Objc2Runtime.lane_i32(1),
-  )
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(1))
 }
 
 ///|
@@ -17822,28 +11155,17 @@ pub fn midi_object_find_by_unique_id_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiobjectfindbyuniqueid(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_object_find_by_unique_id_status` returns the raw code first.
-pub fn midi_object_find_by_unique_id(
-  in_unique_id : Int32,
-) -> (UInt32, Int32) raise {
-  @Objc2Runtime.require_symbol(
-    "midi_object_find_by_unique_id", b"MIDIObjectFindByUniqueID",
-  )
-  let (objc2_s, objc2_r0, objc2_r1) = midi_object_find_by_unique_id_status(
-    in_unique_id,
-  )
+pub fn midi_object_find_by_unique_id(in_unique_id : Int32) -> (UInt, Int32) raise {
+  @Objc2Runtime.require_symbol("midi_object_find_by_unique_id", b"MIDIObjectFindByUniqueID")
+  let (objc2_s, objc2_r0, objc2_r1) = midi_object_find_by_unique_id_status(in_unique_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   (objc2_r0, objc2_r1)
 }
 
 ///|
 #borrow(evtlist)
-extern "C" fn objc2_ffi_midi_send_event_list(
-  port : Int32,
-  dest : Int32,
-  evtlist : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDISendEventList"
+extern "C" fn objc2_ffi_midi_send_event_list(port : Int32, dest : Int32, evtlist : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDISendEventList"
 
-///|
 /// Sends MIDI to a destination.
 ///
 /// Parameters:
@@ -17860,19 +11182,9 @@ extern "C" fn objc2_ffi_midi_send_event_list(
 ///   any needed MIDI merging.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisendeventlist(_:_:_:)
-pub fn midi_send_event_list_status(
-  port : UInt32,
-  dest : UInt32,
-  evtlist : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_send_event_list_status", b"MIDISendEventList",
-  )
-  objc2_ffi_midi_send_event_list(
-    port.reinterpret_as_int(),
-    dest.reinterpret_as_int(),
-    evtlist,
-  )
+pub fn midi_send_event_list_status(port : UInt, dest : UInt, evtlist : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_send_event_list_status", b"MIDISendEventList")
+  objc2_ffi_midi_send_event_list(port.reinterpret_as_int(), dest.reinterpret_as_int(), evtlist)
 }
 
 ///|
@@ -17894,27 +11206,15 @@ pub fn midi_send_event_list_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisendeventlist(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_send_event_list_status` returns the raw code.
-pub fn midi_send_event_list(
-  port : UInt32,
-  dest : UInt32,
-  evtlist : @Objc2Runtime.Ptr,
-) -> Unit raise {
+pub fn midi_send_event_list(port : UInt, dest : UInt, evtlist : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_send_event_list", b"MIDISendEventList")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_send_event_list_status(port, dest, evtlist),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_send_event_list_status(port, dest, evtlist))
 }
 
 ///|
 #borrow(pktlist)
-extern "C" fn objc2_ffi_midi_send(
-  port : Int32,
-  dest : Int32,
-  pktlist : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDISend"
+extern "C" fn objc2_ffi_midi_send(port : Int32, dest : Int32, pktlist : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDISend"
 
-///|
 /// Sends MIDI to a destination.
 ///
 /// Parameters:
@@ -17931,17 +11231,9 @@ extern "C" fn objc2_ffi_midi_send(
 ///   any needed MIDI merging.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisend(_:_:_:)
-pub fn midi_send_status(
-  port : UInt32,
-  dest : UInt32,
-  pktlist : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn midi_send_status(port : UInt, dest : UInt, pktlist : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_send_status", b"MIDISend")
-  objc2_ffi_midi_send(
-    port.reinterpret_as_int(),
-    dest.reinterpret_as_int(),
-    pktlist,
-  )
+  objc2_ffi_midi_send(port.reinterpret_as_int(), dest.reinterpret_as_int(), pktlist)
 }
 
 ///|
@@ -17963,16 +11255,9 @@ pub fn midi_send_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisend(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_send_status` returns the raw code.
-pub fn midi_send(
-  port : UInt32,
-  dest : UInt32,
-  pktlist : @Objc2Runtime.Ptr,
-) -> Unit raise {
+pub fn midi_send(port : UInt, dest : UInt, pktlist : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_send", b"MIDISend")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_send_status(port, dest, pktlist),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_send_status(port, dest, pktlist))
 }
 
 ///|
@@ -17994,10 +11279,7 @@ pub extern "C" fn midi_send_sysex_status(request : @Objc2Runtime.Ptr) -> Int32 =
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_send_sysex_status` returns the raw code.
 pub fn midi_send_sysex(request : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_send_sysex", b"MIDISendSysex")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_send_sysex_status(request),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_send_sysex_status(request))
 }
 
 ///|
@@ -18013,18 +11295,13 @@ pub fn midi_send_sysex(request : @Objc2Runtime.Ptr) -> Unit raise {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisendumpsysex(_:)
 #borrow(ump_request)
-pub extern "C" fn midi_send_ump_sysex_status(
-  ump_request : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDISendUMPSysex"
+pub extern "C" fn midi_send_ump_sysex_status(ump_request : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDISendUMPSysex"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_send_ump_sysex_status` returns the raw code.
 pub fn midi_send_ump_sysex(ump_request : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_send_ump_sysex", b"MIDISendUMPSysex")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_send_ump_sysex_status(ump_request),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_send_ump_sysex_status(ump_request))
 }
 
 ///|
@@ -18040,18 +11317,13 @@ pub fn midi_send_ump_sysex(ump_request : @Objc2Runtime.Ptr) -> Unit raise {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisendumpsysex8(_:)
 #borrow(ump_request)
-pub extern "C" fn midi_send_ump_sysex8_status(
-  ump_request : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDISendUMPSysex8"
+pub extern "C" fn midi_send_ump_sysex8_status(ump_request : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDISendUMPSysex8"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_send_ump_sysex8_status` returns the raw code.
 pub fn midi_send_ump_sysex8(ump_request : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_send_ump_sysex8", b"MIDISendUMPSysex8")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_send_ump_sysex8_status(ump_request),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_send_ump_sysex8_status(ump_request))
 }
 
 ///|
@@ -18073,50 +11345,29 @@ pub fn midi_send_ump_sysex8(ump_request : @Objc2Runtime.Ptr) -> Unit raise {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midieventpacketsysexbytesforgroup(_:_:_:)
 #borrow(pkt)
-extern "C" fn objc2_st_midi_event_packet_sysex_bytes_for_group(
-  pkt : @Objc2Runtime.Ptr,
-  group_index : Int32,
-) -> @CoreFoundation.CFData = "objc2_MIDIEventPacketSysexBytesForGroup"
+extern "C" fn objc2_st_midi_event_packet_sysex_bytes_for_group(pkt : @Objc2Runtime.Ptr, group_index : Int32) -> @CoreFoundation.CFData = "objc2_MIDIEventPacketSysexBytesForGroup"
 
 ///|
 /// Raw form of `midi_event_packet_sysex_bytes_for_group`: the `OSStatus` (0 = success) and the result.
-pub fn midi_event_packet_sysex_bytes_for_group_status(
-  pkt : @Objc2Runtime.Ptr,
-  group_index : Int32,
-) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_event_packet_sysex_bytes_for_group_status", b"MIDIEventPacketSysexBytesForGroup",
-  )
-  let objc2_v = objc2_st_midi_event_packet_sysex_bytes_for_group(
-    pkt, group_index,
-  )
+pub fn midi_event_packet_sysex_bytes_for_group_status(pkt : @Objc2Runtime.Ptr, group_index : Int32) -> (Int, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_event_packet_sysex_bytes_for_group_status", b"MIDIEventPacketSysexBytesForGroup")
+  let objc2_v = objc2_st_midi_event_packet_sysex_bytes_for_group(pkt, group_index)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_event_packet_sysex_bytes_for_group_status` returns the raw code.
-pub fn midi_event_packet_sysex_bytes_for_group(
-  pkt : @Objc2Runtime.Ptr,
-  group_index : Int32,
-) -> @CoreFoundation.CFData raise {
-  @Objc2Runtime.require_symbol(
-    "midi_event_packet_sysex_bytes_for_group", b"MIDIEventPacketSysexBytesForGroup",
-  )
-  let (objc2_s, objc2_v) = midi_event_packet_sysex_bytes_for_group_status(
-    pkt, group_index,
-  )
+pub fn midi_event_packet_sysex_bytes_for_group(pkt : @Objc2Runtime.Ptr, group_index : Int32) -> @CoreFoundation.CFData raise {
+  @Objc2Runtime.require_symbol("midi_event_packet_sysex_bytes_for_group", b"MIDIEventPacketSysexBytesForGroup")
+  let (objc2_s, objc2_v) = midi_event_packet_sysex_bytes_for_group_status(pkt, group_index)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(evtlist)
-extern "C" fn objc2_ffi_midi_received_event_list(
-  src : Int32,
-  evtlist : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDIReceivedEventList"
+extern "C" fn objc2_ffi_midi_received_event_list(src : Int32, evtlist : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDIReceivedEventList"
 
-///|
 /// Distributes incoming MIDI from a source to the client input ports
 ///         which are connected to that source.
 ///
@@ -18137,13 +11388,8 @@ extern "C" fn objc2_ffi_midi_received_event_list(
 ///   source is responsible for putting proper timestamps in the packets.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midireceivedeventlist(_:_:)
-pub fn midi_received_event_list_status(
-  src : UInt32,
-  evtlist : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_received_event_list_status", b"MIDIReceivedEventList",
-  )
+pub fn midi_received_event_list_status(src : UInt, evtlist : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_received_event_list_status", b"MIDIReceivedEventList")
   objc2_ffi_midi_received_event_list(src.reinterpret_as_int(), evtlist)
 }
 
@@ -18170,27 +11416,15 @@ pub fn midi_received_event_list_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midireceivedeventlist(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_received_event_list_status` returns the raw code.
-pub fn midi_received_event_list(
-  src : UInt32,
-  evtlist : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_received_event_list", b"MIDIReceivedEventList",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_received_event_list_status(src, evtlist),
-  )
+pub fn midi_received_event_list(src : UInt, evtlist : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_received_event_list", b"MIDIReceivedEventList")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_received_event_list_status(src, evtlist))
 }
 
 ///|
 #borrow(pktlist)
-extern "C" fn objc2_ffi_midi_received(
-  src : Int32,
-  pktlist : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDIReceived"
+extern "C" fn objc2_ffi_midi_received(src : Int32, pktlist : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDIReceived"
 
-///|
 /// Distributes incoming MIDI from a source to the client input ports
 ///         which are connected to that source.
 ///
@@ -18211,10 +11445,7 @@ extern "C" fn objc2_ffi_midi_received(
 ///   source is responsible for putting proper timestamps in the packets.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midireceived(_:_:)
-pub fn midi_received_status(
-  src : UInt32,
-  pktlist : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn midi_received_status(src : UInt, pktlist : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_received_status", b"MIDIReceived")
   objc2_ffi_midi_received(src.reinterpret_as_int(), pktlist)
 }
@@ -18242,18 +11473,14 @@ pub fn midi_received_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midireceived(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_received_status` returns the raw code.
-pub fn midi_received(src : UInt32, pktlist : @Objc2Runtime.Ptr) -> Unit raise {
+pub fn midi_received(src : UInt, pktlist : @Objc2Runtime.Ptr) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_received", b"MIDIReceived")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_received_status(src, pktlist),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_received_status(src, pktlist))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_flush_output(dest : Int32) -> Int32 = "objc2_MIDIFlushOutput"
 
-///|
 /// Unschedules previously-sent packets.
 ///
 /// Parameters:
@@ -18266,9 +11493,7 @@ extern "C" fn objc2_ffi_midi_flush_output(dest : Int32) -> Int32 = "objc2_MIDIFl
 ///   scheduled for future delivery.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiflushoutput(_:)
-pub fn midi_flush_output_status(
-  dest : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn midi_flush_output_status(dest : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_flush_output_status", b"MIDIFlushOutput")
   objc2_ffi_midi_flush_output(dest.reinterpret_as_int())
 }
@@ -18288,12 +11513,9 @@ pub fn midi_flush_output_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiflushoutput(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_flush_output_status` returns the raw code.
-pub fn midi_flush_output(dest : UInt32) -> Unit raise {
+pub fn midi_flush_output(dest : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_flush_output", b"MIDIFlushOutput")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_flush_output_status(dest),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_flush_output_status(dest))
 }
 
 ///|
@@ -18318,20 +11540,13 @@ pub extern "C" fn midi_restart_status() -> Int32 = "objc2_MIDIRestart"
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_restart_status` returns the raw code.
 pub fn midi_restart() -> Unit raise {
   @Objc2Runtime.require_symbol("midi_restart", b"MIDIRestart")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_restart_status(),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_restart_status())
 }
 
 ///|
 #borrow(evtlist)
-extern "C" fn objc2_ffi_midi_event_list_init(
-  evtlist : @Objc2Runtime.Ptr,
-  protocol : Int32,
-) -> @Objc2Runtime.Ptr = "MIDIEventListInit"
+extern "C" fn objc2_ffi_midi_event_list_init(evtlist : @Objc2Runtime.Ptr, protocol : Int32) -> @Objc2Runtime.Ptr = "MIDIEventListInit"
 
-///|
 /// Prepares a MIDIEventList to be built up dynamically.
 ///
 /// Parameters:
@@ -18341,25 +11556,14 @@ extern "C" fn objc2_ffi_midi_event_list_init(
 /// Returns: A pointer to the first MIDIEventPacket in the event list.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midieventlistinit(_:_:)
-pub fn midi_event_list_init(
-  evtlist : @Objc2Runtime.Ptr,
-  protocol : MIDIProtocolID,
-) -> @Objc2Runtime.Ptr {
+pub fn midi_event_list_init(evtlist : @Objc2Runtime.Ptr, protocol : MIDIProtocolID) -> @Objc2Runtime.Ptr {
   objc2_ffi_midi_event_list_init(evtlist, @Objc2Runtime.enum_to_i32(protocol))
 }
 
 ///|
 #borrow(evtlist, cur_packet, words)
-extern "C" fn objc2_ffi_midi_event_list_add(
-  evtlist : @Objc2Runtime.Ptr,
-  list_size : Int64,
-  cur_packet : @Objc2Runtime.Ptr,
-  time : Int64,
-  word_count : Int64,
-  words : Bytes,
-) -> @Objc2Runtime.Ptr = "objc2_MIDIEventListAdd"
+extern "C" fn objc2_ffi_midi_event_list_add(evtlist : @Objc2Runtime.Ptr, list_size : Int64, cur_packet : @Objc2Runtime.Ptr, time : Int64, word_count : Int64, words : Bytes) -> @Objc2Runtime.Ptr = "objc2_MIDIEventListAdd"
 
-///|
 /// Adds a MIDI event to a MIDIEventList.
 ///
 /// Parameters:
@@ -18389,22 +11593,8 @@ extern "C" fn objc2_ffi_midi_event_list_add(
 ///   Note that events must use the same protocol as was passed to MIDIEventListInit().
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midieventlistadd(_:_:_:_:_:_:)
-pub fn midi_event_list_add(
-  evtlist : @Objc2Runtime.Ptr,
-  list_size : UInt64,
-  cur_packet : @Objc2Runtime.Ptr,
-  time : UInt64,
-  word_count : UInt64,
-  words : Bytes,
-) -> @Objc2Runtime.Ptr {
-  objc2_ffi_midi_event_list_add(
-    evtlist,
-    list_size.reinterpret_as_int64(),
-    cur_packet,
-    time.reinterpret_as_int64(),
-    word_count.reinterpret_as_int64(),
-    words,
-  )
+pub fn midi_event_list_add(evtlist : @Objc2Runtime.Ptr, list_size : UInt64, cur_packet : @Objc2Runtime.Ptr, time : UInt64, word_count : UInt64, words : Bytes) -> @Objc2Runtime.Ptr {
+  objc2_ffi_midi_event_list_add(evtlist, list_size.reinterpret_as_int64(), cur_packet, time.reinterpret_as_int64(), word_count.reinterpret_as_int64(), words)
 }
 
 ///|
@@ -18418,22 +11608,12 @@ pub fn midi_event_list_add(
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midipacketlistinit(_:)
 #borrow(pktlist)
-pub extern "C" fn midi_packet_list_init(
-  pktlist : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.Ptr = "objc2_MIDIPacketListInit"
+pub extern "C" fn midi_packet_list_init(pktlist : @Objc2Runtime.Ptr) -> @Objc2Runtime.Ptr = "objc2_MIDIPacketListInit"
 
 ///|
 #borrow(pktlist, cur_packet, data)
-extern "C" fn objc2_ffi_midi_packet_list_add(
-  pktlist : @Objc2Runtime.Ptr,
-  list_size : Int64,
-  cur_packet : @Objc2Runtime.Ptr,
-  time : Int64,
-  n_data : Int64,
-  data : Bytes,
-) -> @Objc2Runtime.Ptr = "objc2_MIDIPacketListAdd"
+extern "C" fn objc2_ffi_midi_packet_list_add(pktlist : @Objc2Runtime.Ptr, list_size : Int64, cur_packet : @Objc2Runtime.Ptr, time : Int64, n_data : Int64, data : Bytes) -> @Objc2Runtime.Ptr = "objc2_MIDIPacketListAdd"
 
-///|
 /// Adds a MIDI event to a MIDIPacketList.
 ///
 /// Parameters:
@@ -18461,29 +11641,14 @@ extern "C" fn objc2_ffi_midi_packet_list_add(
 ///   smaller packet lists.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midipacketlistadd(_:_:_:_:_:_:)
-pub fn midi_packet_list_add(
-  pktlist : @Objc2Runtime.Ptr,
-  list_size : UInt64,
-  cur_packet : @Objc2Runtime.Ptr,
-  time : UInt64,
-  n_data : UInt64,
-  data : Bytes,
-) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
+pub fn midi_packet_list_add(pktlist : @Objc2Runtime.Ptr, list_size : UInt64, cur_packet : @Objc2Runtime.Ptr, time : UInt64, n_data : UInt64, data : Bytes) -> @Objc2Runtime.Ptr raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_packet_list_add", b"MIDIPacketListAdd")
-  objc2_ffi_midi_packet_list_add(
-    pktlist,
-    list_size.reinterpret_as_int64(),
-    cur_packet,
-    time.reinterpret_as_int64(),
-    n_data.reinterpret_as_int64(),
-    data,
-  )
+  objc2_ffi_midi_packet_list_add(pktlist, list_size.reinterpret_as_int64(), cur_packet, time.reinterpret_as_int64(), n_data.reinterpret_as_int64(), data)
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_setup_create() -> Int32 = "objc2_MIDISetupCreate"
 
-///|
 /// Interrogates drivers, to discover what hardware is present.
 ///
 ///         As of CoreMIDI 1.1, it is usually not necessary to call
@@ -18502,10 +11667,10 @@ extern "C" fn objc2_ffi_midi_setup_create() -> Int32 = "objc2_MIDISetupCreate"
 /// Deprecated: macOS 10.6 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupcreate
-pub fn midi_setup_create_status() -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn midi_setup_create_status() -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_setup_create_status", b"MIDISetupCreate")
   let objc2_r = objc2_ffi_midi_setup_create()
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -18529,7 +11694,7 @@ pub fn midi_setup_create_status() -> (Int32, UInt32) raise @Objc2Runtime.CocoaEr
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupcreate
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_create_status` returns the raw code first.
-pub fn midi_setup_create() -> UInt32 raise {
+pub fn midi_setup_create() -> UInt raise {
   @Objc2Runtime.require_symbol("midi_setup_create", b"MIDISetupCreate")
   let (objc2_s, objc2_r0) = midi_setup_create_status()
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -18539,7 +11704,6 @@ pub fn midi_setup_create() -> UInt32 raise {
 ///|
 extern "C" fn objc2_ffi_midi_setup_dispose(setup : Int32) -> Int32 = "objc2_MIDISetupDispose"
 
-///|
 /// Dispose a MIDISetup object.
 ///
 ///         As of CoreMIDI 1.1, it is usually not necessary to call
@@ -18555,9 +11719,7 @@ extern "C" fn objc2_ffi_midi_setup_dispose(setup : Int32) -> Int32 = "objc2_MIDI
 /// Deprecated: macOS 10.6 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupdispose
-pub fn midi_setup_dispose_status(
-  setup : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn midi_setup_dispose_status(setup : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_setup_dispose_status", b"MIDISetupDispose")
   objc2_ffi_midi_setup_dispose(setup.reinterpret_as_int())
 }
@@ -18580,18 +11742,14 @@ pub fn midi_setup_dispose_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupdispose
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_dispose_status` returns the raw code.
-pub fn midi_setup_dispose(setup : UInt32) -> Unit raise {
+pub fn midi_setup_dispose(setup : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_setup_dispose", b"MIDISetupDispose")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_setup_dispose_status(setup),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_setup_dispose_status(setup))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_setup_install(setup : Int32) -> Int32 = "objc2_MIDISetupInstall"
 
-///|
 /// Install a MIDISetup as the system's current state.
 ///
 ///         A client can create a MIDISetup object using
@@ -18614,9 +11772,7 @@ extern "C" fn objc2_ffi_midi_setup_install(setup : Int32) -> Int32 = "objc2_MIDI
 /// Deprecated: macOS 10.6 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupinstall
-pub fn midi_setup_install_status(
-  setup : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn midi_setup_install_status(setup : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_setup_install_status", b"MIDISetupInstall")
   objc2_ffi_midi_setup_install(setup.reinterpret_as_int())
 }
@@ -18646,18 +11802,14 @@ pub fn midi_setup_install_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupinstall
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_install_status` returns the raw code.
-pub fn midi_setup_install(setup : UInt32) -> Unit raise {
+pub fn midi_setup_install(setup : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_setup_install", b"MIDISetupInstall")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_setup_install_status(setup),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_setup_install_status(setup))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_setup_get_current() -> Int32 = "objc2_MIDISetupGetCurrent"
 
-///|
 /// Return the system's current MIDISetup.
 ///
 ///         As of CoreMIDI 1.1, it is usually not necessary to call
@@ -18676,12 +11828,10 @@ extern "C" fn objc2_ffi_midi_setup_get_current() -> Int32 = "objc2_MIDISetupGetC
 /// Deprecated: macOS 10.6 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupgetcurrent
-pub fn midi_setup_get_current_status() -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_setup_get_current_status", b"MIDISetupGetCurrent",
-  )
+pub fn midi_setup_get_current_status() -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_setup_get_current_status", b"MIDISetupGetCurrent")
   let objc2_r = objc2_ffi_midi_setup_get_current()
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -18705,7 +11855,7 @@ pub fn midi_setup_get_current_status() -> (Int32, UInt32) raise @Objc2Runtime.Co
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupgetcurrent
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_get_current_status` returns the raw code first.
-pub fn midi_setup_get_current() -> UInt32 raise {
+pub fn midi_setup_get_current() -> UInt raise {
   @Objc2Runtime.require_symbol("midi_setup_get_current", b"MIDISetupGetCurrent")
   let (objc2_s, objc2_r0) = midi_setup_get_current_status()
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -18713,11 +11863,8 @@ pub fn midi_setup_get_current() -> UInt32 raise {
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_setup_to_data(
-  setup : Int32,
-) -> @CoreFoundation.CFData = "objc2_MIDISetupToData"
+extern "C" fn objc2_ffi_midi_setup_to_data(setup : Int32) -> @CoreFoundation.CFData = "objc2_MIDISetupToData"
 
-///|
 /// Create an XML representation of a MIDISetup object.
 ///
 ///         As of CoreMIDI 1.1, it is usually not necessary to call
@@ -18738,15 +11885,13 @@ extern "C" fn objc2_ffi_midi_setup_to_data(
 /// Deprecated: macOS 10.6 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetuptodata
-fn objc2_st_midi_setup_to_data(setup : UInt32) -> @CoreFoundation.CFData {
+fn objc2_st_midi_setup_to_data(setup : UInt) -> @CoreFoundation.CFData {
   objc2_ffi_midi_setup_to_data(setup.reinterpret_as_int())
 }
 
 ///|
 /// Raw form of `midi_setup_to_data`: the `OSStatus` (0 = success) and the result.
-pub fn midi_setup_to_data_status(
-  setup : UInt32,
-) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
+pub fn midi_setup_to_data_status(setup : UInt) -> (Int, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("midi_setup_to_data_status", b"MIDISetupToData")
   let objc2_v = objc2_st_midi_setup_to_data(setup)
   (@Objc2Runtime.last_status(), objc2_v)
@@ -18775,7 +11920,7 @@ pub fn midi_setup_to_data_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetuptodata
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_to_data_status` returns the raw code.
-pub fn midi_setup_to_data(setup : UInt32) -> @CoreFoundation.CFData raise {
+pub fn midi_setup_to_data(setup : UInt) -> @CoreFoundation.CFData raise {
   @Objc2Runtime.require_symbol("midi_setup_to_data", b"MIDISetupToData")
   let (objc2_s, objc2_v) = midi_setup_to_data_status(setup)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
@@ -18784,11 +11929,8 @@ pub fn midi_setup_to_data(setup : UInt32) -> @CoreFoundation.CFData raise {
 
 ///|
 #borrow(data)
-extern "C" fn objc2_ffi_midi_setup_from_data(
-  data : @CoreFoundation.CFData,
-) -> Int32 = "objc2_MIDISetupFromData"
+extern "C" fn objc2_ffi_midi_setup_from_data(data : @CoreFoundation.CFData) -> Int32 = "objc2_MIDISetupFromData"
 
-///|
 /// Create a MIDISetup object from an XML stream.
 ///
 ///         As of CoreMIDI 1.1, it is usually not necessary to call
@@ -18809,15 +11951,11 @@ extern "C" fn objc2_ffi_midi_setup_from_data(
 /// Deprecated: macOS 10.6 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupfromdata
-pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data_status(
-  data : S,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data_status(data : S) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let data = data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "midi_setup_from_data_status", b"MIDISetupFromData",
-  )
+  @Objc2Runtime.require_symbol("midi_setup_from_data_status", b"MIDISetupFromData")
   let objc2_r = objc2_ffi_midi_setup_from_data(data)
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -18843,9 +11981,7 @@ pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupfromdata
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_from_data_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data(
-  data : S,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data(data : S) -> UInt raise {
   let data = data.as_cfdata()
   @Objc2Runtime.require_symbol("midi_setup_from_data", b"MIDISetupFromData")
   let (objc2_s, objc2_r0) = midi_setup_from_data_status(data)
@@ -18855,17 +11991,8 @@ pub fn[S : @CoreFoundation.AsCFData] midi_setup_from_data(
 
 ///|
 #borrow(name, new_entity)
-extern "C" fn objc2_ffi_midi_device_new_entity(
-  device : Int32,
-  name : @CoreFoundation.CFString,
-  protocol : Int32,
-  embedded : Bool,
-  num_source_endpoints : Int64,
-  num_destination_endpoints : Int64,
-  new_entity : Bytes,
-) -> Int32 = "objc2_MIDIDeviceNewEntity"
+extern "C" fn objc2_ffi_midi_device_new_entity(device : Int32, name : @CoreFoundation.CFString, protocol : Int32, embedded : Bool, num_source_endpoints : Int64, num_destination_endpoints : Int64, new_entity : Bytes) -> Int32 = "objc2_MIDIDeviceNewEntity"
 
-///|
 /// Drivers call this function to specify one of the entities that
 ///         comprise a device.
 ///
@@ -18894,28 +12021,10 @@ extern "C" fn objc2_ffi_midi_device_new_entity(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicenewentity(_:_:_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_device_new_entity_status(
-  device : UInt32,
-  name : S,
-  protocol : MIDIProtocolID,
-  embedded : Bool,
-  num_source_endpoints : UInt64,
-  num_destination_endpoints : UInt64,
-  new_entity : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_device_new_entity_status(device : UInt, name : S, protocol : MIDIProtocolID, embedded : Bool, num_source_endpoints : UInt64, num_destination_endpoints : UInt64, new_entity : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_device_new_entity_status", b"MIDIDeviceNewEntity",
-  )
-  objc2_ffi_midi_device_new_entity(
-    device.reinterpret_as_int(),
-    name,
-    @Objc2Runtime.enum_to_i32(protocol),
-    embedded,
-    num_source_endpoints.reinterpret_as_int64(),
-    num_destination_endpoints.reinterpret_as_int64(),
-    new_entity,
-  )
+  @Objc2Runtime.require_symbol("midi_device_new_entity_status", b"MIDIDeviceNewEntity")
+  objc2_ffi_midi_device_new_entity(device.reinterpret_as_int(), name, @Objc2Runtime.enum_to_i32(protocol), embedded, num_source_endpoints.reinterpret_as_int64(), num_destination_endpoints.reinterpret_as_int64(), new_entity)
 }
 
 ///|
@@ -18949,38 +12058,16 @@ pub fn[S : @CoreFoundation.AsCFString] midi_device_new_entity_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicenewentity(_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_device_new_entity_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_device_new_entity(
-  device : UInt32,
-  name : S,
-  protocol : MIDIProtocolID,
-  embedded : Bool,
-  num_source_endpoints : UInt64,
-  num_destination_endpoints : UInt64,
-  new_entity : Bytes,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_device_new_entity(device : UInt, name : S, protocol : MIDIProtocolID, embedded : Bool, num_source_endpoints : UInt64, num_destination_endpoints : UInt64, new_entity : Bytes) -> Unit raise {
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("midi_device_new_entity", b"MIDIDeviceNewEntity")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_device_new_entity_status(
-      device, name, protocol, embedded, num_source_endpoints, num_destination_endpoints,
-      new_entity,
-    ),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_device_new_entity_status(device, name, protocol, embedded, num_source_endpoints, num_destination_endpoints, new_entity))
 }
 
 ///|
 #borrow(name, new_entity)
-extern "C" fn objc2_ffi_midi_device_add_entity(
-  device : Int32,
-  name : @CoreFoundation.CFString,
-  embedded : Bool,
-  num_source_endpoints : Int64,
-  num_destination_endpoints : Int64,
-  new_entity : Bytes,
-) -> Int32 = "objc2_MIDIDeviceAddEntity"
+extern "C" fn objc2_ffi_midi_device_add_entity(device : Int32, name : @CoreFoundation.CFString, embedded : Bool, num_source_endpoints : Int64, num_destination_endpoints : Int64, new_entity : Bytes) -> Int32 = "objc2_MIDIDeviceAddEntity"
 
-///|
 /// Drivers call this function to specify one of the entities that
 ///         comprise a device.
 ///
@@ -19006,26 +12093,10 @@ extern "C" fn objc2_ffi_midi_device_add_entity(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midideviceaddentity(_:_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_device_add_entity_status(
-  device : UInt32,
-  name : S,
-  embedded : Bool,
-  num_source_endpoints : UInt64,
-  num_destination_endpoints : UInt64,
-  new_entity : Bytes,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_device_add_entity_status(device : UInt, name : S, embedded : Bool, num_source_endpoints : UInt64, num_destination_endpoints : UInt64, new_entity : Bytes) -> Int32 raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_device_add_entity_status", b"MIDIDeviceAddEntity",
-  )
-  objc2_ffi_midi_device_add_entity(
-    device.reinterpret_as_int(),
-    name,
-    embedded,
-    num_source_endpoints.reinterpret_as_int64(),
-    num_destination_endpoints.reinterpret_as_int64(),
-    new_entity,
-  )
+  @Objc2Runtime.require_symbol("midi_device_add_entity_status", b"MIDIDeviceAddEntity")
+  objc2_ffi_midi_device_add_entity(device.reinterpret_as_int(), name, embedded, num_source_endpoints.reinterpret_as_int64(), num_destination_endpoints.reinterpret_as_int64(), new_entity)
 }
 
 ///|
@@ -19056,31 +12127,15 @@ pub fn[S : @CoreFoundation.AsCFString] midi_device_add_entity_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midideviceaddentity(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_device_add_entity_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_device_add_entity(
-  device : UInt32,
-  name : S,
-  embedded : Bool,
-  num_source_endpoints : UInt64,
-  num_destination_endpoints : UInt64,
-  new_entity : Bytes,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_device_add_entity(device : UInt, name : S, embedded : Bool, num_source_endpoints : UInt64, num_destination_endpoints : UInt64, new_entity : Bytes) -> Unit raise {
   let name = name.as_cfstring()
   @Objc2Runtime.require_symbol("midi_device_add_entity", b"MIDIDeviceAddEntity")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_device_add_entity_status(
-      device, name, embedded, num_source_endpoints, num_destination_endpoints, new_entity,
-    ),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_device_add_entity_status(device, name, embedded, num_source_endpoints, num_destination_endpoints, new_entity))
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_device_remove_entity(
-  device : Int32,
-  entity : Int32,
-) -> Int32 = "objc2_MIDIDeviceRemoveEntity"
+extern "C" fn objc2_ffi_midi_device_remove_entity(device : Int32, entity : Int32) -> Int32 = "objc2_MIDIDeviceRemoveEntity"
 
-///|
 /// Drivers may call this function to remove one of a device's
 ///         entities.
 ///
@@ -19095,17 +12150,9 @@ extern "C" fn objc2_ffi_midi_device_remove_entity(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midideviceremoveentity(_:_:)
-pub fn midi_device_remove_entity_status(
-  device : UInt32,
-  entity : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_device_remove_entity_status", b"MIDIDeviceRemoveEntity",
-  )
-  objc2_ffi_midi_device_remove_entity(
-    device.reinterpret_as_int(),
-    entity.reinterpret_as_int(),
-  )
+pub fn midi_device_remove_entity_status(device : UInt, entity : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_device_remove_entity_status", b"MIDIDeviceRemoveEntity")
+  objc2_ffi_midi_device_remove_entity(device.reinterpret_as_int(), entity.reinterpret_as_int())
 }
 
 ///|
@@ -19125,27 +12172,14 @@ pub fn midi_device_remove_entity_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midideviceremoveentity(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_device_remove_entity_status` returns the raw code.
-pub fn midi_device_remove_entity(
-  device : UInt32,
-  entity : UInt32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_device_remove_entity", b"MIDIDeviceRemoveEntity",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_device_remove_entity_status(device, entity),
-  )
+pub fn midi_device_remove_entity(device : UInt, entity : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_device_remove_entity", b"MIDIDeviceRemoveEntity")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_device_remove_entity_status(device, entity))
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_entity_add_or_remove_endpoints(
-  entity : Int32,
-  num_source_endpoints : Int64,
-  num_destination_endpoints : Int64,
-) -> Int32 = "objc2_MIDIEntityAddOrRemoveEndpoints"
+extern "C" fn objc2_ffi_midi_entity_add_or_remove_endpoints(entity : Int32, num_source_endpoints : Int64, num_destination_endpoints : Int64) -> Int32 = "objc2_MIDIEntityAddOrRemoveEndpoints"
 
-///|
 /// Drivers and configuration editors may call this function to add to
 ///         or remove an entity's endpoints.
 ///
@@ -19165,19 +12199,9 @@ extern "C" fn objc2_ffi_midi_entity_add_or_remove_endpoints(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midientityaddorremoveendpoints(_:_:_:)
-pub fn midi_entity_add_or_remove_endpoints_status(
-  entity : UInt32,
-  num_source_endpoints : UInt64,
-  num_destination_endpoints : UInt64,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_entity_add_or_remove_endpoints_status", b"MIDIEntityAddOrRemoveEndpoints",
-  )
-  objc2_ffi_midi_entity_add_or_remove_endpoints(
-    entity.reinterpret_as_int(),
-    num_source_endpoints.reinterpret_as_int64(),
-    num_destination_endpoints.reinterpret_as_int64(),
-  )
+pub fn midi_entity_add_or_remove_endpoints_status(entity : UInt, num_source_endpoints : UInt64, num_destination_endpoints : UInt64) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_entity_add_or_remove_endpoints_status", b"MIDIEntityAddOrRemoveEndpoints")
+  objc2_ffi_midi_entity_add_or_remove_endpoints(entity.reinterpret_as_int(), num_source_endpoints.reinterpret_as_int64(), num_destination_endpoints.reinterpret_as_int64())
 }
 
 ///|
@@ -19202,26 +12226,14 @@ pub fn midi_entity_add_or_remove_endpoints_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midientityaddorremoveendpoints(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_entity_add_or_remove_endpoints_status` returns the raw code.
-pub fn midi_entity_add_or_remove_endpoints(
-  entity : UInt32,
-  num_source_endpoints : UInt64,
-  num_destination_endpoints : UInt64,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_entity_add_or_remove_endpoints", b"MIDIEntityAddOrRemoveEndpoints",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_entity_add_or_remove_endpoints_status(
-      entity, num_source_endpoints, num_destination_endpoints,
-    ),
-  )
+pub fn midi_entity_add_or_remove_endpoints(entity : UInt, num_source_endpoints : UInt64, num_destination_endpoints : UInt64) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_entity_add_or_remove_endpoints", b"MIDIEntityAddOrRemoveEndpoints")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_entity_add_or_remove_endpoints_status(entity, num_source_endpoints, num_destination_endpoints))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_setup_add_device(device : Int32) -> Int32 = "objc2_MIDISetupAddDevice"
 
-///|
 /// Adds a driver-owner MIDI device to the current MIDISetup
 ///
 /// Only MIDI drivers may make this call; it is in this header
@@ -19234,12 +12246,8 @@ extern "C" fn objc2_ffi_midi_setup_add_device(device : Int32) -> Int32 = "objc2_
 ///   The device to be added.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupadddevice(_:)
-pub fn midi_setup_add_device_status(
-  device : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_setup_add_device_status", b"MIDISetupAddDevice",
-  )
+pub fn midi_setup_add_device_status(device : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_setup_add_device_status", b"MIDISetupAddDevice")
   objc2_ffi_midi_setup_add_device(device.reinterpret_as_int())
 }
 
@@ -19258,18 +12266,14 @@ pub fn midi_setup_add_device_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupadddevice(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_add_device_status` returns the raw code.
-pub fn midi_setup_add_device(device : UInt32) -> Unit raise {
+pub fn midi_setup_add_device(device : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_setup_add_device", b"MIDISetupAddDevice")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_setup_add_device_status(device),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_setup_add_device_status(device))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_setup_remove_device(device : Int32) -> Int32 = "objc2_MIDISetupRemoveDevice"
 
-///|
 /// Removes a driver-owned MIDI device from the current MIDISetup
 ///
 /// Generally this should only be called from a studio configuration
@@ -19287,12 +12291,8 @@ extern "C" fn objc2_ffi_midi_setup_remove_device(device : Int32) -> Int32 = "obj
 ///   The device to be added.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupremovedevice(_:)
-pub fn midi_setup_remove_device_status(
-  device : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_setup_remove_device_status", b"MIDISetupRemoveDevice",
-  )
+pub fn midi_setup_remove_device_status(device : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_setup_remove_device_status", b"MIDISetupRemoveDevice")
   objc2_ffi_midi_setup_remove_device(device.reinterpret_as_int())
 }
 
@@ -19316,20 +12316,14 @@ pub fn midi_setup_remove_device_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupremovedevice(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_remove_device_status` returns the raw code.
-pub fn midi_setup_remove_device(device : UInt32) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_setup_remove_device", b"MIDISetupRemoveDevice",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_setup_remove_device_status(device),
-  )
+pub fn midi_setup_remove_device(device : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_setup_remove_device", b"MIDISetupRemoveDevice")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_setup_remove_device_status(device))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_setup_add_external_device(device : Int32) -> Int32 = "objc2_MIDISetupAddExternalDevice"
 
-///|
 /// Adds an external MIDI device to the current MIDISetup
 ///
 /// Useful for a studio configuration editor.  New for CoreMIDI 1.1.
@@ -19339,12 +12333,8 @@ extern "C" fn objc2_ffi_midi_setup_add_external_device(device : Int32) -> Int32 
 ///   The device to be added.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupaddexternaldevice(_:)
-pub fn midi_setup_add_external_device_status(
-  device : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_setup_add_external_device_status", b"MIDISetupAddExternalDevice",
-  )
+pub fn midi_setup_add_external_device_status(device : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_setup_add_external_device_status", b"MIDISetupAddExternalDevice")
   objc2_ffi_midi_setup_add_external_device(device.reinterpret_as_int())
 }
 
@@ -19360,22 +12350,14 @@ pub fn midi_setup_add_external_device_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupaddexternaldevice(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_add_external_device_status` returns the raw code.
-pub fn midi_setup_add_external_device(device : UInt32) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_setup_add_external_device", b"MIDISetupAddExternalDevice",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_setup_add_external_device_status(device),
-  )
+pub fn midi_setup_add_external_device(device : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_setup_add_external_device", b"MIDISetupAddExternalDevice")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_setup_add_external_device_status(device))
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_setup_remove_external_device(
-  device : Int32,
-) -> Int32 = "objc2_MIDISetupRemoveExternalDevice"
+extern "C" fn objc2_ffi_midi_setup_remove_external_device(device : Int32) -> Int32 = "objc2_MIDISetupRemoveExternalDevice"
 
-///|
 /// Removes an external MIDI device from the current MIDISetup
 ///
 /// Useful for a studio configuration editor.  New for CoreMIDI 1.1.
@@ -19385,12 +12367,8 @@ extern "C" fn objc2_ffi_midi_setup_remove_external_device(
 ///   The device to be removed.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupremoveexternaldevice(_:)
-pub fn midi_setup_remove_external_device_status(
-  device : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_setup_remove_external_device_status", b"MIDISetupRemoveExternalDevice",
-  )
+pub fn midi_setup_remove_external_device_status(device : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_setup_remove_external_device_status", b"MIDISetupRemoveExternalDevice")
   objc2_ffi_midi_setup_remove_external_device(device.reinterpret_as_int())
 }
 
@@ -19406,14 +12384,9 @@ pub fn midi_setup_remove_external_device_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetupremoveexternaldevice(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_setup_remove_external_device_status` returns the raw code.
-pub fn midi_setup_remove_external_device(device : UInt32) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_setup_remove_external_device", b"MIDISetupRemoveExternalDevice",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_setup_remove_external_device_status(device),
-  )
+pub fn midi_setup_remove_external_device(device : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_setup_remove_external_device", b"MIDISetupRemoveExternalDevice")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_setup_remove_external_device_status(device))
 }
 
 ///|
@@ -19444,32 +12417,22 @@ pub fn midi_setup_remove_external_device(device : UInt32) -> Unit raise {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetserialportowner
 #borrow(port_name)
-extern "C" fn objc2_st_midi_get_serial_port_owner(
-  port_name : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_MIDIGetSerialPortOwner"
+extern "C" fn objc2_st_midi_get_serial_port_owner(port_name : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_MIDIGetSerialPortOwner"
 
 ///|
 /// Raw form of `midi_get_serial_port_owner`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFString] midi_get_serial_port_owner_status(
-  port_name : S,
-) -> (Int32, @CoreFoundation.CFString) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_get_serial_port_owner_status(port_name : S) -> (Int, @CoreFoundation.CFString) raise @Objc2Runtime.CocoaError {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_get_serial_port_owner_status", b"MIDIGetSerialPortOwner",
-  )
+  @Objc2Runtime.require_symbol("midi_get_serial_port_owner_status", b"MIDIGetSerialPortOwner")
   let objc2_v = objc2_st_midi_get_serial_port_owner(port_name)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_get_serial_port_owner_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_get_serial_port_owner(
-  port_name : S,
-) -> @CoreFoundation.CFString raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_get_serial_port_owner(port_name : S) -> @CoreFoundation.CFString raise {
   let port_name = port_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_get_serial_port_owner", b"MIDIGetSerialPortOwner",
-  )
+  @Objc2Runtime.require_symbol("midi_get_serial_port_owner", b"MIDIGetSerialPortOwner")
   let (objc2_s, objc2_v) = midi_get_serial_port_owner_status(port_name)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -19477,10 +12440,7 @@ pub fn[S : @CoreFoundation.AsCFString] midi_get_serial_port_owner(
 
 ///|
 #borrow(port_name, driver_name)
-extern "C" fn objc2_cfp_midi_set_serial_port_owner_status(
-  port_name : @CoreFoundation.CFString,
-  driver_name : @CoreFoundation.CFString,
-) -> Int32 = "objc2_MIDISetSerialPortOwner"
+extern "C" fn objc2_cfp_midi_set_serial_port_owner_status(port_name : @CoreFoundation.CFString, driver_name : @CoreFoundation.CFString) -> Int32 = "objc2_MIDISetSerialPortOwner"
 
 ///|
 /// Specifies the MIDI driver that owns a serial port.
@@ -19502,10 +12462,7 @@ extern "C" fn objc2_cfp_midi_set_serial_port_owner_status(
 /// Deprecated: macOS 10.6 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midisetserialportowner
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set_serial_port_owner_status(
-  port_name : S,
-  driver_name : S2,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set_serial_port_owner_status(port_name : S, driver_name : S2) -> Int32 {
   let port_name = port_name.as_cfstring()
   let driver_name = driver_name.as_cfstring()
   objc2_cfp_midi_set_serial_port_owner_status(port_name, driver_name)
@@ -19513,19 +12470,11 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_set_serial_port_owner_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set_serial_port_owner(
-  port_name : S,
-  driver_name : S2,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] midi_set_serial_port_owner(port_name : S, driver_name : S2) -> Unit raise {
   let port_name = port_name.as_cfstring()
   let driver_name = driver_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_set_serial_port_owner", b"MIDISetSerialPortOwner",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_set_serial_port_owner_status(port_name, driver_name),
-  )
+  @Objc2Runtime.require_symbol("midi_set_serial_port_owner", b"MIDISetSerialPortOwner")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_set_serial_port_owner_status(port_name, driver_name))
 }
 
 ///|
@@ -19552,10 +12501,8 @@ extern "C" fn objc2_st_midi_get_serial_port_drivers() -> @CoreFoundation.CFArray
 
 ///|
 /// Raw form of `midi_get_serial_port_drivers`: the `OSStatus` (0 = success) and the result.
-pub fn midi_get_serial_port_drivers_status() -> (Int32, @CoreFoundation.CFArray) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_get_serial_port_drivers_status", b"MIDIGetSerialPortDrivers",
-  )
+pub fn midi_get_serial_port_drivers_status() -> (Int, @CoreFoundation.CFArray) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_get_serial_port_drivers_status", b"MIDIGetSerialPortDrivers")
   let objc2_v = objc2_st_midi_get_serial_port_drivers()
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -19583,9 +12530,7 @@ pub fn midi_get_serial_port_drivers_status() -> (Int32, @CoreFoundation.CFArray)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_get_serial_port_drivers_status` returns the raw code.
 pub fn midi_get_serial_port_drivers() -> @CoreFoundation.CFArray raise {
-  @Objc2Runtime.require_symbol(
-    "midi_get_serial_port_drivers", b"MIDIGetSerialPortDrivers",
-  )
+  @Objc2Runtime.require_symbol("midi_get_serial_port_drivers", b"MIDIGetSerialPortDrivers")
   let (objc2_s, objc2_v) = midi_get_serial_port_drivers_status()
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -19593,13 +12538,8 @@ pub fn midi_get_serial_port_drivers() -> @CoreFoundation.CFArray raise {
 
 ///|
 #borrow(name, manufacturer, model)
-extern "C" fn objc2_ffi_midi_external_device_create(
-  name : @CoreFoundation.CFString,
-  manufacturer : @CoreFoundation.CFString,
-  model : @CoreFoundation.CFString,
-) -> Int32 = "objc2_MIDIExternalDeviceCreate"
+extern "C" fn objc2_ffi_midi_external_device_create(name : @CoreFoundation.CFString, manufacturer : @CoreFoundation.CFString, model : @CoreFoundation.CFString) -> Int32 = "objc2_MIDIExternalDeviceCreate"
 
-///|
 /// Create a new external MIDI device.
 ///
 /// Non-drivers may call this function as of CoreMIDI 1.1, to
@@ -19621,23 +12561,13 @@ extern "C" fn objc2_ffi_midi_external_device_create(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiexternaldevicecreate(_:_:_:_:)
-pub fn[
-  S : @CoreFoundation.AsCFString,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] midi_external_device_create_status(
-  name : S,
-  manufacturer : S2,
-  model : S3,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] midi_external_device_create_status(name : S, manufacturer : S2, model : S3) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
   let manufacturer = manufacturer.as_cfstring()
   let model = model.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_external_device_create_status", b"MIDIExternalDeviceCreate",
-  )
+  @Objc2Runtime.require_symbol("midi_external_device_create_status", b"MIDIExternalDeviceCreate")
   let objc2_r = objc2_ffi_midi_external_device_create(name, manufacturer, model)
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -19664,24 +12594,12 @@ pub fn[
 /// Docs: https://developer.apple.com/documentation/coremidi/midiexternaldevicecreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_external_device_create_status` returns the raw code first.
-pub fn[
-  S : @CoreFoundation.AsCFString,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] midi_external_device_create(
-  name : S,
-  manufacturer : S2,
-  model : S3,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] midi_external_device_create(name : S, manufacturer : S2, model : S3) -> UInt raise {
   let name = name.as_cfstring()
   let manufacturer = manufacturer.as_cfstring()
   let model = model.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_external_device_create", b"MIDIExternalDeviceCreate",
-  )
-  let (objc2_s, objc2_r0) = midi_external_device_create_status(
-    name, manufacturer, model,
-  )
+  @Objc2Runtime.require_symbol("midi_external_device_create", b"MIDIExternalDeviceCreate")
+  let (objc2_s, objc2_r0) = midi_external_device_create_status(name, manufacturer, model)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
@@ -19698,18 +12616,12 @@ pub fn[
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectionparamsinitialize(_:)
 #borrow(in_connection_params)
-pub extern "C" fn midi_thru_connection_params_initialize(
-  in_connection_params : @Objc2Runtime.Ptr,
-) -> Unit = "objc2_MIDIThruConnectionParamsInitialize"
+pub extern "C" fn midi_thru_connection_params_initialize(in_connection_params : @Objc2Runtime.Ptr) -> Unit = "objc2_MIDIThruConnectionParamsInitialize"
 
 ///|
 #borrow(in_persistent_owner_id, in_connection_params)
-extern "C" fn objc2_ffi_midi_thru_connection_create(
-  in_persistent_owner_id : @CoreFoundation.CFString,
-  in_connection_params : @CoreFoundation.CFData,
-) -> Int32 = "objc2_MIDIThruConnectionCreate"
+extern "C" fn objc2_ffi_midi_thru_connection_create(in_persistent_owner_id : @CoreFoundation.CFString, in_connection_params : @CoreFoundation.CFData) -> Int32 = "objc2_MIDIThruConnectionCreate"
 
-///|
 /// Creates a thru connection.
 ///
 /// Parameters:
@@ -19725,22 +12637,15 @@ extern "C" fn objc2_ffi_midi_thru_connection_create(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectioncreate(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_create_status(
-  in_persistent_owner_id : @CoreFoundation.CFString?,
-  in_connection_params : S,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_create_status(in_persistent_owner_id : @CoreFoundation.CFString?, in_connection_params : S) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let in_connection_params = in_connection_params.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_create_status", b"MIDIThruConnectionCreate",
-  )
+  @Objc2Runtime.require_symbol("midi_thru_connection_create_status", b"MIDIThruConnectionCreate")
   let objc2_in_persistent_owner_id_raw = match in_persistent_owner_id {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  let objc2_r = objc2_ffi_midi_thru_connection_create(
-    objc2_in_persistent_owner_id_raw, in_connection_params,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  let objc2_r = objc2_ffi_midi_thru_connection_create(objc2_in_persistent_owner_id_raw, in_connection_params)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -19761,27 +12666,17 @@ pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_create_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectioncreate(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_thru_connection_create_status` returns the raw code first.
-pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_create(
-  in_persistent_owner_id : @CoreFoundation.CFString?,
-  in_connection_params : S,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_create(in_persistent_owner_id : @CoreFoundation.CFString?, in_connection_params : S) -> UInt raise {
   let in_connection_params = in_connection_params.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_create", b"MIDIThruConnectionCreate",
-  )
-  let (objc2_s, objc2_r0) = midi_thru_connection_create_status(
-    in_persistent_owner_id, in_connection_params,
-  )
+  @Objc2Runtime.require_symbol("midi_thru_connection_create", b"MIDIThruConnectionCreate")
+  let (objc2_s, objc2_r0) = midi_thru_connection_create_status(in_persistent_owner_id, in_connection_params)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_thru_connection_dispose(
-  connection : Int32,
-) -> Int32 = "objc2_MIDIThruConnectionDispose"
+extern "C" fn objc2_ffi_midi_thru_connection_dispose(connection : Int32) -> Int32 = "objc2_MIDIThruConnectionDispose"
 
-///|
 /// Disposes a thru connection.
 ///
 /// Parameters:
@@ -19791,12 +12686,8 @@ extern "C" fn objc2_ffi_midi_thru_connection_dispose(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectiondispose(_:)
-pub fn midi_thru_connection_dispose_status(
-  connection : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_dispose_status", b"MIDIThruConnectionDispose",
-  )
+pub fn midi_thru_connection_dispose_status(connection : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_thru_connection_dispose_status", b"MIDIThruConnectionDispose")
   objc2_ffi_midi_thru_connection_dispose(connection.reinterpret_as_int())
 }
 
@@ -19812,22 +12703,14 @@ pub fn midi_thru_connection_dispose_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectiondispose(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_thru_connection_dispose_status` returns the raw code.
-pub fn midi_thru_connection_dispose(connection : UInt32) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_dispose", b"MIDIThruConnectionDispose",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_thru_connection_dispose_status(connection),
-  )
+pub fn midi_thru_connection_dispose(connection : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_thru_connection_dispose", b"MIDIThruConnectionDispose")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_thru_connection_dispose_status(connection))
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_thru_connection_get_params(
-  connection : Int32,
-) -> @CoreFoundation.CFData = "objc2_MIDIThruConnectionGetParams"
+extern "C" fn objc2_ffi_midi_thru_connection_get_params(connection : Int32) -> @CoreFoundation.CFData = "objc2_MIDIThruConnectionGetParams"
 
-///|
 /// Obtains a thru connection's MIDIThruConnectionParams.
 ///
 /// Parameters:
@@ -19842,20 +12725,14 @@ extern "C" fn objc2_ffi_midi_thru_connection_get_params(
 /// for releasing it.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectiongetparams(_:_:)
-fn objc2_st_midi_thru_connection_get_params(
-  connection : UInt32,
-) -> @CoreFoundation.CFData {
+fn objc2_st_midi_thru_connection_get_params(connection : UInt) -> @CoreFoundation.CFData {
   objc2_ffi_midi_thru_connection_get_params(connection.reinterpret_as_int())
 }
 
 ///|
 /// Raw form of `midi_thru_connection_get_params`: the `OSStatus` (0 = success) and the result.
-pub fn midi_thru_connection_get_params_status(
-  connection : UInt32,
-) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_get_params_status", b"MIDIThruConnectionGetParams",
-  )
+pub fn midi_thru_connection_get_params_status(connection : UInt) -> (Int, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_thru_connection_get_params_status", b"MIDIThruConnectionGetParams")
   let objc2_v = objc2_st_midi_thru_connection_get_params(connection)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -19877,12 +12754,8 @@ pub fn midi_thru_connection_get_params_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectiongetparams(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_thru_connection_get_params_status` returns the raw code.
-pub fn midi_thru_connection_get_params(
-  connection : UInt32,
-) -> @CoreFoundation.CFData raise {
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_get_params", b"MIDIThruConnectionGetParams",
-  )
+pub fn midi_thru_connection_get_params(connection : UInt) -> @CoreFoundation.CFData raise {
+  @Objc2Runtime.require_symbol("midi_thru_connection_get_params", b"MIDIThruConnectionGetParams")
   let (objc2_s, objc2_v) = midi_thru_connection_get_params_status(connection)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -19890,12 +12763,8 @@ pub fn midi_thru_connection_get_params(
 
 ///|
 #borrow(in_connection_params)
-extern "C" fn objc2_ffi_midi_thru_connection_set_params(
-  connection : Int32,
-  in_connection_params : @CoreFoundation.CFData,
-) -> Int32 = "objc2_MIDIThruConnectionSetParams"
+extern "C" fn objc2_ffi_midi_thru_connection_set_params(connection : Int32, in_connection_params : @CoreFoundation.CFData) -> Int32 = "objc2_MIDIThruConnectionSetParams"
 
-///|
 /// Alters a thru connection's MIDIThruConnectionParams.
 ///
 /// Parameters:
@@ -19907,18 +12776,10 @@ extern "C" fn objc2_ffi_midi_thru_connection_set_params(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectionsetparams(_:_:)
-pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_set_params_status(
-  connection : UInt32,
-  in_connection_params : S,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_set_params_status(connection : UInt, in_connection_params : S) -> Int32 raise @Objc2Runtime.CocoaError {
   let in_connection_params = in_connection_params.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_set_params_status", b"MIDIThruConnectionSetParams",
-  )
-  objc2_ffi_midi_thru_connection_set_params(
-    connection.reinterpret_as_int(),
-    in_connection_params,
-  )
+  @Objc2Runtime.require_symbol("midi_thru_connection_set_params_status", b"MIDIThruConnectionSetParams")
+  objc2_ffi_midi_thru_connection_set_params(connection.reinterpret_as_int(), in_connection_params)
 }
 
 ///|
@@ -19935,18 +12796,10 @@ pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_set_params_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectionsetparams(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_thru_connection_set_params_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_set_params(
-  connection : UInt32,
-  in_connection_params : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_set_params(connection : UInt, in_connection_params : S) -> Unit raise {
   let in_connection_params = in_connection_params.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_set_params", b"MIDIThruConnectionSetParams",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_thru_connection_set_params_status(connection, in_connection_params),
-  )
+  @Objc2Runtime.require_symbol("midi_thru_connection_set_params", b"MIDIThruConnectionSetParams")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_thru_connection_set_params_status(connection, in_connection_params))
 }
 
 ///|
@@ -19962,49 +12815,31 @@ pub fn[S : @CoreFoundation.AsCFData] midi_thru_connection_set_params(
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midithruconnectionfind(_:_:)
 #borrow(in_persistent_owner_id)
-extern "C" fn objc2_st_midi_thru_connection_find(
-  in_persistent_owner_id : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFData = "objc2_MIDIThruConnectionFind"
+extern "C" fn objc2_st_midi_thru_connection_find(in_persistent_owner_id : @CoreFoundation.CFString) -> @CoreFoundation.CFData = "objc2_MIDIThruConnectionFind"
 
 ///|
 /// Raw form of `midi_thru_connection_find`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFString] midi_thru_connection_find_status(
-  in_persistent_owner_id : S,
-) -> (Int32, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] midi_thru_connection_find_status(in_persistent_owner_id : S) -> (Int, @CoreFoundation.CFData) raise @Objc2Runtime.CocoaError {
   let in_persistent_owner_id = in_persistent_owner_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_find_status", b"MIDIThruConnectionFind",
-  )
+  @Objc2Runtime.require_symbol("midi_thru_connection_find_status", b"MIDIThruConnectionFind")
   let objc2_v = objc2_st_midi_thru_connection_find(in_persistent_owner_id)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_thru_connection_find_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_thru_connection_find(
-  in_persistent_owner_id : S,
-) -> @CoreFoundation.CFData raise {
+pub fn[S : @CoreFoundation.AsCFString] midi_thru_connection_find(in_persistent_owner_id : S) -> @CoreFoundation.CFData raise {
   let in_persistent_owner_id = in_persistent_owner_id.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "midi_thru_connection_find", b"MIDIThruConnectionFind",
-  )
-  let (objc2_s, objc2_v) = midi_thru_connection_find_status(
-    in_persistent_owner_id,
-  )
+  @Objc2Runtime.require_symbol("midi_thru_connection_find", b"MIDIThruConnectionFind")
+  let (objc2_s, objc2_v) = midi_thru_connection_find_status(in_persistent_owner_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(owner, name, manufacturer, model)
-extern "C" fn objc2_ffi_midi_device_create(
-  owner : @Objc2Runtime.MIDIDriver,
-  name : @CoreFoundation.CFString,
-  manufacturer : @CoreFoundation.CFString,
-  model : @CoreFoundation.CFString,
-) -> Int32 = "objc2_MIDIDeviceCreate"
+extern "C" fn objc2_ffi_midi_device_create(owner : @Objc2Runtime.MIDIDriver, name : @CoreFoundation.CFString, manufacturer : @CoreFoundation.CFString, model : @CoreFoundation.CFString) -> Int32 = "objc2_MIDIDeviceCreate"
 
-///|
 /// Drivers call this function to create new MIDIDevice objects
 ///         corresponding to the hardware that is present.
 ///
@@ -20026,16 +12861,7 @@ extern "C" fn objc2_ffi_midi_device_create(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicecreate(_:_:_:_:_:)
-pub fn[
-  S : @CoreFoundation.AsCFString,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] midi_device_create_status(
-  owner : @Objc2Runtime.MIDIDriver?,
-  name : S,
-  manufacturer : S2,
-  model : S3,
-) -> (Int32, UInt32) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] midi_device_create_status(owner : @Objc2Runtime.MIDIDriver?, name : S, manufacturer : S2, model : S3) -> (Int32, UInt) raise @Objc2Runtime.CocoaError {
   let name = name.as_cfstring()
   let manufacturer = manufacturer.as_cfstring()
   let model = model.as_cfstring()
@@ -20044,10 +12870,8 @@ pub fn[
     Some(v) => v
     None => @Objc2Runtime.null_mididriver()
   }
-  let objc2_r = objc2_ffi_midi_device_create(
-    objc2_owner_raw, name, manufacturer, model,
-  )
-  (objc2_r, @Objc2Runtime.lane_i32(0).reinterpret_as_uint())
+  let objc2_r = objc2_ffi_midi_device_create(objc2_owner_raw, name, manufacturer, model)
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint())
 }
 
 ///|
@@ -20074,23 +12898,12 @@ pub fn[
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicecreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_device_create_status` returns the raw code first.
-pub fn[
-  S : @CoreFoundation.AsCFString,
-  S2 : @CoreFoundation.AsCFString,
-  S3 : @CoreFoundation.AsCFString,
-] midi_device_create(
-  owner : @Objc2Runtime.MIDIDriver?,
-  name : S,
-  manufacturer : S2,
-  model : S3,
-) -> UInt32 raise {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString, S3 : @CoreFoundation.AsCFString] midi_device_create(owner : @Objc2Runtime.MIDIDriver?, name : S, manufacturer : S2, model : S3) -> UInt raise {
   let name = name.as_cfstring()
   let manufacturer = manufacturer.as_cfstring()
   let model = model.as_cfstring()
   @Objc2Runtime.require_symbol("midi_device_create", b"MIDIDeviceCreate")
-  let (objc2_s, objc2_r0) = midi_device_create_status(
-    owner, name, manufacturer, model,
-  )
+  let (objc2_s, objc2_r0) = midi_device_create_status(owner, name, manufacturer, model)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
@@ -20098,7 +12911,6 @@ pub fn[
 ///|
 extern "C" fn objc2_ffi_midi_device_dispose(device : Int32) -> Int32 = "objc2_MIDIDeviceDispose"
 
-///|
 /// Drivers may call this function to dispose MIDIDevice objects
 ///         which have not yet been added to the system via MIDISetupAddDevice.
 ///         Once a device has been added to the system with MIDISetupAddDevice,
@@ -20115,12 +12927,8 @@ extern "C" fn objc2_ffi_midi_device_dispose(device : Int32) -> Int32 = "objc2_MI
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicedispose(_:)
-pub fn midi_device_dispose_status(
-  device : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_device_dispose_status", b"MIDIDeviceDispose",
-  )
+pub fn midi_device_dispose_status(device : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_device_dispose_status", b"MIDIDeviceDispose")
   objc2_ffi_midi_device_dispose(device.reinterpret_as_int())
 }
 
@@ -20143,20 +12951,14 @@ pub fn midi_device_dispose_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicedispose(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_device_dispose_status` returns the raw code.
-pub fn midi_device_dispose(device : UInt32) -> Unit raise {
+pub fn midi_device_dispose(device : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("midi_device_dispose", b"MIDIDeviceDispose")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_device_dispose_status(device),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_device_dispose_status(device))
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_device_list_get_number_of_devices(
-  dev_list : Int32,
-) -> Int64 = "objc2_MIDIDeviceListGetNumberOfDevices"
+extern "C" fn objc2_ffi_midi_device_list_get_number_of_devices(dev_list : Int32) -> Int64 = "objc2_MIDIDeviceListGetNumberOfDevices"
 
-///|
 /// Returns the number of devices in a device list.
 ///
 /// Parameters:
@@ -20166,24 +12968,14 @@ extern "C" fn objc2_ffi_midi_device_list_get_number_of_devices(
 /// Returns: The number of devices in the list, or 0 if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicelistgetnumberofdevices(_:)
-pub fn midi_device_list_get_number_of_devices(
-  dev_list : UInt32,
-) -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_device_list_get_number_of_devices", b"MIDIDeviceListGetNumberOfDevices",
-  )
-  objc2_ffi_midi_device_list_get_number_of_devices(
-    dev_list.reinterpret_as_int(),
-  ).reinterpret_as_uint64()
+pub fn midi_device_list_get_number_of_devices(dev_list : UInt) -> UInt64 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_device_list_get_number_of_devices", b"MIDIDeviceListGetNumberOfDevices")
+  (objc2_ffi_midi_device_list_get_number_of_devices(dev_list.reinterpret_as_int())).reinterpret_as_uint64()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_device_list_get_device(
-  dev_list : Int32,
-  index0 : Int64,
-) -> Int32 = "objc2_MIDIDeviceListGetDevice"
+extern "C" fn objc2_ffi_midi_device_list_get_device(dev_list : Int32, index0 : Int64) -> Int32 = "objc2_MIDIDeviceListGetDevice"
 
-///|
 /// Return one of the devices in a device list.
 ///
 /// Parameters:
@@ -20196,26 +12988,14 @@ extern "C" fn objc2_ffi_midi_device_list_get_device(
 /// Returns: A reference to a device, or NULL if an error occurred.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicelistgetdevice(_:_:)
-pub fn midi_device_list_get_device(
-  dev_list : UInt32,
-  index0 : UInt64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_device_list_get_device", b"MIDIDeviceListGetDevice",
-  )
-  objc2_ffi_midi_device_list_get_device(
-    dev_list.reinterpret_as_int(),
-    index0.reinterpret_as_int64(),
-  ).reinterpret_as_uint()
+pub fn midi_device_list_get_device(dev_list : UInt, index0 : UInt64) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_device_list_get_device", b"MIDIDeviceListGetDevice")
+  (objc2_ffi_midi_device_list_get_device(dev_list.reinterpret_as_int(), index0.reinterpret_as_int64())).reinterpret_as_uint()
 }
 
 ///|
-extern "C" fn objc2_ffi_midi_device_list_add_device(
-  dev_list : Int32,
-  dev : Int32,
-) -> Int32 = "objc2_MIDIDeviceListAddDevice"
+extern "C" fn objc2_ffi_midi_device_list_add_device(dev_list : Int32, dev : Int32) -> Int32 = "objc2_MIDIDeviceListAddDevice"
 
-///|
 /// Add a device to a device list.
 ///
 /// Parameters:
@@ -20227,17 +13007,9 @@ extern "C" fn objc2_ffi_midi_device_list_add_device(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicelistadddevice(_:_:)
-pub fn midi_device_list_add_device_status(
-  dev_list : UInt32,
-  dev : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_device_list_add_device_status", b"MIDIDeviceListAddDevice",
-  )
-  objc2_ffi_midi_device_list_add_device(
-    dev_list.reinterpret_as_int(),
-    dev.reinterpret_as_int(),
-  )
+pub fn midi_device_list_add_device_status(dev_list : UInt, dev : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_device_list_add_device_status", b"MIDIDeviceListAddDevice")
+  objc2_ffi_midi_device_list_add_device(dev_list.reinterpret_as_int(), dev.reinterpret_as_int())
 }
 
 ///|
@@ -20254,23 +13026,14 @@ pub fn midi_device_list_add_device_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicelistadddevice(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_device_list_add_device_status` returns the raw code.
-pub fn midi_device_list_add_device(
-  dev_list : UInt32,
-  dev : UInt32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_device_list_add_device", b"MIDIDeviceListAddDevice",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_device_list_add_device_status(dev_list, dev),
-  )
+pub fn midi_device_list_add_device(dev_list : UInt, dev : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_device_list_add_device", b"MIDIDeviceListAddDevice")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_device_list_add_device_status(dev_list, dev))
 }
 
 ///|
 extern "C" fn objc2_ffi_midi_device_list_dispose(dev_list : Int32) -> Int32 = "objc2_MIDIDeviceListDispose"
 
-///|
 /// Dispose a device list, but not the contained devices.
 ///
 /// Parameters:
@@ -20280,12 +13043,8 @@ extern "C" fn objc2_ffi_midi_device_list_dispose(dev_list : Int32) -> Int32 = "o
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicelistdispose(_:)
-pub fn midi_device_list_dispose_status(
-  dev_list : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_device_list_dispose_status", b"MIDIDeviceListDispose",
-  )
+pub fn midi_device_list_dispose_status(dev_list : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_device_list_dispose_status", b"MIDIDeviceListDispose")
   objc2_ffi_midi_device_list_dispose(dev_list.reinterpret_as_int())
 }
 
@@ -20301,25 +13060,15 @@ pub fn midi_device_list_dispose_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/mididevicelistdispose(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_device_list_dispose_status` returns the raw code.
-pub fn midi_device_list_dispose(dev_list : UInt32) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_device_list_dispose", b"MIDIDeviceListDispose",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_device_list_dispose_status(dev_list),
-  )
+pub fn midi_device_list_dispose(dev_list : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_device_list_dispose", b"MIDIDeviceListDispose")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_device_list_dispose_status(dev_list))
 }
 
 ///|
 #borrow(ref1, ref2)
-extern "C" fn objc2_ffi_midi_endpoint_set_ref_cons(
-  endpt : Int32,
-  ref1 : @Objc2Runtime.Ptr,
-  ref2 : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_MIDIEndpointSetRefCons"
+extern "C" fn objc2_ffi_midi_endpoint_set_ref_cons(endpt : Int32, ref1 : @Objc2Runtime.Ptr, ref2 : @Objc2Runtime.Ptr) -> Int32 = "objc2_MIDIEndpointSetRefCons"
 
-///|
 /// Drivers need an efficient way to translate from a MIDIEndpoint (source or
 ///         destination) to their own internal data structures corresponding to
 ///         that endpoint.  This function provides a way for the driver to
@@ -20345,14 +13094,8 @@ extern "C" fn objc2_ffi_midi_endpoint_set_ref_cons(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiendpointsetrefcons(_:_:_:)
-pub fn midi_endpoint_set_ref_cons_status(
-  endpt : UInt32,
-  ref1 : @Objc2Runtime.Ptr,
-  ref2 : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_endpoint_set_ref_cons_status", b"MIDIEndpointSetRefCons",
-  )
+pub fn midi_endpoint_set_ref_cons_status(endpt : UInt, ref1 : @Objc2Runtime.Ptr, ref2 : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_endpoint_set_ref_cons_status", b"MIDIEndpointSetRefCons")
   objc2_ffi_midi_endpoint_set_ref_cons(endpt.reinterpret_as_int(), ref1, ref2)
 }
 
@@ -20384,31 +13127,16 @@ pub fn midi_endpoint_set_ref_cons_status(
 /// Docs: https://developer.apple.com/documentation/coremidi/midiendpointsetrefcons(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_endpoint_set_ref_cons_status` returns the raw code.
-pub fn midi_endpoint_set_ref_cons(
-  endpt : UInt32,
-  ref1 : @Objc2Runtime.Ptr,
-  ref2 : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_endpoint_set_ref_cons", b"MIDIEndpointSetRefCons",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_endpoint_set_ref_cons_status(endpt, ref1, ref2),
-  )
+pub fn midi_endpoint_set_ref_cons(endpt : UInt, ref1 : @Objc2Runtime.Ptr, ref2 : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_endpoint_set_ref_cons", b"MIDIEndpointSetRefCons")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_endpoint_set_ref_cons_status(endpt, ref1, ref2))
 }
 
 ///|
-extern "C" fn objc2_multi_midi_endpoint_get_ref_cons(
-  endpt : Int32,
-) -> @Objc2Runtime.Ptr = "objc2_MIDIEndpointGetRefCons"
+extern "C" fn objc2_multi_midi_endpoint_get_ref_cons(endpt : Int32) -> @Objc2Runtime.Ptr = "objc2_MIDIEndpointGetRefCons"
 
-///|
-extern "C" fn objc2_lane_midi_endpoint_get_ref_cons_1(
-  idx : Int32,
-) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
+extern "C" fn objc2_lane_midi_endpoint_get_ref_cons_1(idx : Int) -> @Objc2Runtime.Ptr = "objc2_lane_ptr"
 
-///|
 /// Obtain the refCons assigned to the endpoints
 ///
 /// Parameters:
@@ -20422,12 +13150,8 @@ extern "C" fn objc2_lane_midi_endpoint_get_ref_cons_1(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiendpointgetrefcons(_:_:_:)
-pub fn midi_endpoint_get_ref_cons(
-  endpt : UInt32,
-) -> (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_endpoint_get_ref_cons", b"MIDIEndpointGetRefCons",
-  )
+pub fn midi_endpoint_get_ref_cons(endpt : UInt) -> (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_endpoint_get_ref_cons", b"MIDIEndpointGetRefCons")
   let r0 = objc2_multi_midi_endpoint_get_ref_cons(endpt.reinterpret_as_int())
   (r0, objc2_lane_midi_endpoint_get_ref_cons_1(1))
 }
@@ -20454,11 +13178,8 @@ pub extern "C" fn midi_get_driver_io_run_loop() -> @CoreFoundation.CFRunLoop = "
 
 ///|
 #borrow(driver)
-extern "C" fn objc2_ffi_midi_get_driver_device_list(
-  driver : @Objc2Runtime.MIDIDriver,
-) -> Int32 = "objc2_MIDIGetDriverDeviceList"
+extern "C" fn objc2_ffi_midi_get_driver_device_list(driver : @Objc2Runtime.MIDIDriver) -> Int32 = "objc2_MIDIGetDriverDeviceList"
 
-///|
 /// Returns the list of devices which are in the current MIDISetup
 ///         and which were created/owned by the specified driver.
 ///
@@ -20472,13 +13193,9 @@ extern "C" fn objc2_ffi_midi_get_driver_device_list(
 /// Returns: The requested device list.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midigetdriverdevicelist(_:)
-pub fn midi_get_driver_device_list(
-  driver : @Objc2Runtime.MIDIDriver,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "midi_get_driver_device_list", b"MIDIGetDriverDeviceList",
-  )
-  objc2_ffi_midi_get_driver_device_list(driver).reinterpret_as_uint()
+pub fn midi_get_driver_device_list(driver : @Objc2Runtime.MIDIDriver) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("midi_get_driver_device_list", b"MIDIGetDriverDeviceList")
+  (objc2_ffi_midi_get_driver_device_list(driver)).reinterpret_as_uint()
 }
 
 ///|
@@ -20496,24 +13213,13 @@ pub fn midi_get_driver_device_list(
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/mididriverenablemonitoring(_:_:)
 #borrow(driver)
-pub extern "C" fn midi_driver_enable_monitoring_status(
-  driver : @Objc2Runtime.MIDIDriver,
-  enabled : Bool,
-) -> Int32 = "objc2_MIDIDriverEnableMonitoring"
+pub extern "C" fn midi_driver_enable_monitoring_status(driver : @Objc2Runtime.MIDIDriver, enabled : Bool) -> Int32 = "objc2_MIDIDriverEnableMonitoring"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_driver_enable_monitoring_status` returns the raw code.
-pub fn midi_driver_enable_monitoring(
-  driver : @Objc2Runtime.MIDIDriver,
-  enabled : Bool,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "midi_driver_enable_monitoring", b"MIDIDriverEnableMonitoring",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_driver_enable_monitoring_status(driver, enabled),
-  )
+pub fn midi_driver_enable_monitoring(driver : @Objc2Runtime.MIDIDriver, enabled : Bool) -> Unit raise {
+  @Objc2Runtime.require_symbol("midi_driver_enable_monitoring", b"MIDIDriverEnableMonitoring")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_driver_enable_monitoring_status(driver, enabled))
 }
 
 ///|
@@ -20535,11 +13241,7 @@ pub fn midi_driver_enable_monitoring(
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midieventlistforeachevent(_:_:_:)
 #borrow(evtlist, visitor, visitor_context)
-pub extern "C" fn midi_event_list_for_each_event(
-  evtlist : @Objc2Runtime.Ptr,
-  visitor : @Objc2Runtime.Ptr,
-  visitor_context : @Objc2Runtime.Ptr,
-) -> Unit = "MIDIEventListForEachEvent"
+pub extern "C" fn midi_event_list_for_each_event(evtlist : @Objc2Runtime.Ptr, visitor : @Objc2Runtime.Ptr, visitor_context : @Objc2Runtime.Ptr) -> Unit = "MIDIEventListForEachEvent"
 
 ///|
 /// Promotes all active CoreBluetooth connections to peripherals' Bluetooth LE MIDI
@@ -20580,17 +13282,12 @@ pub extern "C" fn midi_bluetooth_driver_activate_all_connections_status() -> Int
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_bluetooth_driver_activate_all_connections_status` returns the raw code.
 pub fn midi_bluetooth_driver_activate_all_connections() -> Unit raise @Objc2Runtime.StatusError {
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_bluetooth_driver_activate_all_connections_status(),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_bluetooth_driver_activate_all_connections_status())
 }
 
 ///|
 #borrow(uuid)
-extern "C" fn objc2_cfp_midi_bluetooth_driver_disconnect_status(
-  uuid : @CoreFoundation.CFString,
-) -> Int32 = "MIDIBluetoothDriverDisconnect"
+extern "C" fn objc2_cfp_midi_bluetooth_driver_disconnect_status(uuid : @CoreFoundation.CFString) -> Int32 = "MIDIBluetoothDriverDisconnect"
 
 ///|
 /// Disconnects the Bluetooth MIDI driver from a BLE MIDI peripheral.
@@ -20604,47 +13301,34 @@ extern "C" fn objc2_cfp_midi_bluetooth_driver_disconnect_status(
 ///   If a CoreMIDI is connected to a BLE MIDI peripheral with the supplied UUID, it will disconnect.
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midibluetoothdriverdisconnect(_:)
-pub fn[S : @CoreFoundation.AsCFString] midi_bluetooth_driver_disconnect_status(
-  uuid : S,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFString] midi_bluetooth_driver_disconnect_status(uuid : S) -> Int32 {
   let uuid = uuid.as_cfstring()
   objc2_cfp_midi_bluetooth_driver_disconnect_status(uuid)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `midi_bluetooth_driver_disconnect_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] midi_bluetooth_driver_disconnect(
-  uuid : S,
-) -> Unit raise @Objc2Runtime.StatusError {
+pub fn[S : @CoreFoundation.AsCFString] midi_bluetooth_driver_disconnect(uuid : S) -> Unit raise @Objc2Runtime.StatusError {
   let uuid = uuid.as_cfstring()
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    midi_bluetooth_driver_disconnect_status(uuid),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, midi_bluetooth_driver_disconnect_status(uuid))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworkbonjourservicetype
 pub fn midi_network_bonjour_service_type() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDINetworkBonjourServiceType"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDINetworkBonjourServiceType"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworknotificationcontactsdidchange
 pub fn midi_network_notification_contacts_did_change() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDINetworkNotificationContactsDidChange"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDINetworkNotificationContactsDidChange"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coremidi/midinetworknotificationsessiondidchange
 pub fn midi_network_notification_session_did_change() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDINetworkNotificationSessionDidChange"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDINetworkNotificationSessionDidChange"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20654,9 +13338,7 @@ pub fn midi_network_notification_session_did_change() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager/endpointwasaddednotification
 pub fn midiump_endpoint_was_added_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDIUMPEndpointWasAddedNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDIUMPEndpointWasAddedNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20670,9 +13352,7 @@ pub fn midiump_endpoint_was_added_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager/endpointwasremovednotification
 pub fn midiump_endpoint_was_removed_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDIUMPEndpointWasRemovedNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDIUMPEndpointWasRemovedNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20683,9 +13363,7 @@ pub fn midiump_endpoint_was_removed_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager/endpointwasupdatednotification
 pub fn midiump_endpoint_was_updated_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDIUMPEndpointWasUpdatedNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDIUMPEndpointWasUpdatedNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20696,9 +13374,7 @@ pub fn midiump_endpoint_was_updated_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager/functionblockwasupdatednotification
 pub fn midiump_function_block_was_updated_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDIUMPFunctionBlockWasUpdatedNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDIUMPFunctionBlockWasUpdatedNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20706,9 +13382,7 @@ pub fn midiump_function_block_was_updated_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager/dictionarykey/endpointobject
 pub fn midiump_endpoint_object_key() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDIUMPEndpointObjectKey"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDIUMPEndpointObjectKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20716,9 +13390,7 @@ pub fn midiump_endpoint_object_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midiumpendpointmanager/dictionarykey/functionblockobject
 pub fn midiump_function_block_object_key() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDIUMPFunctionBlockObjectKey"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDIUMPFunctionBlockObjectKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20729,9 +13401,7 @@ pub fn midiump_function_block_object_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager/devicewasaddednotification
 pub fn midici_device_was_added_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDICIDeviceWasAddedNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDICIDeviceWasAddedNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20743,9 +13413,7 @@ pub fn midici_device_was_added_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager/devicewasremovednotification
 pub fn midici_device_was_removed_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDICIDeviceWasRemovedNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDICIDeviceWasRemovedNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20757,9 +13425,7 @@ pub fn midici_device_was_removed_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager/profilewasupdatednotification
 pub fn midici_profile_was_updated_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDICIProfileWasUpdatedNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDICIProfileWasUpdatedNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20771,9 +13437,7 @@ pub fn midici_profile_was_updated_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager/profilewasremovednotification
 pub fn midici_profile_was_removed_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDICIProfileWasRemovedNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDICIProfileWasRemovedNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20781,9 +13445,7 @@ pub fn midici_profile_was_removed_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager/dictionarykey/deviceobject
 pub fn midici_device_object_key() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDICIDeviceObjectKey"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDICIDeviceObjectKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20791,9 +13453,7 @@ pub fn midici_device_object_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/midicidevicemanager/dictionarykey/profileobject
 pub fn midici_profile_object_key() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"MIDICIProfileObjectKey"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"MIDICIProfileObjectKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -20808,11 +13468,7 @@ pub fn midici_profile_object_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyname
 pub fn k_midi_property_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyName").as_ptr()))
 }
 
 ///|
@@ -20826,11 +13482,7 @@ pub fn k_midi_property_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertymanufacturer
 pub fn k_midi_property_manufacturer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyManufacturer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyManufacturer").as_ptr()))
 }
 
 ///|
@@ -20844,11 +13496,7 @@ pub fn k_midi_property_manufacturer() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertymodel
 pub fn k_midi_property_model() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyModel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyModel").as_ptr()))
 }
 
 ///|
@@ -20860,11 +13508,7 @@ pub fn k_midi_property_model() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyuniqueid
 pub fn k_midi_property_unique_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyUniqueID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyUniqueID").as_ptr()))
 }
 
 ///|
@@ -20878,11 +13522,7 @@ pub fn k_midi_property_unique_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertydeviceid
 pub fn k_midi_property_device_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyDeviceID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyDeviceID").as_ptr()))
 }
 
 ///|
@@ -20899,11 +13539,7 @@ pub fn k_midi_property_device_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyreceivechannels
 pub fn k_midi_property_receive_channels() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyReceiveChannels").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyReceiveChannels").as_ptr()))
 }
 
 ///|
@@ -20914,11 +13550,7 @@ pub fn k_midi_property_receive_channels() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertytransmitchannels
 pub fn k_midi_property_transmit_channels() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitChannels").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitChannels").as_ptr()))
 }
 
 ///|
@@ -20930,11 +13562,7 @@ pub fn k_midi_property_transmit_channels() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertymaxsysexspeed
 pub fn k_midi_property_max_sys_ex_speed() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyMaxSysExSpeed").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyMaxSysExSpeed").as_ptr()))
 }
 
 ///|
@@ -20956,11 +13584,7 @@ pub fn k_midi_property_max_sys_ex_speed() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyadvancescheduletimemusec
 pub fn k_midi_property_advance_schedule_time_mu_sec() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyAdvanceScheduleTimeMuSec").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyAdvanceScheduleTimeMuSec").as_ptr()))
 }
 
 ///|
@@ -20970,11 +13594,7 @@ pub fn k_midi_property_advance_schedule_time_mu_sec() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyisembeddedentity
 pub fn k_midi_property_is_embedded_entity() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyIsEmbeddedEntity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyIsEmbeddedEntity").as_ptr()))
 }
 
 ///|
@@ -20985,11 +13605,7 @@ pub fn k_midi_property_is_embedded_entity() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyisbroadcast
 pub fn k_midi_property_is_broadcast() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyIsBroadcast").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyIsBroadcast").as_ptr()))
 }
 
 ///|
@@ -21005,11 +13621,7 @@ pub fn k_midi_property_is_broadcast() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertysinglerealtimeentity
 pub fn k_midi_property_single_realtime_entity() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertySingleRealtimeEntity").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertySingleRealtimeEntity").as_ptr()))
 }
 
 ///|
@@ -21031,11 +13643,7 @@ pub fn k_midi_property_single_realtime_entity() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyconnectionuniqueid
 pub fn k_midi_property_connection_unique_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyConnectionUniqueID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyConnectionUniqueID").as_ptr()))
 }
 
 ///|
@@ -21047,11 +13655,7 @@ pub fn k_midi_property_connection_unique_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyoffline
 pub fn k_midi_property_offline() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyOffline").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyOffline").as_ptr()))
 }
 
 ///|
@@ -21063,11 +13667,7 @@ pub fn k_midi_property_offline() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyprivate
 pub fn k_midi_property_private() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyPrivate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyPrivate").as_ptr()))
 }
 
 ///|
@@ -21079,11 +13679,7 @@ pub fn k_midi_property_private() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertydriverowner
 pub fn k_midi_property_driver_owner() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyDriverOwner").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyDriverOwner").as_ptr()))
 }
 
 ///|
@@ -21096,11 +13692,7 @@ pub fn k_midi_property_driver_owner() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyfactorypatchnamefile
 pub fn k_midi_property_factory_patch_name_file() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyFactoryPatchNameFile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyFactoryPatchNameFile").as_ptr()))
 }
 
 ///|
@@ -21113,11 +13705,7 @@ pub fn k_midi_property_factory_patch_name_file() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyuserpatchnamefile
 pub fn k_midi_property_user_patch_name_file() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyUserPatchNameFile").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyUserPatchNameFile").as_ptr()))
 }
 
 ///|
@@ -21155,11 +13743,7 @@ pub fn k_midi_property_user_patch_name_file() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertynameconfiguration
 pub fn k_midi_property_name_configuration() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyNameConfiguration").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyNameConfiguration").as_ptr()))
 }
 
 ///|
@@ -21192,11 +13776,7 @@ pub fn k_midi_property_name_configuration() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertynameconfigurationdictionary
 pub fn k_midi_property_name_configuration_dictionary() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyNameConfigurationDictionary").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyNameConfigurationDictionary").as_ptr()))
 }
 
 ///|
@@ -21211,11 +13791,7 @@ pub fn k_midi_property_name_configuration_dictionary() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyimage
 pub fn k_midi_property_image() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyImage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyImage").as_ptr()))
 }
 
 ///|
@@ -21225,11 +13801,7 @@ pub fn k_midi_property_image() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertydriverversion
 pub fn k_midi_property_driver_version() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyDriverVersion").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyDriverVersion").as_ptr()))
 }
 
 ///|
@@ -21238,11 +13810,7 @@ pub fn k_midi_property_driver_version() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertysupportsgeneralmidi
 pub fn k_midi_property_supports_general_midi() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertySupportsGeneralMIDI").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertySupportsGeneralMIDI").as_ptr()))
 }
 
 ///|
@@ -21251,11 +13819,7 @@ pub fn k_midi_property_supports_general_midi() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertysupportsmmc
 pub fn k_midi_property_supports_mmc() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertySupportsMMC").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertySupportsMMC").as_ptr()))
 }
 
 ///|
@@ -21265,11 +13829,7 @@ pub fn k_midi_property_supports_mmc() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertycanroute
 pub fn k_midi_property_can_route() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyCanRoute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyCanRoute").as_ptr()))
 }
 
 ///|
@@ -21278,11 +13838,7 @@ pub fn k_midi_property_can_route() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyreceivesclock
 pub fn k_midi_property_receives_clock() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesClock").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesClock").as_ptr()))
 }
 
 ///|
@@ -21291,11 +13847,7 @@ pub fn k_midi_property_receives_clock() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyreceivesmtc
 pub fn k_midi_property_receives_mtc() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesMTC").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesMTC").as_ptr()))
 }
 
 ///|
@@ -21304,11 +13856,7 @@ pub fn k_midi_property_receives_mtc() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyreceivesnotes
 pub fn k_midi_property_receives_notes() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesNotes").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesNotes").as_ptr()))
 }
 
 ///|
@@ -21317,11 +13865,7 @@ pub fn k_midi_property_receives_notes() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyreceivesprogramchanges
 pub fn k_midi_property_receives_program_changes() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesProgramChanges").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesProgramChanges").as_ptr()))
 }
 
 ///|
@@ -21330,11 +13874,7 @@ pub fn k_midi_property_receives_program_changes() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyreceivesbankselectmsb
 pub fn k_midi_property_receives_bank_select_msb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesBankSelectMSB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesBankSelectMSB").as_ptr()))
 }
 
 ///|
@@ -21343,11 +13883,7 @@ pub fn k_midi_property_receives_bank_select_msb() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyreceivesbankselectlsb
 pub fn k_midi_property_receives_bank_select_lsb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesBankSelectLSB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyReceivesBankSelectLSB").as_ptr()))
 }
 
 ///|
@@ -21356,11 +13892,7 @@ pub fn k_midi_property_receives_bank_select_lsb() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertytransmitsclock
 pub fn k_midi_property_transmits_clock() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsClock").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsClock").as_ptr()))
 }
 
 ///|
@@ -21369,11 +13901,7 @@ pub fn k_midi_property_transmits_clock() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertytransmitsmtc
 pub fn k_midi_property_transmits_mtc() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsMTC").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsMTC").as_ptr()))
 }
 
 ///|
@@ -21382,11 +13910,7 @@ pub fn k_midi_property_transmits_mtc() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertytransmitsnotes
 pub fn k_midi_property_transmits_notes() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsNotes").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsNotes").as_ptr()))
 }
 
 ///|
@@ -21395,11 +13919,7 @@ pub fn k_midi_property_transmits_notes() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertytransmitsprogramchanges
 pub fn k_midi_property_transmits_program_changes() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsProgramChanges").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsProgramChanges").as_ptr()))
 }
 
 ///|
@@ -21408,11 +13928,7 @@ pub fn k_midi_property_transmits_program_changes() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertytransmitsbankselectmsb
 pub fn k_midi_property_transmits_bank_select_msb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsBankSelectMSB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsBankSelectMSB").as_ptr()))
 }
 
 ///|
@@ -21421,11 +13937,7 @@ pub fn k_midi_property_transmits_bank_select_msb() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertytransmitsbankselectlsb
 pub fn k_midi_property_transmits_bank_select_lsb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsBankSelectLSB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyTransmitsBankSelectLSB").as_ptr()))
 }
 
 ///|
@@ -21435,11 +13947,7 @@ pub fn k_midi_property_transmits_bank_select_lsb() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertypandisruptsstereo
 pub fn k_midi_property_pan_disrupts_stereo() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyPanDisruptsStereo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyPanDisruptsStereo").as_ptr()))
 }
 
 ///|
@@ -21448,11 +13956,7 @@ pub fn k_midi_property_pan_disrupts_stereo() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyissampler
 pub fn k_midi_property_is_sampler() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyIsSampler").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyIsSampler").as_ptr()))
 }
 
 ///|
@@ -21461,11 +13965,7 @@ pub fn k_midi_property_is_sampler() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyisdrummachine
 pub fn k_midi_property_is_drum_machine() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyIsDrumMachine").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyIsDrumMachine").as_ptr()))
 }
 
 ///|
@@ -21474,11 +13974,7 @@ pub fn k_midi_property_is_drum_machine() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyismixer
 pub fn k_midi_property_is_mixer() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyIsMixer").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyIsMixer").as_ptr()))
 }
 
 ///|
@@ -21487,11 +13983,7 @@ pub fn k_midi_property_is_mixer() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyiseffectunit
 pub fn k_midi_property_is_effect_unit() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyIsEffectUnit").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyIsEffectUnit").as_ptr()))
 }
 
 ///|
@@ -21503,11 +13995,7 @@ pub fn k_midi_property_is_effect_unit() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertymaxreceivechannels
 pub fn k_midi_property_max_receive_channels() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyMaxReceiveChannels").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyMaxReceiveChannels").as_ptr()))
 }
 
 ///|
@@ -21517,11 +14005,7 @@ pub fn k_midi_property_max_receive_channels() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertymaxtransmitchannels
 pub fn k_midi_property_max_transmit_channels() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyMaxTransmitChannels").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyMaxTransmitChannels").as_ptr()))
 }
 
 ///|
@@ -21531,11 +14015,7 @@ pub fn k_midi_property_max_transmit_channels() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertydriverdeviceeditorapp
 pub fn k_midi_property_driver_device_editor_app() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyDriverDeviceEditorApp").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyDriverDeviceEditorApp").as_ptr()))
 }
 
 ///|
@@ -21544,11 +14024,7 @@ pub fn k_midi_property_driver_device_editor_app() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertysupportsshowcontrol
 pub fn k_midi_property_supports_show_control() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertySupportsShowControl").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertySupportsShowControl").as_ptr()))
 }
 
 ///|
@@ -21561,11 +14037,7 @@ pub fn k_midi_property_supports_show_control() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertydisplayname
 pub fn k_midi_property_display_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyDisplayName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyDisplayName").as_ptr()))
 }
 
 ///|
@@ -21579,11 +14051,7 @@ pub fn k_midi_property_display_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyprotocolid
 pub fn k_midi_property_protocol_id() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyProtocolID").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyProtocolID").as_ptr()))
 }
 
 ///|
@@ -21603,11 +14071,7 @@ pub fn k_midi_property_protocol_id() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyumpactivegroupbitmap
 pub fn k_midi_property_ump_active_group_bitmap() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyUMPActiveGroupBitmap").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyUMPActiveGroupBitmap").as_ptr()))
 }
 
 ///|
@@ -21619,11 +14083,7 @@ pub fn k_midi_property_ump_active_group_bitmap() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyumpcantransmitgroupless
 pub fn k_midi_property_ump_can_transmit_groupless() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyUMPCanTransmitGroupless").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyUMPCanTransmitGroupless").as_ptr()))
 }
 
 ///|
@@ -21638,11 +14098,7 @@ pub fn k_midi_property_ump_can_transmit_groupless() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyassociatedendpoint
 pub fn k_midi_property_associated_endpoint() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyAssociatedEndpoint").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyAssociatedEndpoint").as_ptr()))
 }
 
 ///|
@@ -21652,11 +14108,7 @@ pub fn k_midi_property_associated_endpoint() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmidipropertyumpenabled
 pub fn k_midi_property_ump_enabled() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIPropertyUMPEnabled").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIPropertyUMPEnabled").as_ptr()))
 }
 
 ///|
@@ -21672,125 +14124,52 @@ pub fn k_midi_property_ump_enabled() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coremidi/kmididriverpropertyusesserial
 pub fn k_midi_driver_property_uses_serial() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kMIDIDriverPropertyUsesSerial").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kMIDIDriverPropertyUsesSerial").as_ptr()))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_ptr_ptr_ffi(
-  invoke : FuncRef[
-    (
-      (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
-      @Objc2Runtime.Ptr,
-      @Objc2Runtime.Ptr,
-    ) -> Unit,
-  ],
+  invoke : FuncRef[(((@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit), @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit],
   closure : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_midi_blk_v_of_ptr_ptr"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_ptr_ptr(
-  f : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_v_of_ptr_ptr_ffi(fn(g, x0, x1) { g(x0, x1) }, f),
-  )
+fn objc2_blk_v_of_ptr_ptr(f : (@Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> Unit) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_v_of_ptr_ptr_ffi(fn(g, x0, x1) { g(x0, x1) }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_id_u8_id_bool_ffi(
-  invoke : FuncRef[
-    (
-      (@Objc2Runtime.Object?, Int32, @Objc2Runtime.Object?, Bool) -> Unit,
-      @Objc2Runtime.NullableObject,
-      Int32,
-      @Objc2Runtime.NullableObject,
-      Int32,
-    ) -> Unit,
-  ],
-  closure : (@Objc2Runtime.Object?, Int32, @Objc2Runtime.Object?, Bool) -> Unit,
+  invoke : FuncRef[(((@Objc2Runtime.Object?, Int, @Objc2Runtime.Object?, Bool) -> Unit), @Objc2Runtime.NullableObject, Int, @Objc2Runtime.NullableObject, Int) -> Unit],
+  closure : (@Objc2Runtime.Object?, Int, @Objc2Runtime.Object?, Bool) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_midi_blk_v_of_id_u8_id_bool"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_id_u8_id_bool(
-  f : (@Objc2Runtime.Object?, Int32, @Objc2Runtime.Object?, Bool) -> Unit,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_v_of_id_u8_id_bool_ffi(
-      fn(g, x0, x1, x2, x3) {
-        g(
-          @Objc2Runtime.adopt_object(x0),
-          x1,
-          @Objc2Runtime.adopt_object(x2),
-          x3 != 0,
-        )
-      },
-      f,
-    ),
-  )
+fn objc2_blk_v_of_id_u8_id_bool(f : (@Objc2Runtime.Object?, Int, @Objc2Runtime.Object?, Bool) -> Unit) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_v_of_id_u8_id_bool_ffi(fn(g, x0, x1, x2, x3) { g(@Objc2Runtime.adopt_object(x0), x1, @Objc2Runtime.adopt_object(x2), (x3 != 0)) }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_id_u8_id_id_ffi(
-  invoke : FuncRef[
-    (
-      (
-        @Objc2Runtime.Object?,
-        Int32,
-        @Objc2Runtime.Object?,
-        @Objc2Runtime.Object?,
-      ) -> Unit,
-      @Objc2Runtime.NullableObject,
-      Int32,
-      @Objc2Runtime.NullableObject,
-      @Objc2Runtime.NullableObject,
-    ) -> Unit,
-  ],
-  closure : (
-    @Objc2Runtime.Object?,
-    Int32,
-    @Objc2Runtime.Object?,
-    @Objc2Runtime.Object?,
-  ) -> Unit,
+  invoke : FuncRef[(((@Objc2Runtime.Object?, Int, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit), @Objc2Runtime.NullableObject, Int, @Objc2Runtime.NullableObject, @Objc2Runtime.NullableObject) -> Unit],
+  closure : (@Objc2Runtime.Object?, Int, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_midi_blk_v_of_id_u8_id_id"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_id_u8_id_id(
-  f : (
-    @Objc2Runtime.Object?,
-    Int32,
-    @Objc2Runtime.Object?,
-    @Objc2Runtime.Object?,
-  ) -> Unit,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_v_of_id_u8_id_id_ffi(
-      fn(g, x0, x1, x2, x3) {
-        g(
-          @Objc2Runtime.adopt_object(x0),
-          x1,
-          @Objc2Runtime.adopt_object(x2),
-          @Objc2Runtime.adopt_object(x3),
-        )
-      },
-      f,
-    ),
-  )
+fn objc2_blk_v_of_id_u8_id_id(f : (@Objc2Runtime.Object?, Int, @Objc2Runtime.Object?, @Objc2Runtime.Object?) -> Unit) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_v_of_id_u8_id_id_ffi(fn(g, x0, x1, x2, x3) { g(@Objc2Runtime.adopt_object(x0), x1, @Objc2Runtime.adopt_object(x2), @Objc2Runtime.adopt_object(x3)) }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_ptr_ffi(
-  invoke : FuncRef[((@Objc2Runtime.Ptr) -> Unit, @Objc2Runtime.Ptr) -> Unit],
+  invoke : FuncRef[(((@Objc2Runtime.Ptr) -> Unit), @Objc2Runtime.Ptr) -> Unit],
   closure : (@Objc2Runtime.Ptr) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_midi_blk_v_of_ptr"
 

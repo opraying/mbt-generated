@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -48,15 +45,11 @@ pub fn IOHIDQueue::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDQueue {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidqueue_to_cftype(
-  p : IOHIDQueue,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohidqueue_to_cftype(p : IOHIDQueue) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidqueue_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDQueue = "objc2_assume_object"
+extern "C" fn objc2_iohidqueue_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDQueue = "objc2_assume_object"
 
 ///|
 pub fn IOHIDQueue::as_cftype(self : IOHIDQueue) -> @Objc2Runtime.CFType {
@@ -79,31 +72,27 @@ pub fn IOHIDQueue::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDQueue? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDQueue with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOHIDQueue with as_cftype(self) {
   objc2_iohidqueue_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDQueue with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOHIDQueue with from_cftype(cf) {
   objc2_iohidqueue_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohidqueue_retained(
-  p : IOHIDQueue,
-) -> @Objc2Runtime.CFRetained[IOHIDQueue]? {
+pub fn adopt_iohidqueue_retained(p : IOHIDQueue) -> @Objc2Runtime.CFRetained[IOHIDQueue]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohidqueue(
-  p : IOHIDQueue,
-) -> @Objc2Runtime.CFRetained[IOHIDQueue]? {
+pub fn retain_iohidqueue(p : IOHIDQueue) -> @Objc2Runtime.CFRetained[IOHIDQueue]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDQueue with fn equal(self, other) {
+pub impl Eq for IOHIDQueue with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -150,15 +139,11 @@ pub fn IOHIDValue::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDValue {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidvalue_to_cftype(
-  p : IOHIDValue,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohidvalue_to_cftype(p : IOHIDValue) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidvalue_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDValue = "objc2_assume_object"
+extern "C" fn objc2_iohidvalue_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDValue = "objc2_assume_object"
 
 ///|
 pub fn IOHIDValue::as_cftype(self : IOHIDValue) -> @Objc2Runtime.CFType {
@@ -181,31 +166,27 @@ pub fn IOHIDValue::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDValue? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDValue with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOHIDValue with as_cftype(self) {
   objc2_iohidvalue_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDValue with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOHIDValue with from_cftype(cf) {
   objc2_iohidvalue_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohidvalue_retained(
-  p : IOHIDValue,
-) -> @Objc2Runtime.CFRetained[IOHIDValue]? {
+pub fn adopt_iohidvalue_retained(p : IOHIDValue) -> @Objc2Runtime.CFRetained[IOHIDValue]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohidvalue(
-  p : IOHIDValue,
-) -> @Objc2Runtime.CFRetained[IOHIDValue]? {
+pub fn retain_iohidvalue(p : IOHIDValue) -> @Objc2Runtime.CFRetained[IOHIDValue]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDValue with fn equal(self, other) {
+pub impl Eq for IOHIDValue with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -252,15 +233,11 @@ pub fn IOHIDDevice::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDDevice {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohiddevice_to_cftype(
-  p : IOHIDDevice,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohiddevice_to_cftype(p : IOHIDDevice) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohiddevice_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDDevice = "objc2_assume_object"
+extern "C" fn objc2_iohiddevice_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDDevice = "objc2_assume_object"
 
 ///|
 pub fn IOHIDDevice::as_cftype(self : IOHIDDevice) -> @Objc2Runtime.CFType {
@@ -283,31 +260,27 @@ pub fn IOHIDDevice::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDDevice? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDDevice with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOHIDDevice with as_cftype(self) {
   objc2_iohiddevice_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDDevice with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOHIDDevice with from_cftype(cf) {
   objc2_iohiddevice_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohiddevice_retained(
-  p : IOHIDDevice,
-) -> @Objc2Runtime.CFRetained[IOHIDDevice]? {
+pub fn adopt_iohiddevice_retained(p : IOHIDDevice) -> @Objc2Runtime.CFRetained[IOHIDDevice]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohiddevice(
-  p : IOHIDDevice,
-) -> @Objc2Runtime.CFRetained[IOHIDDevice]? {
+pub fn retain_iohiddevice(p : IOHIDDevice) -> @Objc2Runtime.CFRetained[IOHIDDevice]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDDevice with fn equal(self, other) {
+pub impl Eq for IOHIDDevice with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -340,9 +313,7 @@ extern "C" fn objc2_iohidelement_to_ptr(p : IOHIDElement) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidelement_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOHIDElement = "objc2_assume_object"
+extern "C" fn objc2_iohidelement_from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDElement = "objc2_assume_object"
 
 ///|
 pub fn IOHIDElement::as_ptr(self : IOHIDElement) -> @Objc2Runtime.Ptr {
@@ -356,15 +327,11 @@ pub fn IOHIDElement::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDElement {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidelement_to_cftype(
-  p : IOHIDElement,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohidelement_to_cftype(p : IOHIDElement) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidelement_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDElement = "objc2_assume_object"
+extern "C" fn objc2_iohidelement_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDElement = "objc2_assume_object"
 
 ///|
 pub fn IOHIDElement::as_cftype(self : IOHIDElement) -> @Objc2Runtime.CFType {
@@ -378,9 +345,7 @@ pub fn IOHIDElement::from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDElement {
 
 ///|
 /// `Some` when `cf` really is a IOHIDElement (`IOHIDElementGetTypeID`).
-pub fn IOHIDElement::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDElement? {
+pub fn IOHIDElement::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDElement? {
   if @Objc2Runtime.cf_is_type(cf, b"IOHIDElementGetTypeID") {
     Some(objc2_iohidelement_from_cftype(cf))
   } else {
@@ -389,31 +354,27 @@ pub fn IOHIDElement::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDElement with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOHIDElement with as_cftype(self) {
   objc2_iohidelement_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDElement with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOHIDElement with from_cftype(cf) {
   objc2_iohidelement_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohidelement_retained(
-  p : IOHIDElement,
-) -> @Objc2Runtime.CFRetained[IOHIDElement]? {
+pub fn adopt_iohidelement_retained(p : IOHIDElement) -> @Objc2Runtime.CFRetained[IOHIDElement]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohidelement(
-  p : IOHIDElement,
-) -> @Objc2Runtime.CFRetained[IOHIDElement]? {
+pub fn retain_iohidelement(p : IOHIDElement) -> @Objc2Runtime.CFRetained[IOHIDElement]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDElement with fn equal(self, other) {
+pub impl Eq for IOHIDElement with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -446,9 +407,7 @@ extern "C" fn objc2_iohidmanager_to_ptr(p : IOHIDManager) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidmanager_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOHIDManager = "objc2_assume_object"
+extern "C" fn objc2_iohidmanager_from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDManager = "objc2_assume_object"
 
 ///|
 pub fn IOHIDManager::as_ptr(self : IOHIDManager) -> @Objc2Runtime.Ptr {
@@ -462,15 +421,11 @@ pub fn IOHIDManager::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDManager {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidmanager_to_cftype(
-  p : IOHIDManager,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohidmanager_to_cftype(p : IOHIDManager) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidmanager_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDManager = "objc2_assume_object"
+extern "C" fn objc2_iohidmanager_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDManager = "objc2_assume_object"
 
 ///|
 pub fn IOHIDManager::as_cftype(self : IOHIDManager) -> @Objc2Runtime.CFType {
@@ -484,9 +439,7 @@ pub fn IOHIDManager::from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDManager {
 
 ///|
 /// `Some` when `cf` really is a IOHIDManager (`IOHIDManagerGetTypeID`).
-pub fn IOHIDManager::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDManager? {
+pub fn IOHIDManager::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDManager? {
   if @Objc2Runtime.cf_is_type(cf, b"IOHIDManagerGetTypeID") {
     Some(objc2_iohidmanager_from_cftype(cf))
   } else {
@@ -495,31 +448,27 @@ pub fn IOHIDManager::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDManager with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOHIDManager with as_cftype(self) {
   objc2_iohidmanager_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDManager with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOHIDManager with from_cftype(cf) {
   objc2_iohidmanager_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohidmanager_retained(
-  p : IOHIDManager,
-) -> @Objc2Runtime.CFRetained[IOHIDManager]? {
+pub fn adopt_iohidmanager_retained(p : IOHIDManager) -> @Objc2Runtime.CFRetained[IOHIDManager]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohidmanager(
-  p : IOHIDManager,
-) -> @Objc2Runtime.CFRetained[IOHIDManager]? {
+pub fn retain_iohidmanager(p : IOHIDManager) -> @Objc2Runtime.CFRetained[IOHIDManager]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDManager with fn equal(self, other) {
+pub impl Eq for IOHIDManager with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -548,15 +497,11 @@ pub fn adopt_iohiduserdevice(p : IOHIDUserDevice) -> IOHIDUserDevice? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohiduserdevice_to_ptr(
-  p : IOHIDUserDevice,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iohiduserdevice_to_ptr(p : IOHIDUserDevice) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohiduserdevice_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOHIDUserDevice = "objc2_assume_object"
+extern "C" fn objc2_iohiduserdevice_from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDUserDevice = "objc2_assume_object"
 
 ///|
 pub fn IOHIDUserDevice::as_ptr(self : IOHIDUserDevice) -> @Objc2Runtime.Ptr {
@@ -570,35 +515,25 @@ pub fn IOHIDUserDevice::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDUserDevice {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohiduserdevice_to_cftype(
-  p : IOHIDUserDevice,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohiduserdevice_to_cftype(p : IOHIDUserDevice) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohiduserdevice_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDUserDevice = "objc2_assume_object"
+extern "C" fn objc2_iohiduserdevice_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDUserDevice = "objc2_assume_object"
 
 ///|
-pub fn IOHIDUserDevice::as_cftype(
-  self : IOHIDUserDevice,
-) -> @Objc2Runtime.CFType {
+pub fn IOHIDUserDevice::as_cftype(self : IOHIDUserDevice) -> @Objc2Runtime.CFType {
   objc2_iohiduserdevice_to_cftype(self)
 }
 
 ///|
-pub fn IOHIDUserDevice::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDUserDevice {
+pub fn IOHIDUserDevice::from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDUserDevice {
   objc2_iohiduserdevice_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a IOHIDUserDevice (`IOHIDUserDeviceGetTypeID`).
-pub fn IOHIDUserDevice::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDUserDevice? {
+pub fn IOHIDUserDevice::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDUserDevice? {
   if @Objc2Runtime.cf_is_type(cf, b"IOHIDUserDeviceGetTypeID") {
     Some(objc2_iohiduserdevice_from_cftype(cf))
   } else {
@@ -607,31 +542,27 @@ pub fn IOHIDUserDevice::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDUserDevice with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOHIDUserDevice with as_cftype(self) {
   objc2_iohiduserdevice_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDUserDevice with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOHIDUserDevice with from_cftype(cf) {
   objc2_iohiduserdevice_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohiduserdevice_retained(
-  p : IOHIDUserDevice,
-) -> @Objc2Runtime.CFRetained[IOHIDUserDevice]? {
+pub fn adopt_iohiduserdevice_retained(p : IOHIDUserDevice) -> @Objc2Runtime.CFRetained[IOHIDUserDevice]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohiduserdevice(
-  p : IOHIDUserDevice,
-) -> @Objc2Runtime.CFRetained[IOHIDUserDevice]? {
+pub fn retain_iohiduserdevice(p : IOHIDUserDevice) -> @Objc2Runtime.CFRetained[IOHIDUserDevice]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDUserDevice with fn equal(self, other) {
+pub impl Eq for IOHIDUserDevice with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -660,15 +591,11 @@ pub fn adopt_iohidtransaction(p : IOHIDTransaction) -> IOHIDTransaction? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidtransaction_to_ptr(
-  p : IOHIDTransaction,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iohidtransaction_to_ptr(p : IOHIDTransaction) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidtransaction_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOHIDTransaction = "objc2_assume_object"
+extern "C" fn objc2_iohidtransaction_from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDTransaction = "objc2_assume_object"
 
 ///|
 pub fn IOHIDTransaction::as_ptr(self : IOHIDTransaction) -> @Objc2Runtime.Ptr {
@@ -682,35 +609,25 @@ pub fn IOHIDTransaction::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDTransaction {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidtransaction_to_cftype(
-  p : IOHIDTransaction,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohidtransaction_to_cftype(p : IOHIDTransaction) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidtransaction_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDTransaction = "objc2_assume_object"
+extern "C" fn objc2_iohidtransaction_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDTransaction = "objc2_assume_object"
 
 ///|
-pub fn IOHIDTransaction::as_cftype(
-  self : IOHIDTransaction,
-) -> @Objc2Runtime.CFType {
+pub fn IOHIDTransaction::as_cftype(self : IOHIDTransaction) -> @Objc2Runtime.CFType {
   objc2_iohidtransaction_to_cftype(self)
 }
 
 ///|
-pub fn IOHIDTransaction::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDTransaction {
+pub fn IOHIDTransaction::from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDTransaction {
   objc2_iohidtransaction_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a IOHIDTransaction (`IOHIDTransactionGetTypeID`).
-pub fn IOHIDTransaction::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDTransaction? {
+pub fn IOHIDTransaction::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDTransaction? {
   if @Objc2Runtime.cf_is_type(cf, b"IOHIDTransactionGetTypeID") {
     Some(objc2_iohidtransaction_from_cftype(cf))
   } else {
@@ -719,31 +636,27 @@ pub fn IOHIDTransaction::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDTransaction with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOHIDTransaction with as_cftype(self) {
   objc2_iohidtransaction_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDTransaction with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOHIDTransaction with from_cftype(cf) {
   objc2_iohidtransaction_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohidtransaction_retained(
-  p : IOHIDTransaction,
-) -> @Objc2Runtime.CFRetained[IOHIDTransaction]? {
+pub fn adopt_iohidtransaction_retained(p : IOHIDTransaction) -> @Objc2Runtime.CFRetained[IOHIDTransaction]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohidtransaction(
-  p : IOHIDTransaction,
-) -> @Objc2Runtime.CFRetained[IOHIDTransaction]? {
+pub fn retain_iohidtransaction(p : IOHIDTransaction) -> @Objc2Runtime.CFRetained[IOHIDTransaction]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDTransaction with fn equal(self, other) {
+pub impl Eq for IOHIDTransaction with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -772,61 +685,43 @@ pub fn adopt_iohidserviceclient(p : IOHIDServiceClient) -> IOHIDServiceClient? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidserviceclient_to_ptr(
-  p : IOHIDServiceClient,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iohidserviceclient_to_ptr(p : IOHIDServiceClient) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidserviceclient_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOHIDServiceClient = "objc2_assume_object"
+extern "C" fn objc2_iohidserviceclient_from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDServiceClient = "objc2_assume_object"
 
 ///|
-pub fn IOHIDServiceClient::as_ptr(
-  self : IOHIDServiceClient,
-) -> @Objc2Runtime.Ptr {
+pub fn IOHIDServiceClient::as_ptr(self : IOHIDServiceClient) -> @Objc2Runtime.Ptr {
   objc2_iohidserviceclient_to_ptr(self)
 }
 
 ///|
-pub fn IOHIDServiceClient::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOHIDServiceClient {
+pub fn IOHIDServiceClient::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDServiceClient {
   objc2_iohidserviceclient_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidserviceclient_to_cftype(
-  p : IOHIDServiceClient,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohidserviceclient_to_cftype(p : IOHIDServiceClient) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohidserviceclient_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDServiceClient = "objc2_assume_object"
+extern "C" fn objc2_iohidserviceclient_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDServiceClient = "objc2_assume_object"
 
 ///|
-pub fn IOHIDServiceClient::as_cftype(
-  self : IOHIDServiceClient,
-) -> @Objc2Runtime.CFType {
+pub fn IOHIDServiceClient::as_cftype(self : IOHIDServiceClient) -> @Objc2Runtime.CFType {
   objc2_iohidserviceclient_to_cftype(self)
 }
 
 ///|
-pub fn IOHIDServiceClient::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDServiceClient {
+pub fn IOHIDServiceClient::from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDServiceClient {
   objc2_iohidserviceclient_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a IOHIDServiceClient (`IOHIDServiceClientGetTypeID`).
-pub fn IOHIDServiceClient::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDServiceClient? {
+pub fn IOHIDServiceClient::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDServiceClient? {
   if @Objc2Runtime.cf_is_type(cf, b"IOHIDServiceClientGetTypeID") {
     Some(objc2_iohidserviceclient_from_cftype(cf))
   } else {
@@ -835,31 +730,27 @@ pub fn IOHIDServiceClient::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDServiceClient with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for IOHIDServiceClient with as_cftype(self) {
   objc2_iohidserviceclient_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDServiceClient with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for IOHIDServiceClient with from_cftype(cf) {
   objc2_iohidserviceclient_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohidserviceclient_retained(
-  p : IOHIDServiceClient,
-) -> @Objc2Runtime.CFRetained[IOHIDServiceClient]? {
+pub fn adopt_iohidserviceclient_retained(p : IOHIDServiceClient) -> @Objc2Runtime.CFRetained[IOHIDServiceClient]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohidserviceclient(
-  p : IOHIDServiceClient,
-) -> @Objc2Runtime.CFRetained[IOHIDServiceClient]? {
+pub fn retain_iohidserviceclient(p : IOHIDServiceClient) -> @Objc2Runtime.CFRetained[IOHIDServiceClient]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDServiceClient with fn equal(self, other) {
+pub impl Eq for IOHIDServiceClient with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -888,32 +779,24 @@ pub fn adopt_ionotificationport(p : IONotificationPort) -> IONotificationPort? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ionotificationport_to_ptr(
-  p : IONotificationPort,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_ionotificationport_to_ptr(p : IONotificationPort) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_ionotificationport_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IONotificationPort = "objc2_assume_object"
+extern "C" fn objc2_ionotificationport_from_ptr(p : @Objc2Runtime.Ptr) -> IONotificationPort = "objc2_assume_object"
 
 ///|
-pub fn IONotificationPort::as_ptr(
-  self : IONotificationPort,
-) -> @Objc2Runtime.Ptr {
+pub fn IONotificationPort::as_ptr(self : IONotificationPort) -> @Objc2Runtime.Ptr {
   objc2_ionotificationport_to_ptr(self)
 }
 
 ///|
-pub fn IONotificationPort::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IONotificationPort {
+pub fn IONotificationPort::from_ptr(p : @Objc2Runtime.Ptr) -> IONotificationPort {
   objc2_ionotificationport_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IONotificationPort with fn equal(self, other) {
+pub impl Eq for IONotificationPort with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -929,14 +812,10 @@ pub extern "C" fn null_iohideventsystemclient() -> IOHIDEventSystemClient = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohideventsystemclient_is_null(
-  p : IOHIDEventSystemClient,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iohideventsystemclient_is_null(p : IOHIDEventSystemClient) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iohideventsystemclient(
-  p : IOHIDEventSystemClient,
-) -> IOHIDEventSystemClient? {
+pub fn adopt_iohideventsystemclient(p : IOHIDEventSystemClient) -> IOHIDEventSystemClient? {
   if objc2_iohideventsystemclient_is_null(p) {
     None
   } else {
@@ -946,61 +825,43 @@ pub fn adopt_iohideventsystemclient(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohideventsystemclient_to_ptr(
-  p : IOHIDEventSystemClient,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iohideventsystemclient_to_ptr(p : IOHIDEventSystemClient) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohideventsystemclient_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOHIDEventSystemClient = "objc2_assume_object"
+extern "C" fn objc2_iohideventsystemclient_from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDEventSystemClient = "objc2_assume_object"
 
 ///|
-pub fn IOHIDEventSystemClient::as_ptr(
-  self : IOHIDEventSystemClient,
-) -> @Objc2Runtime.Ptr {
+pub fn IOHIDEventSystemClient::as_ptr(self : IOHIDEventSystemClient) -> @Objc2Runtime.Ptr {
   objc2_iohideventsystemclient_to_ptr(self)
 }
 
 ///|
-pub fn IOHIDEventSystemClient::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOHIDEventSystemClient {
+pub fn IOHIDEventSystemClient::from_ptr(p : @Objc2Runtime.Ptr) -> IOHIDEventSystemClient {
   objc2_iohideventsystemclient_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohideventsystemclient_to_cftype(
-  p : IOHIDEventSystemClient,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_iohideventsystemclient_to_cftype(p : IOHIDEventSystemClient) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iohideventsystemclient_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> IOHIDEventSystemClient = "objc2_assume_object"
+extern "C" fn objc2_iohideventsystemclient_from_cftype(p : @Objc2Runtime.CFType) -> IOHIDEventSystemClient = "objc2_assume_object"
 
 ///|
-pub fn IOHIDEventSystemClient::as_cftype(
-  self : IOHIDEventSystemClient,
-) -> @Objc2Runtime.CFType {
+pub fn IOHIDEventSystemClient::as_cftype(self : IOHIDEventSystemClient) -> @Objc2Runtime.CFType {
   objc2_iohideventsystemclient_to_cftype(self)
 }
 
 ///|
-pub fn IOHIDEventSystemClient::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDEventSystemClient {
+pub fn IOHIDEventSystemClient::from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDEventSystemClient {
   objc2_iohideventsystemclient_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a IOHIDEventSystemClient (`IOHIDEventSystemClientGetTypeID`).
-pub fn IOHIDEventSystemClient::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> IOHIDEventSystemClient? {
+pub fn IOHIDEventSystemClient::try_from_cftype(cf : @Objc2Runtime.CFType) -> IOHIDEventSystemClient? {
   if @Objc2Runtime.cf_is_type(cf, b"IOHIDEventSystemClientGetTypeID") {
     Some(objc2_iohideventsystemclient_from_cftype(cf))
   } else {
@@ -1009,37 +870,30 @@ pub fn IOHIDEventSystemClient::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDEventSystemClient with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for IOHIDEventSystemClient with as_cftype(self) {
   objc2_iohideventsystemclient_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for IOHIDEventSystemClient with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for IOHIDEventSystemClient with from_cftype(cf) {
   objc2_iohideventsystemclient_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_iohideventsystemclient_retained(
-  p : IOHIDEventSystemClient,
-) -> @Objc2Runtime.CFRetained[IOHIDEventSystemClient]? {
+pub fn adopt_iohideventsystemclient_retained(p : IOHIDEventSystemClient) -> @Objc2Runtime.CFRetained[IOHIDEventSystemClient]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_iohideventsystemclient(
-  p : IOHIDEventSystemClient,
-) -> @Objc2Runtime.CFRetained[IOHIDEventSystemClient]? {
+pub fn retain_iohideventsystemclient(p : IOHIDEventSystemClient) -> @Objc2Runtime.CFRetained[IOHIDEventSystemClient]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for IOHIDEventSystemClient with fn equal(self, other) {
+pub impl Eq for IOHIDEventSystemClient with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend IOHIDEventSystemClient with Eq::{equal, not_equal}
+

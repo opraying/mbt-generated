@@ -2,7 +2,6 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 pub enum CVSMPTETimeFlags {}
 
 ///|
@@ -21,82 +20,64 @@ pub enum CVPixelBufferPoolFlushFlags {}
 /// C enum `CVSMPTETimeType`. Cases are `CVSMPTETimeType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CVSMPTETimeType(UInt32)
+pub(all) struct CVSMPTETimeType(UInt)
 
-///|
 pub extend CVSMPTETimeType with Eq::{equal, not_equal}
 
-///|
 pub extend CVSMPTETimeType with Hash::{hash, hash_combine}
 
-///|
 pub extend CVSMPTETimeType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CVSMPTETimeType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CVSMPTETimeType with fn output(self, logger) {
+pub impl Show for CVSMPTETimeType with output(self, logger) {
   logger.write_string("CVSMPTETimeType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CVSMPTETimeType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CVSMPTETimeType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CVSMPTETimeType with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CVSMPTETimeType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CVSMPTETimeType with from_raw(raw) {
   CVSMPTETimeType(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CVSMPTETimeType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CVAttachmentMode`. Cases are `CVAttachmentMode::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CVAttachmentMode(UInt32)
+pub(all) struct CVAttachmentMode(UInt)
 
-///|
 pub extend CVAttachmentMode with Eq::{equal, not_equal}
 
-///|
 pub extend CVAttachmentMode with Hash::{hash, hash_combine}
 
-///|
 pub extend CVAttachmentMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CVAttachmentMode with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CVAttachmentMode with fn output(self, logger) {
+pub impl Show for CVAttachmentMode with output(self, logger) {
   logger.write_string("CVAttachmentMode(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CVAttachmentMode with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CVAttachmentMode with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CVAttachmentMode with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CVAttachmentMode with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CVAttachmentMode with from_raw(raw) {
   CVAttachmentMode(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CVAttachmentMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -105,9 +86,8 @@ pub fn CVSMPTETimeType::type24() -> CVSMPTETimeType {
   CVSMPTETimeType(kCVSMPTETimeType24)
 }
 
-///|
 /// Raw value of `CVSMPTETimeType::type24()` (usable as a `match` pattern on `.0`).
-pub let kCVSMPTETimeType24 : UInt32 = 0U
+pub let kCVSMPTETimeType24 : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvsmptetimetype/type25
@@ -115,9 +95,8 @@ pub fn CVSMPTETimeType::type25() -> CVSMPTETimeType {
   CVSMPTETimeType(kCVSMPTETimeType25)
 }
 
-///|
 /// Raw value of `CVSMPTETimeType::type25()` (usable as a `match` pattern on `.0`).
-pub let kCVSMPTETimeType25 : UInt32 = 1U
+pub let kCVSMPTETimeType25 : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvsmptetimetype/type30drop
@@ -125,9 +104,8 @@ pub fn CVSMPTETimeType::type30_drop() -> CVSMPTETimeType {
   CVSMPTETimeType(kCVSMPTETimeType30Drop)
 }
 
-///|
 /// Raw value of `CVSMPTETimeType::type30_drop()` (usable as a `match` pattern on `.0`).
-pub let kCVSMPTETimeType30Drop : UInt32 = 2U
+pub let kCVSMPTETimeType30Drop : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvsmptetimetype/type30
@@ -135,9 +113,8 @@ pub fn CVSMPTETimeType::type30() -> CVSMPTETimeType {
   CVSMPTETimeType(kCVSMPTETimeType30)
 }
 
-///|
 /// Raw value of `CVSMPTETimeType::type30()` (usable as a `match` pattern on `.0`).
-pub let kCVSMPTETimeType30 : UInt32 = 3U
+pub let kCVSMPTETimeType30 : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvsmptetimetype/type2997
@@ -145,9 +122,8 @@ pub fn CVSMPTETimeType::type2997() -> CVSMPTETimeType {
   CVSMPTETimeType(kCVSMPTETimeType2997)
 }
 
-///|
 /// Raw value of `CVSMPTETimeType::type2997()` (usable as a `match` pattern on `.0`).
-pub let kCVSMPTETimeType2997 : UInt32 = 4U
+pub let kCVSMPTETimeType2997 : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvsmptetimetype/type2997drop
@@ -155,9 +131,8 @@ pub fn CVSMPTETimeType::type2997_drop() -> CVSMPTETimeType {
   CVSMPTETimeType(kCVSMPTETimeType2997Drop)
 }
 
-///|
 /// Raw value of `CVSMPTETimeType::type2997_drop()` (usable as a `match` pattern on `.0`).
-pub let kCVSMPTETimeType2997Drop : UInt32 = 5U
+pub let kCVSMPTETimeType2997Drop : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvsmptetimetype/type60
@@ -165,9 +140,8 @@ pub fn CVSMPTETimeType::type60() -> CVSMPTETimeType {
   CVSMPTETimeType(kCVSMPTETimeType60)
 }
 
-///|
 /// Raw value of `CVSMPTETimeType::type60()` (usable as a `match` pattern on `.0`).
-pub let kCVSMPTETimeType60 : UInt32 = 6U
+pub let kCVSMPTETimeType60 : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvsmptetimetype/type5994
@@ -175,9 +149,8 @@ pub fn CVSMPTETimeType::type5994() -> CVSMPTETimeType {
   CVSMPTETimeType(kCVSMPTETimeType5994)
 }
 
-///|
 /// Raw value of `CVSMPTETimeType::type5994()` (usable as a `match` pattern on `.0`).
-pub let kCVSMPTETimeType5994 : UInt32 = 7U
+pub let kCVSMPTETimeType5994 : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvsmptetimeflags/valid
@@ -199,41 +172,31 @@ pub fn CVTimeFlags::is_indefinite() -> @Objc2Runtime.Bitflags[CVTimeFlags] {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtimestampflags/videotimevalid
-pub fn CVTimeStampFlags::video_time_valid() -> @Objc2Runtime.Bitflags[
-  CVTimeStampFlags,
-] {
+pub fn CVTimeStampFlags::video_time_valid() -> @Objc2Runtime.Bitflags[CVTimeStampFlags] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtimestampflags/hosttimevalid
-pub fn CVTimeStampFlags::host_time_valid() -> @Objc2Runtime.Bitflags[
-  CVTimeStampFlags,
-] {
+pub fn CVTimeStampFlags::host_time_valid() -> @Objc2Runtime.Bitflags[CVTimeStampFlags] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtimestampflags/smptetimevalid
-pub fn CVTimeStampFlags::smpte_time_valid() -> @Objc2Runtime.Bitflags[
-  CVTimeStampFlags,
-] {
+pub fn CVTimeStampFlags::smpte_time_valid() -> @Objc2Runtime.Bitflags[CVTimeStampFlags] {
   @Objc2Runtime.Bitflags::new(4L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtimestampflags/videorefreshperiodvalid
-pub fn CVTimeStampFlags::video_refresh_period_valid() -> @Objc2Runtime.Bitflags[
-  CVTimeStampFlags,
-] {
+pub fn CVTimeStampFlags::video_refresh_period_valid() -> @Objc2Runtime.Bitflags[CVTimeStampFlags] {
   @Objc2Runtime.Bitflags::new(8L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtimestampflags/ratescalarvalid
-pub fn CVTimeStampFlags::rate_scalar_valid() -> @Objc2Runtime.Bitflags[
-  CVTimeStampFlags,
-] {
+pub fn CVTimeStampFlags::rate_scalar_valid() -> @Objc2Runtime.Bitflags[CVTimeStampFlags] {
   @Objc2Runtime.Bitflags::new(16L)
 }
 
@@ -245,25 +208,19 @@ pub fn CVTimeStampFlags::top_field() -> @Objc2Runtime.Bitflags[CVTimeStampFlags]
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtimestampflags/bottomfield
-pub fn CVTimeStampFlags::bottom_field() -> @Objc2Runtime.Bitflags[
-  CVTimeStampFlags,
-] {
+pub fn CVTimeStampFlags::bottom_field() -> @Objc2Runtime.Bitflags[CVTimeStampFlags] {
   @Objc2Runtime.Bitflags::new(131072L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtimestampflags/videohosttimevalid
-pub fn CVTimeStampFlags::video_host_time_valid() -> @Objc2Runtime.Bitflags[
-  CVTimeStampFlags,
-] {
+pub fn CVTimeStampFlags::video_host_time_valid() -> @Objc2Runtime.Bitflags[CVTimeStampFlags] {
   @Objc2Runtime.Bitflags::new(3L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtimestampflags/isinterlaced
-pub fn CVTimeStampFlags::is_interlaced() -> @Objc2Runtime.Bitflags[
-  CVTimeStampFlags,
-] {
+pub fn CVTimeStampFlags::is_interlaced() -> @Objc2Runtime.Bitflags[CVTimeStampFlags] {
   @Objc2Runtime.Bitflags::new(196608L)
 }
 
@@ -273,9 +230,8 @@ pub fn CVAttachmentMode::should_not_propagate() -> CVAttachmentMode {
   CVAttachmentMode(kCVAttachmentMode_ShouldNotPropagate)
 }
 
-///|
 /// Raw value of `CVAttachmentMode::should_not_propagate()` (usable as a `match` pattern on `.0`).
-pub let kCVAttachmentMode_ShouldNotPropagate : UInt32 = 0U
+pub let kCVAttachmentMode_ShouldNotPropagate : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvattachmentmode/shouldpropagate
@@ -283,346 +239,341 @@ pub fn CVAttachmentMode::should_propagate() -> CVAttachmentMode {
   CVAttachmentMode(kCVAttachmentMode_ShouldPropagate)
 }
 
-///|
 /// Raw value of `CVAttachmentMode::should_propagate()` (usable as a `match` pattern on `.0`).
-pub let kCVAttachmentMode_ShouldPropagate : UInt32 = 1U
+pub let kCVAttachmentMode_ShouldPropagate : UInt = 1U
 
 ///|
-pub let kCVPixelFormatType_1Monochrome : UInt32 = 1U
+pub let kCVPixelFormatType_1Monochrome : UInt = 1U
 
 ///|
-pub let kCVPixelFormatType_2Indexed : UInt32 = 2U
+pub let kCVPixelFormatType_2Indexed : UInt = 2U
 
 ///|
-pub let kCVPixelFormatType_4Indexed : UInt32 = 4U
+pub let kCVPixelFormatType_4Indexed : UInt = 4U
 
 ///|
-pub let kCVPixelFormatType_8Indexed : UInt32 = 8U
+pub let kCVPixelFormatType_8Indexed : UInt = 8U
 
 ///|
-pub let kCVPixelFormatType_1IndexedGray_WhiteIsZero : UInt32 = 33U
+pub let kCVPixelFormatType_1IndexedGray_WhiteIsZero : UInt = 33U
 
 ///|
-pub let kCVPixelFormatType_2IndexedGray_WhiteIsZero : UInt32 = 34U
+pub let kCVPixelFormatType_2IndexedGray_WhiteIsZero : UInt = 34U
 
 ///|
-pub let kCVPixelFormatType_4IndexedGray_WhiteIsZero : UInt32 = 36U
+pub let kCVPixelFormatType_4IndexedGray_WhiteIsZero : UInt = 36U
 
 ///|
-pub let kCVPixelFormatType_8IndexedGray_WhiteIsZero : UInt32 = 40U
+pub let kCVPixelFormatType_8IndexedGray_WhiteIsZero : UInt = 40U
 
 ///|
-pub let kCVPixelFormatType_16BE555 : UInt32 = 16U
+pub let kCVPixelFormatType_16BE555 : UInt = 16U
 
 ///|
-pub let kCVPixelFormatType_16LE555 : UInt32 = 1278555445U
+pub let kCVPixelFormatType_16LE555 : UInt = 1278555445U
 
 ///|
-pub let kCVPixelFormatType_16LE5551 : UInt32 = 892679473U
+pub let kCVPixelFormatType_16LE5551 : UInt = 892679473U
 
 ///|
-pub let kCVPixelFormatType_16BE565 : UInt32 = 1110783541U
+pub let kCVPixelFormatType_16BE565 : UInt = 1110783541U
 
 ///|
-pub let kCVPixelFormatType_16LE565 : UInt32 = 1278555701U
+pub let kCVPixelFormatType_16LE565 : UInt = 1278555701U
 
 ///|
-pub let kCVPixelFormatType_24RGB : UInt32 = 24U
+pub let kCVPixelFormatType_24RGB : UInt = 24U
 
 ///|
-pub let kCVPixelFormatType_24BGR : UInt32 = 842285639U
+pub let kCVPixelFormatType_24BGR : UInt = 842285639U
 
 ///|
-pub let kCVPixelFormatType_32ARGB : UInt32 = 32U
+pub let kCVPixelFormatType_32ARGB : UInt = 32U
 
 ///|
-pub let kCVPixelFormatType_32BGRA : UInt32 = 1111970369U
+pub let kCVPixelFormatType_32BGRA : UInt = 1111970369U
 
 ///|
-pub let kCVPixelFormatType_32ABGR : UInt32 = 1094862674U
+pub let kCVPixelFormatType_32ABGR : UInt = 1094862674U
 
 ///|
-pub let kCVPixelFormatType_32RGBA : UInt32 = 1380401729U
+pub let kCVPixelFormatType_32RGBA : UInt = 1380401729U
 
 ///|
-pub let kCVPixelFormatType_64ARGB : UInt32 = 1647719521U
+pub let kCVPixelFormatType_64ARGB : UInt = 1647719521U
 
 ///|
-pub let kCVPixelFormatType_64RGBALE : UInt32 = 1815491698U
+pub let kCVPixelFormatType_64RGBALE : UInt = 1815491698U
 
 ///|
-pub let kCVPixelFormatType_48RGB : UInt32 = 1647589490U
+pub let kCVPixelFormatType_48RGB : UInt = 1647589490U
 
 ///|
-pub let kCVPixelFormatType_32AlphaGray : UInt32 = 1647522401U
+pub let kCVPixelFormatType_32AlphaGray : UInt = 1647522401U
 
 ///|
-pub let kCVPixelFormatType_16Gray : UInt32 = 1647392359U
+pub let kCVPixelFormatType_16Gray : UInt = 1647392359U
 
 ///|
-pub let kCVPixelFormatType_30RGB : UInt32 = 1378955371U
+pub let kCVPixelFormatType_30RGB : UInt = 1378955371U
 
 ///|
-pub let kCVPixelFormatType_30RGB_r210 : UInt32 = 1915892016U
+pub let kCVPixelFormatType_30RGB_r210 : UInt = 1915892016U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr8 : UInt32 = 846624121U
+pub let kCVPixelFormatType_422YpCbCr8 : UInt = 846624121U
 
 ///|
-pub let kCVPixelFormatType_4444YpCbCrA8 : UInt32 = 1983131704U
+pub let kCVPixelFormatType_4444YpCbCrA8 : UInt = 1983131704U
 
 ///|
-pub let kCVPixelFormatType_4444YpCbCrA8R : UInt32 = 1916022840U
+pub let kCVPixelFormatType_4444YpCbCrA8R : UInt = 1916022840U
 
 ///|
-pub let kCVPixelFormatType_4444AYpCbCr8 : UInt32 = 2033463352U
+pub let kCVPixelFormatType_4444AYpCbCr8 : UInt = 2033463352U
 
 ///|
-pub let kCVPixelFormatType_4444AYpCbCr16 : UInt32 = 2033463606U
+pub let kCVPixelFormatType_4444AYpCbCr16 : UInt = 2033463606U
 
 ///|
-pub let kCVPixelFormatType_4444AYpCbCrFloat : UInt32 = 1916036716U
+pub let kCVPixelFormatType_4444AYpCbCrFloat : UInt = 1916036716U
 
 ///|
-pub let kCVPixelFormatType_444YpCbCr8 : UInt32 = 1983066168U
+pub let kCVPixelFormatType_444YpCbCr8 : UInt = 1983066168U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr16 : UInt32 = 1983000886U
+pub let kCVPixelFormatType_422YpCbCr16 : UInt = 1983000886U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr10 : UInt32 = 1983000880U
+pub let kCVPixelFormatType_422YpCbCr10 : UInt = 1983000880U
 
 ///|
-pub let kCVPixelFormatType_444YpCbCr10 : UInt32 = 1983131952U
+pub let kCVPixelFormatType_444YpCbCr10 : UInt = 1983131952U
 
 ///|
-pub let kCVPixelFormatType_420YpCbCr8Planar : UInt32 = 2033463856U
+pub let kCVPixelFormatType_420YpCbCr8Planar : UInt = 2033463856U
 
 ///|
-pub let kCVPixelFormatType_420YpCbCr8PlanarFullRange : UInt32 = 1714696752U
+pub let kCVPixelFormatType_420YpCbCr8PlanarFullRange : UInt = 1714696752U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr_4A_8BiPlanar : UInt32 = 1630697081U
+pub let kCVPixelFormatType_422YpCbCr_4A_8BiPlanar : UInt = 1630697081U
 
 ///|
-pub let kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange : UInt32 = 875704438U
+pub let kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange : UInt = 875704438U
 
 ///|
-pub let kCVPixelFormatType_420YpCbCr8BiPlanarFullRange : UInt32 = 875704422U
+pub let kCVPixelFormatType_420YpCbCr8BiPlanarFullRange : UInt = 875704422U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr8BiPlanarVideoRange : UInt32 = 875704950U
+pub let kCVPixelFormatType_422YpCbCr8BiPlanarVideoRange : UInt = 875704950U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr8BiPlanarFullRange : UInt32 = 875704934U
+pub let kCVPixelFormatType_422YpCbCr8BiPlanarFullRange : UInt = 875704934U
 
 ///|
-pub let kCVPixelFormatType_444YpCbCr8BiPlanarVideoRange : UInt32 = 875836534U
+pub let kCVPixelFormatType_444YpCbCr8BiPlanarVideoRange : UInt = 875836534U
 
 ///|
-pub let kCVPixelFormatType_444YpCbCr8BiPlanarFullRange : UInt32 = 875836518U
+pub let kCVPixelFormatType_444YpCbCr8BiPlanarFullRange : UInt = 875836518U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr8_yuvs : UInt32 = 2037741171U
+pub let kCVPixelFormatType_422YpCbCr8_yuvs : UInt = 2037741171U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr8FullRange : UInt32 = 2037741158U
+pub let kCVPixelFormatType_422YpCbCr8FullRange : UInt = 2037741158U
 
 ///|
-pub let kCVPixelFormatType_OneComponent8 : UInt32 = 1278226488U
+pub let kCVPixelFormatType_OneComponent8 : UInt = 1278226488U
 
 ///|
-pub let kCVPixelFormatType_TwoComponent8 : UInt32 = 843264056U
+pub let kCVPixelFormatType_TwoComponent8 : UInt = 843264056U
 
 ///|
-pub let kCVPixelFormatType_30RGBLEPackedWideGamut : UInt32 = 1999843442U
+pub let kCVPixelFormatType_30RGBLEPackedWideGamut : UInt = 1999843442U
 
 ///|
-pub let kCVPixelFormatType_ARGB2101010LEPacked : UInt32 = 1815162994U
+pub let kCVPixelFormatType_ARGB2101010LEPacked : UInt = 1815162994U
 
 ///|
-pub let kCVPixelFormatType_40ARGBLEWideGamut : UInt32 = 1999908961U
+pub let kCVPixelFormatType_40ARGBLEWideGamut : UInt = 1999908961U
 
 ///|
-pub let kCVPixelFormatType_40ARGBLEWideGamutPremultiplied : UInt32 = 1999908973U
+pub let kCVPixelFormatType_40ARGBLEWideGamutPremultiplied : UInt = 1999908973U
 
 ///|
-pub let kCVPixelFormatType_OneComponent10 : UInt32 = 1278226736U
+pub let kCVPixelFormatType_OneComponent10 : UInt = 1278226736U
 
 ///|
-pub let kCVPixelFormatType_OneComponent12 : UInt32 = 1278226738U
+pub let kCVPixelFormatType_OneComponent12 : UInt = 1278226738U
 
 ///|
-pub let kCVPixelFormatType_OneComponent16 : UInt32 = 1278226742U
+pub let kCVPixelFormatType_OneComponent16 : UInt = 1278226742U
 
 ///|
-pub let kCVPixelFormatType_TwoComponent16 : UInt32 = 843264310U
+pub let kCVPixelFormatType_TwoComponent16 : UInt = 843264310U
 
 ///|
-pub let kCVPixelFormatType_OneComponent16Half : UInt32 = 1278226536U
+pub let kCVPixelFormatType_OneComponent16Half : UInt = 1278226536U
 
 ///|
-pub let kCVPixelFormatType_OneComponent32Float : UInt32 = 1278226534U
+pub let kCVPixelFormatType_OneComponent32Float : UInt = 1278226534U
 
 ///|
-pub let kCVPixelFormatType_TwoComponent16Half : UInt32 = 843264104U
+pub let kCVPixelFormatType_TwoComponent16Half : UInt = 843264104U
 
 ///|
-pub let kCVPixelFormatType_TwoComponent32Float : UInt32 = 843264102U
+pub let kCVPixelFormatType_TwoComponent32Float : UInt = 843264102U
 
 ///|
-pub let kCVPixelFormatType_64RGBAHalf : UInt32 = 1380411457U
+pub let kCVPixelFormatType_64RGBAHalf : UInt = 1380411457U
 
 ///|
-pub let kCVPixelFormatType_128RGBAFloat : UInt32 = 1380410945U
+pub let kCVPixelFormatType_128RGBAFloat : UInt = 1380410945U
 
 ///|
-pub let kCVPixelFormatType_14Bayer_GRBG : UInt32 = 1735549492U
+pub let kCVPixelFormatType_14Bayer_GRBG : UInt = 1735549492U
 
 ///|
-pub let kCVPixelFormatType_14Bayer_RGGB : UInt32 = 1919379252U
+pub let kCVPixelFormatType_14Bayer_RGGB : UInt = 1919379252U
 
 ///|
-pub let kCVPixelFormatType_14Bayer_BGGR : UInt32 = 1650943796U
+pub let kCVPixelFormatType_14Bayer_BGGR : UInt = 1650943796U
 
 ///|
-pub let kCVPixelFormatType_14Bayer_GBRG : UInt32 = 1734505012U
+pub let kCVPixelFormatType_14Bayer_GBRG : UInt = 1734505012U
 
 ///|
-pub let kCVPixelFormatType_DisparityFloat16 : UInt32 = 1751411059U
+pub let kCVPixelFormatType_DisparityFloat16 : UInt = 1751411059U
 
 ///|
-pub let kCVPixelFormatType_DisparityFloat32 : UInt32 = 1717856627U
+pub let kCVPixelFormatType_DisparityFloat32 : UInt = 1717856627U
 
 ///|
-pub let kCVPixelFormatType_DepthFloat16 : UInt32 = 1751410032U
+pub let kCVPixelFormatType_DepthFloat16 : UInt = 1751410032U
 
 ///|
-pub let kCVPixelFormatType_DepthFloat32 : UInt32 = 1717855600U
+pub let kCVPixelFormatType_DepthFloat32 : UInt = 1717855600U
 
 ///|
-pub let kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange : UInt32 = 2016686640U
+pub let kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange : UInt = 2016686640U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr10BiPlanarVideoRange : UInt32 = 2016686642U
+pub let kCVPixelFormatType_422YpCbCr10BiPlanarVideoRange : UInt = 2016686642U
 
 ///|
-pub let kCVPixelFormatType_444YpCbCr10BiPlanarVideoRange : UInt32 = 2016687156U
+pub let kCVPixelFormatType_444YpCbCr10BiPlanarVideoRange : UInt = 2016687156U
 
 ///|
-pub let kCVPixelFormatType_420YpCbCr10BiPlanarFullRange : UInt32 = 2019963440U
+pub let kCVPixelFormatType_420YpCbCr10BiPlanarFullRange : UInt = 2019963440U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr10BiPlanarFullRange : UInt32 = 2019963442U
+pub let kCVPixelFormatType_422YpCbCr10BiPlanarFullRange : UInt = 2019963442U
 
 ///|
-pub let kCVPixelFormatType_444YpCbCr10BiPlanarFullRange : UInt32 = 2019963956U
+pub let kCVPixelFormatType_444YpCbCr10BiPlanarFullRange : UInt = 2019963956U
 
 ///|
-pub let kCVPixelFormatType_420YpCbCr8VideoRange_8A_TriPlanar : UInt32 = 1982882104U
+pub let kCVPixelFormatType_420YpCbCr8VideoRange_8A_TriPlanar : UInt = 1982882104U
 
 ///|
-pub let kCVPixelFormatType_16VersatileBayer : UInt32 = 1651519798U
+pub let kCVPixelFormatType_16VersatileBayer : UInt = 1651519798U
 
 ///|
-pub let kCVPixelFormatType_96VersatileBayerPacked12 : UInt32 = 1651798066U
+pub let kCVPixelFormatType_96VersatileBayerPacked12 : UInt = 1651798066U
 
 ///|
-pub let kCVPixelFormatType_64RGBA_DownscaledProResRAW : UInt32 = 1651521076U
+pub let kCVPixelFormatType_64RGBA_DownscaledProResRAW : UInt = 1651521076U
 
 ///|
-pub let kCVPixelFormatType_422YpCbCr16BiPlanarVideoRange : UInt32 = 1937125938U
+pub let kCVPixelFormatType_422YpCbCr16BiPlanarVideoRange : UInt = 1937125938U
 
 ///|
-pub let kCVPixelFormatType_444YpCbCr16BiPlanarVideoRange : UInt32 = 1937126452U
+pub let kCVPixelFormatType_444YpCbCr16BiPlanarVideoRange : UInt = 1937126452U
 
 ///|
-pub let kCVPixelFormatType_444YpCbCr16VideoRange_16A_TriPlanar : UInt32 = 1932812659U
+pub let kCVPixelFormatType_444YpCbCr16VideoRange_16A_TriPlanar : UInt = 1932812659U
 
 ///|
-pub let kCVPixelFormatType_30RGBLE_8A_BiPlanar : UInt32 = 1647534392U
+pub let kCVPixelFormatType_30RGBLE_8A_BiPlanar : UInt = 1647534392U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossless_32bgra
-pub let kCVPixelFormatType_Lossless_32BGRA : UInt32 = 641877825U
+pub let kCVPixelFormatType_Lossless_32BGRA : UInt = 641877825U
 
 ///|
-pub let kCVPixelFormatType_Lossless_64RGBAHalf : UInt32 = 642934849U
+pub let kCVPixelFormatType_Lossless_64RGBAHalf : UInt = 642934849U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossless_420ypcbcr8biplanarvideorange
-pub let kCVPixelFormatType_Lossless_420YpCbCr8BiPlanarVideoRange : UInt32 = 641234480U
+pub let kCVPixelFormatType_Lossless_420YpCbCr8BiPlanarVideoRange : UInt = 641234480U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossless_420ypcbcr8biplanarfullrange
-pub let kCVPixelFormatType_Lossless_420YpCbCr8BiPlanarFullRange : UInt32 = 641230384U
+pub let kCVPixelFormatType_Lossless_420YpCbCr8BiPlanarFullRange : UInt = 641230384U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossless_420ypcbcr10packedbiplanarvideorange
-pub let kCVPixelFormatType_Lossless_420YpCbCr10PackedBiPlanarVideoRange : UInt32 = 645428784U
+pub let kCVPixelFormatType_Lossless_420YpCbCr10PackedBiPlanarVideoRange : UInt = 645428784U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossless_422ypcbcr10packedbiplanarvideorange
-pub let kCVPixelFormatType_Lossless_422YpCbCr10PackedBiPlanarVideoRange : UInt32 = 645428786U
+pub let kCVPixelFormatType_Lossless_422YpCbCr10PackedBiPlanarVideoRange : UInt = 645428786U
 
 ///|
-pub let kCVPixelFormatType_Lossless_420YpCbCr10PackedBiPlanarFullRange : UInt32 = 645424688U
+pub let kCVPixelFormatType_Lossless_420YpCbCr10PackedBiPlanarFullRange : UInt = 645424688U
 
 ///|
-pub let kCVPixelFormatType_Lossless_30RGBLE_8A_BiPlanar : UInt32 = 643969848U
+pub let kCVPixelFormatType_Lossless_30RGBLE_8A_BiPlanar : UInt = 643969848U
 
 ///|
-pub let kCVPixelFormatType_Lossless_30RGBLEPackedWideGamut : UInt32 = 645346162U
+pub let kCVPixelFormatType_Lossless_30RGBLEPackedWideGamut : UInt = 645346162U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossy_32bgra
-pub let kCVPixelFormatType_Lossy_32BGRA : UInt32 = 759318337U
+pub let kCVPixelFormatType_Lossy_32BGRA : UInt = 759318337U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossy_420ypcbcr8biplanarvideorange
-pub let kCVPixelFormatType_Lossy_420YpCbCr8BiPlanarVideoRange : UInt32 = 758674992U
+pub let kCVPixelFormatType_Lossy_420YpCbCr8BiPlanarVideoRange : UInt = 758674992U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossy_420ypcbcr8biplanarfullrange
-pub let kCVPixelFormatType_Lossy_420YpCbCr8BiPlanarFullRange : UInt32 = 758670896U
+pub let kCVPixelFormatType_Lossy_420YpCbCr8BiPlanarFullRange : UInt = 758670896U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossy_420ypcbcr10packedbiplanarvideorange
-pub let kCVPixelFormatType_Lossy_420YpCbCr10PackedBiPlanarVideoRange : UInt32 = 762869296U
+pub let kCVPixelFormatType_Lossy_420YpCbCr10PackedBiPlanarVideoRange : UInt = 762869296U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformattype_lossy_422ypcbcr10packedbiplanarvideorange
-pub let kCVPixelFormatType_Lossy_422YpCbCr10PackedBiPlanarVideoRange : UInt32 = 762869298U
+pub let kCVPixelFormatType_Lossy_422YpCbCr10PackedBiPlanarVideoRange : UInt = 762869298U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferlockflags/readonly
-pub fn CVPixelBufferLockFlags::read_only() -> @Objc2Runtime.Bitflags[
-  CVPixelBufferLockFlags,
-] {
+pub fn CVPixelBufferLockFlags::read_only() -> @Objc2Runtime.Bitflags[CVPixelBufferLockFlags] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvversatilebayer_bayerpattern_rggb
-pub let kCVVersatileBayer_BayerPattern_RGGB : UInt32 = 0U
+pub let kCVVersatileBayer_BayerPattern_RGGB : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvversatilebayer_bayerpattern_grbg
-pub let kCVVersatileBayer_BayerPattern_GRBG : UInt32 = 1U
+pub let kCVVersatileBayer_BayerPattern_GRBG : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvversatilebayer_bayerpattern_gbrg
-pub let kCVVersatileBayer_BayerPattern_GBRG : UInt32 = 2U
+pub let kCVVersatileBayer_BayerPattern_GBRG : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvversatilebayer_bayerpattern_bggr
-pub let kCVVersatileBayer_BayerPattern_BGGR : UInt32 = 3U
+pub let kCVVersatileBayer_BayerPattern_BGGR : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolflushflags/excessbuffers
-pub fn CVPixelBufferPoolFlushFlags::excess_buffers() -> @Objc2Runtime.Bitflags[
-  CVPixelBufferPoolFlushFlags,
-] {
+pub fn CVPixelBufferPoolFlushFlags::excess_buffers() -> @Objc2Runtime.Bitflags[CVPixelBufferPoolFlushFlags] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
@@ -633,7 +584,6 @@ pub const COREVIDEO_USE_EAGLCONTEXT_CLASS_IN_API : Int64 = 1L
 ///|
 extern "C" fn objc2_ffi_cv_get_current_host_time() -> Int64 = "objc2_CVGetCurrentHostTime"
 
-///|
 /// Retrieve the current value of the host time base.
 ///
 /// On Mac OS X, the host time base for CoreVideo and CoreAudio are identical, and the values returned from either API
@@ -643,10 +593,8 @@ extern "C" fn objc2_ffi_cv_get_current_host_time() -> Int64 = "objc2_CVGetCurren
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvgetcurrenthosttime()
 pub fn cv_get_current_host_time() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_get_current_host_time", b"CVGetCurrentHostTime",
-  )
-  objc2_ffi_cv_get_current_host_time().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_get_current_host_time", b"CVGetCurrentHostTime")
+  (objc2_ffi_cv_get_current_host_time()).reinterpret_as_uint64()
 }
 
 ///|
@@ -663,39 +611,29 @@ pub extern "C" fn cv_get_host_clock_frequency() -> Double = "objc2_CVGetHostCloc
 ///|
 extern "C" fn objc2_ffi_cv_get_host_clock_minimum_time_delta() -> Int32 = "objc2_CVGetHostClockMinimumTimeDelta"
 
-///|
 /// Retrieve the smallest possible increment in the host time base.
 ///
 /// Returns: The smallest valid increment in the host time base.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvgethostclockminimumtimedelta()
-pub fn cv_get_host_clock_minimum_time_delta() -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_get_host_clock_minimum_time_delta", b"CVGetHostClockMinimumTimeDelta",
-  )
-  objc2_ffi_cv_get_host_clock_minimum_time_delta().reinterpret_as_uint()
+pub fn cv_get_host_clock_minimum_time_delta() -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_get_host_clock_minimum_time_delta", b"CVGetHostClockMinimumTimeDelta")
+  (objc2_ffi_cv_get_host_clock_minimum_time_delta()).reinterpret_as_uint()
 }
 
 ///|
 extern "C" fn objc2_ffi_cv_display_link_get_type_id() -> Int64 = "objc2_CVDisplayLinkGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgettypeid()
 pub fn cv_display_link_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_get_type_id", b"CVDisplayLinkGetTypeID",
-  )
-  objc2_ffi_cv_display_link_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_display_link_get_type_id", b"CVDisplayLinkGetTypeID")
+  (objc2_ffi_cv_display_link_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(display_array)
-extern "C" fn objc2_ffi_cv_display_link_create_with_cg_displays(
-  display_array : Bytes,
-  count : Int64,
-) -> CVDisplayLink = "objc2_CVDisplayLinkCreateWithCGDisplays"
+extern "C" fn objc2_ffi_cv_display_link_create_with_cg_displays(display_array : Bytes, count : Int64) -> CVDisplayLink = "objc2_CVDisplayLinkCreateWithCGDisplays"
 
-///|
 /// General call to create a CVDisplayLink
 ///
 /// Use this call to create a CVDisplayLink for a set of displays indentified by the CGDirectDisplayIDs.
@@ -708,27 +646,15 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_cg_displays(
 /// Returns: returns kCVReturnSuccess on success.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplays(_:_:_:)
-fn objc2_st_cv_display_link_create_with_cg_displays(
-  display_array : Bytes,
-  count : Int64,
-) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_display_link_create_with_cg_displays(display_array, count),
-  )
+fn objc2_st_cv_display_link_create_with_cg_displays(display_array : Bytes, count : Int64) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_display_link_create_with_cg_displays(display_array, count))
 }
 
 ///|
 /// Raw form of `cv_display_link_create_with_cg_displays`: the `CVReturn` (0 = success) and the result.
-pub fn cv_display_link_create_with_cg_displays_status(
-  display_array : Bytes,
-  count : Int64,
-) -> (Int32, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_create_with_cg_displays_status", b"CVDisplayLinkCreateWithCGDisplays",
-  )
-  let objc2_v = objc2_st_cv_display_link_create_with_cg_displays(
-    display_array, count,
-  )
+pub fn cv_display_link_create_with_cg_displays_status(display_array : Bytes, count : Int64) -> (Int, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_display_link_create_with_cg_displays_status", b"CVDisplayLinkCreateWithCGDisplays")
+  let objc2_v = objc2_st_cv_display_link_create_with_cg_displays(display_array, count)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -747,26 +673,16 @@ pub fn cv_display_link_create_with_cg_displays_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplays(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_cg_displays_status` returns the raw code.
-pub fn cv_display_link_create_with_cg_displays(
-  display_array : Bytes,
-  count : Int64,
-) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_create_with_cg_displays", b"CVDisplayLinkCreateWithCGDisplays",
-  )
-  let (objc2_s, objc2_v) = cv_display_link_create_with_cg_displays_status(
-    display_array, count,
-  )
+pub fn cv_display_link_create_with_cg_displays(display_array : Bytes, count : Int64) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
+  @Objc2Runtime.require_symbol("cv_display_link_create_with_cg_displays", b"CVDisplayLinkCreateWithCGDisplays")
+  let (objc2_s, objc2_v) = cv_display_link_create_with_cg_displays_status(display_array, count)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
-extern "C" fn objc2_ffi_cv_display_link_create_with_open_gl_display_mask(
-  mask : Int32,
-) -> CVDisplayLink = "objc2_CVDisplayLinkCreateWithOpenGLDisplayMask"
+extern "C" fn objc2_ffi_cv_display_link_create_with_open_gl_display_mask(mask : Int32) -> CVDisplayLink = "objc2_CVDisplayLinkCreateWithOpenGLDisplayMask"
 
-///|
 /// Convenience call to create a CVDisplayLink from an OpenGL display mask.
 ///
 /// Use this call to create a CVDisplayLink for a CGOpenGLDisplayMask.
@@ -778,24 +694,14 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_open_gl_display_mask(
 /// Returns: returns kCVReturnSuccess on success.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithopengldisplaymask(_:_:)
-fn objc2_st_cv_display_link_create_with_open_gl_display_mask(
-  mask : UInt32,
-) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_display_link_create_with_open_gl_display_mask(
-      mask.reinterpret_as_int(),
-    ),
-  )
+fn objc2_st_cv_display_link_create_with_open_gl_display_mask(mask : UInt) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_display_link_create_with_open_gl_display_mask(mask.reinterpret_as_int()))
 }
 
 ///|
 /// Raw form of `cv_display_link_create_with_open_gl_display_mask`: the `CVReturn` (0 = success) and the result.
-pub fn cv_display_link_create_with_open_gl_display_mask_status(
-  mask : UInt32,
-) -> (Int32, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_create_with_open_gl_display_mask_status", b"CVDisplayLinkCreateWithOpenGLDisplayMask",
-  )
+pub fn cv_display_link_create_with_open_gl_display_mask_status(mask : UInt) -> (Int, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_display_link_create_with_open_gl_display_mask_status", b"CVDisplayLinkCreateWithOpenGLDisplayMask")
   let objc2_v = objc2_st_cv_display_link_create_with_open_gl_display_mask(mask)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -814,25 +720,16 @@ pub fn cv_display_link_create_with_open_gl_display_mask_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithopengldisplaymask(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_open_gl_display_mask_status` returns the raw code.
-pub fn cv_display_link_create_with_open_gl_display_mask(
-  mask : UInt32,
-) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_create_with_open_gl_display_mask", b"CVDisplayLinkCreateWithOpenGLDisplayMask",
-  )
-  let (objc2_s, objc2_v) = cv_display_link_create_with_open_gl_display_mask_status(
-    mask,
-  )
+pub fn cv_display_link_create_with_open_gl_display_mask(mask : UInt) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
+  @Objc2Runtime.require_symbol("cv_display_link_create_with_open_gl_display_mask", b"CVDisplayLinkCreateWithOpenGLDisplayMask")
+  let (objc2_s, objc2_v) = cv_display_link_create_with_open_gl_display_mask_status(mask)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
-extern "C" fn objc2_ffi_cv_display_link_create_with_cg_display(
-  display_id : Int32,
-) -> CVDisplayLink = "objc2_CVDisplayLinkCreateWithCGDisplay"
+extern "C" fn objc2_ffi_cv_display_link_create_with_cg_display(display_id : Int32) -> CVDisplayLink = "objc2_CVDisplayLinkCreateWithCGDisplay"
 
-///|
 /// Convenience call to create a CVDisplayLink for a single CGDirectDisplay.
 ///
 /// Use this call to create a CVDisplayLink for a single CGDirectDisplay.
@@ -844,24 +741,14 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_cg_display(
 /// Returns: returns kCVReturnSuccess on success.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplay(_:_:)
-fn objc2_st_cv_display_link_create_with_cg_display(
-  display_id : UInt32,
-) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_display_link_create_with_cg_display(
-      display_id.reinterpret_as_int(),
-    ),
-  )
+fn objc2_st_cv_display_link_create_with_cg_display(display_id : UInt) -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_display_link_create_with_cg_display(display_id.reinterpret_as_int()))
 }
 
 ///|
 /// Raw form of `cv_display_link_create_with_cg_display`: the `CVReturn` (0 = success) and the result.
-pub fn cv_display_link_create_with_cg_display_status(
-  display_id : UInt32,
-) -> (Int32, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_create_with_cg_display_status", b"CVDisplayLinkCreateWithCGDisplay",
-  )
+pub fn cv_display_link_create_with_cg_display_status(display_id : UInt) -> (Int, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_display_link_create_with_cg_display_status", b"CVDisplayLinkCreateWithCGDisplay")
   let objc2_v = objc2_st_cv_display_link_create_with_cg_display(display_id)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -880,15 +767,9 @@ pub fn cv_display_link_create_with_cg_display_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_cg_display_status` returns the raw code.
-pub fn cv_display_link_create_with_cg_display(
-  display_id : UInt32,
-) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_create_with_cg_display", b"CVDisplayLinkCreateWithCGDisplay",
-  )
-  let (objc2_s, objc2_v) = cv_display_link_create_with_cg_display_status(
-    display_id,
-  )
+pub fn cv_display_link_create_with_cg_display(display_id : UInt) -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
+  @Objc2Runtime.require_symbol("cv_display_link_create_with_cg_display", b"CVDisplayLinkCreateWithCGDisplay")
+  let (objc2_s, objc2_v) = cv_display_link_create_with_cg_display_status(display_id)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
@@ -896,7 +777,6 @@ pub fn cv_display_link_create_with_cg_display(
 ///|
 extern "C" fn objc2_ffi_cv_display_link_create_with_active_cg_displays() -> CVDisplayLink = "objc2_CVDisplayLinkCreateWithActiveCGDisplays"
 
-///|
 /// Convenience function to create a CVDisplayLink capable of being used with all active CGDisplays
 ///
 /// Parameters:
@@ -905,23 +785,14 @@ extern "C" fn objc2_ffi_cv_display_link_create_with_active_cg_displays() -> CVDi
 /// Returns: kCVReturnSuccess if the device was created, or failure
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithactivecgdisplays(_:)
-fn objc2_st_cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[
-  CVDisplayLink,
-]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_display_link_create_with_active_cg_displays(),
-  )
+fn objc2_st_cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[CVDisplayLink]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_display_link_create_with_active_cg_displays())
 }
 
 ///|
 /// Raw form of `cv_display_link_create_with_active_cg_displays`: the `CVReturn` (0 = success) and the result.
-pub fn cv_display_link_create_with_active_cg_displays_status() -> (
-  Int32,
-  @Objc2Runtime.CFRetained[CVDisplayLink]?,
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_create_with_active_cg_displays_status", b"CVDisplayLinkCreateWithActiveCGDisplays",
-  )
+pub fn cv_display_link_create_with_active_cg_displays_status() -> (Int, @Objc2Runtime.CFRetained[CVDisplayLink]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_display_link_create_with_active_cg_displays_status", b"CVDisplayLinkCreateWithActiveCGDisplays")
   let objc2_v = objc2_st_cv_display_link_create_with_active_cg_displays()
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -937,12 +808,8 @@ pub fn cv_display_link_create_with_active_cg_displays_status() -> (
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkcreatewithactivecgdisplays(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_create_with_active_cg_displays_status` returns the raw code.
-pub fn cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[
-  CVDisplayLink,
-]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_create_with_active_cg_displays", b"CVDisplayLinkCreateWithActiveCGDisplays",
-  )
+pub fn cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetained[CVDisplayLink]? raise {
+  @Objc2Runtime.require_symbol("cv_display_link_create_with_active_cg_displays", b"CVDisplayLinkCreateWithActiveCGDisplays")
   let (objc2_s, objc2_v) = cv_display_link_create_with_active_cg_displays_status()
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
@@ -950,12 +817,8 @@ pub fn cv_display_link_create_with_active_cg_displays() -> @Objc2Runtime.CFRetai
 
 ///|
 #borrow(display_link)
-extern "C" fn objc2_ffi_cv_display_link_set_current_cg_display(
-  display_link : CVDisplayLink,
-  display_id : Int32,
-) -> Int32 = "objc2_CVDisplayLinkSetCurrentCGDisplay"
+extern "C" fn objc2_ffi_cv_display_link_set_current_cg_display(display_link : CVDisplayLink, display_id : Int32) -> Int32 = "objc2_CVDisplayLinkSetCurrentCGDisplay"
 
-///|
 /// Sets the current display of a DisplayLink
 ///
 /// It is safe to call this with a running display link, but be aware that there will likely be a timestamp
@@ -968,17 +831,9 @@ extern "C" fn objc2_ffi_cv_display_link_set_current_cg_display(
 /// Returns: CVReturn. kCVReturnSuccess if successfull.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
-pub fn cv_display_link_set_current_cg_display_status(
-  display_link : CVDisplayLink,
-  display_id : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_set_current_cg_display_status", b"CVDisplayLinkSetCurrentCGDisplay",
-  )
-  objc2_ffi_cv_display_link_set_current_cg_display(
-    display_link,
-    display_id.reinterpret_as_int(),
-  )
+pub fn cv_display_link_set_current_cg_display_status(display_link : CVDisplayLink, display_id : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_display_link_set_current_cg_display_status", b"CVDisplayLinkSetCurrentCGDisplay")
+  objc2_ffi_cv_display_link_set_current_cg_display(display_link, display_id.reinterpret_as_int())
 }
 
 ///|
@@ -996,17 +851,9 @@ pub fn cv_display_link_set_current_cg_display_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_status` returns the raw code.
-pub fn cv_display_link_set_current_cg_display(
-  display_link : CVDisplayLink,
-  display_id : UInt32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_set_current_cg_display", b"CVDisplayLinkSetCurrentCGDisplay",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_display_link_set_current_cg_display_status(display_link, display_id),
-  )
+pub fn cv_display_link_set_current_cg_display(display_link : CVDisplayLink, display_id : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("cv_display_link_set_current_cg_display", b"CVDisplayLinkSetCurrentCGDisplay")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_display_link_set_current_cg_display_status(display_link, display_id))
 }
 
 ///|
@@ -1021,37 +868,19 @@ pub fn cv_display_link_set_current_cg_display(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplayfromopenglcontext(_:_:_:)
 #borrow(display_link, cgl_context, cgl_pixel_format)
-pub extern "C" fn cv_display_link_set_current_cg_display_from_open_gl_context_status(
-  display_link : CVDisplayLink,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
-) -> Int32 = "objc2_CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext"
+pub extern "C" fn cv_display_link_set_current_cg_display_from_open_gl_context_status(display_link : CVDisplayLink, cgl_context : @OpenGL.CGLContextObj, cgl_pixel_format : @OpenGL.CGLPixelFormatObj) -> Int32 = "objc2_CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_from_open_gl_context_status` returns the raw code.
-pub fn cv_display_link_set_current_cg_display_from_open_gl_context(
-  display_link : CVDisplayLink,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_set_current_cg_display_from_open_gl_context", b"CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_display_link_set_current_cg_display_from_open_gl_context_status(
-      display_link, cgl_context, cgl_pixel_format,
-    ),
-  )
+pub fn cv_display_link_set_current_cg_display_from_open_gl_context(display_link : CVDisplayLink, cgl_context : @OpenGL.CGLContextObj, cgl_pixel_format : @OpenGL.CGLPixelFormatObj) -> Unit raise {
+  @Objc2Runtime.require_symbol("cv_display_link_set_current_cg_display_from_open_gl_context", b"CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_display_link_set_current_cg_display_from_open_gl_context_status(display_link, cgl_context, cgl_pixel_format))
 }
 
 ///|
 #borrow(display_link)
-extern "C" fn objc2_ffi_cv_display_link_get_current_cg_display(
-  display_link : CVDisplayLink,
-) -> Int32 = "objc2_CVDisplayLinkGetCurrentCGDisplay"
+extern "C" fn objc2_ffi_cv_display_link_get_current_cg_display(display_link : CVDisplayLink) -> Int32 = "objc2_CVDisplayLinkGetCurrentCGDisplay"
 
-///|
 /// Gets the current display of a DisplayLink
 ///
 /// (description)
@@ -1062,13 +891,9 @@ extern "C" fn objc2_ffi_cv_display_link_get_current_cg_display(
 /// Returns: CGDirectDisplayID
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrentcgdisplay(_:)
-pub fn cv_display_link_get_current_cg_display(
-  display_link : CVDisplayLink,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_get_current_cg_display", b"CVDisplayLinkGetCurrentCGDisplay",
-  )
-  objc2_ffi_cv_display_link_get_current_cg_display(display_link).reinterpret_as_uint()
+pub fn cv_display_link_get_current_cg_display(display_link : CVDisplayLink) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_display_link_get_current_cg_display", b"CVDisplayLinkGetCurrentCGDisplay")
+  (objc2_ffi_cv_display_link_get_current_cg_display(display_link)).reinterpret_as_uint()
 }
 
 ///|
@@ -1085,28 +910,13 @@ pub fn cv_display_link_get_current_cg_display(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputcallback(_:_:_:)
 #borrow(display_link, callback, user_info)
-pub extern "C" fn cv_display_link_set_output_callback_status(
-  display_link : CVDisplayLink,
-  callback : @Objc2Runtime.Ptr,
-  user_info : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_CVDisplayLinkSetOutputCallback"
+pub extern "C" fn cv_display_link_set_output_callback_status(display_link : CVDisplayLink, callback : @Objc2Runtime.Ptr, user_info : @Objc2Runtime.Ptr) -> Int32 = "objc2_CVDisplayLinkSetOutputCallback"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_output_callback_status` returns the raw code.
-pub fn cv_display_link_set_output_callback(
-  display_link : CVDisplayLink,
-  callback : @Objc2Runtime.Ptr,
-  user_info : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_set_output_callback", b"CVDisplayLinkSetOutputCallback",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_display_link_set_output_callback_status(
-      display_link, callback, user_info,
-    ),
-  )
+pub fn cv_display_link_set_output_callback(display_link : CVDisplayLink, callback : @Objc2Runtime.Ptr, user_info : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("cv_display_link_set_output_callback", b"CVDisplayLinkSetOutputCallback")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_display_link_set_output_callback_status(display_link, callback, user_info))
 }
 
 ///|
@@ -1121,61 +931,22 @@ pub fn cv_display_link_set_output_callback(
 /// Returns: CVReturn. kCVReturnSuccess if successful.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputhandler(_:_:)
-pub fn cv_display_link_set_output_handler(
-  display_link : CVDisplayLink,
-  handler : (
-    CVDisplayLink,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    UInt64,
-    @Objc2Runtime.Ptr,
-  ) -> Int32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_set_output_handler", b"CVDisplayLinkSetOutputHandler",
-  )
-  cv_display_link_set_output_handler_raw(
-    display_link,
-    objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr(fn(
-      objc2_b0,
-      objc2_b1,
-      objc2_b2,
-      objc2_b3,
-      objc2_b4,
-    ) {
-      handler(
-        objc2_b0,
-        objc2_b1,
-        objc2_b2,
-        objc2_b3.reinterpret_as_uint64(),
-        objc2_b4,
-      )
-    }).unwrap(),
-  )
+pub fn cv_display_link_set_output_handler(display_link : CVDisplayLink, handler : (CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr) -> Int) -> Unit raise {
+  @Objc2Runtime.require_symbol("cv_display_link_set_output_handler", b"CVDisplayLinkSetOutputHandler")
+  cv_display_link_set_output_handler_raw(display_link, objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr(fn(objc2_b0, objc2_b1, objc2_b2, objc2_b3, objc2_b4) { handler(objc2_b0, objc2_b1, objc2_b2, objc2_b3.reinterpret_as_uint64(), objc2_b4) }).unwrap())
 }
 
 ///|
 /// Raw form of `cv_display_link_set_output_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(display_link, handler)
-pub extern "C" fn cv_display_link_set_output_handler_raw_status(
-  display_link : CVDisplayLink,
-  handler : @Objc2Runtime.Block,
-) -> Int32 = "objc2_CVDisplayLinkSetOutputHandler"
+pub extern "C" fn cv_display_link_set_output_handler_raw_status(display_link : CVDisplayLink, handler : @Objc2Runtime.Block) -> Int32 = "objc2_CVDisplayLinkSetOutputHandler"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_output_handler_raw_status` returns the raw code.
-pub fn cv_display_link_set_output_handler_raw(
-  display_link : CVDisplayLink,
-  handler : @Objc2Runtime.Block,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_set_output_handler_raw", b"CVDisplayLinkSetOutputHandler",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_display_link_set_output_handler_raw_status(display_link, handler),
-  )
+pub fn cv_display_link_set_output_handler_raw(display_link : CVDisplayLink, handler : @Objc2Runtime.Block) -> Unit raise {
+  @Objc2Runtime.require_symbol("cv_display_link_set_output_handler_raw", b"CVDisplayLinkSetOutputHandler")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_display_link_set_output_handler_raw_status(display_link, handler))
 }
 
 ///|
@@ -1191,18 +962,13 @@ pub fn cv_display_link_set_output_handler_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkstart(_:)
 #borrow(display_link)
-pub extern "C" fn cv_display_link_start_status(
-  display_link : CVDisplayLink,
-) -> Int32 = "objc2_CVDisplayLinkStart"
+pub extern "C" fn cv_display_link_start_status(display_link : CVDisplayLink) -> Int32 = "objc2_CVDisplayLinkStart"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_start_status` returns the raw code.
 pub fn cv_display_link_start(display_link : CVDisplayLink) -> Unit raise {
   @Objc2Runtime.require_symbol("cv_display_link_start", b"CVDisplayLinkStart")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_display_link_start_status(display_link),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_display_link_start_status(display_link))
 }
 
 ///|
@@ -1217,27 +983,20 @@ pub fn cv_display_link_start(display_link : CVDisplayLink) -> Unit raise {
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkstop(_:)
 #borrow(display_link)
-pub extern "C" fn cv_display_link_stop_status(
-  display_link : CVDisplayLink,
-) -> Int32 = "objc2_CVDisplayLinkStop"
+pub extern "C" fn cv_display_link_stop_status(display_link : CVDisplayLink) -> Int32 = "objc2_CVDisplayLinkStop"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_stop_status` returns the raw code.
 pub fn cv_display_link_stop(display_link : CVDisplayLink) -> Unit raise {
   @Objc2Runtime.require_symbol("cv_display_link_stop", b"CVDisplayLinkStop")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_display_link_stop_status(display_link),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_display_link_stop_status(display_link))
 }
 
 ///|
-#borrow(display_link)
-extern "C" fn objc2_pack_cv_display_link_get_nominal_output_video_refresh_period(
-  display_link : CVDisplayLink,
-) -> Int64 = "objc2_CVDisplayLinkGetNominalOutputVideoRefreshPeriod_pack"
 
-///|
+#borrow(display_link)
+extern "C" fn objc2_pack_cv_display_link_get_nominal_output_video_refresh_period(display_link : CVDisplayLink) -> Int64 = "objc2_CVDisplayLinkGetNominalOutputVideoRefreshPeriod_pack"
+
 /// Retrieves the nominal refresh period of a CVDisplayLink.
 ///
 /// This call allows one to retrieve the device's "ideal" refresh period.   For example, an NTSC output device might report 1001/60000 to represent the exact NTSC vertial refresh rate.
@@ -1248,25 +1007,17 @@ extern "C" fn objc2_pack_cv_display_link_get_nominal_output_video_refresh_period
 /// Returns: A CVTime struct that holds the nominal refresh period.    This value may be indefinite.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetnominaloutputvideorefreshperiod(_:)
-pub fn cv_display_link_get_nominal_output_video_refresh_period(
-  display_link : CVDisplayLink,
-) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_get_nominal_output_video_refresh_period", b"CVDisplayLinkGetNominalOutputVideoRefreshPeriod",
-  )
-  let objc2_v0 = objc2_pack_cv_display_link_get_nominal_output_video_refresh_period(
-    display_link,
-  )
+pub fn cv_display_link_get_nominal_output_video_refresh_period(display_link : CVDisplayLink) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_display_link_get_nominal_output_video_refresh_period", b"CVDisplayLinkGetNominalOutputVideoRefreshPeriod")
+  let objc2_v0 = objc2_pack_cv_display_link_get_nominal_output_video_refresh_period(display_link)
   (objc2_v0, @Objc2Runtime.lane_i32(1), @Objc2Runtime.lane_i32(2))
 }
 
 ///|
-#borrow(display_link)
-extern "C" fn objc2_pack_cv_display_link_get_output_video_latency(
-  display_link : CVDisplayLink,
-) -> Int64 = "objc2_CVDisplayLinkGetOutputVideoLatency_pack"
 
-///|
+#borrow(display_link)
+extern "C" fn objc2_pack_cv_display_link_get_output_video_latency(display_link : CVDisplayLink) -> Int64 = "objc2_CVDisplayLinkGetOutputVideoLatency_pack"
+
 /// Retrieves the nominal latency of a CVDisplayLink.
 ///
 /// This call allows one to retrieve the device's built in output latency. An NTSC device with one frame of latency might report back 1001/30000 or 2002/60000, for example.
@@ -1277,15 +1028,9 @@ extern "C" fn objc2_pack_cv_display_link_get_output_video_latency(
 /// Returns: A CVTime struct that holds the latency.   This value may be indefinite.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetoutputvideolatency(_:)
-pub fn cv_display_link_get_output_video_latency(
-  display_link : CVDisplayLink,
-) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_get_output_video_latency", b"CVDisplayLinkGetOutputVideoLatency",
-  )
-  let objc2_v0 = objc2_pack_cv_display_link_get_output_video_latency(
-    display_link,
-  )
+pub fn cv_display_link_get_output_video_latency(display_link : CVDisplayLink) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_display_link_get_output_video_latency", b"CVDisplayLinkGetOutputVideoLatency")
+  let objc2_v0 = objc2_pack_cv_display_link_get_output_video_latency(display_link)
   (objc2_v0, @Objc2Runtime.lane_i32(1), @Objc2Runtime.lane_i32(2))
 }
 
@@ -1301,9 +1046,7 @@ pub fn cv_display_link_get_output_video_latency(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetactualoutputvideorefreshperiod(_:)
 #borrow(display_link)
-pub extern "C" fn cv_display_link_get_actual_output_video_refresh_period(
-  display_link : CVDisplayLink,
-) -> Double = "objc2_CVDisplayLinkGetActualOutputVideoRefreshPeriod"
+pub extern "C" fn cv_display_link_get_actual_output_video_refresh_period(display_link : CVDisplayLink) -> Double = "objc2_CVDisplayLinkGetActualOutputVideoRefreshPeriod"
 
 ///|
 /// Retrieves the running state of a CVDisplayLink.
@@ -1317,9 +1060,7 @@ pub extern "C" fn cv_display_link_get_actual_output_video_refresh_period(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkisrunning(_:)
 #borrow(display_link)
-pub extern "C" fn cv_display_link_is_running(
-  display_link : CVDisplayLink,
-) -> Bool = "objc2_CVDisplayLinkIsRunning"
+pub extern "C" fn cv_display_link_is_running(display_link : CVDisplayLink) -> Bool = "objc2_CVDisplayLinkIsRunning"
 
 ///|
 /// Retrieves the current ("now") time of a given CVDisplayLink
@@ -1334,24 +1075,13 @@ pub extern "C" fn cv_display_link_is_running(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrenttime(_:_:)
 #borrow(display_link, out_time)
-pub extern "C" fn cv_display_link_get_current_time_status(
-  display_link : CVDisplayLink,
-  out_time : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_CVDisplayLinkGetCurrentTime"
+pub extern "C" fn cv_display_link_get_current_time_status(display_link : CVDisplayLink, out_time : @Objc2Runtime.Ptr) -> Int32 = "objc2_CVDisplayLinkGetCurrentTime"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_get_current_time_status` returns the raw code.
-pub fn cv_display_link_get_current_time(
-  display_link : CVDisplayLink,
-  out_time : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_get_current_time", b"CVDisplayLinkGetCurrentTime",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_display_link_get_current_time_status(display_link, out_time),
-  )
+pub fn cv_display_link_get_current_time(display_link : CVDisplayLink, out_time : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("cv_display_link_get_current_time", b"CVDisplayLinkGetCurrentTime")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_display_link_get_current_time_status(display_link, out_time))
 }
 
 ///|
@@ -1369,35 +1099,19 @@ pub fn cv_display_link_get_current_time(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinktranslatetime(_:_:_:)
 #borrow(display_link, in_time, out_time)
-pub extern "C" fn cv_display_link_translate_time_status(
-  display_link : CVDisplayLink,
-  in_time : @Objc2Runtime.Ptr,
-  out_time : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_CVDisplayLinkTranslateTime"
+pub extern "C" fn cv_display_link_translate_time_status(display_link : CVDisplayLink, in_time : @Objc2Runtime.Ptr, out_time : @Objc2Runtime.Ptr) -> Int32 = "objc2_CVDisplayLinkTranslateTime"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_translate_time_status` returns the raw code.
-pub fn cv_display_link_translate_time(
-  display_link : CVDisplayLink,
-  in_time : @Objc2Runtime.Ptr,
-  out_time : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cv_display_link_translate_time", b"CVDisplayLinkTranslateTime",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_display_link_translate_time_status(display_link, in_time, out_time),
-  )
+pub fn cv_display_link_translate_time(display_link : CVDisplayLink, in_time : @Objc2Runtime.Ptr, out_time : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("cv_display_link_translate_time", b"CVDisplayLinkTranslateTime")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_display_link_translate_time_status(display_link, in_time, out_time))
 }
 
 ///|
 #borrow(display_link)
-extern "C" fn objc2_ffi_cv_display_link_retain(
-  display_link : CVDisplayLink,
-) -> CVDisplayLink = "objc2_CVDisplayLinkRetain"
+extern "C" fn objc2_ffi_cv_display_link_retain(display_link : CVDisplayLink) -> CVDisplayLink = "objc2_CVDisplayLinkRetain"
 
-///|
 /// Retains the CVDisplayLink
 ///
 /// Use this call to retain a CVDisplayLink.
@@ -1408,9 +1122,7 @@ extern "C" fn objc2_ffi_cv_display_link_retain(
 /// Returns: If successfull the passed in dislplayLink
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkretain
-pub fn cv_display_link_retain(
-  display_link : CVDisplayLink?,
-) -> CVDisplayLink raise @Objc2Runtime.CocoaError {
+pub fn cv_display_link_retain(display_link : CVDisplayLink?) -> CVDisplayLink raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cv_display_link_retain", b"CVDisplayLinkRetain")
   let objc2_display_link_raw = match display_link {
     Some(v) => v
@@ -1423,7 +1135,6 @@ pub fn cv_display_link_retain(
 #borrow(buffer)
 extern "C" fn objc2_ffi_cv_buffer_retain(buffer : CVBuffer) -> CVBuffer = "CVBufferRetain"
 
-///|
 /// Retains a CVBuffer object
 ///
 /// Like CFRetain CVBufferRetain increments the retain count of a CVBuffer object. In contrast to the CF call it is NULL safe.
@@ -1444,14 +1155,8 @@ pub fn cv_buffer_retain(buffer : CVBuffer?) -> CVBuffer {
 
 ///|
 #borrow(buffer, key, value)
-extern "C" fn objc2_ffi_cv_buffer_set_attachment(
-  buffer : CVBuffer,
-  key : @CoreFoundation.CFString,
-  value : CFType,
-  attachment_mode : Int32,
-) -> Unit = "CVBufferSetAttachment"
+extern "C" fn objc2_ffi_cv_buffer_set_attachment(buffer : CVBuffer, key : @CoreFoundation.CFString, value : CFType, attachment_mode : Int32) -> Unit = "CVBufferSetAttachment"
 
-///|
 /// Sets or adds a attachment of a CVBuffer object
 ///
 /// You can attach any CF object to a CVBuffer object to store additional information. CVBufferGetAttachment stores an attachement identified by a key. If the key doesn't exist, the attachment will be added. If the key does exist, the existing attachment will be replaced. In bouth cases the retain count of the attachment will be incremented. The value can be any CFType but nil has no defined behavior.
@@ -1464,31 +1169,16 @@ extern "C" fn objc2_ffi_cv_buffer_set_attachment(
 ///   a single mode at a time.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffersetattachment(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] cv_buffer_set_attachment(
-  buffer : CVBuffer,
-  key : S,
-  value : S2,
-  attachment_mode : CVAttachmentMode,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] cv_buffer_set_attachment(buffer : CVBuffer, key : S, value : S2, attachment_mode : CVAttachmentMode) -> Unit {
   let key = key.as_cfstring()
   let value = value.as_cftype()
-  objc2_ffi_cv_buffer_set_attachment(
-    buffer,
-    key,
-    value,
-    @Objc2Runtime.enum_to_i32(attachment_mode),
-  )
+  objc2_ffi_cv_buffer_set_attachment(buffer, key, value, @Objc2Runtime.enum_to_i32(attachment_mode))
 }
 
 ///|
 #borrow(buffer, key, attachment_mode)
-extern "C" fn objc2_ffi_cv_buffer_get_attachment(
-  buffer : CVBuffer,
-  key : @CoreFoundation.CFString,
-  attachment_mode : Bytes,
-) -> CFType = "objc2_CVBufferGetAttachment"
+extern "C" fn objc2_ffi_cv_buffer_get_attachment(buffer : CVBuffer, key : @CoreFoundation.CFString, attachment_mode : Bytes) -> CFType = "objc2_CVBufferGetAttachment"
 
-///|
 /// Returns a specific attachment of a CVBuffer object
 ///
 /// You can attach any CF object to a CVBuffer object to store additional information. CVBufferGetAttachment retrieves an attachement identified by a key.
@@ -1503,31 +1193,13 @@ extern "C" fn objc2_ffi_cv_buffer_get_attachment(
 /// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffergetattachment(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cv_buffer_get_attachment(
-  buffer : CVBuffer,
-  key : S,
-  attachment_mode : Ref[CVAttachmentMode]?,
-) -> CFType? {
+pub fn[S : @CoreFoundation.AsCFString] cv_buffer_get_attachment(buffer : CVBuffer, key : S, attachment_mode : Ref[CVAttachmentMode]?) -> CFType? {
   let key = key.as_cfstring()
-  let objc2_attachment_mode_raw = attachment_mode.map(fn(r) {
-    Ref(@Objc2Runtime.enum_to_i64(r.val).to_int().reinterpret_as_uint())
-  })
-  let objc2_attachment_mode_buf = @Objc2Runtime.ref_opt_u32_buf(
-    objc2_attachment_mode_raw,
-  )
-  defer (match (attachment_mode, objc2_attachment_mode_raw) {
-    (Some(r), Some(w)) =>
-      r.val = (
-        @Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) :
-        CVAttachmentMode)
-    _ => ()
-  })
-  defer @Objc2Runtime.ref_opt_u32_back(
-    objc2_attachment_mode_buf, objc2_attachment_mode_raw,
-  )
-  let objc2_r = objc2_ffi_cv_buffer_get_attachment(
-    buffer, key, objc2_attachment_mode_buf,
-  )
+  let objc2_attachment_mode_raw = attachment_mode.map(fn(r) { Ref((@Objc2Runtime.enum_to_i64(r.val)).to_int().reinterpret_as_uint()) })
+  let objc2_attachment_mode_buf = @Objc2Runtime.ref_opt_u32_buf(objc2_attachment_mode_raw)
+  defer (match (attachment_mode, objc2_attachment_mode_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) : CVAttachmentMode); _ => () })
+  defer @Objc2Runtime.ref_opt_u32_back(objc2_attachment_mode_buf, objc2_attachment_mode_raw)
+  let objc2_r = objc2_ffi_cv_buffer_get_attachment(buffer, key, objc2_attachment_mode_buf)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -1537,10 +1209,7 @@ pub fn[S : @CoreFoundation.AsCFString] cv_buffer_get_attachment(
 
 ///|
 #borrow(buffer, key)
-extern "C" fn objc2_cfp_cv_buffer_remove_attachment(
-  buffer : CVBuffer,
-  key : @CoreFoundation.CFString,
-) -> Unit = "CVBufferRemoveAttachment"
+extern "C" fn objc2_cfp_cv_buffer_remove_attachment(buffer : CVBuffer, key : @CoreFoundation.CFString) -> Unit = "CVBufferRemoveAttachment"
 
 ///|
 /// Removes a specific attachment of a CVBuffer object
@@ -1552,10 +1221,7 @@ extern "C" fn objc2_cfp_cv_buffer_remove_attachment(
 /// - `key`: Key in form of a CFString identifying the desired attachment.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbufferremoveattachment(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cv_buffer_remove_attachment(
-  buffer : CVBuffer,
-  key : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] cv_buffer_remove_attachment(buffer : CVBuffer, key : S) -> Unit {
   let key = key.as_cfstring()
   objc2_cfp_cv_buffer_remove_attachment(buffer, key)
 }
@@ -1574,12 +1240,8 @@ pub extern "C" fn cv_buffer_remove_all_attachments(buffer : CVBuffer) -> Unit = 
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_cv_buffer_get_attachments(
-  buffer : CVBuffer,
-  attachment_mode : Int32,
-) -> @CoreFoundation.CFDictionary = "CVBufferGetAttachments"
+extern "C" fn objc2_ffi_cv_buffer_get_attachments(buffer : CVBuffer, attachment_mode : Int32) -> @CoreFoundation.CFDictionary = "CVBufferGetAttachments"
 
-///|
 /// Returns all attachments of a CVBuffer object
 ///
 /// CVBufferGetAttachments is a convenience call that returns all attachments with their corresponding keys in a CFDictionary.
@@ -1593,14 +1255,8 @@ extern "C" fn objc2_ffi_cv_buffer_get_attachments(
 /// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffergetattachments(_:_:)
-pub fn cv_buffer_get_attachments(
-  buffer : CVBuffer,
-  attachment_mode : CVAttachmentMode,
-) -> @CoreFoundation.CFDictionary? {
-  let objc2_r = objc2_ffi_cv_buffer_get_attachments(
-    buffer,
-    @Objc2Runtime.enum_to_i32(attachment_mode),
-  )
+pub fn cv_buffer_get_attachments(buffer : CVBuffer, attachment_mode : CVAttachmentMode) -> @CoreFoundation.CFDictionary? {
+  let objc2_r = objc2_ffi_cv_buffer_get_attachments(buffer, @Objc2Runtime.enum_to_i32(attachment_mode))
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -1610,13 +1266,8 @@ pub fn cv_buffer_get_attachments(
 
 ///|
 #borrow(buffer, the_attachments)
-extern "C" fn objc2_ffi_cv_buffer_set_attachments(
-  buffer : CVBuffer,
-  the_attachments : @CoreFoundation.CFDictionary,
-  attachment_mode : Int32,
-) -> Unit = "CVBufferSetAttachments"
+extern "C" fn objc2_ffi_cv_buffer_set_attachments(buffer : CVBuffer, the_attachments : @CoreFoundation.CFDictionary, attachment_mode : Int32) -> Unit = "CVBufferSetAttachments"
 
-///|
 /// Sets a set of attachments for a CVBuffer
 ///
 /// CVBufferSetAttachments is a convenience call that in turn calls CVBufferSetAttachment for each key and value in the given dictionary. All key value pairs must be in the root level of the dictionary.
@@ -1625,17 +1276,9 @@ extern "C" fn objc2_ffi_cv_buffer_set_attachments(
 /// - `buffer`: Target CVBuffer object.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffersetattachments(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] cv_buffer_set_attachments(
-  buffer : CVBuffer,
-  the_attachments : S,
-  attachment_mode : CVAttachmentMode,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] cv_buffer_set_attachments(buffer : CVBuffer, the_attachments : S, attachment_mode : CVAttachmentMode) -> Unit {
   let the_attachments = the_attachments.as_cfdictionary()
-  objc2_ffi_cv_buffer_set_attachments(
-    buffer,
-    the_attachments,
-    @Objc2Runtime.enum_to_i32(attachment_mode),
-  )
+  objc2_ffi_cv_buffer_set_attachments(buffer, the_attachments, @Objc2Runtime.enum_to_i32(attachment_mode))
 }
 
 ///|
@@ -1650,19 +1293,12 @@ pub fn[S : @CoreFoundation.AsCFDictionary] cv_buffer_set_attachments(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbufferpropagateattachments(_:_:)
 #borrow(source_buffer, destination_buffer)
-pub extern "C" fn cv_buffer_propagate_attachments(
-  source_buffer : CVBuffer,
-  destination_buffer : CVBuffer,
-) -> Unit = "CVBufferPropagateAttachments"
+pub extern "C" fn cv_buffer_propagate_attachments(source_buffer : CVBuffer, destination_buffer : CVBuffer) -> Unit = "CVBufferPropagateAttachments"
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_cv_buffer_copy_attachments(
-  buffer : CVBuffer,
-  attachment_mode : Int32,
-) -> @CoreFoundation.CFDictionary = "CVBufferCopyAttachments"
+extern "C" fn objc2_ffi_cv_buffer_copy_attachments(buffer : CVBuffer, attachment_mode : Int32) -> @CoreFoundation.CFDictionary = "CVBufferCopyAttachments"
 
-///|
 /// Returns a copy of all attachments of a CVBuffer object. It is the caller’s responsibility to release the returned dictionary.
 ///
 /// CVBufferCopyAttachments is a convenience call that returns a copy of all attachments with their corresponding keys in a CFDictionary.
@@ -1673,27 +1309,14 @@ extern "C" fn objc2_ffi_cv_buffer_copy_attachments(
 /// Returns: A CFDictionary with all buffer attachments identified by their keys. If no attachment is present or invalid attachment mode,   returns NULL
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffercopyattachments(_:_:)
-pub fn cv_buffer_copy_attachments(
-  buffer : CVBuffer,
-  attachment_mode : CVAttachmentMode,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_buffer_copy_attachments(
-      buffer,
-      @Objc2Runtime.enum_to_i32(attachment_mode),
-    ),
-  )
+pub fn cv_buffer_copy_attachments(buffer : CVBuffer, attachment_mode : CVAttachmentMode) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_buffer_copy_attachments(buffer, @Objc2Runtime.enum_to_i32(attachment_mode)))
 }
 
 ///|
 #borrow(buffer, key, attachment_mode)
-extern "C" fn objc2_ffi_cv_buffer_copy_attachment(
-  buffer : CVBuffer,
-  key : @CoreFoundation.CFString,
-  attachment_mode : Bytes,
-) -> CFType = "objc2_CVBufferCopyAttachment"
+extern "C" fn objc2_ffi_cv_buffer_copy_attachment(buffer : CVBuffer, key : @CoreFoundation.CFString, attachment_mode : Bytes) -> CFType = "objc2_CVBufferCopyAttachment"
 
-///|
 /// Returns a retained specific attachment of a CVBuffer object. It is the caller’s responsibility to release the returned value.
 ///
 /// You can attach any CF object to a CVBuffer object to store additional information. CVBufferCopyAttachment retrieves a retained attachment identified by a key.
@@ -1706,39 +1329,18 @@ extern "C" fn objc2_ffi_cv_buffer_copy_attachment(
 /// Returns: If found the attachment object, return the value; otherwize, return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffercopyattachment(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cv_buffer_copy_attachment(
-  buffer : CVBuffer,
-  key : S,
-  attachment_mode : Ref[CVAttachmentMode]?,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @CoreFoundation.AsCFString] cv_buffer_copy_attachment(buffer : CVBuffer, key : S, attachment_mode : Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFRetained[CFType]? {
   let key = key.as_cfstring()
-  let objc2_attachment_mode_raw = attachment_mode.map(fn(r) {
-    Ref(@Objc2Runtime.enum_to_i64(r.val).to_int().reinterpret_as_uint())
-  })
-  let objc2_attachment_mode_buf = @Objc2Runtime.ref_opt_u32_buf(
-    objc2_attachment_mode_raw,
-  )
-  defer (match (attachment_mode, objc2_attachment_mode_raw) {
-    (Some(r), Some(w)) =>
-      r.val = (
-        @Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) :
-        CVAttachmentMode)
-    _ => ()
-  })
-  defer @Objc2Runtime.ref_opt_u32_back(
-    objc2_attachment_mode_buf, objc2_attachment_mode_raw,
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_buffer_copy_attachment(buffer, key, objc2_attachment_mode_buf),
-  )
+  let objc2_attachment_mode_raw = attachment_mode.map(fn(r) { Ref((@Objc2Runtime.enum_to_i64(r.val)).to_int().reinterpret_as_uint()) })
+  let objc2_attachment_mode_buf = @Objc2Runtime.ref_opt_u32_buf(objc2_attachment_mode_raw)
+  defer (match (attachment_mode, objc2_attachment_mode_raw) { (Some(r), Some(w)) => r.val = (@Objc2Runtime.enum_from_i64(w.val.to_uint64().reinterpret_as_int64()) : CVAttachmentMode); _ => () })
+  defer @Objc2Runtime.ref_opt_u32_back(objc2_attachment_mode_buf, objc2_attachment_mode_raw)
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_buffer_copy_attachment(buffer, key, objc2_attachment_mode_buf))
 }
 
 ///|
 #borrow(buffer, key)
-extern "C" fn objc2_cfp_cv_buffer_has_attachment(
-  buffer : CVBuffer,
-  key : @CoreFoundation.CFString,
-) -> Bool = "CVBufferHasAttachment"
+extern "C" fn objc2_cfp_cv_buffer_has_attachment(buffer : CVBuffer, key : @CoreFoundation.CFString) -> Bool = "CVBufferHasAttachment"
 
 ///|
 /// Returns true if an attachment with the passed key is present on a CVBuffer object.
@@ -1750,87 +1352,56 @@ extern "C" fn objc2_cfp_cv_buffer_has_attachment(
 /// Returns: True if an attachment with this key is present, otherwise false.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbufferhasattachment(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] cv_buffer_has_attachment(
-  buffer : CVBuffer,
-  key : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] cv_buffer_has_attachment(buffer : CVBuffer, key : S) -> Bool {
   let key = key.as_cfstring()
   objc2_cfp_cv_buffer_has_attachment(buffer, key)
 }
 
 ///|
 #borrow(y_cb_cr_matrix_string)
-extern "C" fn objc2_ffi_cvy_cb_cr_matrix_get_integer_code_point_for_string(
-  y_cb_cr_matrix_string : @CoreFoundation.CFString,
-) -> Int32 = "CVYCbCrMatrixGetIntegerCodePointForString"
+extern "C" fn objc2_ffi_cvy_cb_cr_matrix_get_integer_code_point_for_string(y_cb_cr_matrix_string : @CoreFoundation.CFString) -> Int32 = "CVYCbCrMatrixGetIntegerCodePointForString"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvycbcrmatrixgetintegercodepointforstring(_:)
-pub fn cvy_cb_cr_matrix_get_integer_code_point_for_string(
-  y_cb_cr_matrix_string : @CoreFoundation.CFString?,
-) -> Int32 {
+pub fn cvy_cb_cr_matrix_get_integer_code_point_for_string(y_cb_cr_matrix_string : @CoreFoundation.CFString?) -> Int32 {
   let objc2_y_cb_cr_matrix_string_raw = match y_cb_cr_matrix_string {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_cvy_cb_cr_matrix_get_integer_code_point_for_string(
-    objc2_y_cb_cr_matrix_string_raw,
-  )
+  objc2_ffi_cvy_cb_cr_matrix_get_integer_code_point_for_string(objc2_y_cb_cr_matrix_string_raw)
 }
 
 ///|
 #borrow(color_primaries_string)
-extern "C" fn objc2_ffi_cv_color_primaries_get_integer_code_point_for_string(
-  color_primaries_string : @CoreFoundation.CFString,
-) -> Int32 = "CVColorPrimariesGetIntegerCodePointForString"
+extern "C" fn objc2_ffi_cv_color_primaries_get_integer_code_point_for_string(color_primaries_string : @CoreFoundation.CFString) -> Int32 = "CVColorPrimariesGetIntegerCodePointForString"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvcolorprimariesgetintegercodepointforstring(_:)
-pub fn cv_color_primaries_get_integer_code_point_for_string(
-  color_primaries_string : @CoreFoundation.CFString?,
-) -> Int32 {
+pub fn cv_color_primaries_get_integer_code_point_for_string(color_primaries_string : @CoreFoundation.CFString?) -> Int32 {
   let objc2_color_primaries_string_raw = match color_primaries_string {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_cv_color_primaries_get_integer_code_point_for_string(
-    objc2_color_primaries_string_raw,
-  )
+  objc2_ffi_cv_color_primaries_get_integer_code_point_for_string(objc2_color_primaries_string_raw)
 }
 
 ///|
 #borrow(transfer_function_string)
-extern "C" fn objc2_ffi_cv_transfer_function_get_integer_code_point_for_string(
-  transfer_function_string : @CoreFoundation.CFString,
-) -> Int32 = "CVTransferFunctionGetIntegerCodePointForString"
+extern "C" fn objc2_ffi_cv_transfer_function_get_integer_code_point_for_string(transfer_function_string : @CoreFoundation.CFString) -> Int32 = "CVTransferFunctionGetIntegerCodePointForString"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtransferfunctiongetintegercodepointforstring(_:)
-pub fn cv_transfer_function_get_integer_code_point_for_string(
-  transfer_function_string : @CoreFoundation.CFString?,
-) -> Int32 {
+pub fn cv_transfer_function_get_integer_code_point_for_string(transfer_function_string : @CoreFoundation.CFString?) -> Int32 {
   let objc2_transfer_function_string_raw = match transfer_function_string {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_cv_transfer_function_get_integer_code_point_for_string(
-    objc2_transfer_function_string_raw,
-  )
+  objc2_ffi_cv_transfer_function_get_integer_code_point_for_string(objc2_transfer_function_string_raw)
 }
 
 ///|
-extern "C" fn objc2_ffi_cvy_cb_cr_matrix_get_string_for_integer_code_point(
-  y_cb_cr_matrix_code_point : Int32,
-) -> @CoreFoundation.CFString = "CVYCbCrMatrixGetStringForIntegerCodePoint"
+extern "C" fn objc2_ffi_cvy_cb_cr_matrix_get_string_for_integer_code_point(y_cb_cr_matrix_code_point : Int32) -> @CoreFoundation.CFString = "CVYCbCrMatrixGetStringForIntegerCodePoint"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvycbcrmatrixgetstringforintegercodepoint(_:)
-pub fn cvy_cb_cr_matrix_get_string_for_integer_code_point(
-  y_cb_cr_matrix_code_point : Int32,
-) -> @CoreFoundation.CFString? {
-  let objc2_r = objc2_ffi_cvy_cb_cr_matrix_get_string_for_integer_code_point(
-    y_cb_cr_matrix_code_point,
-  )
+pub fn cvy_cb_cr_matrix_get_string_for_integer_code_point(y_cb_cr_matrix_code_point : Int32) -> @CoreFoundation.CFString? {
+  let objc2_r = objc2_ffi_cvy_cb_cr_matrix_get_string_for_integer_code_point(y_cb_cr_matrix_code_point)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -1839,18 +1410,11 @@ pub fn cvy_cb_cr_matrix_get_string_for_integer_code_point(
 }
 
 ///|
-extern "C" fn objc2_ffi_cv_color_primaries_get_string_for_integer_code_point(
-  color_primaries_code_point : Int32,
-) -> @CoreFoundation.CFString = "CVColorPrimariesGetStringForIntegerCodePoint"
+extern "C" fn objc2_ffi_cv_color_primaries_get_string_for_integer_code_point(color_primaries_code_point : Int32) -> @CoreFoundation.CFString = "CVColorPrimariesGetStringForIntegerCodePoint"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvcolorprimariesgetstringforintegercodepoint(_:)
-pub fn cv_color_primaries_get_string_for_integer_code_point(
-  color_primaries_code_point : Int32,
-) -> @CoreFoundation.CFString? {
-  let objc2_r = objc2_ffi_cv_color_primaries_get_string_for_integer_code_point(
-    color_primaries_code_point,
-  )
+pub fn cv_color_primaries_get_string_for_integer_code_point(color_primaries_code_point : Int32) -> @CoreFoundation.CFString? {
+  let objc2_r = objc2_ffi_cv_color_primaries_get_string_for_integer_code_point(color_primaries_code_point)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -1859,18 +1423,11 @@ pub fn cv_color_primaries_get_string_for_integer_code_point(
 }
 
 ///|
-extern "C" fn objc2_ffi_cv_transfer_function_get_string_for_integer_code_point(
-  transfer_function_code_point : Int32,
-) -> @CoreFoundation.CFString = "CVTransferFunctionGetStringForIntegerCodePoint"
+extern "C" fn objc2_ffi_cv_transfer_function_get_string_for_integer_code_point(transfer_function_code_point : Int32) -> @CoreFoundation.CFString = "CVTransferFunctionGetStringForIntegerCodePoint"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvtransferfunctiongetstringforintegercodepoint(_:)
-pub fn cv_transfer_function_get_string_for_integer_code_point(
-  transfer_function_code_point : Int32,
-) -> @CoreFoundation.CFString? {
-  let objc2_r = objc2_ffi_cv_transfer_function_get_string_for_integer_code_point(
-    transfer_function_code_point,
-  )
+pub fn cv_transfer_function_get_string_for_integer_code_point(transfer_function_code_point : Int32) -> @CoreFoundation.CFString? {
+  let objc2_r = objc2_ffi_cv_transfer_function_get_string_for_integer_code_point(transfer_function_code_point)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -1879,12 +1436,10 @@ pub fn cv_transfer_function_get_string_for_integer_code_point(
 }
 
 ///|
-#borrow(image_buffer)
-extern "C" fn objc2_pack_cv_image_buffer_get_encoded_size(
-  image_buffer : CVImageBuffer,
-) -> Double = "objc2_CVImageBufferGetEncodedSize_pack"
 
-///|
+#borrow(image_buffer)
+extern "C" fn objc2_pack_cv_image_buffer_get_encoded_size(image_buffer : CVImageBuffer) -> Double = "objc2_CVImageBufferGetEncodedSize_pack"
+
 /// Returns the full encoded dimensions of a CVImageBuffer.  For example, for an NTSC DV frame this would be 720x480
 ///
 /// Parameters:
@@ -1894,22 +1449,16 @@ extern "C" fn objc2_pack_cv_image_buffer_get_encoded_size(
 /// Returns zero size if called with a non-CVImageBufferRef type or NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebuffergetencodedsize(_:)
-pub fn cv_image_buffer_get_encoded_size(
-  image_buffer : CVImageBuffer,
-) -> @CoreFoundation.CGSize {
+pub fn cv_image_buffer_get_encoded_size(image_buffer : CVImageBuffer) -> @CoreFoundation.CGSize {
   let objc2_v0 = objc2_pack_cv_image_buffer_get_encoded_size(image_buffer)
-  (
-    { width: objc2_v0, height: @Objc2Runtime.lane_f64(1), } :
-    @CoreFoundation.CGSize)
+  ({ width: objc2_v0, height: @Objc2Runtime.lane_f64(1) } : @CoreFoundation.CGSize)
 }
 
 ///|
-#borrow(image_buffer)
-extern "C" fn objc2_pack_cv_image_buffer_get_display_size(
-  image_buffer : CVImageBuffer,
-) -> Double = "objc2_CVImageBufferGetDisplaySize_pack"
 
-///|
+#borrow(image_buffer)
+extern "C" fn objc2_pack_cv_image_buffer_get_display_size(image_buffer : CVImageBuffer) -> Double = "objc2_CVImageBufferGetDisplaySize_pack"
+
 /// Returns the nominal output display size (in square pixels) of a CVImageBuffer.
 ///             For example, for an NTSC DV frame this would be 640x480
 ///
@@ -1920,22 +1469,16 @@ extern "C" fn objc2_pack_cv_image_buffer_get_display_size(
 /// Returns zero size if called with a non-CVImageBufferRef type or NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebuffergetdisplaysize(_:)
-pub fn cv_image_buffer_get_display_size(
-  image_buffer : CVImageBuffer,
-) -> @CoreFoundation.CGSize {
+pub fn cv_image_buffer_get_display_size(image_buffer : CVImageBuffer) -> @CoreFoundation.CGSize {
   let objc2_v0 = objc2_pack_cv_image_buffer_get_display_size(image_buffer)
-  (
-    { width: objc2_v0, height: @Objc2Runtime.lane_f64(1), } :
-    @CoreFoundation.CGSize)
+  ({ width: objc2_v0, height: @Objc2Runtime.lane_f64(1) } : @CoreFoundation.CGSize)
 }
 
 ///|
-#borrow(image_buffer)
-extern "C" fn objc2_pack_cv_image_buffer_get_clean_rect(
-  image_buffer : CVImageBuffer,
-) -> Double = "objc2_CVImageBufferGetCleanRect_pack"
 
-///|
+#borrow(image_buffer)
+extern "C" fn objc2_pack_cv_image_buffer_get_clean_rect(image_buffer : CVImageBuffer) -> Double = "objc2_CVImageBufferGetCleanRect_pack"
+
 /// Returns the source rectangle of a CVImageBuffer that represents the clean aperture
 /// of the buffer in encoded pixels.    For example, an NTSC DV frame would return a CGRect with an
 /// origin of 8,0 and a size of 704,480.
@@ -1949,18 +1492,9 @@ extern "C" fn objc2_pack_cv_image_buffer_get_clean_rect(
 /// Returns zero rect if called with a non-CVImageBufferRef type or NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebuffergetcleanrect(_:)
-pub fn cv_image_buffer_get_clean_rect(
-  image_buffer : CVImageBuffer,
-) -> @CoreFoundation.CGRect {
+pub fn cv_image_buffer_get_clean_rect(image_buffer : CVImageBuffer) -> @CoreFoundation.CGRect {
   let objc2_v0 = objc2_pack_cv_image_buffer_get_clean_rect(image_buffer)
-  (
-    {
-      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
-      size: {
-        width: @Objc2Runtime.lane_f64(2),
-        height: @Objc2Runtime.lane_f64(3),
-      },
-    } : @CoreFoundation.CGRect)
+  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
 }
 
 ///|
@@ -1973,9 +1507,7 @@ pub fn cv_image_buffer_get_clean_rect(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebufferisflipped(_:)
 #borrow(image_buffer)
-pub extern "C" fn cv_image_buffer_is_flipped(
-  image_buffer : CVImageBuffer,
-) -> Bool = "CVImageBufferIsFlipped"
+pub extern "C" fn cv_image_buffer_is_flipped(image_buffer : CVImageBuffer) -> Bool = "CVImageBufferIsFlipped"
 
 ///|
 /// Returns the color space of a CVImageBuffer.
@@ -1988,17 +1520,12 @@ pub extern "C" fn cv_image_buffer_is_flipped(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebuffergetcolorspace(_:)
 #borrow(image_buffer)
-pub extern "C" fn cv_image_buffer_get_color_space(
-  image_buffer : CVImageBuffer,
-) -> @CoreGraphics.CGColorSpace = "CVImageBufferGetColorSpace"
+pub extern "C" fn cv_image_buffer_get_color_space(image_buffer : CVImageBuffer) -> @CoreGraphics.CGColorSpace = "CVImageBufferGetColorSpace"
 
 ///|
 #borrow(attachments)
-extern "C" fn objc2_ffi_cv_image_buffer_create_color_space_from_attachments(
-  attachments : @CoreFoundation.CFDictionary,
-) -> @CoreGraphics.CGColorSpace = "CVImageBufferCreateColorSpaceFromAttachments"
+extern "C" fn objc2_ffi_cv_image_buffer_create_color_space_from_attachments(attachments : @CoreFoundation.CFDictionary) -> @CoreGraphics.CGColorSpace = "CVImageBufferCreateColorSpaceFromAttachments"
 
-///|
 /// Attempts to synthesize a CGColorSpace from an image buffer's attachments.
 ///
 /// Parameters:
@@ -2013,31 +1540,23 @@ extern "C" fn objc2_ffi_cv_image_buffer_create_color_space_from_attachments(
 /// The client is responsible for releasing the CGColorSpaceRef when it is done with it (CGColorSpaceRelease() or CFRelease())
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebuffercreatecolorspacefromattachments(_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] cv_image_buffer_create_color_space_from_attachments(
-  attachments : S,
-) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColorSpace]? {
+pub fn[S : @CoreFoundation.AsCFDictionary] cv_image_buffer_create_color_space_from_attachments(attachments : S) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGColorSpace]? {
   let attachments = attachments.as_cfdictionary()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_image_buffer_create_color_space_from_attachments(attachments),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_image_buffer_create_color_space_from_attachments(attachments))
 }
 
 ///|
 extern "C" fn objc2_ffi_cv_pixel_buffer_get_type_id() -> Int64 = "CVPixelBufferGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergettypeid()
 pub fn cv_pixel_buffer_get_type_id() -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_cv_pixel_buffer_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(texture)
-extern "C" fn objc2_ffi_cv_pixel_buffer_retain(
-  texture : CVPixelBuffer,
-) -> CVPixelBuffer = "CVPixelBufferRetain"
+extern "C" fn objc2_ffi_cv_pixel_buffer_retain(texture : CVPixelBuffer) -> CVPixelBuffer = "CVPixelBufferRetain"
 
-///|
 /// Retains a CVPixelBuffer object
 ///
 /// Equivalent to CFRetain, but NULL safe
@@ -2058,12 +1577,8 @@ pub fn cv_pixel_buffer_retain(texture : CVPixelBuffer?) -> CVPixelBuffer {
 
 ///|
 #borrow(allocator, attributes)
-extern "C" fn objc2_ffi_cv_pixel_buffer_create_resolved_attributes_dictionary(
-  allocator : @CoreFoundation.CFAllocator,
-  attributes : @CoreFoundation.CFArray,
-) -> @CoreFoundation.CFDictionary = "objc2_CVPixelBufferCreateResolvedAttributesDictionary"
+extern "C" fn objc2_ffi_cv_pixel_buffer_create_resolved_attributes_dictionary(allocator : @CoreFoundation.CFAllocator, attributes : @CoreFoundation.CFArray) -> @CoreFoundation.CFDictionary = "objc2_CVPixelBufferCreateResolvedAttributesDictionary"
 
-///|
 /// Takes a CFArray of CFDictionary objects describing various pixel buffer attributes and tries to resolve them into a
 ///             single dictionary.
 ///
@@ -2076,10 +1591,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_create_resolved_attributes_dictionary(
 /// Returns: Return value that may be useful in discovering why resolution failed.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreateresolvedattributesdictionary(_:_:_:)
-fn objc2_st_cv_pixel_buffer_create_resolved_attributes_dictionary(
-  allocator? : @CoreFoundation.CFAllocator,
-  attributes : @CoreFoundation.CFArray?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+fn objc2_st_cv_pixel_buffer_create_resolved_attributes_dictionary(allocator? : @CoreFoundation.CFAllocator, attributes : @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -2088,23 +1600,13 @@ fn objc2_st_cv_pixel_buffer_create_resolved_attributes_dictionary(
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_buffer_create_resolved_attributes_dictionary(
-      objc2_allocator_raw, objc2_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_buffer_create_resolved_attributes_dictionary(objc2_allocator_raw, objc2_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_create_resolved_attributes_dictionary`: the `CVReturn` (0 = success) and the result.
-pub fn cv_pixel_buffer_create_resolved_attributes_dictionary_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  attributes : @CoreFoundation.CFArray?,
-) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?) {
-  let objc2_v = objc2_st_cv_pixel_buffer_create_resolved_attributes_dictionary(
-    allocator?,
-    attributes,
-  )
+pub fn cv_pixel_buffer_create_resolved_attributes_dictionary_status(allocator? : @CoreFoundation.CFAllocator, attributes : @CoreFoundation.CFArray?) -> (Int, @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]?) {
+  let objc2_v = objc2_st_cv_pixel_buffer_create_resolved_attributes_dictionary(allocator?=allocator, attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -2123,29 +1625,16 @@ pub fn cv_pixel_buffer_create_resolved_attributes_dictionary_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreateresolvedattributesdictionary(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_create_resolved_attributes_dictionary_status` returns the raw code.
-pub fn cv_pixel_buffer_create_resolved_attributes_dictionary(
-  allocator? : @CoreFoundation.CFAllocator,
-  attributes : @CoreFoundation.CFArray?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_v) = cv_pixel_buffer_create_resolved_attributes_dictionary_status(
-    allocator?,
-    attributes,
-  )
+pub fn cv_pixel_buffer_create_resolved_attributes_dictionary(allocator? : @CoreFoundation.CFAllocator, attributes : @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? raise @Objc2Runtime.StatusError {
+  let (objc2_s, objc2_v) = cv_pixel_buffer_create_resolved_attributes_dictionary_status(allocator?=allocator, attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, pixel_buffer_attributes)
-extern "C" fn objc2_ffi_cv_pixel_buffer_create(
-  allocator : @CoreFoundation.CFAllocator,
-  width : Int64,
-  height : Int64,
-  pixel_format_type : Int32,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary,
-) -> CVPixelBuffer = "objc2_CVPixelBufferCreate"
+extern "C" fn objc2_ffi_cv_pixel_buffer_create(allocator : @CoreFoundation.CFAllocator, width : Int64, height : Int64, pixel_format_type : Int32, pixel_buffer_attributes : @CoreFoundation.CFDictionary) -> CVPixelBuffer = "objc2_CVPixelBufferCreate"
 
-///|
 /// Call to create a single PixelBuffer for a given size and pixelFormatType.
 ///
 /// Creates a single PixelBuffer for a given size and pixelFormatType. It allocates the necessary memory based on the pixel dimensions, pixelFormatType and extended pixels described in the pixelBufferAttributes. Not all parameters of the pixelBufferAttributes will be used here.
@@ -2160,13 +1649,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_create(
 /// Returns: returns kCVReturnSuccess on success.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreate(_:_:_:_:_:_:)
-fn objc2_st_cv_pixel_buffer_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  pixel_format_type : UInt32,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+fn objc2_st_cv_pixel_buffer_create(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, pixel_format_type : UInt, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -2175,33 +1658,13 @@ fn objc2_st_cv_pixel_buffer_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_buffer_create(
-      objc2_allocator_raw,
-      width.reinterpret_as_int64(),
-      height.reinterpret_as_int64(),
-      pixel_format_type.reinterpret_as_int(),
-      objc2_pixel_buffer_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_buffer_create(objc2_allocator_raw, width.reinterpret_as_int64(), height.reinterpret_as_int64(), pixel_format_type.reinterpret_as_int(), objc2_pixel_buffer_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_create`: the `CVReturn` (0 = success) and the result.
-pub fn cv_pixel_buffer_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  pixel_format_type : UInt32,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let objc2_v = objc2_st_cv_pixel_buffer_create(
-    allocator?,
-    width,
-    height,
-    pixel_format_type,
-    pixel_buffer_attributes,
-  )
+pub fn cv_pixel_buffer_create_status(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, pixel_format_type : UInt, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
+  let objc2_v = objc2_st_cv_pixel_buffer_create(allocator?=allocator, width, height, pixel_format_type, pixel_buffer_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -2222,39 +1685,16 @@ pub fn cv_pixel_buffer_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreate(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_create_status` returns the raw code.
-pub fn cv_pixel_buffer_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  pixel_format_type : UInt32,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_v) = cv_pixel_buffer_create_status(
-    allocator?,
-    width,
-    height,
-    pixel_format_type,
-    pixel_buffer_attributes,
-  )
+pub fn cv_pixel_buffer_create(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, pixel_format_type : UInt, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
+  let (objc2_s, objc2_v) = cv_pixel_buffer_create_status(allocator?=allocator, width, height, pixel_format_type, pixel_buffer_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, base_address, release_callback, release_ref_con, pixel_buffer_attributes)
-extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_bytes(
-  allocator : @CoreFoundation.CFAllocator,
-  width : Int64,
-  height : Int64,
-  pixel_format_type : Int32,
-  base_address : Bytes,
-  bytes_per_row : Int64,
-  release_callback : @Objc2Runtime.Ptr,
-  release_ref_con : @Objc2Runtime.Ptr,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary,
-) -> CVPixelBuffer = "objc2_CVPixelBufferCreateWithBytes"
+extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_bytes(allocator : @CoreFoundation.CFAllocator, width : Int64, height : Int64, pixel_format_type : Int32, base_address : Bytes, bytes_per_row : Int64, release_callback : @Objc2Runtime.Ptr, release_ref_con : @Objc2Runtime.Ptr, pixel_buffer_attributes : @CoreFoundation.CFDictionary) -> CVPixelBuffer = "objc2_CVPixelBufferCreateWithBytes"
 
-///|
 /// Call to create a single PixelBuffer for a given size and pixelFormatType based on a passed in piece of memory.
 ///
 /// Creates a single PixelBuffer for a given size and pixelFormatType. Not all parameters of the pixelBufferAttributes will be used here. It requires a release callback function that will be called, when the PixelBuffer gets destroyed so that the owner of the pixels can free the memory.
@@ -2273,17 +1713,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_bytes(
 /// Returns: returns kCVReturnSuccess on success.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithbytes(_:_:_:_:_:_:_:_:_:_:)
-fn objc2_st_cv_pixel_buffer_create_with_bytes(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  pixel_format_type : UInt32,
-  base_address : Bytes,
-  bytes_per_row : UInt64,
-  release_callback : @Objc2Runtime.Ptr,
-  release_ref_con : @Objc2Runtime.Ptr,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+fn objc2_st_cv_pixel_buffer_create_with_bytes(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, pixel_format_type : UInt, base_address : Bytes, bytes_per_row : UInt64, release_callback : @Objc2Runtime.Ptr, release_ref_con : @Objc2Runtime.Ptr, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -2292,45 +1722,13 @@ fn objc2_st_cv_pixel_buffer_create_with_bytes(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_buffer_create_with_bytes(
-      objc2_allocator_raw,
-      width.reinterpret_as_int64(),
-      height.reinterpret_as_int64(),
-      pixel_format_type.reinterpret_as_int(),
-      base_address,
-      bytes_per_row.reinterpret_as_int64(),
-      release_callback,
-      release_ref_con,
-      objc2_pixel_buffer_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_buffer_create_with_bytes(objc2_allocator_raw, width.reinterpret_as_int64(), height.reinterpret_as_int64(), pixel_format_type.reinterpret_as_int(), base_address, bytes_per_row.reinterpret_as_int64(), release_callback, release_ref_con, objc2_pixel_buffer_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_create_with_bytes`: the `CVReturn` (0 = success) and the result.
-pub fn cv_pixel_buffer_create_with_bytes_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  pixel_format_type : UInt32,
-  base_address : Bytes,
-  bytes_per_row : UInt64,
-  release_callback : @Objc2Runtime.Ptr,
-  release_ref_con : @Objc2Runtime.Ptr,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let objc2_v = objc2_st_cv_pixel_buffer_create_with_bytes(
-    allocator?,
-    width,
-    height,
-    pixel_format_type,
-    base_address,
-    bytes_per_row,
-    release_callback,
-    release_ref_con,
-    pixel_buffer_attributes,
-  )
+pub fn cv_pixel_buffer_create_with_bytes_status(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, pixel_format_type : UInt, base_address : Bytes, bytes_per_row : UInt64, release_callback : @Objc2Runtime.Ptr, release_ref_con : @Objc2Runtime.Ptr, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
+  let objc2_v = objc2_st_cv_pixel_buffer_create_with_bytes(allocator?=allocator, width, height, pixel_format_type, base_address, bytes_per_row, release_callback, release_ref_con, pixel_buffer_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -2355,56 +1753,18 @@ pub fn cv_pixel_buffer_create_with_bytes_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithbytes(_:_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_create_with_bytes_status` returns the raw code.
-pub fn cv_pixel_buffer_create_with_bytes(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  pixel_format_type : UInt32,
-  base_address : Bytes,
-  bytes_per_row : UInt64,
-  release_callback : @Objc2Runtime.Ptr,
-  release_ref_con : @Objc2Runtime.Ptr,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_v) = cv_pixel_buffer_create_with_bytes_status(
-    allocator?,
-    width,
-    height,
-    pixel_format_type,
-    base_address,
-    bytes_per_row,
-    release_callback,
-    release_ref_con,
-    pixel_buffer_attributes,
-  )
+pub fn cv_pixel_buffer_create_with_bytes(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, pixel_format_type : UInt, base_address : Bytes, bytes_per_row : UInt64, release_callback : @Objc2Runtime.Ptr, release_ref_con : @Objc2Runtime.Ptr, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
+  let (objc2_s, objc2_v) = cv_pixel_buffer_create_with_bytes_status(allocator?=allocator, width, height, pixel_format_type, base_address, bytes_per_row, release_callback, release_ref_con, pixel_buffer_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, data_ptr, plane_width, plane_height, plane_bytes_per_row, release_callback, release_ref_con, pixel_buffer_attributes)
-extern "C" fn objc2_multi_cv_pixel_buffer_create_with_planar_bytes(
-  allocator : @CoreFoundation.CFAllocator,
-  width : Int64,
-  height : Int64,
-  pixel_format_type : Int32,
-  data_ptr : Bytes,
-  data_size : Int64,
-  number_of_planes : Int64,
-  plane_width : Bytes,
-  plane_height : Bytes,
-  plane_bytes_per_row : Bytes,
-  release_callback : @Objc2Runtime.Ptr,
-  release_ref_con : @Objc2Runtime.Ptr,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary,
-) -> @Objc2Runtime.Ptr = "objc2_CVPixelBufferCreateWithPlanarBytes"
+extern "C" fn objc2_multi_cv_pixel_buffer_create_with_planar_bytes(allocator : @CoreFoundation.CFAllocator, width : Int64, height : Int64, pixel_format_type : Int32, data_ptr : Bytes, data_size : Int64, number_of_planes : Int64, plane_width : Bytes, plane_height : Bytes, plane_bytes_per_row : Bytes, release_callback : @Objc2Runtime.Ptr, release_ref_con : @Objc2Runtime.Ptr, pixel_buffer_attributes : @CoreFoundation.CFDictionary) -> @Objc2Runtime.Ptr = "objc2_CVPixelBufferCreateWithPlanarBytes"
 
-///|
-extern "C" fn objc2_lane_cv_pixel_buffer_create_with_planar_bytes_1(
-  idx : Int32,
-) -> CVPixelBuffer = "objc2_lane_ptr"
+extern "C" fn objc2_lane_cv_pixel_buffer_create_with_planar_bytes_1(idx : Int) -> CVPixelBuffer = "objc2_lane_ptr"
 
-///|
 /// Call to create a single PixelBuffer in planar format for a given size and pixelFormatType based on a passed in piece of memory.
 ///
 /// Creates a single PixelBuffer for a given size and pixelFormatType. Not all parameters of the pixelBufferAttributes will be used here. It requires a release callback function that will be called, when the PixelBuffer gets destroyed so that the owner of the pixels can free the memory.
@@ -2428,21 +1788,7 @@ extern "C" fn objc2_lane_cv_pixel_buffer_create_with_planar_bytes_1(
 /// Returns: returns kCVReturnSuccess on success.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithplanarbytes(_:_:_:_:_:_:_:_:_:_:_:_:_:_:_:)
-pub fn cv_pixel_buffer_create_with_planar_bytes(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  pixel_format_type : UInt32,
-  data_ptr : Bytes,
-  data_size : UInt64,
-  number_of_planes : UInt64,
-  plane_width : Bytes,
-  plane_height : Bytes,
-  plane_bytes_per_row : Bytes,
-  release_callback : @Objc2Runtime.Ptr,
-  release_ref_con : @Objc2Runtime.Ptr,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> (@Objc2Runtime.Ptr, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
+pub fn cv_pixel_buffer_create_with_planar_bytes(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, pixel_format_type : UInt, data_ptr : Bytes, data_size : UInt64, number_of_planes : UInt64, plane_width : Bytes, plane_height : Bytes, plane_bytes_per_row : Bytes, release_callback : @Objc2Runtime.Ptr, release_ref_con : @Objc2Runtime.Ptr, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> (@Objc2Runtime.Ptr, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -2451,37 +1797,14 @@ pub fn cv_pixel_buffer_create_with_planar_bytes(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  let r0 = objc2_multi_cv_pixel_buffer_create_with_planar_bytes(
-    objc2_allocator_raw,
-    width.reinterpret_as_int64(),
-    height.reinterpret_as_int64(),
-    pixel_format_type.reinterpret_as_int(),
-    data_ptr,
-    data_size.reinterpret_as_int64(),
-    number_of_planes.reinterpret_as_int64(),
-    plane_width,
-    plane_height,
-    plane_bytes_per_row,
-    release_callback,
-    release_ref_con,
-    objc2_pixel_buffer_attributes_raw,
-  )
-  (
-    r0,
-    @Objc2Runtime.CFRetained::adopt(
-      objc2_lane_cv_pixel_buffer_create_with_planar_bytes_1(1),
-    ),
-  )
+  let r0 = objc2_multi_cv_pixel_buffer_create_with_planar_bytes(objc2_allocator_raw, width.reinterpret_as_int64(), height.reinterpret_as_int64(), pixel_format_type.reinterpret_as_int(), data_ptr, data_size.reinterpret_as_int64(), number_of_planes.reinterpret_as_int64(), plane_width, plane_height, plane_bytes_per_row, release_callback, release_ref_con, objc2_pixel_buffer_attributes_raw)
+  (r0, @Objc2Runtime.CFRetained::adopt(objc2_lane_cv_pixel_buffer_create_with_planar_bytes_1(1)))
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_lock_base_address(
-  pixel_buffer : CVPixelBuffer,
-  lock_flags : Int64,
-) -> Int32 = "CVPixelBufferLockBaseAddress"
+extern "C" fn objc2_ffi_cv_pixel_buffer_lock_base_address(pixel_buffer : CVPixelBuffer, lock_flags : Int64) -> Int32 = "CVPixelBufferLockBaseAddress"
 
-///|
 /// Description Locks the BaseAddress of the PixelBuffer to ensure that the memory is accessible.
 ///
 /// This API ensures that the CVPixelBuffer is accessible in system memory. This should only be called if the base address is going to be used and the pixel data will be accessed by the CPU.
@@ -2493,10 +1816,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_lock_base_address(
 /// Returns: kCVReturnSuccess if the lock succeeded, or error code on failure
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferlockbaseaddress(_:_:)
-pub fn cv_pixel_buffer_lock_base_address_status(
-  pixel_buffer : CVPixelBuffer,
-  lock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags],
-) -> Int32 {
+pub fn cv_pixel_buffer_lock_base_address_status(pixel_buffer : CVPixelBuffer, lock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Int32 {
   objc2_ffi_cv_pixel_buffer_lock_base_address(pixel_buffer, lock_flags.bits())
 }
 
@@ -2514,24 +1834,14 @@ pub fn cv_pixel_buffer_lock_base_address_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferlockbaseaddress(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_lock_base_address_status` returns the raw code.
-pub fn cv_pixel_buffer_lock_base_address(
-  pixel_buffer : CVPixelBuffer,
-  lock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags],
-) -> Unit raise @Objc2Runtime.StatusError {
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_pixel_buffer_lock_base_address_status(pixel_buffer, lock_flags),
-  )
+pub fn cv_pixel_buffer_lock_base_address(pixel_buffer : CVPixelBuffer, lock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError {
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_pixel_buffer_lock_base_address_status(pixel_buffer, lock_flags))
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_unlock_base_address(
-  pixel_buffer : CVPixelBuffer,
-  unlock_flags : Int64,
-) -> Int32 = "CVPixelBufferUnlockBaseAddress"
+extern "C" fn objc2_ffi_cv_pixel_buffer_unlock_base_address(pixel_buffer : CVPixelBuffer, unlock_flags : Int64) -> Int32 = "CVPixelBufferUnlockBaseAddress"
 
-///|
 /// Description Unlocks the BaseAddress of the PixelBuffer.
 ///
 /// Parameters:
@@ -2541,14 +1851,8 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_unlock_base_address(
 /// Returns: kCVReturnSuccess if the unlock succeeded, or error code on failure
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferunlockbaseaddress(_:_:)
-pub fn cv_pixel_buffer_unlock_base_address_status(
-  pixel_buffer : CVPixelBuffer,
-  unlock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags],
-) -> Int32 {
-  objc2_ffi_cv_pixel_buffer_unlock_base_address(
-    pixel_buffer,
-    unlock_flags.bits(),
-  )
+pub fn cv_pixel_buffer_unlock_base_address_status(pixel_buffer : CVPixelBuffer, unlock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Int32 {
+  objc2_ffi_cv_pixel_buffer_unlock_base_address(pixel_buffer, unlock_flags.bits())
 }
 
 ///|
@@ -2563,23 +1867,14 @@ pub fn cv_pixel_buffer_unlock_base_address_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferunlockbaseaddress(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_unlock_base_address_status` returns the raw code.
-pub fn cv_pixel_buffer_unlock_base_address(
-  pixel_buffer : CVPixelBuffer,
-  unlock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags],
-) -> Unit raise @Objc2Runtime.StatusError {
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_pixel_buffer_unlock_base_address_status(pixel_buffer, unlock_flags),
-  )
+pub fn cv_pixel_buffer_unlock_base_address(pixel_buffer : CVPixelBuffer, unlock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError {
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_pixel_buffer_unlock_base_address_status(pixel_buffer, unlock_flags))
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_width(
-  pixel_buffer : CVPixelBuffer,
-) -> Int64 = "CVPixelBufferGetWidth"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_width(pixel_buffer : CVPixelBuffer) -> Int64 = "CVPixelBufferGetWidth"
 
-///|
 /// Returns the width of the PixelBuffer.
 ///
 /// Parameters:
@@ -2589,16 +1884,13 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_width(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetwidth(_:)
 pub fn cv_pixel_buffer_get_width(pixel_buffer : CVPixelBuffer) -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_width(pixel_buffer).reinterpret_as_uint64()
+  (objc2_ffi_cv_pixel_buffer_get_width(pixel_buffer)).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_height(
-  pixel_buffer : CVPixelBuffer,
-) -> Int64 = "CVPixelBufferGetHeight"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_height(pixel_buffer : CVPixelBuffer) -> Int64 = "CVPixelBufferGetHeight"
 
-///|
 /// Returns the height of the PixelBuffer.
 ///
 /// Parameters:
@@ -2608,16 +1900,13 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_height(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetheight(_:)
 pub fn cv_pixel_buffer_get_height(pixel_buffer : CVPixelBuffer) -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_height(pixel_buffer).reinterpret_as_uint64()
+  (objc2_ffi_cv_pixel_buffer_get_height(pixel_buffer)).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_pixel_format_type(
-  pixel_buffer : CVPixelBuffer,
-) -> Int32 = "CVPixelBufferGetPixelFormatType"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_pixel_format_type(pixel_buffer : CVPixelBuffer) -> Int32 = "CVPixelBufferGetPixelFormatType"
 
-///|
 /// Returns the PixelFormatType of the PixelBuffer.
 ///
 /// Parameters:
@@ -2626,10 +1915,8 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_pixel_format_type(
 /// Returns: OSType identifying the pixel format by its type.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetpixelformattype(_:)
-pub fn cv_pixel_buffer_get_pixel_format_type(
-  pixel_buffer : CVPixelBuffer,
-) -> UInt32 {
-  objc2_ffi_cv_pixel_buffer_get_pixel_format_type(pixel_buffer).reinterpret_as_uint()
+pub fn cv_pixel_buffer_get_pixel_format_type(pixel_buffer : CVPixelBuffer) -> UInt {
+  (objc2_ffi_cv_pixel_buffer_get_pixel_format_type(pixel_buffer)).reinterpret_as_uint()
 }
 
 ///|
@@ -2647,17 +1934,12 @@ pub fn cv_pixel_buffer_get_pixel_format_type(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetbaseaddress(_:)
 #borrow(pixel_buffer)
-pub extern "C" fn cv_pixel_buffer_get_base_address(
-  pixel_buffer : CVPixelBuffer,
-) -> @Objc2Runtime.Ptr = "CVPixelBufferGetBaseAddress"
+pub extern "C" fn cv_pixel_buffer_get_base_address(pixel_buffer : CVPixelBuffer) -> @Objc2Runtime.Ptr = "CVPixelBufferGetBaseAddress"
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_bytes_per_row(
-  pixel_buffer : CVPixelBuffer,
-) -> Int64 = "CVPixelBufferGetBytesPerRow"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_bytes_per_row(pixel_buffer : CVPixelBuffer) -> Int64 = "CVPixelBufferGetBytesPerRow"
 
-///|
 /// Returns the rowBytes of the PixelBuffer.
 ///
 /// Parameters:
@@ -2667,19 +1949,14 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_bytes_per_row(
 ///             will cover the entire image including all planes.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetbytesperrow(_:)
-pub fn cv_pixel_buffer_get_bytes_per_row(
-  pixel_buffer : CVPixelBuffer,
-) -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_bytes_per_row(pixel_buffer).reinterpret_as_uint64()
+pub fn cv_pixel_buffer_get_bytes_per_row(pixel_buffer : CVPixelBuffer) -> UInt64 {
+  (objc2_ffi_cv_pixel_buffer_get_bytes_per_row(pixel_buffer)).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_data_size(
-  pixel_buffer : CVPixelBuffer,
-) -> Int64 = "CVPixelBufferGetDataSize"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_data_size(pixel_buffer : CVPixelBuffer) -> Int64 = "CVPixelBufferGetDataSize"
 
-///|
 /// Returns the data size for contigous planes of the PixelBuffer.
 ///
 /// Parameters:
@@ -2689,7 +1966,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_data_size(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetdatasize(_:)
 pub fn cv_pixel_buffer_get_data_size(pixel_buffer : CVPixelBuffer) -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_data_size(pixel_buffer).reinterpret_as_uint64()
+  (objc2_ffi_cv_pixel_buffer_get_data_size(pixel_buffer)).reinterpret_as_uint64()
 }
 
 ///|
@@ -2702,17 +1979,12 @@ pub fn cv_pixel_buffer_get_data_size(pixel_buffer : CVPixelBuffer) -> UInt64 {
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferisplanar(_:)
 #borrow(pixel_buffer)
-pub extern "C" fn cv_pixel_buffer_is_planar(
-  pixel_buffer : CVPixelBuffer,
-) -> Bool = "CVPixelBufferIsPlanar"
+pub extern "C" fn cv_pixel_buffer_is_planar(pixel_buffer : CVPixelBuffer) -> Bool = "CVPixelBufferIsPlanar"
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_plane_count(
-  pixel_buffer : CVPixelBuffer,
-) -> Int64 = "CVPixelBufferGetPlaneCount"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_plane_count(pixel_buffer : CVPixelBuffer) -> Int64 = "CVPixelBufferGetPlaneCount"
 
-///|
 /// Returns number of planes of the PixelBuffer.
 ///
 /// Parameters:
@@ -2722,17 +1994,13 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_plane_count(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetplanecount(_:)
 pub fn cv_pixel_buffer_get_plane_count(pixel_buffer : CVPixelBuffer) -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_plane_count(pixel_buffer).reinterpret_as_uint64()
+  (objc2_ffi_cv_pixel_buffer_get_plane_count(pixel_buffer)).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_width_of_plane(
-  pixel_buffer : CVPixelBuffer,
-  plane_index : Int64,
-) -> Int64 = "CVPixelBufferGetWidthOfPlane"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_width_of_plane(pixel_buffer : CVPixelBuffer, plane_index : Int64) -> Int64 = "CVPixelBufferGetWidthOfPlane"
 
-///|
 /// Returns the width of the plane at planeIndex in the PixelBuffer.
 ///
 /// On OSX 10.10 and earlier, or iOS 8 and earlier, calling this
@@ -2745,24 +2013,14 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_width_of_plane(
 /// Returns: Width in pixels, or 0 for non-planar CVPixelBufferRefs.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetwidthofplane(_:_:)
-pub fn cv_pixel_buffer_get_width_of_plane(
-  pixel_buffer : CVPixelBuffer,
-  plane_index : UInt64,
-) -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_width_of_plane(
-    pixel_buffer,
-    plane_index.reinterpret_as_int64(),
-  ).reinterpret_as_uint64()
+pub fn cv_pixel_buffer_get_width_of_plane(pixel_buffer : CVPixelBuffer, plane_index : UInt64) -> UInt64 {
+  (objc2_ffi_cv_pixel_buffer_get_width_of_plane(pixel_buffer, plane_index.reinterpret_as_int64())).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_height_of_plane(
-  pixel_buffer : CVPixelBuffer,
-  plane_index : Int64,
-) -> Int64 = "CVPixelBufferGetHeightOfPlane"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_height_of_plane(pixel_buffer : CVPixelBuffer, plane_index : Int64) -> Int64 = "CVPixelBufferGetHeightOfPlane"
 
-///|
 /// Returns the height of the plane at planeIndex in the PixelBuffer.
 ///
 /// On OSX 10.10 and earlier, or iOS 8 and earlier, calling this
@@ -2775,24 +2033,14 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_height_of_plane(
 /// Returns: Height in pixels, or 0 for non-planar CVPixelBufferRefs.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetheightofplane(_:_:)
-pub fn cv_pixel_buffer_get_height_of_plane(
-  pixel_buffer : CVPixelBuffer,
-  plane_index : UInt64,
-) -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_height_of_plane(
-    pixel_buffer,
-    plane_index.reinterpret_as_int64(),
-  ).reinterpret_as_uint64()
+pub fn cv_pixel_buffer_get_height_of_plane(pixel_buffer : CVPixelBuffer, plane_index : UInt64) -> UInt64 {
+  (objc2_ffi_cv_pixel_buffer_get_height_of_plane(pixel_buffer, plane_index.reinterpret_as_int64())).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_base_address_of_plane(
-  pixel_buffer : CVPixelBuffer,
-  plane_index : Int64,
-) -> @Objc2Runtime.Ptr = "CVPixelBufferGetBaseAddressOfPlane"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_base_address_of_plane(pixel_buffer : CVPixelBuffer, plane_index : Int64) -> @Objc2Runtime.Ptr = "CVPixelBufferGetBaseAddressOfPlane"
 
-///|
 /// Returns the base address of the plane at planeIndex in the PixelBuffer.
 ///
 /// Retrieving the base address for a PixelBuffer requires that the buffer base address be locked
@@ -2806,24 +2054,14 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_base_address_of_plane(
 /// Returns: Base address of the plane, or NULL for non-planar CVPixelBufferRefs.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetbaseaddressofplane(_:_:)
-pub fn cv_pixel_buffer_get_base_address_of_plane(
-  pixel_buffer : CVPixelBuffer,
-  plane_index : UInt64,
-) -> @Objc2Runtime.Ptr {
-  objc2_ffi_cv_pixel_buffer_get_base_address_of_plane(
-    pixel_buffer,
-    plane_index.reinterpret_as_int64(),
-  )
+pub fn cv_pixel_buffer_get_base_address_of_plane(pixel_buffer : CVPixelBuffer, plane_index : UInt64) -> @Objc2Runtime.Ptr {
+  objc2_ffi_cv_pixel_buffer_get_base_address_of_plane(pixel_buffer, plane_index.reinterpret_as_int64())
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_bytes_per_row_of_plane(
-  pixel_buffer : CVPixelBuffer,
-  plane_index : Int64,
-) -> Int64 = "CVPixelBufferGetBytesPerRowOfPlane"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_bytes_per_row_of_plane(pixel_buffer : CVPixelBuffer, plane_index : Int64) -> Int64 = "CVPixelBufferGetBytesPerRowOfPlane"
 
-///|
 /// Returns the row bytes of the plane at planeIndex in the PixelBuffer.
 ///
 /// On OSX 10.10 and earlier, or iOS 8 and earlier, calling this
@@ -2836,23 +2074,14 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_bytes_per_row_of_plane(
 /// Returns: Row bytes of the plane, or NULL for non-planar CVPixelBufferRefs.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetbytesperrowofplane(_:_:)
-pub fn cv_pixel_buffer_get_bytes_per_row_of_plane(
-  pixel_buffer : CVPixelBuffer,
-  plane_index : UInt64,
-) -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_get_bytes_per_row_of_plane(
-    pixel_buffer,
-    plane_index.reinterpret_as_int64(),
-  ).reinterpret_as_uint64()
+pub fn cv_pixel_buffer_get_bytes_per_row_of_plane(pixel_buffer : CVPixelBuffer, plane_index : UInt64) -> UInt64 {
+  (objc2_ffi_cv_pixel_buffer_get_bytes_per_row_of_plane(pixel_buffer, plane_index.reinterpret_as_int64())).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_extended_pixels(
-  pixel_buffer : CVPixelBuffer,
-) -> Unit = "objc2_CVPixelBufferGetExtendedPixels"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_extended_pixels(pixel_buffer : CVPixelBuffer) -> Unit = "objc2_CVPixelBufferGetExtendedPixels"
 
-///|
 /// Returns the size of extended pixels of the PixelBuffer.
 ///
 /// On OSX 10.10 and earlier, or iOS 8 and earlier, calling this
@@ -2866,16 +2095,9 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_get_extended_pixels(
 /// - `extraRowsOnBottom`: Returns the pixel row padding to the bottom. May be NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetextendedpixels(_:_:_:_:_:)
-pub fn cv_pixel_buffer_get_extended_pixels(
-  pixel_buffer : CVPixelBuffer,
-) -> (UInt64, UInt64, UInt64, UInt64) {
+pub fn cv_pixel_buffer_get_extended_pixels(pixel_buffer : CVPixelBuffer) -> (UInt64, UInt64, UInt64, UInt64) {
   objc2_ffi_cv_pixel_buffer_get_extended_pixels(pixel_buffer)
-  (
-    @Objc2Runtime.lane_i64(0).reinterpret_as_uint64(),
-    @Objc2Runtime.lane_i64(1).reinterpret_as_uint64(),
-    @Objc2Runtime.lane_i64(2).reinterpret_as_uint64(),
-    @Objc2Runtime.lane_i64(3).reinterpret_as_uint64(),
-  )
+  ((@Objc2Runtime.lane_i64(0)).reinterpret_as_uint64(), (@Objc2Runtime.lane_i64(1)).reinterpret_as_uint64(), (@Objc2Runtime.lane_i64(2)).reinterpret_as_uint64(), (@Objc2Runtime.lane_i64(3)).reinterpret_as_uint64())
 }
 
 ///|
@@ -2886,28 +2108,18 @@ pub fn cv_pixel_buffer_get_extended_pixels(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferfillextendedpixels(_:)
 #borrow(pixel_buffer)
-pub extern "C" fn cv_pixel_buffer_fill_extended_pixels_status(
-  pixel_buffer : CVPixelBuffer,
-) -> Int32 = "CVPixelBufferFillExtendedPixels"
+pub extern "C" fn cv_pixel_buffer_fill_extended_pixels_status(pixel_buffer : CVPixelBuffer) -> Int32 = "CVPixelBufferFillExtendedPixels"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_fill_extended_pixels_status` returns the raw code.
-pub fn cv_pixel_buffer_fill_extended_pixels(
-  pixel_buffer : CVPixelBuffer,
-) -> Unit raise @Objc2Runtime.StatusError {
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_pixel_buffer_fill_extended_pixels_status(pixel_buffer),
-  )
+pub fn cv_pixel_buffer_fill_extended_pixels(pixel_buffer : CVPixelBuffer) -> Unit raise @Objc2Runtime.StatusError {
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_pixel_buffer_fill_extended_pixels_status(pixel_buffer))
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_copy_creation_attributes(
-  pixel_buffer : CVPixelBuffer,
-) -> @CoreFoundation.CFDictionary = "CVPixelBufferCopyCreationAttributes"
+extern "C" fn objc2_ffi_cv_pixel_buffer_copy_creation_attributes(pixel_buffer : CVPixelBuffer) -> @CoreFoundation.CFDictionary = "CVPixelBufferCopyCreationAttributes"
 
-///|
 /// Returns a copy of pixelBufferAttributes dictionary used to create the PixelBuffer.
 ///
 /// Can be used to create similar pixelbuffers.
@@ -2916,22 +2128,14 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_copy_creation_attributes(
 /// - `pixelBuffer`: Target PixelBuffer.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercopycreationattributes(_:)
-pub fn cv_pixel_buffer_copy_creation_attributes(
-  pixel_buffer : CVPixelBuffer,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_buffer_copy_creation_attributes(pixel_buffer),
-  )
+pub fn cv_pixel_buffer_copy_creation_attributes(pixel_buffer : CVPixelBuffer) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_buffer_copy_creation_attributes(pixel_buffer))
 }
 
 ///|
 #borrow(pixel_buffer, attributes)
-extern "C" fn objc2_ffi_cv_pixel_buffer_is_compatible_with_attributes(
-  pixel_buffer : CVPixelBuffer,
-  attributes : @CoreFoundation.CFDictionary,
-) -> Bool = "CVPixelBufferIsCompatibleWithAttributes"
+extern "C" fn objc2_ffi_cv_pixel_buffer_is_compatible_with_attributes(pixel_buffer : CVPixelBuffer, attributes : @CoreFoundation.CFDictionary) -> Bool = "CVPixelBufferIsCompatibleWithAttributes"
 
-///|
 /// Returns true if given pixel buffer is compatible with pixelBufferAttributes dictionary.
 ///
 /// Parameters:
@@ -2939,38 +2143,26 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_is_compatible_with_attributes(
 /// - `attributes`: Creation attributes which pixel buffer should have.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferiscompatiblewithattributes(_:_:)
-pub fn cv_pixel_buffer_is_compatible_with_attributes(
-  pixel_buffer : CVPixelBuffer,
-  attributes : @CoreFoundation.CFDictionary?,
-) -> Bool {
+pub fn cv_pixel_buffer_is_compatible_with_attributes(pixel_buffer : CVPixelBuffer, attributes : @CoreFoundation.CFDictionary?) -> Bool {
   let objc2_attributes_raw = match attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  objc2_ffi_cv_pixel_buffer_is_compatible_with_attributes(
-    pixel_buffer, objc2_attributes_raw,
-  )
+  objc2_ffi_cv_pixel_buffer_is_compatible_with_attributes(pixel_buffer, objc2_attributes_raw)
 }
 
 ///|
 #borrow(pixel_buffer)
-extern "C" fn objc2_ffi_cv_pixel_buffer_get_io_surface(
-  pixel_buffer : CVPixelBuffer,
-) -> @IOSurface.IOSurface = "objc2_CVPixelBufferGetIOSurface"
+extern "C" fn objc2_ffi_cv_pixel_buffer_get_io_surface(pixel_buffer : CVPixelBuffer) -> @IOSurface.IOSurface = "objc2_CVPixelBufferGetIOSurface"
 
-///|
 /// Returns the IOSurface backing the pixel buffer, or NULL if it is not backed by an IOSurface.
 ///
 /// Parameters:
 /// - `pixelBuffer`: Target PixelBuffer.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetiosurface(_:)
-pub fn cv_pixel_buffer_get_io_surface(
-  pixel_buffer : CVPixelBuffer?,
-) -> @IOSurface.IOSurface raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_pixel_buffer_get_io_surface", b"CVPixelBufferGetIOSurface",
-  )
+pub fn cv_pixel_buffer_get_io_surface(pixel_buffer : CVPixelBuffer?) -> @IOSurface.IOSurface raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_pixel_buffer_get_io_surface", b"CVPixelBufferGetIOSurface")
   let objc2_pixel_buffer_raw = match pixel_buffer {
     Some(v) => v
     None => null_cvpixelbuffer()
@@ -2980,13 +2172,8 @@ pub fn cv_pixel_buffer_get_io_surface(
 
 ///|
 #borrow(allocator, surface, pixel_buffer_attributes)
-extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_io_surface(
-  allocator : @CoreFoundation.CFAllocator,
-  surface : @IOSurface.IOSurface,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary,
-) -> CVPixelBuffer = "objc2_CVPixelBufferCreateWithIOSurface"
+extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_io_surface(allocator : @CoreFoundation.CFAllocator, surface : @IOSurface.IOSurface, pixel_buffer_attributes : @CoreFoundation.CFDictionary) -> CVPixelBuffer = "objc2_CVPixelBufferCreateWithIOSurface"
 
-///|
 /// Call to create a single CVPixelBuffer for a passed-in IOSurface.
 ///
 /// The CVPixelBuffer will retain the IOSurface.
@@ -3005,11 +2192,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_create_with_io_surface(
 /// Returns: returns kCVReturnSuccess on success.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithiosurface(_:_:_:_:)
-fn objc2_st_cv_pixel_buffer_create_with_io_surface(
-  allocator? : @CoreFoundation.CFAllocator,
-  surface : @IOSurface.IOSurface,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+fn objc2_st_cv_pixel_buffer_create_with_io_surface(allocator? : @CoreFoundation.CFAllocator, surface : @IOSurface.IOSurface, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -3018,28 +2201,14 @@ fn objc2_st_cv_pixel_buffer_create_with_io_surface(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_buffer_create_with_io_surface(
-      objc2_allocator_raw, surface, objc2_pixel_buffer_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_buffer_create_with_io_surface(objc2_allocator_raw, surface, objc2_pixel_buffer_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_create_with_io_surface`: the `CVReturn` (0 = success) and the result.
-pub fn cv_pixel_buffer_create_with_io_surface_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  surface : @IOSurface.IOSurface,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_pixel_buffer_create_with_io_surface_status", b"CVPixelBufferCreateWithIOSurface",
-  )
-  let objc2_v = objc2_st_cv_pixel_buffer_create_with_io_surface(
-    allocator?,
-    surface,
-    pixel_buffer_attributes,
-  )
+pub fn cv_pixel_buffer_create_with_io_surface_status(allocator? : @CoreFoundation.CFAllocator, surface : @IOSurface.IOSurface, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVPixelBuffer]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_pixel_buffer_create_with_io_surface_status", b"CVPixelBufferCreateWithIOSurface")
+  let objc2_v = objc2_st_cv_pixel_buffer_create_with_io_surface(allocator?=allocator, surface, pixel_buffer_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3064,19 +2233,9 @@ pub fn cv_pixel_buffer_create_with_io_surface_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercreatewithiosurface(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_create_with_io_surface_status` returns the raw code.
-pub fn cv_pixel_buffer_create_with_io_surface(
-  allocator? : @CoreFoundation.CFAllocator,
-  surface : @IOSurface.IOSurface,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_pixel_buffer_create_with_io_surface", b"CVPixelBufferCreateWithIOSurface",
-  )
-  let (objc2_s, objc2_v) = cv_pixel_buffer_create_with_io_surface_status(
-    allocator?,
-    surface,
-    pixel_buffer_attributes,
-  )
+pub fn cv_pixel_buffer_create_with_io_surface(allocator? : @CoreFoundation.CFAllocator, surface : @IOSurface.IOSurface, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise {
+  @Objc2Runtime.require_symbol("cv_pixel_buffer_create_with_io_surface", b"CVPixelBufferCreateWithIOSurface")
+  let (objc2_s, objc2_v) = cv_pixel_buffer_create_with_io_surface_status(allocator?=allocator, surface, pixel_buffer_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
@@ -3084,19 +2243,15 @@ pub fn cv_pixel_buffer_create_with_io_surface(
 ///|
 extern "C" fn objc2_ffi_cv_pixel_buffer_pool_get_type_id() -> Int64 = "CVPixelBufferPoolGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolgettypeid()
 pub fn cv_pixel_buffer_pool_get_type_id() -> UInt64 {
-  objc2_ffi_cv_pixel_buffer_pool_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_cv_pixel_buffer_pool_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(pixel_buffer_pool)
-extern "C" fn objc2_ffi_cv_pixel_buffer_pool_retain(
-  pixel_buffer_pool : CVPixelBufferPool,
-) -> CVPixelBufferPool = "CVPixelBufferPoolRetain"
+extern "C" fn objc2_ffi_cv_pixel_buffer_pool_retain(pixel_buffer_pool : CVPixelBufferPool) -> CVPixelBufferPool = "CVPixelBufferPoolRetain"
 
-///|
 /// Retains a CVPixelBufferPoolRef object
 ///
 /// Equivalent to CFRetain, but NULL safe
@@ -3107,9 +2262,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_retain(
 /// Returns: A CVPixelBufferPoolRef object that is the same as the passed in buffer.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolretain
-pub fn cv_pixel_buffer_pool_retain(
-  pixel_buffer_pool : CVPixelBufferPool?,
-) -> CVPixelBufferPool {
+pub fn cv_pixel_buffer_pool_retain(pixel_buffer_pool : CVPixelBufferPool?) -> CVPixelBufferPool {
   let objc2_pixel_buffer_pool_raw = match pixel_buffer_pool {
     Some(v) => v
     None => null_cvpixelbufferpool()
@@ -3119,13 +2272,8 @@ pub fn cv_pixel_buffer_pool_retain(
 
 ///|
 #borrow(allocator, pool_attributes, pixel_buffer_attributes)
-extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create(
-  allocator : @CoreFoundation.CFAllocator,
-  pool_attributes : @CoreFoundation.CFDictionary,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary,
-) -> CVPixelBufferPool = "objc2_CVPixelBufferPoolCreate"
+extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create(allocator : @CoreFoundation.CFAllocator, pool_attributes : @CoreFoundation.CFDictionary, pixel_buffer_attributes : @CoreFoundation.CFDictionary) -> CVPixelBufferPool = "objc2_CVPixelBufferPoolCreate"
 
-///|
 /// Creates a new Pixel Buffer pool.
 ///
 /// Parameters:
@@ -3136,11 +2284,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create(
 /// Returns: Returns kCVReturnSuccess on success
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreate(_:_:_:_:)
-fn objc2_st_cv_pixel_buffer_pool_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  pool_attributes : @CoreFoundation.CFDictionary?,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? {
+fn objc2_st_cv_pixel_buffer_pool_create(allocator? : @CoreFoundation.CFAllocator, pool_attributes : @CoreFoundation.CFDictionary?, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -3153,25 +2297,13 @@ fn objc2_st_cv_pixel_buffer_pool_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_buffer_pool_create(
-      objc2_allocator_raw, objc2_pool_attributes_raw, objc2_pixel_buffer_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_buffer_pool_create(objc2_allocator_raw, objc2_pool_attributes_raw, objc2_pixel_buffer_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_pool_create`: the `CVReturn` (0 = success) and the result.
-pub fn cv_pixel_buffer_pool_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  pool_attributes : @CoreFoundation.CFDictionary?,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBufferPool]?) {
-  let objc2_v = objc2_st_cv_pixel_buffer_pool_create(
-    allocator?,
-    pool_attributes,
-    pixel_buffer_attributes,
-  )
+pub fn cv_pixel_buffer_pool_create_status(allocator? : @CoreFoundation.CFAllocator, pool_attributes : @CoreFoundation.CFDictionary?, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVPixelBufferPool]?) {
+  let objc2_v = objc2_st_cv_pixel_buffer_pool_create(allocator?=allocator, pool_attributes, pixel_buffer_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3188,27 +2320,16 @@ pub fn cv_pixel_buffer_pool_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_pool_create_status` returns the raw code.
-pub fn cv_pixel_buffer_pool_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  pool_attributes : @CoreFoundation.CFDictionary?,
-  pixel_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_status(
-    allocator?,
-    pool_attributes,
-    pixel_buffer_attributes,
-  )
+pub fn cv_pixel_buffer_pool_create(allocator? : @CoreFoundation.CFAllocator, pool_attributes : @CoreFoundation.CFDictionary?, pixel_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBufferPool]? raise @Objc2Runtime.StatusError {
+  let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_status(allocator?=allocator, pool_attributes, pixel_buffer_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(pool)
-extern "C" fn objc2_ffi_cv_pixel_buffer_pool_get_attributes(
-  pool : CVPixelBufferPool,
-) -> @CoreFoundation.CFDictionary = "CVPixelBufferPoolGetAttributes"
+extern "C" fn objc2_ffi_cv_pixel_buffer_pool_get_attributes(pool : CVPixelBufferPool) -> @CoreFoundation.CFDictionary = "CVPixelBufferPoolGetAttributes"
 
-///|
 /// Returns the pool attributes dictionary for a CVPixelBufferPool
 ///
 /// Parameters:
@@ -3217,9 +2338,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_get_attributes(
 /// Returns: Returns the pool attributes dictionary, or NULL on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolgetattributes(_:)
-pub fn cv_pixel_buffer_pool_get_attributes(
-  pool : CVPixelBufferPool,
-) -> @CoreFoundation.CFDictionary? {
+pub fn cv_pixel_buffer_pool_get_attributes(pool : CVPixelBufferPool) -> @CoreFoundation.CFDictionary? {
   let objc2_r = objc2_ffi_cv_pixel_buffer_pool_get_attributes(pool)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3230,11 +2349,8 @@ pub fn cv_pixel_buffer_pool_get_attributes(
 
 ///|
 #borrow(pool)
-extern "C" fn objc2_ffi_cv_pixel_buffer_pool_get_pixel_buffer_attributes(
-  pool : CVPixelBufferPool,
-) -> @CoreFoundation.CFDictionary = "CVPixelBufferPoolGetPixelBufferAttributes"
+extern "C" fn objc2_ffi_cv_pixel_buffer_pool_get_pixel_buffer_attributes(pool : CVPixelBufferPool) -> @CoreFoundation.CFDictionary = "CVPixelBufferPoolGetPixelBufferAttributes"
 
-///|
 /// Returns the attributes of pixel buffers that will be created from this pool.
 ///
 /// This function is provided for those cases where you may need to know some information about the buffers that
@@ -3246,9 +2362,7 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_get_pixel_buffer_attributes(
 /// Returns: Returns the pixel buffer attributes dictionary, or NULL on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolgetpixelbufferattributes(_:)
-pub fn cv_pixel_buffer_pool_get_pixel_buffer_attributes(
-  pool : CVPixelBufferPool,
-) -> @CoreFoundation.CFDictionary? {
+pub fn cv_pixel_buffer_pool_get_pixel_buffer_attributes(pool : CVPixelBufferPool) -> @CoreFoundation.CFDictionary? {
   let objc2_r = objc2_ffi_cv_pixel_buffer_pool_get_pixel_buffer_attributes(pool)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3259,12 +2373,8 @@ pub fn cv_pixel_buffer_pool_get_pixel_buffer_attributes(
 
 ///|
 #borrow(allocator, pixel_buffer_pool)
-extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer(
-  allocator : @CoreFoundation.CFAllocator,
-  pixel_buffer_pool : CVPixelBufferPool,
-) -> CVPixelBuffer = "objc2_CVPixelBufferPoolCreatePixelBuffer"
+extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer(allocator : @CoreFoundation.CFAllocator, pixel_buffer_pool : CVPixelBufferPool) -> CVPixelBuffer = "objc2_CVPixelBufferPoolCreatePixelBuffer"
 
-///|
 /// Creates a new PixelBuffer object from the pool.
 ///
 /// The function creates a new (attachment-free) CVPixelBuffer using the pixel buffer attributes specifed during pool creation.
@@ -3277,31 +2387,18 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer(
 /// Returns: Returns kCVReturnSuccess on success
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreatepixelbuffer(_:_:_:)
-fn objc2_st_cv_pixel_buffer_pool_create_pixel_buffer(
-  allocator? : @CoreFoundation.CFAllocator,
-  pixel_buffer_pool : CVPixelBufferPool,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+fn objc2_st_cv_pixel_buffer_pool_create_pixel_buffer(allocator? : @CoreFoundation.CFAllocator, pixel_buffer_pool : CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer(
-      objc2_allocator_raw, pixel_buffer_pool,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer(objc2_allocator_raw, pixel_buffer_pool))
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_pool_create_pixel_buffer`: the `CVReturn` (0 = success) and the result.
-pub fn cv_pixel_buffer_pool_create_pixel_buffer_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  pixel_buffer_pool : CVPixelBufferPool,
-) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let objc2_v = objc2_st_cv_pixel_buffer_pool_create_pixel_buffer(
-    allocator?,
-    pixel_buffer_pool,
-  )
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_status(allocator? : @CoreFoundation.CFAllocator, pixel_buffer_pool : CVPixelBufferPool) -> (Int, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
+  let objc2_v = objc2_st_cv_pixel_buffer_pool_create_pixel_buffer(allocator?=allocator, pixel_buffer_pool)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3320,33 +2417,18 @@ pub fn cv_pixel_buffer_pool_create_pixel_buffer_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreatepixelbuffer(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_pool_create_pixel_buffer_status` returns the raw code.
-pub fn cv_pixel_buffer_pool_create_pixel_buffer(
-  allocator? : @CoreFoundation.CFAllocator,
-  pixel_buffer_pool : CVPixelBufferPool,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_pixel_buffer_status(
-    allocator?,
-    pixel_buffer_pool,
-  )
+pub fn cv_pixel_buffer_pool_create_pixel_buffer(allocator? : @CoreFoundation.CFAllocator, pixel_buffer_pool : CVPixelBufferPool) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
+  let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_pixel_buffer_status(allocator?=allocator, pixel_buffer_pool)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, pixel_buffer_pool, aux_attributes)
-extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-  allocator : @CoreFoundation.CFAllocator,
-  pixel_buffer_pool : CVPixelBufferPool,
-  aux_attributes : @CoreFoundation.CFDictionary,
-) -> CVPixelBuffer = "objc2_CVPixelBufferPoolCreatePixelBufferWithAuxAttributes"
+extern "C" fn objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(allocator : @CoreFoundation.CFAllocator, pixel_buffer_pool : CVPixelBufferPool, aux_attributes : @CoreFoundation.CFDictionary) -> CVPixelBuffer = "objc2_CVPixelBufferPoolCreatePixelBufferWithAuxAttributes"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreatepixelbufferwithauxattributes(_:_:_:_:)
-fn objc2_st_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-  allocator? : @CoreFoundation.CFAllocator,
-  pixel_buffer_pool : CVPixelBufferPool,
-  aux_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
+fn objc2_st_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(allocator? : @CoreFoundation.CFAllocator, pixel_buffer_pool : CVPixelBufferPool, aux_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -3355,25 +2437,13 @@ fn objc2_st_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-      objc2_allocator_raw, pixel_buffer_pool, objc2_aux_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(objc2_allocator_raw, pixel_buffer_pool, objc2_aux_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes`: the `CVReturn` (0 = success) and the result.
-pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  pixel_buffer_pool : CVPixelBufferPool,
-  aux_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
-  let objc2_v = objc2_st_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-    allocator?,
-    pixel_buffer_pool,
-    aux_attributes,
-  )
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(allocator? : @CoreFoundation.CFAllocator, pixel_buffer_pool : CVPixelBufferPool, aux_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVPixelBuffer]?) {
+  let objc2_v = objc2_st_cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(allocator?=allocator, pixel_buffer_pool, aux_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3381,28 +2451,16 @@ pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolcreatepixelbufferwithauxattributes(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status` returns the raw code.
-pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(
-  allocator? : @CoreFoundation.CFAllocator,
-  pixel_buffer_pool : CVPixelBufferPool,
-  aux_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(
-    allocator?,
-    pixel_buffer_pool,
-    aux_attributes,
-  )
+pub fn cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes(allocator? : @CoreFoundation.CFAllocator, pixel_buffer_pool : CVPixelBufferPool, aux_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVPixelBuffer]? raise @Objc2Runtime.StatusError {
+  let (objc2_s, objc2_v) = cv_pixel_buffer_pool_create_pixel_buffer_with_aux_attributes_status(allocator?=allocator, pixel_buffer_pool, aux_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(pool)
-extern "C" fn objc2_ffi_cv_pixel_buffer_pool_flush(
-  pool : CVPixelBufferPool,
-  options : Int64,
-) -> Unit = "CVPixelBufferPoolFlush"
+extern "C" fn objc2_ffi_cv_pixel_buffer_pool_flush(pool : CVPixelBufferPool, options : Int64) -> Unit = "CVPixelBufferPoolFlush"
 
-///|
 /// Frees as many buffers from the pool as possible.
 ///
 /// By default, this function will free all aged out buffers.  Setting the
@@ -3415,34 +2473,25 @@ extern "C" fn objc2_ffi_cv_pixel_buffer_pool_flush(
 ///   regardless of their age.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolflush(_:_:)
-pub fn cv_pixel_buffer_pool_flush(
-  pool : CVPixelBufferPool,
-  options : @Objc2Runtime.Bitflags[CVPixelBufferPoolFlushFlags],
-) -> Unit {
+pub fn cv_pixel_buffer_pool_flush(pool : CVPixelBufferPool, options : @Objc2Runtime.Bitflags[CVPixelBufferPoolFlushFlags]) -> Unit {
   objc2_ffi_cv_pixel_buffer_pool_flush(pool, options.bits())
 }
 
 ///|
 extern "C" fn objc2_ffi_cv_open_gl_buffer_get_type_id() -> Int64 = "objc2_CVOpenGLBufferGetTypeID"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffergettypeid()
 pub fn cv_open_gl_buffer_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_get_type_id", b"CVOpenGLBufferGetTypeID",
-  )
-  objc2_ffi_cv_open_gl_buffer_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_get_type_id", b"CVOpenGLBufferGetTypeID")
+  (objc2_ffi_cv_open_gl_buffer_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_retain(
-  buffer : CVOpenGLBuffer,
-) -> CVOpenGLBuffer = "objc2_CVOpenGLBufferRetain"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_retain(buffer : CVOpenGLBuffer) -> CVOpenGLBuffer = "objc2_CVOpenGLBufferRetain"
 
-///|
 /// Retains a CVOpenGLBuffer object
 ///
 /// Equivalent to CFRetain, but NULL safe
@@ -3455,12 +2504,8 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_retain(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferretain
-pub fn cv_open_gl_buffer_retain(
-  buffer : CVOpenGLBuffer?,
-) -> CVOpenGLBuffer raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_retain", b"CVOpenGLBufferRetain",
-  )
+pub fn cv_open_gl_buffer_retain(buffer : CVOpenGLBuffer?) -> CVOpenGLBuffer raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_retain", b"CVOpenGLBufferRetain")
   let objc2_buffer_raw = match buffer {
     Some(v) => v
     None => null_cvopenglbuffer()
@@ -3470,14 +2515,8 @@ pub fn cv_open_gl_buffer_retain(
 
 ///|
 #borrow(allocator, attributes)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_create(
-  allocator : @CoreFoundation.CFAllocator,
-  width : Int64,
-  height : Int64,
-  attributes : @CoreFoundation.CFDictionary,
-) -> CVOpenGLBuffer = "objc2_CVOpenGLBufferCreate"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_create(allocator : @CoreFoundation.CFAllocator, width : Int64, height : Int64, attributes : @CoreFoundation.CFDictionary) -> CVOpenGLBuffer = "objc2_CVOpenGLBufferCreate"
 
-///|
 /// Create a new CVOpenGLBuffer that may be used for OpenGL rendering purposes
 ///
 /// Parameters:
@@ -3493,12 +2532,7 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_create(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffercreate(_:_:_:_:_:)
-fn objc2_st_cv_open_gl_buffer_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
+fn objc2_st_cv_open_gl_buffer_create(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -3507,33 +2541,14 @@ fn objc2_st_cv_open_gl_buffer_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_open_gl_buffer_create(
-      objc2_allocator_raw,
-      width.reinterpret_as_int64(),
-      height.reinterpret_as_int64(),
-      objc2_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_open_gl_buffer_create(objc2_allocator_raw, width.reinterpret_as_int64(), height.reinterpret_as_int64(), objc2_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_open_gl_buffer_create`: the `CVReturn` (0 = success) and the result.
-pub fn cv_open_gl_buffer_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_create_status", b"CVOpenGLBufferCreate",
-  )
-  let objc2_v = objc2_st_cv_open_gl_buffer_create(
-    allocator?,
-    width,
-    height,
-    attributes,
-  )
+pub fn cv_open_gl_buffer_create_status(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_create_status", b"CVOpenGLBufferCreate")
+  let objc2_v = objc2_st_cv_open_gl_buffer_create(allocator?=allocator, width, height, attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3555,32 +2570,17 @@ pub fn cv_open_gl_buffer_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffercreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_create_status` returns the raw code.
-pub fn cv_open_gl_buffer_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  width : UInt64,
-  height : UInt64,
-  attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_create", b"CVOpenGLBufferCreate",
-  )
-  let (objc2_s, objc2_v) = cv_open_gl_buffer_create_status(
-    allocator?,
-    width,
-    height,
-    attributes,
-  )
+pub fn cv_open_gl_buffer_create(allocator? : @CoreFoundation.CFAllocator, width : UInt64, height : UInt64, attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_create", b"CVOpenGLBufferCreate")
+  let (objc2_s, objc2_v) = cv_open_gl_buffer_create_status(allocator?=allocator, width, height, attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(open_gl_buffer)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_get_attributes(
-  open_gl_buffer : CVOpenGLBuffer,
-) -> @CoreFoundation.CFDictionary = "objc2_CVOpenGLBufferGetAttributes"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_get_attributes(open_gl_buffer : CVOpenGLBuffer) -> @CoreFoundation.CFDictionary = "objc2_CVOpenGLBufferGetAttributes"
 
-///|
 /// Parameters:
 /// - `openGLBuffer`: Target OpenGL Buffer.
 ///
@@ -3589,12 +2589,8 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_get_attributes(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffergetattributes(_:)
-pub fn cv_open_gl_buffer_get_attributes(
-  open_gl_buffer : CVOpenGLBuffer,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_get_attributes", b"CVOpenGLBufferGetAttributes",
-  )
+pub fn cv_open_gl_buffer_get_attributes(open_gl_buffer : CVOpenGLBuffer) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_get_attributes", b"CVOpenGLBufferGetAttributes")
   let objc2_r = objc2_ffi_cv_open_gl_buffer_get_attributes(open_gl_buffer)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3605,15 +2601,8 @@ pub fn cv_open_gl_buffer_get_attributes(
 
 ///|
 #borrow(open_gl_buffer, cgl_context)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_attach(
-  open_gl_buffer : CVOpenGLBuffer,
-  cgl_context : @OpenGL.CGLContextObj,
-  face : Int32,
-  level : Int32,
-  screen : Int32,
-) -> Int32 = "objc2_CVOpenGLBufferAttach"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_attach(open_gl_buffer : CVOpenGLBuffer, cgl_context : @OpenGL.CGLContextObj, face : Int32, level : Int32, screen : Int32) -> Int32 = "objc2_CVOpenGLBufferAttach"
 
-///|
 /// Parameters:
 /// - `openGLBuffer`: The buffer you wish to attach a GL context to
 /// - `cglContext`: The CGLContextObj you wish to attach
@@ -3626,23 +2615,9 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_attach(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferattach(_:_:_:_:_:)
-pub fn cv_open_gl_buffer_attach_status(
-  open_gl_buffer : CVOpenGLBuffer,
-  cgl_context : @OpenGL.CGLContextObj,
-  face : UInt32,
-  level : Int32,
-  screen : Int32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_attach_status", b"CVOpenGLBufferAttach",
-  )
-  objc2_ffi_cv_open_gl_buffer_attach(
-    open_gl_buffer,
-    cgl_context,
-    face.reinterpret_as_int(),
-    level,
-    screen,
-  )
+pub fn cv_open_gl_buffer_attach_status(open_gl_buffer : CVOpenGLBuffer, cgl_context : @OpenGL.CGLContextObj, face : UInt, level : Int32, screen : Int32) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_attach_status", b"CVOpenGLBufferAttach")
+  objc2_ffi_cv_open_gl_buffer_attach(open_gl_buffer, cgl_context, face.reinterpret_as_int(), level, screen)
 }
 
 ///|
@@ -3660,45 +2635,26 @@ pub fn cv_open_gl_buffer_attach_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferattach(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_attach_status` returns the raw code.
-pub fn cv_open_gl_buffer_attach(
-  open_gl_buffer : CVOpenGLBuffer,
-  cgl_context : @OpenGL.CGLContextObj,
-  face : UInt32,
-  level : Int32,
-  screen : Int32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_attach", b"CVOpenGLBufferAttach",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CVReturn,
-    cv_open_gl_buffer_attach_status(
-      open_gl_buffer, cgl_context, face, level, screen,
-    ),
-  )
+pub fn cv_open_gl_buffer_attach(open_gl_buffer : CVOpenGLBuffer, cgl_context : @OpenGL.CGLContextObj, face : UInt, level : Int32, screen : Int32) -> Unit raise {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_attach", b"CVOpenGLBufferAttach")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, cv_open_gl_buffer_attach_status(open_gl_buffer, cgl_context, face, level, screen))
 }
 
 ///|
 extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_type_id() -> Int64 = "objc2_CVOpenGLBufferPoolGetTypeID"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgettypeid()
 pub fn cv_open_gl_buffer_pool_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_pool_get_type_id", b"CVOpenGLBufferPoolGetTypeID",
-  )
-  objc2_ffi_cv_open_gl_buffer_pool_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_pool_get_type_id", b"CVOpenGLBufferPoolGetTypeID")
+  (objc2_ffi_cv_open_gl_buffer_pool_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(open_gl_buffer_pool)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_retain(
-  open_gl_buffer_pool : CVOpenGLBufferPool,
-) -> CVOpenGLBufferPool = "objc2_CVOpenGLBufferPoolRetain"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_retain(open_gl_buffer_pool : CVOpenGLBufferPool) -> CVOpenGLBufferPool = "objc2_CVOpenGLBufferPoolRetain"
 
-///|
 /// Retains a CVOpenGLBufferPoolRef object
 ///
 /// Equivalent to CFRetain, but NULL safe
@@ -3711,12 +2667,8 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_retain(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolretain
-pub fn cv_open_gl_buffer_pool_retain(
-  open_gl_buffer_pool : CVOpenGLBufferPool?,
-) -> CVOpenGLBufferPool raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_pool_retain", b"CVOpenGLBufferPoolRetain",
-  )
+pub fn cv_open_gl_buffer_pool_retain(open_gl_buffer_pool : CVOpenGLBufferPool?) -> CVOpenGLBufferPool raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_pool_retain", b"CVOpenGLBufferPoolRetain")
   let objc2_open_gl_buffer_pool_raw = match open_gl_buffer_pool {
     Some(v) => v
     None => null_cvopenglbufferpool()
@@ -3726,13 +2678,8 @@ pub fn cv_open_gl_buffer_pool_retain(
 
 ///|
 #borrow(allocator, pool_attributes, open_gl_buffer_attributes)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create(
-  allocator : @CoreFoundation.CFAllocator,
-  pool_attributes : @CoreFoundation.CFDictionary,
-  open_gl_buffer_attributes : @CoreFoundation.CFDictionary,
-) -> CVOpenGLBufferPool = "objc2_CVOpenGLBufferPoolCreate"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create(allocator : @CoreFoundation.CFAllocator, pool_attributes : @CoreFoundation.CFDictionary, open_gl_buffer_attributes : @CoreFoundation.CFDictionary) -> CVOpenGLBufferPool = "objc2_CVOpenGLBufferPoolCreate"
 
-///|
 /// Creates a new OpenGL Buffer pool.
 ///
 /// Equivalent to CFRelease, but NULL safe
@@ -3748,11 +2695,7 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreate(_:_:_:_:)
-fn objc2_st_cv_open_gl_buffer_pool_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  pool_attributes : @CoreFoundation.CFDictionary?,
-  open_gl_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? {
+fn objc2_st_cv_open_gl_buffer_pool_create(allocator? : @CoreFoundation.CFAllocator, pool_attributes : @CoreFoundation.CFDictionary?, open_gl_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -3765,28 +2708,14 @@ fn objc2_st_cv_open_gl_buffer_pool_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_open_gl_buffer_pool_create(
-      objc2_allocator_raw, objc2_pool_attributes_raw, objc2_open_gl_buffer_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_open_gl_buffer_pool_create(objc2_allocator_raw, objc2_pool_attributes_raw, objc2_open_gl_buffer_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_open_gl_buffer_pool_create`: the `CVReturn` (0 = success) and the result.
-pub fn cv_open_gl_buffer_pool_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  pool_attributes : @CoreFoundation.CFDictionary?,
-  open_gl_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBufferPool]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_pool_create_status", b"CVOpenGLBufferPoolCreate",
-  )
-  let objc2_v = objc2_st_cv_open_gl_buffer_pool_create(
-    allocator?,
-    pool_attributes,
-    open_gl_buffer_attributes,
-  )
+pub fn cv_open_gl_buffer_pool_create_status(allocator? : @CoreFoundation.CFAllocator, pool_attributes : @CoreFoundation.CFDictionary?, open_gl_buffer_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVOpenGLBufferPool]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_pool_create_status", b"CVOpenGLBufferPoolCreate")
+  let objc2_v = objc2_st_cv_open_gl_buffer_pool_create(allocator?=allocator, pool_attributes, open_gl_buffer_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3808,30 +2737,17 @@ pub fn cv_open_gl_buffer_pool_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_pool_create_status` returns the raw code.
-pub fn cv_open_gl_buffer_pool_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  pool_attributes : @CoreFoundation.CFDictionary?,
-  open_gl_buffer_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_pool_create", b"CVOpenGLBufferPoolCreate",
-  )
-  let (objc2_s, objc2_v) = cv_open_gl_buffer_pool_create_status(
-    allocator?,
-    pool_attributes,
-    open_gl_buffer_attributes,
-  )
+pub fn cv_open_gl_buffer_pool_create(allocator? : @CoreFoundation.CFAllocator, pool_attributes : @CoreFoundation.CFDictionary?, open_gl_buffer_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLBufferPool]? raise {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_pool_create", b"CVOpenGLBufferPoolCreate")
+  let (objc2_s, objc2_v) = cv_open_gl_buffer_pool_create_status(allocator?=allocator, pool_attributes, open_gl_buffer_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(pool)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_attributes(
-  pool : CVOpenGLBufferPool,
-) -> @CoreFoundation.CFDictionary = "objc2_CVOpenGLBufferPoolGetAttributes"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_attributes(pool : CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary = "objc2_CVOpenGLBufferPoolGetAttributes"
 
-///|
 /// Returns the pool attributes dictionary for a CVOpenGLBufferPool
 ///
 /// Parameters:
@@ -3842,12 +2758,8 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_attributes(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgetattributes(_:)
-pub fn cv_open_gl_buffer_pool_get_attributes(
-  pool : CVOpenGLBufferPool,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_pool_get_attributes", b"CVOpenGLBufferPoolGetAttributes",
-  )
+pub fn cv_open_gl_buffer_pool_get_attributes(pool : CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_pool_get_attributes", b"CVOpenGLBufferPoolGetAttributes")
   let objc2_r = objc2_ffi_cv_open_gl_buffer_pool_get_attributes(pool)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -3858,11 +2770,8 @@ pub fn cv_open_gl_buffer_pool_get_attributes(
 
 ///|
 #borrow(pool)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(
-  pool : CVOpenGLBufferPool,
-) -> @CoreFoundation.CFDictionary = "objc2_CVOpenGLBufferPoolGetOpenGLBufferAttributes"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(pool : CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary = "objc2_CVOpenGLBufferPoolGetOpenGLBufferAttributes"
 
-///|
 /// Returns the attributes of OpenGL buffers that will be created from this pool.
 ///
 /// This function is provided for those cases where you may need to know some information about the buffers that
@@ -3876,15 +2785,9 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgetopenglbufferattributes(_:)
-pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(
-  pool : CVOpenGLBufferPool,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_pool_get_open_gl_buffer_attributes", b"CVOpenGLBufferPoolGetOpenGLBufferAttributes",
-  )
-  let objc2_r = objc2_ffi_cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(
-    pool,
-  )
+pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(pool : CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_pool_get_open_gl_buffer_attributes", b"CVOpenGLBufferPoolGetOpenGLBufferAttributes")
+  let objc2_r = objc2_ffi_cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(pool)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -3894,12 +2797,8 @@ pub fn cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(
 
 ///|
 #borrow(allocator, open_gl_buffer_pool)
-extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(
-  allocator : @CoreFoundation.CFAllocator,
-  open_gl_buffer_pool : CVOpenGLBufferPool,
-) -> CVOpenGLBuffer = "objc2_CVOpenGLBufferPoolCreateOpenGLBuffer"
+extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(allocator : @CoreFoundation.CFAllocator, open_gl_buffer_pool : CVOpenGLBufferPool) -> CVOpenGLBuffer = "objc2_CVOpenGLBufferPoolCreateOpenGLBuffer"
 
-///|
 /// Creates a new OpenGLBuffer object from the pool.
 ///
 /// The function creates a new CVOpenGLBuffer with the default attachments using the OpenGL buffer attributes specifed during pool creation.
@@ -3914,34 +2813,19 @@ extern "C" fn objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreateopenglbuffer(_:_:_:)
-fn objc2_st_cv_open_gl_buffer_pool_create_open_gl_buffer(
-  allocator? : @CoreFoundation.CFAllocator,
-  open_gl_buffer_pool : CVOpenGLBufferPool,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
+fn objc2_st_cv_open_gl_buffer_pool_create_open_gl_buffer(allocator? : @CoreFoundation.CFAllocator, open_gl_buffer_pool : CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(
-      objc2_allocator_raw, open_gl_buffer_pool,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_open_gl_buffer_pool_create_open_gl_buffer(objc2_allocator_raw, open_gl_buffer_pool))
 }
 
 ///|
 /// Raw form of `cv_open_gl_buffer_pool_create_open_gl_buffer`: the `CVReturn` (0 = success) and the result.
-pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  open_gl_buffer_pool : CVOpenGLBufferPool,
-) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_pool_create_open_gl_buffer_status", b"CVOpenGLBufferPoolCreateOpenGLBuffer",
-  )
-  let objc2_v = objc2_st_cv_open_gl_buffer_pool_create_open_gl_buffer(
-    allocator?,
-    open_gl_buffer_pool,
-  )
+pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_status(allocator? : @CoreFoundation.CFAllocator, open_gl_buffer_pool : CVOpenGLBufferPool) -> (Int, @Objc2Runtime.CFRetained[CVOpenGLBuffer]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_pool_create_open_gl_buffer_status", b"CVOpenGLBufferPoolCreateOpenGLBuffer")
+  let objc2_v = objc2_st_cv_open_gl_buffer_pool_create_open_gl_buffer(allocator?=allocator, open_gl_buffer_pool)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -3962,17 +2846,9 @@ pub fn cv_open_gl_buffer_pool_create_open_gl_buffer_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolcreateopenglbuffer(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_pool_create_open_gl_buffer_status` returns the raw code.
-pub fn cv_open_gl_buffer_pool_create_open_gl_buffer(
-  allocator? : @CoreFoundation.CFAllocator,
-  open_gl_buffer_pool : CVOpenGLBufferPool,
-) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_buffer_pool_create_open_gl_buffer", b"CVOpenGLBufferPoolCreateOpenGLBuffer",
-  )
-  let (objc2_s, objc2_v) = cv_open_gl_buffer_pool_create_open_gl_buffer_status(
-    allocator?,
-    open_gl_buffer_pool,
-  )
+pub fn cv_open_gl_buffer_pool_create_open_gl_buffer(allocator? : @CoreFoundation.CFAllocator, open_gl_buffer_pool : CVOpenGLBufferPool) -> @Objc2Runtime.CFRetained[CVOpenGLBuffer]? raise {
+  @Objc2Runtime.require_symbol("cv_open_gl_buffer_pool_create_open_gl_buffer", b"CVOpenGLBufferPoolCreateOpenGLBuffer")
+  let (objc2_s, objc2_v) = cv_open_gl_buffer_pool_create_open_gl_buffer_status(allocator?=allocator, open_gl_buffer_pool)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
@@ -3980,24 +2856,18 @@ pub fn cv_open_gl_buffer_pool_create_open_gl_buffer(
 ///|
 extern "C" fn objc2_ffi_cv_open_gl_texture_get_type_id() -> Int64 = "objc2_CVOpenGLTextureGetTypeID"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegettypeid()
 pub fn cv_open_gl_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_get_type_id", b"CVOpenGLTextureGetTypeID",
-  )
-  objc2_ffi_cv_open_gl_texture_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_get_type_id", b"CVOpenGLTextureGetTypeID")
+  (objc2_ffi_cv_open_gl_texture_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(texture)
-extern "C" fn objc2_ffi_cv_open_gl_texture_retain(
-  texture : CVOpenGLTexture,
-) -> CVOpenGLTexture = "objc2_CVOpenGLTextureRetain"
+extern "C" fn objc2_ffi_cv_open_gl_texture_retain(texture : CVOpenGLTexture) -> CVOpenGLTexture = "objc2_CVOpenGLTextureRetain"
 
-///|
 /// Retains a CVOpenGLTexture object
 ///
 /// Equivalent to CFRetain, but NULL safe
@@ -4010,12 +2880,8 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_retain(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltextureretain
-pub fn cv_open_gl_texture_retain(
-  texture : CVOpenGLTexture?,
-) -> CVOpenGLTexture raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_retain", b"CVOpenGLTextureRetain",
-  )
+pub fn cv_open_gl_texture_retain(texture : CVOpenGLTexture?) -> CVOpenGLTexture raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_retain", b"CVOpenGLTextureRetain")
   let objc2_texture_raw = match texture {
     Some(v) => v
     None => null_cvopengltexture()
@@ -4025,11 +2891,8 @@ pub fn cv_open_gl_texture_retain(
 
 ///|
 #borrow(image)
-extern "C" fn objc2_ffi_cv_open_gl_texture_get_target(
-  image : CVOpenGLTexture,
-) -> Int32 = "objc2_CVOpenGLTextureGetTarget"
+extern "C" fn objc2_ffi_cv_open_gl_texture_get_target(image : CVOpenGLTexture) -> Int32 = "objc2_CVOpenGLTextureGetTarget"
 
-///|
 /// Returns the texture target (eg. 2D vs. rect texture extension) of the CVOpenGLTexture
 ///
 /// Parameters:
@@ -4040,22 +2903,15 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_get_target(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegettarget(_:)
-pub fn cv_open_gl_texture_get_target(
-  image : CVOpenGLTexture,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_get_target", b"CVOpenGLTextureGetTarget",
-  )
-  objc2_ffi_cv_open_gl_texture_get_target(image).reinterpret_as_uint()
+pub fn cv_open_gl_texture_get_target(image : CVOpenGLTexture) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_get_target", b"CVOpenGLTextureGetTarget")
+  (objc2_ffi_cv_open_gl_texture_get_target(image)).reinterpret_as_uint()
 }
 
 ///|
 #borrow(image)
-extern "C" fn objc2_ffi_cv_open_gl_texture_get_name(
-  image : CVOpenGLTexture,
-) -> Int32 = "objc2_CVOpenGLTextureGetName"
+extern "C" fn objc2_ffi_cv_open_gl_texture_get_name(image : CVOpenGLTexture) -> Int32 = "objc2_CVOpenGLTextureGetName"
 
-///|
 /// Returns the texture target name of the CVOpenGLTexture
 ///
 /// Parameters:
@@ -4066,13 +2922,9 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_get_name(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegetname(_:)
-pub fn cv_open_gl_texture_get_name(
-  image : CVOpenGLTexture,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_get_name", b"CVOpenGLTextureGetName",
-  )
-  objc2_ffi_cv_open_gl_texture_get_name(image).reinterpret_as_uint()
+pub fn cv_open_gl_texture_get_name(image : CVOpenGLTexture) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_get_name", b"CVOpenGLTextureGetName")
+  (objc2_ffi_cv_open_gl_texture_get_name(image)).reinterpret_as_uint()
 }
 
 ///|
@@ -4087,31 +2939,23 @@ pub fn cv_open_gl_texture_get_name(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltextureisflipped(_:)
 #borrow(image)
-pub extern "C" fn cv_open_gl_texture_is_flipped(
-  image : CVOpenGLTexture,
-) -> Bool = "objc2_CVOpenGLTextureIsFlipped"
+pub extern "C" fn cv_open_gl_texture_is_flipped(image : CVOpenGLTexture) -> Bool = "objc2_CVOpenGLTextureIsFlipped"
 
 ///|
 extern "C" fn objc2_ffi_cv_open_gl_texture_cache_get_type_id() -> Int64 = "objc2_CVOpenGLTextureCacheGetTypeID"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachegettypeid()
 pub fn cv_open_gl_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_cache_get_type_id", b"CVOpenGLTextureCacheGetTypeID",
-  )
-  objc2_ffi_cv_open_gl_texture_cache_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_cache_get_type_id", b"CVOpenGLTextureCacheGetTypeID")
+  (objc2_ffi_cv_open_gl_texture_cache_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(texture_cache)
-extern "C" fn objc2_ffi_cv_open_gl_texture_cache_retain(
-  texture_cache : CVOpenGLTextureCache,
-) -> CVOpenGLTextureCache = "objc2_CVOpenGLTextureCacheRetain"
+extern "C" fn objc2_ffi_cv_open_gl_texture_cache_retain(texture_cache : CVOpenGLTextureCache) -> CVOpenGLTextureCache = "objc2_CVOpenGLTextureCacheRetain"
 
-///|
 /// Retains a CVOpenGLTextureCache object
 ///
 /// Equivalent to CFRetain, but NULL safe
@@ -4124,12 +2968,8 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_retain(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecacheretain
-pub fn cv_open_gl_texture_cache_retain(
-  texture_cache : CVOpenGLTextureCache?,
-) -> CVOpenGLTextureCache raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_cache_retain", b"CVOpenGLTextureCacheRetain",
-  )
+pub fn cv_open_gl_texture_cache_retain(texture_cache : CVOpenGLTextureCache?) -> CVOpenGLTextureCache raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_cache_retain", b"CVOpenGLTextureCacheRetain")
   let objc2_texture_cache_raw = match texture_cache {
     Some(v) => v
     None => null_cvopengltexturecache()
@@ -4139,15 +2979,8 @@ pub fn cv_open_gl_texture_cache_retain(
 
 ///|
 #borrow(allocator, cache_attributes, cgl_context, cgl_pixel_format, texture_attributes)
-extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create(
-  allocator : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
-  texture_attributes : @CoreFoundation.CFDictionary,
-) -> CVOpenGLTextureCache = "objc2_CVOpenGLTextureCacheCreate"
+extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create(allocator : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary, cgl_context : @OpenGL.CGLContextObj, cgl_pixel_format : @OpenGL.CGLPixelFormatObj, texture_attributes : @CoreFoundation.CFDictionary) -> CVOpenGLTextureCache = "objc2_CVOpenGLTextureCacheCreate"
 
-///|
 /// Creates a new Texture Cache.
 ///
 /// Parameters:
@@ -4163,13 +2996,7 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreate(_:_:_:_:_:_:)
-fn objc2_st_cv_open_gl_texture_cache_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? {
+fn objc2_st_cv_open_gl_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, cgl_context : @OpenGL.CGLContextObj, cgl_pixel_format : @OpenGL.CGLPixelFormatObj, texture_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -4182,33 +3009,14 @@ fn objc2_st_cv_open_gl_texture_cache_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_open_gl_texture_cache_create(
-      objc2_allocator_raw, objc2_cache_attributes_raw, cgl_context, cgl_pixel_format,
-      objc2_texture_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_open_gl_texture_cache_create(objc2_allocator_raw, objc2_cache_attributes_raw, cgl_context, cgl_pixel_format, objc2_texture_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_open_gl_texture_cache_create`: the `CVReturn` (0 = success) and the result.
-pub fn cv_open_gl_texture_cache_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_cache_create_status", b"CVOpenGLTextureCacheCreate",
-  )
-  let objc2_v = objc2_st_cv_open_gl_texture_cache_create(
-    allocator?,
-    cache_attributes,
-    cgl_context,
-    cgl_pixel_format,
-    texture_attributes,
-  )
+pub fn cv_open_gl_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, cgl_context : @OpenGL.CGLContextObj, cgl_pixel_format : @OpenGL.CGLPixelFormatObj, texture_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVOpenGLTextureCache]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_cache_create_status", b"CVOpenGLTextureCacheCreate")
+  let objc2_v = objc2_st_cv_open_gl_texture_cache_create(allocator?=allocator, cache_attributes, cgl_context, cgl_pixel_format, texture_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -4230,37 +3038,17 @@ pub fn cv_open_gl_texture_cache_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreate(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_texture_cache_create_status` returns the raw code.
-pub fn cv_open_gl_texture_cache_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_cache_create", b"CVOpenGLTextureCacheCreate",
-  )
-  let (objc2_s, objc2_v) = cv_open_gl_texture_cache_create_status(
-    allocator?,
-    cache_attributes,
-    cgl_context,
-    cgl_pixel_format,
-    texture_attributes,
-  )
+pub fn cv_open_gl_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, cgl_context : @OpenGL.CGLContextObj, cgl_pixel_format : @OpenGL.CGLPixelFormatObj, texture_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTextureCache]? raise {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_cache_create", b"CVOpenGLTextureCacheCreate")
+  let (objc2_s, objc2_v) = cv_open_gl_texture_cache_create_status(allocator?=allocator, cache_attributes, cgl_context, cgl_pixel_format, texture_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, texture_cache, source_image, attributes)
-extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(
-  allocator : @CoreFoundation.CFAllocator,
-  texture_cache : CVOpenGLTextureCache,
-  source_image : CVImageBuffer,
-  attributes : @CoreFoundation.CFDictionary,
-) -> CVOpenGLTexture = "objc2_CVOpenGLTextureCacheCreateTextureFromImage"
+extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(allocator : @CoreFoundation.CFAllocator, texture_cache : CVOpenGLTextureCache, source_image : CVImageBuffer, attributes : @CoreFoundation.CFDictionary) -> CVOpenGLTexture = "objc2_CVOpenGLTextureCacheCreateTextureFromImage"
 
-///|
 /// Creates a CVOpenGLTexture object from an existing CVImageBuffer
 ///
 /// Parameters:
@@ -4275,12 +3063,7 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreatetexturefromimage(_:_:_:_:_:)
-fn objc2_st_cv_open_gl_texture_cache_create_texture_from_image(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVOpenGLTextureCache,
-  source_image : CVImageBuffer,
-  attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? {
+fn objc2_st_cv_open_gl_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVOpenGLTextureCache, source_image : CVImageBuffer, attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -4289,30 +3072,14 @@ fn objc2_st_cv_open_gl_texture_cache_create_texture_from_image(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(
-      objc2_allocator_raw, texture_cache, source_image, objc2_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_open_gl_texture_cache_create_texture_from_image(objc2_allocator_raw, texture_cache, source_image, objc2_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_open_gl_texture_cache_create_texture_from_image`: the `CVReturn` (0 = success) and the result.
-pub fn cv_open_gl_texture_cache_create_texture_from_image_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVOpenGLTextureCache,
-  source_image : CVImageBuffer,
-  attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLTexture]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_cache_create_texture_from_image_status", b"CVOpenGLTextureCacheCreateTextureFromImage",
-  )
-  let objc2_v = objc2_st_cv_open_gl_texture_cache_create_texture_from_image(
-    allocator?,
-    texture_cache,
-    source_image,
-    attributes,
-  )
+pub fn cv_open_gl_texture_cache_create_texture_from_image_status(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVOpenGLTextureCache, source_image : CVImageBuffer, attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVOpenGLTexture]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_cache_create_texture_from_image_status", b"CVOpenGLTextureCacheCreateTextureFromImage")
+  let objc2_v = objc2_st_cv_open_gl_texture_cache_create_texture_from_image(allocator?=allocator, texture_cache, source_image, attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -4333,33 +3100,17 @@ pub fn cv_open_gl_texture_cache_create_texture_from_image_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecachecreatetexturefromimage(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_texture_cache_create_texture_from_image_status` returns the raw code.
-pub fn cv_open_gl_texture_cache_create_texture_from_image(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVOpenGLTextureCache,
-  source_image : CVImageBuffer,
-  attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_cache_create_texture_from_image", b"CVOpenGLTextureCacheCreateTextureFromImage",
-  )
-  let (objc2_s, objc2_v) = cv_open_gl_texture_cache_create_texture_from_image_status(
-    allocator?,
-    texture_cache,
-    source_image,
-    attributes,
-  )
+pub fn cv_open_gl_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVOpenGLTextureCache, source_image : CVImageBuffer, attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLTexture]? raise {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_cache_create_texture_from_image", b"CVOpenGLTextureCacheCreateTextureFromImage")
+  let (objc2_s, objc2_v) = cv_open_gl_texture_cache_create_texture_from_image_status(allocator?=allocator, texture_cache, source_image, attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(texture_cache)
-extern "C" fn objc2_ffi_cv_open_gl_texture_cache_flush(
-  texture_cache : CVOpenGLTextureCache,
-  options : Int64,
-) -> Unit = "objc2_CVOpenGLTextureCacheFlush"
+extern "C" fn objc2_ffi_cv_open_gl_texture_cache_flush(texture_cache : CVOpenGLTextureCache, options : Int64) -> Unit = "objc2_CVOpenGLTextureCacheFlush"
 
-///|
 /// Performs internal housekeeping/recycling operations
 ///
 /// This call must be made periodically to give the texture cache a chance to make OpenGL calls
@@ -4374,92 +3125,50 @@ extern "C" fn objc2_ffi_cv_open_gl_texture_cache_flush(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecacheflush(_:_:)
-pub fn cv_open_gl_texture_cache_flush(
-  texture_cache : CVOpenGLTextureCache,
-  options : UInt64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gl_texture_cache_flush", b"CVOpenGLTextureCacheFlush",
-  )
-  objc2_ffi_cv_open_gl_texture_cache_flush(
-    texture_cache,
-    options.reinterpret_as_int64(),
-  )
+pub fn cv_open_gl_texture_cache_flush(texture_cache : CVOpenGLTextureCache, options : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gl_texture_cache_flush", b"CVOpenGLTextureCacheFlush")
+  objc2_ffi_cv_open_gl_texture_cache_flush(texture_cache, options.reinterpret_as_int64())
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_cv_pixel_format_description_create_with_pixel_format_type(
-  allocator : @CoreFoundation.CFAllocator,
-  pixel_format : Int32,
-) -> @CoreFoundation.CFDictionary = "CVPixelFormatDescriptionCreateWithPixelFormatType"
+extern "C" fn objc2_ffi_cv_pixel_format_description_create_with_pixel_format_type(allocator : @CoreFoundation.CFAllocator, pixel_format : Int32) -> @CoreFoundation.CFDictionary = "CVPixelFormatDescriptionCreateWithPixelFormatType"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelformatdescriptioncreatewithpixelformattype(_:_:)
-pub fn cv_pixel_format_description_create_with_pixel_format_type(
-  allocator? : @CoreFoundation.CFAllocator,
-  pixel_format : UInt32,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn cv_pixel_format_description_create_with_pixel_format_type(allocator? : @CoreFoundation.CFAllocator, pixel_format : UInt) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_format_description_create_with_pixel_format_type(
-      objc2_allocator_raw,
-      pixel_format.reinterpret_as_int(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_format_description_create_with_pixel_format_type(objc2_allocator_raw, pixel_format.reinterpret_as_int()))
 }
 
 ///|
 #borrow(allocator)
-extern "C" fn objc2_ffi_cv_pixel_format_description_array_create_with_all_pixel_format_types(
-  allocator : @CoreFoundation.CFAllocator,
-) -> @CoreFoundation.CFArray = "CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes"
+extern "C" fn objc2_ffi_cv_pixel_format_description_array_create_with_all_pixel_format_types(allocator : @CoreFoundation.CFAllocator) -> @CoreFoundation.CFArray = "CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelformatdescriptionarraycreatewithallpixelformattypes(_:)
-pub fn cv_pixel_format_description_array_create_with_all_pixel_format_types(
-  allocator? : @CoreFoundation.CFAllocator,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn cv_pixel_format_description_array_create_with_all_pixel_format_types(allocator? : @CoreFoundation.CFAllocator) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_format_description_array_create_with_all_pixel_format_types(
-      objc2_allocator_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_format_description_array_create_with_all_pixel_format_types(objc2_allocator_raw))
 }
 
 ///|
 #borrow(description)
-extern "C" fn objc2_ffi_cv_pixel_format_description_register_description_with_pixel_format_type(
-  description : @CoreFoundation.CFDictionary,
-  pixel_format : Int32,
-) -> Unit = "CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType"
+extern "C" fn objc2_ffi_cv_pixel_format_description_register_description_with_pixel_format_type(description : @CoreFoundation.CFDictionary, pixel_format : Int32) -> Unit = "CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelformatdescriptionregisterdescriptionwithpixelformattype(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] cv_pixel_format_description_register_description_with_pixel_format_type(
-  description : S,
-  pixel_format : UInt32,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] cv_pixel_format_description_register_description_with_pixel_format_type(description : S, pixel_format : UInt) -> Unit {
   let description = description.as_cfdictionary()
-  objc2_ffi_cv_pixel_format_description_register_description_with_pixel_format_type(
-    description,
-    pixel_format.reinterpret_as_int(),
-  )
+  objc2_ffi_cv_pixel_format_description_register_description_with_pixel_format_type(description, pixel_format.reinterpret_as_int())
 }
 
 ///|
-extern "C" fn objc2_ffi_cv_pixel_format_type_copy_four_char_code_string(
-  pixel_format : Int32,
-) -> @CoreFoundation.CFString = "objc2_CVPixelFormatTypeCopyFourCharCodeString"
+extern "C" fn objc2_ffi_cv_pixel_format_type_copy_four_char_code_string(pixel_format : Int32) -> @CoreFoundation.CFString = "objc2_CVPixelFormatTypeCopyFourCharCodeString"
 
-///|
 /// Creates a string with a formatted representation of a pixel format
 ///
 /// Parameters:
@@ -4470,29 +3179,15 @@ extern "C" fn objc2_ffi_cv_pixel_format_type_copy_four_char_code_string(
 /// Since: macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelformattypecopyfourcharcodestring(_:)
-pub fn cv_pixel_format_type_copy_four_char_code_string(
-  pixel_format : UInt32,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_pixel_format_type_copy_four_char_code_string", b"CVPixelFormatTypeCopyFourCharCodeString",
-  )
-  @Objc2Runtime.require_os(
-    "cv_pixel_format_type_copy_four_char_code_string", 260000, 260000, 260000, 260000,
-    260000, 260000,
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_pixel_format_type_copy_four_char_code_string(
-      pixel_format.reinterpret_as_int(),
-    ),
-  )
+pub fn cv_pixel_format_type_copy_four_char_code_string(pixel_format : UInt) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_pixel_format_type_copy_four_char_code_string", b"CVPixelFormatTypeCopyFourCharCodeString")
+  @Objc2Runtime.require_os("cv_pixel_format_type_copy_four_char_code_string", 260000, 260000, 260000, 260000, 260000, 260000)
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_pixel_format_type_copy_four_char_code_string(pixel_format.reinterpret_as_int()))
 }
 
 ///|
-extern "C" fn objc2_ffi_cv_is_compressed_pixel_format_available(
-  pixel_format_type : Int32,
-) -> Bool = "CVIsCompressedPixelFormatAvailable"
+extern "C" fn objc2_ffi_cv_is_compressed_pixel_format_available(pixel_format_type : Int32) -> Bool = "CVIsCompressedPixelFormatAvailable"
 
-///|
 /// Checks if a compressed pixel format is supported on the current platform.
 ///
 /// Parameters:
@@ -4501,33 +3196,23 @@ extern "C" fn objc2_ffi_cv_is_compressed_pixel_format_available(
 /// Returns: True if pixel format is supported on the current platform.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cviscompressedpixelformatavailable(_:)
-pub fn cv_is_compressed_pixel_format_available(
-  pixel_format_type : UInt32,
-) -> Bool {
-  objc2_ffi_cv_is_compressed_pixel_format_available(
-    pixel_format_type.reinterpret_as_int(),
-  )
+pub fn cv_is_compressed_pixel_format_available(pixel_format_type : UInt) -> Bool {
+  objc2_ffi_cv_is_compressed_pixel_format_available(pixel_format_type.reinterpret_as_int())
 }
 
 ///|
 extern "C" fn objc2_ffi_cv_metal_texture_get_type_id() -> Int64 = "objc2_CVMetalTextureGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturegettypeid()
 pub fn cv_metal_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_texture_get_type_id", b"CVMetalTextureGetTypeID",
-  )
-  objc2_ffi_cv_metal_texture_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_metal_texture_get_type_id", b"CVMetalTextureGetTypeID")
+  (objc2_ffi_cv_metal_texture_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(image)
-extern "C" fn objc2_ffi_cv_metal_texture_get_texture(
-  image : CVMetalTexture,
-) -> NullableObject = "objc2_CVMetalTextureGetTexture"
+extern "C" fn objc2_ffi_cv_metal_texture_get_texture(image : CVMetalTexture) -> NullableObject = "objc2_CVMetalTextureGetTexture"
 
-///|
 /// Returns the Metal MTLTexture object of the CVMetalTextureRef
 ///
 /// Parameters:
@@ -4536,12 +3221,8 @@ extern "C" fn objc2_ffi_cv_metal_texture_get_texture(
 /// Returns: Metal texture
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturegettexture(_:)
-pub fn cv_metal_texture_get_texture(
-  image : CVMetalTexture,
-) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_texture_get_texture", b"CVMetalTextureGetTexture",
-  )
+pub fn cv_metal_texture_get_texture(image : CVMetalTexture) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_metal_texture_get_texture", b"CVMetalTextureGetTexture")
   @Metal.MTLTexture::adopt(objc2_ffi_cv_metal_texture_get_texture(image))
 }
 
@@ -4560,25 +3241,16 @@ pub extern "C" fn cv_metal_texture_is_flipped(image : CVMetalTexture) -> Bool = 
 ///|
 extern "C" fn objc2_ffi_cv_metal_texture_cache_get_type_id() -> Int64 = "objc2_CVMetalTextureCacheGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachegettypeid()
 pub fn cv_metal_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_texture_cache_get_type_id", b"CVMetalTextureCacheGetTypeID",
-  )
-  objc2_ffi_cv_metal_texture_cache_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_metal_texture_cache_get_type_id", b"CVMetalTextureCacheGetTypeID")
+  (objc2_ffi_cv_metal_texture_cache_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, cache_attributes, metal_device, texture_attributes)
-extern "C" fn objc2_ffi_cv_metal_texture_cache_create(
-  allocator : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary,
-  metal_device : Object,
-  texture_attributes : @CoreFoundation.CFDictionary,
-) -> CVMetalTextureCache = "objc2_CVMetalTextureCacheCreate"
+extern "C" fn objc2_ffi_cv_metal_texture_cache_create(allocator : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary, metal_device : Object, texture_attributes : @CoreFoundation.CFDictionary) -> CVMetalTextureCache = "objc2_CVMetalTextureCacheCreate"
 
-///|
 /// Creates a new Texture Cache.
 ///
 /// Parameters:
@@ -4591,12 +3263,7 @@ extern "C" fn objc2_ffi_cv_metal_texture_cache_create(
 /// Returns: Returns kCVReturnSuccess on success
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreate(_:_:_:_:_:)
-fn objc2_st_cv_metal_texture_cache_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  metal_device : @Metal.MTLDevice,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? {
+fn objc2_st_cv_metal_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, metal_device : @Metal.MTLDevice, texture_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -4609,33 +3276,14 @@ fn objc2_st_cv_metal_texture_cache_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_metal_texture_cache_create(
-      objc2_allocator_raw,
-      objc2_cache_attributes_raw,
-      metal_device.as_object(),
-      objc2_texture_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_metal_texture_cache_create(objc2_allocator_raw, objc2_cache_attributes_raw, metal_device.as_object(), objc2_texture_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_metal_texture_cache_create`: the `CVReturn` (0 = success) and the result.
-pub fn cv_metal_texture_cache_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  metal_device : @Metal.MTLDevice,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTextureCache]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_texture_cache_create_status", b"CVMetalTextureCacheCreate",
-  )
-  let objc2_v = objc2_st_cv_metal_texture_cache_create(
-    allocator?,
-    cache_attributes,
-    metal_device,
-    texture_attributes,
-  )
+pub fn cv_metal_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, metal_device : @Metal.MTLDevice, texture_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVMetalTextureCache]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_metal_texture_cache_create_status", b"CVMetalTextureCacheCreate")
+  let objc2_v = objc2_st_cv_metal_texture_cache_create(allocator?=allocator, cache_attributes, metal_device, texture_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -4654,39 +3302,17 @@ pub fn cv_metal_texture_cache_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_metal_texture_cache_create_status` returns the raw code.
-pub fn cv_metal_texture_cache_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  metal_device : @Metal.MTLDevice,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_texture_cache_create", b"CVMetalTextureCacheCreate",
-  )
-  let (objc2_s, objc2_v) = cv_metal_texture_cache_create_status(
-    allocator?,
-    cache_attributes,
-    metal_device,
-    texture_attributes,
-  )
+pub fn cv_metal_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, metal_device : @Metal.MTLDevice, texture_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVMetalTextureCache]? raise {
+  @Objc2Runtime.require_symbol("cv_metal_texture_cache_create", b"CVMetalTextureCacheCreate")
+  let (objc2_s, objc2_v) = cv_metal_texture_cache_create_status(allocator?=allocator, cache_attributes, metal_device, texture_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, texture_cache, source_image, texture_attributes)
-extern "C" fn objc2_ffi_cv_metal_texture_cache_create_texture_from_image(
-  allocator : @CoreFoundation.CFAllocator,
-  texture_cache : CVMetalTextureCache,
-  source_image : CVImageBuffer,
-  texture_attributes : @CoreFoundation.CFDictionary,
-  pixel_format : Int64,
-  width : Int64,
-  height : Int64,
-  plane_index : Int64,
-) -> CVMetalTexture = "objc2_CVMetalTextureCacheCreateTextureFromImage"
+extern "C" fn objc2_ffi_cv_metal_texture_cache_create_texture_from_image(allocator : @CoreFoundation.CFAllocator, texture_cache : CVMetalTextureCache, source_image : CVImageBuffer, texture_attributes : @CoreFoundation.CFDictionary, pixel_format : Int64, width : Int64, height : Int64, plane_index : Int64) -> CVMetalTexture = "objc2_CVMetalTextureCacheCreateTextureFromImage"
 
-///|
 /// Creates a CVMetalTexture object from an existing CVImageBuffer
 ///
 /// Parameters:
@@ -4729,16 +3355,7 @@ extern "C" fn objc2_ffi_cv_metal_texture_cache_create_texture_from_image(
 ///             CVMetalTextureCacheCreateTextureFromImage(kCFAllocatorDefault, textureCache, pixelBuffer, NULL, MTLPixelFormatGBGR422, width, height, 1, &outTexture);
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:)
-fn objc2_st_cv_metal_texture_cache_create_texture_from_image(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVMetalTextureCache,
-  source_image : CVImageBuffer,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-  pixel_format : @Metal.MTLPixelFormat,
-  width : UInt64,
-  height : UInt64,
-  plane_index : UInt64,
-) -> @Objc2Runtime.CFRetained[CVMetalTexture]? {
+fn objc2_st_cv_metal_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVMetalTextureCache, source_image : CVImageBuffer, texture_attributes : @CoreFoundation.CFDictionary?, pixel_format : @Metal.MTLPixelFormat, width : UInt64, height : UInt64, plane_index : UInt64) -> @Objc2Runtime.CFRetained[CVMetalTexture]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -4747,45 +3364,14 @@ fn objc2_st_cv_metal_texture_cache_create_texture_from_image(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_metal_texture_cache_create_texture_from_image(
-      objc2_allocator_raw,
-      texture_cache,
-      source_image,
-      objc2_texture_attributes_raw,
-      @Objc2Runtime.enum_to_i64(pixel_format),
-      width.reinterpret_as_int64(),
-      height.reinterpret_as_int64(),
-      plane_index.reinterpret_as_int64(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_metal_texture_cache_create_texture_from_image(objc2_allocator_raw, texture_cache, source_image, objc2_texture_attributes_raw, @Objc2Runtime.enum_to_i64(pixel_format), width.reinterpret_as_int64(), height.reinterpret_as_int64(), plane_index.reinterpret_as_int64()))
 }
 
 ///|
 /// Raw form of `cv_metal_texture_cache_create_texture_from_image`: the `CVReturn` (0 = success) and the result.
-pub fn cv_metal_texture_cache_create_texture_from_image_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVMetalTextureCache,
-  source_image : CVImageBuffer,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-  pixel_format : @Metal.MTLPixelFormat,
-  width : UInt64,
-  height : UInt64,
-  plane_index : UInt64,
-) -> (Int32, @Objc2Runtime.CFRetained[CVMetalTexture]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_texture_cache_create_texture_from_image_status", b"CVMetalTextureCacheCreateTextureFromImage",
-  )
-  let objc2_v = objc2_st_cv_metal_texture_cache_create_texture_from_image(
-    allocator?,
-    texture_cache,
-    source_image,
-    texture_attributes,
-    pixel_format,
-    width,
-    height,
-    plane_index,
-  )
+pub fn cv_metal_texture_cache_create_texture_from_image_status(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVMetalTextureCache, source_image : CVImageBuffer, texture_attributes : @CoreFoundation.CFDictionary?, pixel_format : @Metal.MTLPixelFormat, width : UInt64, height : UInt64, plane_index : UInt64) -> (Int, @Objc2Runtime.CFRetained[CVMetalTexture]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_metal_texture_cache_create_texture_from_image_status", b"CVMetalTextureCacheCreateTextureFromImage")
+  let objc2_v = objc2_st_cv_metal_texture_cache_create_texture_from_image(allocator?=allocator, texture_cache, source_image, texture_attributes, pixel_format, width, height, plane_index)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -4834,41 +3420,17 @@ pub fn cv_metal_texture_cache_create_texture_from_image_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_metal_texture_cache_create_texture_from_image_status` returns the raw code.
-pub fn cv_metal_texture_cache_create_texture_from_image(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVMetalTextureCache,
-  source_image : CVImageBuffer,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-  pixel_format : @Metal.MTLPixelFormat,
-  width : UInt64,
-  height : UInt64,
-  plane_index : UInt64,
-) -> @Objc2Runtime.CFRetained[CVMetalTexture]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_texture_cache_create_texture_from_image", b"CVMetalTextureCacheCreateTextureFromImage",
-  )
-  let (objc2_s, objc2_v) = cv_metal_texture_cache_create_texture_from_image_status(
-    allocator?,
-    texture_cache,
-    source_image,
-    texture_attributes,
-    pixel_format,
-    width,
-    height,
-    plane_index,
-  )
+pub fn cv_metal_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVMetalTextureCache, source_image : CVImageBuffer, texture_attributes : @CoreFoundation.CFDictionary?, pixel_format : @Metal.MTLPixelFormat, width : UInt64, height : UInt64, plane_index : UInt64) -> @Objc2Runtime.CFRetained[CVMetalTexture]? raise {
+  @Objc2Runtime.require_symbol("cv_metal_texture_cache_create_texture_from_image", b"CVMetalTextureCacheCreateTextureFromImage")
+  let (objc2_s, objc2_v) = cv_metal_texture_cache_create_texture_from_image_status(allocator?=allocator, texture_cache, source_image, texture_attributes, pixel_format, width, height, plane_index)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(texture_cache)
-extern "C" fn objc2_ffi_cv_metal_texture_cache_flush(
-  texture_cache : CVMetalTextureCache,
-  options : Int64,
-) -> Unit = "objc2_CVMetalTextureCacheFlush"
+extern "C" fn objc2_ffi_cv_metal_texture_cache_flush(texture_cache : CVMetalTextureCache, options : Int64) -> Unit = "objc2_CVMetalTextureCacheFlush"
 
-///|
 /// Performs internal housekeeping/recycling operations
 ///
 /// This call must be made periodically to give the texture cache a chance to do internal housekeeping operations.
@@ -4878,43 +3440,27 @@ extern "C" fn objc2_ffi_cv_metal_texture_cache_flush(
 /// - `options`: Currently unused, set to 0.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecacheflush(_:_:)
-pub fn cv_metal_texture_cache_flush(
-  texture_cache : CVMetalTextureCache,
-  options : UInt64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_texture_cache_flush", b"CVMetalTextureCacheFlush",
-  )
-  objc2_ffi_cv_metal_texture_cache_flush(
-    texture_cache,
-    options.reinterpret_as_int64(),
-  )
+pub fn cv_metal_texture_cache_flush(texture_cache : CVMetalTextureCache, options : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_metal_texture_cache_flush", b"CVMetalTextureCacheFlush")
+  objc2_ffi_cv_metal_texture_cache_flush(texture_cache, options.reinterpret_as_int64())
 }
 
 ///|
 extern "C" fn objc2_ffi_cv_metal_buffer_get_type_id() -> Int64 = "objc2_CVMetalBufferGetTypeID"
 
-///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffergettypeid()
 pub fn cv_metal_buffer_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_buffer_get_type_id", b"CVMetalBufferGetTypeID",
-  )
-  @Objc2Runtime.require_os(
-    "cv_metal_buffer_get_type_id", 150000, 180000, 180000, 0, 20000, 180000,
-  )
-  objc2_ffi_cv_metal_buffer_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_metal_buffer_get_type_id", b"CVMetalBufferGetTypeID")
+  @Objc2Runtime.require_os("cv_metal_buffer_get_type_id", 150000, 180000, 180000, 0, 20000, 180000)
+  (objc2_ffi_cv_metal_buffer_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(buffer)
-extern "C" fn objc2_ffi_cv_metal_buffer_get_buffer(
-  buffer : CVMetalBuffer,
-) -> NullableObject = "objc2_CVMetalBufferGetBuffer"
+extern "C" fn objc2_ffi_cv_metal_buffer_get_buffer(buffer : CVMetalBuffer) -> NullableObject = "objc2_CVMetalBufferGetBuffer"
 
-///|
 /// Returns the Metal MTLBuffer object of the CVMetalBufferRef
 ///
 /// Parameters:
@@ -4925,44 +3471,28 @@ extern "C" fn objc2_ffi_cv_metal_buffer_get_buffer(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffergetbuffer(_:)
-pub fn cv_metal_buffer_get_buffer(
-  buffer : CVMetalBuffer,
-) -> @Metal.MTLBuffer? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_buffer_get_buffer", b"CVMetalBufferGetBuffer",
-  )
-  @Objc2Runtime.require_os(
-    "cv_metal_buffer_get_buffer", 150000, 180000, 180000, 0, 20000, 180000,
-  )
+pub fn cv_metal_buffer_get_buffer(buffer : CVMetalBuffer) -> @Metal.MTLBuffer? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_metal_buffer_get_buffer", b"CVMetalBufferGetBuffer")
+  @Objc2Runtime.require_os("cv_metal_buffer_get_buffer", 150000, 180000, 180000, 0, 20000, 180000)
   @Metal.MTLBuffer::adopt(objc2_ffi_cv_metal_buffer_get_buffer(buffer))
 }
 
 ///|
 extern "C" fn objc2_ffi_cv_metal_buffer_cache_get_type_id() -> Int64 = "objc2_CVMetalBufferCacheGetTypeID"
 
-///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachegettypeid()
 pub fn cv_metal_buffer_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_buffer_cache_get_type_id", b"CVMetalBufferCacheGetTypeID",
-  )
-  @Objc2Runtime.require_os(
-    "cv_metal_buffer_cache_get_type_id", 150000, 180000, 180000, 0, 20000, 180000,
-  )
-  objc2_ffi_cv_metal_buffer_cache_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_metal_buffer_cache_get_type_id", b"CVMetalBufferCacheGetTypeID")
+  @Objc2Runtime.require_os("cv_metal_buffer_cache_get_type_id", 150000, 180000, 180000, 0, 20000, 180000)
+  (objc2_ffi_cv_metal_buffer_cache_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, cache_attributes, metal_device)
-extern "C" fn objc2_ffi_cv_metal_buffer_cache_create(
-  allocator : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary,
-  metal_device : Object,
-) -> CVMetalBufferCache = "objc2_CVMetalBufferCacheCreate"
+extern "C" fn objc2_ffi_cv_metal_buffer_cache_create(allocator : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary, metal_device : Object) -> CVMetalBufferCache = "objc2_CVMetalBufferCacheCreate"
 
-///|
 /// Creates a new Buffer Cache.
 ///
 /// Parameters:
@@ -4976,11 +3506,7 @@ extern "C" fn objc2_ffi_cv_metal_buffer_cache_create(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachecreate(_:_:_:_:)
-fn objc2_st_cv_metal_buffer_cache_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  metal_device : @Metal.MTLDevice,
-) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? {
+fn objc2_st_cv_metal_buffer_cache_create(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, metal_device : @Metal.MTLDevice) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -4989,33 +3515,15 @@ fn objc2_st_cv_metal_buffer_cache_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_metal_buffer_cache_create(
-      objc2_allocator_raw,
-      objc2_cache_attributes_raw,
-      metal_device.as_object(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_metal_buffer_cache_create(objc2_allocator_raw, objc2_cache_attributes_raw, metal_device.as_object()))
 }
 
 ///|
 /// Raw form of `cv_metal_buffer_cache_create`: the `CVReturn` (0 = success) and the result.
-pub fn cv_metal_buffer_cache_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  metal_device : @Metal.MTLDevice,
-) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBufferCache]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_buffer_cache_create_status", b"CVMetalBufferCacheCreate",
-  )
-  @Objc2Runtime.require_os(
-    "cv_metal_buffer_cache_create_status", 150000, 180000, 180000, 0, 20000, 180000,
-  )
-  let objc2_v = objc2_st_cv_metal_buffer_cache_create(
-    allocator?,
-    cache_attributes,
-    metal_device,
-  )
+pub fn cv_metal_buffer_cache_create_status(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, metal_device : @Metal.MTLDevice) -> (Int, @Objc2Runtime.CFRetained[CVMetalBufferCache]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_metal_buffer_cache_create_status", b"CVMetalBufferCacheCreate")
+  @Objc2Runtime.require_os("cv_metal_buffer_cache_create_status", 150000, 180000, 180000, 0, 20000, 180000)
+  let objc2_v = objc2_st_cv_metal_buffer_cache_create(allocator?=allocator, cache_attributes, metal_device)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -5035,35 +3543,18 @@ pub fn cv_metal_buffer_cache_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachecreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_metal_buffer_cache_create_status` returns the raw code.
-pub fn cv_metal_buffer_cache_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  metal_device : @Metal.MTLDevice,
-) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_buffer_cache_create", b"CVMetalBufferCacheCreate",
-  )
-  @Objc2Runtime.require_os(
-    "cv_metal_buffer_cache_create", 150000, 180000, 180000, 0, 20000, 180000,
-  )
-  let (objc2_s, objc2_v) = cv_metal_buffer_cache_create_status(
-    allocator?,
-    cache_attributes,
-    metal_device,
-  )
+pub fn cv_metal_buffer_cache_create(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, metal_device : @Metal.MTLDevice) -> @Objc2Runtime.CFRetained[CVMetalBufferCache]? raise {
+  @Objc2Runtime.require_symbol("cv_metal_buffer_cache_create", b"CVMetalBufferCacheCreate")
+  @Objc2Runtime.require_os("cv_metal_buffer_cache_create", 150000, 180000, 180000, 0, 20000, 180000)
+  let (objc2_s, objc2_v) = cv_metal_buffer_cache_create_status(allocator?=allocator, cache_attributes, metal_device)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, buffer_cache, image_buffer)
-extern "C" fn objc2_ffi_cv_metal_buffer_cache_create_buffer_from_image(
-  allocator : @CoreFoundation.CFAllocator,
-  buffer_cache : CVMetalBufferCache,
-  image_buffer : CVImageBuffer,
-) -> CVMetalBuffer = "objc2_CVMetalBufferCacheCreateBufferFromImage"
+extern "C" fn objc2_ffi_cv_metal_buffer_cache_create_buffer_from_image(allocator : @CoreFoundation.CFAllocator, buffer_cache : CVMetalBufferCache, image_buffer : CVImageBuffer) -> CVMetalBuffer = "objc2_CVMetalBufferCacheCreateBufferFromImage"
 
-///|
 /// Creates a CVMetalBuffer object from an existing CVImageBuffer
 ///
 /// Parameters:
@@ -5083,41 +3574,20 @@ extern "C" fn objc2_ffi_cv_metal_buffer_cache_create_buffer_from_image(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachecreatebufferfromimage(_:_:_:_:)
-fn objc2_st_cv_metal_buffer_cache_create_buffer_from_image(
-  allocator? : @CoreFoundation.CFAllocator,
-  buffer_cache : CVMetalBufferCache,
-  image_buffer : CVImageBuffer,
-) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? {
+fn objc2_st_cv_metal_buffer_cache_create_buffer_from_image(allocator? : @CoreFoundation.CFAllocator, buffer_cache : CVMetalBufferCache, image_buffer : CVImageBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_metal_buffer_cache_create_buffer_from_image(
-      objc2_allocator_raw, buffer_cache, image_buffer,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_metal_buffer_cache_create_buffer_from_image(objc2_allocator_raw, buffer_cache, image_buffer))
 }
 
 ///|
 /// Raw form of `cv_metal_buffer_cache_create_buffer_from_image`: the `CVReturn` (0 = success) and the result.
-pub fn cv_metal_buffer_cache_create_buffer_from_image_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  buffer_cache : CVMetalBufferCache,
-  image_buffer : CVImageBuffer,
-) -> (Int32, @Objc2Runtime.CFRetained[CVMetalBuffer]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_buffer_cache_create_buffer_from_image_status", b"CVMetalBufferCacheCreateBufferFromImage",
-  )
-  @Objc2Runtime.require_os(
-    "cv_metal_buffer_cache_create_buffer_from_image_status", 150000, 180000, 180000,
-    0, 20000, 180000,
-  )
-  let objc2_v = objc2_st_cv_metal_buffer_cache_create_buffer_from_image(
-    allocator?,
-    buffer_cache,
-    image_buffer,
-  )
+pub fn cv_metal_buffer_cache_create_buffer_from_image_status(allocator? : @CoreFoundation.CFAllocator, buffer_cache : CVMetalBufferCache, image_buffer : CVImageBuffer) -> (Int, @Objc2Runtime.CFRetained[CVMetalBuffer]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_metal_buffer_cache_create_buffer_from_image_status", b"CVMetalBufferCacheCreateBufferFromImage")
+  @Objc2Runtime.require_os("cv_metal_buffer_cache_create_buffer_from_image_status", 150000, 180000, 180000, 0, 20000, 180000)
+  let objc2_v = objc2_st_cv_metal_buffer_cache_create_buffer_from_image(allocator?=allocator, buffer_cache, image_buffer)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -5143,35 +3613,18 @@ pub fn cv_metal_buffer_cache_create_buffer_from_image_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercachecreatebufferfromimage(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_metal_buffer_cache_create_buffer_from_image_status` returns the raw code.
-pub fn cv_metal_buffer_cache_create_buffer_from_image(
-  allocator? : @CoreFoundation.CFAllocator,
-  buffer_cache : CVMetalBufferCache,
-  image_buffer : CVImageBuffer,
-) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_buffer_cache_create_buffer_from_image", b"CVMetalBufferCacheCreateBufferFromImage",
-  )
-  @Objc2Runtime.require_os(
-    "cv_metal_buffer_cache_create_buffer_from_image", 150000, 180000, 180000, 0,
-    20000, 180000,
-  )
-  let (objc2_s, objc2_v) = cv_metal_buffer_cache_create_buffer_from_image_status(
-    allocator?,
-    buffer_cache,
-    image_buffer,
-  )
+pub fn cv_metal_buffer_cache_create_buffer_from_image(allocator? : @CoreFoundation.CFAllocator, buffer_cache : CVMetalBufferCache, image_buffer : CVImageBuffer) -> @Objc2Runtime.CFRetained[CVMetalBuffer]? raise {
+  @Objc2Runtime.require_symbol("cv_metal_buffer_cache_create_buffer_from_image", b"CVMetalBufferCacheCreateBufferFromImage")
+  @Objc2Runtime.require_os("cv_metal_buffer_cache_create_buffer_from_image", 150000, 180000, 180000, 0, 20000, 180000)
+  let (objc2_s, objc2_v) = cv_metal_buffer_cache_create_buffer_from_image_status(allocator?=allocator, buffer_cache, image_buffer)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(buffer_cache)
-extern "C" fn objc2_ffi_cv_metal_buffer_cache_flush(
-  buffer_cache : CVMetalBufferCache,
-  options : Int64,
-) -> Unit = "objc2_CVMetalBufferCacheFlush"
+extern "C" fn objc2_ffi_cv_metal_buffer_cache_flush(buffer_cache : CVMetalBufferCache, options : Int64) -> Unit = "objc2_CVMetalBufferCacheFlush"
 
-///|
 /// Performs internal housekeeping/recycling operations
 ///
 /// This call must be made periodically to give the buffer cache a chance to do internal housekeeping operations.
@@ -5183,43 +3636,27 @@ extern "C" fn objc2_ffi_cv_metal_buffer_cache_flush(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercacheflush(_:_:)
-pub fn cv_metal_buffer_cache_flush(
-  buffer_cache : CVMetalBufferCache,
-  options : UInt64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_metal_buffer_cache_flush", b"CVMetalBufferCacheFlush",
-  )
-  @Objc2Runtime.require_os(
-    "cv_metal_buffer_cache_flush", 150000, 180000, 180000, 0, 20000, 180000,
-  )
-  objc2_ffi_cv_metal_buffer_cache_flush(
-    buffer_cache,
-    options.reinterpret_as_int64(),
-  )
+pub fn cv_metal_buffer_cache_flush(buffer_cache : CVMetalBufferCache, options : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_metal_buffer_cache_flush", b"CVMetalBufferCacheFlush")
+  @Objc2Runtime.require_os("cv_metal_buffer_cache_flush", 150000, 180000, 180000, 0, 20000, 180000)
+  objc2_ffi_cv_metal_buffer_cache_flush(buffer_cache, options.reinterpret_as_int64())
 }
 
 ///|
 extern "C" fn objc2_ffi_cv_open_gles_texture_get_type_id() -> Int64 = "objc2_CVOpenGLESTextureGetTypeID"
 
-///|
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegettypeid()
 pub fn cv_open_gles_texture_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_get_type_id", b"CVOpenGLESTextureGetTypeID",
-  )
-  objc2_ffi_cv_open_gles_texture_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_get_type_id", b"CVOpenGLESTextureGetTypeID")
+  (objc2_ffi_cv_open_gles_texture_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(image)
-extern "C" fn objc2_ffi_cv_open_gles_texture_get_target(
-  image : CVOpenGLESTexture,
-) -> Int32 = "objc2_CVOpenGLESTextureGetTarget"
+extern "C" fn objc2_ffi_cv_open_gles_texture_get_target(image : CVOpenGLESTexture) -> Int32 = "objc2_CVOpenGLESTextureGetTarget"
 
-///|
 /// Returns the texture target (eg. 2D vs. rect texture extension) of the CVOpenGLESTexture
 ///
 /// Parameters:
@@ -5230,22 +3667,15 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_get_target(
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegettarget(_:)
-pub fn cv_open_gles_texture_get_target(
-  image : CVOpenGLESTexture,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_get_target", b"CVOpenGLESTextureGetTarget",
-  )
-  objc2_ffi_cv_open_gles_texture_get_target(image).reinterpret_as_uint()
+pub fn cv_open_gles_texture_get_target(image : CVOpenGLESTexture) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_get_target", b"CVOpenGLESTextureGetTarget")
+  (objc2_ffi_cv_open_gles_texture_get_target(image)).reinterpret_as_uint()
 }
 
 ///|
 #borrow(image)
-extern "C" fn objc2_ffi_cv_open_gles_texture_get_name(
-  image : CVOpenGLESTexture,
-) -> Int32 = "objc2_CVOpenGLESTextureGetName"
+extern "C" fn objc2_ffi_cv_open_gles_texture_get_name(image : CVOpenGLESTexture) -> Int32 = "objc2_CVOpenGLESTextureGetName"
 
-///|
 /// Returns the texture target name of the CVOpenGLESTexture
 ///
 /// Parameters:
@@ -5256,13 +3686,9 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_get_name(
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegetname(_:)
-pub fn cv_open_gles_texture_get_name(
-  image : CVOpenGLESTexture,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_get_name", b"CVOpenGLESTextureGetName",
-  )
-  objc2_ffi_cv_open_gles_texture_get_name(image).reinterpret_as_uint()
+pub fn cv_open_gles_texture_get_name(image : CVOpenGLESTexture) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_get_name", b"CVOpenGLESTextureGetName")
+  (objc2_ffi_cv_open_gles_texture_get_name(image)).reinterpret_as_uint()
 }
 
 ///|
@@ -5277,34 +3703,23 @@ pub fn cv_open_gles_texture_get_name(
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestextureisflipped(_:)
 #borrow(image)
-pub extern "C" fn cv_open_gles_texture_is_flipped(
-  image : CVOpenGLESTexture,
-) -> Bool = "objc2_CVOpenGLESTextureIsFlipped"
+pub extern "C" fn cv_open_gles_texture_is_flipped(image : CVOpenGLESTexture) -> Bool = "objc2_CVOpenGLESTextureIsFlipped"
 
 ///|
 extern "C" fn objc2_ffi_cv_open_gles_texture_cache_get_type_id() -> Int64 = "objc2_CVOpenGLESTextureCacheGetTypeID"
 
-///|
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachegettypeid()
 pub fn cv_open_gles_texture_cache_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_cache_get_type_id", b"CVOpenGLESTextureCacheGetTypeID",
-  )
-  objc2_ffi_cv_open_gles_texture_cache_get_type_id().reinterpret_as_uint64()
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_cache_get_type_id", b"CVOpenGLESTextureCacheGetTypeID")
+  (objc2_ffi_cv_open_gles_texture_cache_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, cache_attributes, eagl_context, texture_attributes)
-extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create(
-  allocator : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary,
-  eagl_context : Object,
-  texture_attributes : @CoreFoundation.CFDictionary,
-) -> CVOpenGLESTextureCache = "objc2_CVOpenGLESTextureCacheCreate"
+extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create(allocator : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary, eagl_context : Object, texture_attributes : @CoreFoundation.CFDictionary) -> CVOpenGLESTextureCache = "objc2_CVOpenGLESTextureCacheCreate"
 
-///|
 /// Creates a new Texture Cache.
 ///
 /// Parameters:
@@ -5319,12 +3734,7 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create(
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreate(_:_:_:_:_:)
-fn objc2_st_cv_open_gles_texture_cache_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  eagl_context : @OpenGLES.EAGLContext,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? {
+fn objc2_st_cv_open_gles_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, eagl_context : @OpenGLES.EAGLContext, texture_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -5337,33 +3747,14 @@ fn objc2_st_cv_open_gles_texture_cache_create(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_open_gles_texture_cache_create(
-      objc2_allocator_raw,
-      objc2_cache_attributes_raw,
-      eagl_context.as_object(),
-      objc2_texture_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_open_gles_texture_cache_create(objc2_allocator_raw, objc2_cache_attributes_raw, eagl_context.as_object(), objc2_texture_attributes_raw))
 }
 
 ///|
 /// Raw form of `cv_open_gles_texture_cache_create`: the `CVReturn` (0 = success) and the result.
-pub fn cv_open_gles_texture_cache_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  eagl_context : @OpenGLES.EAGLContext,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_cache_create_status", b"CVOpenGLESTextureCacheCreate",
-  )
-  let objc2_v = objc2_st_cv_open_gles_texture_cache_create(
-    allocator?,
-    cache_attributes,
-    eagl_context,
-    texture_attributes,
-  )
+pub fn cv_open_gles_texture_cache_create_status(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, eagl_context : @OpenGLES.EAGLContext, texture_attributes : @CoreFoundation.CFDictionary?) -> (Int, @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_cache_create_status", b"CVOpenGLESTextureCacheCreate")
+  let objc2_v = objc2_st_cv_open_gles_texture_cache_create(allocator?=allocator, cache_attributes, eagl_context, texture_attributes)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -5384,42 +3775,17 @@ pub fn cv_open_gles_texture_cache_create_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreate(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gles_texture_cache_create_status` returns the raw code.
-pub fn cv_open_gles_texture_cache_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  cache_attributes : @CoreFoundation.CFDictionary?,
-  eagl_context : @OpenGLES.EAGLContext,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_cache_create", b"CVOpenGLESTextureCacheCreate",
-  )
-  let (objc2_s, objc2_v) = cv_open_gles_texture_cache_create_status(
-    allocator?,
-    cache_attributes,
-    eagl_context,
-    texture_attributes,
-  )
+pub fn cv_open_gles_texture_cache_create(allocator? : @CoreFoundation.CFAllocator, cache_attributes : @CoreFoundation.CFDictionary?, eagl_context : @OpenGLES.EAGLContext, texture_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CVOpenGLESTextureCache]? raise {
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_cache_create", b"CVOpenGLESTextureCacheCreate")
+  let (objc2_s, objc2_v) = cv_open_gles_texture_cache_create_status(allocator?=allocator, cache_attributes, eagl_context, texture_attributes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, texture_cache, source_image, texture_attributes)
-extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(
-  allocator : @CoreFoundation.CFAllocator,
-  texture_cache : CVOpenGLESTextureCache,
-  source_image : CVImageBuffer,
-  texture_attributes : @CoreFoundation.CFDictionary,
-  target : Int32,
-  internal_format : Int32,
-  width : Int32,
-  height : Int32,
-  format : Int32,
-  type_ : Int32,
-  plane_index : Int64,
-) -> CVOpenGLESTexture = "objc2_CVOpenGLESTextureCacheCreateTextureFromImage"
+extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(allocator : @CoreFoundation.CFAllocator, texture_cache : CVOpenGLESTextureCache, source_image : CVImageBuffer, texture_attributes : @CoreFoundation.CFDictionary, target : Int32, internal_format : Int32, width : Int32, height : Int32, format : Int32, type_ : Int32, plane_index : Int64) -> CVOpenGLESTexture = "objc2_CVOpenGLESTextureCacheCreateTextureFromImage"
 
-///|
 /// Creates a CVOpenGLESTexture object from an existing CVImageBuffer
 ///
 /// Parameters:
@@ -5465,19 +3831,7 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:_:_:_:)
-fn objc2_st_cv_open_gles_texture_cache_create_texture_from_image(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVOpenGLESTextureCache,
-  source_image : CVImageBuffer,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-  target : UInt32,
-  internal_format : Int32,
-  width : Int32,
-  height : Int32,
-  format : UInt32,
-  type_ : UInt32,
-  plane_index : UInt64,
-) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? {
+fn objc2_st_cv_open_gles_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVOpenGLESTextureCache, source_image : CVImageBuffer, texture_attributes : @CoreFoundation.CFDictionary?, target : UInt, internal_format : Int32, width : Int32, height : Int32, format : UInt, type_ : UInt, plane_index : UInt64) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -5486,54 +3840,14 @@ fn objc2_st_cv_open_gles_texture_cache_create_texture_from_image(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(
-      objc2_allocator_raw,
-      texture_cache,
-      source_image,
-      objc2_texture_attributes_raw,
-      target.reinterpret_as_int(),
-      internal_format,
-      width,
-      height,
-      format.reinterpret_as_int(),
-      type_.reinterpret_as_int(),
-      plane_index.reinterpret_as_int64(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cv_open_gles_texture_cache_create_texture_from_image(objc2_allocator_raw, texture_cache, source_image, objc2_texture_attributes_raw, target.reinterpret_as_int(), internal_format, width, height, format.reinterpret_as_int(), type_.reinterpret_as_int(), plane_index.reinterpret_as_int64()))
 }
 
 ///|
 /// Raw form of `cv_open_gles_texture_cache_create_texture_from_image`: the `CVReturn` (0 = success) and the result.
-pub fn cv_open_gles_texture_cache_create_texture_from_image_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVOpenGLESTextureCache,
-  source_image : CVImageBuffer,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-  target : UInt32,
-  internal_format : Int32,
-  width : Int32,
-  height : Int32,
-  format : UInt32,
-  type_ : UInt32,
-  plane_index : UInt64,
-) -> (Int32, @Objc2Runtime.CFRetained[CVOpenGLESTexture]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_cache_create_texture_from_image_status", b"CVOpenGLESTextureCacheCreateTextureFromImage",
-  )
-  let objc2_v = objc2_st_cv_open_gles_texture_cache_create_texture_from_image(
-    allocator?,
-    texture_cache,
-    source_image,
-    texture_attributes,
-    target,
-    internal_format,
-    width,
-    height,
-    format,
-    type_,
-    plane_index,
-  )
+pub fn cv_open_gles_texture_cache_create_texture_from_image_status(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVOpenGLESTextureCache, source_image : CVImageBuffer, texture_attributes : @CoreFoundation.CFDictionary?, target : UInt, internal_format : Int32, width : Int32, height : Int32, format : UInt, type_ : UInt, plane_index : UInt64) -> (Int, @Objc2Runtime.CFRetained[CVOpenGLESTexture]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_cache_create_texture_from_image_status", b"CVOpenGLESTextureCacheCreateTextureFromImage")
+  let objc2_v = objc2_st_cv_open_gles_texture_cache_create_texture_from_image(allocator?=allocator, texture_cache, source_image, texture_attributes, target, internal_format, width, height, format, type_, plane_index)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -5585,47 +3899,17 @@ pub fn cv_open_gles_texture_cache_create_texture_from_image_status(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecachecreatetexturefromimage(_:_:_:_:_:_:_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gles_texture_cache_create_texture_from_image_status` returns the raw code.
-pub fn cv_open_gles_texture_cache_create_texture_from_image(
-  allocator? : @CoreFoundation.CFAllocator,
-  texture_cache : CVOpenGLESTextureCache,
-  source_image : CVImageBuffer,
-  texture_attributes : @CoreFoundation.CFDictionary?,
-  target : UInt32,
-  internal_format : Int32,
-  width : Int32,
-  height : Int32,
-  format : UInt32,
-  type_ : UInt32,
-  plane_index : UInt64,
-) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? raise {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_cache_create_texture_from_image", b"CVOpenGLESTextureCacheCreateTextureFromImage",
-  )
-  let (objc2_s, objc2_v) = cv_open_gles_texture_cache_create_texture_from_image_status(
-    allocator?,
-    texture_cache,
-    source_image,
-    texture_attributes,
-    target,
-    internal_format,
-    width,
-    height,
-    format,
-    type_,
-    plane_index,
-  )
+pub fn cv_open_gles_texture_cache_create_texture_from_image(allocator? : @CoreFoundation.CFAllocator, texture_cache : CVOpenGLESTextureCache, source_image : CVImageBuffer, texture_attributes : @CoreFoundation.CFDictionary?, target : UInt, internal_format : Int32, width : Int32, height : Int32, format : UInt, type_ : UInt, plane_index : UInt64) -> @Objc2Runtime.CFRetained[CVOpenGLESTexture]? raise {
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_cache_create_texture_from_image", b"CVOpenGLESTextureCacheCreateTextureFromImage")
+  let (objc2_s, objc2_v) = cv_open_gles_texture_cache_create_texture_from_image_status(allocator?=allocator, texture_cache, source_image, texture_attributes, target, internal_format, width, height, format, type_, plane_index)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CVReturn, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(texture_cache)
-extern "C" fn objc2_ffi_cv_open_gles_texture_cache_flush(
-  texture_cache : CVOpenGLESTextureCache,
-  options : Int64,
-) -> Unit = "objc2_CVOpenGLESTextureCacheFlush"
+extern "C" fn objc2_ffi_cv_open_gles_texture_cache_flush(texture_cache : CVOpenGLESTextureCache, options : Int64) -> Unit = "objc2_CVOpenGLESTextureCacheFlush"
 
-///|
 /// Performs internal housekeeping/recycling operations
 ///
 /// This call must be made periodically to give the texture cache a chance to make OpenGLES calls
@@ -5639,789 +3923,465 @@ extern "C" fn objc2_ffi_cv_open_gles_texture_cache_flush(
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecacheflush(_:_:)
-pub fn cv_open_gles_texture_cache_flush(
-  texture_cache : CVOpenGLESTextureCache,
-  options : UInt64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cv_open_gles_texture_cache_flush", b"CVOpenGLESTextureCacheFlush",
-  )
-  objc2_ffi_cv_open_gles_texture_cache_flush(
-    texture_cache,
-    options.reinterpret_as_int64(),
-  )
+pub fn cv_open_gles_texture_cache_flush(texture_cache : CVOpenGLESTextureCache, options : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cv_open_gles_texture_cache_flush", b"CVOpenGLESTextureCacheFlush")
+  objc2_ffi_cv_open_gles_texture_cache_flush(texture_cache, options.reinterpret_as_int64())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvbufferpropagatedattachmentskey
 pub fn k_cv_buffer_propagated_attachments_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVBufferPropagatedAttachmentsKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVBufferPropagatedAttachmentsKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvbuffernonpropagatedattachmentskey
 pub fn k_cv_buffer_non_propagated_attachments_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVBufferNonPropagatedAttachmentsKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVBufferNonPropagatedAttachmentsKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvbuffermovietimekey
 pub fn k_cv_buffer_movie_time_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVBufferMovieTimeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVBufferMovieTimeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvbuffertimevaluekey
 pub fn k_cv_buffer_time_value_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVBufferTimeValueKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVBufferTimeValueKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvbuffertimescalekey
 pub fn k_cv_buffer_time_scale_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVBufferTimeScaleKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVBufferTimeScaleKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercgcolorspacekey
 pub fn k_cv_image_buffer_cg_color_space_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferCGColorSpaceKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferCGColorSpaceKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercleanaperturekey
 pub fn k_cv_image_buffer_clean_aperture_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercleanaperturewidthkey
 pub fn k_cv_image_buffer_clean_aperture_width_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureWidthKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureWidthKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercleanapertureheightkey
 pub fn k_cv_image_buffer_clean_aperture_height_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureHeightKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureHeightKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercleanaperturehorizontaloffsetkey
 pub fn k_cv_image_buffer_clean_aperture_horizontal_offset_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureHorizontalOffsetKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureHorizontalOffsetKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercleanapertureverticaloffsetkey
 pub fn k_cv_image_buffer_clean_aperture_vertical_offset_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureVerticalOffsetKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferCleanApertureVerticalOffsetKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferpreferredcleanaperturekey
 pub fn k_cv_image_buffer_preferred_clean_aperture_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferPreferredCleanApertureKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferPreferredCleanApertureKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferfieldcountkey
 pub fn k_cv_image_buffer_field_count_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferFieldCountKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferFieldCountKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferfielddetailkey
 pub fn k_cv_image_buffer_field_detail_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferfielddetailtemporaltopfirst
 pub fn k_cv_image_buffer_field_detail_temporal_top_first() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailTemporalTopFirst").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailTemporalTopFirst").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferfielddetailtemporalbottomfirst
 pub fn k_cv_image_buffer_field_detail_temporal_bottom_first() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailTemporalBottomFirst").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailTemporalBottomFirst").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferfielddetailspatialfirstlineearly
 pub fn k_cv_image_buffer_field_detail_spatial_first_line_early() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailSpatialFirstLineEarly").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailSpatialFirstLineEarly").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferfielddetailspatialfirstlinelate
 pub fn k_cv_image_buffer_field_detail_spatial_first_line_late() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailSpatialFirstLineLate").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferFieldDetailSpatialFirstLineLate").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferpixelaspectratiokey
 pub fn k_cv_image_buffer_pixel_aspect_ratio_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferPixelAspectRatioKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferPixelAspectRatioKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferpixelaspectratiohorizontalspacingkey
 pub fn k_cv_image_buffer_pixel_aspect_ratio_horizontal_spacing_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferPixelAspectRatioHorizontalSpacingKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferPixelAspectRatioHorizontalSpacingKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferpixelaspectratioverticalspacingkey
 pub fn k_cv_image_buffer_pixel_aspect_ratio_vertical_spacing_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferPixelAspectRatioVerticalSpacingKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferPixelAspectRatioVerticalSpacingKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaydimensionskey
 pub fn k_cv_image_buffer_display_dimensions_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayDimensionsKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayDimensionsKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaywidthkey
 pub fn k_cv_image_buffer_display_width_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayWidthKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayWidthKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplayheightkey
 pub fn k_cv_image_buffer_display_height_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayHeightKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayHeightKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffergammalevelkey
 pub fn k_cv_image_buffer_gamma_level_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferGammaLevelKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferGammaLevelKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffericcprofilekey
 pub fn k_cv_image_buffer_icc_profile_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferICCProfileKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferICCProfileKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferycbcrmatrixkey
 pub fn k_cv_image_buffer_y_cb_cr_matrix_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrixKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrixKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferycbcrmatrix_itu_r_709_2
 pub fn k_cv_image_buffer_y_cb_cr_matrix_itu_r_709_2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_ITU_R_709_2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_ITU_R_709_2").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferycbcrmatrix_itu_r_601_4
 pub fn k_cv_image_buffer_y_cb_cr_matrix_itu_r_601_4() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_ITU_R_601_4").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_ITU_R_601_4").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferycbcrmatrix_smpte_240m_1995
 pub fn k_cv_image_buffer_y_cb_cr_matrix_smpte_240_m_1995() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_SMPTE_240M_1995").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_SMPTE_240M_1995").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferycbcrmatrix_dci_p3
 pub fn k_cv_image_buffer_y_cb_cr_matrix_dci_p3() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_DCI_P3").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_DCI_P3").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferycbcrmatrix_p3_d65
 pub fn k_cv_image_buffer_y_cb_cr_matrix_p3_d65() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_P3_D65").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_P3_D65").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferycbcrmatrix_itu_r_2020
 pub fn k_cv_image_buffer_y_cb_cr_matrix_itu_r_2020() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_ITU_R_2020").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferYCbCrMatrix_ITU_R_2020").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercolorprimarieskey
 pub fn k_cv_image_buffer_color_primaries_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimariesKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimariesKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercolorprimaries_itu_r_709_2
 pub fn k_cv_image_buffer_color_primaries_itu_r_709_2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_ITU_R_709_2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_ITU_R_709_2").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercolorprimaries_ebu_3213
 pub fn k_cv_image_buffer_color_primaries_ebu_3213() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_EBU_3213").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_EBU_3213").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercolorprimaries_smpte_c
 pub fn k_cv_image_buffer_color_primaries_smpte_c() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_SMPTE_C").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_SMPTE_C").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercolorprimaries_p22
 pub fn k_cv_image_buffer_color_primaries_p22() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_P22").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_P22").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercolorprimaries_dci_p3
 pub fn k_cv_image_buffer_color_primaries_dci_p3() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_DCI_P3").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_DCI_P3").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercolorprimaries_p3_d65
 pub fn k_cv_image_buffer_color_primaries_p3_d65() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_P3_D65").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_P3_D65").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercolorprimaries_itu_r_2020
 pub fn k_cv_image_buffer_color_primaries_itu_r_2020() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_ITU_R_2020").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferColorPrimaries_ITU_R_2020").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunctionkey
 pub fn k_cv_image_buffer_transfer_function_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunctionKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunctionKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_itu_r_709_2
 pub fn k_cv_image_buffer_transfer_function_itu_r_709_2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_ITU_R_709_2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_ITU_R_709_2").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_smpte_240m_1995
 pub fn k_cv_image_buffer_transfer_function_smpte_240_m_1995() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_SMPTE_240M_1995").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_SMPTE_240M_1995").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_usegamma
 pub fn k_cv_image_buffer_transfer_function_use_gamma() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_UseGamma").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_UseGamma").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_ebu_3213
 pub fn k_cv_image_buffer_transfer_function_ebu_3213() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_EBU_3213").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_EBU_3213").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_smpte_c
 pub fn k_cv_image_buffer_transfer_function_smpte_c() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_SMPTE_C").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_SMPTE_C").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_srgb
 pub fn k_cv_image_buffer_transfer_function_s_rgb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_sRGB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_sRGB").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_itu_r_2020
 pub fn k_cv_image_buffer_transfer_function_itu_r_2020() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_ITU_R_2020").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_ITU_R_2020").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_smpte_st_428_1
 pub fn k_cv_image_buffer_transfer_function_smpte_st_428_1() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_SMPTE_ST_428_1").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_SMPTE_ST_428_1").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_smpte_st_2084_pq
 pub fn k_cv_image_buffer_transfer_function_smpte_st_2084_pq() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferTransferFunction_SMPTE_ST_2084_PQ",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_SMPTE_ST_2084_PQ").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_itu_r_2100_hlg
 pub fn k_cv_image_buffer_transfer_function_itu_r_2100_hlg() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_ITU_R_2100_HLG").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_ITU_R_2100_HLG").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffertransferfunction_linear
 pub fn k_cv_image_buffer_transfer_function_linear() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_Linear").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferTransferFunction_Linear").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocationtopfieldkey
 pub fn k_cv_image_buffer_chroma_location_top_field_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocationTopFieldKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocationTopFieldKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocationbottomfieldkey
 pub fn k_cv_image_buffer_chroma_location_bottom_field_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocationBottomFieldKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocationBottomFieldKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocation_left
 pub fn k_cv_image_buffer_chroma_location_left() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_Left").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_Left").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocation_center
 pub fn k_cv_image_buffer_chroma_location_center() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_Center").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_Center").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocation_topleft
 pub fn k_cv_image_buffer_chroma_location_top_left() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_TopLeft").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_TopLeft").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocation_top
 pub fn k_cv_image_buffer_chroma_location_top() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_Top").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_Top").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocation_bottomleft
 pub fn k_cv_image_buffer_chroma_location_bottom_left() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_BottomLeft").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_BottomLeft").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocation_bottom
 pub fn k_cv_image_buffer_chroma_location_bottom() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_Bottom").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_Bottom").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromalocation_dv420
 pub fn k_cv_image_buffer_chroma_location_dv420() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_DV420").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaLocation_DV420").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromasubsamplingkey
 pub fn k_cv_image_buffer_chroma_subsampling_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaSubsamplingKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaSubsamplingKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromasubsampling_420
 pub fn k_cv_image_buffer_chroma_subsampling_420() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaSubsampling_420").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaSubsampling_420").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromasubsampling_422
 pub fn k_cv_image_buffer_chroma_subsampling_422() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaSubsampling_422").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaSubsampling_422").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferchromasubsampling_411
 pub fn k_cv_image_buffer_chroma_subsampling_411() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferChromaSubsampling_411").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferChromaSubsampling_411").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferalphachannelisopaque
 pub fn k_cv_image_buffer_alpha_channel_is_opaque() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferAlphaChannelIsOpaque").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferAlphaChannelIsOpaque").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferalphachannelmodekey
 pub fn k_cv_image_buffer_alpha_channel_mode_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferAlphaChannelModeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferAlphaChannelModeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferalphachannelmode_straightalpha
 pub fn k_cv_image_buffer_alpha_channel_mode_straight_alpha() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferAlphaChannelMode_StraightAlpha").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferAlphaChannelMode_StraightAlpha").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferalphachannelmode_premultipliedalpha
 pub fn k_cv_image_buffer_alpha_channel_mode_premultiplied_alpha() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferAlphaChannelMode_PremultipliedAlpha",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferAlphaChannelMode_PremultipliedAlpha").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferpostdecodeprocessingsequencemetadatakey
 pub fn k_cv_image_buffer_post_decode_processing_sequence_metadata_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferPostDecodeProcessingSequenceMetadataKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferPostDecodeProcessingSequenceMetadataKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferpostdecodeprocessingframemetadatakey
 pub fn k_cv_image_buffer_post_decode_processing_frame_metadata_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferPostDecodeProcessingFrameMetadataKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferPostDecodeProcessingFrameMetadataKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffermasteringdisplaycolorvolumekey
 pub fn k_cv_image_buffer_mastering_display_color_volume_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferMasteringDisplayColorVolumeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferMasteringDisplayColorVolumeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffercontentlightlevelinfokey
 pub fn k_cv_image_buffer_content_light_level_info_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferContentLightLevelInfoKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferContentLightLevelInfoKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferambientviewingenvironmentkey
 pub fn k_cv_image_buffer_ambient_viewing_environment_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferAmbientViewingEnvironmentKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferAmbientViewingEnvironmentKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebuffersceneilluminationkey
 pub fn k_cv_image_buffer_scene_illumination_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferSceneIlluminationKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferSceneIlluminationKey").as_ptr()))
 }
 
 ///|
@@ -6431,11 +4391,7 @@ pub fn k_cv_image_buffer_scene_illumination_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferregionofinterestkey
 pub fn k_cv_image_buffer_region_of_interest_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferRegionOfInterestKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferRegionOfInterestKey").as_ptr()))
 }
 
 ///|
@@ -6460,31 +4416,19 @@ pub fn k_cv_image_buffer_region_of_interest_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferlogtransferfunctionkey
 pub fn k_cv_image_buffer_log_transfer_function_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferLogTransferFunctionKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferLogTransferFunctionKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferlogtransferfunction_applelog
 pub fn k_cv_image_buffer_log_transfer_function_apple_log() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferLogTransferFunction_AppleLog").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferLogTransferFunction_AppleLog").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferlogtransferfunction_applelog2
 pub fn k_cv_image_buffer_log_transfer_function_apple_log2() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferLogTransferFunction_AppleLog2").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferLogTransferFunction_AppleLog2").as_ptr()))
 }
 
 ///|
@@ -6500,11 +4444,7 @@ pub fn k_cv_image_buffer_log_transfer_function_apple_log2() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectanglekey
 pub fn k_cv_image_buffer_display_mask_rectangle_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangleKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangleKey").as_ptr()))
 }
 
 ///|
@@ -6512,13 +4452,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_key() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectangle_referencerasterwidthkey
 pub fn k_cv_image_buffer_display_mask_rectangle_reference_raster_width_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangle_ReferenceRasterWidthKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangle_ReferenceRasterWidthKey").as_ptr()))
 }
 
 ///|
@@ -6526,13 +4460,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_reference_raster_width_key() -> 
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectangle_referencerasterheightkey
 pub fn k_cv_image_buffer_display_mask_rectangle_reference_raster_height_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangle_ReferenceRasterHeightKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangle_ReferenceRasterHeightKey").as_ptr()))
 }
 
 ///|
@@ -6540,13 +4468,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_reference_raster_height_key() ->
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectangle_rectangleleftkey
 pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_left_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangle_RectangleLeftKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangle_RectangleLeftKey").as_ptr()))
 }
 
 ///|
@@ -6554,13 +4476,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_left_key() -> @CoreFou
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectangle_rectanglewidthkey
 pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_width_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangle_RectangleWidthKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangle_RectangleWidthKey").as_ptr()))
 }
 
 ///|
@@ -6568,13 +4484,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_width_key() -> @CoreFo
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectangle_rectangletopkey
 pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_top_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangle_RectangleTopKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangle_RectangleTopKey").as_ptr()))
 }
 
 ///|
@@ -6582,13 +4492,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_top_key() -> @CoreFoun
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectangle_rectangleheightkey
 pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_height_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangle_RectangleHeightKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangle_RectangleHeightKey").as_ptr()))
 }
 
 ///|
@@ -6606,13 +4510,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_rectangle_height_key() -> @CoreF
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectanglestereoleftkey
 pub fn k_cv_image_buffer_display_mask_rectangle_stereo_left_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangleStereoLeftKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangleStereoLeftKey").as_ptr()))
 }
 
 ///|
@@ -6630,13 +4528,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_stereo_left_key() -> @CoreFounda
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectanglestereorightkey
 pub fn k_cv_image_buffer_display_mask_rectangle_stereo_right_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangleStereoRightKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangleStereoRightKey").as_ptr()))
 }
 
 ///|
@@ -6644,13 +4536,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_stereo_right_key() -> @CoreFound
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectangle_leftedgepointskey
 pub fn k_cv_image_buffer_display_mask_rectangle_left_edge_points_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangle_LeftEdgePointsKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangle_LeftEdgePointsKey").as_ptr()))
 }
 
 ///|
@@ -6658,13 +4544,7 @@ pub fn k_cv_image_buffer_display_mask_rectangle_left_edge_points_key() -> @CoreF
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferdisplaymaskrectangle_rightedgepointskey
 pub fn k_cv_image_buffer_display_mask_rectangle_right_edge_points_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVImageBufferDisplayMaskRectangle_RightEdgePointsKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferDisplayMaskRectangle_RightEdgePointsKey").as_ptr()))
 }
 
 ///|
@@ -6675,195 +4555,115 @@ pub fn k_cv_image_buffer_display_mask_rectangle_right_edge_points_key() -> @Core
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvimagebufferhorizontaldisparityadjustmentkey
 pub fn k_cv_image_buffer_horizontal_disparity_adjustment_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVImageBufferHorizontalDisparityAdjustmentKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVImageBufferHorizontalDisparityAdjustmentKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferpixelformattypekey
 pub fn k_cv_pixel_buffer_pixel_format_type_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferPixelFormatTypeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferPixelFormatTypeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbuffermemoryallocatorkey
 pub fn k_cv_pixel_buffer_memory_allocator_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferMemoryAllocatorKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferMemoryAllocatorKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferwidthkey
 pub fn k_cv_pixel_buffer_width_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferWidthKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferWidthKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferheightkey
 pub fn k_cv_pixel_buffer_height_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferHeightKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferHeightKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferextendedpixelsleftkey
 pub fn k_cv_pixel_buffer_extended_pixels_left_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferExtendedPixelsLeftKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferExtendedPixelsLeftKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferextendedpixelstopkey
 pub fn k_cv_pixel_buffer_extended_pixels_top_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferExtendedPixelsTopKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferExtendedPixelsTopKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferextendedpixelsrightkey
 pub fn k_cv_pixel_buffer_extended_pixels_right_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferExtendedPixelsRightKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferExtendedPixelsRightKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferextendedpixelsbottomkey
 pub fn k_cv_pixel_buffer_extended_pixels_bottom_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferExtendedPixelsBottomKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferExtendedPixelsBottomKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferbytesperrowalignmentkey
 pub fn k_cv_pixel_buffer_bytes_per_row_alignment_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferBytesPerRowAlignmentKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferBytesPerRowAlignmentKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbuffercgbitmapcontextcompatibilitykey
 pub fn k_cv_pixel_buffer_cg_bitmap_context_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferCGBitmapContextCompatibilityKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferCGBitmapContextCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbuffercgimagecompatibilitykey
 pub fn k_cv_pixel_buffer_cg_image_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferCGImageCompatibilityKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferCGImageCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferopenglcompatibilitykey
 pub fn k_cv_pixel_buffer_open_gl_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferOpenGLCompatibilityKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferOpenGLCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferplanealignmentkey
 pub fn k_cv_pixel_buffer_plane_alignment_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferPlaneAlignmentKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferPlaneAlignmentKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferiosurfacepropertieskey
 pub fn k_cv_pixel_buffer_io_surface_properties_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfacePropertiesKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfacePropertiesKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferopenglescompatibilitykey
 pub fn k_cv_pixel_buffer_open_gles_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferOpenGLESCompatibilityKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferOpenGLESCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbuffermetalcompatibilitykey
 pub fn k_cv_pixel_buffer_metal_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferMetalCompatibilityKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferMetalCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferopengltexturecachecompatibilitykey
 pub fn k_cv_pixel_buffer_open_gl_texture_cache_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferOpenGLTextureCacheCompatibilityKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferOpenGLTextureCacheCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferopenglestexturecachecompatibilitykey
 pub fn k_cv_pixel_buffer_open_gles_texture_cache_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferOpenGLESTextureCacheCompatibilityKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferOpenGLESTextureCacheCompatibilityKey").as_ptr()))
 }
 
 ///|
@@ -6873,11 +4673,7 @@ pub fn k_cv_pixel_buffer_open_gles_texture_cache_compatibility_key() -> @CoreFou
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferversatilebayerkey_bayerpattern
 pub fn k_cv_pixel_buffer_versatile_bayer_key_bayer_pattern() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferVersatileBayerKey_BayerPattern").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferVersatileBayerKey_BayerPattern").as_ptr()))
 }
 
 ///|
@@ -6887,11 +4683,7 @@ pub fn k_cv_pixel_buffer_versatile_bayer_key_bayer_pattern() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_senselsitingoffsets
 pub fn k_cv_pixel_buffer_pro_res_raw_key_sensel_siting_offsets() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_SenselSitingOffsets").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_SenselSitingOffsets").as_ptr()))
 }
 
 ///|
@@ -6901,11 +4693,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_sensel_siting_offsets() -> @CoreFoundat
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_blacklevel
 pub fn k_cv_pixel_buffer_pro_res_raw_key_black_level() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_BlackLevel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_BlackLevel").as_ptr()))
 }
 
 ///|
@@ -6915,11 +4703,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_black_level() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_whitelevel
 pub fn k_cv_pixel_buffer_pro_res_raw_key_white_level() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_WhiteLevel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_WhiteLevel").as_ptr()))
 }
 
 ///|
@@ -6929,11 +4713,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_white_level() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_whitebalancecct
 pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_cct() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_WhiteBalanceCCT").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_WhiteBalanceCCT").as_ptr()))
 }
 
 ///|
@@ -6943,13 +4723,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_cct() -> @CoreFoundation.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_whitebalanceredfactor
 pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_red_factor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferProResRAWKey_WhiteBalanceRedFactor",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_WhiteBalanceRedFactor").as_ptr()))
 }
 
 ///|
@@ -6959,13 +4733,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_red_factor() -> @CoreFoun
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_whitebalancebluefactor
 pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_blue_factor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferProResRAWKey_WhiteBalanceBlueFactor",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_WhiteBalanceBlueFactor").as_ptr()))
 }
 
 ///|
@@ -6975,11 +4743,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_white_balance_blue_factor() -> @CoreFou
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_colormatrix
 pub fn k_cv_pixel_buffer_pro_res_raw_key_color_matrix() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_ColorMatrix").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_ColorMatrix").as_ptr()))
 }
 
 ///|
@@ -6989,11 +4753,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_color_matrix() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_gainfactor
 pub fn k_cv_pixel_buffer_pro_res_raw_key_gain_factor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_GainFactor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_GainFactor").as_ptr()))
 }
 
 ///|
@@ -7003,11 +4763,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_gain_factor() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_recommendedcrop
 pub fn k_cv_pixel_buffer_pro_res_raw_key_recommended_crop() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_RecommendedCrop").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_RecommendedCrop").as_ptr()))
 }
 
 ///|
@@ -7017,11 +4773,7 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_recommended_crop() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferproresrawkey_metadataextension
 pub fn k_cv_pixel_buffer_pro_res_raw_key_metadata_extension() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_MetadataExtension").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferProResRAWKey_MetadataExtension").as_ptr()))
 }
 
 ///|
@@ -7031,557 +4783,325 @@ pub fn k_cv_pixel_buffer_pro_res_raw_key_metadata_extension() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferiosurfacepurgeablekey
 pub fn k_cv_pixel_buffer_io_surface_purgeable_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfacePurgeableKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfacePurgeableKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferiosurfaceopengltexturecompatibilitykey
 pub fn k_cv_pixel_buffer_io_surface_open_gl_texture_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferIOSurfaceOpenGLTextureCompatibilityKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfaceOpenGLTextureCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferiosurfaceopenglfbocompatibilitykey
 pub fn k_cv_pixel_buffer_io_surface_open_glfbo_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferIOSurfaceOpenGLFBOCompatibilityKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfaceOpenGLFBOCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferiosurfacecoreanimationcompatibilitykey
 pub fn k_cv_pixel_buffer_io_surface_core_animation_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferIOSurfaceCoreAnimationCompatibilityKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfaceCoreAnimationCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferiosurfaceopenglestexturecompatibilitykey
 pub fn k_cv_pixel_buffer_io_surface_open_gles_texture_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferIOSurfaceOpenGLESTextureCompatibilityKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfaceOpenGLESTextureCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferiosurfaceopenglesfbocompatibilitykey
 pub fn k_cv_pixel_buffer_io_surface_open_glesfbo_compatibility_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVPixelBufferIOSurfaceOpenGLESFBOCompatibilityKey",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferIOSurfaceOpenGLESFBOCompatibilityKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferpoolminimumbuffercountkey
 pub fn k_cv_pixel_buffer_pool_minimum_buffer_count_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferPoolMinimumBufferCountKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferPoolMinimumBufferCountKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferpoolmaximumbufferagekey
 pub fn k_cv_pixel_buffer_pool_maximum_buffer_age_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferPoolMaximumBufferAgeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferPoolMaximumBufferAgeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferpoolallocationthresholdkey
 pub fn k_cv_pixel_buffer_pool_allocation_threshold_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferPoolAllocationThresholdKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferPoolAllocationThresholdKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelbufferpoolfreebuffernotification
 pub fn k_cv_pixel_buffer_pool_free_buffer_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelBufferPoolFreeBufferNotification").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelBufferPoolFreeBufferNotification").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopenglbufferwidth
 pub fn k_cv_open_gl_buffer_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLBufferWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLBufferWidth").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopenglbufferheight
 pub fn k_cv_open_gl_buffer_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLBufferHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLBufferHeight").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopenglbuffertarget
 pub fn k_cv_open_gl_buffer_target() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLBufferTarget").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLBufferTarget").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopenglbufferinternalformat
 pub fn k_cv_open_gl_buffer_internal_format() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLBufferInternalFormat").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLBufferInternalFormat").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopenglbuffermaximummipmaplevel
 pub fn k_cv_open_gl_buffer_maximum_mipmap_level() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLBufferMaximumMipmapLevel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLBufferMaximumMipmapLevel").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopenglbufferpoolminimumbuffercountkey
 pub fn k_cv_open_gl_buffer_pool_minimum_buffer_count_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLBufferPoolMinimumBufferCountKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLBufferPoolMinimumBufferCountKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopenglbufferpoolmaximumbufferagekey
 pub fn k_cv_open_gl_buffer_pool_maximum_buffer_age_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLBufferPoolMaximumBufferAgeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLBufferPoolMaximumBufferAgeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopengltexturecachechromasamplingmodekey
 pub fn k_cv_open_gl_texture_cache_chroma_sampling_mode_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLTextureCacheChromaSamplingModeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLTextureCacheChromaSamplingModeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopengltexturecachechromasamplingmodeautomatic
 pub fn k_cv_open_gl_texture_cache_chroma_sampling_mode_automatic() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVOpenGLTextureCacheChromaSamplingModeAutomatic",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLTextureCacheChromaSamplingModeAutomatic").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopengltexturecachechromasamplingmodehighestquality
 pub fn k_cv_open_gl_texture_cache_chroma_sampling_mode_highest_quality() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVOpenGLTextureCacheChromaSamplingModeHighestQuality",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLTextureCacheChromaSamplingModeHighestQuality").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopengltexturecachechromasamplingmodebestperformance
 pub fn k_cv_open_gl_texture_cache_chroma_sampling_mode_best_performance() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCVOpenGLTextureCacheChromaSamplingModeBestPerformance",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLTextureCacheChromaSamplingModeBestPerformance").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatname
 pub fn k_cv_pixel_format_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatName").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatconstant
 pub fn k_cv_pixel_format_constant() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatConstant").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatConstant").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcodectype
 pub fn k_cv_pixel_format_codec_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatCodecType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatCodecType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatfourcc
 pub fn k_cv_pixel_format_four_cc() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatFourCC").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatFourCC").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcontainsalpha
 pub fn k_cv_pixel_format_contains_alpha() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsAlpha").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsAlpha").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcontainsycbcr
 pub fn k_cv_pixel_format_contains_y_cb_cr() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsYCbCr").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsYCbCr").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcontainsrgb
 pub fn k_cv_pixel_format_contains_rgb() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsRGB").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsRGB").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcontainsgrayscale
 pub fn k_cv_pixel_format_contains_grayscale() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsGrayscale").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsGrayscale").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcontainssenselarray
 pub fn k_cv_pixel_format_contains_sensel_array() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsSenselArray").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatContainsSenselArray").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcomponentrange
 pub fn k_cv_pixel_format_component_range() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatComponentRange").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatComponentRange").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcomponentrange_videorange
 pub fn k_cv_pixel_format_component_range_video_range() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatComponentRange_VideoRange").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatComponentRange_VideoRange").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcomponentrange_fullrange
 pub fn k_cv_pixel_format_component_range_full_range() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatComponentRange_FullRange").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatComponentRange_FullRange").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcomponentrange_widerange
 pub fn k_cv_pixel_format_component_range_wide_range() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatComponentRange_WideRange").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatComponentRange_WideRange").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatplanes
 pub fn k_cv_pixel_format_planes() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatPlanes").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatPlanes").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatblockwidth
 pub fn k_cv_pixel_format_block_width() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatBlockWidth").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatBlockWidth").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatblockheight
 pub fn k_cv_pixel_format_block_height() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatBlockHeight").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatBlockHeight").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatbitsperblock
 pub fn k_cv_pixel_format_bits_per_block() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatBitsPerBlock").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatBitsPerBlock").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatbitspercomponent
 pub fn k_cv_pixel_format_bits_per_component() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatBitsPerComponent").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatBitsPerComponent").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatblockhorizontalalignment
 pub fn k_cv_pixel_format_block_horizontal_alignment() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatBlockHorizontalAlignment").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatBlockHorizontalAlignment").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatblockverticalalignment
 pub fn k_cv_pixel_format_block_vertical_alignment() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatBlockVerticalAlignment").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatBlockVerticalAlignment").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatblackblock
 pub fn k_cv_pixel_format_black_block() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatBlackBlock").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatBlackBlock").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformathorizontalsubsampling
 pub fn k_cv_pixel_format_horizontal_subsampling() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatHorizontalSubsampling").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatHorizontalSubsampling").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatverticalsubsampling
 pub fn k_cv_pixel_format_vertical_subsampling() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatVerticalSubsampling").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatVerticalSubsampling").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatopenglformat
 pub fn k_cv_pixel_format_open_gl_format() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLFormat").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLFormat").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatopengltype
 pub fn k_cv_pixel_format_open_gl_type() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLType").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLType").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatopenglinternalformat
 pub fn k_cv_pixel_format_open_gl_internal_format() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLInternalFormat").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLInternalFormat").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcgbitmapinfo
 pub fn k_cv_pixel_format_cg_bitmap_info() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatCGBitmapInfo").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatCGBitmapInfo").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatqdcompatibility
 pub fn k_cv_pixel_format_qd_compatibility() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatQDCompatibility").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatQDCompatibility").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcgbitmapcontextcompatibility
 pub fn k_cv_pixel_format_cg_bitmap_context_compatibility() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatCGBitmapContextCompatibility").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatCGBitmapContextCompatibility").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatcgimagecompatibility
 pub fn k_cv_pixel_format_cg_image_compatibility() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatCGImageCompatibility").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatCGImageCompatibility").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatopenglcompatibility
 pub fn k_cv_pixel_format_open_gl_compatibility() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLCompatibility").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLCompatibility").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatopenglescompatibility
 pub fn k_cv_pixel_format_open_gles_compatibility() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLESCompatibility").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatOpenGLESCompatibility").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvpixelformatfillextendedpixelscallback
 pub fn k_cv_pixel_format_fill_extended_pixels_callback() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVPixelFormatFillExtendedPixelsCallback").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVPixelFormatFillExtendedPixelsCallback").as_ptr()))
 }
 
 ///|
@@ -7589,11 +5109,7 @@ pub fn k_cv_pixel_format_fill_extended_pixels_callback() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvmetaltextureusage
 pub fn k_cv_metal_texture_usage() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVMetalTextureUsage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVMetalTextureUsage").as_ptr()))
 }
 
 ///|
@@ -7601,88 +5117,38 @@ pub fn k_cv_metal_texture_usage() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvmetaltexturestoragemode
 pub fn k_cv_metal_texture_storage_mode() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVMetalTextureStorageMode").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVMetalTextureStorageMode").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvmetaltexturecachemaximumtextureagekey
 pub fn k_cv_metal_texture_cache_maximum_texture_age_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVMetalTextureCacheMaximumTextureAgeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVMetalTextureCacheMaximumTextureAgeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvmetalbuffercachemaximumbufferagekey
 pub fn k_cv_metal_buffer_cache_maximum_buffer_age_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVMetalBufferCacheMaximumBufferAgeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVMetalBufferCacheMaximumBufferAgeKey").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corevideo/kcvopenglestexturecachemaximumtextureagekey
 pub fn k_cv_open_gles_texture_cache_maximum_texture_age_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCVOpenGLESTextureCacheMaximumTextureAgeKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCVOpenGLESTextureCacheMaximumTextureAgeKey").as_ptr()))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr_ffi(
-  invoke : FuncRef[
-    (
-      (
-        CVDisplayLink,
-        @Objc2Runtime.Ptr,
-        @Objc2Runtime.Ptr,
-        Int64,
-        @Objc2Runtime.Ptr,
-      ) -> Int32,
-      CVDisplayLink,
-      @Objc2Runtime.Ptr,
-      @Objc2Runtime.Ptr,
-      Int64,
-      @Objc2Runtime.Ptr,
-    ) -> Int32,
-  ],
-  closure : (
-    CVDisplayLink,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    Int64,
-    @Objc2Runtime.Ptr,
-  ) -> Int32,
+  invoke : FuncRef[(((CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> Int), CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> Int],
+  closure : (CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> Int,
 ) -> @Objc2Runtime.NullableObject = "objc2_cv_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr(
-  f : (
-    CVDisplayLink,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    Int64,
-    @Objc2Runtime.Ptr,
-  ) -> Int32,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr_ffi(
-      fn(g, x0, x1, x2, x3, x4) { g(x0, x1, x2, x3, x4) },
-      f,
-    ),
-  )
+fn objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr(f : (CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, Int64, @Objc2Runtime.Ptr) -> Int) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr_ffi(fn(g, x0, x1, x2, x3, x4) { g(x0, x1, x2, x3, x4) }, f))
 }
 
 ///|
@@ -7701,24 +5167,15 @@ fn objc2_blk_i32_of_oCVDisplayLink_ptr_ptr_u64_ptr(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetcurrentcgdisplay(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_status` returns the raw code.
-pub fn CVDisplayLink::set_current_cg_display(
-  self : CVDisplayLink,
-  display_id : UInt32,
-) -> Unit raise {
+pub fn CVDisplayLink::set_current_cg_display(self : CVDisplayLink, display_id : UInt) -> Unit raise {
   cv_display_link_set_current_cg_display(self, display_id)
 }
 
 ///|
 /// Method form of `cv_display_link_set_current_cg_display_from_open_gl_context`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_current_cg_display_from_open_gl_context_status` returns the raw code.
-pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(
-  self : CVDisplayLink,
-  cgl_context : @OpenGL.CGLContextObj,
-  cgl_pixel_format : @OpenGL.CGLPixelFormatObj,
-) -> Unit raise {
-  cv_display_link_set_current_cg_display_from_open_gl_context(
-    self, cgl_context, cgl_pixel_format,
-  )
+pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(self : CVDisplayLink, cgl_context : @OpenGL.CGLContextObj, cgl_pixel_format : @OpenGL.CGLPixelFormatObj) -> Unit raise {
+  cv_display_link_set_current_cg_display_from_open_gl_context(self, cgl_context, cgl_pixel_format)
 }
 
 ///|
@@ -7733,20 +5190,14 @@ pub fn CVDisplayLink::set_current_cg_display_from_open_gl_context(
 /// Returns: CGDirectDisplayID
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetcurrentcgdisplay(_:)
-pub fn CVDisplayLink::current_cg_display(
-  self : CVDisplayLink,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn CVDisplayLink::current_cg_display(self : CVDisplayLink) -> UInt raise @Objc2Runtime.CocoaError {
   cv_display_link_get_current_cg_display(self)
 }
 
 ///|
 /// Method form of `cv_display_link_set_output_callback`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_output_callback_status` returns the raw code.
-pub fn CVDisplayLink::set_output_callback(
-  self : CVDisplayLink,
-  callback : @Objc2Runtime.Ptr,
-  user_info : @Objc2Runtime.Ptr,
-) -> Unit raise {
+pub fn CVDisplayLink::set_output_callback(self : CVDisplayLink, callback : @Objc2Runtime.Ptr, user_info : @Objc2Runtime.Ptr) -> Unit raise {
   cv_display_link_set_output_callback(self, callback, user_info)
 }
 
@@ -7763,26 +5214,14 @@ pub fn CVDisplayLink::set_output_callback(
 /// Returns: CVReturn. kCVReturnSuccess if successful.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinksetoutputhandler(_:_:)
-pub fn CVDisplayLink::set_output_handler(
-  self : CVDisplayLink,
-  handler : (
-    CVDisplayLink,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-    UInt64,
-    @Objc2Runtime.Ptr,
-  ) -> Int32,
-) -> Unit raise {
+pub fn CVDisplayLink::set_output_handler(self : CVDisplayLink, handler : (CVDisplayLink, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr, UInt64, @Objc2Runtime.Ptr) -> Int) -> Unit raise {
   cv_display_link_set_output_handler(self, handler)
 }
 
 ///|
 /// Method form of `cv_display_link_set_output_handler_raw`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_set_output_handler_raw_status` returns the raw code.
-pub fn CVDisplayLink::set_output_handler_raw(
-  self : CVDisplayLink,
-  handler : @Objc2Runtime.Block,
-) -> Unit raise {
+pub fn CVDisplayLink::set_output_handler_raw(self : CVDisplayLink, handler : @Objc2Runtime.Block) -> Unit raise {
   cv_display_link_set_output_handler_raw(self, handler)
 }
 
@@ -7812,9 +5251,7 @@ pub fn CVDisplayLink::stop(self : CVDisplayLink) -> Unit raise {
 /// Returns: A CVTime struct that holds the nominal refresh period.    This value may be indefinite.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetnominaloutputvideorefreshperiod(_:)
-pub fn CVDisplayLink::nominal_output_video_refresh_period(
-  self : CVDisplayLink,
-) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
+pub fn CVDisplayLink::nominal_output_video_refresh_period(self : CVDisplayLink) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
   cv_display_link_get_nominal_output_video_refresh_period(self)
 }
 
@@ -7830,17 +5267,13 @@ pub fn CVDisplayLink::nominal_output_video_refresh_period(
 /// Returns: A CVTime struct that holds the latency.   This value may be indefinite.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvdisplaylinkgetoutputvideolatency(_:)
-pub fn CVDisplayLink::output_video_latency(
-  self : CVDisplayLink,
-) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
+pub fn CVDisplayLink::output_video_latency(self : CVDisplayLink) -> (Int64, Int32, Int32) raise @Objc2Runtime.CocoaError {
   cv_display_link_get_output_video_latency(self)
 }
 
 ///|
 /// Method form of `cv_display_link_get_actual_output_video_refresh_period`.
-pub fn CVDisplayLink::actual_output_video_refresh_period(
-  self : CVDisplayLink,
-) -> Double {
+pub fn CVDisplayLink::actual_output_video_refresh_period(self : CVDisplayLink) -> Double {
   cv_display_link_get_actual_output_video_refresh_period(self)
 }
 
@@ -7853,21 +5286,14 @@ pub fn CVDisplayLink::is_running(self : CVDisplayLink) -> Bool {
 ///|
 /// Method form of `cv_display_link_get_current_time`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_get_current_time_status` returns the raw code.
-pub fn CVDisplayLink::current_time(
-  self : CVDisplayLink,
-  out_time : @Objc2Runtime.Ptr,
-) -> Unit raise {
+pub fn CVDisplayLink::current_time(self : CVDisplayLink, out_time : @Objc2Runtime.Ptr) -> Unit raise {
   cv_display_link_get_current_time(self, out_time)
 }
 
 ///|
 /// Method form of `cv_display_link_translate_time`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_display_link_translate_time_status` returns the raw code.
-pub fn CVDisplayLink::translate_time(
-  self : CVDisplayLink,
-  in_time : @Objc2Runtime.Ptr,
-  out_time : @Objc2Runtime.Ptr,
-) -> Unit raise {
+pub fn CVDisplayLink::translate_time(self : CVDisplayLink, in_time : @Objc2Runtime.Ptr, out_time : @Objc2Runtime.Ptr) -> Unit raise {
   cv_display_link_translate_time(self, in_time, out_time)
 }
 
@@ -7885,12 +5311,7 @@ pub fn CVDisplayLink::translate_time(
 ///   a single mode at a time.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffersetattachment(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] CVBuffer::set_attachment(
-  self : CVBuffer,
-  key : S,
-  value : S2,
-  attachment_mode : CVAttachmentMode,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] CVBuffer::set_attachment(self : CVBuffer, key : S, value : S2, attachment_mode : CVAttachmentMode) -> Unit {
   let key = key.as_cfstring()
   let value = value.as_cftype()
   cv_buffer_set_attachment(self, key, value, attachment_mode)
@@ -7912,21 +5333,14 @@ pub fn[S : @CoreFoundation.AsCFString, S2 : @Objc2Runtime.IsCFType] CVBuffer::se
 /// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffergetattachment(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CVBuffer::attachment(
-  self : CVBuffer,
-  key : S,
-  attachment_mode : Ref[CVAttachmentMode]?,
-) -> CFType? {
+pub fn[S : @CoreFoundation.AsCFString] CVBuffer::attachment(self : CVBuffer, key : S, attachment_mode : Ref[CVAttachmentMode]?) -> CFType? {
   let key = key.as_cfstring()
   cv_buffer_get_attachment(self, key, attachment_mode)
 }
 
 ///|
 /// Method form of `cv_buffer_remove_attachment`.
-pub fn[S : @CoreFoundation.AsCFString] CVBuffer::remove_attachment(
-  self : CVBuffer,
-  key : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFString] CVBuffer::remove_attachment(self : CVBuffer, key : S) -> Unit {
   let key = key.as_cfstring()
   cv_buffer_remove_attachment(self, key)
 }
@@ -7952,10 +5366,7 @@ pub fn CVBuffer::remove_all_attachments(self : CVBuffer) -> Unit {
 /// Deprecated: macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffergetattachments(_:_:)
-pub fn CVBuffer::attachments(
-  self : CVBuffer,
-  attachment_mode : CVAttachmentMode,
-) -> @CoreFoundation.CFDictionary? {
+pub fn CVBuffer::attachments(self : CVBuffer, attachment_mode : CVAttachmentMode) -> @CoreFoundation.CFDictionary? {
   cv_buffer_get_attachments(self, attachment_mode)
 }
 
@@ -7969,21 +5380,14 @@ pub fn CVBuffer::attachments(
 /// - `buffer`: Target CVBuffer object.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffersetattachments(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] CVBuffer::set_attachments(
-  self : CVBuffer,
-  the_attachments : S,
-  attachment_mode : CVAttachmentMode,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] CVBuffer::set_attachments(self : CVBuffer, the_attachments : S, attachment_mode : CVAttachmentMode) -> Unit {
   let the_attachments = the_attachments.as_cfdictionary()
   cv_buffer_set_attachments(self, the_attachments, attachment_mode)
 }
 
 ///|
 /// Method form of `cv_buffer_propagate_attachments`.
-pub fn CVBuffer::propagate_attachments(
-  self : CVBuffer,
-  destination_buffer : CVBuffer,
-) -> Unit {
+pub fn CVBuffer::propagate_attachments(self : CVBuffer, destination_buffer : CVBuffer) -> Unit {
   cv_buffer_propagate_attachments(self, destination_buffer)
 }
 
@@ -7999,10 +5403,7 @@ pub fn CVBuffer::propagate_attachments(
 /// Returns: A CFDictionary with all buffer attachments identified by their keys. If no attachment is present or invalid attachment mode,   returns NULL
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffercopyattachments(_:_:)
-pub fn CVBuffer::copy_attachments(
-  self : CVBuffer,
-  attachment_mode : CVAttachmentMode,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn CVBuffer::copy_attachments(self : CVBuffer, attachment_mode : CVAttachmentMode) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   cv_buffer_copy_attachments(self, attachment_mode)
 }
 
@@ -8020,21 +5421,14 @@ pub fn CVBuffer::copy_attachments(
 /// Returns: If found the attachment object, return the value; otherwize, return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvbuffercopyattachment(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CVBuffer::copy_attachment(
-  self : CVBuffer,
-  key : S,
-  attachment_mode : Ref[CVAttachmentMode]?,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @CoreFoundation.AsCFString] CVBuffer::copy_attachment(self : CVBuffer, key : S, attachment_mode : Ref[CVAttachmentMode]?) -> @Objc2Runtime.CFRetained[CFType]? {
   let key = key.as_cfstring()
   cv_buffer_copy_attachment(self, key, attachment_mode)
 }
 
 ///|
 /// Method form of `cv_buffer_has_attachment`.
-pub fn[S : @CoreFoundation.AsCFString] CVBuffer::has_attachment(
-  self : CVBuffer,
-  key : S,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFString] CVBuffer::has_attachment(self : CVBuffer, key : S) -> Bool {
   let key = key.as_cfstring()
   cv_buffer_has_attachment(self, key)
 }
@@ -8050,9 +5444,7 @@ pub fn[S : @CoreFoundation.AsCFString] CVBuffer::has_attachment(
 /// Returns zero size if called with a non-CVImageBufferRef type or NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebuffergetencodedsize(_:)
-pub fn CVImageBuffer::encoded_size(
-  self : CVImageBuffer,
-) -> @CoreFoundation.CGSize {
+pub fn CVImageBuffer::encoded_size(self : CVImageBuffer) -> @CoreFoundation.CGSize {
   cv_image_buffer_get_encoded_size(self)
 }
 
@@ -8068,9 +5460,7 @@ pub fn CVImageBuffer::encoded_size(
 /// Returns zero size if called with a non-CVImageBufferRef type or NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebuffergetdisplaysize(_:)
-pub fn CVImageBuffer::display_size(
-  self : CVImageBuffer,
-) -> @CoreFoundation.CGSize {
+pub fn CVImageBuffer::display_size(self : CVImageBuffer) -> @CoreFoundation.CGSize {
   cv_image_buffer_get_display_size(self)
 }
 
@@ -8089,9 +5479,7 @@ pub fn CVImageBuffer::display_size(
 /// Returns zero rect if called with a non-CVImageBufferRef type or NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvimagebuffergetcleanrect(_:)
-pub fn CVImageBuffer::clean_rect(
-  self : CVImageBuffer,
-) -> @CoreFoundation.CGRect {
+pub fn CVImageBuffer::clean_rect(self : CVImageBuffer) -> @CoreFoundation.CGRect {
   cv_image_buffer_get_clean_rect(self)
 }
 
@@ -8103,9 +5491,7 @@ pub fn CVImageBuffer::is_flipped(self : CVImageBuffer) -> Bool {
 
 ///|
 /// Method form of `cv_image_buffer_get_color_space`.
-pub fn CVImageBuffer::color_space(
-  self : CVImageBuffer,
-) -> @CoreGraphics.CGColorSpace {
+pub fn CVImageBuffer::color_space(self : CVImageBuffer) -> @CoreGraphics.CGColorSpace {
   cv_image_buffer_get_color_space(self)
 }
 
@@ -8124,10 +5510,7 @@ pub fn CVImageBuffer::color_space(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferlockbaseaddress(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_lock_base_address_status` returns the raw code.
-pub fn CVPixelBuffer::lock_base_address(
-  self : CVPixelBuffer,
-  lock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags],
-) -> Unit raise @Objc2Runtime.StatusError {
+pub fn CVPixelBuffer::lock_base_address(self : CVPixelBuffer, lock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError {
   cv_pixel_buffer_lock_base_address(self, lock_flags)
 }
 
@@ -8144,10 +5527,7 @@ pub fn CVPixelBuffer::lock_base_address(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferunlockbaseaddress(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_unlock_base_address_status` returns the raw code.
-pub fn CVPixelBuffer::unlock_base_address(
-  self : CVPixelBuffer,
-  unlock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags],
-) -> Unit raise @Objc2Runtime.StatusError {
+pub fn CVPixelBuffer::unlock_base_address(self : CVPixelBuffer, unlock_flags : @Objc2Runtime.Bitflags[CVPixelBufferLockFlags]) -> Unit raise @Objc2Runtime.StatusError {
   cv_pixel_buffer_unlock_base_address(self, unlock_flags)
 }
 
@@ -8189,7 +5569,7 @@ pub fn CVPixelBuffer::height(self : CVPixelBuffer) -> UInt64 {
 /// Returns: OSType identifying the pixel format by its type.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetpixelformattype(_:)
-pub fn CVPixelBuffer::pixel_format_type(self : CVPixelBuffer) -> UInt32 {
+pub fn CVPixelBuffer::pixel_format_type(self : CVPixelBuffer) -> UInt {
   cv_pixel_buffer_get_pixel_format_type(self)
 }
 
@@ -8262,10 +5642,7 @@ pub fn CVPixelBuffer::plane_count(self : CVPixelBuffer) -> UInt64 {
 /// Returns: Width in pixels, or 0 for non-planar CVPixelBufferRefs.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetwidthofplane(_:_:)
-pub fn CVPixelBuffer::width_of_plane(
-  self : CVPixelBuffer,
-  plane_index : UInt64,
-) -> UInt64 {
+pub fn CVPixelBuffer::width_of_plane(self : CVPixelBuffer, plane_index : UInt64) -> UInt64 {
   cv_pixel_buffer_get_width_of_plane(self, plane_index)
 }
 
@@ -8283,10 +5660,7 @@ pub fn CVPixelBuffer::width_of_plane(
 /// Returns: Height in pixels, or 0 for non-planar CVPixelBufferRefs.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetheightofplane(_:_:)
-pub fn CVPixelBuffer::height_of_plane(
-  self : CVPixelBuffer,
-  plane_index : UInt64,
-) -> UInt64 {
+pub fn CVPixelBuffer::height_of_plane(self : CVPixelBuffer, plane_index : UInt64) -> UInt64 {
   cv_pixel_buffer_get_height_of_plane(self, plane_index)
 }
 
@@ -8305,10 +5679,7 @@ pub fn CVPixelBuffer::height_of_plane(
 /// Returns: Base address of the plane, or NULL for non-planar CVPixelBufferRefs.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetbaseaddressofplane(_:_:)
-pub fn CVPixelBuffer::base_address_of_plane(
-  self : CVPixelBuffer,
-  plane_index : UInt64,
-) -> @Objc2Runtime.Ptr {
+pub fn CVPixelBuffer::base_address_of_plane(self : CVPixelBuffer, plane_index : UInt64) -> @Objc2Runtime.Ptr {
   cv_pixel_buffer_get_base_address_of_plane(self, plane_index)
 }
 
@@ -8326,10 +5697,7 @@ pub fn CVPixelBuffer::base_address_of_plane(
 /// Returns: Row bytes of the plane, or NULL for non-planar CVPixelBufferRefs.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetbytesperrowofplane(_:_:)
-pub fn CVPixelBuffer::bytes_per_row_of_plane(
-  self : CVPixelBuffer,
-  plane_index : UInt64,
-) -> UInt64 {
+pub fn CVPixelBuffer::bytes_per_row_of_plane(self : CVPixelBuffer, plane_index : UInt64) -> UInt64 {
   cv_pixel_buffer_get_bytes_per_row_of_plane(self, plane_index)
 }
 
@@ -8348,18 +5716,14 @@ pub fn CVPixelBuffer::bytes_per_row_of_plane(
 /// - `extraRowsOnBottom`: Returns the pixel row padding to the bottom. May be NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetextendedpixels(_:_:_:_:_:)
-pub fn CVPixelBuffer::extended_pixels(
-  self : CVPixelBuffer,
-) -> (UInt64, UInt64, UInt64, UInt64) {
+pub fn CVPixelBuffer::extended_pixels(self : CVPixelBuffer) -> (UInt64, UInt64, UInt64, UInt64) {
   cv_pixel_buffer_get_extended_pixels(self)
 }
 
 ///|
 /// Method form of `cv_pixel_buffer_fill_extended_pixels`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_pixel_buffer_fill_extended_pixels_status` returns the raw code.
-pub fn CVPixelBuffer::fill_extended_pixels(
-  self : CVPixelBuffer,
-) -> Unit raise @Objc2Runtime.StatusError {
+pub fn CVPixelBuffer::fill_extended_pixels(self : CVPixelBuffer) -> Unit raise @Objc2Runtime.StatusError {
   cv_pixel_buffer_fill_extended_pixels(self)
 }
 
@@ -8373,9 +5737,7 @@ pub fn CVPixelBuffer::fill_extended_pixels(
 /// - `pixelBuffer`: Target PixelBuffer.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffercopycreationattributes(_:)
-pub fn CVPixelBuffer::copy_creation_attributes(
-  self : CVPixelBuffer,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn CVPixelBuffer::copy_creation_attributes(self : CVPixelBuffer) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   cv_pixel_buffer_copy_creation_attributes(self)
 }
 
@@ -8388,10 +5750,7 @@ pub fn CVPixelBuffer::copy_creation_attributes(
 /// - `attributes`: Creation attributes which pixel buffer should have.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferiscompatiblewithattributes(_:_:)
-pub fn CVPixelBuffer::is_compatible_with_attributes(
-  self : CVPixelBuffer,
-  attributes : @CoreFoundation.CFDictionary?,
-) -> Bool {
+pub fn CVPixelBuffer::is_compatible_with_attributes(self : CVPixelBuffer, attributes : @CoreFoundation.CFDictionary?) -> Bool {
   cv_pixel_buffer_is_compatible_with_attributes(self, attributes)
 }
 
@@ -8403,9 +5762,7 @@ pub fn CVPixelBuffer::is_compatible_with_attributes(
 /// - `pixelBuffer`: Target PixelBuffer.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbuffergetiosurface(_:)
-pub fn CVPixelBuffer::io_surface(
-  self : CVPixelBuffer,
-) -> @IOSurface.IOSurface raise @Objc2Runtime.CocoaError {
+pub fn CVPixelBuffer::io_surface(self : CVPixelBuffer) -> @IOSurface.IOSurface raise @Objc2Runtime.CocoaError {
   cv_pixel_buffer_get_io_surface(Some(self))
 }
 
@@ -8419,9 +5776,7 @@ pub fn CVPixelBuffer::io_surface(
 /// Returns: Returns the pool attributes dictionary, or NULL on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolgetattributes(_:)
-pub fn CVPixelBufferPool::attributes(
-  self : CVPixelBufferPool,
-) -> @CoreFoundation.CFDictionary? {
+pub fn CVPixelBufferPool::attributes(self : CVPixelBufferPool) -> @CoreFoundation.CFDictionary? {
   cv_pixel_buffer_pool_get_attributes(self)
 }
 
@@ -8438,9 +5793,7 @@ pub fn CVPixelBufferPool::attributes(
 /// Returns: Returns the pixel buffer attributes dictionary, or NULL on failure.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolgetpixelbufferattributes(_:)
-pub fn CVPixelBufferPool::pixel_buffer_attributes(
-  self : CVPixelBufferPool,
-) -> @CoreFoundation.CFDictionary? {
+pub fn CVPixelBufferPool::pixel_buffer_attributes(self : CVPixelBufferPool) -> @CoreFoundation.CFDictionary? {
   cv_pixel_buffer_pool_get_pixel_buffer_attributes(self)
 }
 
@@ -8458,10 +5811,7 @@ pub fn CVPixelBufferPool::pixel_buffer_attributes(
 ///   regardless of their age.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvpixelbufferpoolflush(_:_:)
-pub fn CVPixelBufferPool::flush(
-  self : CVPixelBufferPool,
-  options : @Objc2Runtime.Bitflags[CVPixelBufferPoolFlushFlags],
-) -> Unit {
+pub fn CVPixelBufferPool::flush(self : CVPixelBufferPool, options : @Objc2Runtime.Bitflags[CVPixelBufferPoolFlushFlags]) -> Unit {
   cv_pixel_buffer_pool_flush(self, options)
 }
 
@@ -8475,9 +5825,7 @@ pub fn CVPixelBufferPool::flush(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbuffergetattributes(_:)
-pub fn CVOpenGLBuffer::attributes(
-  self : CVOpenGLBuffer,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLBuffer::attributes(self : CVOpenGLBuffer) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   cv_open_gl_buffer_get_attributes(self)
 }
 
@@ -8497,13 +5845,7 @@ pub fn CVOpenGLBuffer::attributes(
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferattach(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CVReturn`; `cv_open_gl_buffer_attach_status` returns the raw code.
-pub fn CVOpenGLBuffer::attach(
-  self : CVOpenGLBuffer,
-  cgl_context : @OpenGL.CGLContextObj,
-  face : UInt32,
-  level : Int32,
-  screen : Int32,
-) -> Unit raise {
+pub fn CVOpenGLBuffer::attach(self : CVOpenGLBuffer, cgl_context : @OpenGL.CGLContextObj, face : UInt, level : Int32, screen : Int32) -> Unit raise {
   cv_open_gl_buffer_attach(self, cgl_context, face, level, screen)
 }
 
@@ -8519,9 +5861,7 @@ pub fn CVOpenGLBuffer::attach(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgetattributes(_:)
-pub fn CVOpenGLBufferPool::attributes(
-  self : CVOpenGLBufferPool,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLBufferPool::attributes(self : CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   cv_open_gl_buffer_pool_get_attributes(self)
 }
 
@@ -8540,9 +5880,7 @@ pub fn CVOpenGLBufferPool::attributes(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglbufferpoolgetopenglbufferattributes(_:)
-pub fn CVOpenGLBufferPool::open_gl_buffer_attributes(
-  self : CVOpenGLBufferPool,
-) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLBufferPool::open_gl_buffer_attributes(self : CVOpenGLBufferPool) -> @CoreFoundation.CFDictionary? raise @Objc2Runtime.CocoaError {
   cv_open_gl_buffer_pool_get_open_gl_buffer_attributes(self)
 }
 
@@ -8558,9 +5896,7 @@ pub fn CVOpenGLBufferPool::open_gl_buffer_attributes(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegettarget(_:)
-pub fn CVOpenGLTexture::target(
-  self : CVOpenGLTexture,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLTexture::target(self : CVOpenGLTexture) -> UInt raise @Objc2Runtime.CocoaError {
   cv_open_gl_texture_get_target(self)
 }
 
@@ -8576,9 +5912,7 @@ pub fn CVOpenGLTexture::target(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturegetname(_:)
-pub fn CVOpenGLTexture::name(
-  self : CVOpenGLTexture,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLTexture::name(self : CVOpenGLTexture) -> UInt raise @Objc2Runtime.CocoaError {
   cv_open_gl_texture_get_name(self)
 }
 
@@ -8604,10 +5938,7 @@ pub fn CVOpenGLTexture::is_flipped(self : CVOpenGLTexture) -> Bool {
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopengltexturecacheflush(_:_:)
-pub fn CVOpenGLTextureCache::flush(
-  self : CVOpenGLTextureCache,
-  options : UInt64,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLTextureCache::flush(self : CVOpenGLTextureCache, options : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
   cv_open_gl_texture_cache_flush(self, options)
 }
 
@@ -8621,9 +5952,7 @@ pub fn CVOpenGLTextureCache::flush(
 /// Returns: Metal texture
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturegettexture(_:)
-pub fn CVMetalTexture::texture(
-  self : CVMetalTexture,
-) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError {
+pub fn CVMetalTexture::texture(self : CVMetalTexture) -> @Metal.MTLTexture? raise @Objc2Runtime.CocoaError {
   cv_metal_texture_get_texture(self)
 }
 
@@ -8644,10 +5973,7 @@ pub fn CVMetalTexture::is_flipped(self : CVMetalTexture) -> Bool {
 /// - `options`: Currently unused, set to 0.
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetaltexturecacheflush(_:_:)
-pub fn CVMetalTextureCache::flush(
-  self : CVMetalTextureCache,
-  options : UInt64,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn CVMetalTextureCache::flush(self : CVMetalTextureCache, options : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
   cv_metal_texture_cache_flush(self, options)
 }
 
@@ -8663,9 +5989,7 @@ pub fn CVMetalTextureCache::flush(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffergetbuffer(_:)
-pub fn CVMetalBuffer::buffer(
-  self : CVMetalBuffer,
-) -> @Metal.MTLBuffer? raise @Objc2Runtime.CocoaError {
+pub fn CVMetalBuffer::buffer(self : CVMetalBuffer) -> @Metal.MTLBuffer? raise @Objc2Runtime.CocoaError {
   cv_metal_buffer_get_buffer(self)
 }
 
@@ -8682,10 +6006,7 @@ pub fn CVMetalBuffer::buffer(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvmetalbuffercacheflush(_:_:)
-pub fn CVMetalBufferCache::flush(
-  self : CVMetalBufferCache,
-  options : UInt64,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn CVMetalBufferCache::flush(self : CVMetalBufferCache, options : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
   cv_metal_buffer_cache_flush(self, options)
 }
 
@@ -8701,9 +6022,7 @@ pub fn CVMetalBufferCache::flush(
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegettarget(_:)
-pub fn CVOpenGLESTexture::target(
-  self : CVOpenGLESTexture,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLESTexture::target(self : CVOpenGLESTexture) -> UInt raise @Objc2Runtime.CocoaError {
   cv_open_gles_texture_get_target(self)
 }
 
@@ -8719,9 +6038,7 @@ pub fn CVOpenGLESTexture::target(
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturegetname(_:)
-pub fn CVOpenGLESTexture::name(
-  self : CVOpenGLESTexture,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLESTexture::name(self : CVOpenGLESTexture) -> UInt raise @Objc2Runtime.CocoaError {
   cv_open_gles_texture_get_name(self)
 }
 
@@ -8746,10 +6063,7 @@ pub fn CVOpenGLESTexture::is_flipped(self : CVOpenGLESTexture) -> Bool {
 /// Deprecated: iOS 12.0, tvOS 12.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corevideo/cvopenglestexturecacheflush(_:_:)
-pub fn CVOpenGLESTextureCache::flush(
-  self : CVOpenGLESTextureCache,
-  options : UInt64,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn CVOpenGLESTextureCache::flush(self : CVOpenGLESTextureCache, options : UInt64) -> Unit raise @Objc2Runtime.CocoaError {
   cv_open_gles_texture_cache_flush(self, options)
 }
 
@@ -8834,9 +6148,7 @@ pub fn cv_display_link_set_current_cg_display_available() -> Bool {
 ///|
 /// Whether `cv_display_link_set_current_cg_display_from_open_gl_context` is available on the running OS.
 pub fn cv_display_link_set_current_cg_display_from_open_gl_context_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext",
-  )
+  @Objc2Runtime.symbol_available(b"CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext")
 }
 
 ///|
@@ -8878,9 +6190,7 @@ pub fn cv_display_link_stop_available() -> Bool {
 ///|
 /// Whether `cv_display_link_get_nominal_output_video_refresh_period` is available on the running OS.
 pub fn cv_display_link_get_nominal_output_video_refresh_period_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"CVDisplayLinkGetNominalOutputVideoRefreshPeriod",
-  )
+  @Objc2Runtime.symbol_available(b"CVDisplayLinkGetNominalOutputVideoRefreshPeriod")
 }
 
 ///|
@@ -9084,8 +6394,7 @@ pub fn cv_open_gl_texture_cache_flush_available() -> Bool {
 ///|
 /// Whether `cv_pixel_format_type_copy_four_char_code_string` is available on the running OS.
 pub fn cv_pixel_format_type_copy_four_char_code_string_available() -> Bool {
-  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) &&
-  @Objc2Runtime.symbol_available(b"CVPixelFormatTypeCopyFourCharCodeString")
+  @Objc2Runtime.os_available(260000, 260000, 260000, 260000, 260000, 260000) && @Objc2Runtime.symbol_available(b"CVPixelFormatTypeCopyFourCharCodeString")
 }
 
 ///|
@@ -9139,57 +6448,49 @@ pub fn cv_metal_texture_cache_flush_available() -> Bool {
 ///|
 /// Whether `cv_metal_buffer_get_type_id` is available on the running OS.
 pub fn cv_metal_buffer_get_type_id_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(b"CVMetalBufferGetTypeID")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) && @Objc2Runtime.symbol_available(b"CVMetalBufferGetTypeID")
 }
 
 ///|
 /// Whether `cv_metal_buffer_get_buffer` is available on the running OS.
 pub fn cv_metal_buffer_get_buffer_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(b"CVMetalBufferGetBuffer")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) && @Objc2Runtime.symbol_available(b"CVMetalBufferGetBuffer")
 }
 
 ///|
 /// Whether `cv_metal_buffer_cache_get_type_id` is available on the running OS.
 pub fn cv_metal_buffer_cache_get_type_id_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(b"CVMetalBufferCacheGetTypeID")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) && @Objc2Runtime.symbol_available(b"CVMetalBufferCacheGetTypeID")
 }
 
 ///|
 /// Whether `cv_metal_buffer_cache_create_status` is available on the running OS.
 pub fn cv_metal_buffer_cache_create_status_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(b"CVMetalBufferCacheCreate")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) && @Objc2Runtime.symbol_available(b"CVMetalBufferCacheCreate")
 }
 
 ///|
 /// Whether `cv_metal_buffer_cache_create` is available on the running OS.
 pub fn cv_metal_buffer_cache_create_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(b"CVMetalBufferCacheCreate")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) && @Objc2Runtime.symbol_available(b"CVMetalBufferCacheCreate")
 }
 
 ///|
 /// Whether `cv_metal_buffer_cache_create_buffer_from_image_status` is available on the running OS.
 pub fn cv_metal_buffer_cache_create_buffer_from_image_status_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(b"CVMetalBufferCacheCreateBufferFromImage")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) && @Objc2Runtime.symbol_available(b"CVMetalBufferCacheCreateBufferFromImage")
 }
 
 ///|
 /// Whether `cv_metal_buffer_cache_create_buffer_from_image` is available on the running OS.
 pub fn cv_metal_buffer_cache_create_buffer_from_image_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(b"CVMetalBufferCacheCreateBufferFromImage")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) && @Objc2Runtime.symbol_available(b"CVMetalBufferCacheCreateBufferFromImage")
 }
 
 ///|
 /// Whether `cv_metal_buffer_cache_flush` is available on the running OS.
 pub fn cv_metal_buffer_cache_flush_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(b"CVMetalBufferCacheFlush")
+  @Objc2Runtime.os_available(150000, 180000, 180000, 0, 20000, 180000) && @Objc2Runtime.symbol_available(b"CVMetalBufferCacheFlush")
 }
 
 ///|
@@ -9231,17 +6532,13 @@ pub fn cv_open_gles_texture_cache_create_available() -> Bool {
 ///|
 /// Whether `cv_open_gles_texture_cache_create_texture_from_image_status` is available on the running OS.
 pub fn cv_open_gles_texture_cache_create_texture_from_image_status_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"CVOpenGLESTextureCacheCreateTextureFromImage",
-  )
+  @Objc2Runtime.symbol_available(b"CVOpenGLESTextureCacheCreateTextureFromImage")
 }
 
 ///|
 /// Whether `cv_open_gles_texture_cache_create_texture_from_image` is available on the running OS.
 pub fn cv_open_gles_texture_cache_create_texture_from_image_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"CVOpenGLESTextureCacheCreateTextureFromImage",
-  )
+  @Objc2Runtime.symbol_available(b"CVOpenGLESTextureCacheCreateTextureFromImage")
 }
 
 ///|

@@ -2,163 +2,144 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmapoutofstate
-pub let kLSMMapOutOfState : Int32 = -6640
+pub let kLSMMapOutOfState : Int = -6640
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmapnosuchcategory
-pub let kLSMMapNoSuchCategory : Int32 = -6641
+pub let kLSMMapNoSuchCategory : Int = -6641
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmapwriteerror
-pub let kLSMMapWriteError : Int32 = -6642
+pub let kLSMMapWriteError : Int = -6642
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmapbadpath
-pub let kLSMMapBadPath : Int32 = -6643
+pub let kLSMMapBadPath : Int = -6643
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmapbadcluster
-pub let kLSMMapBadCluster : Int32 = -6644
+pub let kLSMMapBadCluster : Int = -6644
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmapoverflow
-pub let kLSMMapOverflow : Int32 = -6645
+pub let kLSMMapOverflow : Int = -6645
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmappairs
-pub let kLSMMapPairs : UInt32 = 1U
+pub let kLSMMapPairs : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmaptriplets
-pub let kLSMMapTriplets : UInt32 = 2U
+pub let kLSMMapTriplets : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmaphashtext
-pub let kLSMMapHashText : UInt32 = 256U
+pub let kLSMMapHashText : UInt = 256U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmclustercategories
-pub let kLSMClusterCategories : UInt32 = 0U
+pub let kLSMClusterCategories : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmclusterwords
-pub let kLSMClusterWords : UInt32 = 1U
+pub let kLSMClusterWords : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmclustertokens
-pub let kLSMClusterTokens : UInt32 = 2U
+pub let kLSMClusterTokens : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmclusterkmeans
-pub let kLSMClusterKMeans : UInt32 = 0U
+pub let kLSMClusterKMeans : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmclusteragglomerative
-pub let kLSMClusterAgglomerative : UInt32 = 4U
+pub let kLSMClusterAgglomerative : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmresultbestwords
-pub let kLSMResultBestWords : UInt32 = 1U
+pub let kLSMResultBestWords : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmapdiscardcounts
-pub let kLSMMapDiscardCounts : UInt32 = 1U
+pub let kLSMMapDiscardCounts : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmmaploadmutable
-pub let kLSMMapLoadMutable : UInt32 = 2U
+pub let kLSMMapLoadMutable : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmtextpreservecase
-pub let kLSMTextPreserveCase : UInt32 = 1U
+pub let kLSMTextPreserveCase : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmtextpreserveacronyms
-pub let kLSMTextPreserveAcronyms : UInt32 = 2U
+pub let kLSMTextPreserveAcronyms : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/klsmtextapplyspamheuristics
-pub let kLSMTextApplySpamHeuristics : UInt32 = 4U
+pub let kLSMTextApplySpamHeuristics : UInt = 4U
 
 ///|
 extern "C" fn objc2_ffi_lsm_map_get_type_id() -> Int64 = "objc2_LSMMapGetTypeID"
 
-///|
 /// Returns the Core Foundation type identifier for LSM maps.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapgettypeid()
 pub fn lsm_map_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_map_get_type_id", b"LSMMapGetTypeID")
-  objc2_ffi_lsm_map_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_lsm_map_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_lsm_text_get_type_id() -> Int64 = "objc2_LSMTextGetTypeID"
 
-///|
 /// Returns the Core Foundation type identifier for LSM texts.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmtextgettypeid()
 pub fn lsm_text_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_text_get_type_id", b"LSMTextGetTypeID")
-  objc2_ffi_lsm_text_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_lsm_text_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 extern "C" fn objc2_ffi_lsm_result_get_type_id() -> Int64 = "objc2_LSMResultGetTypeID"
 
-///|
 /// Returns the Core Foundation type identifier for LSM results.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultgettypeid()
 pub fn lsm_result_get_type_id() -> UInt64 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_result_get_type_id", b"LSMResultGetTypeID")
-  objc2_ffi_lsm_result_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_lsm_result_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(alloc)
-extern "C" fn objc2_ffi_lsm_map_create(
-  alloc : @CoreFoundation.CFAllocator,
-  flags : Int64,
-) -> LSMMap = "objc2_LSMMapCreate"
+extern "C" fn objc2_ffi_lsm_map_create(alloc : @CoreFoundation.CFAllocator, flags : Int64) -> LSMMap = "objc2_LSMMapCreate"
 
-///|
 /// Creates a new LSM map. Call CFRelease to dispose.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapcreate(_:_:)
-pub fn lsm_map_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  flags : UInt64,
-) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError {
+pub fn lsm_map_create(allocator? : @CoreFoundation.CFAllocator, flags : UInt64) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_map_create", b"LSMMapCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_map_create(objc2_allocator_raw, flags.reinterpret_as_int64()),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_map_create(objc2_allocator_raw, flags.reinterpret_as_int64()))
 }
 
 ///|
 #borrow(mapref, properties)
-extern "C" fn objc2_cfp_lsm_map_set_properties(
-  mapref : LSMMap,
-  properties : @CoreFoundation.CFDictionary,
-) -> Unit = "objc2_LSMMapSetProperties"
+extern "C" fn objc2_cfp_lsm_map_set_properties(mapref : LSMMap, properties : @CoreFoundation.CFDictionary) -> Unit = "objc2_LSMMapSetProperties"
 
 ///|
 /// Set a dictionary of properties for the map. LSM makes its own copy
 /// of the properties, there's no need to retain them past this call.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapsetproperties(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] lsm_map_set_properties(
-  mapref : LSMMap,
-  properties : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] lsm_map_set_properties(mapref : LSMMap, properties : S) -> Unit {
   let properties = properties.as_cfdictionary()
   objc2_cfp_lsm_map_set_properties(mapref, properties)
 }
@@ -169,9 +150,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] lsm_map_set_properties(
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapgetproperties(_:)
 #borrow(mapref)
-pub extern "C" fn lsm_map_get_properties(
-  mapref : LSMMap,
-) -> @CoreFoundation.CFDictionary = "objc2_LSMMapGetProperties"
+pub extern "C" fn lsm_map_get_properties(mapref : LSMMap) -> @CoreFoundation.CFDictionary = "objc2_LSMMapGetProperties"
 
 ///|
 /// Puts the map into training mode, preparing it for the addition of more
@@ -186,25 +165,19 @@ pub extern "C" fn lsm_map_start_training_status(mapref : LSMMap) -> Int32 = "obj
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_start_training_status` returns the raw code.
 pub fn lsm_map_start_training(mapref : LSMMap) -> Unit raise {
   @Objc2Runtime.require_symbol("lsm_map_start_training", b"LSMMapStartTraining")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_map_start_training_status(mapref),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_map_start_training_status(mapref))
 }
 
 ///|
 #borrow(mapref)
 extern "C" fn objc2_ffi_lsm_map_add_category(mapref : LSMMap) -> Int32 = "objc2_LSMMapAddCategory"
 
-///|
 /// Adds another category and returns its category identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapaddcategory(_:)
-pub fn lsm_map_add_category(
-  mapref : LSMMap,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn lsm_map_add_category(mapref : LSMMap) -> UInt raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_map_add_category", b"LSMMapAddCategory")
-  objc2_ffi_lsm_map_add_category(mapref).reinterpret_as_uint()
+  (objc2_ffi_lsm_map_add_category(mapref)).reinterpret_as_uint()
 }
 
 ///|
@@ -221,39 +194,24 @@ pub extern "C" fn lsm_map_get_category_count(mapref : LSMMap) -> Int64 = "objc2_
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapsetstopwords(_:_:)
 #borrow(mapref, textref)
-pub extern "C" fn lsm_map_set_stop_words_status(
-  mapref : LSMMap,
-  textref : LSMText,
-) -> Int32 = "objc2_LSMMapSetStopWords"
+pub extern "C" fn lsm_map_set_stop_words_status(mapref : LSMMap, textref : LSMText) -> Int32 = "objc2_LSMMapSetStopWords"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_set_stop_words_status` returns the raw code.
 pub fn lsm_map_set_stop_words(mapref : LSMMap, textref : LSMText) -> Unit raise {
   @Objc2Runtime.require_symbol("lsm_map_set_stop_words", b"LSMMapSetStopWords")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_map_set_stop_words_status(mapref, textref),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_map_set_stop_words_status(mapref, textref))
 }
 
 ///|
 #borrow(mapref, textref)
-extern "C" fn objc2_ffi_lsm_map_add_text(
-  mapref : LSMMap,
-  textref : LSMText,
-  category : Int32,
-) -> Int32 = "objc2_LSMMapAddText"
+extern "C" fn objc2_ffi_lsm_map_add_text(mapref : LSMMap, textref : LSMText, category : Int32) -> Int32 = "objc2_LSMMapAddText"
 
-///|
 /// Adds a training text to the given category.
 /// The textref is no longer needed after this call.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapaddtext(_:_:_:)
-pub fn lsm_map_add_text_status(
-  mapref : LSMMap,
-  textref : LSMText,
-  category : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn lsm_map_add_text_status(mapref : LSMMap, textref : LSMText, category : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_map_add_text_status", b"LSMMapAddText")
   objc2_ffi_lsm_map_add_text(mapref, textref, category.reinterpret_as_int())
 }
@@ -265,48 +223,23 @@ pub fn lsm_map_add_text_status(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapaddtext(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_add_text_status` returns the raw code.
-pub fn lsm_map_add_text(
-  mapref : LSMMap,
-  textref : LSMText,
-  category : UInt32,
-) -> Unit raise {
+pub fn lsm_map_add_text(mapref : LSMMap, textref : LSMText, category : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("lsm_map_add_text", b"LSMMapAddText")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_map_add_text_status(mapref, textref, category),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_map_add_text_status(mapref, textref, category))
 }
 
 ///|
 #borrow(mapref, textref)
-extern "C" fn objc2_ffi_lsm_map_add_text_with_weight(
-  mapref : LSMMap,
-  textref : LSMText,
-  category : Int32,
-  weight : Double,
-) -> Int32 = "objc2_LSMMapAddTextWithWeight"
+extern "C" fn objc2_ffi_lsm_map_add_text_with_weight(mapref : LSMMap, textref : LSMText, category : Int32, weight : Double) -> Int32 = "objc2_LSMMapAddTextWithWeight"
 
-///|
 /// Adds a training text to the given category with a weight different from 1.
 ///     The weight may be negative, but global counts will be pinned to 0.
 /// The textref is no longer needed after this call.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapaddtextwithweight(_:_:_:_:)
-pub fn lsm_map_add_text_with_weight_status(
-  mapref : LSMMap,
-  textref : LSMText,
-  category : UInt32,
-  weight : Double,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "lsm_map_add_text_with_weight_status", b"LSMMapAddTextWithWeight",
-  )
-  objc2_ffi_lsm_map_add_text_with_weight(
-    mapref,
-    textref,
-    category.reinterpret_as_int(),
-    weight,
-  )
+pub fn lsm_map_add_text_with_weight_status(mapref : LSMMap, textref : LSMText, category : UInt, weight : Double) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("lsm_map_add_text_with_weight_status", b"LSMMapAddTextWithWeight")
+  objc2_ffi_lsm_map_add_text_with_weight(mapref, textref, category.reinterpret_as_int(), weight)
 }
 
 ///|
@@ -317,19 +250,9 @@ pub fn lsm_map_add_text_with_weight_status(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapaddtextwithweight(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_add_text_with_weight_status` returns the raw code.
-pub fn lsm_map_add_text_with_weight(
-  mapref : LSMMap,
-  textref : LSMText,
-  category : UInt32,
-  weight : Double,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "lsm_map_add_text_with_weight", b"LSMMapAddTextWithWeight",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_map_add_text_with_weight_status(mapref, textref, category, weight),
-  )
+pub fn lsm_map_add_text_with_weight(mapref : LSMMap, textref : LSMText, category : UInt, weight : Double) -> Unit raise {
+  @Objc2Runtime.require_symbol("lsm_map_add_text_with_weight", b"LSMMapAddTextWithWeight")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_map_add_text_with_weight_status(mapref, textref, category, weight))
 }
 
 ///|
@@ -345,38 +268,20 @@ pub extern "C" fn lsm_map_compile_status(mapref : LSMMap) -> Int32 = "objc2_LSMM
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_compile_status` returns the raw code.
 pub fn lsm_map_compile(mapref : LSMMap) -> Unit raise {
   @Objc2Runtime.require_symbol("lsm_map_compile", b"LSMMapCompile")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_map_compile_status(mapref),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_map_compile_status(mapref))
 }
 
 ///|
 #borrow(alloc, mapref, subset)
-extern "C" fn objc2_ffi_lsm_map_create_clusters(
-  alloc : @CoreFoundation.CFAllocator,
-  mapref : LSMMap,
-  subset : @CoreFoundation.CFArray,
-  num_clusters : Int64,
-  flags : Int64,
-) -> @CoreFoundation.CFArray = "objc2_LSMMapCreateClusters"
+extern "C" fn objc2_ffi_lsm_map_create_clusters(alloc : @CoreFoundation.CFAllocator, mapref : LSMMap, subset : @CoreFoundation.CFArray, num_clusters : Int64, flags : Int64) -> @CoreFoundation.CFArray = "objc2_LSMMapCreateClusters"
 
-///|
 /// Compute a set of clusters grouping similar categories or words.
 /// If subset is non-NULL, only perform clustering on the categories
 /// or words listed.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapcreateclusters(_:_:_:_:_:)
-pub fn lsm_map_create_clusters(
-  allocator? : @CoreFoundation.CFAllocator,
-  mapref : LSMMap,
-  subset : @CoreFoundation.CFArray?,
-  num_clusters : Int64,
-  flags : UInt64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "lsm_map_create_clusters", b"LSMMapCreateClusters",
-  )
+pub fn lsm_map_create_clusters(allocator? : @CoreFoundation.CFAllocator, mapref : LSMMap, subset : @CoreFoundation.CFArray?, num_clusters : Int64, flags : UInt64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("lsm_map_create_clusters", b"LSMMapCreateClusters")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -385,86 +290,45 @@ pub fn lsm_map_create_clusters(
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_map_create_clusters(
-      objc2_allocator_raw,
-      mapref,
-      objc2_subset_raw,
-      num_clusters,
-      flags.reinterpret_as_int64(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_map_create_clusters(objc2_allocator_raw, mapref, objc2_subset_raw, num_clusters, flags.reinterpret_as_int64()))
 }
 
 ///|
 #borrow(mapref, clusters)
-extern "C" fn objc2_cfp_lsm_map_apply_clusters_status(
-  mapref : LSMMap,
-  clusters : @CoreFoundation.CFArray,
-) -> Int32 = "objc2_LSMMapApplyClusters"
+extern "C" fn objc2_cfp_lsm_map_apply_clusters_status(mapref : LSMMap, clusters : @CoreFoundation.CFArray) -> Int32 = "objc2_LSMMapApplyClusters"
 
 ///|
 /// Group categories or words (tokens) into the specified sets of clusters.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapapplyclusters(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] lsm_map_apply_clusters_status(
-  mapref : LSMMap,
-  clusters : S,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFArray] lsm_map_apply_clusters_status(mapref : LSMMap, clusters : S) -> Int32 {
   let clusters = clusters.as_cfarray()
   objc2_cfp_lsm_map_apply_clusters_status(mapref, clusters)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_apply_clusters_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFArray] lsm_map_apply_clusters(
-  mapref : LSMMap,
-  clusters : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFArray] lsm_map_apply_clusters(mapref : LSMMap, clusters : S) -> Unit raise {
   let clusters = clusters.as_cfarray()
   @Objc2Runtime.require_symbol("lsm_map_apply_clusters", b"LSMMapApplyClusters")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_map_apply_clusters_status(mapref, clusters),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_map_apply_clusters_status(mapref, clusters))
 }
 
 ///|
 #borrow(alloc, mapref, textref)
-extern "C" fn objc2_ffi_lsm_result_create(
-  alloc : @CoreFoundation.CFAllocator,
-  mapref : LSMMap,
-  textref : LSMText,
-  num_results : Int64,
-  flags : Int64,
-) -> LSMResult = "objc2_LSMResultCreate"
+extern "C" fn objc2_ffi_lsm_result_create(alloc : @CoreFoundation.CFAllocator, mapref : LSMMap, textref : LSMText, num_results : Int64, flags : Int64) -> LSMResult = "objc2_LSMResultCreate"
 
-///|
 /// Returns, in decreasing order of likelihood, the categories or words
 /// that best match when a text is mapped into a map.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcreate(_:_:_:_:_:)
-pub fn lsm_result_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  mapref : LSMMap,
-  textref : LSMText,
-  num_results : Int64,
-  flags : UInt64,
-) -> @Objc2Runtime.CFRetained[LSMResult]? raise @Objc2Runtime.CocoaError {
+pub fn lsm_result_create(allocator? : @CoreFoundation.CFAllocator, mapref : LSMMap, textref : LSMText, num_results : Int64, flags : UInt64) -> @Objc2Runtime.CFRetained[LSMResult]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_result_create", b"LSMResultCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_result_create(
-      objc2_allocator_raw,
-      mapref,
-      textref,
-      num_results,
-      flags.reinterpret_as_int64(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_result_create(objc2_allocator_raw, mapref, textref, num_results, flags.reinterpret_as_int64()))
 }
 
 ///|
@@ -476,23 +340,14 @@ pub extern "C" fn lsm_result_get_count(result : LSMResult) -> Int64 = "objc2_LSM
 
 ///|
 #borrow(result)
-extern "C" fn objc2_ffi_lsm_result_get_category(
-  result : LSMResult,
-  n : Int64,
-) -> Int32 = "objc2_LSMResultGetCategory"
+extern "C" fn objc2_ffi_lsm_result_get_category(result : LSMResult, n : Int64) -> Int32 = "objc2_LSMResultGetCategory"
 
-///|
 /// Returns the category of the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultgetcategory(_:_:)
-pub fn lsm_result_get_category(
-  result : LSMResult,
-  n : Int64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "lsm_result_get_category", b"LSMResultGetCategory",
-  )
-  objc2_ffi_lsm_result_get_category(result, n).reinterpret_as_uint()
+pub fn lsm_result_get_category(result : LSMResult, n : Int64) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("lsm_result_get_category", b"LSMResultGetCategory")
+  (objc2_ffi_lsm_result_get_category(result, n)).reinterpret_as_uint()
 }
 
 ///|
@@ -506,108 +361,61 @@ pub extern "C" fn lsm_result_get_score(result : LSMResult, n : Int64) -> Double 
 
 ///|
 #borrow(result)
-extern "C" fn objc2_ffi_lsm_result_copy_word(
-  result : LSMResult,
-  n : Int64,
-) -> @CoreFoundation.CFString = "objc2_LSMResultCopyWord"
+extern "C" fn objc2_ffi_lsm_result_copy_word(result : LSMResult, n : Int64) -> @CoreFoundation.CFString = "objc2_LSMResultCopyWord"
 
-///|
 /// Returns the word for the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcopyword(_:_:)
-pub fn lsm_result_copy_word(
-  result : LSMResult,
-  n : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn lsm_result_copy_word(result : LSMResult, n : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_result_copy_word", b"LSMResultCopyWord")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_result_copy_word(result, n))
 }
 
 ///|
 #borrow(result)
-extern "C" fn objc2_ffi_lsm_result_copy_token(
-  result : LSMResult,
-  n : Int64,
-) -> @CoreFoundation.CFData = "objc2_LSMResultCopyToken"
+extern "C" fn objc2_ffi_lsm_result_copy_token(result : LSMResult, n : Int64) -> @CoreFoundation.CFData = "objc2_LSMResultCopyToken"
 
-///|
 /// Returns the token for the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcopytoken(_:_:)
-pub fn lsm_result_copy_token(
-  result : LSMResult,
-  n : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn lsm_result_copy_token(result : LSMResult, n : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_result_copy_token", b"LSMResultCopyToken")
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_result_copy_token(result, n))
 }
 
 ///|
 #borrow(result)
-extern "C" fn objc2_ffi_lsm_result_copy_word_cluster(
-  result : LSMResult,
-  n : Int64,
-) -> @CoreFoundation.CFArray = "objc2_LSMResultCopyWordCluster"
+extern "C" fn objc2_ffi_lsm_result_copy_word_cluster(result : LSMResult, n : Int64) -> @CoreFoundation.CFArray = "objc2_LSMResultCopyWordCluster"
 
-///|
 /// Returns the cluster of words for the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcopywordcluster(_:_:)
-pub fn lsm_result_copy_word_cluster(
-  result : LSMResult,
-  n : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "lsm_result_copy_word_cluster", b"LSMResultCopyWordCluster",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_result_copy_word_cluster(result, n),
-  )
+pub fn lsm_result_copy_word_cluster(result : LSMResult, n : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("lsm_result_copy_word_cluster", b"LSMResultCopyWordCluster")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_result_copy_word_cluster(result, n))
 }
 
 ///|
 #borrow(result)
-extern "C" fn objc2_ffi_lsm_result_copy_token_cluster(
-  result : LSMResult,
-  n : Int64,
-) -> @CoreFoundation.CFArray = "objc2_LSMResultCopyTokenCluster"
+extern "C" fn objc2_ffi_lsm_result_copy_token_cluster(result : LSMResult, n : Int64) -> @CoreFoundation.CFArray = "objc2_LSMResultCopyTokenCluster"
 
-///|
 /// Returns the cluster of tokens for the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcopytokencluster(_:_:)
-pub fn lsm_result_copy_token_cluster(
-  result : LSMResult,
-  n : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "lsm_result_copy_token_cluster", b"LSMResultCopyTokenCluster",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_result_copy_token_cluster(result, n),
-  )
+pub fn lsm_result_copy_token_cluster(result : LSMResult, n : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("lsm_result_copy_token_cluster", b"LSMResultCopyTokenCluster")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_result_copy_token_cluster(result, n))
 }
 
 ///|
 #borrow(mapref, file)
-extern "C" fn objc2_ffi_lsm_map_write_to_url(
-  mapref : LSMMap,
-  file : @CoreFoundation.CFURL,
-  flags : Int64,
-) -> Int32 = "objc2_LSMMapWriteToURL"
+extern "C" fn objc2_ffi_lsm_map_write_to_url(mapref : LSMMap, file : @CoreFoundation.CFURL, flags : Int64) -> Int32 = "objc2_LSMMapWriteToURL"
 
-///|
 /// Compiles the map if necessary and then stores it into the given file.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapwritetourl(_:_:_:)
-pub fn lsm_map_write_to_url_status(
-  mapref : LSMMap,
-  file : @CoreFoundation.CFURL,
-  flags : UInt64,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "lsm_map_write_to_url_status", b"LSMMapWriteToURL",
-  )
+pub fn lsm_map_write_to_url_status(mapref : LSMMap, file : @CoreFoundation.CFURL, flags : UInt64) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("lsm_map_write_to_url_status", b"LSMMapWriteToURL")
   objc2_ffi_lsm_map_write_to_url(mapref, file, flags.reinterpret_as_int64())
 }
 
@@ -617,83 +425,41 @@ pub fn lsm_map_write_to_url_status(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapwritetourl(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_write_to_url_status` returns the raw code.
-pub fn lsm_map_write_to_url(
-  mapref : LSMMap,
-  file : @CoreFoundation.CFURL,
-  flags : UInt64,
-) -> Unit raise {
+pub fn lsm_map_write_to_url(mapref : LSMMap, file : @CoreFoundation.CFURL, flags : UInt64) -> Unit raise {
   @Objc2Runtime.require_symbol("lsm_map_write_to_url", b"LSMMapWriteToURL")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_map_write_to_url_status(mapref, file, flags),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_map_write_to_url_status(mapref, file, flags))
 }
 
 ///|
 #borrow(alloc, file)
-extern "C" fn objc2_ffi_lsm_map_create_from_url(
-  alloc : @CoreFoundation.CFAllocator,
-  file : @CoreFoundation.CFURL,
-  flags : Int64,
-) -> LSMMap = "objc2_LSMMapCreateFromURL"
+extern "C" fn objc2_ffi_lsm_map_create_from_url(alloc : @CoreFoundation.CFAllocator, file : @CoreFoundation.CFURL, flags : Int64) -> LSMMap = "objc2_LSMMapCreateFromURL"
 
-///|
 /// Loads a map from a given file.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapcreatefromurl(_:_:_:)
-pub fn lsm_map_create_from_url(
-  allocator? : @CoreFoundation.CFAllocator,
-  file : @CoreFoundation.CFURL,
-  flags : UInt64,
-) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "lsm_map_create_from_url", b"LSMMapCreateFromURL",
-  )
+pub fn lsm_map_create_from_url(allocator? : @CoreFoundation.CFAllocator, file : @CoreFoundation.CFURL, flags : UInt64) -> @Objc2Runtime.CFRetained[LSMMap]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("lsm_map_create_from_url", b"LSMMapCreateFromURL")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_map_create_from_url(
-      objc2_allocator_raw,
-      file,
-      flags.reinterpret_as_int64(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_map_create_from_url(objc2_allocator_raw, file, flags.reinterpret_as_int64()))
 }
 
 ///|
 #borrow(mapref, textref, stream)
-extern "C" fn objc2_ffi_lsm_map_write_to_stream(
-  mapref : LSMMap,
-  textref : LSMText,
-  stream : @CoreFoundation.CFWriteStream,
-  options : Int64,
-) -> Int32 = "objc2_LSMMapWriteToStream"
+extern "C" fn objc2_ffi_lsm_map_write_to_stream(mapref : LSMMap, textref : LSMText, stream : @CoreFoundation.CFWriteStream, options : Int64) -> Int32 = "objc2_LSMMapWriteToStream"
 
-///|
 /// Writes information about a map and/or text to a stream in text form
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapwritetostream(_:_:_:_:)
-pub fn lsm_map_write_to_stream_status(
-  mapref : LSMMap,
-  textref : LSMText?,
-  stream : @CoreFoundation.CFWriteStream,
-  options : UInt64,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "lsm_map_write_to_stream_status", b"LSMMapWriteToStream",
-  )
+pub fn lsm_map_write_to_stream_status(mapref : LSMMap, textref : LSMText?, stream : @CoreFoundation.CFWriteStream, options : UInt64) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("lsm_map_write_to_stream_status", b"LSMMapWriteToStream")
   let objc2_textref_raw = match textref {
     Some(v) => v
     None => null_lsmtext()
   }
-  objc2_ffi_lsm_map_write_to_stream(
-    mapref,
-    objc2_textref_raw,
-    stream,
-    options.reinterpret_as_int64(),
-  )
+  objc2_ffi_lsm_map_write_to_stream(mapref, objc2_textref_raw, stream, options.reinterpret_as_int64())
 }
 
 ///|
@@ -702,112 +468,65 @@ pub fn lsm_map_write_to_stream_status(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapwritetostream(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_write_to_stream_status` returns the raw code.
-pub fn lsm_map_write_to_stream(
-  mapref : LSMMap,
-  textref : LSMText?,
-  stream : @CoreFoundation.CFWriteStream,
-  options : UInt64,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "lsm_map_write_to_stream", b"LSMMapWriteToStream",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_map_write_to_stream_status(mapref, textref, stream, options),
-  )
+pub fn lsm_map_write_to_stream(mapref : LSMMap, textref : LSMText?, stream : @CoreFoundation.CFWriteStream, options : UInt64) -> Unit raise {
+  @Objc2Runtime.require_symbol("lsm_map_write_to_stream", b"LSMMapWriteToStream")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_map_write_to_stream_status(mapref, textref, stream, options))
 }
 
 ///|
 #borrow(alloc, mapref)
-extern "C" fn objc2_ffi_lsm_text_create(
-  alloc : @CoreFoundation.CFAllocator,
-  mapref : LSMMap,
-) -> LSMText = "objc2_LSMTextCreate"
+extern "C" fn objc2_ffi_lsm_text_create(alloc : @CoreFoundation.CFAllocator, mapref : LSMMap) -> LSMText = "objc2_LSMTextCreate"
 
-///|
 /// Creates a new text.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmtextcreate(_:_:)
-pub fn lsm_text_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  mapref : LSMMap,
-) -> @Objc2Runtime.CFRetained[LSMText]? raise @Objc2Runtime.CocoaError {
+pub fn lsm_text_create(allocator? : @CoreFoundation.CFAllocator, mapref : LSMMap) -> @Objc2Runtime.CFRetained[LSMText]? raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("lsm_text_create", b"LSMTextCreate")
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_lsm_text_create(objc2_allocator_raw, mapref),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_lsm_text_create(objc2_allocator_raw, mapref))
 }
 
 ///|
 #borrow(textref, word)
-extern "C" fn objc2_cfp_lsm_text_add_word_status(
-  textref : LSMText,
-  word : @CoreFoundation.CFString,
-) -> Int32 = "objc2_LSMTextAddWord"
+extern "C" fn objc2_cfp_lsm_text_add_word_status(textref : LSMText, word : @CoreFoundation.CFString) -> Int32 = "objc2_LSMTextAddWord"
 
 ///|
 /// Adds a word to the text. The order of words is significant if the map
 /// uses pairs or triplets, and the count of words is always significant.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmtextaddword(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_word_status(
-  textref : LSMText,
-  word : S,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_word_status(textref : LSMText, word : S) -> Int32 {
   let word = word.as_cfstring()
   objc2_cfp_lsm_text_add_word_status(textref, word)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_text_add_word_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_word(
-  textref : LSMText,
-  word : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_word(textref : LSMText, word : S) -> Unit raise {
   let word = word.as_cfstring()
   @Objc2Runtime.require_symbol("lsm_text_add_word", b"LSMTextAddWord")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_text_add_word_status(textref, word),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_text_add_word_status(textref, word))
 }
 
 ///|
 #borrow(textref, words, locale)
-extern "C" fn objc2_ffi_lsm_text_add_words(
-  textref : LSMText,
-  words : @CoreFoundation.CFString,
-  locale : @CoreFoundation.CFLocale,
-  flags : Int64,
-) -> Int32 = "objc2_LSMTextAddWords"
+extern "C" fn objc2_ffi_lsm_text_add_words(textref : LSMText, words : @CoreFoundation.CFString, locale : @CoreFoundation.CFLocale, flags : Int64) -> Int32 = "objc2_LSMTextAddWords"
 
-///|
 /// Breaks a string into words using the locale provided and adds the words
 /// to the text.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmtextaddwords(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_words_status(
-  textref : LSMText,
-  words : S,
-  locale : @CoreFoundation.CFLocale?,
-  flags : UInt64,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_words_status(textref : LSMText, words : S, locale : @CoreFoundation.CFLocale?, flags : UInt64) -> Int32 raise @Objc2Runtime.CocoaError {
   let words = words.as_cfstring()
   @Objc2Runtime.require_symbol("lsm_text_add_words_status", b"LSMTextAddWords")
   let objc2_locale_raw = match locale {
     Some(v) => v
     None => @CoreFoundation.null_cflocale()
   }
-  objc2_ffi_lsm_text_add_words(
-    textref,
-    words,
-    objc2_locale_raw,
-    flags.reinterpret_as_int64(),
-  )
+  objc2_ffi_lsm_text_add_words(textref, words, objc2_locale_raw, flags.reinterpret_as_int64())
 }
 
 ///|
@@ -817,26 +536,15 @@ pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_words_status(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmtextaddwords(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_text_add_words_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_words(
-  textref : LSMText,
-  words : S,
-  locale : @CoreFoundation.CFLocale?,
-  flags : UInt64,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString] lsm_text_add_words(textref : LSMText, words : S, locale : @CoreFoundation.CFLocale?, flags : UInt64) -> Unit raise {
   let words = words.as_cfstring()
   @Objc2Runtime.require_symbol("lsm_text_add_words", b"LSMTextAddWords")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_text_add_words_status(textref, words, locale, flags),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_text_add_words_status(textref, words, locale, flags))
 }
 
 ///|
 #borrow(textref, token)
-extern "C" fn objc2_cfp_lsm_text_add_token_status(
-  textref : LSMText,
-  token : @CoreFoundation.CFData,
-) -> Int32 = "objc2_LSMTextAddToken"
+extern "C" fn objc2_cfp_lsm_text_add_token_status(textref : LSMText, token : @CoreFoundation.CFData) -> Int32 = "objc2_LSMTextAddToken"
 
 ///|
 /// Adds an arbitrary binary token to the text. The order of tokens is
@@ -844,34 +552,22 @@ extern "C" fn objc2_cfp_lsm_text_add_token_status(
 /// tokens is always significant.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmtextaddtoken(_:_:)
-pub fn[S : @CoreFoundation.AsCFData] lsm_text_add_token_status(
-  textref : LSMText,
-  token : S,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFData] lsm_text_add_token_status(textref : LSMText, token : S) -> Int32 {
   let token = token.as_cfdata()
   objc2_cfp_lsm_text_add_token_status(textref, token)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_text_add_token_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] lsm_text_add_token(
-  textref : LSMText,
-  token : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFData] lsm_text_add_token(textref : LSMText, token : S) -> Unit raise {
   let token = token.as_cfdata()
   @Objc2Runtime.require_symbol("lsm_text_add_token", b"LSMTextAddToken")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    lsm_text_add_token_status(textref, token),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, lsm_text_add_token_status(textref, token))
 }
 
 ///|
 /// Method form of `lsm_map_set_properties`.
-pub fn[S : @CoreFoundation.AsCFDictionary] LSMMap::set_properties(
-  self : LSMMap,
-  properties : S,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFDictionary] LSMMap::set_properties(self : LSMMap, properties : S) -> Unit {
   let properties = properties.as_cfdictionary()
   lsm_map_set_properties(self, properties)
 }
@@ -894,9 +590,7 @@ pub fn LSMMap::start_training(self : LSMMap) -> Unit raise {
 /// Adds another category and returns its category identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapaddcategory(_:)
-pub fn LSMMap::add_category(
-  self : LSMMap,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn LSMMap::add_category(self : LSMMap) -> UInt raise @Objc2Runtime.CocoaError {
   lsm_map_add_category(self)
 }
 
@@ -921,11 +615,7 @@ pub fn LSMMap::set_stop_words(self : LSMMap, textref : LSMText) -> Unit raise {
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapaddtext(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_add_text_status` returns the raw code.
-pub fn LSMMap::add_text(
-  self : LSMMap,
-  textref : LSMText,
-  category : UInt32,
-) -> Unit raise {
+pub fn LSMMap::add_text(self : LSMMap, textref : LSMText, category : UInt) -> Unit raise {
   lsm_map_add_text(self, textref, category)
 }
 
@@ -938,12 +628,7 @@ pub fn LSMMap::add_text(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapaddtextwithweight(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_add_text_with_weight_status` returns the raw code.
-pub fn LSMMap::add_text_with_weight(
-  self : LSMMap,
-  textref : LSMText,
-  category : UInt32,
-  weight : Double,
-) -> Unit raise {
+pub fn LSMMap::add_text_with_weight(self : LSMMap, textref : LSMText, category : UInt, weight : Double) -> Unit raise {
   lsm_map_add_text_with_weight(self, textref, category, weight)
 }
 
@@ -957,10 +642,7 @@ pub fn LSMMap::compile(self : LSMMap) -> Unit raise {
 ///|
 /// Method form of `lsm_map_apply_clusters`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_apply_clusters_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFArray] LSMMap::apply_clusters(
-  self : LSMMap,
-  clusters : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFArray] LSMMap::apply_clusters(self : LSMMap, clusters : S) -> Unit raise {
   let clusters = clusters.as_cfarray()
   lsm_map_apply_clusters(self, clusters)
 }
@@ -976,10 +658,7 @@ pub fn LSMResult::count(self : LSMResult) -> Int64 {
 /// Returns the category of the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultgetcategory(_:_:)
-pub fn LSMResult::category(
-  self : LSMResult,
-  n : Int64,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
+pub fn LSMResult::category(self : LSMResult, n : Int64) -> UInt raise @Objc2Runtime.CocoaError {
   lsm_result_get_category(self, n)
 }
 
@@ -994,10 +673,7 @@ pub fn LSMResult::score(self : LSMResult, n : Int64) -> Double {
 /// Returns the word for the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcopyword(_:_:)
-pub fn LSMResult::copy_word(
-  self : LSMResult,
-  n : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
+pub fn LSMResult::copy_word(self : LSMResult, n : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise @Objc2Runtime.CocoaError {
   lsm_result_copy_word(self, n)
 }
 
@@ -1006,10 +682,7 @@ pub fn LSMResult::copy_word(
 /// Returns the token for the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcopytoken(_:_:)
-pub fn LSMResult::copy_token(
-  self : LSMResult,
-  n : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
+pub fn LSMResult::copy_token(self : LSMResult, n : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? raise @Objc2Runtime.CocoaError {
   lsm_result_copy_token(self, n)
 }
 
@@ -1018,10 +691,7 @@ pub fn LSMResult::copy_token(
 /// Returns the cluster of words for the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcopywordcluster(_:_:)
-pub fn LSMResult::copy_word_cluster(
-  self : LSMResult,
-  n : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn LSMResult::copy_word_cluster(self : LSMResult, n : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   lsm_result_copy_word_cluster(self, n)
 }
 
@@ -1030,10 +700,7 @@ pub fn LSMResult::copy_word_cluster(
 /// Returns the cluster of tokens for the n-th best (zero based) result.
 ///
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmresultcopytokencluster(_:_:)
-pub fn LSMResult::copy_token_cluster(
-  self : LSMResult,
-  n : Int64,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn LSMResult::copy_token_cluster(self : LSMResult, n : Int64) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   lsm_result_copy_token_cluster(self, n)
 }
 
@@ -1044,11 +711,7 @@ pub fn LSMResult::copy_token_cluster(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapwritetourl(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_write_to_url_status` returns the raw code.
-pub fn LSMMap::write_to_url(
-  self : LSMMap,
-  file : @CoreFoundation.CFURL,
-  flags : UInt64,
-) -> Unit raise {
+pub fn LSMMap::write_to_url(self : LSMMap, file : @CoreFoundation.CFURL, flags : UInt64) -> Unit raise {
   lsm_map_write_to_url(self, file, flags)
 }
 
@@ -1059,22 +722,14 @@ pub fn LSMMap::write_to_url(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmmapwritetostream(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_map_write_to_stream_status` returns the raw code.
-pub fn LSMMap::write_to_stream(
-  self : LSMMap,
-  textref : LSMText?,
-  stream : @CoreFoundation.CFWriteStream,
-  options : UInt64,
-) -> Unit raise {
+pub fn LSMMap::write_to_stream(self : LSMMap, textref : LSMText?, stream : @CoreFoundation.CFWriteStream, options : UInt64) -> Unit raise {
   lsm_map_write_to_stream(self, textref, stream, options)
 }
 
 ///|
 /// Method form of `lsm_text_add_word`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_text_add_word_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] LSMText::add_word(
-  self : LSMText,
-  word : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString] LSMText::add_word(self : LSMText, word : S) -> Unit raise {
   let word = word.as_cfstring()
   lsm_text_add_word(self, word)
 }
@@ -1087,12 +742,7 @@ pub fn[S : @CoreFoundation.AsCFString] LSMText::add_word(
 /// Docs: https://developer.apple.com/documentation/latentsemanticmapping/lsmtextaddwords(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_text_add_words_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFString] LSMText::add_words(
-  self : LSMText,
-  words : S,
-  locale : @CoreFoundation.CFLocale?,
-  flags : UInt64,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFString] LSMText::add_words(self : LSMText, words : S, locale : @CoreFoundation.CFLocale?, flags : UInt64) -> Unit raise {
   let words = words.as_cfstring()
   lsm_text_add_words(self, words, locale, flags)
 }
@@ -1100,10 +750,7 @@ pub fn[S : @CoreFoundation.AsCFString] LSMText::add_words(
 ///|
 /// Method form of `lsm_text_add_token`.
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `lsm_text_add_token_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] LSMText::add_token(
-  self : LSMText,
-  token : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFData] LSMText::add_token(self : LSMText, token : S) -> Unit raise {
   let token = token.as_cfdata()
   lsm_text_add_token(self, token)
 }

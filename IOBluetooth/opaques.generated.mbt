@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -30,15 +27,11 @@ pub fn adopt_obexsessionref(p : OBEXSessionRef) -> OBEXSessionRef? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_obexsessionref_to_ptr(
-  p : OBEXSessionRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_obexsessionref_to_ptr(p : OBEXSessionRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_obexsessionref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> OBEXSessionRef = "objc2_assume_object"
+extern "C" fn objc2_obexsessionref_from_ptr(p : @Objc2Runtime.Ptr) -> OBEXSessionRef = "objc2_assume_object"
 
 ///|
 pub fn OBEXSessionRef::as_ptr(self : OBEXSessionRef) -> @Objc2Runtime.Ptr {
@@ -51,7 +44,7 @@ pub fn OBEXSessionRef::from_ptr(p : @Objc2Runtime.Ptr) -> OBEXSessionRef {
 }
 
 ///|
-pub impl Eq for OBEXSessionRef with fn equal(self, other) {
+pub impl Eq for OBEXSessionRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -67,14 +60,10 @@ pub extern "C" fn null_iobluetoothdeviceref() -> IOBluetoothDeviceRef = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothdeviceref_is_null(
-  p : IOBluetoothDeviceRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothdeviceref_is_null(p : IOBluetoothDeviceRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothdeviceref(
-  p : IOBluetoothDeviceRef,
-) -> IOBluetoothDeviceRef? {
+pub fn adopt_iobluetoothdeviceref(p : IOBluetoothDeviceRef) -> IOBluetoothDeviceRef? {
   if objc2_iobluetoothdeviceref_is_null(p) {
     None
   } else {
@@ -84,32 +73,24 @@ pub fn adopt_iobluetoothdeviceref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothdeviceref_to_ptr(
-  p : IOBluetoothDeviceRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothdeviceref_to_ptr(p : IOBluetoothDeviceRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothdeviceref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothDeviceRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothdeviceref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothDeviceRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothDeviceRef::as_ptr(
-  self : IOBluetoothDeviceRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothDeviceRef::as_ptr(self : IOBluetoothDeviceRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothdeviceref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothDeviceRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothDeviceRef {
+pub fn IOBluetoothDeviceRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothDeviceRef {
   objc2_iobluetoothdeviceref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothDeviceRef with fn equal(self, other) {
+pub impl Eq for IOBluetoothDeviceRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -125,14 +106,10 @@ pub extern "C" fn null_iobluetoothsdpuuidref() -> IOBluetoothSDPUUIDRef = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpuuidref_is_null(
-  p : IOBluetoothSDPUUIDRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothsdpuuidref_is_null(p : IOBluetoothSDPUUIDRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothsdpuuidref(
-  p : IOBluetoothSDPUUIDRef,
-) -> IOBluetoothSDPUUIDRef? {
+pub fn adopt_iobluetoothsdpuuidref(p : IOBluetoothSDPUUIDRef) -> IOBluetoothSDPUUIDRef? {
   if objc2_iobluetoothsdpuuidref_is_null(p) {
     None
   } else {
@@ -142,32 +119,24 @@ pub fn adopt_iobluetoothsdpuuidref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpuuidref_to_ptr(
-  p : IOBluetoothSDPUUIDRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothsdpuuidref_to_ptr(p : IOBluetoothSDPUUIDRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpuuidref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothSDPUUIDRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothsdpuuidref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothSDPUUIDRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothSDPUUIDRef::as_ptr(
-  self : IOBluetoothSDPUUIDRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothSDPUUIDRef::as_ptr(self : IOBluetoothSDPUUIDRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothsdpuuidref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothSDPUUIDRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothSDPUUIDRef {
+pub fn IOBluetoothSDPUUIDRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothSDPUUIDRef {
   objc2_iobluetoothsdpuuidref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothSDPUUIDRef with fn equal(self, other) {
+pub impl Eq for IOBluetoothSDPUUIDRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -183,14 +152,10 @@ pub extern "C" fn null_iobluetoothl2capchannelref() -> IOBluetoothL2CAPChannelRe
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothl2capchannelref_is_null(
-  p : IOBluetoothL2CAPChannelRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothl2capchannelref_is_null(p : IOBluetoothL2CAPChannelRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothl2capchannelref(
-  p : IOBluetoothL2CAPChannelRef,
-) -> IOBluetoothL2CAPChannelRef? {
+pub fn adopt_iobluetoothl2capchannelref(p : IOBluetoothL2CAPChannelRef) -> IOBluetoothL2CAPChannelRef? {
   if objc2_iobluetoothl2capchannelref_is_null(p) {
     None
   } else {
@@ -200,32 +165,24 @@ pub fn adopt_iobluetoothl2capchannelref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothl2capchannelref_to_ptr(
-  p : IOBluetoothL2CAPChannelRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothl2capchannelref_to_ptr(p : IOBluetoothL2CAPChannelRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothl2capchannelref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothL2CAPChannelRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothl2capchannelref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothL2CAPChannelRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothL2CAPChannelRef::as_ptr(
-  self : IOBluetoothL2CAPChannelRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothL2CAPChannelRef::as_ptr(self : IOBluetoothL2CAPChannelRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothl2capchannelref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothL2CAPChannelRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothL2CAPChannelRef {
+pub fn IOBluetoothL2CAPChannelRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothL2CAPChannelRef {
   objc2_iobluetoothl2capchannelref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothL2CAPChannelRef with fn equal(self, other) {
+pub impl Eq for IOBluetoothL2CAPChannelRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -241,14 +198,10 @@ pub extern "C" fn null_iobluetoothrfcommchannelref() -> IOBluetoothRFCOMMChannel
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothrfcommchannelref_is_null(
-  p : IOBluetoothRFCOMMChannelRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothrfcommchannelref_is_null(p : IOBluetoothRFCOMMChannelRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothrfcommchannelref(
-  p : IOBluetoothRFCOMMChannelRef,
-) -> IOBluetoothRFCOMMChannelRef? {
+pub fn adopt_iobluetoothrfcommchannelref(p : IOBluetoothRFCOMMChannelRef) -> IOBluetoothRFCOMMChannelRef? {
   if objc2_iobluetoothrfcommchannelref_is_null(p) {
     None
   } else {
@@ -258,32 +211,24 @@ pub fn adopt_iobluetoothrfcommchannelref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothrfcommchannelref_to_ptr(
-  p : IOBluetoothRFCOMMChannelRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothrfcommchannelref_to_ptr(p : IOBluetoothRFCOMMChannelRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothrfcommchannelref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothRFCOMMChannelRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothrfcommchannelref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothRFCOMMChannelRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothRFCOMMChannelRef::as_ptr(
-  self : IOBluetoothRFCOMMChannelRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothRFCOMMChannelRef::as_ptr(self : IOBluetoothRFCOMMChannelRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothrfcommchannelref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothRFCOMMChannelRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothRFCOMMChannelRef {
+pub fn IOBluetoothRFCOMMChannelRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothRFCOMMChannelRef {
   objc2_iobluetoothrfcommchannelref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothRFCOMMChannelRef with fn equal(self, other) {
+pub impl Eq for IOBluetoothRFCOMMChannelRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -299,14 +244,10 @@ pub extern "C" fn null_iobluetoothsdpdataelementref() -> IOBluetoothSDPDataEleme
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpdataelementref_is_null(
-  p : IOBluetoothSDPDataElementRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothsdpdataelementref_is_null(p : IOBluetoothSDPDataElementRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothsdpdataelementref(
-  p : IOBluetoothSDPDataElementRef,
-) -> IOBluetoothSDPDataElementRef? {
+pub fn adopt_iobluetoothsdpdataelementref(p : IOBluetoothSDPDataElementRef) -> IOBluetoothSDPDataElementRef? {
   if objc2_iobluetoothsdpdataelementref_is_null(p) {
     None
   } else {
@@ -316,32 +257,24 @@ pub fn adopt_iobluetoothsdpdataelementref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpdataelementref_to_ptr(
-  p : IOBluetoothSDPDataElementRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothsdpdataelementref_to_ptr(p : IOBluetoothSDPDataElementRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpdataelementref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothSDPDataElementRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothsdpdataelementref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothSDPDataElementRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothSDPDataElementRef::as_ptr(
-  self : IOBluetoothSDPDataElementRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothSDPDataElementRef::as_ptr(self : IOBluetoothSDPDataElementRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothsdpdataelementref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothSDPDataElementRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothSDPDataElementRef {
+pub fn IOBluetoothSDPDataElementRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothSDPDataElementRef {
   objc2_iobluetoothsdpdataelementref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothSDPDataElementRef with fn equal(self, other) {
+pub impl Eq for IOBluetoothSDPDataElementRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -357,14 +290,10 @@ pub extern "C" fn null_iobluetoothsdpservicerecordref() -> IOBluetoothSDPService
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpservicerecordref_is_null(
-  p : IOBluetoothSDPServiceRecordRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothsdpservicerecordref_is_null(p : IOBluetoothSDPServiceRecordRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothsdpservicerecordref(
-  p : IOBluetoothSDPServiceRecordRef,
-) -> IOBluetoothSDPServiceRecordRef? {
+pub fn adopt_iobluetoothsdpservicerecordref(p : IOBluetoothSDPServiceRecordRef) -> IOBluetoothSDPServiceRecordRef? {
   if objc2_iobluetoothsdpservicerecordref_is_null(p) {
     None
   } else {
@@ -374,32 +303,24 @@ pub fn adopt_iobluetoothsdpservicerecordref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpservicerecordref_to_ptr(
-  p : IOBluetoothSDPServiceRecordRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothsdpservicerecordref_to_ptr(p : IOBluetoothSDPServiceRecordRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothsdpservicerecordref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothSDPServiceRecordRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothsdpservicerecordref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothSDPServiceRecordRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothSDPServiceRecordRef::as_ptr(
-  self : IOBluetoothSDPServiceRecordRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothSDPServiceRecordRef::as_ptr(self : IOBluetoothSDPServiceRecordRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothsdpservicerecordref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothSDPServiceRecordRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothSDPServiceRecordRef {
+pub fn IOBluetoothSDPServiceRecordRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothSDPServiceRecordRef {
   objc2_iobluetoothsdpservicerecordref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothSDPServiceRecordRef with fn equal(self, other) {
+pub impl Eq for IOBluetoothSDPServiceRecordRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -415,14 +336,10 @@ pub extern "C" fn null_iobluetoothusernotificationref() -> IOBluetoothUserNotifi
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothusernotificationref_is_null(
-  p : IOBluetoothUserNotificationRef,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_iobluetoothusernotificationref_is_null(p : IOBluetoothUserNotificationRef) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_iobluetoothusernotificationref(
-  p : IOBluetoothUserNotificationRef,
-) -> IOBluetoothUserNotificationRef? {
+pub fn adopt_iobluetoothusernotificationref(p : IOBluetoothUserNotificationRef) -> IOBluetoothUserNotificationRef? {
   if objc2_iobluetoothusernotificationref_is_null(p) {
     None
   } else {
@@ -432,34 +349,27 @@ pub fn adopt_iobluetoothusernotificationref(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothusernotificationref_to_ptr(
-  p : IOBluetoothUserNotificationRef,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothusernotificationref_to_ptr(p : IOBluetoothUserNotificationRef) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_iobluetoothusernotificationref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothUserNotificationRef = "objc2_assume_object"
+extern "C" fn objc2_iobluetoothusernotificationref_from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothUserNotificationRef = "objc2_assume_object"
 
 ///|
-pub fn IOBluetoothUserNotificationRef::as_ptr(
-  self : IOBluetoothUserNotificationRef,
-) -> @Objc2Runtime.Ptr {
+pub fn IOBluetoothUserNotificationRef::as_ptr(self : IOBluetoothUserNotificationRef) -> @Objc2Runtime.Ptr {
   objc2_iobluetoothusernotificationref_to_ptr(self)
 }
 
 ///|
-pub fn IOBluetoothUserNotificationRef::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> IOBluetoothUserNotificationRef {
+pub fn IOBluetoothUserNotificationRef::from_ptr(p : @Objc2Runtime.Ptr) -> IOBluetoothUserNotificationRef {
   objc2_iobluetoothusernotificationref_from_ptr(p)
 }
 
 ///|
-pub impl Eq for IOBluetoothUserNotificationRef with fn equal(self, other) {
+pub impl Eq for IOBluetoothUserNotificationRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend IOBluetoothUserNotificationRef with Eq::{equal, not_equal}
+

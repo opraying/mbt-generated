@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -47,7 +44,7 @@ pub fn Icon::from_ptr(p : @Objc2Runtime.Ptr) -> Icon {
 }
 
 ///|
-pub impl Eq for Icon with fn equal(self, other) {
+pub impl Eq for Icon with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -130,12 +127,12 @@ pub fn KCRef::try_from_cftype(cf : @Objc2Runtime.CFType) -> KCRef? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for KCRef with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for KCRef with as_cftype(self) {
   objc2_kcref_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for KCRef with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for KCRef with from_cftype(cf) {
   objc2_kcref_from_cftype(cf)
 }
 
@@ -150,7 +147,7 @@ pub fn retain_kcref(p : KCRef) -> @Objc2Runtime.CFRetained[KCRef]? {
 }
 
 ///|
-pub impl Eq for KCRef with fn equal(self, other) {
+pub impl Eq for KCRef with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -197,9 +194,7 @@ pub fn KCItem::from_ptr(p : @Objc2Runtime.Ptr) -> KCItem {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_kcitem_to_seckeychainitem(
-  p : KCItem,
-) -> @Security.SecKeychainItem = "objc2_assume_object"
+extern "C" fn objc2_kcitem_to_seckeychainitem(p : KCItem) -> @Security.SecKeychainItem = "objc2_assume_object"
 
 ///|
 pub fn KCItem::as_seckeychainitem(self : KCItem) -> @Security.SecKeychainItem {
@@ -235,12 +230,12 @@ pub fn KCItem::try_from_cftype(cf : @Objc2Runtime.CFType) -> KCItem? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for KCItem with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for KCItem with as_cftype(self) {
   objc2_kcitem_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for KCItem with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for KCItem with from_cftype(cf) {
   objc2_kcitem_from_cftype(cf)
 }
 
@@ -255,7 +250,7 @@ pub fn retain_kcitem(p : KCItem) -> @Objc2Runtime.CFRetained[KCItem]? {
 }
 
 ///|
-pub impl Eq for KCItem with fn equal(self, other) {
+pub impl Eq for KCItem with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -301,7 +296,7 @@ pub fn Locale::from_ptr(p : @Objc2Runtime.Ptr) -> Locale {
 }
 
 ///|
-pub impl Eq for Locale with fn equal(self, other) {
+pub impl Eq for Locale with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -375,12 +370,12 @@ pub fn MDItem::try_from_cftype(cf : @Objc2Runtime.CFType) -> MDItem? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for MDItem with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for MDItem with as_cftype(self) {
   objc2_mditem_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for MDItem with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for MDItem with from_cftype(cf) {
   objc2_mditem_from_cftype(cf)
 }
 
@@ -395,7 +390,7 @@ pub fn retain_mditem(p : MDItem) -> @Objc2Runtime.CFRetained[MDItem]? {
 }
 
 ///|
-pub impl Eq for MDItem with fn equal(self, other) {
+pub impl Eq for MDItem with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -469,19 +464,17 @@ pub fn MDLabel::try_from_cftype(cf : @Objc2Runtime.CFType) -> MDLabel? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for MDLabel with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for MDLabel with as_cftype(self) {
   objc2_mdlabel_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for MDLabel with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for MDLabel with from_cftype(cf) {
   objc2_mdlabel_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_mdlabel_retained(
-  p : MDLabel,
-) -> @Objc2Runtime.CFRetained[MDLabel]? {
+pub fn adopt_mdlabel_retained(p : MDLabel) -> @Objc2Runtime.CFRetained[MDLabel]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -491,7 +484,7 @@ pub fn retain_mdlabel(p : MDLabel) -> @Objc2Runtime.CFRetained[MDLabel]? {
 }
 
 ///|
-pub impl Eq for MDLabel with fn equal(self, other) {
+pub impl Eq for MDLabel with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -565,19 +558,17 @@ pub fn MDQuery::try_from_cftype(cf : @Objc2Runtime.CFType) -> MDQuery? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for MDQuery with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for MDQuery with as_cftype(self) {
   objc2_mdquery_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for MDQuery with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for MDQuery with from_cftype(cf) {
   objc2_mdquery_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_mdquery_retained(
-  p : MDQuery,
-) -> @Objc2Runtime.CFRetained[MDQuery]? {
+pub fn adopt_mdquery_retained(p : MDQuery) -> @Objc2Runtime.CFRetained[MDQuery]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -587,7 +578,7 @@ pub fn retain_mdquery(p : MDQuery) -> @Objc2Runtime.CFRetained[MDQuery]? {
 }
 
 ///|
-pub impl Eq for MDQuery with fn equal(self, other) {
+pub impl Eq for MDQuery with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -633,7 +624,7 @@ pub fn MPCpuID::from_ptr(p : @Objc2Runtime.Ptr) -> MPCpuID {
 }
 
 ///|
-pub impl Eq for MPCpuID with fn equal(self, other) {
+pub impl Eq for MPCpuID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -707,19 +698,17 @@ pub fn SKIndex::try_from_cftype(cf : @Objc2Runtime.CFType) -> SKIndex? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKIndex with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SKIndex with as_cftype(self) {
   objc2_skindex_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKIndex with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SKIndex with from_cftype(cf) {
   objc2_skindex_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_skindex_retained(
-  p : SKIndex,
-) -> @Objc2Runtime.CFRetained[SKIndex]? {
+pub fn adopt_skindex_retained(p : SKIndex) -> @Objc2Runtime.CFRetained[SKIndex]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -729,7 +718,7 @@ pub fn retain_skindex(p : SKIndex) -> @Objc2Runtime.CFRetained[SKIndex]? {
 }
 
 ///|
-pub impl Eq for SKIndex with fn equal(self, other) {
+pub impl Eq for SKIndex with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -775,7 +764,7 @@ pub fn AEStream::from_ptr(p : @Objc2Runtime.Ptr) -> AEStream {
 }
 
 ///|
-pub impl Eq for AEStream with fn equal(self, other) {
+pub impl Eq for AEStream with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -821,7 +810,7 @@ pub fn Collator::from_ptr(p : @Objc2Runtime.Ptr) -> Collator {
 }
 
 ///|
-pub impl Eq for Collator with fn equal(self, other) {
+pub impl Eq for Collator with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -868,14 +857,10 @@ pub fn KCSearch::from_ptr(p : @Objc2Runtime.Ptr) -> KCSearch {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_kcsearch_to_seckeychainsearch(
-  p : KCSearch,
-) -> @Security.SecKeychainSearch = "objc2_assume_object"
+extern "C" fn objc2_kcsearch_to_seckeychainsearch(p : KCSearch) -> @Security.SecKeychainSearch = "objc2_assume_object"
 
 ///|
-pub fn KCSearch::as_seckeychainsearch(
-  self : KCSearch,
-) -> @Security.SecKeychainSearch {
+pub fn KCSearch::as_seckeychainsearch(self : KCSearch) -> @Security.SecKeychainSearch {
   objc2_kcsearch_to_seckeychainsearch(self)
 }
 
@@ -908,19 +893,17 @@ pub fn KCSearch::try_from_cftype(cf : @Objc2Runtime.CFType) -> KCSearch? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for KCSearch with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for KCSearch with as_cftype(self) {
   objc2_kcsearch_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for KCSearch with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for KCSearch with from_cftype(cf) {
   objc2_kcsearch_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_kcsearch_retained(
-  p : KCSearch,
-) -> @Objc2Runtime.CFRetained[KCSearch]? {
+pub fn adopt_kcsearch_retained(p : KCSearch) -> @Objc2Runtime.CFRetained[KCSearch]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -930,7 +913,7 @@ pub fn retain_kcsearch(p : KCSearch) -> @Objc2Runtime.CFRetained[KCSearch]? {
 }
 
 ///|
-pub impl Eq for KCSearch with fn equal(self, other) {
+pub impl Eq for KCSearch with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -976,7 +959,7 @@ pub fn MPTaskID::from_ptr(p : @Objc2Runtime.Ptr) -> MPTaskID {
 }
 
 ///|
-pub impl Eq for MPTaskID with fn equal(self, other) {
+pub impl Eq for MPTaskID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1050,19 +1033,17 @@ pub fn SKSearch::try_from_cftype(cf : @Objc2Runtime.CFType) -> SKSearch? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKSearch with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SKSearch with as_cftype(self) {
   objc2_sksearch_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKSearch with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SKSearch with from_cftype(cf) {
   objc2_sksearch_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sksearch_retained(
-  p : SKSearch,
-) -> @Objc2Runtime.CFRetained[SKSearch]? {
+pub fn adopt_sksearch_retained(p : SKSearch) -> @Objc2Runtime.CFRetained[SKSearch]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1072,7 +1053,7 @@ pub fn retain_sksearch(p : SKSearch) -> @Objc2Runtime.CFRetained[SKSearch]? {
 }
 
 ///|
-pub impl Eq for SKSearch with fn equal(self, other) {
+pub impl Eq for SKSearch with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1118,7 +1099,7 @@ pub fn MPEventID::from_ptr(p : @Objc2Runtime.Ptr) -> MPEventID {
 }
 
 ///|
-pub impl Eq for MPEventID with fn equal(self, other) {
+pub impl Eq for MPEventID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1164,7 +1145,7 @@ pub fn MPQueueID::from_ptr(p : @Objc2Runtime.Ptr) -> MPQueueID {
 }
 
 ///|
-pub impl Eq for MPQueueID with fn equal(self, other) {
+pub impl Eq for MPQueueID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1210,7 +1191,7 @@ pub fn MPTimerID::from_ptr(p : @Objc2Runtime.Ptr) -> MPTimerID {
 }
 
 ///|
-pub impl Eq for MPTimerID with fn equal(self, other) {
+pub impl Eq for MPTimerID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1261,9 +1242,7 @@ extern "C" fn objc2_sksummary_to_cftype(p : SKSummary) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksummary_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SKSummary = "objc2_assume_object"
+extern "C" fn objc2_sksummary_from_cftype(p : @Objc2Runtime.CFType) -> SKSummary = "objc2_assume_object"
 
 ///|
 pub fn SKSummary::as_cftype(self : SKSummary) -> @Objc2Runtime.CFType {
@@ -1286,19 +1265,17 @@ pub fn SKSummary::try_from_cftype(cf : @Objc2Runtime.CFType) -> SKSummary? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKSummary with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SKSummary with as_cftype(self) {
   objc2_sksummary_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKSummary with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SKSummary with from_cftype(cf) {
   objc2_sksummary_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sksummary_retained(
-  p : SKSummary,
-) -> @Objc2Runtime.CFRetained[SKSummary]? {
+pub fn adopt_sksummary_retained(p : SKSummary) -> @Objc2Runtime.CFRetained[SKSummary]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -1308,7 +1285,7 @@ pub fn retain_sksummary(p : SKSummary) -> @Objc2Runtime.CFRetained[SKSummary]? {
 }
 
 ///|
-pub impl Eq for SKSummary with fn equal(self, other) {
+pub impl Eq for SKSummary with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1354,7 +1331,7 @@ pub fn TECObject::from_ptr(p : @Objc2Runtime.Ptr) -> TECObject {
 }
 
 ///|
-pub impl Eq for TECObject with fn equal(self, other) {
+pub impl Eq for TECObject with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1401,15 +1378,11 @@ pub fn CSIdentity::from_ptr(p : @Objc2Runtime.Ptr) -> CSIdentity {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentity_to_cftype(
-  p : CSIdentity,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_csidentity_to_cftype(p : CSIdentity) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentity_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CSIdentity = "objc2_assume_object"
+extern "C" fn objc2_csidentity_from_cftype(p : @Objc2Runtime.CFType) -> CSIdentity = "objc2_assume_object"
 
 ///|
 pub fn CSIdentity::as_cftype(self : CSIdentity) -> @Objc2Runtime.CFType {
@@ -1432,31 +1405,27 @@ pub fn CSIdentity::try_from_cftype(cf : @Objc2Runtime.CFType) -> CSIdentity? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CSIdentity with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CSIdentity with as_cftype(self) {
   objc2_csidentity_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CSIdentity with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CSIdentity with from_cftype(cf) {
   objc2_csidentity_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_csidentity_retained(
-  p : CSIdentity,
-) -> @Objc2Runtime.CFRetained[CSIdentity]? {
+pub fn adopt_csidentity_retained(p : CSIdentity) -> @Objc2Runtime.CFRetained[CSIdentity]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_csidentity(
-  p : CSIdentity,
-) -> @Objc2Runtime.CFRetained[CSIdentity]? {
+pub fn retain_csidentity(p : CSIdentity) -> @Objc2Runtime.CFRetained[CSIdentity]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CSIdentity with fn equal(self, other) {
+pub impl Eq for CSIdentity with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1502,7 +1471,7 @@ pub fn Collection::from_ptr(p : @Objc2Runtime.Ptr) -> Collection {
 }
 
 ///|
-pub impl Eq for Collection with fn equal(self, other) {
+pub impl Eq for Collection with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1548,7 +1517,7 @@ pub fn FSIterator::from_ptr(p : @Objc2Runtime.Ptr) -> FSIterator {
 }
 
 ///|
-pub impl Eq for FSIterator with fn equal(self, other) {
+pub impl Eq for FSIterator with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1594,7 +1563,7 @@ pub fn MPOpaqueID::from_ptr(p : @Objc2Runtime.Ptr) -> MPOpaqueID {
 }
 
 ///|
-pub impl Eq for MPOpaqueID with fn equal(self, other) {
+pub impl Eq for MPOpaqueID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1641,15 +1610,11 @@ pub fn SKDocument::from_ptr(p : @Objc2Runtime.Ptr) -> SKDocument {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_skdocument_to_cftype(
-  p : SKDocument,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_skdocument_to_cftype(p : SKDocument) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_skdocument_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SKDocument = "objc2_assume_object"
+extern "C" fn objc2_skdocument_from_cftype(p : @Objc2Runtime.CFType) -> SKDocument = "objc2_assume_object"
 
 ///|
 pub fn SKDocument::as_cftype(self : SKDocument) -> @Objc2Runtime.CFType {
@@ -1672,31 +1637,27 @@ pub fn SKDocument::try_from_cftype(cf : @Objc2Runtime.CFType) -> SKDocument? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKDocument with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SKDocument with as_cftype(self) {
   objc2_skdocument_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKDocument with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SKDocument with from_cftype(cf) {
   objc2_skdocument_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_skdocument_retained(
-  p : SKDocument,
-) -> @Objc2Runtime.CFRetained[SKDocument]? {
+pub fn adopt_skdocument_retained(p : SKDocument) -> @Objc2Runtime.CFRetained[SKDocument]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_skdocument(
-  p : SKDocument,
-) -> @Objc2Runtime.CFRetained[SKDocument]? {
+pub fn retain_skdocument(p : SKDocument) -> @Objc2Runtime.CFRetained[SKDocument]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SKDocument with fn equal(self, other) {
+pub impl Eq for SKDocument with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1742,7 +1703,7 @@ pub fn ThreadTask::from_ptr(p : @Objc2Runtime.Ptr) -> ThreadTask {
 }
 
 ///|
-pub impl Eq for ThreadTask with fn equal(self, other) {
+pub impl Eq for ThreadTask with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1788,7 +1749,7 @@ pub fn MPProcessID::from_ptr(p : @Objc2Runtime.Ptr) -> MPProcessID {
 }
 
 ///|
-pub impl Eq for MPProcessID with fn equal(self, other) {
+pub impl Eq for MPProcessID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1821,9 +1782,7 @@ extern "C" fn objc2_uctypeselect_to_ptr(p : UCTypeSelect) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_uctypeselect_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> UCTypeSelect = "objc2_assume_object"
+extern "C" fn objc2_uctypeselect_from_ptr(p : @Objc2Runtime.Ptr) -> UCTypeSelect = "objc2_assume_object"
 
 ///|
 pub fn UCTypeSelect::as_ptr(self : UCTypeSelect) -> @Objc2Runtime.Ptr {
@@ -1836,7 +1795,7 @@ pub fn UCTypeSelect::from_ptr(p : @Objc2Runtime.Ptr) -> UCTypeSelect {
 }
 
 ///|
-pub impl Eq for UCTypeSelect with fn equal(self, other) {
+pub impl Eq for UCTypeSelect with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1865,15 +1824,11 @@ pub fn adopt_dcsdictionary(p : DCSDictionary) -> DCSDictionary? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dcsdictionary_to_ptr(
-  p : DCSDictionary,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_dcsdictionary_to_ptr(p : DCSDictionary) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dcsdictionary_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> DCSDictionary = "objc2_assume_object"
+extern "C" fn objc2_dcsdictionary_from_ptr(p : @Objc2Runtime.Ptr) -> DCSDictionary = "objc2_assume_object"
 
 ///|
 pub fn DCSDictionary::as_ptr(self : DCSDictionary) -> @Objc2Runtime.Ptr {
@@ -1886,7 +1841,7 @@ pub fn DCSDictionary::from_ptr(p : @Objc2Runtime.Ptr) -> DCSDictionary {
 }
 
 ///|
-pub impl Eq for DCSDictionary with fn equal(self, other) {
+pub impl Eq for DCSDictionary with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1915,15 +1870,11 @@ pub fn adopt_fseventstream(p : FSEventStream) -> FSEventStream? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fseventstream_to_ptr(
-  p : FSEventStream,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_fseventstream_to_ptr(p : FSEventStream) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fseventstream_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> FSEventStream = "objc2_assume_object"
+extern "C" fn objc2_fseventstream_from_ptr(p : @Objc2Runtime.Ptr) -> FSEventStream = "objc2_assume_object"
 
 ///|
 pub fn FSEventStream::as_ptr(self : FSEventStream) -> @Objc2Runtime.Ptr {
@@ -1936,7 +1887,7 @@ pub fn FSEventStream::from_ptr(p : @Objc2Runtime.Ptr) -> FSEventStream {
 }
 
 ///|
-pub impl Eq for FSEventStream with fn equal(self, other) {
+pub impl Eq for FSEventStream with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1965,15 +1916,11 @@ pub fn adopt_mpcoherenceid(p : MPCoherenceID) -> MPCoherenceID? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mpcoherenceid_to_ptr(
-  p : MPCoherenceID,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_mpcoherenceid_to_ptr(p : MPCoherenceID) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mpcoherenceid_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MPCoherenceID = "objc2_assume_object"
+extern "C" fn objc2_mpcoherenceid_from_ptr(p : @Objc2Runtime.Ptr) -> MPCoherenceID = "objc2_assume_object"
 
 ///|
 pub fn MPCoherenceID::as_ptr(self : MPCoherenceID) -> @Objc2Runtime.Ptr {
@@ -1986,7 +1933,7 @@ pub fn MPCoherenceID::from_ptr(p : @Objc2Runtime.Ptr) -> MPCoherenceID {
 }
 
 ///|
-pub impl Eq for MPCoherenceID with fn equal(self, other) {
+pub impl Eq for MPCoherenceID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2015,15 +1962,11 @@ pub fn adopt_mpsemaphoreid(p : MPSemaphoreID) -> MPSemaphoreID? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mpsemaphoreid_to_ptr(
-  p : MPSemaphoreID,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_mpsemaphoreid_to_ptr(p : MPSemaphoreID) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mpsemaphoreid_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MPSemaphoreID = "objc2_assume_object"
+extern "C" fn objc2_mpsemaphoreid_from_ptr(p : @Objc2Runtime.Ptr) -> MPSemaphoreID = "objc2_assume_object"
 
 ///|
 pub fn MPSemaphoreID::as_ptr(self : MPSemaphoreID) -> @Objc2Runtime.Ptr {
@@ -2036,7 +1979,7 @@ pub fn MPSemaphoreID::from_ptr(p : @Objc2Runtime.Ptr) -> MPSemaphoreID {
 }
 
 ///|
-pub impl Eq for MPSemaphoreID with fn equal(self, other) {
+pub impl Eq for MPSemaphoreID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2065,15 +2008,11 @@ pub fn adopt_sksearchgroup(p : SKSearchGroup) -> SKSearchGroup? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksearchgroup_to_ptr(
-  p : SKSearchGroup,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sksearchgroup_to_ptr(p : SKSearchGroup) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksearchgroup_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SKSearchGroup = "objc2_assume_object"
+extern "C" fn objc2_sksearchgroup_from_ptr(p : @Objc2Runtime.Ptr) -> SKSearchGroup = "objc2_assume_object"
 
 ///|
 pub fn SKSearchGroup::as_ptr(self : SKSearchGroup) -> @Objc2Runtime.Ptr {
@@ -2087,15 +2026,11 @@ pub fn SKSearchGroup::from_ptr(p : @Objc2Runtime.Ptr) -> SKSearchGroup {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksearchgroup_to_cftype(
-  p : SKSearchGroup,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_sksearchgroup_to_cftype(p : SKSearchGroup) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksearchgroup_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SKSearchGroup = "objc2_assume_object"
+extern "C" fn objc2_sksearchgroup_from_cftype(p : @Objc2Runtime.CFType) -> SKSearchGroup = "objc2_assume_object"
 
 ///|
 pub fn SKSearchGroup::as_cftype(self : SKSearchGroup) -> @Objc2Runtime.CFType {
@@ -2109,9 +2044,7 @@ pub fn SKSearchGroup::from_cftype(cf : @Objc2Runtime.CFType) -> SKSearchGroup {
 
 ///|
 /// `Some` when `cf` really is a SKSearchGroup (`SKSearchGroupGetTypeID`).
-pub fn SKSearchGroup::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SKSearchGroup? {
+pub fn SKSearchGroup::try_from_cftype(cf : @Objc2Runtime.CFType) -> SKSearchGroup? {
   if @Objc2Runtime.cf_is_type(cf, b"SKSearchGroupGetTypeID") {
     Some(objc2_sksearchgroup_from_cftype(cf))
   } else {
@@ -2120,31 +2053,27 @@ pub fn SKSearchGroup::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKSearchGroup with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SKSearchGroup with as_cftype(self) {
   objc2_sksearchgroup_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKSearchGroup with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SKSearchGroup with from_cftype(cf) {
   objc2_sksearchgroup_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sksearchgroup_retained(
-  p : SKSearchGroup,
-) -> @Objc2Runtime.CFRetained[SKSearchGroup]? {
+pub fn adopt_sksearchgroup_retained(p : SKSearchGroup) -> @Objc2Runtime.CFRetained[SKSearchGroup]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_sksearchgroup(
-  p : SKSearchGroup,
-) -> @Objc2Runtime.CFRetained[SKSearchGroup]? {
+pub fn retain_sksearchgroup(p : SKSearchGroup) -> @Objc2Runtime.CFRetained[SKSearchGroup]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SKSearchGroup with fn equal(self, other) {
+pub impl Eq for SKSearchGroup with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2173,15 +2102,11 @@ pub fn adopt_fnsubscription(p : FNSubscription) -> FNSubscription? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fnsubscription_to_ptr(
-  p : FNSubscription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_fnsubscription_to_ptr(p : FNSubscription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fnsubscription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> FNSubscription = "objc2_assume_object"
+extern "C" fn objc2_fnsubscription_from_ptr(p : @Objc2Runtime.Ptr) -> FNSubscription = "objc2_assume_object"
 
 ///|
 pub fn FNSubscription::as_ptr(self : FNSubscription) -> @Objc2Runtime.Ptr {
@@ -2194,7 +2119,7 @@ pub fn FNSubscription::from_ptr(p : @Objc2Runtime.Ptr) -> FNSubscription {
 }
 
 ///|
-pub impl Eq for FNSubscription with fn equal(self, other) {
+pub impl Eq for FNSubscription with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2223,15 +2148,11 @@ pub fn adopt_fsfilesecurity(p : FSFileSecurity) -> FSFileSecurity? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsfilesecurity_to_ptr(
-  p : FSFileSecurity,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_fsfilesecurity_to_ptr(p : FSFileSecurity) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsfilesecurity_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> FSFileSecurity = "objc2_assume_object"
+extern "C" fn objc2_fsfilesecurity_from_ptr(p : @Objc2Runtime.Ptr) -> FSFileSecurity = "objc2_assume_object"
 
 ///|
 pub fn FSFileSecurity::as_ptr(self : FSFileSecurity) -> @Objc2Runtime.Ptr {
@@ -2245,15 +2166,11 @@ pub fn FSFileSecurity::from_ptr(p : @Objc2Runtime.Ptr) -> FSFileSecurity {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsfilesecurity_to_cftype(
-  p : FSFileSecurity,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_fsfilesecurity_to_cftype(p : FSFileSecurity) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsfilesecurity_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> FSFileSecurity = "objc2_assume_object"
+extern "C" fn objc2_fsfilesecurity_from_cftype(p : @Objc2Runtime.CFType) -> FSFileSecurity = "objc2_assume_object"
 
 ///|
 pub fn FSFileSecurity::as_cftype(self : FSFileSecurity) -> @Objc2Runtime.CFType {
@@ -2267,9 +2184,7 @@ pub fn FSFileSecurity::from_cftype(cf : @Objc2Runtime.CFType) -> FSFileSecurity 
 
 ///|
 /// `Some` when `cf` really is a FSFileSecurity (`FSFileSecurityGetTypeID`).
-pub fn FSFileSecurity::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> FSFileSecurity? {
+pub fn FSFileSecurity::try_from_cftype(cf : @Objc2Runtime.CFType) -> FSFileSecurity? {
   if @Objc2Runtime.cf_is_type(cf, b"FSFileSecurityGetTypeID") {
     Some(objc2_fsfilesecurity_from_cftype(cf))
   } else {
@@ -2278,31 +2193,27 @@ pub fn FSFileSecurity::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for FSFileSecurity with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for FSFileSecurity with as_cftype(self) {
   objc2_fsfilesecurity_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for FSFileSecurity with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for FSFileSecurity with from_cftype(cf) {
   objc2_fsfilesecurity_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_fsfilesecurity_retained(
-  p : FSFileSecurity,
-) -> @Objc2Runtime.CFRetained[FSFileSecurity]? {
+pub fn adopt_fsfilesecurity_retained(p : FSFileSecurity) -> @Objc2Runtime.CFRetained[FSFileSecurity]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_fsfilesecurity(
-  p : FSFileSecurity,
-) -> @Objc2Runtime.CFRetained[FSFileSecurity]? {
+pub fn retain_fsfilesecurity(p : FSFileSecurity) -> @Objc2Runtime.CFRetained[FSFileSecurity]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for FSFileSecurity with fn equal(self, other) {
+pub impl Eq for FSFileSecurity with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2331,15 +2242,11 @@ pub fn adopt_csidentityquery(p : CSIdentityQuery) -> CSIdentityQuery? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityquery_to_ptr(
-  p : CSIdentityQuery,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_csidentityquery_to_ptr(p : CSIdentityQuery) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityquery_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CSIdentityQuery = "objc2_assume_object"
+extern "C" fn objc2_csidentityquery_from_ptr(p : @Objc2Runtime.Ptr) -> CSIdentityQuery = "objc2_assume_object"
 
 ///|
 pub fn CSIdentityQuery::as_ptr(self : CSIdentityQuery) -> @Objc2Runtime.Ptr {
@@ -2353,35 +2260,25 @@ pub fn CSIdentityQuery::from_ptr(p : @Objc2Runtime.Ptr) -> CSIdentityQuery {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityquery_to_cftype(
-  p : CSIdentityQuery,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_csidentityquery_to_cftype(p : CSIdentityQuery) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityquery_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CSIdentityQuery = "objc2_assume_object"
+extern "C" fn objc2_csidentityquery_from_cftype(p : @Objc2Runtime.CFType) -> CSIdentityQuery = "objc2_assume_object"
 
 ///|
-pub fn CSIdentityQuery::as_cftype(
-  self : CSIdentityQuery,
-) -> @Objc2Runtime.CFType {
+pub fn CSIdentityQuery::as_cftype(self : CSIdentityQuery) -> @Objc2Runtime.CFType {
   objc2_csidentityquery_to_cftype(self)
 }
 
 ///|
-pub fn CSIdentityQuery::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CSIdentityQuery {
+pub fn CSIdentityQuery::from_cftype(cf : @Objc2Runtime.CFType) -> CSIdentityQuery {
   objc2_csidentityquery_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CSIdentityQuery (`CSIdentityQueryGetTypeID`).
-pub fn CSIdentityQuery::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CSIdentityQuery? {
+pub fn CSIdentityQuery::try_from_cftype(cf : @Objc2Runtime.CFType) -> CSIdentityQuery? {
   if @Objc2Runtime.cf_is_type(cf, b"CSIdentityQueryGetTypeID") {
     Some(objc2_csidentityquery_from_cftype(cf))
   } else {
@@ -2390,31 +2287,27 @@ pub fn CSIdentityQuery::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CSIdentityQuery with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CSIdentityQuery with as_cftype(self) {
   objc2_csidentityquery_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CSIdentityQuery with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CSIdentityQuery with from_cftype(cf) {
   objc2_csidentityquery_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_csidentityquery_retained(
-  p : CSIdentityQuery,
-) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? {
+pub fn adopt_csidentityquery_retained(p : CSIdentityQuery) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_csidentityquery(
-  p : CSIdentityQuery,
-) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? {
+pub fn retain_csidentityquery(p : CSIdentityQuery) -> @Objc2Runtime.CFRetained[CSIdentityQuery]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CSIdentityQuery with fn equal(self, other) {
+pub impl Eq for CSIdentityQuery with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2443,15 +2336,11 @@ pub fn adopt_fsfileoperation(p : FSFileOperation) -> FSFileOperation? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsfileoperation_to_ptr(
-  p : FSFileOperation,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_fsfileoperation_to_ptr(p : FSFileOperation) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsfileoperation_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> FSFileOperation = "objc2_assume_object"
+extern "C" fn objc2_fsfileoperation_from_ptr(p : @Objc2Runtime.Ptr) -> FSFileOperation = "objc2_assume_object"
 
 ///|
 pub fn FSFileOperation::as_ptr(self : FSFileOperation) -> @Objc2Runtime.Ptr {
@@ -2465,35 +2354,25 @@ pub fn FSFileOperation::from_ptr(p : @Objc2Runtime.Ptr) -> FSFileOperation {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsfileoperation_to_cftype(
-  p : FSFileOperation,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_fsfileoperation_to_cftype(p : FSFileOperation) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsfileoperation_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> FSFileOperation = "objc2_assume_object"
+extern "C" fn objc2_fsfileoperation_from_cftype(p : @Objc2Runtime.CFType) -> FSFileOperation = "objc2_assume_object"
 
 ///|
-pub fn FSFileOperation::as_cftype(
-  self : FSFileOperation,
-) -> @Objc2Runtime.CFType {
+pub fn FSFileOperation::as_cftype(self : FSFileOperation) -> @Objc2Runtime.CFType {
   objc2_fsfileoperation_to_cftype(self)
 }
 
 ///|
-pub fn FSFileOperation::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> FSFileOperation {
+pub fn FSFileOperation::from_cftype(cf : @Objc2Runtime.CFType) -> FSFileOperation {
   objc2_fsfileoperation_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a FSFileOperation (`FSFileOperationGetTypeID`).
-pub fn FSFileOperation::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> FSFileOperation? {
+pub fn FSFileOperation::try_from_cftype(cf : @Objc2Runtime.CFType) -> FSFileOperation? {
   if @Objc2Runtime.cf_is_type(cf, b"FSFileOperationGetTypeID") {
     Some(objc2_fsfileoperation_from_cftype(cf))
   } else {
@@ -2502,31 +2381,27 @@ pub fn FSFileOperation::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for FSFileOperation with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for FSFileOperation with as_cftype(self) {
   objc2_fsfileoperation_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for FSFileOperation with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for FSFileOperation with from_cftype(cf) {
   objc2_fsfileoperation_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_fsfileoperation_retained(
-  p : FSFileOperation,
-) -> @Objc2Runtime.CFRetained[FSFileOperation]? {
+pub fn adopt_fsfileoperation_retained(p : FSFileOperation) -> @Objc2Runtime.CFRetained[FSFileOperation]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_fsfileoperation(
-  p : FSFileOperation,
-) -> @Objc2Runtime.CFRetained[FSFileOperation]? {
+pub fn retain_fsfileoperation(p : FSFileOperation) -> @Objc2Runtime.CFRetained[FSFileOperation]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for FSFileOperation with fn equal(self, other) {
+pub impl Eq for FSFileOperation with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2555,15 +2430,11 @@ pub fn adopt_sksearchresults(p : SKSearchResults) -> SKSearchResults? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksearchresults_to_ptr(
-  p : SKSearchResults,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_sksearchresults_to_ptr(p : SKSearchResults) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksearchresults_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SKSearchResults = "objc2_assume_object"
+extern "C" fn objc2_sksearchresults_from_ptr(p : @Objc2Runtime.Ptr) -> SKSearchResults = "objc2_assume_object"
 
 ///|
 pub fn SKSearchResults::as_ptr(self : SKSearchResults) -> @Objc2Runtime.Ptr {
@@ -2577,35 +2448,25 @@ pub fn SKSearchResults::from_ptr(p : @Objc2Runtime.Ptr) -> SKSearchResults {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksearchresults_to_cftype(
-  p : SKSearchResults,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_sksearchresults_to_cftype(p : SKSearchResults) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_sksearchresults_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SKSearchResults = "objc2_assume_object"
+extern "C" fn objc2_sksearchresults_from_cftype(p : @Objc2Runtime.CFType) -> SKSearchResults = "objc2_assume_object"
 
 ///|
-pub fn SKSearchResults::as_cftype(
-  self : SKSearchResults,
-) -> @Objc2Runtime.CFType {
+pub fn SKSearchResults::as_cftype(self : SKSearchResults) -> @Objc2Runtime.CFType {
   objc2_sksearchresults_to_cftype(self)
 }
 
 ///|
-pub fn SKSearchResults::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SKSearchResults {
+pub fn SKSearchResults::from_cftype(cf : @Objc2Runtime.CFType) -> SKSearchResults {
   objc2_sksearchresults_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SKSearchResults (`SKSearchResultsGetTypeID`).
-pub fn SKSearchResults::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SKSearchResults? {
+pub fn SKSearchResults::try_from_cftype(cf : @Objc2Runtime.CFType) -> SKSearchResults? {
   if @Objc2Runtime.cf_is_type(cf, b"SKSearchResultsGetTypeID") {
     Some(objc2_sksearchresults_from_cftype(cf))
   } else {
@@ -2614,31 +2475,27 @@ pub fn SKSearchResults::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKSearchResults with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for SKSearchResults with as_cftype(self) {
   objc2_sksearchresults_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKSearchResults with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for SKSearchResults with from_cftype(cf) {
   objc2_sksearchresults_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_sksearchresults_retained(
-  p : SKSearchResults,
-) -> @Objc2Runtime.CFRetained[SKSearchResults]? {
+pub fn adopt_sksearchresults_retained(p : SKSearchResults) -> @Objc2Runtime.CFRetained[SKSearchResults]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_sksearchresults(
-  p : SKSearchResults,
-) -> @Objc2Runtime.CFRetained[SKSearchResults]? {
+pub fn retain_sksearchresults(p : SKSearchResults) -> @Objc2Runtime.CFRetained[SKSearchResults]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SKSearchResults with fn equal(self, other) {
+pub impl Eq for SKSearchResults with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2667,15 +2524,11 @@ pub fn adopt_lssharedfilelist(p : LSSharedFileList) -> LSSharedFileList? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelist_to_ptr(
-  p : LSSharedFileList,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_lssharedfilelist_to_ptr(p : LSSharedFileList) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelist_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> LSSharedFileList = "objc2_assume_object"
+extern "C" fn objc2_lssharedfilelist_from_ptr(p : @Objc2Runtime.Ptr) -> LSSharedFileList = "objc2_assume_object"
 
 ///|
 pub fn LSSharedFileList::as_ptr(self : LSSharedFileList) -> @Objc2Runtime.Ptr {
@@ -2689,35 +2542,25 @@ pub fn LSSharedFileList::from_ptr(p : @Objc2Runtime.Ptr) -> LSSharedFileList {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelist_to_cftype(
-  p : LSSharedFileList,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_lssharedfilelist_to_cftype(p : LSSharedFileList) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelist_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> LSSharedFileList = "objc2_assume_object"
+extern "C" fn objc2_lssharedfilelist_from_cftype(p : @Objc2Runtime.CFType) -> LSSharedFileList = "objc2_assume_object"
 
 ///|
-pub fn LSSharedFileList::as_cftype(
-  self : LSSharedFileList,
-) -> @Objc2Runtime.CFType {
+pub fn LSSharedFileList::as_cftype(self : LSSharedFileList) -> @Objc2Runtime.CFType {
   objc2_lssharedfilelist_to_cftype(self)
 }
 
 ///|
-pub fn LSSharedFileList::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> LSSharedFileList {
+pub fn LSSharedFileList::from_cftype(cf : @Objc2Runtime.CFType) -> LSSharedFileList {
   objc2_lssharedfilelist_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a LSSharedFileList (`LSSharedFileListGetTypeID`).
-pub fn LSSharedFileList::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> LSSharedFileList? {
+pub fn LSSharedFileList::try_from_cftype(cf : @Objc2Runtime.CFType) -> LSSharedFileList? {
   if @Objc2Runtime.cf_is_type(cf, b"LSSharedFileListGetTypeID") {
     Some(objc2_lssharedfilelist_from_cftype(cf))
   } else {
@@ -2726,31 +2569,27 @@ pub fn LSSharedFileList::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSSharedFileList with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for LSSharedFileList with as_cftype(self) {
   objc2_lssharedfilelist_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSSharedFileList with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for LSSharedFileList with from_cftype(cf) {
   objc2_lssharedfilelist_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_lssharedfilelist_retained(
-  p : LSSharedFileList,
-) -> @Objc2Runtime.CFRetained[LSSharedFileList]? {
+pub fn adopt_lssharedfilelist_retained(p : LSSharedFileList) -> @Objc2Runtime.CFRetained[LSSharedFileList]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_lssharedfilelist(
-  p : LSSharedFileList,
-) -> @Objc2Runtime.CFRetained[LSSharedFileList]? {
+pub fn retain_lssharedfilelist(p : LSSharedFileList) -> @Objc2Runtime.CFRetained[LSSharedFileList]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for LSSharedFileList with fn equal(self, other) {
+pub impl Eq for LSSharedFileList with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2779,15 +2618,11 @@ pub fn adopt_mpnotificationid(p : MPNotificationID) -> MPNotificationID? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mpnotificationid_to_ptr(
-  p : MPNotificationID,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_mpnotificationid_to_ptr(p : MPNotificationID) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mpnotificationid_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MPNotificationID = "objc2_assume_object"
+extern "C" fn objc2_mpnotificationid_from_ptr(p : @Objc2Runtime.Ptr) -> MPNotificationID = "objc2_assume_object"
 
 ///|
 pub fn MPNotificationID::as_ptr(self : MPNotificationID) -> @Objc2Runtime.Ptr {
@@ -2800,7 +2635,7 @@ pub fn MPNotificationID::from_ptr(p : @Objc2Runtime.Ptr) -> MPNotificationID {
 }
 
 ///|
-pub impl Eq for MPNotificationID with fn equal(self, other) {
+pub impl Eq for MPNotificationID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2829,15 +2664,11 @@ pub fn adopt_tecsnifferobject(p : TECSnifferObject) -> TECSnifferObject? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_tecsnifferobject_to_ptr(
-  p : TECSnifferObject,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_tecsnifferobject_to_ptr(p : TECSnifferObject) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_tecsnifferobject_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> TECSnifferObject = "objc2_assume_object"
+extern "C" fn objc2_tecsnifferobject_from_ptr(p : @Objc2Runtime.Ptr) -> TECSnifferObject = "objc2_assume_object"
 
 ///|
 pub fn TECSnifferObject::as_ptr(self : TECSnifferObject) -> @Objc2Runtime.Ptr {
@@ -2850,7 +2681,7 @@ pub fn TECSnifferObject::from_ptr(p : @Objc2Runtime.Ptr) -> TECSnifferObject {
 }
 
 ///|
-pub impl Eq for TECSnifferObject with fn equal(self, other) {
+pub impl Eq for TECSnifferObject with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2879,15 +2710,11 @@ pub fn adopt_textbreaklocator(p : TextBreakLocator) -> TextBreakLocator? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_textbreaklocator_to_ptr(
-  p : TextBreakLocator,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_textbreaklocator_to_ptr(p : TextBreakLocator) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_textbreaklocator_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> TextBreakLocator = "objc2_assume_object"
+extern "C" fn objc2_textbreaklocator_from_ptr(p : @Objc2Runtime.Ptr) -> TextBreakLocator = "objc2_assume_object"
 
 ///|
 pub fn TextBreakLocator::as_ptr(self : TextBreakLocator) -> @Objc2Runtime.Ptr {
@@ -2900,7 +2727,7 @@ pub fn TextBreakLocator::from_ptr(p : @Objc2Runtime.Ptr) -> TextBreakLocator {
 }
 
 ///|
-pub impl Eq for TextBreakLocator with fn equal(self, other) {
+pub impl Eq for TextBreakLocator with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2929,15 +2756,11 @@ pub fn adopt_fsvolumeoperation(p : FSVolumeOperation) -> FSVolumeOperation? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsvolumeoperation_to_ptr(
-  p : FSVolumeOperation,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_fsvolumeoperation_to_ptr(p : FSVolumeOperation) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_fsvolumeoperation_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> FSVolumeOperation = "objc2_assume_object"
+extern "C" fn objc2_fsvolumeoperation_from_ptr(p : @Objc2Runtime.Ptr) -> FSVolumeOperation = "objc2_assume_object"
 
 ///|
 pub fn FSVolumeOperation::as_ptr(self : FSVolumeOperation) -> @Objc2Runtime.Ptr {
@@ -2950,7 +2773,7 @@ pub fn FSVolumeOperation::from_ptr(p : @Objc2Runtime.Ptr) -> FSVolumeOperation {
 }
 
 ///|
-pub impl Eq for FSVolumeOperation with fn equal(self, other) {
+pub impl Eq for FSVolumeOperation with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2979,15 +2802,11 @@ pub fn adopt_texttounicodeinfo(p : TextToUnicodeInfo) -> TextToUnicodeInfo? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_texttounicodeinfo_to_ptr(
-  p : TextToUnicodeInfo,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_texttounicodeinfo_to_ptr(p : TextToUnicodeInfo) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_texttounicodeinfo_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> TextToUnicodeInfo = "objc2_assume_object"
+extern "C" fn objc2_texttounicodeinfo_from_ptr(p : @Objc2Runtime.Ptr) -> TextToUnicodeInfo = "objc2_assume_object"
 
 ///|
 pub fn TextToUnicodeInfo::as_ptr(self : TextToUnicodeInfo) -> @Objc2Runtime.Ptr {
@@ -3000,7 +2819,7 @@ pub fn TextToUnicodeInfo::from_ptr(p : @Objc2Runtime.Ptr) -> TextToUnicodeInfo {
 }
 
 ///|
-pub impl Eq for TextToUnicodeInfo with fn equal(self, other) {
+pub impl Eq for TextToUnicodeInfo with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3029,15 +2848,11 @@ pub fn adopt_unicodetotextinfo(p : UnicodeToTextInfo) -> UnicodeToTextInfo? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_unicodetotextinfo_to_ptr(
-  p : UnicodeToTextInfo,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_unicodetotextinfo_to_ptr(p : UnicodeToTextInfo) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_unicodetotextinfo_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> UnicodeToTextInfo = "objc2_assume_object"
+extern "C" fn objc2_unicodetotextinfo_from_ptr(p : @Objc2Runtime.Ptr) -> UnicodeToTextInfo = "objc2_assume_object"
 
 ///|
 pub fn UnicodeToTextInfo::as_ptr(self : UnicodeToTextInfo) -> @Objc2Runtime.Ptr {
@@ -3050,7 +2865,7 @@ pub fn UnicodeToTextInfo::from_ptr(p : @Objc2Runtime.Ptr) -> UnicodeToTextInfo {
 }
 
 ///|
-pub impl Eq for UnicodeToTextInfo with fn equal(self, other) {
+pub impl Eq for UnicodeToTextInfo with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3079,15 +2894,11 @@ pub fn adopt_wsprotocolhandler(p : WSProtocolHandler) -> WSProtocolHandler? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_wsprotocolhandler_to_ptr(
-  p : WSProtocolHandler,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_wsprotocolhandler_to_ptr(p : WSProtocolHandler) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_wsprotocolhandler_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> WSProtocolHandler = "objc2_assume_object"
+extern "C" fn objc2_wsprotocolhandler_from_ptr(p : @Objc2Runtime.Ptr) -> WSProtocolHandler = "objc2_assume_object"
 
 ///|
 pub fn WSProtocolHandler::as_ptr(self : WSProtocolHandler) -> @Objc2Runtime.Ptr {
@@ -3101,35 +2912,25 @@ pub fn WSProtocolHandler::from_ptr(p : @Objc2Runtime.Ptr) -> WSProtocolHandler {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_wsprotocolhandler_to_cftype(
-  p : WSProtocolHandler,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_wsprotocolhandler_to_cftype(p : WSProtocolHandler) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_wsprotocolhandler_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> WSProtocolHandler = "objc2_assume_object"
+extern "C" fn objc2_wsprotocolhandler_from_cftype(p : @Objc2Runtime.CFType) -> WSProtocolHandler = "objc2_assume_object"
 
 ///|
-pub fn WSProtocolHandler::as_cftype(
-  self : WSProtocolHandler,
-) -> @Objc2Runtime.CFType {
+pub fn WSProtocolHandler::as_cftype(self : WSProtocolHandler) -> @Objc2Runtime.CFType {
   objc2_wsprotocolhandler_to_cftype(self)
 }
 
 ///|
-pub fn WSProtocolHandler::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> WSProtocolHandler {
+pub fn WSProtocolHandler::from_cftype(cf : @Objc2Runtime.CFType) -> WSProtocolHandler {
   objc2_wsprotocolhandler_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a WSProtocolHandler (`WSProtocolHandlerGetTypeID`).
-pub fn WSProtocolHandler::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> WSProtocolHandler? {
+pub fn WSProtocolHandler::try_from_cftype(cf : @Objc2Runtime.CFType) -> WSProtocolHandler? {
   if @Objc2Runtime.cf_is_type(cf, b"WSProtocolHandlerGetTypeID") {
     Some(objc2_wsprotocolhandler_from_cftype(cf))
   } else {
@@ -3138,31 +2939,27 @@ pub fn WSProtocolHandler::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for WSProtocolHandler with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for WSProtocolHandler with as_cftype(self) {
   objc2_wsprotocolhandler_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for WSProtocolHandler with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for WSProtocolHandler with from_cftype(cf) {
   objc2_wsprotocolhandler_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_wsprotocolhandler_retained(
-  p : WSProtocolHandler,
-) -> @Objc2Runtime.CFRetained[WSProtocolHandler]? {
+pub fn adopt_wsprotocolhandler_retained(p : WSProtocolHandler) -> @Objc2Runtime.CFRetained[WSProtocolHandler]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_wsprotocolhandler(
-  p : WSProtocolHandler,
-) -> @Objc2Runtime.CFRetained[WSProtocolHandler]? {
+pub fn retain_wsprotocolhandler(p : WSProtocolHandler) -> @Objc2Runtime.CFRetained[WSProtocolHandler]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for WSProtocolHandler with fn equal(self, other) {
+pub impl Eq for WSProtocolHandler with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3191,45 +2988,33 @@ pub fn adopt_constfseventstream(p : ConstFSEventStream) -> ConstFSEventStream? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_constfseventstream_to_ptr(
-  p : ConstFSEventStream,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_constfseventstream_to_ptr(p : ConstFSEventStream) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_constfseventstream_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ConstFSEventStream = "objc2_assume_object"
+extern "C" fn objc2_constfseventstream_from_ptr(p : @Objc2Runtime.Ptr) -> ConstFSEventStream = "objc2_assume_object"
 
 ///|
-pub fn ConstFSEventStream::as_ptr(
-  self : ConstFSEventStream,
-) -> @Objc2Runtime.Ptr {
+pub fn ConstFSEventStream::as_ptr(self : ConstFSEventStream) -> @Objc2Runtime.Ptr {
   objc2_constfseventstream_to_ptr(self)
 }
 
 ///|
-pub fn ConstFSEventStream::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ConstFSEventStream {
+pub fn ConstFSEventStream::from_ptr(p : @Objc2Runtime.Ptr) -> ConstFSEventStream {
   objc2_constfseventstream_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_constfseventstream_to_fseventstream(
-  p : ConstFSEventStream,
-) -> FSEventStream = "objc2_assume_object"
+extern "C" fn objc2_constfseventstream_to_fseventstream(p : ConstFSEventStream) -> FSEventStream = "objc2_assume_object"
 
 ///|
-pub fn ConstFSEventStream::as_fseventstream(
-  self : ConstFSEventStream,
-) -> FSEventStream {
+pub fn ConstFSEventStream::as_fseventstream(self : ConstFSEventStream) -> FSEventStream {
   objc2_constfseventstream_to_fseventstream(self)
 }
 
 ///|
-pub impl Eq for ConstFSEventStream with fn equal(self, other) {
+pub impl Eq for ConstFSEventStream with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3258,32 +3043,24 @@ pub fn adopt_mpcriticalregionid(p : MPCriticalRegionID) -> MPCriticalRegionID? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mpcriticalregionid_to_ptr(
-  p : MPCriticalRegionID,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_mpcriticalregionid_to_ptr(p : MPCriticalRegionID) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_mpcriticalregionid_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MPCriticalRegionID = "objc2_assume_object"
+extern "C" fn objc2_mpcriticalregionid_from_ptr(p : @Objc2Runtime.Ptr) -> MPCriticalRegionID = "objc2_assume_object"
 
 ///|
-pub fn MPCriticalRegionID::as_ptr(
-  self : MPCriticalRegionID,
-) -> @Objc2Runtime.Ptr {
+pub fn MPCriticalRegionID::as_ptr(self : MPCriticalRegionID) -> @Objc2Runtime.Ptr {
   objc2_mpcriticalregionid_to_ptr(self)
 }
 
 ///|
-pub fn MPCriticalRegionID::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MPCriticalRegionID {
+pub fn MPCriticalRegionID::from_ptr(p : @Objc2Runtime.Ptr) -> MPCriticalRegionID {
   objc2_mpcriticalregionid_from_ptr(p)
 }
 
 ///|
-pub impl Eq for MPCriticalRegionID with fn equal(self, other) {
+pub impl Eq for MPCriticalRegionID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3312,61 +3089,43 @@ pub fn adopt_wsmethodinvocation(p : WSMethodInvocation) -> WSMethodInvocation? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_wsmethodinvocation_to_ptr(
-  p : WSMethodInvocation,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_wsmethodinvocation_to_ptr(p : WSMethodInvocation) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_wsmethodinvocation_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> WSMethodInvocation = "objc2_assume_object"
+extern "C" fn objc2_wsmethodinvocation_from_ptr(p : @Objc2Runtime.Ptr) -> WSMethodInvocation = "objc2_assume_object"
 
 ///|
-pub fn WSMethodInvocation::as_ptr(
-  self : WSMethodInvocation,
-) -> @Objc2Runtime.Ptr {
+pub fn WSMethodInvocation::as_ptr(self : WSMethodInvocation) -> @Objc2Runtime.Ptr {
   objc2_wsmethodinvocation_to_ptr(self)
 }
 
 ///|
-pub fn WSMethodInvocation::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> WSMethodInvocation {
+pub fn WSMethodInvocation::from_ptr(p : @Objc2Runtime.Ptr) -> WSMethodInvocation {
   objc2_wsmethodinvocation_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_wsmethodinvocation_to_cftype(
-  p : WSMethodInvocation,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_wsmethodinvocation_to_cftype(p : WSMethodInvocation) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_wsmethodinvocation_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> WSMethodInvocation = "objc2_assume_object"
+extern "C" fn objc2_wsmethodinvocation_from_cftype(p : @Objc2Runtime.CFType) -> WSMethodInvocation = "objc2_assume_object"
 
 ///|
-pub fn WSMethodInvocation::as_cftype(
-  self : WSMethodInvocation,
-) -> @Objc2Runtime.CFType {
+pub fn WSMethodInvocation::as_cftype(self : WSMethodInvocation) -> @Objc2Runtime.CFType {
   objc2_wsmethodinvocation_to_cftype(self)
 }
 
 ///|
-pub fn WSMethodInvocation::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> WSMethodInvocation {
+pub fn WSMethodInvocation::from_cftype(cf : @Objc2Runtime.CFType) -> WSMethodInvocation {
   objc2_wsmethodinvocation_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a WSMethodInvocation (`WSMethodInvocationGetTypeID`).
-pub fn WSMethodInvocation::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> WSMethodInvocation? {
+pub fn WSMethodInvocation::try_from_cftype(cf : @Objc2Runtime.CFType) -> WSMethodInvocation? {
   if @Objc2Runtime.cf_is_type(cf, b"WSMethodInvocationGetTypeID") {
     Some(objc2_wsmethodinvocation_from_cftype(cf))
   } else {
@@ -3375,31 +3134,27 @@ pub fn WSMethodInvocation::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for WSMethodInvocation with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for WSMethodInvocation with as_cftype(self) {
   objc2_wsmethodinvocation_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for WSMethodInvocation with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for WSMethodInvocation with from_cftype(cf) {
   objc2_wsmethodinvocation_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_wsmethodinvocation_retained(
-  p : WSMethodInvocation,
-) -> @Objc2Runtime.CFRetained[WSMethodInvocation]? {
+pub fn adopt_wsmethodinvocation_retained(p : WSMethodInvocation) -> @Objc2Runtime.CFRetained[WSMethodInvocation]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_wsmethodinvocation(
-  p : WSMethodInvocation,
-) -> @Objc2Runtime.CFRetained[WSMethodInvocation]? {
+pub fn retain_wsmethodinvocation(p : WSMethodInvocation) -> @Objc2Runtime.CFRetained[WSMethodInvocation]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for WSMethodInvocation with fn equal(self, other) {
+pub impl Eq for WSMethodInvocation with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3415,14 +3170,10 @@ pub extern "C" fn null_csidentityauthority() -> CSIdentityAuthority = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityauthority_is_null(
-  p : CSIdentityAuthority,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_csidentityauthority_is_null(p : CSIdentityAuthority) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_csidentityauthority(
-  p : CSIdentityAuthority,
-) -> CSIdentityAuthority? {
+pub fn adopt_csidentityauthority(p : CSIdentityAuthority) -> CSIdentityAuthority? {
   if objc2_csidentityauthority_is_null(p) {
     None
   } else {
@@ -3432,61 +3183,43 @@ pub fn adopt_csidentityauthority(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityauthority_to_ptr(
-  p : CSIdentityAuthority,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_csidentityauthority_to_ptr(p : CSIdentityAuthority) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityauthority_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CSIdentityAuthority = "objc2_assume_object"
+extern "C" fn objc2_csidentityauthority_from_ptr(p : @Objc2Runtime.Ptr) -> CSIdentityAuthority = "objc2_assume_object"
 
 ///|
-pub fn CSIdentityAuthority::as_ptr(
-  self : CSIdentityAuthority,
-) -> @Objc2Runtime.Ptr {
+pub fn CSIdentityAuthority::as_ptr(self : CSIdentityAuthority) -> @Objc2Runtime.Ptr {
   objc2_csidentityauthority_to_ptr(self)
 }
 
 ///|
-pub fn CSIdentityAuthority::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CSIdentityAuthority {
+pub fn CSIdentityAuthority::from_ptr(p : @Objc2Runtime.Ptr) -> CSIdentityAuthority {
   objc2_csidentityauthority_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityauthority_to_cftype(
-  p : CSIdentityAuthority,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_csidentityauthority_to_cftype(p : CSIdentityAuthority) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_csidentityauthority_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CSIdentityAuthority = "objc2_assume_object"
+extern "C" fn objc2_csidentityauthority_from_cftype(p : @Objc2Runtime.CFType) -> CSIdentityAuthority = "objc2_assume_object"
 
 ///|
-pub fn CSIdentityAuthority::as_cftype(
-  self : CSIdentityAuthority,
-) -> @Objc2Runtime.CFType {
+pub fn CSIdentityAuthority::as_cftype(self : CSIdentityAuthority) -> @Objc2Runtime.CFType {
   objc2_csidentityauthority_to_cftype(self)
 }
 
 ///|
-pub fn CSIdentityAuthority::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CSIdentityAuthority {
+pub fn CSIdentityAuthority::from_cftype(cf : @Objc2Runtime.CFType) -> CSIdentityAuthority {
   objc2_csidentityauthority_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CSIdentityAuthority (`CSIdentityAuthorityGetTypeID`).
-pub fn CSIdentityAuthority::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CSIdentityAuthority? {
+pub fn CSIdentityAuthority::try_from_cftype(cf : @Objc2Runtime.CFType) -> CSIdentityAuthority? {
   if @Objc2Runtime.cf_is_type(cf, b"CSIdentityAuthorityGetTypeID") {
     Some(objc2_csidentityauthority_from_cftype(cf))
   } else {
@@ -3495,31 +3228,27 @@ pub fn CSIdentityAuthority::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CSIdentityAuthority with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CSIdentityAuthority with as_cftype(self) {
   objc2_csidentityauthority_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CSIdentityAuthority with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CSIdentityAuthority with from_cftype(cf) {
   objc2_csidentityauthority_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_csidentityauthority_retained(
-  p : CSIdentityAuthority,
-) -> @Objc2Runtime.CFRetained[CSIdentityAuthority]? {
+pub fn adopt_csidentityauthority_retained(p : CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityAuthority]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_csidentityauthority(
-  p : CSIdentityAuthority,
-) -> @Objc2Runtime.CFRetained[CSIdentityAuthority]? {
+pub fn retain_csidentityauthority(p : CSIdentityAuthority) -> @Objc2Runtime.CFRetained[CSIdentityAuthority]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CSIdentityAuthority with fn equal(self, other) {
+pub impl Eq for CSIdentityAuthority with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3535,14 +3264,10 @@ pub extern "C" fn null_lssharedfilelistitem() -> LSSharedFileListItem = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelistitem_is_null(
-  p : LSSharedFileListItem,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_lssharedfilelistitem_is_null(p : LSSharedFileListItem) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_lssharedfilelistitem(
-  p : LSSharedFileListItem,
-) -> LSSharedFileListItem? {
+pub fn adopt_lssharedfilelistitem(p : LSSharedFileListItem) -> LSSharedFileListItem? {
   if objc2_lssharedfilelistitem_is_null(p) {
     None
   } else {
@@ -3552,61 +3277,43 @@ pub fn adopt_lssharedfilelistitem(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelistitem_to_ptr(
-  p : LSSharedFileListItem,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_lssharedfilelistitem_to_ptr(p : LSSharedFileListItem) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelistitem_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> LSSharedFileListItem = "objc2_assume_object"
+extern "C" fn objc2_lssharedfilelistitem_from_ptr(p : @Objc2Runtime.Ptr) -> LSSharedFileListItem = "objc2_assume_object"
 
 ///|
-pub fn LSSharedFileListItem::as_ptr(
-  self : LSSharedFileListItem,
-) -> @Objc2Runtime.Ptr {
+pub fn LSSharedFileListItem::as_ptr(self : LSSharedFileListItem) -> @Objc2Runtime.Ptr {
   objc2_lssharedfilelistitem_to_ptr(self)
 }
 
 ///|
-pub fn LSSharedFileListItem::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> LSSharedFileListItem {
+pub fn LSSharedFileListItem::from_ptr(p : @Objc2Runtime.Ptr) -> LSSharedFileListItem {
   objc2_lssharedfilelistitem_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelistitem_to_cftype(
-  p : LSSharedFileListItem,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_lssharedfilelistitem_to_cftype(p : LSSharedFileListItem) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_lssharedfilelistitem_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> LSSharedFileListItem = "objc2_assume_object"
+extern "C" fn objc2_lssharedfilelistitem_from_cftype(p : @Objc2Runtime.CFType) -> LSSharedFileListItem = "objc2_assume_object"
 
 ///|
-pub fn LSSharedFileListItem::as_cftype(
-  self : LSSharedFileListItem,
-) -> @Objc2Runtime.CFType {
+pub fn LSSharedFileListItem::as_cftype(self : LSSharedFileListItem) -> @Objc2Runtime.CFType {
   objc2_lssharedfilelistitem_to_cftype(self)
 }
 
 ///|
-pub fn LSSharedFileListItem::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> LSSharedFileListItem {
+pub fn LSSharedFileListItem::from_cftype(cf : @Objc2Runtime.CFType) -> LSSharedFileListItem {
   objc2_lssharedfilelistitem_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a LSSharedFileListItem (`LSSharedFileListItemGetTypeID`).
-pub fn LSSharedFileListItem::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> LSSharedFileListItem? {
+pub fn LSSharedFileListItem::try_from_cftype(cf : @Objc2Runtime.CFType) -> LSSharedFileListItem? {
   if @Objc2Runtime.cf_is_type(cf, b"LSSharedFileListItemGetTypeID") {
     Some(objc2_lssharedfilelistitem_from_cftype(cf))
   } else {
@@ -3615,31 +3322,27 @@ pub fn LSSharedFileListItem::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSSharedFileListItem with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for LSSharedFileListItem with as_cftype(self) {
   objc2_lssharedfilelistitem_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for LSSharedFileListItem with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for LSSharedFileListItem with from_cftype(cf) {
   objc2_lssharedfilelistitem_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_lssharedfilelistitem_retained(
-  p : LSSharedFileListItem,
-) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? {
+pub fn adopt_lssharedfilelistitem_retained(p : LSSharedFileListItem) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_lssharedfilelistitem(
-  p : LSSharedFileListItem,
-) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? {
+pub fn retain_lssharedfilelistitem(p : LSSharedFileListItem) -> @Objc2Runtime.CFRetained[LSSharedFileListItem]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for LSSharedFileListItem with fn equal(self, other) {
+pub impl Eq for LSSharedFileListItem with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3655,14 +3358,10 @@ pub extern "C" fn null_unicodetotextruninfo() -> UnicodeToTextRunInfo = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_unicodetotextruninfo_is_null(
-  p : UnicodeToTextRunInfo,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_unicodetotextruninfo_is_null(p : UnicodeToTextRunInfo) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_unicodetotextruninfo(
-  p : UnicodeToTextRunInfo,
-) -> UnicodeToTextRunInfo? {
+pub fn adopt_unicodetotextruninfo(p : UnicodeToTextRunInfo) -> UnicodeToTextRunInfo? {
   if objc2_unicodetotextruninfo_is_null(p) {
     None
   } else {
@@ -3672,32 +3371,24 @@ pub fn adopt_unicodetotextruninfo(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_unicodetotextruninfo_to_ptr(
-  p : UnicodeToTextRunInfo,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_unicodetotextruninfo_to_ptr(p : UnicodeToTextRunInfo) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_unicodetotextruninfo_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> UnicodeToTextRunInfo = "objc2_assume_object"
+extern "C" fn objc2_unicodetotextruninfo_from_ptr(p : @Objc2Runtime.Ptr) -> UnicodeToTextRunInfo = "objc2_assume_object"
 
 ///|
-pub fn UnicodeToTextRunInfo::as_ptr(
-  self : UnicodeToTextRunInfo,
-) -> @Objc2Runtime.Ptr {
+pub fn UnicodeToTextRunInfo::as_ptr(self : UnicodeToTextRunInfo) -> @Objc2Runtime.Ptr {
   objc2_unicodetotextruninfo_to_ptr(self)
 }
 
 ///|
-pub fn UnicodeToTextRunInfo::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> UnicodeToTextRunInfo {
+pub fn UnicodeToTextRunInfo::from_ptr(p : @Objc2Runtime.Ptr) -> UnicodeToTextRunInfo {
   objc2_unicodetotextruninfo_from_ptr(p)
 }
 
 ///|
-pub impl Eq for UnicodeToTextRunInfo with fn equal(self, other) {
+pub impl Eq for UnicodeToTextRunInfo with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3713,14 +3404,10 @@ pub extern "C" fn null_consttexttounicodeinfo() -> ConstTextToUnicodeInfo = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_consttexttounicodeinfo_is_null(
-  p : ConstTextToUnicodeInfo,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_consttexttounicodeinfo_is_null(p : ConstTextToUnicodeInfo) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_consttexttounicodeinfo(
-  p : ConstTextToUnicodeInfo,
-) -> ConstTextToUnicodeInfo? {
+pub fn adopt_consttexttounicodeinfo(p : ConstTextToUnicodeInfo) -> ConstTextToUnicodeInfo? {
   if objc2_consttexttounicodeinfo_is_null(p) {
     None
   } else {
@@ -3730,32 +3417,24 @@ pub fn adopt_consttexttounicodeinfo(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_consttexttounicodeinfo_to_ptr(
-  p : ConstTextToUnicodeInfo,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_consttexttounicodeinfo_to_ptr(p : ConstTextToUnicodeInfo) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_consttexttounicodeinfo_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ConstTextToUnicodeInfo = "objc2_assume_object"
+extern "C" fn objc2_consttexttounicodeinfo_from_ptr(p : @Objc2Runtime.Ptr) -> ConstTextToUnicodeInfo = "objc2_assume_object"
 
 ///|
-pub fn ConstTextToUnicodeInfo::as_ptr(
-  self : ConstTextToUnicodeInfo,
-) -> @Objc2Runtime.Ptr {
+pub fn ConstTextToUnicodeInfo::as_ptr(self : ConstTextToUnicodeInfo) -> @Objc2Runtime.Ptr {
   objc2_consttexttounicodeinfo_to_ptr(self)
 }
 
 ///|
-pub fn ConstTextToUnicodeInfo::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ConstTextToUnicodeInfo {
+pub fn ConstTextToUnicodeInfo::from_ptr(p : @Objc2Runtime.Ptr) -> ConstTextToUnicodeInfo {
   objc2_consttexttounicodeinfo_from_ptr(p)
 }
 
 ///|
-pub impl Eq for ConstTextToUnicodeInfo with fn equal(self, other) {
+pub impl Eq for ConstTextToUnicodeInfo with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3771,14 +3450,10 @@ pub extern "C" fn null_constunicodetotextinfo() -> ConstUnicodeToTextInfo = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_constunicodetotextinfo_is_null(
-  p : ConstUnicodeToTextInfo,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_constunicodetotextinfo_is_null(p : ConstUnicodeToTextInfo) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_constunicodetotextinfo(
-  p : ConstUnicodeToTextInfo,
-) -> ConstUnicodeToTextInfo? {
+pub fn adopt_constunicodetotextinfo(p : ConstUnicodeToTextInfo) -> ConstUnicodeToTextInfo? {
   if objc2_constunicodetotextinfo_is_null(p) {
     None
   } else {
@@ -3788,32 +3463,24 @@ pub fn adopt_constunicodetotextinfo(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_constunicodetotextinfo_to_ptr(
-  p : ConstUnicodeToTextInfo,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_constunicodetotextinfo_to_ptr(p : ConstUnicodeToTextInfo) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_constunicodetotextinfo_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ConstUnicodeToTextInfo = "objc2_assume_object"
+extern "C" fn objc2_constunicodetotextinfo_from_ptr(p : @Objc2Runtime.Ptr) -> ConstUnicodeToTextInfo = "objc2_assume_object"
 
 ///|
-pub fn ConstUnicodeToTextInfo::as_ptr(
-  self : ConstUnicodeToTextInfo,
-) -> @Objc2Runtime.Ptr {
+pub fn ConstUnicodeToTextInfo::as_ptr(self : ConstUnicodeToTextInfo) -> @Objc2Runtime.Ptr {
   objc2_constunicodetotextinfo_to_ptr(self)
 }
 
 ///|
-pub fn ConstUnicodeToTextInfo::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ConstUnicodeToTextInfo {
+pub fn ConstUnicodeToTextInfo::from_ptr(p : @Objc2Runtime.Ptr) -> ConstUnicodeToTextInfo {
   objc2_constunicodetotextinfo_from_ptr(p)
 }
 
 ///|
-pub impl Eq for ConstUnicodeToTextInfo with fn equal(self, other) {
+pub impl Eq for ConstUnicodeToTextInfo with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3829,14 +3496,10 @@ pub extern "C" fn null_aeremoteprocessresolver() -> AERemoteProcessResolver = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aeremoteprocessresolver_is_null(
-  p : AERemoteProcessResolver,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_aeremoteprocessresolver_is_null(p : AERemoteProcessResolver) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_aeremoteprocessresolver(
-  p : AERemoteProcessResolver,
-) -> AERemoteProcessResolver? {
+pub fn adopt_aeremoteprocessresolver(p : AERemoteProcessResolver) -> AERemoteProcessResolver? {
   if objc2_aeremoteprocessresolver_is_null(p) {
     None
   } else {
@@ -3846,32 +3509,24 @@ pub fn adopt_aeremoteprocessresolver(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aeremoteprocessresolver_to_ptr(
-  p : AERemoteProcessResolver,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_aeremoteprocessresolver_to_ptr(p : AERemoteProcessResolver) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aeremoteprocessresolver_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AERemoteProcessResolver = "objc2_assume_object"
+extern "C" fn objc2_aeremoteprocessresolver_from_ptr(p : @Objc2Runtime.Ptr) -> AERemoteProcessResolver = "objc2_assume_object"
 
 ///|
-pub fn AERemoteProcessResolver::as_ptr(
-  self : AERemoteProcessResolver,
-) -> @Objc2Runtime.Ptr {
+pub fn AERemoteProcessResolver::as_ptr(self : AERemoteProcessResolver) -> @Objc2Runtime.Ptr {
   objc2_aeremoteprocessresolver_to_ptr(self)
 }
 
 ///|
-pub fn AERemoteProcessResolver::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AERemoteProcessResolver {
+pub fn AERemoteProcessResolver::from_ptr(p : @Objc2Runtime.Ptr) -> AERemoteProcessResolver {
   objc2_aeremoteprocessresolver_from_ptr(p)
 }
 
 ///|
-pub impl Eq for AERemoteProcessResolver with fn equal(self, other) {
+pub impl Eq for AERemoteProcessResolver with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -3887,14 +3542,10 @@ pub extern "C" fn null_skindexdocumentiterator() -> SKIndexDocumentIterator = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_skindexdocumentiterator_is_null(
-  p : SKIndexDocumentIterator,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_skindexdocumentiterator_is_null(p : SKIndexDocumentIterator) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_skindexdocumentiterator(
-  p : SKIndexDocumentIterator,
-) -> SKIndexDocumentIterator? {
+pub fn adopt_skindexdocumentiterator(p : SKIndexDocumentIterator) -> SKIndexDocumentIterator? {
   if objc2_skindexdocumentiterator_is_null(p) {
     None
   } else {
@@ -3904,61 +3555,43 @@ pub fn adopt_skindexdocumentiterator(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_skindexdocumentiterator_to_ptr(
-  p : SKIndexDocumentIterator,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_skindexdocumentiterator_to_ptr(p : SKIndexDocumentIterator) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_skindexdocumentiterator_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SKIndexDocumentIterator = "objc2_assume_object"
+extern "C" fn objc2_skindexdocumentiterator_from_ptr(p : @Objc2Runtime.Ptr) -> SKIndexDocumentIterator = "objc2_assume_object"
 
 ///|
-pub fn SKIndexDocumentIterator::as_ptr(
-  self : SKIndexDocumentIterator,
-) -> @Objc2Runtime.Ptr {
+pub fn SKIndexDocumentIterator::as_ptr(self : SKIndexDocumentIterator) -> @Objc2Runtime.Ptr {
   objc2_skindexdocumentiterator_to_ptr(self)
 }
 
 ///|
-pub fn SKIndexDocumentIterator::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> SKIndexDocumentIterator {
+pub fn SKIndexDocumentIterator::from_ptr(p : @Objc2Runtime.Ptr) -> SKIndexDocumentIterator {
   objc2_skindexdocumentiterator_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_skindexdocumentiterator_to_cftype(
-  p : SKIndexDocumentIterator,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_skindexdocumentiterator_to_cftype(p : SKIndexDocumentIterator) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_skindexdocumentiterator_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> SKIndexDocumentIterator = "objc2_assume_object"
+extern "C" fn objc2_skindexdocumentiterator_from_cftype(p : @Objc2Runtime.CFType) -> SKIndexDocumentIterator = "objc2_assume_object"
 
 ///|
-pub fn SKIndexDocumentIterator::as_cftype(
-  self : SKIndexDocumentIterator,
-) -> @Objc2Runtime.CFType {
+pub fn SKIndexDocumentIterator::as_cftype(self : SKIndexDocumentIterator) -> @Objc2Runtime.CFType {
   objc2_skindexdocumentiterator_to_cftype(self)
 }
 
 ///|
-pub fn SKIndexDocumentIterator::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SKIndexDocumentIterator {
+pub fn SKIndexDocumentIterator::from_cftype(cf : @Objc2Runtime.CFType) -> SKIndexDocumentIterator {
   objc2_skindexdocumentiterator_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a SKIndexDocumentIterator (`SKIndexDocumentIteratorGetTypeID`).
-pub fn SKIndexDocumentIterator::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> SKIndexDocumentIterator? {
+pub fn SKIndexDocumentIterator::try_from_cftype(cf : @Objc2Runtime.CFType) -> SKIndexDocumentIterator? {
   if @Objc2Runtime.cf_is_type(cf, b"SKIndexDocumentIteratorGetTypeID") {
     Some(objc2_skindexdocumentiterator_from_cftype(cf))
   } else {
@@ -3967,37 +3600,30 @@ pub fn SKIndexDocumentIterator::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKIndexDocumentIterator with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for SKIndexDocumentIterator with as_cftype(self) {
   objc2_skindexdocumentiterator_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for SKIndexDocumentIterator with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for SKIndexDocumentIterator with from_cftype(cf) {
   objc2_skindexdocumentiterator_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_skindexdocumentiterator_retained(
-  p : SKIndexDocumentIterator,
-) -> @Objc2Runtime.CFRetained[SKIndexDocumentIterator]? {
+pub fn adopt_skindexdocumentiterator_retained(p : SKIndexDocumentIterator) -> @Objc2Runtime.CFRetained[SKIndexDocumentIterator]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_skindexdocumentiterator(
-  p : SKIndexDocumentIterator,
-) -> @Objc2Runtime.CFRetained[SKIndexDocumentIterator]? {
+pub fn retain_skindexdocumentiterator(p : SKIndexDocumentIterator) -> @Objc2Runtime.CFRetained[SKIndexDocumentIterator]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for SKIndexDocumentIterator with fn equal(self, other) {
+pub impl Eq for SKIndexDocumentIterator with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend SKIndexDocumentIterator with Eq::{equal, not_equal}
+

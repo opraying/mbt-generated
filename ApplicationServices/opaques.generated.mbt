@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -47,7 +44,7 @@ pub fn Window::from_ptr(p : @Objc2Runtime.Ptr) -> Window {
 }
 
 ///|
-pub impl Eq for Window with fn equal(self, other) {
+pub impl Eq for Window with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -121,19 +118,17 @@ pub fn AXValue::try_from_cftype(cf : @Objc2Runtime.CFType) -> AXValue? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXValue with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for AXValue with as_cftype(self) {
   objc2_axvalue_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXValue with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for AXValue with from_cftype(cf) {
   objc2_axvalue_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_axvalue_retained(
-  p : AXValue,
-) -> @Objc2Runtime.CFRetained[AXValue]? {
+pub fn adopt_axvalue_retained(p : AXValue) -> @Objc2Runtime.CFRetained[AXValue]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -143,7 +138,7 @@ pub fn retain_axvalue(p : AXValue) -> @Objc2Runtime.CFRetained[AXValue]? {
 }
 
 ///|
-pub impl Eq for AXValue with fn equal(self, other) {
+pub impl Eq for AXValue with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -189,7 +184,7 @@ pub fn GrafPtr::from_ptr(p : @Objc2Runtime.Ptr) -> GrafPtr {
 }
 
 ///|
-pub impl Eq for GrafPtr with fn equal(self, other) {
+pub impl Eq for GrafPtr with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -263,19 +258,17 @@ pub fn HIShape::try_from_cftype(cf : @Objc2Runtime.CFType) -> HIShape? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for HIShape with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for HIShape with as_cftype(self) {
   objc2_hishape_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for HIShape with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for HIShape with from_cftype(cf) {
   objc2_hishape_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_hishape_retained(
-  p : HIShape,
-) -> @Objc2Runtime.CFRetained[HIShape]? {
+pub fn adopt_hishape_retained(p : HIShape) -> @Objc2Runtime.CFRetained[HIShape]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -285,7 +278,7 @@ pub fn retain_hishape(p : HIShape) -> @Objc2Runtime.CFRetained[HIShape]? {
 }
 
 ///|
-pub impl Eq for HIShape with fn equal(self, other) {
+pub impl Eq for HIShape with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -331,7 +324,7 @@ pub fn PMPaper::from_ptr(p : @Objc2Runtime.Ptr) -> PMPaper {
 }
 
 ///|
-pub impl Eq for PMPaper with fn equal(self, other) {
+pub impl Eq for PMPaper with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -377,7 +370,7 @@ pub fn PMPreset::from_ptr(p : @Objc2Runtime.Ptr) -> PMPreset {
 }
 
 ///|
-pub impl Eq for PMPreset with fn equal(self, other) {
+pub impl Eq for PMPreset with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -423,7 +416,7 @@ pub fn PMServer::from_ptr(p : @Objc2Runtime.Ptr) -> PMServer {
 }
 
 ///|
-pub impl Eq for PMServer with fn equal(self, other) {
+pub impl Eq for PMServer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -469,7 +462,7 @@ pub fn PMPrinter::from_ptr(p : @Objc2Runtime.Ptr) -> PMPrinter {
 }
 
 ///|
-pub impl Eq for PMPrinter with fn equal(self, other) {
+pub impl Eq for PMPrinter with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -515,7 +508,7 @@ pub fn RgnHandle::from_ptr(p : @Objc2Runtime.Ptr) -> RgnHandle {
 }
 
 ///|
-pub impl Eq for RgnHandle with fn equal(self, other) {
+pub impl Eq for RgnHandle with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -562,15 +555,11 @@ pub fn AXObserver::from_ptr(p : @Objc2Runtime.Ptr) -> AXObserver {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axobserver_to_cftype(
-  p : AXObserver,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_axobserver_to_cftype(p : AXObserver) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axobserver_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> AXObserver = "objc2_assume_object"
+extern "C" fn objc2_axobserver_from_cftype(p : @Objc2Runtime.CFType) -> AXObserver = "objc2_assume_object"
 
 ///|
 pub fn AXObserver::as_cftype(self : AXObserver) -> @Objc2Runtime.CFType {
@@ -593,31 +582,27 @@ pub fn AXObserver::try_from_cftype(cf : @Objc2Runtime.CFType) -> AXObserver? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXObserver with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for AXObserver with as_cftype(self) {
   objc2_axobserver_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXObserver with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for AXObserver with from_cftype(cf) {
   objc2_axobserver_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_axobserver_retained(
-  p : AXObserver,
-) -> @Objc2Runtime.CFRetained[AXObserver]? {
+pub fn adopt_axobserver_retained(p : AXObserver) -> @Objc2Runtime.CFRetained[AXObserver]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_axobserver(
-  p : AXObserver,
-) -> @Objc2Runtime.CFRetained[AXObserver]? {
+pub fn retain_axobserver(p : AXObserver) -> @Objc2Runtime.CFRetained[AXObserver]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for AXObserver with fn equal(self, other) {
+pub impl Eq for AXObserver with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -663,7 +648,7 @@ pub fn ICInstance::from_ptr(p : @Objc2Runtime.Ptr) -> ICInstance {
 }
 
 ///|
-pub impl Eq for ICInstance with fn equal(self, other) {
+pub impl Eq for ICInstance with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -710,15 +695,11 @@ pub fn Pasteboard::from_ptr(p : @Objc2Runtime.Ptr) -> Pasteboard {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_pasteboard_to_cftype(
-  p : Pasteboard,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_pasteboard_to_cftype(p : Pasteboard) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_pasteboard_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> Pasteboard = "objc2_assume_object"
+extern "C" fn objc2_pasteboard_from_cftype(p : @Objc2Runtime.CFType) -> Pasteboard = "objc2_assume_object"
 
 ///|
 pub fn Pasteboard::as_cftype(self : Pasteboard) -> @Objc2Runtime.CFType {
@@ -741,31 +722,27 @@ pub fn Pasteboard::try_from_cftype(cf : @Objc2Runtime.CFType) -> Pasteboard? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for Pasteboard with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for Pasteboard with as_cftype(self) {
   objc2_pasteboard_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for Pasteboard with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for Pasteboard with from_cftype(cf) {
   objc2_pasteboard_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_pasteboard_retained(
-  p : Pasteboard,
-) -> @Objc2Runtime.CFRetained[Pasteboard]? {
+pub fn adopt_pasteboard_retained(p : Pasteboard) -> @Objc2Runtime.CFRetained[Pasteboard]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_pasteboard(
-  p : Pasteboard,
-) -> @Objc2Runtime.CFRetained[Pasteboard]? {
+pub fn retain_pasteboard(p : Pasteboard) -> @Objc2Runtime.CFRetained[Pasteboard]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for Pasteboard with fn equal(self, other) {
+pub impl Eq for Pasteboard with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -812,15 +789,11 @@ pub fn AXUIElement::from_ptr(p : @Objc2Runtime.Ptr) -> AXUIElement {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axuielement_to_cftype(
-  p : AXUIElement,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_axuielement_to_cftype(p : AXUIElement) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axuielement_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> AXUIElement = "objc2_assume_object"
+extern "C" fn objc2_axuielement_from_cftype(p : @Objc2Runtime.CFType) -> AXUIElement = "objc2_assume_object"
 
 ///|
 pub fn AXUIElement::as_cftype(self : AXUIElement) -> @Objc2Runtime.CFType {
@@ -843,31 +816,27 @@ pub fn AXUIElement::try_from_cftype(cf : @Objc2Runtime.CFType) -> AXUIElement? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXUIElement with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for AXUIElement with as_cftype(self) {
   objc2_axuielement_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXUIElement with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for AXUIElement with from_cftype(cf) {
   objc2_axuielement_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_axuielement_retained(
-  p : AXUIElement,
-) -> @Objc2Runtime.CFRetained[AXUIElement]? {
+pub fn adopt_axuielement_retained(p : AXUIElement) -> @Objc2Runtime.CFRetained[AXUIElement]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_axuielement(
-  p : AXUIElement,
-) -> @Objc2Runtime.CFRetained[AXUIElement]? {
+pub fn retain_axuielement(p : AXUIElement) -> @Objc2Runtime.CFRetained[AXUIElement]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for AXUIElement with fn equal(self, other) {
+pub impl Eq for AXUIElement with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -914,15 +883,11 @@ pub fn Translation::from_ptr(p : @Objc2Runtime.Ptr) -> Translation {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_translation_to_cftype(
-  p : Translation,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_translation_to_cftype(p : Translation) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_translation_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> Translation = "objc2_assume_object"
+extern "C" fn objc2_translation_from_cftype(p : @Objc2Runtime.CFType) -> Translation = "objc2_assume_object"
 
 ///|
 pub fn Translation::as_cftype(self : Translation) -> @Objc2Runtime.CFType {
@@ -945,31 +910,27 @@ pub fn Translation::try_from_cftype(cf : @Objc2Runtime.CFType) -> Translation? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for Translation with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for Translation with as_cftype(self) {
   objc2_translation_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for Translation with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for Translation with from_cftype(cf) {
   objc2_translation_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_translation_retained(
-  p : Translation,
-) -> @Objc2Runtime.CFRetained[Translation]? {
+pub fn adopt_translation_retained(p : Translation) -> @Objc2Runtime.CFRetained[Translation]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_translation(
-  p : Translation,
-) -> @Objc2Runtime.CFRetained[Translation]? {
+pub fn retain_translation(p : Translation) -> @Objc2Runtime.CFRetained[Translation]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for Translation with fn equal(self, other) {
+pub impl Eq for Translation with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1002,9 +963,7 @@ extern "C" fn objc2_axtextmarker_to_ptr(p : AXTextMarker) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axtextmarker_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AXTextMarker = "objc2_assume_object"
+extern "C" fn objc2_axtextmarker_from_ptr(p : @Objc2Runtime.Ptr) -> AXTextMarker = "objc2_assume_object"
 
 ///|
 pub fn AXTextMarker::as_ptr(self : AXTextMarker) -> @Objc2Runtime.Ptr {
@@ -1018,15 +977,11 @@ pub fn AXTextMarker::from_ptr(p : @Objc2Runtime.Ptr) -> AXTextMarker {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axtextmarker_to_cftype(
-  p : AXTextMarker,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_axtextmarker_to_cftype(p : AXTextMarker) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axtextmarker_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> AXTextMarker = "objc2_assume_object"
+extern "C" fn objc2_axtextmarker_from_cftype(p : @Objc2Runtime.CFType) -> AXTextMarker = "objc2_assume_object"
 
 ///|
 pub fn AXTextMarker::as_cftype(self : AXTextMarker) -> @Objc2Runtime.CFType {
@@ -1040,9 +995,7 @@ pub fn AXTextMarker::from_cftype(cf : @Objc2Runtime.CFType) -> AXTextMarker {
 
 ///|
 /// `Some` when `cf` really is a AXTextMarker (`AXTextMarkerGetTypeID`).
-pub fn AXTextMarker::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> AXTextMarker? {
+pub fn AXTextMarker::try_from_cftype(cf : @Objc2Runtime.CFType) -> AXTextMarker? {
   if @Objc2Runtime.cf_is_type(cf, b"AXTextMarkerGetTypeID") {
     Some(objc2_axtextmarker_from_cftype(cf))
   } else {
@@ -1051,31 +1004,27 @@ pub fn AXTextMarker::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXTextMarker with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for AXTextMarker with as_cftype(self) {
   objc2_axtextmarker_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXTextMarker with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for AXTextMarker with from_cftype(cf) {
   objc2_axtextmarker_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_axtextmarker_retained(
-  p : AXTextMarker,
-) -> @Objc2Runtime.CFRetained[AXTextMarker]? {
+pub fn adopt_axtextmarker_retained(p : AXTextMarker) -> @Objc2Runtime.CFRetained[AXTextMarker]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_axtextmarker(
-  p : AXTextMarker,
-) -> @Objc2Runtime.CFRetained[AXTextMarker]? {
+pub fn retain_axtextmarker(p : AXTextMarker) -> @Objc2Runtime.CFRetained[AXTextMarker]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for AXTextMarker with fn equal(self, other) {
+pub impl Eq for AXTextMarker with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1108,9 +1057,7 @@ extern "C" fn objc2_pmpageformat_to_ptr(p : PMPageFormat) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_pmpageformat_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> PMPageFormat = "objc2_assume_object"
+extern "C" fn objc2_pmpageformat_from_ptr(p : @Objc2Runtime.Ptr) -> PMPageFormat = "objc2_assume_object"
 
 ///|
 pub fn PMPageFormat::as_ptr(self : PMPageFormat) -> @Objc2Runtime.Ptr {
@@ -1123,7 +1070,7 @@ pub fn PMPageFormat::from_ptr(p : @Objc2Runtime.Ptr) -> PMPageFormat {
 }
 
 ///|
-pub impl Eq for PMPageFormat with fn equal(self, other) {
+pub impl Eq for PMPageFormat with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1152,15 +1099,11 @@ pub fn adopt_himutableshape(p : HIMutableShape) -> HIMutableShape? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_himutableshape_to_ptr(
-  p : HIMutableShape,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_himutableshape_to_ptr(p : HIMutableShape) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_himutableshape_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> HIMutableShape = "objc2_assume_object"
+extern "C" fn objc2_himutableshape_from_ptr(p : @Objc2Runtime.Ptr) -> HIMutableShape = "objc2_assume_object"
 
 ///|
 pub fn HIMutableShape::as_ptr(self : HIMutableShape) -> @Objc2Runtime.Ptr {
@@ -1183,15 +1126,11 @@ pub fn HIMutableShape::as_hishape(self : HIMutableShape) -> HIShape {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_himutableshape_to_cftype(
-  p : HIMutableShape,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_himutableshape_to_cftype(p : HIMutableShape) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_himutableshape_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> HIMutableShape = "objc2_assume_object"
+extern "C" fn objc2_himutableshape_from_cftype(p : @Objc2Runtime.CFType) -> HIMutableShape = "objc2_assume_object"
 
 ///|
 pub fn HIMutableShape::as_cftype(self : HIMutableShape) -> @Objc2Runtime.CFType {
@@ -1205,9 +1144,7 @@ pub fn HIMutableShape::from_cftype(cf : @Objc2Runtime.CFType) -> HIMutableShape 
 
 ///|
 /// `Some` when `cf` really is a HIMutableShape (`HIShapeGetTypeID`).
-pub fn HIMutableShape::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> HIMutableShape? {
+pub fn HIMutableShape::try_from_cftype(cf : @Objc2Runtime.CFType) -> HIMutableShape? {
   if @Objc2Runtime.cf_is_type(cf, b"HIShapeGetTypeID") {
     Some(objc2_himutableshape_from_cftype(cf))
   } else {
@@ -1216,31 +1153,27 @@ pub fn HIMutableShape::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for HIMutableShape with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for HIMutableShape with as_cftype(self) {
   objc2_himutableshape_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for HIMutableShape with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for HIMutableShape with from_cftype(cf) {
   objc2_himutableshape_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_himutableshape_retained(
-  p : HIMutableShape,
-) -> @Objc2Runtime.CFRetained[HIMutableShape]? {
+pub fn adopt_himutableshape_retained(p : HIMutableShape) -> @Objc2Runtime.CFRetained[HIMutableShape]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_himutableshape(
-  p : HIMutableShape,
-) -> @Objc2Runtime.CFRetained[HIMutableShape]? {
+pub fn retain_himutableshape(p : HIMutableShape) -> @Objc2Runtime.CFRetained[HIMutableShape]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for HIMutableShape with fn equal(self, other) {
+pub impl Eq for HIMutableShape with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1269,15 +1202,11 @@ pub fn adopt_pmprintsession(p : PMPrintSession) -> PMPrintSession? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_pmprintsession_to_ptr(
-  p : PMPrintSession,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_pmprintsession_to_ptr(p : PMPrintSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_pmprintsession_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> PMPrintSession = "objc2_assume_object"
+extern "C" fn objc2_pmprintsession_from_ptr(p : @Objc2Runtime.Ptr) -> PMPrintSession = "objc2_assume_object"
 
 ///|
 pub fn PMPrintSession::as_ptr(self : PMPrintSession) -> @Objc2Runtime.Ptr {
@@ -1290,7 +1219,7 @@ pub fn PMPrintSession::from_ptr(p : @Objc2Runtime.Ptr) -> PMPrintSession {
 }
 
 ///|
-pub impl Eq for PMPrintSession with fn equal(self, other) {
+pub impl Eq for PMPrintSession with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1319,15 +1248,11 @@ pub fn adopt_atsfontiterator(p : ATSFontIterator) -> ATSFontIterator? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_atsfontiterator_to_ptr(
-  p : ATSFontIterator,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_atsfontiterator_to_ptr(p : ATSFontIterator) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_atsfontiterator_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ATSFontIterator = "objc2_assume_object"
+extern "C" fn objc2_atsfontiterator_from_ptr(p : @Objc2Runtime.Ptr) -> ATSFontIterator = "objc2_assume_object"
 
 ///|
 pub fn ATSFontIterator::as_ptr(self : ATSFontIterator) -> @Objc2Runtime.Ptr {
@@ -1340,7 +1265,7 @@ pub fn ATSFontIterator::from_ptr(p : @Objc2Runtime.Ptr) -> ATSFontIterator {
 }
 
 ///|
-pub impl Eq for ATSFontIterator with fn equal(self, other) {
+pub impl Eq for ATSFontIterator with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1369,15 +1294,11 @@ pub fn adopt_pmprintsettings(p : PMPrintSettings) -> PMPrintSettings? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_pmprintsettings_to_ptr(
-  p : PMPrintSettings,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_pmprintsettings_to_ptr(p : PMPrintSettings) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_pmprintsettings_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> PMPrintSettings = "objc2_assume_object"
+extern "C" fn objc2_pmprintsettings_from_ptr(p : @Objc2Runtime.Ptr) -> PMPrintSettings = "objc2_assume_object"
 
 ///|
 pub fn PMPrintSettings::as_ptr(self : PMPrintSettings) -> @Objc2Runtime.Ptr {
@@ -1390,7 +1311,7 @@ pub fn PMPrintSettings::from_ptr(p : @Objc2Runtime.Ptr) -> PMPrintSettings {
 }
 
 ///|
-pub impl Eq for PMPrintSettings with fn equal(self, other) {
+pub impl Eq for PMPrintSettings with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1419,15 +1340,11 @@ pub fn adopt_axtextmarkerrange(p : AXTextMarkerRange) -> AXTextMarkerRange? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axtextmarkerrange_to_ptr(
-  p : AXTextMarkerRange,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_axtextmarkerrange_to_ptr(p : AXTextMarkerRange) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axtextmarkerrange_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AXTextMarkerRange = "objc2_assume_object"
+extern "C" fn objc2_axtextmarkerrange_from_ptr(p : @Objc2Runtime.Ptr) -> AXTextMarkerRange = "objc2_assume_object"
 
 ///|
 pub fn AXTextMarkerRange::as_ptr(self : AXTextMarkerRange) -> @Objc2Runtime.Ptr {
@@ -1441,35 +1358,25 @@ pub fn AXTextMarkerRange::from_ptr(p : @Objc2Runtime.Ptr) -> AXTextMarkerRange {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axtextmarkerrange_to_cftype(
-  p : AXTextMarkerRange,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_axtextmarkerrange_to_cftype(p : AXTextMarkerRange) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_axtextmarkerrange_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> AXTextMarkerRange = "objc2_assume_object"
+extern "C" fn objc2_axtextmarkerrange_from_cftype(p : @Objc2Runtime.CFType) -> AXTextMarkerRange = "objc2_assume_object"
 
 ///|
-pub fn AXTextMarkerRange::as_cftype(
-  self : AXTextMarkerRange,
-) -> @Objc2Runtime.CFType {
+pub fn AXTextMarkerRange::as_cftype(self : AXTextMarkerRange) -> @Objc2Runtime.CFType {
   objc2_axtextmarkerrange_to_cftype(self)
 }
 
 ///|
-pub fn AXTextMarkerRange::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> AXTextMarkerRange {
+pub fn AXTextMarkerRange::from_cftype(cf : @Objc2Runtime.CFType) -> AXTextMarkerRange {
   objc2_axtextmarkerrange_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a AXTextMarkerRange (`AXTextMarkerRangeGetTypeID`).
-pub fn AXTextMarkerRange::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> AXTextMarkerRange? {
+pub fn AXTextMarkerRange::try_from_cftype(cf : @Objc2Runtime.CFType) -> AXTextMarkerRange? {
   if @Objc2Runtime.cf_is_type(cf, b"AXTextMarkerRangeGetTypeID") {
     Some(objc2_axtextmarkerrange_from_cftype(cf))
   } else {
@@ -1478,31 +1385,27 @@ pub fn AXTextMarkerRange::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXTextMarkerRange with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for AXTextMarkerRange with as_cftype(self) {
   objc2_axtextmarkerrange_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for AXTextMarkerRange with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for AXTextMarkerRange with from_cftype(cf) {
   objc2_axtextmarkerrange_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_axtextmarkerrange_retained(
-  p : AXTextMarkerRange,
-) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? {
+pub fn adopt_axtextmarkerrange_retained(p : AXTextMarkerRange) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_axtextmarkerrange(
-  p : AXTextMarkerRange,
-) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? {
+pub fn retain_axtextmarkerrange(p : AXTextMarkerRange) -> @Objc2Runtime.CFRetained[AXTextMarkerRange]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for AXTextMarkerRange with fn equal(self, other) {
+pub impl Eq for AXTextMarkerRange with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1518,14 +1421,10 @@ pub extern "C" fn null_atsfontnotification() -> ATSFontNotification = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_atsfontnotification_is_null(
-  p : ATSFontNotification,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_atsfontnotification_is_null(p : ATSFontNotification) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_atsfontnotification(
-  p : ATSFontNotification,
-) -> ATSFontNotification? {
+pub fn adopt_atsfontnotification(p : ATSFontNotification) -> ATSFontNotification? {
   if objc2_atsfontnotification_is_null(p) {
     None
   } else {
@@ -1535,32 +1434,24 @@ pub fn adopt_atsfontnotification(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_atsfontnotification_to_ptr(
-  p : ATSFontNotification,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_atsfontnotification_to_ptr(p : ATSFontNotification) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_atsfontnotification_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ATSFontNotification = "objc2_assume_object"
+extern "C" fn objc2_atsfontnotification_from_ptr(p : @Objc2Runtime.Ptr) -> ATSFontNotification = "objc2_assume_object"
 
 ///|
-pub fn ATSFontNotification::as_ptr(
-  self : ATSFontNotification,
-) -> @Objc2Runtime.Ptr {
+pub fn ATSFontNotification::as_ptr(self : ATSFontNotification) -> @Objc2Runtime.Ptr {
   objc2_atsfontnotification_to_ptr(self)
 }
 
 ///|
-pub fn ATSFontNotification::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ATSFontNotification {
+pub fn ATSFontNotification::from_ptr(p : @Objc2Runtime.Ptr) -> ATSFontNotification {
   objc2_atsfontnotification_from_ptr(p)
 }
 
 ///|
-pub impl Eq for ATSFontNotification with fn equal(self, other) {
+pub impl Eq for ATSFontNotification with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1576,14 +1467,10 @@ pub extern "C" fn null_atsfontfamilyiterator() -> ATSFontFamilyIterator = "objc2
 
 ///|
 #borrow(p)
-extern "C" fn objc2_atsfontfamilyiterator_is_null(
-  p : ATSFontFamilyIterator,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_atsfontfamilyiterator_is_null(p : ATSFontFamilyIterator) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_atsfontfamilyiterator(
-  p : ATSFontFamilyIterator,
-) -> ATSFontFamilyIterator? {
+pub fn adopt_atsfontfamilyiterator(p : ATSFontFamilyIterator) -> ATSFontFamilyIterator? {
   if objc2_atsfontfamilyiterator_is_null(p) {
     None
   } else {
@@ -1593,34 +1480,27 @@ pub fn adopt_atsfontfamilyiterator(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_atsfontfamilyiterator_to_ptr(
-  p : ATSFontFamilyIterator,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_atsfontfamilyiterator_to_ptr(p : ATSFontFamilyIterator) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_atsfontfamilyiterator_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ATSFontFamilyIterator = "objc2_assume_object"
+extern "C" fn objc2_atsfontfamilyiterator_from_ptr(p : @Objc2Runtime.Ptr) -> ATSFontFamilyIterator = "objc2_assume_object"
 
 ///|
-pub fn ATSFontFamilyIterator::as_ptr(
-  self : ATSFontFamilyIterator,
-) -> @Objc2Runtime.Ptr {
+pub fn ATSFontFamilyIterator::as_ptr(self : ATSFontFamilyIterator) -> @Objc2Runtime.Ptr {
   objc2_atsfontfamilyiterator_to_ptr(self)
 }
 
 ///|
-pub fn ATSFontFamilyIterator::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ATSFontFamilyIterator {
+pub fn ATSFontFamilyIterator::from_ptr(p : @Objc2Runtime.Ptr) -> ATSFontFamilyIterator {
   objc2_atsfontfamilyiterator_from_ptr(p)
 }
 
 ///|
-pub impl Eq for ATSFontFamilyIterator with fn equal(self, other) {
+pub impl Eq for ATSFontFamilyIterator with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend ATSFontFamilyIterator with Eq::{equal, not_equal}
+

@@ -52,7 +52,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -369,6 +369,10 @@ void *SecAccessControlCreateWithFlags(void *allocator, void *protection, int64_t
 int32_t SecItemCopyMatching(void *query, void **result);
 ///|
 int32_t SecItemAdd(void *attributes, void **result);
+///|
+int32_t SecItemUpdate(void *query, void *attributes_to_update);
+///|
+int32_t SecItemDelete(void *query);
 ///|
 /* SecAccessGetTypeID: not on every platform; resolved at run time. */
 static int64_t objc2_na_SecAccessGetTypeID(void) { int64_t objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
@@ -3324,6 +3328,7 @@ void *objc2_SecAccessControlCreateWithFlags(void *allocator, void *protection, i
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SecItemCopyMatching(void *query) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   void *result = 0;
   int32_t os_status = SecItemCopyMatching(query, &result);
   objc2_set_last_status(os_status);
@@ -3336,6 +3341,7 @@ void *objc2_SecItemCopyMatching(void *query) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SecItemAdd(void *attributes) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   void *result = 0;
   int32_t os_status = SecItemAdd(attributes, &result);
   objc2_set_last_status(os_status);
@@ -3343,6 +3349,20 @@ void *objc2_SecItemAdd(void *attributes) {
     return 0;
   }
   return result;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_SecItemUpdate(void *query, void *attributes_to_update) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  return SecItemUpdate(query, attributes_to_update);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_SecItemDelete(void *query) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  return SecItemDelete(query);
 }
 
 ///|
@@ -3558,12 +3578,14 @@ void *objc2_SecKeyCopyExternalRepresentation(void *key) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_SecKeyCreateSignature(void *key, void *algorithm, void *data_to_sign) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return SecKeyCreateSignature(key, algorithm, data_to_sign, (void **)objc2_cferror_slot());
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_SecKeyVerifySignature(void *key, void *algorithm, void *signed_data, void *signature) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return SecKeyVerifySignature(key, algorithm, signed_data, signature, (void **)objc2_cferror_slot());
 }
 
@@ -4063,6 +4085,7 @@ int32_t objc2_SecTrustEvaluate(void *trust, void *result) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_SecTrustEvaluateWithError(void *trust) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return SecTrustEvaluateWithError(trust, (void **)objc2_cferror_slot());
 }
 

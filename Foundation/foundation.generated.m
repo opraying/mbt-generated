@@ -6,6 +6,8 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_id_array_alloc(int64_t n);
+void objc2_id_array_free_ptr(void ***p);
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
 
 enum {
@@ -51,7 +53,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -917,7 +919,10 @@ void objc2_NSIndexSet_enumerateRangesInRange_options_usingBlock_(void *obj, int6
 MOONBIT_FFI_EXPORT
 void *objc2_NSArray_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -1029,7 +1034,10 @@ void *objc2_NSArray_arrayWithObjects_count_(void **objects, int64_t objects_n, i
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("arrayWithObjects:count:", arrayWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -1112,7 +1120,10 @@ void objc2_NSMutableArray_sortUsingFunction_context_(void *obj, void *compare, v
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableArray_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -1132,7 +1143,10 @@ void *objc2_NSMutableArray_arrayWithObjects_count_(void **objects, int64_t objec
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("arrayWithObjects:count:", arrayWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -2802,11 +2816,17 @@ int64_t objc2_NSConstantString_stringEncodingForData_encodingOptions_convertedSt
 MOONBIT_FFI_EXPORT
 void *objc2_NSDictionary_initWithObjects_forKeys_count_(void *obj, void **objects, int64_t objects_n, void **keys, int64_t keys_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:forKeys:count:", initWithObjects:forKeys:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
-  void *keys_ids[keys_n > 0 ? keys_n : 1];
+  void *keys_stack[64];
+  void **keys_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (keys_n > 64) ? (void **)objc2_id_array_alloc(keys_n) : (void **)0;
+  void **keys_ids = (keys_n > 64) ? keys_heap : keys_stack;
+  if (keys_n > 64 && !keys_heap) { keys_ids = keys_stack; keys_n = 0; }
   for (int64_t keys_k = 0; keys_k < keys_n; keys_k++) {
     keys_ids[keys_k] = objc2_unwrap(keys[keys_k]);
   }
@@ -2832,11 +2852,17 @@ void *objc2_NSDictionary_dictionaryWithObjects_forKeys_count_(void **objects, in
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("dictionaryWithObjects:forKeys:count:", dictionaryWithObjects:forKeys:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
-  void *keys_ids[keys_n > 0 ? keys_n : 1];
+  void *keys_stack[64];
+  void **keys_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (keys_n > 64) ? (void **)objc2_id_array_alloc(keys_n) : (void **)0;
+  void **keys_ids = (keys_n > 64) ? keys_heap : keys_stack;
+  if (keys_n > 64 && !keys_heap) { keys_ids = keys_stack; keys_n = 0; }
   for (int64_t keys_k = 0; keys_k < keys_n; keys_k++) {
     keys_ids[keys_k] = objc2_unwrap(keys[keys_k]);
   }
@@ -2853,11 +2879,17 @@ void *objc2_NSDictionary_dictionaryWithObjects_forKeys_count_(void **objects, in
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableDictionary_initWithObjects_forKeys_count_(void *obj, void **objects, int64_t objects_n, void **keys, int64_t keys_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:forKeys:count:", initWithObjects:forKeys:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
-  void *keys_ids[keys_n > 0 ? keys_n : 1];
+  void *keys_stack[64];
+  void **keys_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (keys_n > 64) ? (void **)objc2_id_array_alloc(keys_n) : (void **)0;
+  void **keys_ids = (keys_n > 64) ? keys_heap : keys_stack;
+  if (keys_n > 64 && !keys_heap) { keys_ids = keys_stack; keys_n = 0; }
   for (int64_t keys_k = 0; keys_k < keys_n; keys_k++) {
     keys_ids[keys_k] = objc2_unwrap(keys[keys_k]);
   }
@@ -2877,11 +2909,17 @@ void *objc2_NSMutableDictionary_dictionaryWithObjects_forKeys_count_(void **obje
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("dictionaryWithObjects:forKeys:count:", dictionaryWithObjects:forKeys:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
-  void *keys_ids[keys_n > 0 ? keys_n : 1];
+  void *keys_stack[64];
+  void **keys_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (keys_n > 64) ? (void **)objc2_id_array_alloc(keys_n) : (void **)0;
+  void **keys_ids = (keys_n > 64) ? keys_heap : keys_stack;
+  if (keys_n > 64 && !keys_heap) { keys_ids = keys_stack; keys_n = 0; }
   for (int64_t keys_k = 0; keys_k < keys_n; keys_k++) {
     keys_ids[keys_k] = objc2_unwrap(keys[keys_k]);
   }
@@ -2895,7 +2933,10 @@ void *objc2_NSMutableDictionary_dictionaryWithObjects_forKeys_count_(void **obje
 MOONBIT_FFI_EXPORT
 void *objc2_NSSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -2925,7 +2966,10 @@ void *objc2_NSSet_setWithObjects_count_(void **objects, int64_t objects_n, int64
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("setWithObjects:count:", setWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -2959,7 +3003,10 @@ void objc2_NSSet_removeObserver_forKeyPath_context_(void *obj, void *observer, v
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -2979,7 +3026,10 @@ void *objc2_NSMutableSet_setWithObjects_count_(void **objects, int64_t objects_n
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("setWithObjects:count:", setWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -2993,7 +3043,10 @@ void *objc2_NSMutableSet_setWithObjects_count_(void **objects, int64_t objects_n
 MOONBIT_FFI_EXPORT
 void *objc2_NSCountedSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -3013,7 +3066,10 @@ void *objc2_NSCountedSet_setWithObjects_count_(void **objects, int64_t objects_n
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("setWithObjects:count:", setWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -5168,7 +5224,10 @@ void objc2_NSInvocation_invokeUsingIMP_(void *obj, void *imp) {
 MOONBIT_FFI_EXPORT
 void *objc2_NSOrderedSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -5224,7 +5283,10 @@ void *objc2_NSOrderedSet_orderedSetWithObjects_count_(void **objects, int64_t ob
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("orderedSetWithObjects:count:", orderedSetWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -5322,7 +5384,10 @@ void objc2_NSOrderedSet_removeObserver_forKeyPath_context_(void *obj, void *obse
 MOONBIT_FFI_EXPORT
 void objc2_NSMutableOrderedSet_addObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("addObjects:count:", addObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -5339,7 +5404,10 @@ void objc2_NSMutableOrderedSet_replaceObjectsInRange_withObjects_count_(void *ob
   objc2_struct__NSRange range;
   range.location = range_location;
   range.length = range_length;
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -5366,7 +5434,10 @@ void objc2_NSMutableOrderedSet_sortRange_options_usingComparator_(void *obj, int
 MOONBIT_FFI_EXPORT
 void *objc2_NSMutableOrderedSet_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -5386,7 +5457,10 @@ void *objc2_NSMutableOrderedSet_orderedSetWithObjects_count_(void **objects, int
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("orderedSetWithObjects:count:", orderedSetWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -9220,7 +9294,7 @@ void *objc2_NSHFSTypeOfFile(void *full_file_path) {
 }
 
 ///|
-static void objc2_foundation_blk_v_of_u64_stop_invoke(void *objc2_blk, uint64_t a0, signed char *objc2_stop) {
+static void objc2_foundation_blk_v_of_u64_stop_invoke(void *objc2_blk, uint64_t a0, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9250,7 +9324,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_v_of_u64_stop(void *call, void *cl
 }
 
 ///|
-static signed char objc2_foundation_blk_bool_of_u64_stop_invoke(void *objc2_blk, uint64_t a0, signed char *objc2_stop) {
+static objc2_BOOL objc2_foundation_blk_bool_of_u64_stop_invoke(void *objc2_blk, uint64_t a0, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9266,7 +9340,7 @@ static signed char objc2_foundation_blk_bool_of_u64_stop_invoke(void *objc2_blk,
   if ((objc2_r & 2) != 0 && objc2_stop != 0) {
     *objc2_stop = 1;
   }
-  return (signed char)((objc2_r & 1) != 0);
+  return (objc2_BOOL)((objc2_r & 1) != 0);
 }
 
 static struct objc2_gen_block_desc objc2_foundation_blk_bool_of_u64_stop_desc = {
@@ -9281,7 +9355,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_bool_of_u64_stop(void *call, void 
 }
 
 ///|
-static void objc2_foundation_blk_v_of_s_NSRange_stop_invoke(void *objc2_blk, objc2_struct__NSRange a0, signed char *objc2_stop) {
+static void objc2_foundation_blk_v_of_s_NSRange_stop_invoke(void *objc2_blk, objc2_struct__NSRange a0, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9311,7 +9385,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_v_of_s_NSRange_stop(void *call, vo
 }
 
 ///|
-static signed char objc2_foundation_blk_bool_of_id_u64_stop_invoke(void *objc2_blk, void * a0, uint64_t a1, signed char *objc2_stop) {
+static objc2_BOOL objc2_foundation_blk_bool_of_id_u64_stop_invoke(void *objc2_blk, void * a0, uint64_t a1, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9327,7 +9401,7 @@ static signed char objc2_foundation_blk_bool_of_id_u64_stop_invoke(void *objc2_b
   if ((objc2_r & 2) != 0 && objc2_stop != 0) {
     *objc2_stop = 1;
   }
-  return (signed char)((objc2_r & 1) != 0);
+  return (objc2_BOOL)((objc2_r & 1) != 0);
 }
 
 static struct objc2_gen_block_desc objc2_foundation_blk_bool_of_id_u64_stop_desc = {
@@ -9342,7 +9416,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_bool_of_id_u64_stop(void *call, vo
 }
 
 ///|
-static signed char objc2_foundation_blk_bool_of_id_id_invoke(void *objc2_blk, void * a0, void * a1) {
+static objc2_BOOL objc2_foundation_blk_bool_of_id_id_invoke(void *objc2_blk, void * a0, void * a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9355,7 +9429,7 @@ static signed char objc2_foundation_blk_bool_of_id_id_invoke(void *objc2_blk, vo
     objc2_r = ((int32_t (*)(void *, void *, void *))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */));
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_foundation_blk_bool_of_id_id_desc = {
@@ -9370,7 +9444,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_bool_of_id_id(void *call, void *cl
 }
 
 ///|
-static void objc2_foundation_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, signed char a1, void * a2) {
+static void objc2_foundation_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9396,7 +9470,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_v_of_id_bool_id(void *call, void *
 }
 
 ///|
-static void objc2_foundation_blk_main_v_of_id_bool_id_call(void *objc2_blk, void * a0, signed char a1, void * a2) {
+static void objc2_foundation_blk_main_v_of_id_bool_id_call(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9412,7 +9486,7 @@ static void objc2_foundation_blk_main_v_of_id_bool_id_call(void *objc2_blk, void
 
 struct objc2_foundation_blk_main_v_of_id_bool_id_pkt {
   void * a0;
-  signed char a1;
+  objc2_BOOL a1;
   void * a2;
 };
 
@@ -9426,7 +9500,7 @@ static void objc2_foundation_blk_main_v_of_id_bool_id_run(void *objc2_blk, void 
   objc2_hop_free(k);
 }
 
-static void objc2_foundation_blk_main_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, signed char a1, void * a2) {
+static void objc2_foundation_blk_main_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
   if (objc2_is_main_thread() != 0) {
     objc2_foundation_blk_main_v_of_id_bool_id_call(objc2_blk, a0, a1, a2);
     return;
@@ -9453,7 +9527,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_main_v_of_id_bool_id(void *call, v
 }
 
 ///|
-static void objc2_foundation_blk_v_of_id_s_NSRange_s_NSRange_stop_invoke(void *objc2_blk, void * a0, objc2_struct__NSRange a1, objc2_struct__NSRange a2, signed char *objc2_stop) {
+static void objc2_foundation_blk_v_of_id_s_NSRange_s_NSRange_stop_invoke(void *objc2_blk, void * a0, objc2_struct__NSRange a1, objc2_struct__NSRange a2, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9483,7 +9557,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_v_of_id_s_NSRange_s_NSRange_stop(v
 }
 
 ///|
-static void objc2_foundation_blk_v_of_id_stop_invoke(void *objc2_blk, void * a0, signed char *objc2_stop) {
+static void objc2_foundation_blk_v_of_id_stop_invoke(void *objc2_blk, void * a0, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9539,7 +9613,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_v_of_ptr_u64(void *call, void *clo
 }
 
 ///|
-static signed char objc2_foundation_blk_bool_of_id_id_stop_invoke(void *objc2_blk, void * a0, void * a1, signed char *objc2_stop) {
+static objc2_BOOL objc2_foundation_blk_bool_of_id_id_stop_invoke(void *objc2_blk, void * a0, void * a1, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9555,7 +9629,7 @@ static signed char objc2_foundation_blk_bool_of_id_id_stop_invoke(void *objc2_bl
   if ((objc2_r & 2) != 0 && objc2_stop != 0) {
     *objc2_stop = 1;
   }
-  return (signed char)((objc2_r & 1) != 0);
+  return (objc2_BOOL)((objc2_r & 1) != 0);
 }
 
 static struct objc2_gen_block_desc objc2_foundation_blk_bool_of_id_id_stop_desc = {
@@ -9570,7 +9644,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_bool_of_id_id_stop(void *call, voi
 }
 
 ///|
-static signed char objc2_foundation_blk_bool_of_id_stop_invoke(void *objc2_blk, void * a0, signed char *objc2_stop) {
+static objc2_BOOL objc2_foundation_blk_bool_of_id_stop_invoke(void *objc2_blk, void * a0, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9586,7 +9660,7 @@ static signed char objc2_foundation_blk_bool_of_id_stop_invoke(void *objc2_blk, 
   if ((objc2_r & 2) != 0 && objc2_stop != 0) {
     *objc2_stop = 1;
   }
-  return (signed char)((objc2_r & 1) != 0);
+  return (objc2_BOOL)((objc2_r & 1) != 0);
 }
 
 static struct objc2_gen_block_desc objc2_foundation_blk_bool_of_id_stop_desc = {
@@ -9601,7 +9675,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_bool_of_id_stop(void *call, void *
 }
 
 ///|
-static void objc2_foundation_blk_v_of_id_bool_stop_invoke(void *objc2_blk, void * a0, signed char a1, signed char *objc2_stop) {
+static void objc2_foundation_blk_v_of_id_bool_stop_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9631,7 +9705,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_v_of_id_bool_stop(void *call, void
 }
 
 ///|
-static void objc2_foundation_blk_v_of_ptr_s_NSRange_stop_invoke(void *objc2_blk, void * a0, objc2_struct__NSRange a1, signed char *objc2_stop) {
+static void objc2_foundation_blk_v_of_ptr_s_NSRange_stop_invoke(void *objc2_blk, void * a0, objc2_struct__NSRange a1, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -9661,7 +9735,7 @@ MOONBIT_FFI_EXPORT void *objc2_foundation_blk_v_of_ptr_s_NSRange_stop(void *call
 }
 
 ///|
-static void objc2_foundation_blk_v_of_id_s_NSRange_stop_invoke(void *objc2_blk, void * a0, objc2_struct__NSRange a1, signed char *objc2_stop) {
+static void objc2_foundation_blk_v_of_id_s_NSRange_stop_invoke(void *objc2_blk, void * a0, objc2_struct__NSRange a1, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);

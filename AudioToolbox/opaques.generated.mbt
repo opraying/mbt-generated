@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -47,7 +44,7 @@ pub fn AUGraph::from_ptr(p : @Objc2Runtime.Ptr) -> AUGraph {
 }
 
 ///|
-pub impl Eq for AUGraph with fn equal(self, other) {
+pub impl Eq for AUGraph with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -93,7 +90,7 @@ pub fn CAClock::from_ptr(p : @Objc2Runtime.Ptr) -> CAClock {
 }
 
 ///|
-pub impl Eq for CAClock with fn equal(self, other) {
+pub impl Eq for CAClock with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -139,7 +136,7 @@ pub fn AudioUnit::from_ptr(p : @Objc2Runtime.Ptr) -> AudioUnit {
 }
 
 ///|
-pub impl Eq for AudioUnit with fn equal(self, other) {
+pub impl Eq for AudioUnit with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -185,7 +182,7 @@ pub fn AudioCodec::from_ptr(p : @Objc2Runtime.Ptr) -> AudioCodec {
 }
 
 ///|
-pub impl Eq for AudioCodec with fn equal(self, other) {
+pub impl Eq for AudioCodec with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -231,7 +228,7 @@ pub fn AudioQueue::from_ptr(p : @Objc2Runtime.Ptr) -> AudioQueue {
 }
 
 ///|
-pub impl Eq for AudioQueue with fn equal(self, other) {
+pub impl Eq for AudioQueue with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -277,7 +274,7 @@ pub fn MusicTrack::from_ptr(p : @Objc2Runtime.Ptr) -> MusicTrack {
 }
 
 ///|
-pub impl Eq for MusicTrack with fn equal(self, other) {
+pub impl Eq for MusicTrack with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -323,7 +320,7 @@ pub fn AudioFileID::from_ptr(p : @Objc2Runtime.Ptr) -> AudioFileID {
 }
 
 ///|
-pub impl Eq for AudioFileID with fn equal(self, other) {
+pub impl Eq for AudioFileID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -369,7 +366,7 @@ pub fn MusicPlayer::from_ptr(p : @Objc2Runtime.Ptr) -> MusicPlayer {
 }
 
 ///|
-pub impl Eq for MusicPlayer with fn equal(self, other) {
+pub impl Eq for MusicPlayer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -402,9 +399,7 @@ extern "C" fn objc2_extaudiofile_to_ptr(p : ExtAudioFile) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_extaudiofile_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> ExtAudioFile = "objc2_assume_object"
+extern "C" fn objc2_extaudiofile_from_ptr(p : @Objc2Runtime.Ptr) -> ExtAudioFile = "objc2_assume_object"
 
 ///|
 pub fn ExtAudioFile::as_ptr(self : ExtAudioFile) -> @Objc2Runtime.Ptr {
@@ -417,7 +412,7 @@ pub fn ExtAudioFile::from_ptr(p : @Objc2Runtime.Ptr) -> ExtAudioFile {
 }
 
 ///|
-pub impl Eq for ExtAudioFile with fn equal(self, other) {
+pub impl Eq for ExtAudioFile with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -446,15 +441,11 @@ pub fn adopt_musicsequence(p : MusicSequence) -> MusicSequence? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_musicsequence_to_ptr(
-  p : MusicSequence,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_musicsequence_to_ptr(p : MusicSequence) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_musicsequence_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MusicSequence = "objc2_assume_object"
+extern "C" fn objc2_musicsequence_from_ptr(p : @Objc2Runtime.Ptr) -> MusicSequence = "objc2_assume_object"
 
 ///|
 pub fn MusicSequence::as_ptr(self : MusicSequence) -> @Objc2Runtime.Ptr {
@@ -467,7 +458,7 @@ pub fn MusicSequence::from_ptr(p : @Objc2Runtime.Ptr) -> MusicSequence {
 }
 
 ///|
-pub impl Eq for MusicSequence with fn equal(self, other) {
+pub impl Eq for MusicSequence with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -496,15 +487,11 @@ pub fn adopt_audiocomponent(p : AudioComponent) -> AudioComponent? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audiocomponent_to_ptr(
-  p : AudioComponent,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_audiocomponent_to_ptr(p : AudioComponent) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audiocomponent_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioComponent = "objc2_assume_object"
+extern "C" fn objc2_audiocomponent_from_ptr(p : @Objc2Runtime.Ptr) -> AudioComponent = "objc2_assume_object"
 
 ///|
 pub fn AudioComponent::as_ptr(self : AudioComponent) -> @Objc2Runtime.Ptr {
@@ -517,7 +504,7 @@ pub fn AudioComponent::from_ptr(p : @Objc2Runtime.Ptr) -> AudioComponent {
 }
 
 ///|
-pub impl Eq for AudioComponent with fn equal(self, other) {
+pub impl Eq for AudioComponent with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -546,15 +533,11 @@ pub fn adopt_audioconverter(p : AudioConverter) -> AudioConverter? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioconverter_to_ptr(
-  p : AudioConverter,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_audioconverter_to_ptr(p : AudioConverter) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioconverter_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioConverter = "objc2_assume_object"
+extern "C" fn objc2_audioconverter_from_ptr(p : @Objc2Runtime.Ptr) -> AudioConverter = "objc2_assume_object"
 
 ///|
 pub fn AudioConverter::as_ptr(self : AudioConverter) -> @Objc2Runtime.Ptr {
@@ -567,7 +550,7 @@ pub fn AudioConverter::from_ptr(p : @Objc2Runtime.Ptr) -> AudioConverter {
 }
 
 ///|
-pub impl Eq for AudioConverter with fn equal(self, other) {
+pub impl Eq for AudioConverter with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -596,15 +579,11 @@ pub fn adopt_aueventlistener(p : AUEventListener) -> AUEventListener? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aueventlistener_to_ptr(
-  p : AUEventListener,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_aueventlistener_to_ptr(p : AUEventListener) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aueventlistener_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AUEventListener = "objc2_assume_object"
+extern "C" fn objc2_aueventlistener_from_ptr(p : @Objc2Runtime.Ptr) -> AUEventListener = "objc2_assume_object"
 
 ///|
 pub fn AUEventListener::as_ptr(self : AUEventListener) -> @Objc2Runtime.Ptr {
@@ -618,19 +597,15 @@ pub fn AUEventListener::from_ptr(p : @Objc2Runtime.Ptr) -> AUEventListener {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_aueventlistener_to_auparameterlistener(
-  p : AUEventListener,
-) -> AUParameterListener = "objc2_assume_object"
+extern "C" fn objc2_aueventlistener_to_auparameterlistener(p : AUEventListener) -> AUParameterListener = "objc2_assume_object"
 
 ///|
-pub fn AUEventListener::as_auparameterlistener(
-  self : AUEventListener,
-) -> AUParameterListener {
+pub fn AUEventListener::as_auparameterlistener(self : AUEventListener) -> AUParameterListener {
   objc2_aueventlistener_to_auparameterlistener(self)
 }
 
 ///|
-pub impl Eq for AUEventListener with fn equal(self, other) {
+pub impl Eq for AUEventListener with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -659,15 +634,11 @@ pub fn adopt_audioqueuebuffer(p : AudioQueueBuffer) -> AudioQueueBuffer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioqueuebuffer_to_ptr(
-  p : AudioQueueBuffer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_audioqueuebuffer_to_ptr(p : AudioQueueBuffer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioqueuebuffer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioQueueBuffer = "objc2_assume_object"
+extern "C" fn objc2_audioqueuebuffer_from_ptr(p : @Objc2Runtime.Ptr) -> AudioQueueBuffer = "objc2_assume_object"
 
 ///|
 pub fn AudioQueueBuffer::as_ptr(self : AudioQueueBuffer) -> @Objc2Runtime.Ptr {
@@ -680,7 +651,7 @@ pub fn AudioQueueBuffer::from_ptr(p : @Objc2Runtime.Ptr) -> AudioQueueBuffer {
 }
 
 ///|
-pub impl Eq for AudioQueueBuffer with fn equal(self, other) {
+pub impl Eq for AudioQueueBuffer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -709,15 +680,11 @@ pub fn adopt_audiofilestreamid(p : AudioFileStreamID) -> AudioFileStreamID? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audiofilestreamid_to_ptr(
-  p : AudioFileStreamID,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_audiofilestreamid_to_ptr(p : AudioFileStreamID) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audiofilestreamid_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioFileStreamID = "objc2_assume_object"
+extern "C" fn objc2_audiofilestreamid_from_ptr(p : @Objc2Runtime.Ptr) -> AudioFileStreamID = "objc2_assume_object"
 
 ///|
 pub fn AudioFileStreamID::as_ptr(self : AudioFileStreamID) -> @Objc2Runtime.Ptr {
@@ -730,7 +697,7 @@ pub fn AudioFileStreamID::from_ptr(p : @Objc2Runtime.Ptr) -> AudioFileStreamID {
 }
 
 ///|
-pub impl Eq for AudioFileStreamID with fn equal(self, other) {
+pub impl Eq for AudioFileStreamID with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -759,32 +726,24 @@ pub fn adopt_audioqueuetimeline(p : AudioQueueTimeline) -> AudioQueueTimeline? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioqueuetimeline_to_ptr(
-  p : AudioQueueTimeline,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_audioqueuetimeline_to_ptr(p : AudioQueueTimeline) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioqueuetimeline_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioQueueTimeline = "objc2_assume_object"
+extern "C" fn objc2_audioqueuetimeline_from_ptr(p : @Objc2Runtime.Ptr) -> AudioQueueTimeline = "objc2_assume_object"
 
 ///|
-pub fn AudioQueueTimeline::as_ptr(
-  self : AudioQueueTimeline,
-) -> @Objc2Runtime.Ptr {
+pub fn AudioQueueTimeline::as_ptr(self : AudioQueueTimeline) -> @Objc2Runtime.Ptr {
   objc2_audioqueuetimeline_to_ptr(self)
 }
 
 ///|
-pub fn AudioQueueTimeline::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioQueueTimeline {
+pub fn AudioQueueTimeline::from_ptr(p : @Objc2Runtime.Ptr) -> AudioQueueTimeline {
   objc2_audioqueuetimeline_from_ptr(p)
 }
 
 ///|
-pub impl Eq for AudioQueueTimeline with fn equal(self, other) {
+pub impl Eq for AudioQueueTimeline with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -813,32 +772,24 @@ pub fn adopt_musiceventiterator(p : MusicEventIterator) -> MusicEventIterator? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_musiceventiterator_to_ptr(
-  p : MusicEventIterator,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_musiceventiterator_to_ptr(p : MusicEventIterator) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_musiceventiterator_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MusicEventIterator = "objc2_assume_object"
+extern "C" fn objc2_musiceventiterator_from_ptr(p : @Objc2Runtime.Ptr) -> MusicEventIterator = "objc2_assume_object"
 
 ///|
-pub fn MusicEventIterator::as_ptr(
-  self : MusicEventIterator,
-) -> @Objc2Runtime.Ptr {
+pub fn MusicEventIterator::as_ptr(self : MusicEventIterator) -> @Objc2Runtime.Ptr {
   objc2_musiceventiterator_to_ptr(self)
 }
 
 ///|
-pub fn MusicEventIterator::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MusicEventIterator {
+pub fn MusicEventIterator::from_ptr(p : @Objc2Runtime.Ptr) -> MusicEventIterator {
   objc2_musiceventiterator_from_ptr(p)
 }
 
 ///|
-pub impl Eq for MusicEventIterator with fn equal(self, other) {
+pub impl Eq for MusicEventIterator with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -854,14 +805,10 @@ pub extern "C" fn null_auparameterlistener() -> AUParameterListener = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_auparameterlistener_is_null(
-  p : AUParameterListener,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_auparameterlistener_is_null(p : AUParameterListener) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_auparameterlistener(
-  p : AUParameterListener,
-) -> AUParameterListener? {
+pub fn adopt_auparameterlistener(p : AUParameterListener) -> AUParameterListener? {
   if objc2_auparameterlistener_is_null(p) {
     None
   } else {
@@ -871,32 +818,24 @@ pub fn adopt_auparameterlistener(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_auparameterlistener_to_ptr(
-  p : AUParameterListener,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_auparameterlistener_to_ptr(p : AUParameterListener) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_auparameterlistener_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AUParameterListener = "objc2_assume_object"
+extern "C" fn objc2_auparameterlistener_from_ptr(p : @Objc2Runtime.Ptr) -> AUParameterListener = "objc2_assume_object"
 
 ///|
-pub fn AUParameterListener::as_ptr(
-  self : AUParameterListener,
-) -> @Objc2Runtime.Ptr {
+pub fn AUParameterListener::as_ptr(self : AUParameterListener) -> @Objc2Runtime.Ptr {
   objc2_auparameterlistener_to_ptr(self)
 }
 
 ///|
-pub fn AUParameterListener::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AUParameterListener {
+pub fn AUParameterListener::from_ptr(p : @Objc2Runtime.Ptr) -> AUParameterListener {
   objc2_auparameterlistener_from_ptr(p)
 }
 
 ///|
-pub impl Eq for AUParameterListener with fn equal(self, other) {
+pub impl Eq for AUParameterListener with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -912,14 +851,10 @@ pub extern "C" fn null_musicdevicecomponent() -> MusicDeviceComponent = "objc2_n
 
 ///|
 #borrow(p)
-extern "C" fn objc2_musicdevicecomponent_is_null(
-  p : MusicDeviceComponent,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_musicdevicecomponent_is_null(p : MusicDeviceComponent) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_musicdevicecomponent(
-  p : MusicDeviceComponent,
-) -> MusicDeviceComponent? {
+pub fn adopt_musicdevicecomponent(p : MusicDeviceComponent) -> MusicDeviceComponent? {
   if objc2_musicdevicecomponent_is_null(p) {
     None
   } else {
@@ -929,32 +864,24 @@ pub fn adopt_musicdevicecomponent(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_musicdevicecomponent_to_ptr(
-  p : MusicDeviceComponent,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_musicdevicecomponent_to_ptr(p : MusicDeviceComponent) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_musicdevicecomponent_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MusicDeviceComponent = "objc2_assume_object"
+extern "C" fn objc2_musicdevicecomponent_from_ptr(p : @Objc2Runtime.Ptr) -> MusicDeviceComponent = "objc2_assume_object"
 
 ///|
-pub fn MusicDeviceComponent::as_ptr(
-  self : MusicDeviceComponent,
-) -> @Objc2Runtime.Ptr {
+pub fn MusicDeviceComponent::as_ptr(self : MusicDeviceComponent) -> @Objc2Runtime.Ptr {
   objc2_musicdevicecomponent_to_ptr(self)
 }
 
 ///|
-pub fn MusicDeviceComponent::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> MusicDeviceComponent {
+pub fn MusicDeviceComponent::from_ptr(p : @Objc2Runtime.Ptr) -> MusicDeviceComponent {
   objc2_musicdevicecomponent_from_ptr(p)
 }
 
 ///|
-pub impl Eq for MusicDeviceComponent with fn equal(self, other) {
+pub impl Eq for MusicDeviceComponent with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -970,14 +897,10 @@ pub extern "C" fn null_audiocomponentinstance() -> AudioComponentInstance = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audiocomponentinstance_is_null(
-  p : AudioComponentInstance,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_audiocomponentinstance_is_null(p : AudioComponentInstance) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_audiocomponentinstance(
-  p : AudioComponentInstance,
-) -> AudioComponentInstance? {
+pub fn adopt_audiocomponentinstance(p : AudioComponentInstance) -> AudioComponentInstance? {
   if objc2_audiocomponentinstance_is_null(p) {
     None
   } else {
@@ -987,32 +910,24 @@ pub fn adopt_audiocomponentinstance(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audiocomponentinstance_to_ptr(
-  p : AudioComponentInstance,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_audiocomponentinstance_to_ptr(p : AudioComponentInstance) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audiocomponentinstance_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioComponentInstance = "objc2_assume_object"
+extern "C" fn objc2_audiocomponentinstance_from_ptr(p : @Objc2Runtime.Ptr) -> AudioComponentInstance = "objc2_assume_object"
 
 ///|
-pub fn AudioComponentInstance::as_ptr(
-  self : AudioComponentInstance,
-) -> @Objc2Runtime.Ptr {
+pub fn AudioComponentInstance::as_ptr(self : AudioComponentInstance) -> @Objc2Runtime.Ptr {
   objc2_audiocomponentinstance_to_ptr(self)
 }
 
 ///|
-pub fn AudioComponentInstance::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioComponentInstance {
+pub fn AudioComponentInstance::from_ptr(p : @Objc2Runtime.Ptr) -> AudioComponentInstance {
   objc2_audiocomponentinstance_from_ptr(p)
 }
 
 ///|
-pub impl Eq for AudioComponentInstance with fn equal(self, other) {
+pub impl Eq for AudioComponentInstance with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1028,14 +943,10 @@ pub extern "C" fn null_audioqueueprocessingtap() -> AudioQueueProcessingTap = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioqueueprocessingtap_is_null(
-  p : AudioQueueProcessingTap,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_audioqueueprocessingtap_is_null(p : AudioQueueProcessingTap) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_audioqueueprocessingtap(
-  p : AudioQueueProcessingTap,
-) -> AudioQueueProcessingTap? {
+pub fn adopt_audioqueueprocessingtap(p : AudioQueueProcessingTap) -> AudioQueueProcessingTap? {
   if objc2_audioqueueprocessingtap_is_null(p) {
     None
   } else {
@@ -1045,34 +956,27 @@ pub fn adopt_audioqueueprocessingtap(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioqueueprocessingtap_to_ptr(
-  p : AudioQueueProcessingTap,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_audioqueueprocessingtap_to_ptr(p : AudioQueueProcessingTap) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_audioqueueprocessingtap_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioQueueProcessingTap = "objc2_assume_object"
+extern "C" fn objc2_audioqueueprocessingtap_from_ptr(p : @Objc2Runtime.Ptr) -> AudioQueueProcessingTap = "objc2_assume_object"
 
 ///|
-pub fn AudioQueueProcessingTap::as_ptr(
-  self : AudioQueueProcessingTap,
-) -> @Objc2Runtime.Ptr {
+pub fn AudioQueueProcessingTap::as_ptr(self : AudioQueueProcessingTap) -> @Objc2Runtime.Ptr {
   objc2_audioqueueprocessingtap_to_ptr(self)
 }
 
 ///|
-pub fn AudioQueueProcessingTap::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> AudioQueueProcessingTap {
+pub fn AudioQueueProcessingTap::from_ptr(p : @Objc2Runtime.Ptr) -> AudioQueueProcessingTap {
   objc2_audioqueueprocessingtap_from_ptr(p)
 }
 
 ///|
-pub impl Eq for AudioQueueProcessingTap with fn equal(self, other) {
+pub impl Eq for AudioQueueProcessingTap with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend AudioQueueProcessingTap with Eq::{equal, not_equal}
+

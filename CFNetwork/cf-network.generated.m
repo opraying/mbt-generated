@@ -6,6 +6,8 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+int32_t objc2_gil_release(void);
+void objc2_gil_restore_ptr(int32_t *token);
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
 void **objc2_cferror_slot(void);
 
@@ -543,6 +545,7 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_CFHostStartInfoResolution(void *the_host, int32_t info) {
   objc2_struct_anon_qi error;
   __builtin_memset(&error, 0, sizeof(error));
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   int32_t objc2_r = (int32_t)CFHostStartInfoResolution(the_host, info, (void *)&error);
   objc2_set_lane_i64(0, (int64_t)(error.f0));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(error.f1));
@@ -667,6 +670,7 @@ MOONBIT_FFI_EXPORT
 int32_t objc2_CFNetServiceResolveWithTimeout(void *the_service, double timeout) {
   objc2_struct_anon_qi error;
   __builtin_memset(&error, 0, sizeof(error));
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   int32_t objc2_r = (int32_t)CFNetServiceResolveWithTimeout(the_service, timeout, (void *)&error);
   objc2_set_lane_i64(0, (int64_t)(error.f0));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(error.f1));

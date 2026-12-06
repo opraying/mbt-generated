@@ -2,23 +2,19 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// Receive Wi-Fi event notifications.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate
 pub struct CWEventDelegate(Object)
 
-///|
 pub fn CWEventDelegate::from_object(obj : Object) -> CWEventDelegate {
   CWEventDelegate(obj)
 }
 
-///|
 pub fn CWEventDelegate::as_object(self : CWEventDelegate) -> Object {
   self.0
 }
 
-///|
 pub fn CWEventDelegate::adopt(p : NullableObject) -> CWEventDelegate? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -26,71 +22,54 @@ pub fn CWEventDelegate::adopt(p : NullableObject) -> CWEventDelegate? {
   }
 }
 
-///|
 pub fn CWEventDelegate::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWEventDelegate"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] CWEventDelegate::cast(
-  x : S,
-) -> CWEventDelegate? {
+pub fn[S : @Objc2Runtime.ObjCObject] CWEventDelegate::cast(x : S) -> CWEventDelegate? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWEventDelegate with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CWEventDelegate with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWEventDelegate with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CWEventDelegate with from_object(obj) {
   CWEventDelegate::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWEventDelegate with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWEventDelegate with static_class() {
   CWEventDelegate::static_class()
 }
 
-///|
 pub extend CWEventDelegate with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWEventDelegate with fn equal(self, other) {
+pub impl Eq for CWEventDelegate with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWEventDelegate with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWEventDelegate with fn hash_combine(self, hasher) {
+pub impl Hash for CWEventDelegate with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWEventDelegate with Hash::{hash_combine, hash}
 
-///|
-pub impl Show for CWEventDelegate with fn output(self, logger) {
+pub impl Show for CWEventDelegate with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWEventDelegate with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWEventDelegate {
-  fn as_cweventdelegate(Self) -> CWEventDelegate
+  as_cweventdelegate(Self) -> CWEventDelegate
 }
 
-///|
-pub impl IsCWEventDelegate for CWEventDelegate with fn as_cweventdelegate(self) {
+pub impl IsCWEventDelegate for CWEventDelegate with as_cweventdelegate(self) {
   self
 }
 
-///|
 pub extend CWEventDelegate with IsCWEventDelegate::{as_cweventdelegate}
 
 ///|
@@ -101,22 +80,18 @@ pub extend CWEventDelegate with IsCWEventDelegate::{as_cweventdelegate}
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface
 pub struct CWInterface(Object)
 
-///|
 pub fn CWInterface::from_object(obj : Object) -> CWInterface {
   CWInterface(obj)
 }
 
-///|
 pub fn CWInterface::as_object(self : CWInterface) -> Object {
   self.0
 }
 
-///|
 pub fn CWInterface::as_nsobject(self : CWInterface) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn CWInterface::adopt(p : NullableObject) -> CWInterface? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -124,73 +99,57 @@ pub fn CWInterface::adopt(p : NullableObject) -> CWInterface? {
   }
 }
 
-///|
 pub fn CWInterface::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWInterface"))
 }
 
-///|
 pub fn[S : @Objc2Runtime.ObjCObject] CWInterface::cast(x : S) -> CWInterface? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWInterface with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CWInterface with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWInterface with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CWInterface with from_object(obj) {
   CWInterface::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWInterface with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWInterface with static_class() {
   CWInterface::static_class()
 }
 
-///|
 pub extend CWInterface with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWInterface with fn equal(self, other) {
+pub impl Eq for CWInterface with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWInterface with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWInterface with fn hash_combine(self, hasher) {
+pub impl Hash for CWInterface with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWInterface with Hash::{hash_combine}
 
-///|
-pub impl Show for CWInterface with fn output(self, logger) {
+pub impl Show for CWInterface with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWInterface with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWInterface {
-  fn as_cwinterface(Self) -> CWInterface
+  as_cwinterface(Self) -> CWInterface
 }
 
-///|
-pub impl IsCWInterface for CWInterface with fn as_cwinterface(self) {
+pub impl IsCWInterface for CWInterface with as_cwinterface(self) {
   self
 }
 
-///|
 pub extend CWInterface with IsCWInterface::{as_cwinterface}
 
-///|
-pub impl @Foundation.IsNSObject for CWInterface with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for CWInterface with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -209,22 +168,18 @@ pub impl @Foundation.IsNSObject for CWInterface with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient
 pub struct CWWiFiClient(Object)
 
-///|
 pub fn CWWiFiClient::from_object(obj : Object) -> CWWiFiClient {
   CWWiFiClient(obj)
 }
 
-///|
 pub fn CWWiFiClient::as_object(self : CWWiFiClient) -> Object {
   self.0
 }
 
-///|
 pub fn CWWiFiClient::as_nsobject(self : CWWiFiClient) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
 pub fn CWWiFiClient::adopt(p : NullableObject) -> CWWiFiClient? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -232,73 +187,57 @@ pub fn CWWiFiClient::adopt(p : NullableObject) -> CWWiFiClient? {
   }
 }
 
-///|
 pub fn CWWiFiClient::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWWiFiClient"))
 }
 
-///|
 pub fn[S : @Objc2Runtime.ObjCObject] CWWiFiClient::cast(x : S) -> CWWiFiClient? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWWiFiClient with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CWWiFiClient with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWWiFiClient with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CWWiFiClient with from_object(obj) {
   CWWiFiClient::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWWiFiClient with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWWiFiClient with static_class() {
   CWWiFiClient::static_class()
 }
 
-///|
 pub extend CWWiFiClient with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWWiFiClient with fn equal(self, other) {
+pub impl Eq for CWWiFiClient with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWWiFiClient with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWWiFiClient with fn hash_combine(self, hasher) {
+pub impl Hash for CWWiFiClient with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWWiFiClient with Hash::{hash_combine}
 
-///|
-pub impl Show for CWWiFiClient with fn output(self, logger) {
+pub impl Show for CWWiFiClient with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWWiFiClient with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWWiFiClient {
-  fn as_cwwificlient(Self) -> CWWiFiClient
+  as_cwwificlient(Self) -> CWWiFiClient
 }
 
-///|
-pub impl IsCWWiFiClient for CWWiFiClient with fn as_cwwificlient(self) {
+pub impl IsCWWiFiClient for CWWiFiClient with as_cwwificlient(self) {
   self
 }
 
-///|
 pub extend CWWiFiClient with IsCWWiFiClient::{as_cwwificlient}
 
-///|
-pub impl @Foundation.IsNSObject for CWWiFiClient with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for CWWiFiClient with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -308,29 +247,22 @@ pub impl @Foundation.IsNSObject for CWWiFiClient with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork
 pub struct CWNetwork(Object)
 
-///|
 pub fn CWNetwork::from_object(obj : Object) -> CWNetwork {
   CWNetwork(obj)
 }
 
-///|
 pub fn CWNetwork::as_object(self : CWNetwork) -> Object {
   self.0
 }
 
-///|
 pub fn CWNetwork::as_nsobject(self : CWNetwork) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn CWNetwork::as_nssecurecoding(
-  self : CWNetwork,
-) -> @Foundation.NSSecureCoding {
+pub fn CWNetwork::as_nssecurecoding(self : CWNetwork) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
 pub fn CWNetwork::adopt(p : NullableObject) -> CWNetwork? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -338,73 +270,57 @@ pub fn CWNetwork::adopt(p : NullableObject) -> CWNetwork? {
   }
 }
 
-///|
 pub fn CWNetwork::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWNetwork"))
 }
 
-///|
 pub fn[S : @Objc2Runtime.ObjCObject] CWNetwork::cast(x : S) -> CWNetwork? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWNetwork with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CWNetwork with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWNetwork with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CWNetwork with from_object(obj) {
   CWNetwork::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWNetwork with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWNetwork with static_class() {
   CWNetwork::static_class()
 }
 
-///|
 pub extend CWNetwork with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWNetwork with fn equal(self, other) {
+pub impl Eq for CWNetwork with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWNetwork with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWNetwork with fn hash_combine(self, hasher) {
+pub impl Hash for CWNetwork with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWNetwork with Hash::{hash_combine}
 
-///|
-pub impl Show for CWNetwork with fn output(self, logger) {
+pub impl Show for CWNetwork with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWNetwork with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWNetwork {
-  fn as_cwnetwork(Self) -> CWNetwork
+  as_cwnetwork(Self) -> CWNetwork
 }
 
-///|
-pub impl IsCWNetwork for CWNetwork with fn as_cwnetwork(self) {
+pub impl IsCWNetwork for CWNetwork with as_cwnetwork(self) {
   self
 }
 
-///|
 pub extend CWNetwork with IsCWNetwork::{as_cwnetwork}
 
-///|
-pub impl @Foundation.IsNSObject for CWNetwork with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for CWNetwork with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -417,31 +333,22 @@ pub impl @Foundation.IsNSObject for CWNetwork with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration
 pub struct CWConfiguration(Object)
 
-///|
 pub fn CWConfiguration::from_object(obj : Object) -> CWConfiguration {
   CWConfiguration(obj)
 }
 
-///|
 pub fn CWConfiguration::as_object(self : CWConfiguration) -> Object {
   self.0
 }
 
-///|
-pub fn CWConfiguration::as_nsobject(
-  self : CWConfiguration,
-) -> @Foundation.NSObject {
+pub fn CWConfiguration::as_nsobject(self : CWConfiguration) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn CWConfiguration::as_nssecurecoding(
-  self : CWConfiguration,
-) -> @Foundation.NSSecureCoding {
+pub fn CWConfiguration::as_nssecurecoding(self : CWConfiguration) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
 pub fn CWConfiguration::adopt(p : NullableObject) -> CWConfiguration? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -449,75 +356,57 @@ pub fn CWConfiguration::adopt(p : NullableObject) -> CWConfiguration? {
   }
 }
 
-///|
 pub fn CWConfiguration::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWConfiguration"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] CWConfiguration::cast(
-  x : S,
-) -> CWConfiguration? {
+pub fn[S : @Objc2Runtime.ObjCObject] CWConfiguration::cast(x : S) -> CWConfiguration? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWConfiguration with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CWConfiguration with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWConfiguration with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CWConfiguration with from_object(obj) {
   CWConfiguration::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWConfiguration with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWConfiguration with static_class() {
   CWConfiguration::static_class()
 }
 
-///|
 pub extend CWConfiguration with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWConfiguration with fn equal(self, other) {
+pub impl Eq for CWConfiguration with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWConfiguration with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWConfiguration with fn hash_combine(self, hasher) {
+pub impl Hash for CWConfiguration with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWConfiguration with Hash::{hash_combine}
 
-///|
-pub impl Show for CWConfiguration with fn output(self, logger) {
+pub impl Show for CWConfiguration with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWConfiguration with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWConfiguration {
-  fn as_cwconfiguration(Self) -> CWConfiguration
+  as_cwconfiguration(Self) -> CWConfiguration
 }
 
-///|
-pub impl IsCWConfiguration for CWConfiguration with fn as_cwconfiguration(self) {
+pub impl IsCWConfiguration for CWConfiguration with as_cwconfiguration(self) {
   self
 }
 
-///|
 pub extend CWConfiguration with IsCWConfiguration::{as_cwconfiguration}
 
-///|
-pub impl @Foundation.IsNSObject for CWConfiguration with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for CWConfiguration with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -529,137 +418,88 @@ pub impl @Foundation.IsNSObject for CWConfiguration with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration
 pub struct CWMutableConfiguration(Object)
 
-///|
-pub fn CWMutableConfiguration::from_object(
-  obj : Object,
-) -> CWMutableConfiguration {
+pub fn CWMutableConfiguration::from_object(obj : Object) -> CWMutableConfiguration {
   CWMutableConfiguration(obj)
 }
 
-///|
-pub fn CWMutableConfiguration::as_object(
-  self : CWMutableConfiguration,
-) -> Object {
+pub fn CWMutableConfiguration::as_object(self : CWMutableConfiguration) -> Object {
   self.0
 }
 
-///|
-pub fn CWMutableConfiguration::as_cwconfiguration(
-  self : CWMutableConfiguration,
-) -> CWConfiguration {
+pub fn CWMutableConfiguration::as_cwconfiguration(self : CWMutableConfiguration) -> CWConfiguration {
   CWConfiguration::from_object(self.0)
 }
 
-///|
-pub fn CWMutableConfiguration::as_nsobject(
-  self : CWMutableConfiguration,
-) -> @Foundation.NSObject {
+pub fn CWMutableConfiguration::as_nsobject(self : CWMutableConfiguration) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn CWMutableConfiguration::as_nssecurecoding(
-  self : CWMutableConfiguration,
-) -> @Foundation.NSSecureCoding {
+pub fn CWMutableConfiguration::as_nssecurecoding(self : CWMutableConfiguration) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
-pub fn CWMutableConfiguration::adopt(
-  p : NullableObject,
-) -> CWMutableConfiguration? {
+pub fn CWMutableConfiguration::adopt(p : NullableObject) -> CWMutableConfiguration? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(CWMutableConfiguration::from_object(o))
   }
 }
 
-///|
 pub fn CWMutableConfiguration::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] CWMutableConfiguration::cast(
-  x : S,
-) -> CWMutableConfiguration? {
+pub fn[S : @Objc2Runtime.ObjCObject] CWMutableConfiguration::cast(x : S) -> CWMutableConfiguration? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWMutableConfiguration with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for CWMutableConfiguration with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWMutableConfiguration with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for CWMutableConfiguration with from_object(obj) {
   CWMutableConfiguration::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWMutableConfiguration with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWMutableConfiguration with static_class() {
   CWMutableConfiguration::static_class()
 }
 
-///|
 pub extend CWMutableConfiguration with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWMutableConfiguration with fn equal(self, other) {
+pub impl Eq for CWMutableConfiguration with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWMutableConfiguration with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWMutableConfiguration with fn hash_combine(self, hasher) {
+pub impl Hash for CWMutableConfiguration with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWMutableConfiguration with Hash::{hash_combine}
 
-///|
-pub impl Show for CWMutableConfiguration with fn output(self, logger) {
+pub impl Show for CWMutableConfiguration with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWMutableConfiguration with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWMutableConfiguration {
-  fn as_cwmutableconfiguration(Self) -> CWMutableConfiguration
+  as_cwmutableconfiguration(Self) -> CWMutableConfiguration
 }
 
-///|
-pub impl IsCWMutableConfiguration for CWMutableConfiguration with fn as_cwmutableconfiguration(
-  self,
-) {
+pub impl IsCWMutableConfiguration for CWMutableConfiguration with as_cwmutableconfiguration(self) {
   self
 }
 
-///|
-pub extend CWMutableConfiguration with IsCWMutableConfiguration::{
-  as_cwmutableconfiguration,
-}
+pub extend CWMutableConfiguration with IsCWMutableConfiguration::{as_cwmutableconfiguration}
 
-///|
-pub impl IsCWConfiguration for CWMutableConfiguration with fn as_cwconfiguration(
-  self,
-) {
+pub impl IsCWConfiguration for CWMutableConfiguration with as_cwconfiguration(self) {
   self.as_cwconfiguration()
 }
 
-///|
-pub impl @Foundation.IsNSObject for CWMutableConfiguration with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for CWMutableConfiguration with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -669,31 +509,22 @@ pub impl @Foundation.IsNSObject for CWMutableConfiguration with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile
 pub struct CWNetworkProfile(Object)
 
-///|
 pub fn CWNetworkProfile::from_object(obj : Object) -> CWNetworkProfile {
   CWNetworkProfile(obj)
 }
 
-///|
 pub fn CWNetworkProfile::as_object(self : CWNetworkProfile) -> Object {
   self.0
 }
 
-///|
-pub fn CWNetworkProfile::as_nsobject(
-  self : CWNetworkProfile,
-) -> @Foundation.NSObject {
+pub fn CWNetworkProfile::as_nsobject(self : CWNetworkProfile) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn CWNetworkProfile::as_nssecurecoding(
-  self : CWNetworkProfile,
-) -> @Foundation.NSSecureCoding {
+pub fn CWNetworkProfile::as_nssecurecoding(self : CWNetworkProfile) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
 pub fn CWNetworkProfile::adopt(p : NullableObject) -> CWNetworkProfile? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -701,77 +532,57 @@ pub fn CWNetworkProfile::adopt(p : NullableObject) -> CWNetworkProfile? {
   }
 }
 
-///|
 pub fn CWNetworkProfile::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWNetworkProfile"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] CWNetworkProfile::cast(
-  x : S,
-) -> CWNetworkProfile? {
+pub fn[S : @Objc2Runtime.ObjCObject] CWNetworkProfile::cast(x : S) -> CWNetworkProfile? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWNetworkProfile with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CWNetworkProfile with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWNetworkProfile with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CWNetworkProfile with from_object(obj) {
   CWNetworkProfile::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWNetworkProfile with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWNetworkProfile with static_class() {
   CWNetworkProfile::static_class()
 }
 
-///|
 pub extend CWNetworkProfile with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWNetworkProfile with fn equal(self, other) {
+pub impl Eq for CWNetworkProfile with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWNetworkProfile with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWNetworkProfile with fn hash_combine(self, hasher) {
+pub impl Hash for CWNetworkProfile with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWNetworkProfile with Hash::{hash_combine}
 
-///|
-pub impl Show for CWNetworkProfile with fn output(self, logger) {
+pub impl Show for CWNetworkProfile with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWNetworkProfile with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWNetworkProfile {
-  fn as_cwnetworkprofile(Self) -> CWNetworkProfile
+  as_cwnetworkprofile(Self) -> CWNetworkProfile
 }
 
-///|
-pub impl IsCWNetworkProfile for CWNetworkProfile with fn as_cwnetworkprofile(
-  self,
-) {
+pub impl IsCWNetworkProfile for CWNetworkProfile with as_cwnetworkprofile(self) {
   self
 }
 
-///|
 pub extend CWNetworkProfile with IsCWNetworkProfile::{as_cwnetworkprofile}
 
-///|
-pub impl @Foundation.IsNSObject for CWNetworkProfile with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for CWNetworkProfile with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -784,137 +595,88 @@ pub impl @Foundation.IsNSObject for CWNetworkProfile with fn as_nsobject(self) {
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutablenetworkprofile
 pub struct CWMutableNetworkProfile(Object)
 
-///|
-pub fn CWMutableNetworkProfile::from_object(
-  obj : Object,
-) -> CWMutableNetworkProfile {
+pub fn CWMutableNetworkProfile::from_object(obj : Object) -> CWMutableNetworkProfile {
   CWMutableNetworkProfile(obj)
 }
 
-///|
-pub fn CWMutableNetworkProfile::as_object(
-  self : CWMutableNetworkProfile,
-) -> Object {
+pub fn CWMutableNetworkProfile::as_object(self : CWMutableNetworkProfile) -> Object {
   self.0
 }
 
-///|
-pub fn CWMutableNetworkProfile::as_cwnetworkprofile(
-  self : CWMutableNetworkProfile,
-) -> CWNetworkProfile {
+pub fn CWMutableNetworkProfile::as_cwnetworkprofile(self : CWMutableNetworkProfile) -> CWNetworkProfile {
   CWNetworkProfile::from_object(self.0)
 }
 
-///|
-pub fn CWMutableNetworkProfile::as_nsobject(
-  self : CWMutableNetworkProfile,
-) -> @Foundation.NSObject {
+pub fn CWMutableNetworkProfile::as_nsobject(self : CWMutableNetworkProfile) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn CWMutableNetworkProfile::as_nssecurecoding(
-  self : CWMutableNetworkProfile,
-) -> @Foundation.NSSecureCoding {
+pub fn CWMutableNetworkProfile::as_nssecurecoding(self : CWMutableNetworkProfile) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
-pub fn CWMutableNetworkProfile::adopt(
-  p : NullableObject,
-) -> CWMutableNetworkProfile? {
+pub fn CWMutableNetworkProfile::adopt(p : NullableObject) -> CWMutableNetworkProfile? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(CWMutableNetworkProfile::from_object(o))
   }
 }
 
-///|
 pub fn CWMutableNetworkProfile::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] CWMutableNetworkProfile::cast(
-  x : S,
-) -> CWMutableNetworkProfile? {
+pub fn[S : @Objc2Runtime.ObjCObject] CWMutableNetworkProfile::cast(x : S) -> CWMutableNetworkProfile? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWMutableNetworkProfile with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for CWMutableNetworkProfile with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWMutableNetworkProfile with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for CWMutableNetworkProfile with from_object(obj) {
   CWMutableNetworkProfile::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWMutableNetworkProfile with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWMutableNetworkProfile with static_class() {
   CWMutableNetworkProfile::static_class()
 }
 
-///|
 pub extend CWMutableNetworkProfile with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWMutableNetworkProfile with fn equal(self, other) {
+pub impl Eq for CWMutableNetworkProfile with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWMutableNetworkProfile with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWMutableNetworkProfile with fn hash_combine(self, hasher) {
+pub impl Hash for CWMutableNetworkProfile with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWMutableNetworkProfile with Hash::{hash_combine}
 
-///|
-pub impl Show for CWMutableNetworkProfile with fn output(self, logger) {
+pub impl Show for CWMutableNetworkProfile with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWMutableNetworkProfile with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWMutableNetworkProfile {
-  fn as_cwmutablenetworkprofile(Self) -> CWMutableNetworkProfile
+  as_cwmutablenetworkprofile(Self) -> CWMutableNetworkProfile
 }
 
-///|
-pub impl IsCWMutableNetworkProfile for CWMutableNetworkProfile with fn as_cwmutablenetworkprofile(
-  self,
-) {
+pub impl IsCWMutableNetworkProfile for CWMutableNetworkProfile with as_cwmutablenetworkprofile(self) {
   self
 }
 
-///|
-pub extend CWMutableNetworkProfile with IsCWMutableNetworkProfile::{
-  as_cwmutablenetworkprofile,
-}
+pub extend CWMutableNetworkProfile with IsCWMutableNetworkProfile::{as_cwmutablenetworkprofile}
 
-///|
-pub impl IsCWNetworkProfile for CWMutableNetworkProfile with fn as_cwnetworkprofile(
-  self,
-) {
+pub impl IsCWNetworkProfile for CWMutableNetworkProfile with as_cwnetworkprofile(self) {
   self.as_cwnetworkprofile()
 }
 
-///|
-pub impl @Foundation.IsNSObject for CWMutableNetworkProfile with fn as_nsobject(
-  self,
-) {
+pub impl @Foundation.IsNSObject for CWMutableNetworkProfile with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -926,29 +688,22 @@ pub impl @Foundation.IsNSObject for CWMutableNetworkProfile with fn as_nsobject(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwchannel
 pub struct CWChannel(Object)
 
-///|
 pub fn CWChannel::from_object(obj : Object) -> CWChannel {
   CWChannel(obj)
 }
 
-///|
 pub fn CWChannel::as_object(self : CWChannel) -> Object {
   self.0
 }
 
-///|
 pub fn CWChannel::as_nsobject(self : CWChannel) -> @Foundation.NSObject {
   @Foundation.NSObject::from_object(self.0)
 }
 
-///|
-pub fn CWChannel::as_nssecurecoding(
-  self : CWChannel,
-) -> @Foundation.NSSecureCoding {
+pub fn CWChannel::as_nssecurecoding(self : CWChannel) -> @Foundation.NSSecureCoding {
   @Foundation.NSSecureCoding::from_object(self.as_object())
 }
 
-///|
 pub fn CWChannel::adopt(p : NullableObject) -> CWChannel? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
@@ -956,73 +711,57 @@ pub fn CWChannel::adopt(p : NullableObject) -> CWChannel? {
   }
 }
 
-///|
 pub fn CWChannel::static_class() -> @Objc2Runtime.Class? {
   @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CWChannel"))
 }
 
-///|
 pub fn[S : @Objc2Runtime.ObjCObject] CWChannel::cast(x : S) -> CWChannel? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWChannel with fn as_object(self) {
+pub impl @Objc2Runtime.ObjCObject for CWChannel with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWChannel with fn from_object(obj) {
+pub impl @Objc2Runtime.ObjCObject for CWChannel with from_object(obj) {
   CWChannel::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CWChannel with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CWChannel with static_class() {
   CWChannel::static_class()
 }
 
-///|
 pub extend CWChannel with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CWChannel with fn equal(self, other) {
+pub impl Eq for CWChannel with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CWChannel with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CWChannel with fn hash_combine(self, hasher) {
+pub impl Hash for CWChannel with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CWChannel with Hash::{hash_combine}
 
-///|
-pub impl Show for CWChannel with fn output(self, logger) {
+pub impl Show for CWChannel with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CWChannel with Show::{output, to_string}
 
-///|
 pub(open) trait IsCWChannel {
-  fn as_cwchannel(Self) -> CWChannel
+  as_cwchannel(Self) -> CWChannel
 }
 
-///|
-pub impl IsCWChannel for CWChannel with fn as_cwchannel(self) {
+pub impl IsCWChannel for CWChannel with as_cwchannel(self) {
   self
 }
 
-///|
 pub extend CWChannel with IsCWChannel::{as_cwchannel}
 
-///|
-pub impl @Foundation.IsNSObject for CWChannel with fn as_nsobject(self) {
+pub impl @Foundation.IsNSObject for CWChannel with as_nsobject(self) {
   self.as_nsobject()
 }
 
@@ -1034,26 +773,16 @@ pub impl @Foundation.IsNSObject for CWChannel with fn as_nsobject(self) {
 /// The Wi-Fi client should re-sync any local state which is updated as a result of Wi-Fi event notifications.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/clientconnectioninterrupted()
-pub fn CWEventDelegate::client_connection_interrupted(
-  self : CWEventDelegate,
-) -> Unit {
-  @Objc2Runtime.msg_send_void(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"clientConnectionInterrupted"),
-  )
+pub fn CWEventDelegate::client_connection_interrupted(self : CWEventDelegate) -> Unit {
+  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"clientConnectionInterrupted"))
 }
 
 ///|
 /// Invoked if the connection to the Wi-Fi subsystem is permanently invalidated.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/clientconnectioninvalidated()
-pub fn CWEventDelegate::client_connection_invalidated(
-  self : CWEventDelegate,
-) -> Unit {
-  @Objc2Runtime.msg_send_void(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"clientConnectionInvalidated"),
-  )
+pub fn CWEventDelegate::client_connection_invalidated(self : CWEventDelegate) -> Unit {
+  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"clientConnectionInvalidated"))
 }
 
 ///|
@@ -1068,16 +797,9 @@ pub fn CWEventDelegate::client_connection_invalidated(
 /// Use -[CWInterface powerOn] to query the current Wi-Fi power state.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/powerstatedidchangeforwifiinterface(withname:)
-pub fn[S : @Foundation.ToNSString] CWEventDelegate::power_state_did_change_for_wi_fi_interface_with_name(
-  self : CWEventDelegate,
-  interface_name : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWEventDelegate::power_state_did_change_for_wi_fi_interface_with_name(self : CWEventDelegate, interface_name : S) -> Unit {
   let interface_name = interface_name.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"powerStateDidChangeForWiFiInterfaceWithName:"),
-    interface_name.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"powerStateDidChangeForWiFiInterfaceWithName:"), interface_name.as_object())
 }
 
 ///|
@@ -1092,16 +814,9 @@ pub fn[S : @Foundation.ToNSString] CWEventDelegate::power_state_did_change_for_w
 /// Use -[CWInterface ssidData] or -[CWInterface ssid] to query the current SSID.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/ssiddidchangeforwifiinterface(withname:)
-pub fn[S : @Foundation.ToNSString] CWEventDelegate::ssid_did_change_for_wi_fi_interface_with_name(
-  self : CWEventDelegate,
-  interface_name : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWEventDelegate::ssid_did_change_for_wi_fi_interface_with_name(self : CWEventDelegate, interface_name : S) -> Unit {
   let interface_name = interface_name.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"ssidDidChangeForWiFiInterfaceWithName:"),
-    interface_name.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"ssidDidChangeForWiFiInterfaceWithName:"), interface_name.as_object())
 }
 
 ///|
@@ -1116,16 +831,9 @@ pub fn[S : @Foundation.ToNSString] CWEventDelegate::ssid_did_change_for_wi_fi_in
 /// Use -[CWInterface bssid] to query the current BSSID.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/bssiddidchangeforwifiinterface(withname:)
-pub fn[S : @Foundation.ToNSString] CWEventDelegate::bssid_did_change_for_wi_fi_interface_with_name(
-  self : CWEventDelegate,
-  interface_name : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWEventDelegate::bssid_did_change_for_wi_fi_interface_with_name(self : CWEventDelegate, interface_name : S) -> Unit {
   let interface_name = interface_name.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"bssidDidChangeForWiFiInterfaceWithName:"),
-    interface_name.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"bssidDidChangeForWiFiInterfaceWithName:"), interface_name.as_object())
 }
 
 ///|
@@ -1140,16 +848,9 @@ pub fn[S : @Foundation.ToNSString] CWEventDelegate::bssid_did_change_for_wi_fi_i
 /// Use -[CWInterface countryCode] to query the currently adopted country code.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/countrycodedidchangeforwifiinterface(withname:)
-pub fn[S : @Foundation.ToNSString] CWEventDelegate::country_code_did_change_for_wi_fi_interface_with_name(
-  self : CWEventDelegate,
-  interface_name : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWEventDelegate::country_code_did_change_for_wi_fi_interface_with_name(self : CWEventDelegate, interface_name : S) -> Unit {
   let interface_name = interface_name.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"countryCodeDidChangeForWiFiInterfaceWithName:"),
-    interface_name.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"countryCodeDidChangeForWiFiInterfaceWithName:"), interface_name.as_object())
 }
 
 ///|
@@ -1163,28 +864,15 @@ pub fn[S : @Foundation.ToNSString] CWEventDelegate::country_code_did_change_for_
 /// to register for link event notifications.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/linkdidchangeforwifiinterface(withname:)
-pub fn[S : @Foundation.ToNSString] CWEventDelegate::link_did_change_for_wi_fi_interface_with_name(
-  self : CWEventDelegate,
-  interface_name : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWEventDelegate::link_did_change_for_wi_fi_interface_with_name(self : CWEventDelegate, interface_name : S) -> Unit {
   let interface_name = interface_name.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"linkDidChangeForWiFiInterfaceWithName:"),
-    interface_name.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"linkDidChangeForWiFiInterfaceWithName:"), interface_name.as_object())
 }
 
 ///|
 #borrow(obj, interface_name)
-extern "C" fn cweventdelegate_linkQualityDidChangeForWiFiInterfaceWithName_rssi_transmitRate_(
-  obj : Object,
-  interface_name : Object,
-  rssi : Int64,
-  transmit_rate : Double,
-) -> Unit = "objc2_CWEventDelegate_linkQualityDidChangeForWiFiInterfaceWithName_rssi_transmitRate_"
+extern "C" fn cweventdelegate_linkQualityDidChangeForWiFiInterfaceWithName_rssi_transmitRate_(obj : Object, interface_name : Object, rssi : Int64, transmit_rate : Double) -> Unit = "objc2_CWEventDelegate_linkQualityDidChangeForWiFiInterfaceWithName_rssi_transmitRate_"
 
-///|
 /// Parameters:
 /// - `interfaceName`
 ///   The name of the Wi-Fi interface.
@@ -1202,19 +890,9 @@ extern "C" fn cweventdelegate_linkQualityDidChangeForWiFiInterfaceWithName_rssi_
 /// Use -[CWInterface rssiValue] and -[CWInterface transmitRate] to query the current RSSI and transmit rate, respectively.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/linkqualitydidchangeforwifiinterface(withname:rssi:transmitrate:)
-pub fn[S : @Foundation.ToNSString] CWEventDelegate::link_quality_did_change_for_wi_fi_interface_with_name(
-  self : CWEventDelegate,
-  interface_name : S,
-  rssi~ : Int64,
-  transmit_rate~ : Double,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWEventDelegate::link_quality_did_change_for_wi_fi_interface_with_name(self : CWEventDelegate, interface_name : S, rssi~ : Int64, transmit_rate~ : Double) -> Unit {
   let interface_name = interface_name.to_nsstring()
-  cweventdelegate_linkQualityDidChangeForWiFiInterfaceWithName_rssi_transmitRate_(
-    self.as_object(),
-    interface_name.as_object(),
-    rssi,
-    transmit_rate,
-  )
+  cweventdelegate_linkQualityDidChangeForWiFiInterfaceWithName_rssi_transmitRate_(self.as_object(), interface_name.as_object(), rssi, transmit_rate)
 }
 
 ///|
@@ -1229,16 +907,9 @@ pub fn[S : @Foundation.ToNSString] CWEventDelegate::link_quality_did_change_for_
 /// Use -[CWInterface interfaceMode] to query the current operating mode.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/modedidchangeforwifiinterface(withname:)
-pub fn[S : @Foundation.ToNSString] CWEventDelegate::mode_did_change_for_wi_fi_interface_with_name(
-  self : CWEventDelegate,
-  interface_name : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWEventDelegate::mode_did_change_for_wi_fi_interface_with_name(self : CWEventDelegate, interface_name : S) -> Unit {
   let interface_name = interface_name.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"modeDidChangeForWiFiInterfaceWithName:"),
-    interface_name.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"modeDidChangeForWiFiInterfaceWithName:"), interface_name.as_object())
 }
 
 ///|
@@ -1253,20 +924,12 @@ pub fn[S : @Foundation.ToNSString] CWEventDelegate::mode_did_change_for_wi_fi_in
 /// Use -[CWInterface cachedScanResults] to query scan cache results from the last scan.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cweventdelegate/scancacheupdatedforwifiinterface(withname:)
-pub fn[S : @Foundation.ToNSString] CWEventDelegate::scan_cache_updated_for_wi_fi_interface_with_name(
-  self : CWEventDelegate,
-  interface_name : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWEventDelegate::scan_cache_updated_for_wi_fi_interface_with_name(self : CWEventDelegate, interface_name : S) -> Unit {
   let interface_name = interface_name.to_nsstring()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"scanCacheUpdatedForWiFiInterfaceWithName:"),
-    interface_name.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"scanCacheUpdatedForWiFiInterfaceWithName:"), interface_name.as_object())
 }
 
 ///|
-
 ///|
 /// Create an anonymous `NSObject` conforming to `CWEventDelegate` configured with
 /// `CWEventDelegate::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -1274,232 +937,146 @@ pub fn[S : @Foundation.ToNSString] CWEventDelegate::scan_cache_updated_for_wi_fi
 pub fn CWEventDelegate::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> CWEventDelegate {
-  let decl = configure(
-    @Objc2Runtime.ClassDecl::anonymous().conform("CWEventDelegate"),
-  )
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("CWEventDelegate"))
   CWEventDelegate::from_object(
     @Objc2Runtime.nonnull_result(decl.instance(), "CWEventDelegate::implement"),
   )
 }
-
 ///|
-
 ///|
 /// Implement `-clientConnectionInterrupted` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_client_connection_interrupted(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_client_connection_interrupted(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void("clientConnectionInterrupted", fn(me) {
       f(CWEventDelegate::from_object(me))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-clientConnectionInvalidated` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_client_connection_invalidated(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_client_connection_invalidated(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void("clientConnectionInvalidated", fn(me) {
       f(CWEventDelegate::from_object(me))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-powerStateDidChangeForWiFiInterfaceWithName:` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_power_state_did_change_for_wi_fi_interface_with_name(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate, @Foundation.NSString) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_power_state_did_change_for_wi_fi_interface_with_name(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void_id("powerStateDidChangeForWiFiInterfaceWithName:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
       f(CWEventDelegate::from_object(me), @Foundation.NSString::from_object(a0))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-ssidDidChangeForWiFiInterfaceWithName:` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_ssid_did_change_for_wi_fi_interface_with_name(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate, @Foundation.NSString) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_ssid_did_change_for_wi_fi_interface_with_name(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void_id("ssidDidChangeForWiFiInterfaceWithName:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
       f(CWEventDelegate::from_object(me), @Foundation.NSString::from_object(a0))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-bssidDidChangeForWiFiInterfaceWithName:` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_bssid_did_change_for_wi_fi_interface_with_name(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate, @Foundation.NSString) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_bssid_did_change_for_wi_fi_interface_with_name(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void_id("bssidDidChangeForWiFiInterfaceWithName:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
       f(CWEventDelegate::from_object(me), @Foundation.NSString::from_object(a0))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-countryCodeDidChangeForWiFiInterfaceWithName:` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_country_code_did_change_for_wi_fi_interface_with_name(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate, @Foundation.NSString) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_country_code_did_change_for_wi_fi_interface_with_name(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void_id("countryCodeDidChangeForWiFiInterfaceWithName:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
       f(CWEventDelegate::from_object(me), @Foundation.NSString::from_object(a0))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-linkDidChangeForWiFiInterfaceWithName:` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_link_did_change_for_wi_fi_interface_with_name(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate, @Foundation.NSString) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_link_did_change_for_wi_fi_interface_with_name(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void_id("linkDidChangeForWiFiInterfaceWithName:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
       f(CWEventDelegate::from_object(me), @Foundation.NSString::from_object(a0))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-linkQualityDidChangeForWiFiInterfaceWithName:rssi:transmitRate:` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` (`v@:@qd`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn CWEventDelegate::on_link_quality_did_change_for_wi_fi_interface_with_name(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate, @Foundation.NSString, Int64, Double) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
-    m.add_invocation(
-      "linkQualityDidChangeForWiFiInterfaceWithName:rssi:transmitRate:",
-      b"v@:@qd",
-      fn(me, inv) {
-        guard inv.arg_object(0) is Some(a0) else { return }
-        let a0 = @Foundation.NSString::from_object(a0)
-        f(
-          CWEventDelegate::from_object(me),
-          a0,
-          inv.arg_int(1),
-          inv.arg_double(2),
-        )
-      },
-    )
+pub fn CWEventDelegate::on_link_quality_did_change_for_wi_fi_interface_with_name(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate, @Foundation.NSString, Int64, Double) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
+    m.add_invocation("linkQualityDidChangeForWiFiInterfaceWithName:rssi:transmitRate:", b"v@:@qd", fn(me, inv) {
+      guard inv.arg_object(0) is Some(a0) else { return }
+      let a0 = @Foundation.NSString::from_object(a0)
+      f(CWEventDelegate::from_object(me), a0, inv.arg_int(1), inv.arg_double(2))
+    })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-modeDidChangeForWiFiInterfaceWithName:` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_mode_did_change_for_wi_fi_interface_with_name(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate, @Foundation.NSString) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_mode_did_change_for_wi_fi_interface_with_name(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void_id("modeDidChangeForWiFiInterfaceWithName:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
       f(CWEventDelegate::from_object(me), @Foundation.NSString::from_object(a0))
     })
   })
 }
-
 ///|
-
 ///|
 /// Implement `-scanCacheUpdatedForWiFiInterfaceWithName:` (protocol `CWEventDelegate`) on the class `decl`
 /// declares; selector and `@encode` from the SDK. A `nil` for a non-null
 /// argument skips `f`.
-pub fn CWEventDelegate::on_scan_cache_updated_for_wi_fi_interface_with_name(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (CWEventDelegate, @Foundation.NSString) -> Unit,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CWEventDelegate")
-  .with_methods(fn(m) {
+pub fn CWEventDelegate::on_scan_cache_updated_for_wi_fi_interface_with_name(decl : @Objc2Runtime.ClassDecl, f : (CWEventDelegate, @Foundation.NSString) -> Unit) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CWEventDelegate").with_methods(fn(m) {
     m.add_void_id("scanCacheUpdatedForWiFiInterfaceWithName:", fn(me, a0) {
       guard a0 is Some(a0) else { return }
       f(CWEventDelegate::from_object(me), @Foundation.NSString::from_object(a0))
     })
   })
 }
-
 ///|
 /// Returns the BSD name of the Wi-Fi interface (e.g. "en0").
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/interfacename
 pub fn CWInterface::interface_name(self : CWInterface) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"interfaceName"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"interfaceName"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -1512,10 +1089,7 @@ pub fn CWInterface::interface_name(self : CWInterface) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/poweron()
 pub fn CWInterface::power_on(self : CWInterface) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"powerOn"),
-  )
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"powerOn"))
 }
 
 ///|
@@ -1527,17 +1101,12 @@ pub fn CWInterface::power_on(self : CWInterface) -> Bool {
 /// Returns nil if an error occurs.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/supportedwlanchannels()
-pub fn CWInterface::supported_wlan_channels(
-  self : CWInterface,
-) -> @Foundation.NSSetOf[CWChannel]? {
-  let objc2_untyped : @Foundation.NSSet? = match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"supportedWLANChannels"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSSet::from_object(o))
+pub fn CWInterface::supported_wlan_channels(self : CWInterface) -> @Foundation.NSSetOf[CWChannel]? {
+  let objc2_untyped : @Foundation.NSSet? = {
+    match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"supportedWLANChannels"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSSet::from_object(o))
+    }
   }
   objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) })
 }
@@ -1549,12 +1118,7 @@ pub fn CWInterface::supported_wlan_channels(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/wlanchannel()
 pub fn CWInterface::wlan_channel(self : CWInterface) -> CWChannel? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"wlanChannel"),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"wlanChannel"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(CWChannel::from_object(o))
   }
@@ -1567,13 +1131,7 @@ pub fn CWInterface::wlan_channel(self : CWInterface) -> CWChannel? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/activephymode()
 pub fn CWInterface::active_phy_mode(self : CWInterface) -> CWPHYMode {
-  (
-    @Objc2Runtime.enum_from_i64(
-      @Objc2Runtime.msg_send_i64(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"activePHYMode"),
-      ),
-    ) : CWPHYMode)
+  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"activePHYMode"))) : CWPHYMode)
 }
 
 ///|
@@ -1588,11 +1146,7 @@ pub fn CWInterface::active_phy_mode(self : CWInterface) -> CWPHYMode {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/ssid()
 pub fn CWInterface::ssid(self : CWInterface) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"ssid"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"ssid"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -1606,12 +1160,7 @@ pub fn CWInterface::ssid(self : CWInterface) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/ssiddata()
 pub fn CWInterface::ssid_data(self : CWInterface) -> @Foundation.NSData? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"ssidData"),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"ssidData"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSData::from_object(o))
   }
@@ -1629,11 +1178,7 @@ pub fn CWInterface::ssid_data(self : CWInterface) -> @Foundation.NSData? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/bssid()
 pub fn CWInterface::bssid(self : CWInterface) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"bssid"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"bssid"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -1643,10 +1188,7 @@ pub fn CWInterface::bssid(self : CWInterface) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/rssivalue()
 pub fn CWInterface::rssi_value(self : CWInterface) -> Int64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"rssiValue"),
-  )
+  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"rssiValue"))
 }
 
 ///|
@@ -1656,10 +1198,7 @@ pub fn CWInterface::rssi_value(self : CWInterface) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/noisemeasurement()
 pub fn CWInterface::noise_measurement(self : CWInterface) -> Int64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"noiseMeasurement"),
-  )
+  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"noiseMeasurement"))
 }
 
 ///|
@@ -1669,13 +1208,7 @@ pub fn CWInterface::noise_measurement(self : CWInterface) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/security()
 pub fn CWInterface::security(self : CWInterface) -> CWSecurity {
-  (
-    @Objc2Runtime.enum_from_i64(
-      @Objc2Runtime.msg_send_i64(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"security"),
-      ),
-    ) : CWSecurity)
+  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"security"))) : CWSecurity)
 }
 
 ///|
@@ -1685,10 +1218,7 @@ pub fn CWInterface::security(self : CWInterface) -> CWSecurity {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/transmitrate()
 pub fn CWInterface::transmit_rate(self : CWInterface) -> Double {
-  @Objc2Runtime.msg_send_f64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"transmitRate"),
-  )
+  @Objc2Runtime.msg_send_f64(self.as_object(), @Objc2Runtime.sel_register(b"transmitRate"))
 }
 
 ///|
@@ -1702,11 +1232,7 @@ pub fn CWInterface::transmit_rate(self : CWInterface) -> Double {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/countrycode()
 pub fn CWInterface::country_code(self : CWInterface) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"countryCode"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"countryCode"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -1716,13 +1242,7 @@ pub fn CWInterface::country_code(self : CWInterface) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/interfacemode()
 pub fn CWInterface::interface_mode(self : CWInterface) -> CWInterfaceMode {
-  (
-    @Objc2Runtime.enum_from_i64(
-      @Objc2Runtime.msg_send_i64(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"interfaceMode"),
-      ),
-    ) : CWInterfaceMode)
+  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"interfaceMode"))) : CWInterfaceMode)
 }
 
 ///|
@@ -1732,10 +1252,7 @@ pub fn CWInterface::interface_mode(self : CWInterface) -> CWInterfaceMode {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/transmitpower()
 pub fn CWInterface::transmit_power(self : CWInterface) -> Int64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"transmitPower"),
-  )
+  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"transmitPower"))
 }
 
 ///|
@@ -1747,11 +1264,7 @@ pub fn CWInterface::transmit_power(self : CWInterface) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/hardwareaddress()
 pub fn CWInterface::hardware_address(self : CWInterface) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"hardwareAddress"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"hardwareAddress"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -1764,10 +1277,7 @@ pub fn CWInterface::hardware_address(self : CWInterface) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/serviceactive()
 pub fn CWInterface::service_active(self : CWInterface) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"serviceActive"),
-  )
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"serviceActive"))
 }
 
 ///|
@@ -1779,17 +1289,12 @@ pub fn CWInterface::service_active(self : CWInterface) -> Bool {
 /// Returns nil if an error occurs.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/cachedscanresults()
-pub fn CWInterface::cached_scan_results(
-  self : CWInterface,
-) -> @Foundation.NSSetOf[CWNetwork]? {
-  let objc2_untyped : @Foundation.NSSet? = match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"cachedScanResults"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSSet::from_object(o))
+pub fn CWInterface::cached_scan_results(self : CWInterface) -> @Foundation.NSSetOf[CWNetwork]? {
+  let objc2_untyped : @Foundation.NSSet? = {
+    match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"cachedScanResults"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSSet::from_object(o))
+    }
   }
   objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) })
 }
@@ -1801,12 +1306,7 @@ pub fn CWInterface::cached_scan_results(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/configuration()
 pub fn CWInterface::configuration(self : CWInterface) -> CWConfiguration? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"configuration"),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"configuration"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(CWConfiguration::from_object(o))
   }
@@ -1824,17 +1324,12 @@ pub fn CWInterface::configuration(self : CWInterface) -> CWConfiguration? {
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/interfacenames()
-pub fn CWInterface::interface_names() -> @Foundation.NSSetOf[
-  @Foundation.NSString,
-]? {
-  let objc2_untyped : @Foundation.NSSet? = match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWInterface"),
-      @Objc2Runtime.sel_register(b"interfaceNames"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSSet::from_object(o))
+pub fn CWInterface::interface_names() -> @Foundation.NSSetOf[@Foundation.NSString]? {
+  let objc2_untyped : @Foundation.NSSet? = {
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"interfaceNames"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSSet::from_object(o))
+    }
   }
   objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) })
 }
@@ -1846,16 +1341,7 @@ pub fn CWInterface::interface_names() -> @Foundation.NSSetOf[
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/interface
 pub fn CWInterface::interface() -> CWInterface {
-  CWInterface::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWInterface"),
-        @Objc2Runtime.sel_register(b"interface"),
-        @Objc2Runtime.Other,
-      ),
-      "CWInterface::interface",
-    ),
-  )
+  CWInterface::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"interface"), @Objc2Runtime.Other), "CWInterface::interface"))
 }
 
 ///|
@@ -1871,25 +1357,11 @@ pub fn CWInterface::interface() -> CWInterface {
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/init(name:)
-pub fn CWInterface::interface_with_name(
-  name : @Foundation.NSString?,
-) -> CWInterface {
-  CWInterface::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWInterface"),
-        @Objc2Runtime.sel_register(b"interfaceWithName:"),
-        @Objc2Runtime.object_or_none(
-          match name {
-            None => None
-            Some(v) => Some(v.as_object())
-          },
-        ),
-        @Objc2Runtime.Other,
-      ),
-      "CWInterface::interfaceWithName:",
-    ),
-  )
+pub fn CWInterface::interface_with_name(name : @Foundation.NSString?) -> CWInterface {
+  CWInterface::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"interfaceWithName:"), @Objc2Runtime.object_or_none(match name {
+    None => None
+    Some(v) => Some(v.as_object())
+  }), @Objc2Runtime.Other), "CWInterface::interfaceWithName:"))
 }
 
 ///|
@@ -1905,26 +1377,11 @@ pub fn CWInterface::interface_with_name(
 /// Deprecated: macOS 10.10 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/init(interfacename:)
-pub fn CWInterface::init_with_interface_name(
-  self : CWInterface,
-  name : @Foundation.NSString?,
-) -> CWInterface {
-  CWInterface::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initWithInterfaceName:"),
-        @Objc2Runtime.object_or_none(
-          match name {
-            None => None
-            Some(v) => Some(v.as_object())
-          },
-        ),
-        @Objc2Runtime.Init,
-      ),
-      "CWInterface::initWithInterfaceName:",
-    ),
-  )
+pub fn CWInterface::init_with_interface_name(self : CWInterface, name : @Foundation.NSString?) -> CWInterface {
+  CWInterface::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithInterfaceName:"), @Objc2Runtime.object_or_none(match name {
+    None => None
+    Some(v) => Some(v.as_object())
+  }), @Objc2Runtime.Init), "CWInterface::initWithInterfaceName:"))
 }
 
 ///|
@@ -1942,17 +1399,8 @@ pub fn CWInterface::init_with_interface_name(
 /// Sets the Wi-Fi interface power state.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/setpower(_:)
-pub fn CWInterface::set_power(
-  self : CWInterface,
-  power : Bool,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    @Objc2Runtime.msg_send_bool_bool_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"setPower:error:"),
-      power,
-    ),
-  )
+pub fn CWInterface::set_power(self : CWInterface, power : Bool) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(@Objc2Runtime.msg_send_bool_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"setPower:error:"), power))
   @Objc2Runtime.check_nserror()
 }
 
@@ -1973,17 +1421,8 @@ pub fn CWInterface::set_power(
 /// Setting the channel while the interface is associated to a Wi-Fi network is not permitted.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/setwlanchannel(_:)
-pub fn CWInterface::set_wlan_channel(
-  self : CWInterface,
-  channel : CWChannel,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    @Objc2Runtime.msg_send_bool_id_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"setWLANChannel:error:"),
-      channel.as_object(),
-    ),
-  )
+pub fn CWInterface::set_wlan_channel(self : CWInterface, channel : CWChannel) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setWLANChannel:error:"), channel.as_object()))
   @Objc2Runtime.check_nserror()
 }
 
@@ -2005,35 +1444,18 @@ pub fn CWInterface::set_wlan_channel(
 /// The specified key must be exactly 32 octets.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/setpairwisemasterkey(_:)
-pub fn CWInterface::set_pairwise_master_key(
-  self : CWInterface,
-  key : @Foundation.NSData?,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    @Objc2Runtime.msg_send_bool_id_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"setPairwiseMasterKey:error:"),
-      @Objc2Runtime.object_or_none(
-        match key {
-          None => None
-          Some(v) => Some(v.as_object())
-        },
-      ),
-    ),
-  )
+pub fn CWInterface::set_pairwise_master_key(self : CWInterface, key : @Foundation.NSData?) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(@Objc2Runtime.msg_send_bool_id_error(self.as_object(), @Objc2Runtime.sel_register(b"setPairwiseMasterKey:error:"), @Objc2Runtime.object_or_none(match key {
+    None => None
+    Some(v) => Some(v.as_object())
+  })))
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, key)
-extern "C" fn cwinterface_setWEPKey_flags_index_error_(
-  obj : Object,
-  key : Object,
-  flags : Int64,
-  index : Int64,
-) -> Bool = "objc2_CWInterface_setWEPKey_flags_index_error_"
+extern "C" fn cwinterface_setWEPKey_flags_index_error_(obj : Object, key : Object, flags : Int64, index : Int64) -> Bool = "objc2_CWInterface_setWEPKey_flags_index_error_"
 
-///|
 /// Parameters:
 /// - `key`
 ///   An NSData object containing the WEP key.
@@ -2055,25 +1477,11 @@ extern "C" fn cwinterface_setWEPKey_flags_index_error_(
 /// Sets the Wi-Fi interface WEP key.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/setwepkey(_:flags:index:)
-pub fn CWInterface::set_wep_key(
-  self : CWInterface,
-  key : @Foundation.NSData?,
-  flags~ : @Objc2Runtime.Bitflags[CWCipherKeyFlags],
-  index~ : Int64,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    cwinterface_setWEPKey_flags_index_error_(
-      self.as_object(),
-      @Objc2Runtime.object_or_none(
-        match key {
-          None => None
-          Some(v) => Some(v.as_object())
-        },
-      ),
-      flags.bits(),
-      index,
-    ),
-  )
+pub fn CWInterface::set_wep_key(self : CWInterface, key : @Foundation.NSData?, flags~ : @Objc2Runtime.Bitflags[CWCipherKeyFlags], index~ : Int64) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(cwinterface_setWEPKey_flags_index_error_(self.as_object(), @Objc2Runtime.object_or_none(match key {
+    None => None
+    Some(v) => Some(v.as_object())
+  }), flags.bits(), index))
   @Objc2Runtime.check_nserror()
 }
 
@@ -2100,43 +1508,25 @@ pub fn CWInterface::set_wep_key(
 /// CLLocationManager
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/scanfornetworks(withssid:)
-pub fn CWInterface::scan_for_networks_with_ssid(
-  self : CWInterface,
-  ssid : @Foundation.NSData?,
-) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
+pub fn CWInterface::scan_for_networks_with_ssid(self : CWInterface, ssid : @Foundation.NSData?) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSSet? = {
-    let value = match
-      @Objc2Runtime.msg_send_id_id_error(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"scanForNetworksWithSSID:error:"),
-        @Objc2Runtime.object_or_none(
-          match ssid {
-            None => None
-            Some(v) => Some(v.as_object())
-          },
-        ),
-        @Objc2Runtime.Other,
-      ) {
+    let value = match @Objc2Runtime.msg_send_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"scanForNetworksWithSSID:error:"), @Objc2Runtime.object_or_none(match ssid {
+      None => None
+      Some(v) => Some(v.as_object())
+    }), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSSet::from_object(o))
     }
     @Objc2Runtime.check_nserror()
     value
   }
-  @Objc2Runtime.nil_result(
-    objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) }),
-  )
+  @Objc2Runtime.nil_result(objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) }))
 }
 
 ///|
 #borrow(obj, ssid)
-extern "C" fn cwinterface_scanForNetworksWithSSID_includeHidden_error_(
-  obj : Object,
-  ssid : Object,
-  include_hidden : Bool,
-) -> NullableObject = "objc2_CWInterface_scanForNetworksWithSSID_includeHidden_error_"
+extern "C" fn cwinterface_scanForNetworksWithSSID_includeHidden_error_(obj : Object, ssid : Object, include_hidden : Bool) -> NullableObject = "objc2_CWInterface_scanForNetworksWithSSID_includeHidden_error_"
 
-///|
 /// Parameters:
 /// - `ssid`
 ///   Probe request SSID.
@@ -2162,30 +1552,16 @@ extern "C" fn cwinterface_scanForNetworksWithSSID_includeHidden_error_(
 /// CLLocationManager
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/scanfornetworks(withssid:includehidden:)
-pub fn CWInterface::scan_for_networks_with_ssid_include_hidden(
-  self : CWInterface,
-  ssid : @Foundation.NSData?,
-  include_hidden : Bool,
-) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
+pub fn CWInterface::scan_for_networks_with_ssid_include_hidden(self : CWInterface, ssid : @Foundation.NSData?, include_hidden : Bool) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSSet? = {
-    let value = @Foundation.NSSet::adopt(
-      cwinterface_scanForNetworksWithSSID_includeHidden_error_(
-        self.as_object(),
-        @Objc2Runtime.object_or_none(
-          match ssid {
-            None => None
-            Some(v) => Some(v.as_object())
-          },
-        ),
-        include_hidden,
-      ),
-    )
+    let value = @Foundation.NSSet::adopt(cwinterface_scanForNetworksWithSSID_includeHidden_error_(self.as_object(), @Objc2Runtime.object_or_none(match ssid {
+      None => None
+      Some(v) => Some(v.as_object())
+    }), include_hidden))
     @Objc2Runtime.check_nserror()
     value
   }
-  @Objc2Runtime.nil_result(
-    objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) }),
-  )
+  @Objc2Runtime.nil_result(objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) }))
 }
 
 ///|
@@ -2211,43 +1587,25 @@ pub fn CWInterface::scan_for_networks_with_ssid_include_hidden(
 /// CLLocationManager
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/scanfornetworks(withname:)
-pub fn CWInterface::scan_for_networks_with_name(
-  self : CWInterface,
-  network_name? : @Foundation.NSString,
-) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
+pub fn CWInterface::scan_for_networks_with_name(self : CWInterface, network_name? : @Foundation.NSString) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSSet? = {
-    let value = match
-      @Objc2Runtime.msg_send_id_id_error(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"scanForNetworksWithName:error:"),
-        @Objc2Runtime.object_or_none(
-          match network_name {
-            None => None
-            Some(v) => Some(v.as_object())
-          },
-        ),
-        @Objc2Runtime.Other,
-      ) {
+    let value = match @Objc2Runtime.msg_send_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"scanForNetworksWithName:error:"), @Objc2Runtime.object_or_none(match network_name {
+      None => None
+      Some(v) => Some(v.as_object())
+    }), @Objc2Runtime.Other) {
       None => None
       Some(o) => Some(@Foundation.NSSet::from_object(o))
     }
     @Objc2Runtime.check_nserror()
     value
   }
-  @Objc2Runtime.nil_result(
-    objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) }),
-  )
+  @Objc2Runtime.nil_result(objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) }))
 }
 
 ///|
 #borrow(obj, network_name)
-extern "C" fn cwinterface_scanForNetworksWithName_includeHidden_error_(
-  obj : Object,
-  network_name : Object,
-  include_hidden : Bool,
-) -> NullableObject = "objc2_CWInterface_scanForNetworksWithName_includeHidden_error_"
+extern "C" fn cwinterface_scanForNetworksWithName_includeHidden_error_(obj : Object, network_name : Object, include_hidden : Bool) -> NullableObject = "objc2_CWInterface_scanForNetworksWithName_includeHidden_error_"
 
-///|
 /// Parameters:
 /// - `networkName`
 ///   Probe request SSID, encoded as an UTF-8 string.
@@ -2273,30 +1631,16 @@ extern "C" fn cwinterface_scanForNetworksWithName_includeHidden_error_(
 /// CLLocationManager
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/scanfornetworks(withname:includehidden:)
-pub fn CWInterface::scan_for_networks_with_name_include_hidden(
-  self : CWInterface,
-  network_name : @Foundation.NSString?,
-  include_hidden : Bool,
-) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
+pub fn CWInterface::scan_for_networks_with_name_include_hidden(self : CWInterface, network_name : @Foundation.NSString?, include_hidden : Bool) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
   let objc2_untyped : @Foundation.NSSet? = {
-    let value = @Foundation.NSSet::adopt(
-      cwinterface_scanForNetworksWithName_includeHidden_error_(
-        self.as_object(),
-        @Objc2Runtime.object_or_none(
-          match network_name {
-            None => None
-            Some(v) => Some(v.as_object())
-          },
-        ),
-        include_hidden,
-      ),
-    )
+    let value = @Foundation.NSSet::adopt(cwinterface_scanForNetworksWithName_includeHidden_error_(self.as_object(), @Objc2Runtime.object_or_none(match network_name {
+      None => None
+      Some(v) => Some(v.as_object())
+    }), include_hidden))
     @Objc2Runtime.check_nserror()
     value
   }
-  @Objc2Runtime.nil_result(
-    objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) }),
-  )
+  @Objc2Runtime.nil_result(objc2_untyped.map(fn(a) { @Foundation.NSSetOf::from_nsset(a) }))
 }
 
 ///|
@@ -2319,24 +1663,11 @@ pub fn CWInterface::scan_for_networks_with_name_include_hidden(
 /// This method will block for the duration of the association.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/associate(to:password:)
-pub fn CWInterface::associate_to_network(
-  self : CWInterface,
-  network : CWNetwork,
-  password? : @Foundation.NSString,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    @Objc2Runtime.msg_send_bool_id_id_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"associateToNetwork:password:error:"),
-      network.as_object(),
-      @Objc2Runtime.object_or_none(
-        match password {
-          None => None
-          Some(v) => Some(v.as_object())
-        },
-      ),
-    ),
-  )
+pub fn CWInterface::associate_to_network(self : CWInterface, network : CWNetwork, password? : @Foundation.NSString) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"associateToNetwork:password:error:"), network.as_object(), @Objc2Runtime.object_or_none(match password {
+    None => None
+    Some(v) => Some(v.as_object())
+  })))
   @Objc2Runtime.check_nserror()
 }
 
@@ -2345,23 +1676,13 @@ pub fn CWInterface::associate_to_network(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/disassociate()
 pub fn CWInterface::disassociate(self : CWInterface) -> Unit {
-  @Objc2Runtime.msg_send_void(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"disassociate"),
-  )
+  @Objc2Runtime.msg_send_void(self.as_object(), @Objc2Runtime.sel_register(b"disassociate"))
 }
 
 ///|
 #borrow(obj, network, identity, username, password)
-extern "C" fn cwinterface_associateToEnterpriseNetwork_identity_username_password_error_(
-  obj : Object,
-  network : Object,
-  identity : @Security.SecIdentity,
-  username : Object,
-  password : Object,
-) -> Bool = "objc2_CWInterface_associateToEnterpriseNetwork_identity_username_password_error_"
+extern "C" fn cwinterface_associateToEnterpriseNetwork_identity_username_password_error_(obj : Object, network : Object, identity : @Security.SecIdentity, username : Object, password : Object) -> Bool = "objc2_CWInterface_associateToEnterpriseNetwork_identity_username_password_error_"
 
-///|
 /// Parameters:
 /// - `network`
 ///   The network to which the Wi-Fi interface will associate.
@@ -2387,50 +1708,25 @@ extern "C" fn cwinterface_associateToEnterpriseNetwork_identity_username_passwor
 /// This method will block for the duration of the association.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/associate(toenterprisenetwork:identity:username:password:)
-pub fn CWInterface::associate_to_enterprise_network(
-  self : CWInterface,
-  network : CWNetwork,
-  identity? : @Security.SecIdentity,
-  username? : @Foundation.NSString,
-  password? : @Foundation.NSString,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn CWInterface::associate_to_enterprise_network(self : CWInterface, network : CWNetwork, identity? : @Security.SecIdentity, username? : @Foundation.NSString, password? : @Foundation.NSString) -> Unit raise @Objc2Runtime.CocoaError {
   let objc2_identity_raw = match identity {
     Some(v) => v
     None => @Security.null_secidentity()
   }
-  ignore(
-    cwinterface_associateToEnterpriseNetwork_identity_username_password_error_(
-      self.as_object(),
-      network.as_object(),
-      objc2_identity_raw,
-      @Objc2Runtime.object_or_none(
-        match username {
-          None => None
-          Some(v) => Some(v.as_object())
-        },
-      ),
-      @Objc2Runtime.object_or_none(
-        match password {
-          None => None
-          Some(v) => Some(v.as_object())
-        },
-      ),
-    ),
-  )
+  ignore(cwinterface_associateToEnterpriseNetwork_identity_username_password_error_(self.as_object(), network.as_object(), objc2_identity_raw, @Objc2Runtime.object_or_none(match username {
+    None => None
+    Some(v) => Some(v.as_object())
+  }), @Objc2Runtime.object_or_none(match password {
+    None => None
+    Some(v) => Some(v.as_object())
+  })))
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 #borrow(obj, ssid_data, password)
-extern "C" fn cwinterface_startIBSSModeWithSSID_security_channel_password_error_(
-  obj : Object,
-  ssid_data : Object,
-  security : Int64,
-  channel : Int64,
-  password : Object,
-) -> Bool = "objc2_CWInterface_startIBSSModeWithSSID_security_channel_password_error_"
+extern "C" fn cwinterface_startIBSSModeWithSSID_security_channel_password_error_(obj : Object, ssid_data : Object, security : Int64, channel : Int64, password : Object) -> Bool = "objc2_CWInterface_startIBSSModeWithSSID_security_channel_password_error_"
 
-///|
 /// Parameters:
 /// - `ssidData`
 ///   The SSID to use for the IBSS network.
@@ -2457,27 +1753,11 @@ extern "C" fn cwinterface_startIBSSModeWithSSID_security_channel_password_error_
 /// Deprecated: macOS 11.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/startibssmode(withssid:security:channel:password:)
-pub fn CWInterface::start_ibss_mode_with_ssid(
-  self : CWInterface,
-  ssid_data : @Foundation.NSData,
-  security~ : CWIBSSModeSecurity,
-  channel~ : UInt64,
-  password? : @Foundation.NSString,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    cwinterface_startIBSSModeWithSSID_security_channel_password_error_(
-      self.as_object(),
-      ssid_data.as_object(),
-      @Objc2Runtime.enum_to_i64(security),
-      channel.reinterpret_as_int64(),
-      @Objc2Runtime.object_or_none(
-        match password {
-          None => None
-          Some(v) => Some(v.as_object())
-        },
-      ),
-    ),
-  )
+pub fn CWInterface::start_ibss_mode_with_ssid(self : CWInterface, ssid_data : @Foundation.NSData, security~ : CWIBSSModeSecurity, channel~ : UInt64, password? : @Foundation.NSString) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(cwinterface_startIBSSModeWithSSID_security_channel_password_error_(self.as_object(), ssid_data.as_object(), @Objc2Runtime.enum_to_i64(security), channel.reinterpret_as_int64(), @Objc2Runtime.object_or_none(match password {
+    None => None
+    Some(v) => Some(v.as_object())
+  })))
   @Objc2Runtime.check_nserror()
 }
 
@@ -2503,124 +1783,60 @@ pub fn CWInterface::start_ibss_mode_with_ssid(
 /// or obtain administrator privileges using the SFAuthorization API.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwinterface/commitconfiguration(_:authorization:)
-pub fn CWInterface::commit_configuration(
-  self : CWInterface,
-  configuration : CWConfiguration,
-  authorization? : @SecurityFoundation.SFAuthorization,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    @Objc2Runtime.msg_send_bool_id_id_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"commitConfiguration:authorization:error:"),
-      configuration.as_object(),
-      @Objc2Runtime.object_or_none(
-        match authorization {
-          None => None
-          Some(v) => Some(v.as_object())
-        },
-      ),
-    ),
-  )
+pub fn CWInterface::commit_configuration(self : CWInterface, configuration : CWConfiguration, authorization? : @SecurityFoundation.SFAuthorization) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(@Objc2Runtime.msg_send_bool_id_id_error(self.as_object(), @Objc2Runtime.sel_register(b"commitConfiguration:authorization:error:"), configuration.as_object(), @Objc2Runtime.object_or_none(match authorization {
+    None => None
+    Some(v) => Some(v.as_object())
+  })))
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn CWInterface::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn CWInterface::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn CWInterface::init(self : CWInterface) -> CWInterface {
-  CWInterface::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "CWInterface::init",
-    ),
-  )
+  CWInterface::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "CWInterface::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn CWInterface::new() -> CWInterface {
-  CWInterface::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWInterface"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "CWInterface::new",
-    ),
-  )
+  CWInterface::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "CWInterface::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn CWInterface::alloc() -> CWInterface {
-  CWInterface::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWInterface"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "CWInterface::alloc",
-    ),
-  )
+  CWInterface::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "CWInterface::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn CWInterface::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn CWInterface::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn CWInterface::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn CWInterface::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"CWInterface"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWInterface::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -2629,246 +1845,145 @@ pub fn CWInterface::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn CWInterface::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn CWInterface::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn CWInterface::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn CWInterface::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn CWInterface::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn CWInterface::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn CWInterface::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWInterface"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn CWInterface::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWInterface"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn CWInterface::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn CWInterface::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn CWInterface::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn CWInterface::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn CWInterface::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn CWInterface::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn CWInterface::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn CWInterface::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] CWInterface::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] CWInterface::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWInterface"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWInterface::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "CWInterface::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] CWInterface::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] CWInterface::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] CWInterface::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWInterface::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn CWInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWInterface"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "CWInterface::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn CWInterface::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "CWInterface::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn CWInterface::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWInterface"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWInterface"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `CWInterface::alloc()` then `CWInterface::init_with_interface_name`.
-pub fn CWInterface::new_with_interface_name(
-  name : @Foundation.NSString?,
-) -> CWInterface {
+pub fn CWInterface::new_with_interface_name(name : @Foundation.NSString?) -> CWInterface {
   CWInterface::init_with_interface_name(CWInterface::alloc(), name)
 }
 
@@ -2879,12 +1994,7 @@ pub fn CWInterface::new_with_interface_name(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/delegate
 pub fn CWWiFiClient::delegate(self : CWWiFiClient) -> @Foundation.NSObject? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"delegate"),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"delegate"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSObject::from_object(o))
   }
@@ -2896,20 +2006,11 @@ pub fn CWWiFiClient::delegate(self : CWWiFiClient) -> @Foundation.NSObject? {
 /// Clients may register for specific Wi-Fi events using -[CWWiFiClient startMonitoringEventWithType:error:].
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/delegate
-pub fn CWWiFiClient::set_delegate(
-  self : CWWiFiClient,
-  value : @Foundation.NSObject?,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setDelegate:"),
-    @Objc2Runtime.object_or_none(
-      match value {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+pub fn CWWiFiClient::set_delegate(self : CWWiFiClient, value : @Foundation.NSObject?) -> Unit {
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setDelegate:"), @Objc2Runtime.object_or_none(match value {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
@@ -2917,16 +2018,7 @@ pub fn CWWiFiClient::set_delegate(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/shared()
 pub fn CWWiFiClient::shared_wi_fi_client() -> CWWiFiClient {
-  CWWiFiClient::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWWiFiClient"),
-        @Objc2Runtime.sel_register(b"sharedWiFiClient"),
-        @Objc2Runtime.Other,
-      ),
-      "CWWiFiClient::sharedWiFiClient",
-    ),
-  )
+  CWWiFiClient::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"sharedWiFiClient"), @Objc2Runtime.Other), "CWWiFiClient::sharedWiFiClient"))
 }
 
 ///|
@@ -2934,16 +2026,7 @@ pub fn CWWiFiClient::shared_wi_fi_client() -> CWWiFiClient {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/init()
 pub fn CWWiFiClient::init(self : CWWiFiClient) -> CWWiFiClient {
-  CWWiFiClient::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "CWWiFiClient::init",
-    ),
-  )
+  CWWiFiClient::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "CWWiFiClient::init"))
 }
 
 ///|
@@ -2951,12 +2034,7 @@ pub fn CWWiFiClient::init(self : CWWiFiClient) -> CWWiFiClient {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/interface()
 pub fn CWWiFiClient::interface(self : CWWiFiClient) -> CWInterface? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"interface"),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"interface"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(CWInterface::from_object(o))
   }
@@ -2972,17 +2050,12 @@ pub fn CWWiFiClient::interface(self : CWWiFiClient) -> CWInterface? {
 /// Returns nil if an error occurs.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/interfacenames()-swift.method
-pub fn CWWiFiClient::interface_names(
-  self : CWWiFiClient,
-) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
-  let objc2_untyped : @Foundation.NSArray? = match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"interfaceNames"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSArray::from_object(o))
+pub fn CWWiFiClient::interface_names(self : CWWiFiClient) -> @Foundation.NSArrayOf[@Foundation.NSString]? {
+  let objc2_untyped : @Foundation.NSArray? = {
+    match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"interfaceNames"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSArray::from_object(o))
+    }
   }
   objc2_untyped.map(fn(a) { @Foundation.NSArrayOf::from_nsarray(a) })
 }
@@ -2991,17 +2064,12 @@ pub fn CWWiFiClient::interface_names(
 /// Deprecated: macOS 13.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/interfacenames()-swift.type.method
-pub fn CWWiFiClient::interface_names_cls() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-]? {
-  let objc2_untyped : @Foundation.NSArray? = match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWWiFiClient"),
-      @Objc2Runtime.sel_register(b"interfaceNames"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSArray::from_object(o))
+pub fn CWWiFiClient::interface_names_cls() -> @Foundation.NSArrayOf[@Foundation.NSString]? {
+  let objc2_untyped : @Foundation.NSArray? = {
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"interfaceNames"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSArray::from_object(o))
+    }
   }
   objc2_untyped.map(fn(a) { @Foundation.NSArrayOf::from_nsarray(a) })
 }
@@ -3017,22 +2085,11 @@ pub fn CWWiFiClient::interface_names_cls() -> @Foundation.NSArrayOf[
 /// Returns a CWInterface object for the default Wi-Fi interface if no interface name is specified.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/interface(withname:)
-pub fn CWWiFiClient::interface_with_name(
-  self : CWWiFiClient,
-  interface_name? : @Foundation.NSString,
-) -> CWInterface? {
-  match
-    @Objc2Runtime.msg_send_id_id(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"interfaceWithName:"),
-      @Objc2Runtime.object_or_none(
-        match interface_name {
-          None => None
-          Some(v) => Some(v.as_object())
-        },
-      ),
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWWiFiClient::interface_with_name(self : CWWiFiClient, interface_name? : @Foundation.NSString) -> CWInterface? {
+  match @Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"interfaceWithName:"), @Objc2Runtime.object_or_none(match interface_name {
+    None => None
+    Some(v) => Some(v.as_object())
+  }), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(CWInterface::from_object(o))
   }
@@ -3048,17 +2105,12 @@ pub fn CWWiFiClient::interface_with_name(
 /// Returns nil if an error occurs.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/interfaces()
-pub fn CWWiFiClient::interfaces(
-  self : CWWiFiClient,
-) -> @Foundation.NSArrayOf[CWInterface]? {
-  let objc2_untyped : @Foundation.NSArray? = match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"interfaces"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSArray::from_object(o))
+pub fn CWWiFiClient::interfaces(self : CWWiFiClient) -> @Foundation.NSArrayOf[CWInterface]? {
+  let objc2_untyped : @Foundation.NSArray? = {
+    match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"interfaces"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSArray::from_object(o))
+    }
   }
   objc2_untyped.map(fn(a) { @Foundation.NSArrayOf::from_nsarray(a) })
 }
@@ -3078,17 +2130,8 @@ pub fn CWWiFiClient::interfaces(
 /// Register for specific Wi-Fi event notifications.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/startmonitoringevent(with:)
-pub fn CWWiFiClient::start_monitoring_event_with_type(
-  self : CWWiFiClient,
-  type_ : CWEventType,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    @Objc2Runtime.msg_send_bool_i64_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"startMonitoringEventWithType:error:"),
-      @Objc2Runtime.enum_to_i64(type_),
-    ),
-  )
+pub fn CWWiFiClient::start_monitoring_event_with_type(self : CWWiFiClient, type_ : CWEventType) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(@Objc2Runtime.msg_send_bool_i64_error(self.as_object(), @Objc2Runtime.sel_register(b"startMonitoringEventWithType:error:"), @Objc2Runtime.enum_to_i64(type_)))
   @Objc2Runtime.check_nserror()
 }
 
@@ -3107,17 +2150,8 @@ pub fn CWWiFiClient::start_monitoring_event_with_type(
 /// Unregister for specific Wi-Fi event notifications.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/stopmonitoringevent(with:)
-pub fn CWWiFiClient::stop_monitoring_event_with_type(
-  self : CWWiFiClient,
-  type_ : CWEventType,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    @Objc2Runtime.msg_send_bool_i64_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"stopMonitoringEventWithType:error:"),
-      @Objc2Runtime.enum_to_i64(type_),
-    ),
-  )
+pub fn CWWiFiClient::stop_monitoring_event_with_type(self : CWWiFiClient, type_ : CWEventType) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(@Objc2Runtime.msg_send_bool_i64_error(self.as_object(), @Objc2Runtime.sel_register(b"stopMonitoringEventWithType:error:"), @Objc2Runtime.enum_to_i64(type_)))
   @Objc2Runtime.check_nserror()
 }
 
@@ -3133,100 +2167,51 @@ pub fn CWWiFiClient::stop_monitoring_event_with_type(
 /// Unregister for all Wi-Fi event notifications.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwwificlient/stopmonitoringallevents()
-pub fn CWWiFiClient::stop_monitoring_all_events(
-  self : CWWiFiClient,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ignore(
-    @Objc2Runtime.msg_send_bool_error(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"stopMonitoringAllEventsAndReturnError:"),
-    ),
-  )
+pub fn CWWiFiClient::stop_monitoring_all_events(self : CWWiFiClient) -> Unit raise @Objc2Runtime.CocoaError {
+  ignore(@Objc2Runtime.msg_send_bool_error(self.as_object(), @Objc2Runtime.sel_register(b"stopMonitoringAllEventsAndReturnError:")))
   @Objc2Runtime.check_nserror()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn CWWiFiClient::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn CWWiFiClient::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn CWWiFiClient::new() -> CWWiFiClient {
-  CWWiFiClient::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWWiFiClient"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "CWWiFiClient::new",
-    ),
-  )
+  CWWiFiClient::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "CWWiFiClient::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn CWWiFiClient::alloc() -> CWWiFiClient {
-  CWWiFiClient::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWWiFiClient"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "CWWiFiClient::alloc",
-    ),
-  )
+  CWWiFiClient::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "CWWiFiClient::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn CWWiFiClient::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn CWWiFiClient::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn CWWiFiClient::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn CWWiFiClient::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"CWWiFiClient"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWWiFiClient::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3235,237 +2220,139 @@ pub fn CWWiFiClient::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn CWWiFiClient::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn CWWiFiClient::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn CWWiFiClient::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn CWWiFiClient::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn CWWiFiClient::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn CWWiFiClient::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn CWWiFiClient::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWWiFiClient"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn CWWiFiClient::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWWiFiClient"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn CWWiFiClient::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn CWWiFiClient::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn CWWiFiClient::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn CWWiFiClient::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn CWWiFiClient::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn CWWiFiClient::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn CWWiFiClient::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn CWWiFiClient::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] CWWiFiClient::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] CWWiFiClient::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWWiFiClient"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWWiFiClient::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "CWWiFiClient::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] CWWiFiClient::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] CWWiFiClient::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] CWWiFiClient::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWWiFiClient::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn CWWiFiClient::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWWiFiClient"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "CWWiFiClient::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn CWWiFiClient::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "CWWiFiClient::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn CWWiFiClient::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWWiFiClient"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWWiFiClient"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -3479,11 +2366,7 @@ pub fn CWWiFiClient::class_for_keyed_unarchiver() -> Class {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/ssid
 pub fn CWNetwork::ssid(self : CWNetwork) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"ssid"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"ssid"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -3497,12 +2380,7 @@ pub fn CWNetwork::ssid(self : CWNetwork) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/ssiddata
 pub fn CWNetwork::ssid_data(self : CWNetwork) -> @Foundation.NSData? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"ssidData"),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"ssidData"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSData::from_object(o))
   }
@@ -3519,11 +2397,7 @@ pub fn CWNetwork::ssid_data(self : CWNetwork) -> @Foundation.NSData? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/bssid
 pub fn CWNetwork::bssid(self : CWNetwork) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"bssid"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"bssid"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -3531,12 +2405,7 @@ pub fn CWNetwork::bssid(self : CWNetwork) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/wlanchannel
 pub fn CWNetwork::wlan_channel(self : CWNetwork) -> CWChannel? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"wlanChannel"),
-      @Objc2Runtime.Other,
-    ) {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"wlanChannel"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(CWChannel::from_object(o))
   }
@@ -3547,10 +2416,7 @@ pub fn CWNetwork::wlan_channel(self : CWNetwork) -> CWChannel? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/rssivalue
 pub fn CWNetwork::rssi_value(self : CWNetwork) -> Int64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"rssiValue"),
-  )
+  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"rssiValue"))
 }
 
 ///|
@@ -3558,25 +2424,15 @@ pub fn CWNetwork::rssi_value(self : CWNetwork) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/noisemeasurement
 pub fn CWNetwork::noise_measurement(self : CWNetwork) -> Int64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"noiseMeasurement"),
-  )
+  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"noiseMeasurement"))
 }
 
 ///|
 /// Returns information element data included in beacon or probe response frames.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/informationelementdata
-pub fn CWNetwork::information_element_data(
-  self : CWNetwork,
-) -> @Foundation.NSData? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"informationElementData"),
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWNetwork::information_element_data(self : CWNetwork) -> @Foundation.NSData? {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"informationElementData"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSData::from_object(o))
   }
@@ -3591,11 +2447,7 @@ pub fn CWNetwork::information_element_data(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/countrycode
 pub fn CWNetwork::country_code(self : CWNetwork) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"countryCode"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"countryCode"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -3603,10 +2455,7 @@ pub fn CWNetwork::country_code(self : CWNetwork) -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/beaconinterval
 pub fn CWNetwork::beacon_interval(self : CWNetwork) -> Int64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"beaconInterval"),
-  )
+  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"beaconInterval"))
 }
 
 ///|
@@ -3617,10 +2466,7 @@ pub fn CWNetwork::beacon_interval(self : CWNetwork) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/ibss
 pub fn CWNetwork::ibss(self : CWNetwork) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"ibss"),
-  )
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"ibss"))
 }
 
 ///|
@@ -3636,15 +2482,8 @@ pub fn CWNetwork::ibss(self : CWNetwork) -> Bool {
 /// CWNetwork objects are considered equal if their corresponding <i>ssidData</i> and <i>bssid</i> properties are equal.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/isequal(to:)
-pub fn CWNetwork::is_equal_to_network(
-  self : CWNetwork,
-  network : CWNetwork,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"isEqualToNetwork:"),
-    network.as_object(),
-  )
+pub fn CWNetwork::is_equal_to_network(self : CWNetwork, network : CWNetwork) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"isEqualToNetwork:"), network.as_object())
 }
 
 ///|
@@ -3658,15 +2497,8 @@ pub fn CWNetwork::is_equal_to_network(
 /// Determine which security types a Wi-Fi device supports.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/supportssecurity(_:)
-pub fn CWNetwork::supports_security(
-  self : CWNetwork,
-  security : CWSecurity,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsSecurity:"),
-    @Objc2Runtime.enum_to_i64(security),
-  )
+pub fn CWNetwork::supports_security(self : CWNetwork, security : CWSecurity) -> Bool {
+  @Objc2Runtime.msg_send_bool_i64(self.as_object(), @Objc2Runtime.sel_register(b"supportsSecurity:"), @Objc2Runtime.enum_to_i64(security))
 }
 
 ///|
@@ -3680,120 +2512,61 @@ pub fn CWNetwork::supports_security(
 /// Determine which PHY modes a Wi-Fi device supports.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetwork/supportsphymode(_:)
-pub fn CWNetwork::supports_phy_mode(
-  self : CWNetwork,
-  phy_mode : CWPHYMode,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"supportsPHYMode:"),
-    @Objc2Runtime.enum_to_i64(phy_mode),
-  )
+pub fn CWNetwork::supports_phy_mode(self : CWNetwork, phy_mode : CWPHYMode) -> Bool {
+  @Objc2Runtime.msg_send_bool_i64(self.as_object(), @Objc2Runtime.sel_register(b"supportsPHYMode:"), @Objc2Runtime.enum_to_i64(phy_mode))
 }
 
 ///|
 pub fn CWNetwork::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn CWNetwork::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn CWNetwork::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn CWNetwork::init(self : CWNetwork) -> CWNetwork {
-  CWNetwork::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "CWNetwork::init",
-    ),
-  )
+  CWNetwork::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "CWNetwork::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn CWNetwork::new() -> CWNetwork {
-  CWNetwork::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWNetwork"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "CWNetwork::new",
-    ),
-  )
+  CWNetwork::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "CWNetwork::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn CWNetwork::alloc() -> CWNetwork {
-  CWNetwork::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWNetwork"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "CWNetwork::alloc",
-    ),
-  )
+  CWNetwork::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "CWNetwork::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn CWNetwork::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn CWNetwork::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn CWNetwork::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"CWNetwork"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWNetwork::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -3802,237 +2575,139 @@ pub fn CWNetwork::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn CWNetwork::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn CWNetwork::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn CWNetwork::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn CWNetwork::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn CWNetwork::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn CWNetwork::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn CWNetwork::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWNetwork"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn CWNetwork::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWNetwork"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn CWNetwork::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn CWNetwork::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn CWNetwork::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn CWNetwork::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn CWNetwork::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn CWNetwork::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn CWNetwork::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn CWNetwork::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] CWNetwork::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] CWNetwork::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWNetwork"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWNetwork::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "CWNetwork::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] CWNetwork::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] CWNetwork::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] CWNetwork::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWNetwork::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn CWNetwork::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWNetwork"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "CWNetwork::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn CWNetwork::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "CWNetwork::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn CWNetwork::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWNetwork"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWNetwork"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -4044,17 +2719,12 @@ pub fn CWNetwork::class_for_keyed_unarchiver() -> Class {
 /// The order of the ordered set corresponds to the order the preferred networks list.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/networkprofiles
-pub fn CWConfiguration::network_profiles(
-  self : CWConfiguration,
-) -> @Foundation.NSOrderedSetOf[CWNetworkProfile]? {
-  let objc2_untyped : @Foundation.NSOrderedSet? = match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"networkProfiles"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSOrderedSet::from_object(o))
+pub fn CWConfiguration::network_profiles(self : CWConfiguration) -> @Foundation.NSOrderedSetOf[CWNetworkProfile]? {
+  let objc2_untyped : @Foundation.NSOrderedSet? = {
+    match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"networkProfiles"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSOrderedSet::from_object(o))
+    }
   }
   objc2_untyped.map(fn(a) { @Foundation.NSOrderedSetOf::from_nsorderedset(a) })
 }
@@ -4069,13 +2739,8 @@ pub fn CWConfiguration::network_profiles(
 /// This preference is enforced at the API layer.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/requireadministratorforassociation
-pub fn CWConfiguration::require_administrator_for_association(
-  self : CWConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"requireAdministratorForAssociation"),
-  )
+pub fn CWConfiguration::require_administrator_for_association(self : CWConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"requireAdministratorForAssociation"))
 }
 
 ///|
@@ -4088,13 +2753,8 @@ pub fn CWConfiguration::require_administrator_for_association(
 /// This preference is enforced at the API layer.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/requireadministratorforpower
-pub fn CWConfiguration::require_administrator_for_power(
-  self : CWConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"requireAdministratorForPower"),
-  )
+pub fn CWConfiguration::require_administrator_for_power(self : CWConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"requireAdministratorForPower"))
 }
 
 ///|
@@ -4107,13 +2767,8 @@ pub fn CWConfiguration::require_administrator_for_power(
 /// This preference is enforced at the API layer.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/requireadministratorforibssmode
-pub fn CWConfiguration::require_administrator_for_ibss_mode(
-  self : CWConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"requireAdministratorForIBSSMode"),
-  )
+pub fn CWConfiguration::require_administrator_for_ibss_mode(self : CWConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"requireAdministratorForIBSSMode"))
 }
 
 ///|
@@ -4123,13 +2778,8 @@ pub fn CWConfiguration::require_administrator_for_ibss_mode(
 /// Returns the preference to remember all Wi-Fi networks joined unless otherwise specified by the user when joining a particular Wi-Fi network.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/rememberjoinednetworks
-pub fn CWConfiguration::remember_joined_networks(
-  self : CWConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"rememberJoinedNetworks"),
-  )
+pub fn CWConfiguration::remember_joined_networks(self : CWConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"rememberJoinedNetworks"))
 }
 
 ///|
@@ -4137,16 +2787,7 @@ pub fn CWConfiguration::remember_joined_networks(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/configuration
 pub fn CWConfiguration::configuration() -> CWConfiguration {
-  CWConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWConfiguration"),
-        @Objc2Runtime.sel_register(b"configuration"),
-        @Objc2Runtime.Other,
-      ),
-      "CWConfiguration::configuration",
-    ),
-  )
+  CWConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"configuration"), @Objc2Runtime.Other), "CWConfiguration::configuration"))
 }
 
 ///|
@@ -4154,16 +2795,7 @@ pub fn CWConfiguration::configuration() -> CWConfiguration {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/init()
 pub fn CWConfiguration::init(self : CWConfiguration) -> CWConfiguration {
-  CWConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "CWConfiguration::init",
-    ),
-  )
+  CWConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "CWConfiguration::init"))
 }
 
 ///|
@@ -4177,21 +2809,8 @@ pub fn CWConfiguration::init(self : CWConfiguration) -> CWConfiguration {
 /// Initializes a CWConfiguration object with the properties of an existing CWConfiguration object.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/init(configuration:)
-pub fn CWConfiguration::init_with_configuration(
-  self : CWConfiguration,
-  configuration : CWConfiguration,
-) -> CWConfiguration {
-  CWConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initWithConfiguration:"),
-        configuration.as_object(),
-        @Objc2Runtime.Init,
-      ),
-      "CWConfiguration::initWithConfiguration:",
-    ),
-  )
+pub fn CWConfiguration::init_with_configuration(self : CWConfiguration, configuration : CWConfiguration) -> CWConfiguration {
+  CWConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithConfiguration:"), configuration.as_object(), @Objc2Runtime.Init), "CWConfiguration::initWithConfiguration:"))
 }
 
 ///|
@@ -4205,20 +2824,8 @@ pub fn CWConfiguration::init_with_configuration(
 /// Convenience method for getting a CWConfiguration object initialized with the properties of an existing CWConfiguration object.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/configurationwithconfiguration:
-pub fn CWConfiguration::configuration_with_configuration(
-  configuration : CWConfiguration,
-) -> CWConfiguration {
-  CWConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWConfiguration"),
-        @Objc2Runtime.sel_register(b"configurationWithConfiguration:"),
-        configuration.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWConfiguration::configurationWithConfiguration:",
-    ),
-  )
+pub fn CWConfiguration::configuration_with_configuration(configuration : CWConfiguration) -> CWConfiguration {
+  CWConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"configurationWithConfiguration:"), configuration.as_object(), @Objc2Runtime.Other), "CWConfiguration::configurationWithConfiguration:"))
 }
 
 ///|
@@ -4234,107 +2841,55 @@ pub fn CWConfiguration::configuration_with_configuration(
 /// CWConfiguration objects are considered equal if all their corresponding properties are equal.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/isequal(to:)
-pub fn CWConfiguration::is_equal_to_configuration(
-  self : CWConfiguration,
-  configuration : CWConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"isEqualToConfiguration:"),
-    configuration.as_object(),
-  )
+pub fn CWConfiguration::is_equal_to_configuration(self : CWConfiguration, configuration : CWConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"isEqualToConfiguration:"), configuration.as_object())
 }
 
 ///|
 pub fn CWConfiguration::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn CWConfiguration::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn CWConfiguration::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn CWConfiguration::new() -> CWConfiguration {
-  CWConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWConfiguration"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "CWConfiguration::new",
-    ),
-  )
+  CWConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "CWConfiguration::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn CWConfiguration::alloc() -> CWConfiguration {
-  CWConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWConfiguration"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "CWConfiguration::alloc",
-    ),
-  )
+  CWConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "CWConfiguration::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn CWConfiguration::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn CWConfiguration::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn CWConfiguration::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn CWConfiguration::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"CWConfiguration"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWConfiguration::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4343,269 +2898,156 @@ pub fn CWConfiguration::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn CWConfiguration::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn CWConfiguration::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn CWConfiguration::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn CWConfiguration::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn CWConfiguration::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn CWConfiguration::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn CWConfiguration::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWConfiguration"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn CWConfiguration::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWConfiguration"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn CWConfiguration::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn CWConfiguration::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn CWConfiguration::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn CWConfiguration::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn CWConfiguration::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn CWConfiguration::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn CWConfiguration::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn CWConfiguration::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] CWConfiguration::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] CWConfiguration::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWConfiguration"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWConfiguration::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "CWConfiguration::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] CWConfiguration::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] CWConfiguration::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] CWConfiguration::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWConfiguration::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn CWConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWConfiguration"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "CWConfiguration::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn CWConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "CWConfiguration::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn CWConfiguration::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWConfiguration"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWConfiguration"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `CWConfiguration::alloc()` then `CWConfiguration::init_with_configuration`.
-pub fn CWConfiguration::new_with_configuration(
-  configuration : CWConfiguration,
-) -> CWConfiguration {
-  CWConfiguration::init_with_configuration(
-    CWConfiguration::alloc(),
-    configuration,
-  )
+pub fn CWConfiguration::new_with_configuration(configuration : CWConfiguration) -> CWConfiguration {
+  CWConfiguration::init_with_configuration(CWConfiguration::alloc(), configuration)
 }
 
 ///|
 /// Add, remove, or update the preferred networks list.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/networkprofiles
-pub fn CWMutableConfiguration::network_profiles(
-  self : CWMutableConfiguration,
-) -> @Foundation.NSOrderedSetOf[CWNetworkProfile] {
-  let objc2_untyped : @Foundation.NSOrderedSet = @Foundation.NSOrderedSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"networkProfiles"),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableConfiguration::networkProfiles",
-    ),
-  )
+pub fn CWMutableConfiguration::network_profiles(self : CWMutableConfiguration) -> @Foundation.NSOrderedSetOf[CWNetworkProfile] {
+  let objc2_untyped : @Foundation.NSOrderedSet = {
+    @Foundation.NSOrderedSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"networkProfiles"), @Objc2Runtime.Other), "CWMutableConfiguration::networkProfiles"))
+  }
   @Foundation.NSOrderedSetOf::from_nsorderedset(objc2_untyped)
 }
 
@@ -4613,72 +3055,41 @@ pub fn CWMutableConfiguration::network_profiles(
 /// Add, remove, or update the preferred networks list.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/networkprofiles
-pub fn CWMutableConfiguration::set_network_profiles(
-  self : CWMutableConfiguration,
-  value : @Foundation.NSOrderedSetOf[CWNetworkProfile],
-) -> Unit {
+pub fn CWMutableConfiguration::set_network_profiles(self : CWMutableConfiguration, value : @Foundation.NSOrderedSetOf[CWNetworkProfile]) -> Unit {
   let value : @Foundation.NSOrderedSet = value.as_nsorderedset()
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setNetworkProfiles:"),
-    value.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setNetworkProfiles:"), value.as_object())
 }
 
 ///|
 /// Set the preference to require an administrator password to change networks.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/requireadministratorforassociation
-pub fn CWMutableConfiguration::require_administrator_for_association(
-  self : CWMutableConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"requireAdministratorForAssociation"),
-  )
+pub fn CWMutableConfiguration::require_administrator_for_association(self : CWMutableConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"requireAdministratorForAssociation"))
 }
 
 ///|
 /// Set the preference to require an administrator password to change networks.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/requireadministratorforassociation
-pub fn CWMutableConfiguration::set_require_administrator_for_association(
-  self : CWMutableConfiguration,
-  value : Bool,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setRequireAdministratorForAssociation:"),
-    value,
-  )
+pub fn CWMutableConfiguration::set_require_administrator_for_association(self : CWMutableConfiguration, value : Bool) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setRequireAdministratorForAssociation:"), value)
 }
 
 ///|
 /// Set the preference to require an administrator password to change the interface power state.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/requireadministratorforpower
-pub fn CWMutableConfiguration::require_administrator_for_power(
-  self : CWMutableConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"requireAdministratorForPower"),
-  )
+pub fn CWMutableConfiguration::require_administrator_for_power(self : CWMutableConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"requireAdministratorForPower"))
 }
 
 ///|
 /// Set the preference to require an administrator password to change the interface power state.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/requireadministratorforpower
-pub fn CWMutableConfiguration::set_require_administrator_for_power(
-  self : CWMutableConfiguration,
-  value : Bool,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setRequireAdministratorForPower:"),
-    value,
-  )
+pub fn CWMutableConfiguration::set_require_administrator_for_power(self : CWMutableConfiguration, value : Bool) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setRequireAdministratorForPower:"), value)
 }
 
 ///|
@@ -4687,13 +3098,8 @@ pub fn CWMutableConfiguration::set_require_administrator_for_power(
 /// Deprecated: macOS 11.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/requireadministratorforibssmode
-pub fn CWMutableConfiguration::require_administrator_for_ibss_mode(
-  self : CWMutableConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"requireAdministratorForIBSSMode"),
-  )
+pub fn CWMutableConfiguration::require_administrator_for_ibss_mode(self : CWMutableConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"requireAdministratorForIBSSMode"))
 }
 
 ///|
@@ -4702,206 +3108,95 @@ pub fn CWMutableConfiguration::require_administrator_for_ibss_mode(
 /// Deprecated: macOS 11.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/requireadministratorforibssmode
-pub fn CWMutableConfiguration::set_require_administrator_for_ibss_mode(
-  self : CWMutableConfiguration,
-  value : Bool,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setRequireAdministratorForIBSSMode:"),
-    value,
-  )
+pub fn CWMutableConfiguration::set_require_administrator_for_ibss_mode(self : CWMutableConfiguration, value : Bool) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setRequireAdministratorForIBSSMode:"), value)
 }
 
 ///|
 /// Set the preference to require an administrator password to create a computer-to-computer network.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/rememberjoinednetworks
-pub fn CWMutableConfiguration::remember_joined_networks(
-  self : CWMutableConfiguration,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"rememberJoinedNetworks"),
-  )
+pub fn CWMutableConfiguration::remember_joined_networks(self : CWMutableConfiguration) -> Bool {
+  @Objc2Runtime.msg_send_bool(self.as_object(), @Objc2Runtime.sel_register(b"rememberJoinedNetworks"))
 }
 
 ///|
 /// Set the preference to require an administrator password to create a computer-to-computer network.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutableconfiguration/rememberjoinednetworks
-pub fn CWMutableConfiguration::set_remember_joined_networks(
-  self : CWMutableConfiguration,
-  value : Bool,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_bool(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setRememberJoinedNetworks:"),
-    value,
-  )
+pub fn CWMutableConfiguration::set_remember_joined_networks(self : CWMutableConfiguration, value : Bool) -> Unit {
+  @Objc2Runtime.msg_send_void_bool(self.as_object(), @Objc2Runtime.sel_register(b"setRememberJoinedNetworks:"), value)
 }
 
 ///|
 pub fn CWMutableConfiguration::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/configuration
 pub fn CWMutableConfiguration::configuration() -> CWMutableConfiguration {
-  CWMutableConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-        @Objc2Runtime.sel_register(b"configuration"),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableConfiguration::configuration",
-    ),
-  )
+  CWMutableConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"configuration"), @Objc2Runtime.Other), "CWMutableConfiguration::configuration"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/init()
-pub fn CWMutableConfiguration::init(
-  self : CWMutableConfiguration,
-) -> CWMutableConfiguration {
-  CWMutableConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "CWMutableConfiguration::init",
-    ),
-  )
+pub fn CWMutableConfiguration::init(self : CWMutableConfiguration) -> CWMutableConfiguration {
+  CWMutableConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "CWMutableConfiguration::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/init(configuration:)
-pub fn CWMutableConfiguration::init_with_configuration(
-  self : CWMutableConfiguration,
-  configuration : CWConfiguration,
-) -> CWMutableConfiguration {
-  CWMutableConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initWithConfiguration:"),
-        configuration.as_object(),
-        @Objc2Runtime.Init,
-      ),
-      "CWMutableConfiguration::initWithConfiguration:",
-    ),
-  )
+pub fn CWMutableConfiguration::init_with_configuration(self : CWMutableConfiguration, configuration : CWConfiguration) -> CWMutableConfiguration {
+  CWMutableConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithConfiguration:"), configuration.as_object(), @Objc2Runtime.Init), "CWMutableConfiguration::initWithConfiguration:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corewlan/cwconfiguration/configurationwithconfiguration:
-pub fn CWMutableConfiguration::configuration_with_configuration(
-  configuration : CWConfiguration,
-) -> CWMutableConfiguration {
-  CWMutableConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-        @Objc2Runtime.sel_register(b"configurationWithConfiguration:"),
-        configuration.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableConfiguration::configurationWithConfiguration:",
-    ),
-  )
+pub fn CWMutableConfiguration::configuration_with_configuration(configuration : CWConfiguration) -> CWMutableConfiguration {
+  CWMutableConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"configurationWithConfiguration:"), configuration.as_object(), @Objc2Runtime.Other), "CWMutableConfiguration::configurationWithConfiguration:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn CWMutableConfiguration::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn CWMutableConfiguration::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn CWMutableConfiguration::new() -> CWMutableConfiguration {
-  CWMutableConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "CWMutableConfiguration::new",
-    ),
-  )
+  CWMutableConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "CWMutableConfiguration::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn CWMutableConfiguration::alloc() -> CWMutableConfiguration {
-  CWMutableConfiguration::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "CWMutableConfiguration::alloc",
-    ),
-  )
+  CWMutableConfiguration::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "CWMutableConfiguration::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn CWMutableConfiguration::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn CWMutableConfiguration::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn CWMutableConfiguration::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn CWMutableConfiguration::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn CWMutableConfiguration::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWMutableConfiguration::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -4910,250 +3205,146 @@ pub fn CWMutableConfiguration::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn CWMutableConfiguration::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn CWMutableConfiguration::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn CWMutableConfiguration::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn CWMutableConfiguration::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn CWMutableConfiguration::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn CWMutableConfiguration::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn CWMutableConfiguration::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn CWMutableConfiguration::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn CWMutableConfiguration::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn CWMutableConfiguration::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn CWMutableConfiguration::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn CWMutableConfiguration::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn CWMutableConfiguration::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn CWMutableConfiguration::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn CWMutableConfiguration::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn CWMutableConfiguration::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] CWMutableConfiguration::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] CWMutableConfiguration::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableConfiguration::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "CWMutableConfiguration::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] CWMutableConfiguration::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] CWMutableConfiguration::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] CWMutableConfiguration::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWMutableConfiguration::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn CWMutableConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableConfiguration::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn CWMutableConfiguration::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "CWMutableConfiguration::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn CWMutableConfiguration::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWMutableConfiguration"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWMutableConfiguration"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `CWMutableConfiguration::alloc()` then `CWMutableConfiguration::init_with_configuration`.
-pub fn CWMutableConfiguration::new_with_configuration(
-  configuration : CWConfiguration,
-) -> CWMutableConfiguration {
-  CWMutableConfiguration::init_with_configuration(
-    CWMutableConfiguration::alloc(),
-    configuration,
-  )
+pub fn CWMutableConfiguration::new_with_configuration(configuration : CWConfiguration) -> CWMutableConfiguration {
+  CWMutableConfiguration::init_with_configuration(CWMutableConfiguration::alloc(), configuration)
 }
 
 ///|
@@ -5163,11 +3354,7 @@ pub fn CWMutableConfiguration::new_with_configuration(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/ssid
 pub fn CWNetworkProfile::ssid(self : CWNetworkProfile) -> String? {
-  @Objc2Runtime.msg_send_str(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"ssid"),
-    @Objc2Runtime.Other,
-  )
+  @Objc2Runtime.msg_send_str(self.as_object(), @Objc2Runtime.sel_register(b"ssid"), @Objc2Runtime.Other)
 }
 
 ///|
@@ -5176,15 +3363,8 @@ pub fn CWNetworkProfile::ssid(self : CWNetworkProfile) -> String? {
 /// The SSID is 1-32 octets.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/ssiddata
-pub fn CWNetworkProfile::ssid_data(
-  self : CWNetworkProfile,
-) -> @Foundation.NSData? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"ssidData"),
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWNetworkProfile::ssid_data(self : CWNetworkProfile) -> @Foundation.NSData? {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"ssidData"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSData::from_object(o))
   }
@@ -5195,13 +3375,7 @@ pub fn CWNetworkProfile::ssid_data(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/security
 pub fn CWNetworkProfile::security(self : CWNetworkProfile) -> CWSecurity {
-  (
-    @Objc2Runtime.enum_from_i64(
-      @Objc2Runtime.msg_send_i64(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"security"),
-      ),
-    ) : CWSecurity)
+  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"security"))) : CWSecurity)
 }
 
 ///|
@@ -5209,16 +3383,7 @@ pub fn CWNetworkProfile::security(self : CWNetworkProfile) -> CWSecurity {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/networkprofile
 pub fn CWNetworkProfile::network_profile() -> CWNetworkProfile {
-  CWNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWNetworkProfile"),
-        @Objc2Runtime.sel_register(b"networkProfile"),
-        @Objc2Runtime.Other,
-      ),
-      "CWNetworkProfile::networkProfile",
-    ),
-  )
+  CWNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"networkProfile"), @Objc2Runtime.Other), "CWNetworkProfile::networkProfile"))
 }
 
 ///|
@@ -5226,16 +3391,7 @@ pub fn CWNetworkProfile::network_profile() -> CWNetworkProfile {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/init()
 pub fn CWNetworkProfile::init(self : CWNetworkProfile) -> CWNetworkProfile {
-  CWNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "CWNetworkProfile::init",
-    ),
-  )
+  CWNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "CWNetworkProfile::init"))
 }
 
 ///|
@@ -5249,21 +3405,8 @@ pub fn CWNetworkProfile::init(self : CWNetworkProfile) -> CWNetworkProfile {
 /// Initializes a CWNetworkProfile object with the properties of an existing CWNetworkProfile object.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/init(networkprofile:)
-pub fn CWNetworkProfile::init_with_network_profile(
-  self : CWNetworkProfile,
-  network_profile : CWNetworkProfile,
-) -> CWNetworkProfile {
-  CWNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initWithNetworkProfile:"),
-        network_profile.as_object(),
-        @Objc2Runtime.Init,
-      ),
-      "CWNetworkProfile::initWithNetworkProfile:",
-    ),
-  )
+pub fn CWNetworkProfile::init_with_network_profile(self : CWNetworkProfile, network_profile : CWNetworkProfile) -> CWNetworkProfile {
+  CWNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithNetworkProfile:"), network_profile.as_object(), @Objc2Runtime.Init), "CWNetworkProfile::initWithNetworkProfile:"))
 }
 
 ///|
@@ -5277,20 +3420,8 @@ pub fn CWNetworkProfile::init_with_network_profile(
 /// Convenience method for getting a CWNetworkProfile object initialized with the properties of an existing CWNetworkProfile object.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/networkprofilewithnetworkprofile:
-pub fn CWNetworkProfile::network_profile_with_network_profile(
-  network_profile : CWNetworkProfile,
-) -> CWNetworkProfile {
-  CWNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWNetworkProfile"),
-        @Objc2Runtime.sel_register(b"networkProfileWithNetworkProfile:"),
-        network_profile.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWNetworkProfile::networkProfileWithNetworkProfile:",
-    ),
-  )
+pub fn CWNetworkProfile::network_profile_with_network_profile(network_profile : CWNetworkProfile) -> CWNetworkProfile {
+  CWNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"networkProfileWithNetworkProfile:"), network_profile.as_object(), @Objc2Runtime.Other), "CWNetworkProfile::networkProfileWithNetworkProfile:"))
 }
 
 ///|
@@ -5306,109 +3437,55 @@ pub fn CWNetworkProfile::network_profile_with_network_profile(
 /// CWNetworkProfile objects are considered equal if their corresponding <i>ssidData</i> and <i>security</i> properties are equal.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/isequal(to:)
-pub fn CWNetworkProfile::is_equal_to_network_profile(
-  self : CWNetworkProfile,
-  network_profile : CWNetworkProfile,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"isEqualToNetworkProfile:"),
-    network_profile.as_object(),
-  )
+pub fn CWNetworkProfile::is_equal_to_network_profile(self : CWNetworkProfile, network_profile : CWNetworkProfile) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"isEqualToNetworkProfile:"), network_profile.as_object())
 }
 
 ///|
 pub fn CWNetworkProfile::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn CWNetworkProfile::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn CWNetworkProfile::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn CWNetworkProfile::new() -> CWNetworkProfile {
-  CWNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWNetworkProfile"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "CWNetworkProfile::new",
-    ),
-  )
+  CWNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "CWNetworkProfile::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn CWNetworkProfile::alloc() -> CWNetworkProfile {
-  CWNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWNetworkProfile"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "CWNetworkProfile::alloc",
-    ),
-  )
+  CWNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "CWNetworkProfile::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn CWNetworkProfile::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn CWNetworkProfile::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn CWNetworkProfile::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn CWNetworkProfile::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn CWNetworkProfile::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"CWNetworkProfile"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWNetworkProfile::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -5417,265 +3494,154 @@ pub fn CWNetworkProfile::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn CWNetworkProfile::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn CWNetworkProfile::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn CWNetworkProfile::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn CWNetworkProfile::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn CWNetworkProfile::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn CWNetworkProfile::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn CWNetworkProfile::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWNetworkProfile"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn CWNetworkProfile::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWNetworkProfile"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn CWNetworkProfile::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn CWNetworkProfile::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn CWNetworkProfile::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn CWNetworkProfile::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn CWNetworkProfile::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn CWNetworkProfile::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn CWNetworkProfile::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn CWNetworkProfile::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] CWNetworkProfile::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] CWNetworkProfile::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWNetworkProfile"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWNetworkProfile::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "CWNetworkProfile::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] CWNetworkProfile::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] CWNetworkProfile::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] CWNetworkProfile::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWNetworkProfile::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn CWNetworkProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWNetworkProfile"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "CWNetworkProfile::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn CWNetworkProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "CWNetworkProfile::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn CWNetworkProfile::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWNetworkProfile"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWNetworkProfile"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `CWNetworkProfile::alloc()` then `CWNetworkProfile::init_with_network_profile`.
-pub fn CWNetworkProfile::new_with_network_profile(
-  network_profile : CWNetworkProfile,
-) -> CWNetworkProfile {
-  CWNetworkProfile::init_with_network_profile(
-    CWNetworkProfile::alloc(),
-    network_profile,
-  )
+pub fn CWNetworkProfile::new_with_network_profile(network_profile : CWNetworkProfile) -> CWNetworkProfile {
+  CWNetworkProfile::init_with_network_profile(CWNetworkProfile::alloc(), network_profile)
 }
 
 ///|
 /// Set the service set identifier (SSID).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutablenetworkprofile/ssiddata
-pub fn CWMutableNetworkProfile::ssid_data(
-  self : CWMutableNetworkProfile,
-) -> @Foundation.NSData? {
-  match
-    @Objc2Runtime.msg_send_id_object(
-      self.as_object(),
-      @Objc2Runtime.sel_register(b"ssidData"),
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWMutableNetworkProfile::ssid_data(self : CWMutableNetworkProfile) -> @Foundation.NSData? {
+  match @Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"ssidData"), @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSData::from_object(o))
   }
@@ -5685,214 +3651,98 @@ pub fn CWMutableNetworkProfile::ssid_data(
 /// Set the service set identifier (SSID).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutablenetworkprofile/ssiddata
-pub fn CWMutableNetworkProfile::set_ssid_data(
-  self : CWMutableNetworkProfile,
-  value : @Foundation.NSData?,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setSsidData:"),
-    @Objc2Runtime.object_or_none(
-      match value {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+pub fn CWMutableNetworkProfile::set_ssid_data(self : CWMutableNetworkProfile, value : @Foundation.NSData?) -> Unit {
+  @Objc2Runtime.msg_send_void_id(self.as_object(), @Objc2Runtime.sel_register(b"setSsidData:"), @Objc2Runtime.object_or_none(match value {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Set the security type.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutablenetworkprofile/security
-pub fn CWMutableNetworkProfile::security(
-  self : CWMutableNetworkProfile,
-) -> CWSecurity {
-  (
-    @Objc2Runtime.enum_from_i64(
-      @Objc2Runtime.msg_send_i64(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"security"),
-      ),
-    ) : CWSecurity)
+pub fn CWMutableNetworkProfile::security(self : CWMutableNetworkProfile) -> CWSecurity {
+  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"security"))) : CWSecurity)
 }
 
 ///|
 /// Set the security type.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmutablenetworkprofile/security
-pub fn CWMutableNetworkProfile::set_security(
-  self : CWMutableNetworkProfile,
-  value : CWSecurity,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"setSecurity:"),
-    @Objc2Runtime.enum_to_i64(value),
-  )
+pub fn CWMutableNetworkProfile::set_security(self : CWMutableNetworkProfile, value : CWSecurity) -> Unit {
+  @Objc2Runtime.msg_send_void_i64(self.as_object(), @Objc2Runtime.sel_register(b"setSecurity:"), @Objc2Runtime.enum_to_i64(value))
 }
 
 ///|
 pub fn CWMutableNetworkProfile::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/networkprofile
 pub fn CWMutableNetworkProfile::network_profile() -> CWMutableNetworkProfile {
-  CWMutableNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-        @Objc2Runtime.sel_register(b"networkProfile"),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableNetworkProfile::networkProfile",
-    ),
-  )
+  CWMutableNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"networkProfile"), @Objc2Runtime.Other), "CWMutableNetworkProfile::networkProfile"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/init()
-pub fn CWMutableNetworkProfile::init(
-  self : CWMutableNetworkProfile,
-) -> CWMutableNetworkProfile {
-  CWMutableNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "CWMutableNetworkProfile::init",
-    ),
-  )
+pub fn CWMutableNetworkProfile::init(self : CWMutableNetworkProfile) -> CWMutableNetworkProfile {
+  CWMutableNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "CWMutableNetworkProfile::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/init(networkprofile:)
-pub fn CWMutableNetworkProfile::init_with_network_profile(
-  self : CWMutableNetworkProfile,
-  network_profile : CWNetworkProfile,
-) -> CWMutableNetworkProfile {
-  CWMutableNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"initWithNetworkProfile:"),
-        network_profile.as_object(),
-        @Objc2Runtime.Init,
-      ),
-      "CWMutableNetworkProfile::initWithNetworkProfile:",
-    ),
-  )
+pub fn CWMutableNetworkProfile::init_with_network_profile(self : CWMutableNetworkProfile, network_profile : CWNetworkProfile) -> CWMutableNetworkProfile {
+  CWMutableNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id(self.as_object(), @Objc2Runtime.sel_register(b"initWithNetworkProfile:"), network_profile.as_object(), @Objc2Runtime.Init), "CWMutableNetworkProfile::initWithNetworkProfile:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/corewlan/cwnetworkprofile/networkprofilewithnetworkprofile:
-pub fn CWMutableNetworkProfile::network_profile_with_network_profile(
-  network_profile : CWNetworkProfile,
-) -> CWMutableNetworkProfile {
-  CWMutableNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-        @Objc2Runtime.sel_register(b"networkProfileWithNetworkProfile:"),
-        network_profile.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableNetworkProfile::networkProfileWithNetworkProfile:",
-    ),
-  )
+pub fn CWMutableNetworkProfile::network_profile_with_network_profile(network_profile : CWNetworkProfile) -> CWMutableNetworkProfile {
+  CWMutableNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"networkProfileWithNetworkProfile:"), network_profile.as_object(), @Objc2Runtime.Other), "CWMutableNetworkProfile::networkProfileWithNetworkProfile:"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn CWMutableNetworkProfile::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn CWMutableNetworkProfile::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn CWMutableNetworkProfile::new() -> CWMutableNetworkProfile {
-  CWMutableNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "CWMutableNetworkProfile::new",
-    ),
-  )
+  CWMutableNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "CWMutableNetworkProfile::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn CWMutableNetworkProfile::alloc() -> CWMutableNetworkProfile {
-  CWMutableNetworkProfile::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "CWMutableNetworkProfile::alloc",
-    ),
-  )
+  CWMutableNetworkProfile::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "CWMutableNetworkProfile::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
-pub fn CWMutableNetworkProfile::instances_respond_to_selector(
-  a_selector : Sel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+pub fn CWMutableNetworkProfile::instances_respond_to_selector(a_selector : Sel) -> Bool {
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
-pub fn CWMutableNetworkProfile::conforms_to_protocol(
-  protocol : @Foundation.NSObject,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+pub fn CWMutableNetworkProfile::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn CWMutableNetworkProfile::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWMutableNetworkProfile::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -5901,250 +3751,146 @@ pub fn CWMutableNetworkProfile::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn CWMutableNetworkProfile::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn CWMutableNetworkProfile::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn CWMutableNetworkProfile::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn CWMutableNetworkProfile::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn CWMutableNetworkProfile::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn CWMutableNetworkProfile::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn CWMutableNetworkProfile::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn CWMutableNetworkProfile::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn CWMutableNetworkProfile::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn CWMutableNetworkProfile::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn CWMutableNetworkProfile::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn CWMutableNetworkProfile::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn CWMutableNetworkProfile::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn CWMutableNetworkProfile::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn CWMutableNetworkProfile::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn CWMutableNetworkProfile::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] CWMutableNetworkProfile::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] CWMutableNetworkProfile::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableNetworkProfile::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "CWMutableNetworkProfile::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] CWMutableNetworkProfile::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] CWMutableNetworkProfile::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] CWMutableNetworkProfile::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWMutableNetworkProfile::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn CWMutableNetworkProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "CWMutableNetworkProfile::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn CWMutableNetworkProfile::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "CWMutableNetworkProfile::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn CWMutableNetworkProfile::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWMutableNetworkProfile"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWMutableNetworkProfile"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
-
 ///|
 /// `CWMutableNetworkProfile::alloc()` then `CWMutableNetworkProfile::init_with_network_profile`.
-pub fn CWMutableNetworkProfile::new_with_network_profile(
-  network_profile : CWNetworkProfile,
-) -> CWMutableNetworkProfile {
-  CWMutableNetworkProfile::init_with_network_profile(
-    CWMutableNetworkProfile::alloc(),
-    network_profile,
-  )
+pub fn CWMutableNetworkProfile::new_with_network_profile(network_profile : CWNetworkProfile) -> CWMutableNetworkProfile {
+  CWMutableNetworkProfile::init_with_network_profile(CWMutableNetworkProfile::alloc(), network_profile)
 }
 
 ///|
@@ -6152,10 +3898,7 @@ pub fn CWMutableNetworkProfile::new_with_network_profile(
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwchannel/channelnumber
 pub fn CWChannel::channel_number(self : CWChannel) -> Int64 {
-  @Objc2Runtime.msg_send_i64(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"channelNumber"),
-  )
+  @Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"channelNumber"))
 }
 
 ///|
@@ -6163,13 +3906,7 @@ pub fn CWChannel::channel_number(self : CWChannel) -> Int64 {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwchannel/channelwidth
 pub fn CWChannel::channel_width(self : CWChannel) -> CWChannelWidth {
-  (
-    @Objc2Runtime.enum_from_i64(
-      @Objc2Runtime.msg_send_i64(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"channelWidth"),
-      ),
-    ) : CWChannelWidth)
+  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"channelWidth"))) : CWChannelWidth)
 }
 
 ///|
@@ -6177,13 +3914,7 @@ pub fn CWChannel::channel_width(self : CWChannel) -> CWChannelWidth {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwchannel/channelband
 pub fn CWChannel::channel_band(self : CWChannel) -> CWChannelBand {
-  (
-    @Objc2Runtime.enum_from_i64(
-      @Objc2Runtime.msg_send_i64(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"channelBand"),
-      ),
-    ) : CWChannelBand)
+  (@Objc2Runtime.enum_from_i64(@Objc2Runtime.msg_send_i64(self.as_object(), @Objc2Runtime.sel_register(b"channelBand"))) : CWChannelBand)
 }
 
 ///|
@@ -6199,120 +3930,61 @@ pub fn CWChannel::channel_band(self : CWChannel) -> CWChannelBand {
 /// CWChannel objects are considered equal if all their corresponding properties are equal.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwchannel/isequal(to:)
-pub fn CWChannel::is_equal_to_channel(
-  self : CWChannel,
-  channel : CWChannel,
-) -> Bool {
-  @Objc2Runtime.msg_send_bool_id(
-    self.as_object(),
-    @Objc2Runtime.sel_register(b"isEqualToChannel:"),
-    channel.as_object(),
-  )
+pub fn CWChannel::is_equal_to_channel(self : CWChannel, channel : CWChannel) -> Bool {
+  @Objc2Runtime.msg_send_bool_id(self.as_object(), @Objc2Runtime.sel_register(b"isEqualToChannel:"), channel.as_object())
 }
 
 ///|
 pub fn CWChannel::supports_secure_coding() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"supportsSecureCoding"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"supportsSecureCoding"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/load()
 pub fn CWChannel::load() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"load"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"load"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/initialize()
 pub fn CWChannel::initialize() -> Unit {
-  @Objc2Runtime.msg_send_void_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"initialize"),
-  )
+  @Objc2Runtime.msg_send_void_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"initialize"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()
 pub fn CWChannel::init(self : CWChannel) -> CWChannel {
-  CWChannel::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_object(
-        self.as_object(),
-        @Objc2Runtime.sel_register(b"init"),
-        @Objc2Runtime.Init,
-      ),
-      "CWChannel::init",
-    ),
-  )
+  CWChannel::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_object(self.as_object(), @Objc2Runtime.sel_register(b"init"), @Objc2Runtime.Init), "CWChannel::init"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/new
 pub fn CWChannel::new() -> CWChannel {
-  CWChannel::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWChannel"),
-        @Objc2Runtime.sel_register(b"new"),
-        @Objc2Runtime.New,
-      ),
-      "CWChannel::new",
-    ),
-  )
+  CWChannel::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"new"), @Objc2Runtime.New), "CWChannel::new"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/alloc
 pub fn CWChannel::alloc() -> CWChannel {
-  CWChannel::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWChannel"),
-        @Objc2Runtime.sel_register(b"alloc"),
-        @Objc2Runtime.Alloc,
-      ),
-      "CWChannel::alloc",
-    ),
-  )
+  CWChannel::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"alloc"), @Objc2Runtime.Alloc), "CWChannel::alloc"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)
 pub fn CWChannel::instances_respond_to_selector(a_selector : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"instancesRespondToSelector:"),
-    a_selector,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"instancesRespondToSelector:"), a_selector)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)
 pub fn CWChannel::conforms_to_protocol(protocol : @Foundation.NSObject) -> Bool {
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"conformsToProtocol:"),
-    protocol.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"conformsToProtocol:"), protocol.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancemethodsignatureforselector:
-pub fn CWChannel::instance_method_signature_for_selector(
-  a_selector : Sel,
-) -> @Foundation.NSMethodSignature? {
-  match
-    @Objc2Runtime.msg_send_id_sel_class(
-      @Objc2Runtime.class_get(b"CWChannel"),
-      @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"),
-      a_selector,
-      @Objc2Runtime.Other,
-    ) {
+pub fn CWChannel::instance_method_signature_for_selector(a_selector : Sel) -> @Foundation.NSMethodSignature? {
+  match @Objc2Runtime.msg_send_id_sel_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"instanceMethodSignatureForSelector:"), a_selector, @Objc2Runtime.Other) {
     None => None
     Some(o) => Some(@Foundation.NSMethodSignature::from_object(o))
   }
@@ -6321,237 +3993,139 @@ pub fn CWChannel::instance_method_signature_for_selector(
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)
 pub fn CWChannel::is_subclass_of_class(a_class : Class) -> Bool {
-  @Objc2Runtime.msg_send_bool_cls_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"isSubclassOfClass:"),
-    a_class,
-  )
+  @Objc2Runtime.msg_send_bool_cls_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"isSubclassOfClass:"), a_class)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveclassmethod(_:)
 pub fn CWChannel::resolve_class_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"resolveClassMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"resolveClassMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/resolveinstancemethod(_:)
 pub fn CWChannel::resolve_instance_method(sel : Sel) -> Bool {
-  @Objc2Runtime.msg_send_bool_sel_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"resolveInstanceMethod:"),
-    sel,
-  )
+  @Objc2Runtime.msg_send_bool_sel_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"resolveInstanceMethod:"), sel)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()
 pub fn CWChannel::hash() -> UInt64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"hash"),
-  ).reinterpret_as_uint64()
+  (@Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"hash"))).reinterpret_as_uint64()
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()
 pub fn CWChannel::superclass() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"superclass"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"superclass"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/class
 pub fn CWChannel::class() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"class"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"class"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()
 pub fn CWChannel::description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWChannel"),
-      @Objc2Runtime.sel_register(b"description"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"description"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()
 pub fn CWChannel::debug_description() -> String? {
-  (match
-    @Objc2Runtime.msg_send_id(
-      @Objc2Runtime.class_get(b"CWChannel"),
-      @Objc2Runtime.sel_register(b"debugDescription"),
-      @Objc2Runtime.Other,
-    ) {
-    None => None
-    Some(o) => Some(@Foundation.NSString::from_object(o))
+  ({
+    match @Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"debugDescription"), @Objc2Runtime.Other) {
+      None => None
+      Some(o) => Some(@Foundation.NSString::from_object(o))
+    }
   }).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/version()
 pub fn CWChannel::version() -> Int64 {
-  @Objc2Runtime.msg_send_i64_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"version"),
-  )
+  @Objc2Runtime.msg_send_i64_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"version"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setversion(_:)
 pub fn CWChannel::set_version(a_version : Int64) -> Unit {
-  @Objc2Runtime.msg_send_void_i64_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"setVersion:"),
-    a_version,
-  )
+  @Objc2Runtime.msg_send_void_i64_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"setVersion:"), a_version)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:selector:object:)
-pub fn CWChannel::cancel_previous_perform_requests_with_target_selector(
-  a_target : @Foundation.NSObject,
-  a_selector : Sel,
-  object? : @Foundation.NSObject,
-) -> Unit {
+pub fn CWChannel::cancel_previous_perform_requests_with_target_selector(a_target : @Foundation.NSObject, a_selector : Sel, object? : @Foundation.NSObject) -> Unit {
   let an_argument = object
-  @Objc2Runtime.msg_send_void_id_sel_id_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(
-      b"cancelPreviousPerformRequestsWithTarget:selector:object:",
-    ),
-    a_target.as_object(),
-    a_selector,
-    @Objc2Runtime.object_or_none(
-      match an_argument {
-        None => None
-        Some(v) => Some(v.as_object())
-      },
-    ),
-  )
+  @Objc2Runtime.msg_send_void_id_sel_id_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:selector:object:"), a_target.as_object(), a_selector, @Objc2Runtime.object_or_none(match an_argument {
+    None => None
+    Some(v) => Some(v.as_object())
+  }))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/cancelpreviousperformrequests(withtarget:)
-pub fn CWChannel::cancel_previous_perform_requests_with_target(
-  a_target : @Foundation.NSObject,
-) -> Unit {
-  @Objc2Runtime.msg_send_void_id_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"),
-    a_target.as_object(),
-  )
+pub fn CWChannel::cancel_previous_perform_requests_with_target(a_target : @Foundation.NSObject) -> Unit {
+  @Objc2Runtime.msg_send_void_id_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"cancelPreviousPerformRequestsWithTarget:"), a_target.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessinstancevariablesdirectly
 pub fn CWChannel::access_instance_variables_directly() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"accessInstanceVariablesDirectly"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/usestoredaccessor()
 pub fn CWChannel::use_stored_accessor() -> Bool {
-  @Objc2Runtime.msg_send_bool_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"useStoredAccessor"),
-  )
+  @Objc2Runtime.msg_send_bool_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"useStoredAccessor"))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/keypathsforvaluesaffectingvalue(forkey:)
-pub fn[S : @Foundation.ToNSString] CWChannel::key_paths_for_values_affecting_value_for_key(
-  key : S,
-) -> @Foundation.NSSetOf[@Foundation.NSString] {
+pub fn[S : @Foundation.ToNSString] CWChannel::key_paths_for_values_affecting_value_for_key(key : S) -> @Foundation.NSSetOf[@Foundation.NSString] {
   let key = key.to_nsstring()
-  let objc2_untyped : @Foundation.NSSet = @Foundation.NSSet::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id_id_class(
-        @Objc2Runtime.class_get(b"CWChannel"),
-        @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"),
-        key.as_object(),
-        @Objc2Runtime.Other,
-      ),
-      "CWChannel::keyPathsForValuesAffectingValueForKey:",
-    ),
-  )
+  let objc2_untyped : @Foundation.NSSet = {
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id_id_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"keyPathsForValuesAffectingValueForKey:"), key.as_object(), @Objc2Runtime.Other), "CWChannel::keyPathsForValuesAffectingValueForKey:"))
+  }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/automaticallynotifiesobservers(forkey:)
-pub fn[S : @Foundation.ToNSString] CWChannel::automatically_notifies_observers_for_key(
-  key : S,
-) -> Bool {
+pub fn[S : @Foundation.ToNSString] CWChannel::automatically_notifies_observers_for_key(key : S) -> Bool {
   let key = key.to_nsstring()
-  @Objc2Runtime.msg_send_bool_id_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"),
-    key.as_object(),
-  )
+  @Objc2Runtime.msg_send_bool_id_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"automaticallyNotifiesObserversForKey:"), key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setkeys:triggerchangenotificationsfordependentkey:
-pub fn[S : @Foundation.ToNSString] CWChannel::set_keys(
-  keys : @Foundation.NSArray,
-  trigger_change_notifications_for_dependent_key~ : S,
-) -> Unit {
+pub fn[S : @Foundation.ToNSString] CWChannel::set_keys(keys : @Foundation.NSArray, trigger_change_notifications_for_dependent_key~ : S) -> Unit {
   let trigger_change_notifications_for_dependent_key = trigger_change_notifications_for_dependent_key.to_nsstring()
   let dependent_key = trigger_change_notifications_for_dependent_key
-  @Objc2Runtime.msg_send_void_id_id_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(
-      b"setKeys:triggerChangeNotificationsForDependentKey:",
-    ),
-    keys.as_object(),
-    dependent_key.as_object(),
-  )
+  @Objc2Runtime.msg_send_void_id_id_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"setKeys:triggerChangeNotificationsForDependentKey:"), keys.as_object(), dependent_key.as_object())
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classfallbacksforkeyedarchiver()
-pub fn CWChannel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[
-  @Foundation.NSString,
-] {
-  let objc2_untyped : @Foundation.NSArray = @Foundation.NSArray::from_object(
-    @Objc2Runtime.nonnull_result(
-      @Objc2Runtime.msg_send_id(
-        @Objc2Runtime.class_get(b"CWChannel"),
-        @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"),
-        @Objc2Runtime.Other,
-      ),
-      "CWChannel::classFallbacksForKeyedArchiver",
-    ),
-  )
+pub fn CWChannel::class_fallbacks_for_keyed_archiver() -> @Foundation.NSArrayOf[@Foundation.NSString] {
+  let objc2_untyped : @Foundation.NSArray = {
+    @Foundation.NSArray::from_object(@Objc2Runtime.nonnull_result(@Objc2Runtime.msg_send_id(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"classFallbacksForKeyedArchiver"), @Objc2Runtime.Other), "CWChannel::classFallbacksForKeyedArchiver"))
+  }
   @Foundation.NSArrayOf::from_nsarray(objc2_untyped)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedunarchiver()
 pub fn CWChannel::class_for_keyed_unarchiver() -> Class {
-  @Objc2Runtime.msg_send_cls_class(
-    @Objc2Runtime.class_get(b"CWChannel"),
-    @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"),
-  )
+  @Objc2Runtime.msg_send_cls_class(@Objc2Runtime.class_get(b"CWChannel"), @Objc2Runtime.sel_register(b"classForKeyedUnarchiver"))
 }
 
 ///|
@@ -6563,39 +4137,30 @@ pub enum CWCipherKeyFlags {}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWErr(Int64)
 
-///|
 pub extend CWErr with Eq::{equal, not_equal}
 
-///|
 pub extend CWErr with Hash::{hash, hash_combine}
 
-///|
 pub extend CWErr with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWErr with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWErr with fn output(self, logger) {
+pub impl Show for CWErr with output(self, logger) {
   logger.write_string("CWErr(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWErr with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWErr with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWErr with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWErr with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWErr with from_raw(raw) {
   CWErr(raw)
 }
 
-///|
 pub extend CWErr with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6604,39 +4169,30 @@ pub extend CWErr with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWPHYMode(Int64)
 
-///|
 pub extend CWPHYMode with Eq::{equal, not_equal}
 
-///|
 pub extend CWPHYMode with Hash::{hash, hash_combine}
 
-///|
 pub extend CWPHYMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWPHYMode with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWPHYMode with fn output(self, logger) {
+pub impl Show for CWPHYMode with output(self, logger) {
   logger.write_string("CWPHYMode(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWPHYMode with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWPHYMode with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWPHYMode with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWPHYMode with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWPHYMode with from_raw(raw) {
   CWPHYMode(raw)
 }
 
-///|
 pub extend CWPHYMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6645,39 +4201,30 @@ pub extend CWPHYMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWInterfaceMode(Int64)
 
-///|
 pub extend CWInterfaceMode with Eq::{equal, not_equal}
 
-///|
 pub extend CWInterfaceMode with Hash::{hash, hash_combine}
 
-///|
 pub extend CWInterfaceMode with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWInterfaceMode with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWInterfaceMode with fn output(self, logger) {
+pub impl Show for CWInterfaceMode with output(self, logger) {
   logger.write_string("CWInterfaceMode(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWInterfaceMode with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWInterfaceMode with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWInterfaceMode with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWInterfaceMode with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWInterfaceMode with from_raw(raw) {
   CWInterfaceMode(raw)
 }
 
-///|
 pub extend CWInterfaceMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6686,39 +4233,30 @@ pub extend CWInterfaceMode with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWSecurity(Int64)
 
-///|
 pub extend CWSecurity with Eq::{equal, not_equal}
 
-///|
 pub extend CWSecurity with Hash::{hash, hash_combine}
 
-///|
 pub extend CWSecurity with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWSecurity with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWSecurity with fn output(self, logger) {
+pub impl Show for CWSecurity with output(self, logger) {
   logger.write_string("CWSecurity(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWSecurity with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWSecurity with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWSecurity with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWSecurity with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWSecurity with from_raw(raw) {
   CWSecurity(raw)
 }
 
-///|
 pub extend CWSecurity with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6727,45 +4265,30 @@ pub extend CWSecurity with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWIBSSModeSecurity(Int64)
 
-///|
 pub extend CWIBSSModeSecurity with Eq::{equal, not_equal}
 
-///|
 pub extend CWIBSSModeSecurity with Hash::{hash, hash_combine}
 
-///|
-pub extend CWIBSSModeSecurity with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CWIBSSModeSecurity with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWIBSSModeSecurity with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWIBSSModeSecurity with fn output(self, logger) {
+pub impl Show for CWIBSSModeSecurity with output(self, logger) {
   logger.write_string("CWIBSSModeSecurity(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWIBSSModeSecurity with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWIBSSModeSecurity with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWIBSSModeSecurity with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWIBSSModeSecurity with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWIBSSModeSecurity with from_raw(raw) {
   CWIBSSModeSecurity(raw)
 }
 
-///|
 pub extend CWIBSSModeSecurity with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6774,39 +4297,30 @@ pub extend CWIBSSModeSecurity with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWChannelWidth(Int64)
 
-///|
 pub extend CWChannelWidth with Eq::{equal, not_equal}
 
-///|
 pub extend CWChannelWidth with Hash::{hash, hash_combine}
 
-///|
 pub extend CWChannelWidth with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWChannelWidth with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWChannelWidth with fn output(self, logger) {
+pub impl Show for CWChannelWidth with output(self, logger) {
   logger.write_string("CWChannelWidth(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWChannelWidth with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWChannelWidth with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWChannelWidth with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWChannelWidth with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWChannelWidth with from_raw(raw) {
   CWChannelWidth(raw)
 }
 
-///|
 pub extend CWChannelWidth with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6815,39 +4329,30 @@ pub extend CWChannelWidth with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWChannelBand(Int64)
 
-///|
 pub extend CWChannelBand with Eq::{equal, not_equal}
 
-///|
 pub extend CWChannelBand with Hash::{hash, hash_combine}
 
-///|
 pub extend CWChannelBand with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWChannelBand with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWChannelBand with fn output(self, logger) {
+pub impl Show for CWChannelBand with output(self, logger) {
   logger.write_string("CWChannelBand(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWChannelBand with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWChannelBand with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWChannelBand with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWChannelBand with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWChannelBand with from_raw(raw) {
   CWChannelBand(raw)
 }
 
-///|
 pub extend CWChannelBand with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6856,39 +4361,30 @@ pub extend CWChannelBand with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWKeychainDomain(Int64)
 
-///|
 pub extend CWKeychainDomain with Eq::{equal, not_equal}
 
-///|
 pub extend CWKeychainDomain with Hash::{hash, hash_combine}
 
-///|
 pub extend CWKeychainDomain with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWKeychainDomain with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWKeychainDomain with fn output(self, logger) {
+pub impl Show for CWKeychainDomain with output(self, logger) {
   logger.write_string("CWKeychainDomain(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWKeychainDomain with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWKeychainDomain with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWKeychainDomain with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWKeychainDomain with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWKeychainDomain with from_raw(raw) {
   CWKeychainDomain(raw)
 }
 
-///|
 pub extend CWKeychainDomain with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6897,39 +4393,30 @@ pub extend CWKeychainDomain with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CWEventType(Int64)
 
-///|
 pub extend CWEventType with Eq::{equal, not_equal}
 
-///|
 pub extend CWEventType with Hash::{hash, hash_combine}
 
-///|
 pub extend CWEventType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CWEventType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CWEventType with fn output(self, logger) {
+pub impl Show for CWEventType with output(self, logger) {
   logger.write_string("CWEventType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CWEventType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CWEventType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CWEventType with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CWEventType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CWEventType with from_raw(raw) {
   CWEventType(raw)
 }
 
-///|
 pub extend CWEventType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -6938,7 +4425,6 @@ pub fn CWErr::no_err() -> CWErr {
   CWErr(kCWNoErr)
 }
 
-///|
 /// Raw value of `CWErr::no_err()` (usable as a `match` pattern on `.0`).
 pub let kCWNoErr : Int64 = 0L
 
@@ -6948,7 +4434,6 @@ pub fn CWErr::k_cweapol_err() -> CWErr {
   CWErr(kCWEAPOLErr)
 }
 
-///|
 /// Raw value of `CWErr::k_cweapol_err()` (usable as a `match` pattern on `.0`).
 pub let kCWEAPOLErr : Int64 = 1L
 
@@ -6958,7 +4443,6 @@ pub fn CWErr::invalid_parameter_err() -> CWErr {
   CWErr(kCWInvalidParameterErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_parameter_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidParameterErr : Int64 = -3900L
 
@@ -6968,7 +4452,6 @@ pub fn CWErr::no_memory_err() -> CWErr {
   CWErr(kCWNoMemoryErr)
 }
 
-///|
 /// Raw value of `CWErr::no_memory_err()` (usable as a `match` pattern on `.0`).
 pub let kCWNoMemoryErr : Int64 = -3901L
 
@@ -6978,7 +4461,6 @@ pub fn CWErr::unknown_err() -> CWErr {
   CWErr(kCWUnknownErr)
 }
 
-///|
 /// Raw value of `CWErr::unknown_err()` (usable as a `match` pattern on `.0`).
 pub let kCWUnknownErr : Int64 = -3902L
 
@@ -6988,7 +4470,6 @@ pub fn CWErr::not_supported_err() -> CWErr {
   CWErr(kCWNotSupportedErr)
 }
 
-///|
 /// Raw value of `CWErr::not_supported_err()` (usable as a `match` pattern on `.0`).
 pub let kCWNotSupportedErr : Int64 = -3903L
 
@@ -6998,7 +4479,6 @@ pub fn CWErr::invalid_format_err() -> CWErr {
   CWErr(kCWInvalidFormatErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_format_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidFormatErr : Int64 = -3904L
 
@@ -7008,7 +4488,6 @@ pub fn CWErr::timeout_err() -> CWErr {
   CWErr(kCWTimeoutErr)
 }
 
-///|
 /// Raw value of `CWErr::timeout_err()` (usable as a `match` pattern on `.0`).
 pub let kCWTimeoutErr : Int64 = -3905L
 
@@ -7018,7 +4497,6 @@ pub fn CWErr::unspecified_failure_err() -> CWErr {
   CWErr(kCWUnspecifiedFailureErr)
 }
 
-///|
 /// Raw value of `CWErr::unspecified_failure_err()` (usable as a `match` pattern on `.0`).
 pub let kCWUnspecifiedFailureErr : Int64 = -3906L
 
@@ -7028,7 +4506,6 @@ pub fn CWErr::unsupported_capabilities_err() -> CWErr {
   CWErr(kCWUnsupportedCapabilitiesErr)
 }
 
-///|
 /// Raw value of `CWErr::unsupported_capabilities_err()` (usable as a `match` pattern on `.0`).
 pub let kCWUnsupportedCapabilitiesErr : Int64 = -3907L
 
@@ -7038,7 +4515,6 @@ pub fn CWErr::reassociation_denied_err() -> CWErr {
   CWErr(kCWReassociationDeniedErr)
 }
 
-///|
 /// Raw value of `CWErr::reassociation_denied_err()` (usable as a `match` pattern on `.0`).
 pub let kCWReassociationDeniedErr : Int64 = -3908L
 
@@ -7048,7 +4524,6 @@ pub fn CWErr::association_denied_err() -> CWErr {
   CWErr(kCWAssociationDeniedErr)
 }
 
-///|
 /// Raw value of `CWErr::association_denied_err()` (usable as a `match` pattern on `.0`).
 pub let kCWAssociationDeniedErr : Int64 = -3909L
 
@@ -7058,7 +4533,6 @@ pub fn CWErr::authentication_algorithm_unsupported_err() -> CWErr {
   CWErr(kCWAuthenticationAlgorithmUnsupportedErr)
 }
 
-///|
 /// Raw value of `CWErr::authentication_algorithm_unsupported_err()` (usable as a `match` pattern on `.0`).
 pub let kCWAuthenticationAlgorithmUnsupportedErr : Int64 = -3910L
 
@@ -7068,7 +4542,6 @@ pub fn CWErr::invalid_authentication_sequence_number_err() -> CWErr {
   CWErr(kCWInvalidAuthenticationSequenceNumberErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_authentication_sequence_number_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidAuthenticationSequenceNumberErr : Int64 = -3911L
 
@@ -7078,7 +4551,6 @@ pub fn CWErr::challenge_failure_err() -> CWErr {
   CWErr(kCWChallengeFailureErr)
 }
 
-///|
 /// Raw value of `CWErr::challenge_failure_err()` (usable as a `match` pattern on `.0`).
 pub let kCWChallengeFailureErr : Int64 = -3912L
 
@@ -7088,7 +4560,6 @@ pub fn CWErr::k_cwap_full_err() -> CWErr {
   CWErr(kCWAPFullErr)
 }
 
-///|
 /// Raw value of `CWErr::k_cwap_full_err()` (usable as a `match` pattern on `.0`).
 pub let kCWAPFullErr : Int64 = -3913L
 
@@ -7098,7 +4569,6 @@ pub fn CWErr::unsupported_rate_set_err() -> CWErr {
   CWErr(kCWUnsupportedRateSetErr)
 }
 
-///|
 /// Raw value of `CWErr::unsupported_rate_set_err()` (usable as a `match` pattern on `.0`).
 pub let kCWUnsupportedRateSetErr : Int64 = -3914L
 
@@ -7108,7 +4578,6 @@ pub fn CWErr::short_slot_unsupported_err() -> CWErr {
   CWErr(kCWShortSlotUnsupportedErr)
 }
 
-///|
 /// Raw value of `CWErr::short_slot_unsupported_err()` (usable as a `match` pattern on `.0`).
 pub let kCWShortSlotUnsupportedErr : Int64 = -3915L
 
@@ -7118,7 +4587,6 @@ pub fn CWErr::k_cwdsssofdm_unsupported_err() -> CWErr {
   CWErr(kCWDSSSOFDMUnsupportedErr)
 }
 
-///|
 /// Raw value of `CWErr::k_cwdsssofdm_unsupported_err()` (usable as a `match` pattern on `.0`).
 pub let kCWDSSSOFDMUnsupportedErr : Int64 = -3916L
 
@@ -7128,7 +4596,6 @@ pub fn CWErr::invalid_information_element_err() -> CWErr {
   CWErr(kCWInvalidInformationElementErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_information_element_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidInformationElementErr : Int64 = -3917L
 
@@ -7138,7 +4605,6 @@ pub fn CWErr::invalid_group_cipher_err() -> CWErr {
   CWErr(kCWInvalidGroupCipherErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_group_cipher_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidGroupCipherErr : Int64 = -3918L
 
@@ -7148,7 +4614,6 @@ pub fn CWErr::invalid_pairwise_cipher_err() -> CWErr {
   CWErr(kCWInvalidPairwiseCipherErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_pairwise_cipher_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidPairwiseCipherErr : Int64 = -3919L
 
@@ -7158,7 +4623,6 @@ pub fn CWErr::invalid_akmp_err() -> CWErr {
   CWErr(kCWInvalidAKMPErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_akmp_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidAKMPErr : Int64 = -3920L
 
@@ -7168,7 +4632,6 @@ pub fn CWErr::unsupported_rsn_version_err() -> CWErr {
   CWErr(kCWUnsupportedRSNVersionErr)
 }
 
-///|
 /// Raw value of `CWErr::unsupported_rsn_version_err()` (usable as a `match` pattern on `.0`).
 pub let kCWUnsupportedRSNVersionErr : Int64 = -3921L
 
@@ -7178,7 +4641,6 @@ pub fn CWErr::invalid_rsn_capabilities_err() -> CWErr {
   CWErr(kCWInvalidRSNCapabilitiesErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_rsn_capabilities_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidRSNCapabilitiesErr : Int64 = -3922L
 
@@ -7188,7 +4650,6 @@ pub fn CWErr::cipher_suite_rejected_err() -> CWErr {
   CWErr(kCWCipherSuiteRejectedErr)
 }
 
-///|
 /// Raw value of `CWErr::cipher_suite_rejected_err()` (usable as a `match` pattern on `.0`).
 pub let kCWCipherSuiteRejectedErr : Int64 = -3923L
 
@@ -7198,7 +4659,6 @@ pub fn CWErr::invalid_pmk_err() -> CWErr {
   CWErr(kCWInvalidPMKErr)
 }
 
-///|
 /// Raw value of `CWErr::invalid_pmk_err()` (usable as a `match` pattern on `.0`).
 pub let kCWInvalidPMKErr : Int64 = -3924L
 
@@ -7208,7 +4668,6 @@ pub fn CWErr::supplicant_timeout_err() -> CWErr {
   CWErr(kCWSupplicantTimeoutErr)
 }
 
-///|
 /// Raw value of `CWErr::supplicant_timeout_err()` (usable as a `match` pattern on `.0`).
 pub let kCWSupplicantTimeoutErr : Int64 = -3925L
 
@@ -7218,7 +4677,6 @@ pub fn CWErr::k_cwht_features_not_supported_err() -> CWErr {
   CWErr(kCWHTFeaturesNotSupportedErr)
 }
 
-///|
 /// Raw value of `CWErr::k_cwht_features_not_supported_err()` (usable as a `match` pattern on `.0`).
 pub let kCWHTFeaturesNotSupportedErr : Int64 = -3926L
 
@@ -7228,7 +4686,6 @@ pub fn CWErr::k_cwpco_transition_time_not_supported_err() -> CWErr {
   CWErr(kCWPCOTransitionTimeNotSupportedErr)
 }
 
-///|
 /// Raw value of `CWErr::k_cwpco_transition_time_not_supported_err()` (usable as a `match` pattern on `.0`).
 pub let kCWPCOTransitionTimeNotSupportedErr : Int64 = -3927L
 
@@ -7238,7 +4695,6 @@ pub fn CWErr::reference_not_bound_err() -> CWErr {
   CWErr(kCWReferenceNotBoundErr)
 }
 
-///|
 /// Raw value of `CWErr::reference_not_bound_err()` (usable as a `match` pattern on `.0`).
 pub let kCWReferenceNotBoundErr : Int64 = -3928L
 
@@ -7248,7 +4704,6 @@ pub fn CWErr::k_cwipc_failure_err() -> CWErr {
   CWErr(kCWIPCFailureErr)
 }
 
-///|
 /// Raw value of `CWErr::k_cwipc_failure_err()` (usable as a `match` pattern on `.0`).
 pub let kCWIPCFailureErr : Int64 = -3929L
 
@@ -7258,7 +4713,6 @@ pub fn CWErr::operation_not_permitted_err() -> CWErr {
   CWErr(kCWOperationNotPermittedErr)
 }
 
-///|
 /// Raw value of `CWErr::operation_not_permitted_err()` (usable as a `match` pattern on `.0`).
 pub let kCWOperationNotPermittedErr : Int64 = -3930L
 
@@ -7268,7 +4722,6 @@ pub fn CWErr::err() -> CWErr {
   CWErr(kCWErr)
 }
 
-///|
 /// Raw value of `CWErr::err()` (usable as a `match` pattern on `.0`).
 pub let kCWErr : Int64 = -3931L
 
@@ -7278,7 +4731,6 @@ pub fn CWPHYMode::none() -> CWPHYMode {
   CWPHYMode(kCWPHYModeNone)
 }
 
-///|
 /// Raw value of `CWPHYMode::none()` (usable as a `match` pattern on `.0`).
 pub let kCWPHYModeNone : Int64 = 0L
 
@@ -7288,7 +4740,6 @@ pub fn CWPHYMode::mode11a() -> CWPHYMode {
   CWPHYMode(kCWPHYMode11a)
 }
 
-///|
 /// Raw value of `CWPHYMode::mode11a()` (usable as a `match` pattern on `.0`).
 pub let kCWPHYMode11a : Int64 = 1L
 
@@ -7298,7 +4749,6 @@ pub fn CWPHYMode::mode11b() -> CWPHYMode {
   CWPHYMode(kCWPHYMode11b)
 }
 
-///|
 /// Raw value of `CWPHYMode::mode11b()` (usable as a `match` pattern on `.0`).
 pub let kCWPHYMode11b : Int64 = 2L
 
@@ -7308,7 +4758,6 @@ pub fn CWPHYMode::mode11g() -> CWPHYMode {
   CWPHYMode(kCWPHYMode11g)
 }
 
-///|
 /// Raw value of `CWPHYMode::mode11g()` (usable as a `match` pattern on `.0`).
 pub let kCWPHYMode11g : Int64 = 3L
 
@@ -7318,7 +4767,6 @@ pub fn CWPHYMode::mode11n() -> CWPHYMode {
   CWPHYMode(kCWPHYMode11n)
 }
 
-///|
 /// Raw value of `CWPHYMode::mode11n()` (usable as a `match` pattern on `.0`).
 pub let kCWPHYMode11n : Int64 = 4L
 
@@ -7328,7 +4776,6 @@ pub fn CWPHYMode::mode11ac() -> CWPHYMode {
   CWPHYMode(kCWPHYMode11ac)
 }
 
-///|
 /// Raw value of `CWPHYMode::mode11ac()` (usable as a `match` pattern on `.0`).
 pub let kCWPHYMode11ac : Int64 = 5L
 
@@ -7338,7 +4785,6 @@ pub fn CWPHYMode::mode11ax() -> CWPHYMode {
   CWPHYMode(kCWPHYMode11ax)
 }
 
-///|
 /// Raw value of `CWPHYMode::mode11ax()` (usable as a `match` pattern on `.0`).
 pub let kCWPHYMode11ax : Int64 = 6L
 
@@ -7348,7 +4794,6 @@ pub fn CWPHYMode::mode11be() -> CWPHYMode {
   CWPHYMode(kCWPHYMode11be)
 }
 
-///|
 /// Raw value of `CWPHYMode::mode11be()` (usable as a `match` pattern on `.0`).
 pub let kCWPHYMode11be : Int64 = 7L
 
@@ -7358,7 +4803,6 @@ pub fn CWInterfaceMode::none() -> CWInterfaceMode {
   CWInterfaceMode(kCWInterfaceModeNone)
 }
 
-///|
 /// Raw value of `CWInterfaceMode::none()` (usable as a `match` pattern on `.0`).
 pub let kCWInterfaceModeNone : Int64 = 0L
 
@@ -7368,7 +4812,6 @@ pub fn CWInterfaceMode::station() -> CWInterfaceMode {
   CWInterfaceMode(kCWInterfaceModeStation)
 }
 
-///|
 /// Raw value of `CWInterfaceMode::station()` (usable as a `match` pattern on `.0`).
 pub let kCWInterfaceModeStation : Int64 = 1L
 
@@ -7378,7 +4821,6 @@ pub fn CWInterfaceMode::ibss() -> CWInterfaceMode {
   CWInterfaceMode(kCWInterfaceModeIBSS)
 }
 
-///|
 /// Raw value of `CWInterfaceMode::ibss()` (usable as a `match` pattern on `.0`).
 pub let kCWInterfaceModeIBSS : Int64 = 2L
 
@@ -7388,7 +4830,6 @@ pub fn CWInterfaceMode::host_ap() -> CWInterfaceMode {
   CWInterfaceMode(kCWInterfaceModeHostAP)
 }
 
-///|
 /// Raw value of `CWInterfaceMode::host_ap()` (usable as a `match` pattern on `.0`).
 pub let kCWInterfaceModeHostAP : Int64 = 3L
 
@@ -7398,7 +4839,6 @@ pub fn CWSecurity::none() -> CWSecurity {
   CWSecurity(kCWSecurityNone)
 }
 
-///|
 /// Raw value of `CWSecurity::none()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityNone : Int64 = 0L
 
@@ -7408,7 +4848,6 @@ pub fn CWSecurity::wep() -> CWSecurity {
   CWSecurity(kCWSecurityWEP)
 }
 
-///|
 /// Raw value of `CWSecurity::wep()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWEP : Int64 = 1L
 
@@ -7418,7 +4857,6 @@ pub fn CWSecurity::wpa_personal() -> CWSecurity {
   CWSecurity(kCWSecurityWPAPersonal)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa_personal()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPAPersonal : Int64 = 2L
 
@@ -7428,7 +4866,6 @@ pub fn CWSecurity::wpa_personal_mixed() -> CWSecurity {
   CWSecurity(kCWSecurityWPAPersonalMixed)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa_personal_mixed()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPAPersonalMixed : Int64 = 3L
 
@@ -7438,7 +4875,6 @@ pub fn CWSecurity::wpa2_personal() -> CWSecurity {
   CWSecurity(kCWSecurityWPA2Personal)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa2_personal()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPA2Personal : Int64 = 4L
 
@@ -7448,7 +4884,6 @@ pub fn CWSecurity::personal() -> CWSecurity {
   CWSecurity(kCWSecurityPersonal)
 }
 
-///|
 /// Raw value of `CWSecurity::personal()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityPersonal : Int64 = 5L
 
@@ -7458,7 +4893,6 @@ pub fn CWSecurity::dynamic_wep() -> CWSecurity {
   CWSecurity(kCWSecurityDynamicWEP)
 }
 
-///|
 /// Raw value of `CWSecurity::dynamic_wep()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityDynamicWEP : Int64 = 6L
 
@@ -7468,7 +4902,6 @@ pub fn CWSecurity::wpa_enterprise() -> CWSecurity {
   CWSecurity(kCWSecurityWPAEnterprise)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa_enterprise()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPAEnterprise : Int64 = 7L
 
@@ -7478,7 +4911,6 @@ pub fn CWSecurity::wpa_enterprise_mixed() -> CWSecurity {
   CWSecurity(kCWSecurityWPAEnterpriseMixed)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa_enterprise_mixed()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPAEnterpriseMixed : Int64 = 8L
 
@@ -7488,7 +4920,6 @@ pub fn CWSecurity::wpa2_enterprise() -> CWSecurity {
   CWSecurity(kCWSecurityWPA2Enterprise)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa2_enterprise()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPA2Enterprise : Int64 = 9L
 
@@ -7498,7 +4929,6 @@ pub fn CWSecurity::enterprise() -> CWSecurity {
   CWSecurity(kCWSecurityEnterprise)
 }
 
-///|
 /// Raw value of `CWSecurity::enterprise()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityEnterprise : Int64 = 10L
 
@@ -7508,7 +4938,6 @@ pub fn CWSecurity::wpa3_personal() -> CWSecurity {
   CWSecurity(kCWSecurityWPA3Personal)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa3_personal()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPA3Personal : Int64 = 11L
 
@@ -7518,7 +4947,6 @@ pub fn CWSecurity::wpa3_enterprise() -> CWSecurity {
   CWSecurity(kCWSecurityWPA3Enterprise)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa3_enterprise()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPA3Enterprise : Int64 = 12L
 
@@ -7528,7 +4956,6 @@ pub fn CWSecurity::wpa3_transition() -> CWSecurity {
   CWSecurity(kCWSecurityWPA3Transition)
 }
 
-///|
 /// Raw value of `CWSecurity::wpa3_transition()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityWPA3Transition : Int64 = 13L
 
@@ -7538,7 +4965,6 @@ pub fn CWSecurity::owe() -> CWSecurity {
   CWSecurity(kCWSecurityOWE)
 }
 
-///|
 /// Raw value of `CWSecurity::owe()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityOWE : Int64 = 14L
 
@@ -7548,7 +4974,6 @@ pub fn CWSecurity::owe_transition() -> CWSecurity {
   CWSecurity(kCWSecurityOWETransition)
 }
 
-///|
 /// Raw value of `CWSecurity::owe_transition()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityOWETransition : Int64 = 15L
 
@@ -7558,7 +4983,6 @@ pub fn CWSecurity::unknown() -> CWSecurity {
   CWSecurity(kCWSecurityUnknown)
 }
 
-///|
 /// Raw value of `CWSecurity::unknown()` (usable as a `match` pattern on `.0`).
 pub let kCWSecurityUnknown : Int64 = 9223372036854775807L
 
@@ -7568,7 +4992,6 @@ pub fn CWIBSSModeSecurity::none() -> CWIBSSModeSecurity {
   CWIBSSModeSecurity(kCWIBSSModeSecurityNone)
 }
 
-///|
 /// Raw value of `CWIBSSModeSecurity::none()` (usable as a `match` pattern on `.0`).
 pub let kCWIBSSModeSecurityNone : Int64 = 0L
 
@@ -7578,7 +5001,6 @@ pub fn CWIBSSModeSecurity::wep40() -> CWIBSSModeSecurity {
   CWIBSSModeSecurity(kCWIBSSModeSecurityWEP40)
 }
 
-///|
 /// Raw value of `CWIBSSModeSecurity::wep40()` (usable as a `match` pattern on `.0`).
 pub let kCWIBSSModeSecurityWEP40 : Int64 = 1L
 
@@ -7588,7 +5010,6 @@ pub fn CWIBSSModeSecurity::wep104() -> CWIBSSModeSecurity {
   CWIBSSModeSecurity(kCWIBSSModeSecurityWEP104)
 }
 
-///|
 /// Raw value of `CWIBSSModeSecurity::wep104()` (usable as a `match` pattern on `.0`).
 pub let kCWIBSSModeSecurityWEP104 : Int64 = 2L
 
@@ -7598,7 +5019,6 @@ pub fn CWChannelWidth::unknown() -> CWChannelWidth {
   CWChannelWidth(kCWChannelWidthUnknown)
 }
 
-///|
 /// Raw value of `CWChannelWidth::unknown()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelWidthUnknown : Int64 = 0L
 
@@ -7608,7 +5028,6 @@ pub fn CWChannelWidth::width20_m_hz() -> CWChannelWidth {
   CWChannelWidth(kCWChannelWidth20MHz)
 }
 
-///|
 /// Raw value of `CWChannelWidth::width20_m_hz()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelWidth20MHz : Int64 = 1L
 
@@ -7618,7 +5037,6 @@ pub fn CWChannelWidth::width40_m_hz() -> CWChannelWidth {
   CWChannelWidth(kCWChannelWidth40MHz)
 }
 
-///|
 /// Raw value of `CWChannelWidth::width40_m_hz()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelWidth40MHz : Int64 = 2L
 
@@ -7628,7 +5046,6 @@ pub fn CWChannelWidth::width80_m_hz() -> CWChannelWidth {
   CWChannelWidth(kCWChannelWidth80MHz)
 }
 
-///|
 /// Raw value of `CWChannelWidth::width80_m_hz()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelWidth80MHz : Int64 = 3L
 
@@ -7638,7 +5055,6 @@ pub fn CWChannelWidth::width160_m_hz() -> CWChannelWidth {
   CWChannelWidth(kCWChannelWidth160MHz)
 }
 
-///|
 /// Raw value of `CWChannelWidth::width160_m_hz()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelWidth160MHz : Int64 = 4L
 
@@ -7648,7 +5064,6 @@ pub fn CWChannelBand::unknown() -> CWChannelBand {
   CWChannelBand(kCWChannelBandUnknown)
 }
 
-///|
 /// Raw value of `CWChannelBand::unknown()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelBandUnknown : Int64 = 0L
 
@@ -7658,7 +5073,6 @@ pub fn CWChannelBand::band2_g_hz() -> CWChannelBand {
   CWChannelBand(kCWChannelBand2GHz)
 }
 
-///|
 /// Raw value of `CWChannelBand::band2_g_hz()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelBand2GHz : Int64 = 1L
 
@@ -7668,7 +5082,6 @@ pub fn CWChannelBand::band5_g_hz() -> CWChannelBand {
   CWChannelBand(kCWChannelBand5GHz)
 }
 
-///|
 /// Raw value of `CWChannelBand::band5_g_hz()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelBand5GHz : Int64 = 2L
 
@@ -7678,7 +5091,6 @@ pub fn CWChannelBand::band6_g_hz() -> CWChannelBand {
   CWChannelBand(kCWChannelBand6GHz)
 }
 
-///|
 /// Raw value of `CWChannelBand::band6_g_hz()` (usable as a `match` pattern on `.0`).
 pub let kCWChannelBand6GHz : Int64 = 3L
 
@@ -7718,7 +5130,6 @@ pub fn CWKeychainDomain::none() -> CWKeychainDomain {
   CWKeychainDomain(kCWKeychainDomainNone)
 }
 
-///|
 /// Raw value of `CWKeychainDomain::none()` (usable as a `match` pattern on `.0`).
 pub let kCWKeychainDomainNone : Int64 = 0L
 
@@ -7728,7 +5139,6 @@ pub fn CWKeychainDomain::user() -> CWKeychainDomain {
   CWKeychainDomain(kCWKeychainDomainUser)
 }
 
-///|
 /// Raw value of `CWKeychainDomain::user()` (usable as a `match` pattern on `.0`).
 pub let kCWKeychainDomainUser : Int64 = 1L
 
@@ -7738,7 +5148,6 @@ pub fn CWKeychainDomain::system() -> CWKeychainDomain {
   CWKeychainDomain(kCWKeychainDomainSystem)
 }
 
-///|
 /// Raw value of `CWKeychainDomain::system()` (usable as a `match` pattern on `.0`).
 pub let kCWKeychainDomainSystem : Int64 = 2L
 
@@ -7748,7 +5157,6 @@ pub fn CWEventType::none() -> CWEventType {
   CWEventType(CWEventTypeNone)
 }
 
-///|
 /// Raw value of `CWEventType::none()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeNone : Int64 = 0L
 
@@ -7758,7 +5166,6 @@ pub fn CWEventType::power_did_change() -> CWEventType {
   CWEventType(CWEventTypePowerDidChange)
 }
 
-///|
 /// Raw value of `CWEventType::power_did_change()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypePowerDidChange : Int64 = 1L
 
@@ -7768,7 +5175,6 @@ pub fn CWEventType::ssid_did_change() -> CWEventType {
   CWEventType(CWEventTypeSSIDDidChange)
 }
 
-///|
 /// Raw value of `CWEventType::ssid_did_change()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeSSIDDidChange : Int64 = 2L
 
@@ -7778,7 +5184,6 @@ pub fn CWEventType::bssid_did_change() -> CWEventType {
   CWEventType(CWEventTypeBSSIDDidChange)
 }
 
-///|
 /// Raw value of `CWEventType::bssid_did_change()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeBSSIDDidChange : Int64 = 3L
 
@@ -7788,7 +5193,6 @@ pub fn CWEventType::country_code_did_change() -> CWEventType {
   CWEventType(CWEventTypeCountryCodeDidChange)
 }
 
-///|
 /// Raw value of `CWEventType::country_code_did_change()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeCountryCodeDidChange : Int64 = 4L
 
@@ -7798,7 +5202,6 @@ pub fn CWEventType::link_did_change() -> CWEventType {
   CWEventType(CWEventTypeLinkDidChange)
 }
 
-///|
 /// Raw value of `CWEventType::link_did_change()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeLinkDidChange : Int64 = 5L
 
@@ -7808,7 +5211,6 @@ pub fn CWEventType::link_quality_did_change() -> CWEventType {
   CWEventType(CWEventTypeLinkQualityDidChange)
 }
 
-///|
 /// Raw value of `CWEventType::link_quality_did_change()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeLinkQualityDidChange : Int64 = 6L
 
@@ -7818,7 +5220,6 @@ pub fn CWEventType::mode_did_change() -> CWEventType {
   CWEventType(CWEventTypeModeDidChange)
 }
 
-///|
 /// Raw value of `CWEventType::mode_did_change()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeModeDidChange : Int64 = 7L
 
@@ -7828,7 +5229,6 @@ pub fn CWEventType::scan_cache_updated() -> CWEventType {
   CWEventType(CWEventTypeScanCacheUpdated)
 }
 
-///|
 /// Raw value of `CWEventType::scan_cache_updated()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeScanCacheUpdated : Int64 = 8L
 
@@ -7838,7 +5238,6 @@ pub fn CWEventType::bt_coex_stats() -> CWEventType {
   CWEventType(CWEventTypeBtCoexStats)
 }
 
-///|
 /// Raw value of `CWEventType::bt_coex_stats()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeBtCoexStats : Int64 = 9L
 
@@ -7848,7 +5247,6 @@ pub fn CWEventType::unknown() -> CWEventType {
   CWEventType(CWEventTypeUnknown)
 }
 
-///|
 /// Raw value of `CWEventType::unknown()` (usable as a `match` pattern on `.0`).
 pub const CWEventTypeUnknown : Int64 = 9223372036854775807L
 
@@ -7857,12 +5255,7 @@ pub const CWEventTypeUnknown : Int64 = 9223372036854775807L
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwerrordomain
 pub fn cw_error_domain() -> String? {
-  @Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWErrorDomain")).map(fn(
-      objc2_s,
-    ) {
-      @Objc2Runtime.nsstring_to_string(objc2_s.as_object())
-    },
-  )
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWErrorDomain"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7873,9 +5266,7 @@ pub fn cw_error_domain() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwpowerdidchangenotification
 pub fn cw_power_did_change_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWPowerDidChangeNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWPowerDidChangeNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7886,9 +5277,7 @@ pub fn cw_power_did_change_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwssiddidchangenotification
 pub fn cwssid_did_change_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWSSIDDidChangeNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWSSIDDidChangeNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7899,9 +5288,7 @@ pub fn cwssid_did_change_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwbssiddidchangenotification
 pub fn cwbssid_did_change_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWBSSIDDidChangeNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWBSSIDDidChangeNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7912,9 +5299,7 @@ pub fn cwbssid_did_change_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwlinkdidchangenotification
 pub fn cw_link_did_change_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWLinkDidChangeNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWLinkDidChangeNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7925,9 +5310,7 @@ pub fn cw_link_did_change_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmodedidchangenotification
 pub fn cw_mode_did_change_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWModeDidChangeNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWModeDidChangeNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7938,9 +5321,7 @@ pub fn cw_mode_did_change_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwcountrycodedidchangenotification
 pub fn cw_country_code_did_change_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWCountryCodeDidChangeNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWCountryCodeDidChangeNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7951,9 +5332,7 @@ pub fn cw_country_code_did_change_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwscancachedidupdatenotification
 pub fn cw_scan_cache_did_update_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWScanCacheDidUpdateNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWScanCacheDidUpdateNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7964,9 +5343,7 @@ pub fn cw_scan_cache_did_update_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwlinkqualitydidchangenotification
 pub fn cw_link_quality_did_change_notification() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWLinkQualityDidChangeNotification"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWLinkQualityDidChangeNotification"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7976,9 +5353,7 @@ pub fn cw_link_quality_did_change_notification() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwlinkqualitynotificationrssikey
 pub fn cw_link_quality_notification_rssi_key() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWLinkQualityNotificationRSSIKey"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWLinkQualityNotificationRSSIKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
@@ -7988,20 +5363,13 @@ pub fn cw_link_quality_notification_rssi_key() -> String? {
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwlinkqualitynotificationtransmitratekey
 pub fn cw_link_quality_notification_transmit_rate_key() -> String? {
-  @Foundation.NSString::adopt(
-    @Objc2Runtime.symbol_id_raw(b"CWLinkQualityNotificationTransmitRateKey"),
-  ).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
+  (@Foundation.NSString::adopt(@Objc2Runtime.symbol_id_raw(b"CWLinkQualityNotificationTransmitRateKey"))).map(fn(objc2_s) { @Objc2Runtime.nsstring_to_string(objc2_s.as_object()) })
 }
 
 ///|
 #borrow(ssid, password)
-extern "C" fn objc2_ffi_cw_keychain_find_wi_fi_password(
-  domain : Int64,
-  ssid : Object,
-  password : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_CWKeychainFindWiFiPassword"
+extern "C" fn objc2_ffi_cw_keychain_find_wi_fi_password(domain : Int64, ssid : Object, password : @Objc2Runtime.Ptr) -> Int32 = "objc2_CWKeychainFindWiFiPassword"
 
-///|
 /// Parameters:
 /// - `domain`
 ///   The keychain domain, which determines which keychain will be used.
@@ -8020,19 +5388,9 @@ extern "C" fn objc2_ffi_cw_keychain_find_wi_fi_password(
 /// Finds and returns (by reference) the password for the specified SSID and keychain domain.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainfindwifipassword(_:_:_:)
-pub fn cw_keychain_find_wi_fi_password_status(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  password : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_find_wi_fi_password_status", b"CWKeychainFindWiFiPassword",
-  )
-  objc2_ffi_cw_keychain_find_wi_fi_password(
-    @Objc2Runtime.enum_to_i64(domain),
-    ssid.as_object(),
-    password,
-  )
+pub fn cw_keychain_find_wi_fi_password_status(domain : CWKeychainDomain, ssid : @Foundation.NSData, password : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cw_keychain_find_wi_fi_password_status", b"CWKeychainFindWiFiPassword")
+  objc2_ffi_cw_keychain_find_wi_fi_password(@Objc2Runtime.enum_to_i64(domain), ssid.as_object(), password)
 }
 
 ///|
@@ -8056,29 +5414,15 @@ pub fn cw_keychain_find_wi_fi_password_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainfindwifipassword(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_find_wi_fi_password_status` returns the raw code.
-pub fn cw_keychain_find_wi_fi_password(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  password : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_find_wi_fi_password", b"CWKeychainFindWiFiPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_find_wi_fi_password_status(domain, ssid, password),
-  )
+pub fn cw_keychain_find_wi_fi_password(domain : CWKeychainDomain, ssid : @Foundation.NSData, password : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("cw_keychain_find_wi_fi_password", b"CWKeychainFindWiFiPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_find_wi_fi_password_status(domain, ssid, password))
 }
 
 ///|
 #borrow(ssid, password)
-extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_password(
-  domain : Int64,
-  ssid : Object,
-  password : Object,
-) -> Int32 = "objc2_CWKeychainSetWiFiPassword"
+extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_password(domain : Int64, ssid : Object, password : Object) -> Int32 = "objc2_CWKeychainSetWiFiPassword"
 
-///|
 /// Parameters:
 /// - `domain`
 ///   The keychain domain, which determines which keychain will be used.
@@ -8096,20 +5440,10 @@ extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_password(
 /// Sets the Wi-Fi network keychain password for the specified SSID and keychain domain.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainsetwifipassword(_:_:_:)
-pub fn[S : @Foundation.ToNSString] cw_keychain_set_wi_fi_password_status(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  password : S,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @Foundation.ToNSString] cw_keychain_set_wi_fi_password_status(domain : CWKeychainDomain, ssid : @Foundation.NSData, password : S) -> Int32 raise @Objc2Runtime.CocoaError {
   let password = password.to_nsstring()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_wi_fi_password_status", b"CWKeychainSetWiFiPassword",
-  )
-  objc2_ffi_cw_keychain_set_wi_fi_password(
-    @Objc2Runtime.enum_to_i64(domain),
-    ssid.as_object(),
-    password.as_object(),
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_set_wi_fi_password_status", b"CWKeychainSetWiFiPassword")
+  objc2_ffi_cw_keychain_set_wi_fi_password(@Objc2Runtime.enum_to_i64(domain), ssid.as_object(), password.as_object())
 }
 
 ///|
@@ -8132,29 +5466,16 @@ pub fn[S : @Foundation.ToNSString] cw_keychain_set_wi_fi_password_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainsetwifipassword(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_set_wi_fi_password_status` returns the raw code.
-pub fn[S : @Foundation.ToNSString] cw_keychain_set_wi_fi_password(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  password : S,
-) -> Unit raise {
+pub fn[S : @Foundation.ToNSString] cw_keychain_set_wi_fi_password(domain : CWKeychainDomain, ssid : @Foundation.NSData, password : S) -> Unit raise {
   let password = password.to_nsstring()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_wi_fi_password", b"CWKeychainSetWiFiPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_set_wi_fi_password_status(domain, ssid, password),
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_set_wi_fi_password", b"CWKeychainSetWiFiPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_set_wi_fi_password_status(domain, ssid, password))
 }
 
 ///|
 #borrow(ssid)
-extern "C" fn objc2_ffi_cw_keychain_delete_wi_fi_password(
-  domain : Int64,
-  ssid : Object,
-) -> Int32 = "objc2_CWKeychainDeleteWiFiPassword"
+extern "C" fn objc2_ffi_cw_keychain_delete_wi_fi_password(domain : Int64, ssid : Object) -> Int32 = "objc2_CWKeychainDeleteWiFiPassword"
 
-///|
 /// Parameters:
 /// - `domain`
 ///   The keychain domain, which determines which keychain will be used.
@@ -8169,17 +5490,9 @@ extern "C" fn objc2_ffi_cw_keychain_delete_wi_fi_password(
 /// Deletes the password for the specified SSID and keychain domain.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaindeletewifipassword(_:_:)
-pub fn cw_keychain_delete_wi_fi_password_status(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_delete_wi_fi_password_status", b"CWKeychainDeleteWiFiPassword",
-  )
-  objc2_ffi_cw_keychain_delete_wi_fi_password(
-    @Objc2Runtime.enum_to_i64(domain),
-    ssid.as_object(),
-  )
+pub fn cw_keychain_delete_wi_fi_password_status(domain : CWKeychainDomain, ssid : @Foundation.NSData) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cw_keychain_delete_wi_fi_password_status", b"CWKeychainDeleteWiFiPassword")
+  objc2_ffi_cw_keychain_delete_wi_fi_password(@Objc2Runtime.enum_to_i64(domain), ssid.as_object())
 }
 
 ///|
@@ -8199,29 +5512,15 @@ pub fn cw_keychain_delete_wi_fi_password_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaindeletewifipassword(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_delete_wi_fi_password_status` returns the raw code.
-pub fn cw_keychain_delete_wi_fi_password(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_delete_wi_fi_password", b"CWKeychainDeleteWiFiPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_delete_wi_fi_password_status(domain, ssid),
-  )
+pub fn cw_keychain_delete_wi_fi_password(domain : CWKeychainDomain, ssid : @Foundation.NSData) -> Unit raise {
+  @Objc2Runtime.require_symbol("cw_keychain_delete_wi_fi_password", b"CWKeychainDeleteWiFiPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_delete_wi_fi_password_status(domain, ssid))
 }
 
 ///|
 #borrow(ssid, username, password)
-extern "C" fn objc2_ffi_cw_keychain_find_wi_fi_eap_username_and_password(
-  domain : Int64,
-  ssid : Object,
-  username : @Objc2Runtime.Ptr,
-  password : @Objc2Runtime.Ptr,
-) -> Int32 = "objc2_CWKeychainFindWiFiEAPUsernameAndPassword"
+extern "C" fn objc2_ffi_cw_keychain_find_wi_fi_eap_username_and_password(domain : Int64, ssid : Object, username : @Objc2Runtime.Ptr, password : @Objc2Runtime.Ptr) -> Int32 = "objc2_CWKeychainFindWiFiEAPUsernameAndPassword"
 
-///|
 /// Parameters:
 /// - `domain`
 ///   The keychain domain, which determines which keychain will be used.
@@ -8244,21 +5543,9 @@ extern "C" fn objc2_ffi_cw_keychain_find_wi_fi_eap_username_and_password(
 /// Finds and returns the 802.1X username and password stored for the specified SSID and keychain domain.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainfindwifieapusernameandpassword(_:_:_:_:)
-pub fn cw_keychain_find_wi_fi_eap_username_and_password_status(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  username : @Objc2Runtime.Ptr,
-  password : @Objc2Runtime.Ptr,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_find_wi_fi_eap_username_and_password_status", b"CWKeychainFindWiFiEAPUsernameAndPassword",
-  )
-  objc2_ffi_cw_keychain_find_wi_fi_eap_username_and_password(
-    @Objc2Runtime.enum_to_i64(domain),
-    ssid.as_object(),
-    username,
-    password,
-  )
+pub fn cw_keychain_find_wi_fi_eap_username_and_password_status(domain : CWKeychainDomain, ssid : @Foundation.NSData, username : @Objc2Runtime.Ptr, password : @Objc2Runtime.Ptr) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cw_keychain_find_wi_fi_eap_username_and_password_status", b"CWKeychainFindWiFiEAPUsernameAndPassword")
+  objc2_ffi_cw_keychain_find_wi_fi_eap_username_and_password(@Objc2Runtime.enum_to_i64(domain), ssid.as_object(), username, password)
 }
 
 ///|
@@ -8286,33 +5573,15 @@ pub fn cw_keychain_find_wi_fi_eap_username_and_password_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainfindwifieapusernameandpassword(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_find_wi_fi_eap_username_and_password_status` returns the raw code.
-pub fn cw_keychain_find_wi_fi_eap_username_and_password(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  username : @Objc2Runtime.Ptr,
-  password : @Objc2Runtime.Ptr,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_find_wi_fi_eap_username_and_password", b"CWKeychainFindWiFiEAPUsernameAndPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_find_wi_fi_eap_username_and_password_status(
-      domain, ssid, username, password,
-    ),
-  )
+pub fn cw_keychain_find_wi_fi_eap_username_and_password(domain : CWKeychainDomain, ssid : @Foundation.NSData, username : @Objc2Runtime.Ptr, password : @Objc2Runtime.Ptr) -> Unit raise {
+  @Objc2Runtime.require_symbol("cw_keychain_find_wi_fi_eap_username_and_password", b"CWKeychainFindWiFiEAPUsernameAndPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_find_wi_fi_eap_username_and_password_status(domain, ssid, username, password))
 }
 
 ///|
 #borrow(ssid, username, password)
-extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_eap_username_and_password(
-  domain : Int64,
-  ssid : Object,
-  username : Object,
-  password : Object,
-) -> Int32 = "objc2_CWKeychainSetWiFiEAPUsernameAndPassword"
+extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_eap_username_and_password(domain : Int64, ssid : Object, username : Object, password : Object) -> Int32 = "objc2_CWKeychainSetWiFiEAPUsernameAndPassword"
 
-///|
 /// Parameters:
 /// - `domain`
 ///   The keychain domain, which determines which keychain will be used.
@@ -8333,21 +5602,9 @@ extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_eap_username_and_password(
 /// Sets the 802.1X username and password for the specified SSID and keychain domain.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainsetwifieapusernameandpassword(_:_:_:_:)
-pub fn cw_keychain_set_wi_fi_eap_username_and_password_status(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  username : @Foundation.NSString?,
-  password : @Foundation.NSString?,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_wi_fi_eap_username_and_password_status", b"CWKeychainSetWiFiEAPUsernameAndPassword",
-  )
-  objc2_ffi_cw_keychain_set_wi_fi_eap_username_and_password(
-    @Objc2Runtime.enum_to_i64(domain),
-    ssid.as_object(),
-    @Objc2Runtime.object_or_none(username.map(fn(x) { x.as_object() })),
-    @Objc2Runtime.object_or_none(password.map(fn(x) { x.as_object() })),
-  )
+pub fn cw_keychain_set_wi_fi_eap_username_and_password_status(domain : CWKeychainDomain, ssid : @Foundation.NSData, username : @Foundation.NSString?, password : @Foundation.NSString?) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cw_keychain_set_wi_fi_eap_username_and_password_status", b"CWKeychainSetWiFiEAPUsernameAndPassword")
+  objc2_ffi_cw_keychain_set_wi_fi_eap_username_and_password(@Objc2Runtime.enum_to_i64(domain), ssid.as_object(), @Objc2Runtime.object_or_none(username.map(fn(x) { x.as_object() })), @Objc2Runtime.object_or_none(password.map(fn(x) { x.as_object() })))
 }
 
 ///|
@@ -8373,31 +5630,15 @@ pub fn cw_keychain_set_wi_fi_eap_username_and_password_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainsetwifieapusernameandpassword(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_set_wi_fi_eap_username_and_password_status` returns the raw code.
-pub fn cw_keychain_set_wi_fi_eap_username_and_password(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  username : @Foundation.NSString?,
-  password : @Foundation.NSString?,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_wi_fi_eap_username_and_password", b"CWKeychainSetWiFiEAPUsernameAndPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_set_wi_fi_eap_username_and_password_status(
-      domain, ssid, username, password,
-    ),
-  )
+pub fn cw_keychain_set_wi_fi_eap_username_and_password(domain : CWKeychainDomain, ssid : @Foundation.NSData, username : @Foundation.NSString?, password : @Foundation.NSString?) -> Unit raise {
+  @Objc2Runtime.require_symbol("cw_keychain_set_wi_fi_eap_username_and_password", b"CWKeychainSetWiFiEAPUsernameAndPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_set_wi_fi_eap_username_and_password_status(domain, ssid, username, password))
 }
 
 ///|
 #borrow(ssid)
-extern "C" fn objc2_ffi_cw_keychain_delete_wi_fi_eap_username_and_password(
-  domain : Int64,
-  ssid : Object,
-) -> Int32 = "objc2_CWKeychainDeleteWiFiEAPUsernameAndPassword"
+extern "C" fn objc2_ffi_cw_keychain_delete_wi_fi_eap_username_and_password(domain : Int64, ssid : Object) -> Int32 = "objc2_CWKeychainDeleteWiFiEAPUsernameAndPassword"
 
-///|
 /// Parameters:
 /// - `domain`
 ///   The keychain domain, which determines which keychain will be used.
@@ -8412,17 +5653,9 @@ extern "C" fn objc2_ffi_cw_keychain_delete_wi_fi_eap_username_and_password(
 /// Deletes the 802.1X username and password for the specified SSID and keychain domain.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaindeletewifieapusernameandpassword(_:_:)
-pub fn cw_keychain_delete_wi_fi_eap_username_and_password_status(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_delete_wi_fi_eap_username_and_password_status", b"CWKeychainDeleteWiFiEAPUsernameAndPassword",
-  )
-  objc2_ffi_cw_keychain_delete_wi_fi_eap_username_and_password(
-    @Objc2Runtime.enum_to_i64(domain),
-    ssid.as_object(),
-  )
+pub fn cw_keychain_delete_wi_fi_eap_username_and_password_status(domain : CWKeychainDomain, ssid : @Foundation.NSData) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cw_keychain_delete_wi_fi_eap_username_and_password_status", b"CWKeychainDeleteWiFiEAPUsernameAndPassword")
+  objc2_ffi_cw_keychain_delete_wi_fi_eap_username_and_password(@Objc2Runtime.enum_to_i64(domain), ssid.as_object())
 }
 
 ///|
@@ -8442,27 +5675,15 @@ pub fn cw_keychain_delete_wi_fi_eap_username_and_password_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaindeletewifieapusernameandpassword(_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_delete_wi_fi_eap_username_and_password_status` returns the raw code.
-pub fn cw_keychain_delete_wi_fi_eap_username_and_password(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_delete_wi_fi_eap_username_and_password", b"CWKeychainDeleteWiFiEAPUsernameAndPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_delete_wi_fi_eap_username_and_password_status(domain, ssid),
-  )
+pub fn cw_keychain_delete_wi_fi_eap_username_and_password(domain : CWKeychainDomain, ssid : @Foundation.NSData) -> Unit raise {
+  @Objc2Runtime.require_symbol("cw_keychain_delete_wi_fi_eap_username_and_password", b"CWKeychainDeleteWiFiEAPUsernameAndPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_delete_wi_fi_eap_username_and_password_status(domain, ssid))
 }
 
 ///|
 #borrow(ssid)
-extern "C" fn objc2_ffi_cw_keychain_copy_wi_fi_eap_identity(
-  domain : Int64,
-  ssid : Object,
-) -> @Security.SecIdentity = "objc2_CWKeychainCopyWiFiEAPIdentity"
+extern "C" fn objc2_ffi_cw_keychain_copy_wi_fi_eap_identity(domain : Int64, ssid : Object) -> @Security.SecIdentity = "objc2_CWKeychainCopyWiFiEAPIdentity"
 
-///|
 /// Parameters:
 /// - `domain`
 ///   The keychain domain, which determines which keychain will be used.
@@ -8481,27 +5702,14 @@ extern "C" fn objc2_ffi_cw_keychain_copy_wi_fi_eap_identity(
 /// Finds and returns the identity stored for the specified SSID and keychain domain.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopywifieapidentity(_:_:_:)
-fn objc2_st_cw_keychain_copy_wi_fi_eap_identity(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cw_keychain_copy_wi_fi_eap_identity(
-      @Objc2Runtime.enum_to_i64(domain),
-      ssid.as_object(),
-    ),
-  )
+fn objc2_st_cw_keychain_copy_wi_fi_eap_identity(domain : CWKeychainDomain, ssid : @Foundation.NSData) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cw_keychain_copy_wi_fi_eap_identity(@Objc2Runtime.enum_to_i64(domain), ssid.as_object()))
 }
 
 ///|
 /// Raw form of `cw_keychain_copy_wi_fi_eap_identity`: the `OSStatus` (0 = success) and the result.
-pub fn cw_keychain_copy_wi_fi_eap_identity_status(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-) -> (Int32, @Objc2Runtime.CFRetained[@Security.SecIdentity]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_wi_fi_eap_identity_status", b"CWKeychainCopyWiFiEAPIdentity",
-  )
+pub fn cw_keychain_copy_wi_fi_eap_identity_status(domain : CWKeychainDomain, ssid : @Foundation.NSData) -> (Int, @Objc2Runtime.CFRetained[@Security.SecIdentity]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cw_keychain_copy_wi_fi_eap_identity_status", b"CWKeychainCopyWiFiEAPIdentity")
   let objc2_v = objc2_st_cw_keychain_copy_wi_fi_eap_identity(domain, ssid)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8527,29 +5735,17 @@ pub fn cw_keychain_copy_wi_fi_eap_identity_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopywifieapidentity(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_copy_wi_fi_eap_identity_status` returns the raw code.
-pub fn cw_keychain_copy_wi_fi_eap_identity(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? raise {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_wi_fi_eap_identity", b"CWKeychainCopyWiFiEAPIdentity",
-  )
-  let (objc2_s, objc2_v) = cw_keychain_copy_wi_fi_eap_identity_status(
-    domain, ssid,
-  )
+pub fn cw_keychain_copy_wi_fi_eap_identity(domain : CWKeychainDomain, ssid : @Foundation.NSData) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? raise {
+  @Objc2Runtime.require_symbol("cw_keychain_copy_wi_fi_eap_identity", b"CWKeychainCopyWiFiEAPIdentity")
+  let (objc2_s, objc2_v) = cw_keychain_copy_wi_fi_eap_identity_status(domain, ssid)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(ssid, identity)
-extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_eap_identity(
-  domain : Int64,
-  ssid : Object,
-  identity : @Security.SecIdentity,
-) -> Int32 = "objc2_CWKeychainSetWiFiEAPIdentity"
+extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_eap_identity(domain : Int64, ssid : Object, identity : @Security.SecIdentity) -> Int32 = "objc2_CWKeychainSetWiFiEAPIdentity"
 
-///|
 /// Parameters:
 /// - `domain`
 ///   The keychain domain, which determines which keychain will be used.
@@ -8568,23 +5764,13 @@ extern "C" fn objc2_ffi_cw_keychain_set_wi_fi_eap_identity(
 /// Associates an identity to the specified SSID and keychain domain.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainsetwifieapidentity(_:_:_:)
-pub fn cw_keychain_set_wi_fi_eap_identity_status(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  identity : @Security.SecIdentity?,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_wi_fi_eap_identity_status", b"CWKeychainSetWiFiEAPIdentity",
-  )
+pub fn cw_keychain_set_wi_fi_eap_identity_status(domain : CWKeychainDomain, ssid : @Foundation.NSData, identity : @Security.SecIdentity?) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cw_keychain_set_wi_fi_eap_identity_status", b"CWKeychainSetWiFiEAPIdentity")
   let objc2_identity_raw = match identity {
     Some(v) => v
     None => @Security.null_secidentity()
   }
-  objc2_ffi_cw_keychain_set_wi_fi_eap_identity(
-    @Objc2Runtime.enum_to_i64(domain),
-    ssid.as_object(),
-    objc2_identity_raw,
-  )
+  objc2_ffi_cw_keychain_set_wi_fi_eap_identity(@Objc2Runtime.enum_to_i64(domain), ssid.as_object(), objc2_identity_raw)
 }
 
 ///|
@@ -8608,24 +5794,14 @@ pub fn cw_keychain_set_wi_fi_eap_identity_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainsetwifieapidentity(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_set_wi_fi_eap_identity_status` returns the raw code.
-pub fn cw_keychain_set_wi_fi_eap_identity(
-  domain : CWKeychainDomain,
-  ssid : @Foundation.NSData,
-  identity : @Security.SecIdentity?,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_wi_fi_eap_identity", b"CWKeychainSetWiFiEAPIdentity",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_set_wi_fi_eap_identity_status(domain, ssid, identity),
-  )
+pub fn cw_keychain_set_wi_fi_eap_identity(domain : CWKeychainDomain, ssid : @Foundation.NSData, identity : @Security.SecIdentity?) -> Unit raise {
+  @Objc2Runtime.require_symbol("cw_keychain_set_wi_fi_eap_identity", b"CWKeychainSetWiFiEAPIdentity")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_set_wi_fi_eap_identity_status(domain, ssid, identity))
 }
 
 ///|
 extern "C" fn objc2_ffi_cw_keychain_copy_eap_identity_list() -> @CoreFoundation.CFArray = "objc2_CWKeychainCopyEAPIdentityList"
 
-///|
 /// Parameters:
 /// - `identityList`
 ///   A CFArrayRef passed by reference, which upon return will be populated with a list of SecIdentityRef objects.
@@ -8638,23 +5814,14 @@ extern "C" fn objc2_ffi_cw_keychain_copy_eap_identity_list() -> @CoreFoundation.
 /// Finds and returns all available identities.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopyeapidentitylist(_:)
-fn objc2_st_cw_keychain_copy_eap_identity_list() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cw_keychain_copy_eap_identity_list(),
-  )
+fn objc2_st_cw_keychain_copy_eap_identity_list() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cw_keychain_copy_eap_identity_list())
 }
 
 ///|
 /// Raw form of `cw_keychain_copy_eap_identity_list`: the `OSStatus` (0 = success) and the result.
-pub fn cw_keychain_copy_eap_identity_list_status() -> (
-  Int32,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?,
-) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_eap_identity_list_status", b"CWKeychainCopyEAPIdentityList",
-  )
+pub fn cw_keychain_copy_eap_identity_list_status() -> (Int, @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cw_keychain_copy_eap_identity_list_status", b"CWKeychainCopyEAPIdentityList")
   let objc2_v = objc2_st_cw_keychain_copy_eap_identity_list()
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8674,12 +5841,8 @@ pub fn cw_keychain_copy_eap_identity_list_status() -> (
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopyeapidentitylist(_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_copy_eap_identity_list_status` returns the raw code.
-pub fn cw_keychain_copy_eap_identity_list() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? raise {
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_eap_identity_list", b"CWKeychainCopyEAPIdentityList",
-  )
+pub fn cw_keychain_copy_eap_identity_list() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise {
+  @Objc2Runtime.require_symbol("cw_keychain_copy_eap_identity_list", b"CWKeychainCopyEAPIdentityList")
   let (objc2_s, objc2_v) = cw_keychain_copy_eap_identity_list_status()
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -8687,16 +5850,10 @@ pub fn cw_keychain_copy_eap_identity_list() -> @Objc2Runtime.CFRetained[
 
 ///|
 #borrow(ssid_data)
-extern "C" fn objc2_multi_cw_keychain_copy_eap_username_and_password(
-  ssid_data : @CoreFoundation.CFData,
-) -> @CoreFoundation.CFString = "objc2_CWKeychainCopyEAPUsernameAndPassword"
+extern "C" fn objc2_multi_cw_keychain_copy_eap_username_and_password(ssid_data : @CoreFoundation.CFData) -> @CoreFoundation.CFString = "objc2_CWKeychainCopyEAPUsernameAndPassword"
 
-///|
-extern "C" fn objc2_lane_cw_keychain_copy_eap_username_and_password_1(
-  idx : Int32,
-) -> @CoreFoundation.CFString = "objc2_lane_ptr"
+extern "C" fn objc2_lane_cw_keychain_copy_eap_username_and_password_1(idx : Int) -> @CoreFoundation.CFString = "objc2_lane_ptr"
 
-///|
 /// Parameters:
 /// - `ssidData`
 ///   The service set identifier (SSID) which is used to uniquely identify the keychain item.
@@ -8719,34 +5876,17 @@ extern "C" fn objc2_lane_cw_keychain_copy_eap_username_and_password_1(
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopyeapusernameandpassword
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_username_and_password(
-  ssid_data : S,
-) -> (
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?,
-  @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?,
-) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_username_and_password(ssid_data : S) -> (@Objc2Runtime.CFRetained[@CoreFoundation.CFString]?, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?) raise @Objc2Runtime.CocoaError {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_eap_username_and_password", b"CWKeychainCopyEAPUsernameAndPassword",
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_copy_eap_username_and_password", b"CWKeychainCopyEAPUsernameAndPassword")
   let r0 = objc2_multi_cw_keychain_copy_eap_username_and_password(ssid_data)
-  (
-    @Objc2Runtime.CFRetained::adopt(r0),
-    @Objc2Runtime.CFRetained::adopt(
-      objc2_lane_cw_keychain_copy_eap_username_and_password_1(1),
-    ),
-  )
+  (@Objc2Runtime.CFRetained::adopt(r0), @Objc2Runtime.CFRetained::adopt(objc2_lane_cw_keychain_copy_eap_username_and_password_1(1)))
 }
 
 ///|
 #borrow(ssid_data, username, password)
-extern "C" fn objc2_ffi_cw_keychain_set_eap_username_and_password(
-  ssid_data : @CoreFoundation.CFData,
-  username : @CoreFoundation.CFString,
-  password : @CoreFoundation.CFString,
-) -> Int32 = "objc2_CWKeychainSetEAPUsernameAndPassword"
+extern "C" fn objc2_ffi_cw_keychain_set_eap_username_and_password(ssid_data : @CoreFoundation.CFData, username : @CoreFoundation.CFString, password : @CoreFoundation.CFString) -> Int32 = "objc2_CWKeychainSetEAPUsernameAndPassword"
 
-///|
 /// Parameters:
 /// - `ssidData`
 ///   The service set identifier (SSID) which is used to uniquely identify the keychain item.
@@ -8767,15 +5907,9 @@ extern "C" fn objc2_ffi_cw_keychain_set_eap_username_and_password(
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainseteapusernameandpassword
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password_status(
-  ssid_data : S,
-  username : @CoreFoundation.CFString?,
-  password : @CoreFoundation.CFString?,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password_status(ssid_data : S, username : @CoreFoundation.CFString?, password : @CoreFoundation.CFString?) -> Int32 raise @Objc2Runtime.CocoaError {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_eap_username_and_password_status", b"CWKeychainSetEAPUsernameAndPassword",
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_set_eap_username_and_password_status", b"CWKeychainSetEAPUsernameAndPassword")
   let objc2_username_raw = match username {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
@@ -8784,9 +5918,7 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password_s
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_cw_keychain_set_eap_username_and_password(
-    ssid_data, objc2_username_raw, objc2_password_raw,
-  )
+  objc2_ffi_cw_keychain_set_eap_username_and_password(ssid_data, objc2_username_raw, objc2_password_raw)
 }
 
 ///|
@@ -8812,28 +5944,15 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password_s
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainseteapusernameandpassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_set_eap_username_and_password_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password(
-  ssid_data : S,
-  username : @CoreFoundation.CFString?,
-  password : @CoreFoundation.CFString?,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_username_and_password(ssid_data : S, username : @CoreFoundation.CFString?, password : @CoreFoundation.CFString?) -> Unit raise {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_eap_username_and_password", b"CWKeychainSetEAPUsernameAndPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_set_eap_username_and_password_status(
-      ssid_data, username, password,
-    ),
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_set_eap_username_and_password", b"CWKeychainSetEAPUsernameAndPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_set_eap_username_and_password_status(ssid_data, username, password))
 }
 
 ///|
 #borrow(ssid_data)
-extern "C" fn objc2_cfp_cw_keychain_delete_eap_username_and_password_status(
-  ssid_data : @CoreFoundation.CFData,
-) -> Int32 = "objc2_CWKeychainDeleteEAPUsernameAndPassword"
+extern "C" fn objc2_cfp_cw_keychain_delete_eap_username_and_password_status(ssid_data : @CoreFoundation.CFData) -> Int32 = "objc2_CWKeychainDeleteEAPUsernameAndPassword"
 
 ///|
 /// Parameters:
@@ -8850,35 +5969,23 @@ extern "C" fn objc2_cfp_cw_keychain_delete_eap_username_and_password_status(
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaindeleteeapusernameandpassword
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_eap_username_and_password_status(
-  ssid_data : S,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_eap_username_and_password_status(ssid_data : S) -> Int32 {
   let ssid_data = ssid_data.as_cfdata()
   objc2_cfp_cw_keychain_delete_eap_username_and_password_status(ssid_data)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_delete_eap_username_and_password_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_eap_username_and_password(
-  ssid_data : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_eap_username_and_password(ssid_data : S) -> Unit raise {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_delete_eap_username_and_password", b"CWKeychainDeleteEAPUsernameAndPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_delete_eap_username_and_password_status(ssid_data),
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_delete_eap_username_and_password", b"CWKeychainDeleteEAPUsernameAndPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_delete_eap_username_and_password_status(ssid_data))
 }
 
 ///|
 #borrow(ssid_data)
-extern "C" fn objc2_ffi_cw_keychain_copy_eap_identity(
-  ssid_data : @CoreFoundation.CFData,
-) -> @Security.SecIdentity = "objc2_CWKeychainCopyEAPIdentity"
+extern "C" fn objc2_ffi_cw_keychain_copy_eap_identity(ssid_data : @CoreFoundation.CFData) -> @Security.SecIdentity = "objc2_CWKeychainCopyEAPIdentity"
 
-///|
 /// Parameters:
 /// - `ssidData`
 ///   The service set identifier (SSID) which is used to uniquely identify the keychain item.
@@ -8897,23 +6004,15 @@ extern "C" fn objc2_ffi_cw_keychain_copy_eap_identity(
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopyeapidentity
-fn objc2_st_cw_keychain_copy_eap_identity(
-  ssid_data : @CoreFoundation.CFData,
-) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cw_keychain_copy_eap_identity(ssid_data),
-  )
+fn objc2_st_cw_keychain_copy_eap_identity(ssid_data : @CoreFoundation.CFData) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cw_keychain_copy_eap_identity(ssid_data))
 }
 
 ///|
 /// Raw form of `cw_keychain_copy_eap_identity`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity_status(
-  ssid_data : S,
-) -> (Int32, @Objc2Runtime.CFRetained[@Security.SecIdentity]?) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity_status(ssid_data : S) -> (Int, @Objc2Runtime.CFRetained[@Security.SecIdentity]?) raise @Objc2Runtime.CocoaError {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_eap_identity_status", b"CWKeychainCopyEAPIdentity",
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_copy_eap_identity_status", b"CWKeychainCopyEAPIdentity")
   let objc2_v = objc2_st_cw_keychain_copy_eap_identity(ssid_data)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -8939,13 +6038,9 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopyeapidentity
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_copy_eap_identity_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity(
-  ssid_data : S,
-) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? raise {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity(ssid_data : S) -> @Objc2Runtime.CFRetained[@Security.SecIdentity]? raise {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_eap_identity", b"CWKeychainCopyEAPIdentity",
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_copy_eap_identity", b"CWKeychainCopyEAPIdentity")
   let (objc2_s, objc2_v) = cw_keychain_copy_eap_identity_status(ssid_data)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -8953,12 +6048,8 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_eap_identity(
 
 ///|
 #borrow(ssid_data, identity)
-extern "C" fn objc2_ffi_cw_keychain_set_eap_identity(
-  ssid_data : @CoreFoundation.CFData,
-  identity : @Security.SecIdentity,
-) -> Int32 = "objc2_CWKeychainSetEAPIdentity"
+extern "C" fn objc2_ffi_cw_keychain_set_eap_identity(ssid_data : @CoreFoundation.CFData, identity : @Security.SecIdentity) -> Int32 = "objc2_CWKeychainSetEAPIdentity"
 
-///|
 /// Parameters:
 /// - `ssidData`
 ///   The service set identifier (SSID) which is used to uniquely identify the keychain item.
@@ -8977,14 +6068,9 @@ extern "C" fn objc2_ffi_cw_keychain_set_eap_identity(
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainseteapidentity
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity_status(
-  ssid_data : S,
-  identity : @Security.SecIdentity?,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity_status(ssid_data : S, identity : @Security.SecIdentity?) -> Int32 raise @Objc2Runtime.CocoaError {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_eap_identity_status", b"CWKeychainSetEAPIdentity",
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_set_eap_identity_status", b"CWKeychainSetEAPIdentity")
   let objc2_identity_raw = match identity {
     Some(v) => v
     None => @Security.null_secidentity()
@@ -9013,26 +6099,15 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainseteapidentity
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_set_eap_identity_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity(
-  ssid_data : S,
-  identity : @Security.SecIdentity?,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_set_eap_identity(ssid_data : S, identity : @Security.SecIdentity?) -> Unit raise {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_eap_identity", b"CWKeychainSetEAPIdentity",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_set_eap_identity_status(ssid_data, identity),
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_set_eap_identity", b"CWKeychainSetEAPIdentity")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_set_eap_identity_status(ssid_data, identity))
 }
 
 ///|
 #borrow(ssid_data, password)
-extern "C" fn objc2_cfp_cw_keychain_set_password_status(
-  ssid_data : @CoreFoundation.CFData,
-  password : @CoreFoundation.CFString,
-) -> Int32 = "objc2_CWKeychainSetPassword"
+extern "C" fn objc2_cfp_cw_keychain_set_password_status(ssid_data : @CoreFoundation.CFData, password : @CoreFoundation.CFString) -> Int32 = "objc2_CWKeychainSetPassword"
 
 ///|
 /// Parameters:
@@ -9052,10 +6127,7 @@ extern "C" fn objc2_cfp_cw_keychain_set_password_status(
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychainsetpassword
-pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString] cw_keychain_set_password_status(
-  ssid_data : S,
-  password : S2,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString] cw_keychain_set_password_status(ssid_data : S, password : S2) -> Int32 {
   let ssid_data = ssid_data.as_cfdata()
   let password = password.as_cfstring()
   objc2_cfp_cw_keychain_set_password_status(ssid_data, password)
@@ -9063,28 +6135,17 @@ pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString] cw_keychai
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_set_password_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString] cw_keychain_set_password(
-  ssid_data : S,
-  password : S2,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFData, S2 : @CoreFoundation.AsCFString] cw_keychain_set_password(ssid_data : S, password : S2) -> Unit raise {
   let ssid_data = ssid_data.as_cfdata()
   let password = password.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_set_password", b"CWKeychainSetPassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_set_password_status(ssid_data, password),
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_set_password", b"CWKeychainSetPassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_set_password_status(ssid_data, password))
 }
 
 ///|
 #borrow(ssid_data)
-extern "C" fn objc2_ffi_cw_keychain_copy_password(
-  ssid_data : @CoreFoundation.CFData,
-) -> @CoreFoundation.CFString = "objc2_CWKeychainCopyPassword"
+extern "C" fn objc2_ffi_cw_keychain_copy_password(ssid_data : @CoreFoundation.CFData) -> @CoreFoundation.CFString = "objc2_CWKeychainCopyPassword"
 
-///|
 /// Parameters:
 /// - `ssidData`
 ///   The service set identifier (SSID) which is used to uniquely identify the keychain item.
@@ -9103,23 +6164,15 @@ extern "C" fn objc2_ffi_cw_keychain_copy_password(
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopypassword
-fn objc2_st_cw_keychain_copy_password(
-  ssid_data : @CoreFoundation.CFData,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_cw_keychain_copy_password(ssid_data),
-  )
+fn objc2_st_cw_keychain_copy_password(ssid_data : @CoreFoundation.CFData) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_cw_keychain_copy_password(ssid_data))
 }
 
 ///|
 /// Raw form of `cw_keychain_copy_password`: the `OSStatus` (0 = success) and the result.
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password_status(
-  ssid_data : S,
-) -> (Int32, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?) raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password_status(ssid_data : S) -> (Int, @Objc2Runtime.CFRetained[@CoreFoundation.CFString]?) raise @Objc2Runtime.CocoaError {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_password_status", b"CWKeychainCopyPassword",
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_copy_password_status", b"CWKeychainCopyPassword")
   let objc2_v = objc2_st_cw_keychain_copy_password(ssid_data)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -9145,13 +6198,9 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password_status(
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaincopypassword
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_copy_password_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password(
-  ssid_data : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password(ssid_data : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? raise {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_copy_password", b"CWKeychainCopyPassword",
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_copy_password", b"CWKeychainCopyPassword")
   let (objc2_s, objc2_v) = cw_keychain_copy_password_status(ssid_data)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
@@ -9159,9 +6208,7 @@ pub fn[S : @CoreFoundation.AsCFData] cw_keychain_copy_password(
 
 ///|
 #borrow(ssid_data)
-extern "C" fn objc2_cfp_cw_keychain_delete_password_status(
-  ssid_data : @CoreFoundation.CFData,
-) -> Int32 = "objc2_CWKeychainDeletePassword"
+extern "C" fn objc2_cfp_cw_keychain_delete_password_status(ssid_data : @CoreFoundation.CFData) -> Int32 = "objc2_CWKeychainDeletePassword"
 
 ///|
 /// Parameters:
@@ -9178,33 +6225,23 @@ extern "C" fn objc2_cfp_cw_keychain_delete_password_status(
 /// Deprecated: macOS 10.9 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwkeychaindeletepassword
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_password_status(
-  ssid_data : S,
-) -> Int32 {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_password_status(ssid_data : S) -> Int32 {
   let ssid_data = ssid_data.as_cfdata()
   objc2_cfp_cw_keychain_delete_password_status(ssid_data)
 }
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `cw_keychain_delete_password_status` returns the raw code.
-pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_password(
-  ssid_data : S,
-) -> Unit raise {
+pub fn[S : @CoreFoundation.AsCFData] cw_keychain_delete_password(ssid_data : S) -> Unit raise {
   let ssid_data = ssid_data.as_cfdata()
-  @Objc2Runtime.require_symbol(
-    "cw_keychain_delete_password", b"CWKeychainDeletePassword",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::OSStatus,
-    cw_keychain_delete_password_status(ssid_data),
-  )
+  @Objc2Runtime.require_symbol("cw_keychain_delete_password", b"CWKeychainDeletePassword")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, cw_keychain_delete_password_status(ssid_data))
 }
 
 ///|
 #borrow(networks)
 extern "C" fn objc2_ffi_cw_merge_networks(networks : Object) -> NullableObject = "objc2_CWMergeNetworks"
 
-///|
 /// Parameters:
 /// - `networks`
 ///   The set of networks to merge.
@@ -9215,18 +6252,11 @@ extern "C" fn objc2_ffi_cw_merge_networks(networks : Object) -> NullableObject =
 /// When duplicate networks exist, the network with the best RSSI value will be chosen.
 ///
 /// Docs: https://developer.apple.com/documentation/corewlan/cwmergenetworks(_:)
-pub fn cw_merge_networks(
-  networks : @Foundation.NSSetOf[CWNetwork],
-) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
+pub fn cw_merge_networks(networks : @Foundation.NSSetOf[CWNetwork]) -> @Foundation.NSSetOf[CWNetwork] raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cw_merge_networks", b"CWMergeNetworks")
   let objc2_untyped : @Foundation.NSSet = {
     let networks : @Foundation.NSSet = networks.as_nsset()
-    @Foundation.NSSet::from_object(
-      @Objc2Runtime.nonnull_object(
-        objc2_ffi_cw_merge_networks(networks.as_object()),
-        "CWMergeNetworks",
-      ),
-    )
+    @Foundation.NSSet::from_object(@Objc2Runtime.nonnull_object(objc2_ffi_cw_merge_networks(networks.as_object()), "CWMergeNetworks"))
   }
   @Foundation.NSSetOf::from_nsset(objc2_untyped)
 }

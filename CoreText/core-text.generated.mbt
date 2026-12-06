@@ -2,144 +2,87 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctadaptiveimageproviding
 pub struct CTAdaptiveImageProviding(Object)
 
-///|
-pub fn CTAdaptiveImageProviding::from_object(
-  obj : Object,
-) -> CTAdaptiveImageProviding {
+pub fn CTAdaptiveImageProviding::from_object(obj : Object) -> CTAdaptiveImageProviding {
   CTAdaptiveImageProviding(obj)
 }
 
-///|
-pub fn CTAdaptiveImageProviding::as_object(
-  self : CTAdaptiveImageProviding,
-) -> Object {
+pub fn CTAdaptiveImageProviding::as_object(self : CTAdaptiveImageProviding) -> Object {
   self.0
 }
 
-///|
-pub fn CTAdaptiveImageProviding::adopt(
-  p : NullableObject,
-) -> CTAdaptiveImageProviding? {
+pub fn CTAdaptiveImageProviding::adopt(p : NullableObject) -> CTAdaptiveImageProviding? {
   match @Objc2Runtime.adopt_object(p) {
     None => None
     Some(o) => Some(CTAdaptiveImageProviding::from_object(o))
   }
 }
 
-///|
 pub fn CTAdaptiveImageProviding::static_class() -> @Objc2Runtime.Class? {
-  @Objc2Runtime.adopt_class(
-    @Objc2Runtime.class_get(b"CTAdaptiveImageProviding"),
-  )
+  @Objc2Runtime.adopt_class(@Objc2Runtime.class_get(b"CTAdaptiveImageProviding"))
 }
 
-///|
-pub fn[S : @Objc2Runtime.ObjCObject] CTAdaptiveImageProviding::cast(
-  x : S,
-) -> CTAdaptiveImageProviding? {
+pub fn[S : @Objc2Runtime.ObjCObject] CTAdaptiveImageProviding::cast(x : S) -> CTAdaptiveImageProviding? {
   @Objc2Runtime.cast(x)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CTAdaptiveImageProviding with fn as_object(
-  self,
-) {
+pub impl @Objc2Runtime.ObjCObject for CTAdaptiveImageProviding with as_object(self) {
   self.as_object()
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CTAdaptiveImageProviding with fn from_object(
-  obj,
-) {
+pub impl @Objc2Runtime.ObjCObject for CTAdaptiveImageProviding with from_object(obj) {
   CTAdaptiveImageProviding::from_object(obj)
 }
 
-///|
-pub impl @Objc2Runtime.ObjCObject for CTAdaptiveImageProviding with fn static_class() {
+pub impl @Objc2Runtime.ObjCObject for CTAdaptiveImageProviding with static_class() {
   CTAdaptiveImageProviding::static_class()
 }
 
-///|
 pub extend CTAdaptiveImageProviding with @Objc2Runtime.ObjCObject::{tap}
 
-///|
-pub impl Eq for CTAdaptiveImageProviding with fn equal(self, other) {
+pub impl Eq for CTAdaptiveImageProviding with equal(self, other) {
   @Objc2Runtime.object_is_equal(self.as_object(), other.as_object())
 }
 
-///|
 pub extend CTAdaptiveImageProviding with Eq::{equal, not_equal}
 
-///|
-pub impl Hash for CTAdaptiveImageProviding with fn hash_combine(self, hasher) {
+pub impl Hash for CTAdaptiveImageProviding with hash_combine(self, hasher) {
   hasher.combine_int(@Objc2Runtime.object_hash(self.as_object()))
 }
 
-///|
 pub extend CTAdaptiveImageProviding with Hash::{hash_combine, hash}
 
-///|
-pub impl Show for CTAdaptiveImageProviding with fn output(self, logger) {
+pub impl Show for CTAdaptiveImageProviding with output(self, logger) {
   logger.write_string(@Objc2Runtime.object_description_string(self.as_object()))
 }
 
-///|
 pub extend CTAdaptiveImageProviding with Show::{output, to_string}
 
-///|
 pub(open) trait IsCTAdaptiveImageProviding {
-  fn as_ctadaptiveimageproviding(Self) -> CTAdaptiveImageProviding
+  as_ctadaptiveimageproviding(Self) -> CTAdaptiveImageProviding
 }
 
-///|
-pub impl IsCTAdaptiveImageProviding for CTAdaptiveImageProviding with fn as_ctadaptiveimageproviding(
-  self,
-) {
+pub impl IsCTAdaptiveImageProviding for CTAdaptiveImageProviding with as_ctadaptiveimageproviding(self) {
   self
 }
 
-///|
-pub extend CTAdaptiveImageProviding with IsCTAdaptiveImageProviding::{
-  as_ctadaptiveimageproviding,
-}
+pub extend CTAdaptiveImageProviding with IsCTAdaptiveImageProviding::{as_ctadaptiveimageproviding}
 
 ///|
 #borrow(obj)
-extern "C" fn ctadaptiveimageproviding_imageForProposedSize_scaleFactor_imageOffset_imageSize_(
-  obj : Object,
-  proposed_size_f0 : Double,
-  proposed_size_f1 : Double,
-  scale_factor : Double,
-) -> @CoreGraphics.CGImage = "objc2_CTAdaptiveImageProviding_imageForProposedSize_scaleFactor_imageOffset_imageSize_"
+extern "C" fn ctadaptiveimageproviding_imageForProposedSize_scaleFactor_imageOffset_imageSize_(obj : Object, proposed_size_f0 : Double, proposed_size_f1 : Double, scale_factor : Double) -> @CoreGraphics.CGImage = "objc2_CTAdaptiveImageProviding_imageForProposedSize_scaleFactor_imageOffset_imageSize_"
 
-///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctadaptiveimageproviding/image(forproposedsize:scalefactor:imageoffset:imagesize:)
-pub fn CTAdaptiveImageProviding::image_for_proposed_size_scale_factor_image_offset_image_size(
-  self : CTAdaptiveImageProviding,
-  proposed_size : @CoreFoundation.CGSize,
-  scale_factor : Double,
-) -> (@CoreGraphics.CGImage, @CoreFoundation.CGPoint, @CoreFoundation.CGSize) {
-  let objc2_ret = ctadaptiveimageproviding_imageForProposedSize_scaleFactor_imageOffset_imageSize_(
-    self.as_object(),
-    proposed_size.width,
-    proposed_size.height,
-    scale_factor,
-  )
-  let objc2_so0 = (
-    { x: @Objc2Runtime.lane_f64(0), y: @Objc2Runtime.lane_f64(1), } :
-    @CoreFoundation.CGPoint)
-  let objc2_so1 = (
-    { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3), } :
-    @CoreFoundation.CGSize)
+pub fn CTAdaptiveImageProviding::image_for_proposed_size_scale_factor_image_offset_image_size(self : CTAdaptiveImageProviding, proposed_size : @CoreFoundation.CGSize, scale_factor : Double) -> (@CoreGraphics.CGImage, @CoreFoundation.CGPoint, @CoreFoundation.CGSize) {
+  let objc2_ret = ctadaptiveimageproviding_imageForProposedSize_scaleFactor_imageOffset_imageSize_(self.as_object(), proposed_size.width, proposed_size.height, scale_factor)
+  let objc2_so0 = ({ x: @Objc2Runtime.lane_f64(0), y: @Objc2Runtime.lane_f64(1) } : @CoreFoundation.CGPoint)
+  let objc2_so1 = ({ width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } : @CoreFoundation.CGSize)
   (objc2_ret, objc2_so0, objc2_so1)
 }
 
 ///|
-
 ///|
 /// Create an anonymous `NSObject` conforming to `CTAdaptiveImageProviding` configured with
 /// `CTAdaptiveImageProviding::on_*` hooks. Identical hook sets share one canonical Objective-C
@@ -147,59 +90,25 @@ pub fn CTAdaptiveImageProviding::image_for_proposed_size_scale_factor_image_offs
 pub fn CTAdaptiveImageProviding::implement(
   configure : (@Objc2Runtime.ClassDecl) -> @Objc2Runtime.ClassDecl,
 ) -> CTAdaptiveImageProviding {
-  let decl = configure(
-    @Objc2Runtime.ClassDecl::anonymous().conform("CTAdaptiveImageProviding"),
-  )
+  let decl = configure(@Objc2Runtime.ClassDecl::anonymous().conform("CTAdaptiveImageProviding"))
   CTAdaptiveImageProviding::from_object(
-    @Objc2Runtime.nonnull_result(
-      decl.instance(),
-      "CTAdaptiveImageProviding::implement",
-    ),
+    @Objc2Runtime.nonnull_result(decl.instance(), "CTAdaptiveImageProviding::implement"),
   )
 }
-
 ///|
-
 ///|
 /// Implement `-imageForProposedSize:scaleFactor:imageOffset:imageSize:` (protocol `CTAdaptiveImageProviding`) on the class `decl`
 /// declares; selector and `@encode` (`^{CGImage=}@:{CGSize=dd}d^{CGPoint=dd}^{CGSize=dd}`) from the SDK. A `nil`
 /// for a non-null argument skips `f`. Invocation-based (`NSInvocation` per call).
-pub fn CTAdaptiveImageProviding::on_image_for_proposed_size(
-  decl : @Objc2Runtime.ClassDecl,
-  f : (
-    CTAdaptiveImageProviding,
-    @CoreFoundation.CGSize,
-    Double,
-    @Objc2Runtime.Ptr,
-    @Objc2Runtime.Ptr,
-  ) -> @CoreGraphics.CGImage?,
-) -> @Objc2Runtime.ClassDecl {
-  decl
-  .conform("CTAdaptiveImageProviding")
-  .with_methods(fn(m) {
-    m.add_invocation(
-      "imageForProposedSize:scaleFactor:imageOffset:imageSize:",
-      b"^{CGImage=}@:{CGSize=dd}d^{CGPoint=dd}^{CGSize=dd}",
-      fn(me, inv) {
-        let a0 = inv.arg_doubles(0, 2)
-        let r = f(
-          CTAdaptiveImageProviding::from_object(me),
-          @CoreFoundation.CGSize::new(a0[0], a0[1]),
-          inv.arg_double(1),
-          inv.arg_ptr(2),
-          inv.arg_ptr(3),
-        )
-        inv.set_return_ptr(
-          match r {
-            Some(x) => x.as_ptr()
-            None => @Objc2Runtime.Ptr::null()
-          },
-        )
-      },
-    )
+pub fn CTAdaptiveImageProviding::on_image_for_proposed_size(decl : @Objc2Runtime.ClassDecl, f : (CTAdaptiveImageProviding, @CoreFoundation.CGSize, Double, @Objc2Runtime.Ptr, @Objc2Runtime.Ptr) -> @CoreGraphics.CGImage?) -> @Objc2Runtime.ClassDecl {
+  decl.conform("CTAdaptiveImageProviding").with_methods(fn(m) {
+    m.add_invocation("imageForProposedSize:scaleFactor:imageOffset:imageSize:", b"^{CGImage=}@:{CGSize=dd}d^{CGPoint=dd}^{CGSize=dd}", fn(me, inv) {
+      let a0 = inv.arg_doubles(0, 2)
+      let r = f(CTAdaptiveImageProviding::from_object(me), @CoreFoundation.CGSize::new(a0[0], a0[1]), inv.arg_double(1), inv.arg_ptr(2), inv.arg_ptr(3))
+      inv.set_return_ptr(match r { Some(x) => x.as_ptr(); None => @Objc2Runtime.Ptr::null() })
+    })
   })
 }
-
 ///|
 pub enum CTFontSymbolicTraits {}
 
@@ -231,177 +140,128 @@ pub enum CTUnderlineStyleModifiers {}
 /// C enum `CTFontOrientation`. Cases are `CTFontOrientation::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTFontOrientation(UInt32)
+pub(all) struct CTFontOrientation(UInt)
 
-///|
 pub extend CTFontOrientation with Eq::{equal, not_equal}
 
-///|
 pub extend CTFontOrientation with Hash::{hash, hash_combine}
 
-///|
 pub extend CTFontOrientation with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFontOrientation with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFontOrientation with fn output(self, logger) {
+pub impl Show for CTFontOrientation with output(self, logger) {
   logger.write_string("CTFontOrientation(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFontOrientation with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontOrientation with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTFontOrientation with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontOrientation with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTFontOrientation with from_raw(raw) {
   CTFontOrientation(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CTFontOrientation with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTFontFormat`. Cases are `CTFontFormat::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTFontFormat(UInt32)
+pub(all) struct CTFontFormat(UInt)
 
-///|
 pub extend CTFontFormat with Eq::{equal, not_equal}
 
-///|
 pub extend CTFontFormat with Hash::{hash, hash_combine}
 
-///|
 pub extend CTFontFormat with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFontFormat with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFontFormat with fn output(self, logger) {
+pub impl Show for CTFontFormat with output(self, logger) {
   logger.write_string("CTFontFormat(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFontFormat with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontFormat with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTFontFormat with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontFormat with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTFontFormat with from_raw(raw) {
   CTFontFormat(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CTFontFormat with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTFontDescriptorMatchingState`. Cases are `CTFontDescriptorMatchingState::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTFontDescriptorMatchingState(UInt32)
+pub(all) struct CTFontDescriptorMatchingState(UInt)
 
-///|
 pub extend CTFontDescriptorMatchingState with Eq::{equal, not_equal}
 
-///|
 pub extend CTFontDescriptorMatchingState with Hash::{hash, hash_combine}
 
-///|
-pub extend CTFontDescriptorMatchingState with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTFontDescriptorMatchingState with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFontDescriptorMatchingState with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFontDescriptorMatchingState with fn output(self, logger) {
+pub impl Show for CTFontDescriptorMatchingState with output(self, logger) {
   logger.write_string("CTFontDescriptorMatchingState(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFontDescriptorMatchingState with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontDescriptorMatchingState with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for CTFontDescriptorMatchingState with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontDescriptorMatchingState with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for CTFontDescriptorMatchingState with from_raw(raw) {
   CTFontDescriptorMatchingState(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend CTFontDescriptorMatchingState with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend CTFontDescriptorMatchingState with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTFontUIFontType`. Cases are `CTFontUIFontType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTFontUIFontType(UInt32)
+pub(all) struct CTFontUIFontType(UInt)
 
-///|
 pub extend CTFontUIFontType with Eq::{equal, not_equal}
 
-///|
 pub extend CTFontUIFontType with Hash::{hash, hash_combine}
 
-///|
 pub extend CTFontUIFontType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFontUIFontType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFontUIFontType with fn output(self, logger) {
+pub impl Show for CTFontUIFontType with output(self, logger) {
   logger.write_string("CTFontUIFontType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFontUIFontType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontUIFontType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTFontUIFontType with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontUIFontType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTFontUIFontType with from_raw(raw) {
   CTFontUIFontType(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CTFontUIFontType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -410,290 +270,190 @@ pub extend CTFontUIFontType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CTFontManagerError(Int64)
 
-///|
 pub extend CTFontManagerError with Eq::{equal, not_equal}
 
-///|
 pub extend CTFontManagerError with Hash::{hash, hash_combine}
 
-///|
-pub extend CTFontManagerError with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTFontManagerError with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFontManagerError with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFontManagerError with fn output(self, logger) {
+pub impl Show for CTFontManagerError with output(self, logger) {
   logger.write_string("CTFontManagerError(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFontManagerError with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontManagerError with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTFontManagerError with to_raw(self) {
   self.0
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontManagerError with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTFontManagerError with from_raw(raw) {
   CTFontManagerError(raw)
 }
 
-///|
 pub extend CTFontManagerError with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTFontManagerScope`. Cases are `CTFontManagerScope::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTFontManagerScope(UInt32)
+pub(all) struct CTFontManagerScope(UInt)
 
-///|
 pub extend CTFontManagerScope with Eq::{equal, not_equal}
 
-///|
 pub extend CTFontManagerScope with Hash::{hash, hash_combine}
 
-///|
-pub extend CTFontManagerScope with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTFontManagerScope with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFontManagerScope with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFontManagerScope with fn output(self, logger) {
+pub impl Show for CTFontManagerScope with output(self, logger) {
   logger.write_string("CTFontManagerScope(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFontManagerScope with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontManagerScope with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTFontManagerScope with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontManagerScope with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTFontManagerScope with from_raw(raw) {
   CTFontManagerScope(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CTFontManagerScope with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTFontManagerAutoActivationSetting`. Cases are `CTFontManagerAutoActivationSetting::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTFontManagerAutoActivationSetting(UInt32)
+pub(all) struct CTFontManagerAutoActivationSetting(UInt)
 
-///|
 pub extend CTFontManagerAutoActivationSetting with Eq::{equal, not_equal}
 
-///|
 pub extend CTFontManagerAutoActivationSetting with Hash::{hash, hash_combine}
 
-///|
-pub extend CTFontManagerAutoActivationSetting with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTFontManagerAutoActivationSetting with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFontManagerAutoActivationSetting with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFontManagerAutoActivationSetting with fn output(
-  self,
-  logger,
-) {
+pub impl Show for CTFontManagerAutoActivationSetting with output(self, logger) {
   logger.write_string("CTFontManagerAutoActivationSetting(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFontManagerAutoActivationSetting with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontManagerAutoActivationSetting with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for CTFontManagerAutoActivationSetting with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFontManagerAutoActivationSetting with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for CTFontManagerAutoActivationSetting with from_raw(raw) {
   CTFontManagerAutoActivationSetting(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend CTFontManagerAutoActivationSetting with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend CTFontManagerAutoActivationSetting with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTFrameProgression`. Cases are `CTFrameProgression::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTFrameProgression(UInt32)
+pub(all) struct CTFrameProgression(UInt)
 
-///|
 pub extend CTFrameProgression with Eq::{equal, not_equal}
 
-///|
 pub extend CTFrameProgression with Hash::{hash, hash_combine}
 
-///|
-pub extend CTFrameProgression with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTFrameProgression with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFrameProgression with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFrameProgression with fn output(self, logger) {
+pub impl Show for CTFrameProgression with output(self, logger) {
   logger.write_string("CTFrameProgression(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFrameProgression with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFrameProgression with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTFrameProgression with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFrameProgression with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTFrameProgression with from_raw(raw) {
   CTFrameProgression(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CTFrameProgression with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTFramePathFillRule`. Cases are `CTFramePathFillRule::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTFramePathFillRule(UInt32)
+pub(all) struct CTFramePathFillRule(UInt)
 
-///|
 pub extend CTFramePathFillRule with Eq::{equal, not_equal}
 
-///|
 pub extend CTFramePathFillRule with Hash::{hash, hash_combine}
 
-///|
-pub extend CTFramePathFillRule with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTFramePathFillRule with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTFramePathFillRule with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTFramePathFillRule with fn output(self, logger) {
+pub impl Show for CTFramePathFillRule with output(self, logger) {
   logger.write_string("CTFramePathFillRule(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTFramePathFillRule with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFramePathFillRule with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTFramePathFillRule with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTFramePathFillRule with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTFramePathFillRule with from_raw(raw) {
   CTFramePathFillRule(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CTFramePathFillRule with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTLineTruncationType`. Cases are `CTLineTruncationType::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTLineTruncationType(UInt32)
+pub(all) struct CTLineTruncationType(UInt)
 
-///|
 pub extend CTLineTruncationType with Eq::{equal, not_equal}
 
-///|
 pub extend CTLineTruncationType with Hash::{hash, hash_combine}
 
-///|
-pub extend CTLineTruncationType with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTLineTruncationType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTLineTruncationType with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTLineTruncationType with fn output(self, logger) {
+pub impl Show for CTLineTruncationType with output(self, logger) {
   logger.write_string("CTLineTruncationType(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTLineTruncationType with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTLineTruncationType with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTLineTruncationType with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTLineTruncationType with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTLineTruncationType with from_raw(raw) {
   CTLineTruncationType(raw.to_int().reinterpret_as_uint())
 }
 
-///|
 pub extend CTLineTruncationType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
@@ -702,96 +462,63 @@ pub extend CTLineTruncationType with @Objc2Runtime.CEnum::{to_raw, from_raw}
 #derive(Eq, Hash, Compare, Debug)
 pub(all) struct CTCharacterCollection(UInt16)
 
-///|
 pub extend CTCharacterCollection with Eq::{equal, not_equal}
 
-///|
 pub extend CTCharacterCollection with Hash::{hash, hash_combine}
 
-///|
-pub extend CTCharacterCollection with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTCharacterCollection with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTCharacterCollection with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTCharacterCollection with fn output(self, logger) {
+pub impl Show for CTCharacterCollection with output(self, logger) {
   logger.write_string("CTCharacterCollection(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTCharacterCollection with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTCharacterCollection with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTCharacterCollection with to_raw(self) {
   self.0.to_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTCharacterCollection with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTCharacterCollection with from_raw(raw) {
   CTCharacterCollection(raw.to_int().to_uint16())
 }
 
-///|
 pub extend CTCharacterCollection with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// C enum `CTParagraphStyleSpecifier`. Cases are `CTParagraphStyleSpecifier::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CTParagraphStyleSpecifier(UInt32)
+pub(all) struct CTParagraphStyleSpecifier(UInt)
 
-///|
 pub extend CTParagraphStyleSpecifier with Eq::{equal, not_equal}
 
-///|
 pub extend CTParagraphStyleSpecifier with Hash::{hash, hash_combine}
 
-///|
-pub extend CTParagraphStyleSpecifier with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CTParagraphStyleSpecifier with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CTParagraphStyleSpecifier with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CTParagraphStyleSpecifier with fn output(self, logger) {
+pub impl Show for CTParagraphStyleSpecifier with output(self, logger) {
   logger.write_string("CTParagraphStyleSpecifier(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CTParagraphStyleSpecifier with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CTParagraphStyleSpecifier with fn to_raw(self) {
+pub impl @Objc2Runtime.CEnum for CTParagraphStyleSpecifier with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CTParagraphStyleSpecifier with fn from_raw(raw) {
+pub impl @Objc2Runtime.CEnum for CTParagraphStyleSpecifier with from_raw(raw) {
   CTParagraphStyleSpecifier(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend CTParagraphStyleSpecifier with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend CTParagraphStyleSpecifier with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/atsfontref_defined
@@ -859,341 +586,257 @@ pub let kCTVersionNumber11_0 : Int64 = 851968L
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontclassmaskshift
-pub let kCTFontClassMaskShift : UInt32 = 28U
+pub let kCTFontClassMaskShift : UInt = 28U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traititalic
-pub fn CTFontSymbolicTraits::trait_italic() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_italic() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitbold
-pub fn CTFontSymbolicTraits::trait_bold() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_bold() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitexpanded
-pub fn CTFontSymbolicTraits::trait_expanded() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_expanded() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(32L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitcondensed
-pub fn CTFontSymbolicTraits::trait_condensed() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_condensed() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(64L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitmonospace
-pub fn CTFontSymbolicTraits::trait_mono_space() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_mono_space() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(1024L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitvertical
-pub fn CTFontSymbolicTraits::trait_vertical() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_vertical() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(2048L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traituioptimized
-pub fn CTFontSymbolicTraits::trait_ui_optimized() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_ui_optimized() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(4096L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitcolorglyphs
-pub fn CTFontSymbolicTraits::trait_color_glyphs() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_color_glyphs() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(8192L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitcomposite
-pub fn CTFontSymbolicTraits::trait_composite() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_composite() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(16384L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/traitclassmask
-pub fn CTFontSymbolicTraits::trait_class_mask() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::trait_class_mask() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(-268435456L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/italictrait
-pub fn CTFontSymbolicTraits::italic_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::italic_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/boldtrait
-pub fn CTFontSymbolicTraits::bold_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::bold_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/expandedtrait
-pub fn CTFontSymbolicTraits::expanded_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::expanded_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(32L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/condensedtrait
-pub fn CTFontSymbolicTraits::condensed_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::condensed_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(64L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/monospacetrait
-pub fn CTFontSymbolicTraits::mono_space_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::mono_space_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(1024L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/verticaltrait
-pub fn CTFontSymbolicTraits::vertical_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::vertical_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(2048L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/uioptimizedtrait
-pub fn CTFontSymbolicTraits::ui_optimized_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::ui_optimized_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(4096L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/colorglyphstrait
-pub fn CTFontSymbolicTraits::color_glyphs_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::color_glyphs_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(8192L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/compositetrait
-pub fn CTFontSymbolicTraits::composite_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::composite_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(16384L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontsymbolictraits/classmasktrait
-pub fn CTFontSymbolicTraits::class_mask_trait() -> @Objc2Runtime.Bitflags[
-  CTFontSymbolicTraits,
-] {
+pub fn CTFontSymbolicTraits::class_mask_trait() -> @Objc2Runtime.Bitflags[CTFontSymbolicTraits] {
   @Objc2Runtime.Bitflags::new(-268435456L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/kctfontclassunknown
-pub fn CTFontStylisticClass::class_unknown() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_unknown() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(0L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classoldstyleserifs
-pub fn CTFontStylisticClass::class_old_style_serifs() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_old_style_serifs() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(268435456L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classtransitionalserifs
-pub fn CTFontStylisticClass::class_transitional_serifs() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_transitional_serifs() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(536870912L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classmodernserifs
-pub fn CTFontStylisticClass::class_modern_serifs() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_modern_serifs() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(805306368L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classclarendonserifs
-pub fn CTFontStylisticClass::class_clarendon_serifs() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_clarendon_serifs() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(1073741824L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classslabserifs
-pub fn CTFontStylisticClass::class_slab_serifs() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_slab_serifs() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(1342177280L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classfreeformserifs
-pub fn CTFontStylisticClass::class_freeform_serifs() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_freeform_serifs() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(1879048192L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classsansserif
-pub fn CTFontStylisticClass::class_sans_serif() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_sans_serif() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(-2147483648L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classornamentals
-pub fn CTFontStylisticClass::class_ornamentals() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_ornamentals() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(-1879048192L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classscripts
-pub fn CTFontStylisticClass::class_scripts() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_scripts() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(-1610612736L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/classsymbolic
-pub fn CTFontStylisticClass::class_symbolic() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::class_symbolic() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(-1073741824L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/kctfontunknownclass
-pub fn CTFontStylisticClass::unknown_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::unknown_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(0L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/oldstyleserifsclass
-pub fn CTFontStylisticClass::old_style_serifs_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::old_style_serifs_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(268435456L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/transitionalserifsclass
-pub fn CTFontStylisticClass::transitional_serifs_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::transitional_serifs_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(536870912L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/modernserifsclass
-pub fn CTFontStylisticClass::modern_serifs_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::modern_serifs_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(805306368L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/clarendonserifsclass
-pub fn CTFontStylisticClass::clarendon_serifs_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::clarendon_serifs_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(1073741824L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/slabserifsclass
-pub fn CTFontStylisticClass::slab_serifs_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::slab_serifs_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(1342177280L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/freeformserifsclass
-pub fn CTFontStylisticClass::freeform_serifs_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::freeform_serifs_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(1879048192L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/sansserifclass
-pub fn CTFontStylisticClass::sans_serif_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::sans_serif_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(-2147483648L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/ornamentalsclass
-pub fn CTFontStylisticClass::ornamentals_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::ornamentals_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(-1879048192L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/scriptsclass
-pub fn CTFontStylisticClass::scripts_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::scripts_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(-1610612736L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontstylisticclass/symbolicclass
-pub fn CTFontStylisticClass::symbolic_class() -> @Objc2Runtime.Bitflags[
-  CTFontStylisticClass,
-] {
+pub fn CTFontStylisticClass::symbolic_class() -> @Objc2Runtime.Bitflags[CTFontStylisticClass] {
   @Objc2Runtime.Bitflags::new(-1073741824L)
 }
 
@@ -1203,9 +846,8 @@ pub fn CTFontOrientation::default() -> CTFontOrientation {
   CTFontOrientation(kCTFontOrientationDefault)
 }
 
-///|
 /// Raw value of `CTFontOrientation::default()` (usable as a `match` pattern on `.0`).
-pub let kCTFontOrientationDefault : UInt32 = 0U
+pub let kCTFontOrientationDefault : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontorientation/horizontal
@@ -1213,9 +855,8 @@ pub fn CTFontOrientation::horizontal() -> CTFontOrientation {
   CTFontOrientation(kCTFontOrientationHorizontal)
 }
 
-///|
 /// Raw value of `CTFontOrientation::horizontal()` (usable as a `match` pattern on `.0`).
-pub let kCTFontOrientationHorizontal : UInt32 = 1U
+pub let kCTFontOrientationHorizontal : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontorientation/vertical
@@ -1223,9 +864,8 @@ pub fn CTFontOrientation::vertical() -> CTFontOrientation {
   CTFontOrientation(kCTFontOrientationVertical)
 }
 
-///|
 /// Raw value of `CTFontOrientation::vertical()` (usable as a `match` pattern on `.0`).
-pub let kCTFontOrientationVertical : UInt32 = 2U
+pub let kCTFontOrientationVertical : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontorientation/kctfontdefaultorientation
@@ -1233,9 +873,8 @@ pub fn CTFontOrientation::default_orientation() -> CTFontOrientation {
   CTFontOrientation(kCTFontDefaultOrientation)
 }
 
-///|
 /// Raw value of `CTFontOrientation::default_orientation()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDefaultOrientation : UInt32 = 0U
+pub let kCTFontDefaultOrientation : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontorientation/kctfonthorizontalorientation
@@ -1243,9 +882,8 @@ pub fn CTFontOrientation::horizontal_orientation() -> CTFontOrientation {
   CTFontOrientation(kCTFontHorizontalOrientation)
 }
 
-///|
 /// Raw value of `CTFontOrientation::horizontal_orientation()` (usable as a `match` pattern on `.0`).
-pub let kCTFontHorizontalOrientation : UInt32 = 1U
+pub let kCTFontHorizontalOrientation : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontorientation/kctfontverticalorientation
@@ -1253,9 +891,8 @@ pub fn CTFontOrientation::vertical_orientation() -> CTFontOrientation {
   CTFontOrientation(kCTFontVerticalOrientation)
 }
 
-///|
 /// Raw value of `CTFontOrientation::vertical_orientation()` (usable as a `match` pattern on `.0`).
-pub let kCTFontVerticalOrientation : UInt32 = 2U
+pub let kCTFontVerticalOrientation : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontformat/unrecognized
@@ -1263,9 +900,8 @@ pub fn CTFontFormat::unrecognized() -> CTFontFormat {
   CTFontFormat(kCTFontFormatUnrecognized)
 }
 
-///|
 /// Raw value of `CTFontFormat::unrecognized()` (usable as a `match` pattern on `.0`).
-pub let kCTFontFormatUnrecognized : UInt32 = 0U
+pub let kCTFontFormatUnrecognized : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontformat/opentypepostscript
@@ -1273,9 +909,8 @@ pub fn CTFontFormat::open_type_post_script() -> CTFontFormat {
   CTFontFormat(kCTFontFormatOpenTypePostScript)
 }
 
-///|
 /// Raw value of `CTFontFormat::open_type_post_script()` (usable as a `match` pattern on `.0`).
-pub let kCTFontFormatOpenTypePostScript : UInt32 = 1U
+pub let kCTFontFormatOpenTypePostScript : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontformat/opentypetruetype
@@ -1283,9 +918,8 @@ pub fn CTFontFormat::open_type_true_type() -> CTFontFormat {
   CTFontFormat(kCTFontFormatOpenTypeTrueType)
 }
 
-///|
 /// Raw value of `CTFontFormat::open_type_true_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontFormatOpenTypeTrueType : UInt32 = 2U
+pub let kCTFontFormatOpenTypeTrueType : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontformat/truetype
@@ -1293,9 +927,8 @@ pub fn CTFontFormat::true_type() -> CTFontFormat {
   CTFontFormat(kCTFontFormatTrueType)
 }
 
-///|
 /// Raw value of `CTFontFormat::true_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontFormatTrueType : UInt32 = 3U
+pub let kCTFontFormatTrueType : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontformat/postscript
@@ -1303,9 +936,8 @@ pub fn CTFontFormat::post_script() -> CTFontFormat {
   CTFontFormat(kCTFontFormatPostScript)
 }
 
-///|
 /// Raw value of `CTFontFormat::post_script()` (usable as a `match` pattern on `.0`).
-pub let kCTFontFormatPostScript : UInt32 = 4U
+pub let kCTFontFormatPostScript : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontformat/bitmap
@@ -1313,33 +945,32 @@ pub fn CTFontFormat::bitmap() -> CTFontFormat {
   CTFontFormat(kCTFontFormatBitmap)
 }
 
-///|
 /// Raw value of `CTFontFormat::bitmap()` (usable as a `match` pattern on `.0`).
-pub let kCTFontFormatBitmap : UInt32 = 5U
+pub let kCTFontFormatBitmap : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontprioritysystem
-pub let kCTFontPrioritySystem : UInt32 = 10000U
+pub let kCTFontPrioritySystem : UInt = 10000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontprioritynetwork
-pub let kCTFontPriorityNetwork : UInt32 = 20000U
+pub let kCTFontPriorityNetwork : UInt = 20000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontprioritycomputer
-pub let kCTFontPriorityComputer : UInt32 = 30000U
+pub let kCTFontPriorityComputer : UInt = 30000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontpriorityuser
-pub let kCTFontPriorityUser : UInt32 = 40000U
+pub let kCTFontPriorityUser : UInt = 40000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontprioritydynamic
-pub let kCTFontPriorityDynamic : UInt32 = 50000U
+pub let kCTFontPriorityDynamic : UInt = 50000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontpriorityprocess
-pub let kCTFontPriorityProcess : UInt32 = 60000U
+pub let kCTFontPriorityProcess : UInt = 60000U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/didbegin
@@ -1347,9 +978,8 @@ pub fn CTFontDescriptorMatchingState::did_begin() -> CTFontDescriptorMatchingSta
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingDidBegin)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::did_begin()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingDidBegin : UInt32 = 0U
+pub let kCTFontDescriptorMatchingDidBegin : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/didfinish
@@ -1357,9 +987,8 @@ pub fn CTFontDescriptorMatchingState::did_finish() -> CTFontDescriptorMatchingSt
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingDidFinish)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::did_finish()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingDidFinish : UInt32 = 1U
+pub let kCTFontDescriptorMatchingDidFinish : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/willbeginquerying
@@ -1367,9 +996,8 @@ pub fn CTFontDescriptorMatchingState::will_begin_querying() -> CTFontDescriptorM
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingWillBeginQuerying)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::will_begin_querying()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingWillBeginQuerying : UInt32 = 2U
+pub let kCTFontDescriptorMatchingWillBeginQuerying : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/stalled
@@ -1377,9 +1005,8 @@ pub fn CTFontDescriptorMatchingState::stalled() -> CTFontDescriptorMatchingState
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingStalled)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::stalled()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingStalled : UInt32 = 3U
+pub let kCTFontDescriptorMatchingStalled : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/willbegindownloading
@@ -1387,9 +1014,8 @@ pub fn CTFontDescriptorMatchingState::will_begin_downloading() -> CTFontDescript
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingWillBeginDownloading)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::will_begin_downloading()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingWillBeginDownloading : UInt32 = 4U
+pub let kCTFontDescriptorMatchingWillBeginDownloading : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/downloading
@@ -1397,9 +1023,8 @@ pub fn CTFontDescriptorMatchingState::downloading() -> CTFontDescriptorMatchingS
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingDownloading)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::downloading()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingDownloading : UInt32 = 5U
+pub let kCTFontDescriptorMatchingDownloading : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/didfinishdownloading
@@ -1407,9 +1032,8 @@ pub fn CTFontDescriptorMatchingState::did_finish_downloading() -> CTFontDescript
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingDidFinishDownloading)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::did_finish_downloading()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingDidFinishDownloading : UInt32 = 6U
+pub let kCTFontDescriptorMatchingDidFinishDownloading : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/didmatch
@@ -1417,9 +1041,8 @@ pub fn CTFontDescriptorMatchingState::did_match() -> CTFontDescriptorMatchingSta
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingDidMatch)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::did_match()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingDidMatch : UInt32 = 7U
+pub let kCTFontDescriptorMatchingDidMatch : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchingstate/didfailwitherror
@@ -1427,9 +1050,8 @@ pub fn CTFontDescriptorMatchingState::did_fail_with_error() -> CTFontDescriptorM
   CTFontDescriptorMatchingState(kCTFontDescriptorMatchingDidFailWithError)
 }
 
-///|
 /// Raw value of `CTFontDescriptorMatchingState::did_fail_with_error()` (usable as a `match` pattern on `.0`).
-pub let kCTFontDescriptorMatchingDidFailWithError : UInt32 = 8U
+pub let kCTFontDescriptorMatchingDidFailWithError : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontoptions/kctfontoptionsdefault
@@ -1439,25 +1061,19 @@ pub fn CTFontOptions::default() -> @Objc2Runtime.Bitflags[CTFontOptions] {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontoptions/preventautoactivation
-pub fn CTFontOptions::prevent_auto_activation() -> @Objc2Runtime.Bitflags[
-  CTFontOptions,
-] {
+pub fn CTFontOptions::prevent_auto_activation() -> @Objc2Runtime.Bitflags[CTFontOptions] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontoptions/preventautodownload
-pub fn CTFontOptions::prevent_auto_download() -> @Objc2Runtime.Bitflags[
-  CTFontOptions,
-] {
+pub fn CTFontOptions::prevent_auto_download() -> @Objc2Runtime.Bitflags[CTFontOptions] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontoptions/prefersystemfont
-pub fn CTFontOptions::prefer_system_font() -> @Objc2Runtime.Bitflags[
-  CTFontOptions,
-] {
+pub fn CTFontOptions::prefer_system_font() -> @Objc2Runtime.Bitflags[CTFontOptions] {
   @Objc2Runtime.Bitflags::new(4L)
 }
 
@@ -1467,9 +1083,8 @@ pub fn CTFontUIFontType::none() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontNone)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::none()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontNone : UInt32 = 4294967295U
+pub let kCTFontUIFontNone : UInt = 4294967295U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/user
@@ -1477,9 +1092,8 @@ pub fn CTFontUIFontType::user() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontUser)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::user()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontUser : UInt32 = 0U
+pub let kCTFontUIFontUser : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/userfixedpitch
@@ -1487,9 +1101,8 @@ pub fn CTFontUIFontType::user_fixed_pitch() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontUserFixedPitch)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::user_fixed_pitch()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontUserFixedPitch : UInt32 = 1U
+pub let kCTFontUIFontUserFixedPitch : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/system
@@ -1497,9 +1110,8 @@ pub fn CTFontUIFontType::system() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontSystem)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::system()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontSystem : UInt32 = 2U
+pub let kCTFontUIFontSystem : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/emphasizedsystem
@@ -1507,9 +1119,8 @@ pub fn CTFontUIFontType::emphasized_system() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontEmphasizedSystem)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::emphasized_system()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontEmphasizedSystem : UInt32 = 3U
+pub let kCTFontUIFontEmphasizedSystem : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/smallsystem
@@ -1517,9 +1128,8 @@ pub fn CTFontUIFontType::small_system() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontSmallSystem)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::small_system()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontSmallSystem : UInt32 = 4U
+pub let kCTFontUIFontSmallSystem : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/smallemphasizedsystem
@@ -1527,9 +1137,8 @@ pub fn CTFontUIFontType::small_emphasized_system() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontSmallEmphasizedSystem)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::small_emphasized_system()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontSmallEmphasizedSystem : UInt32 = 5U
+pub let kCTFontUIFontSmallEmphasizedSystem : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/minisystem
@@ -1537,9 +1146,8 @@ pub fn CTFontUIFontType::mini_system() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontMiniSystem)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::mini_system()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontMiniSystem : UInt32 = 6U
+pub let kCTFontUIFontMiniSystem : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/miniemphasizedsystem
@@ -1547,9 +1155,8 @@ pub fn CTFontUIFontType::mini_emphasized_system() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontMiniEmphasizedSystem)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::mini_emphasized_system()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontMiniEmphasizedSystem : UInt32 = 7U
+pub let kCTFontUIFontMiniEmphasizedSystem : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/views
@@ -1557,9 +1164,8 @@ pub fn CTFontUIFontType::views() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontViews)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::views()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontViews : UInt32 = 8U
+pub let kCTFontUIFontViews : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/application
@@ -1567,9 +1173,8 @@ pub fn CTFontUIFontType::application() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontApplication)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::application()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontApplication : UInt32 = 9U
+pub let kCTFontUIFontApplication : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/label
@@ -1577,9 +1182,8 @@ pub fn CTFontUIFontType::label() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontLabel)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::label()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontLabel : UInt32 = 10U
+pub let kCTFontUIFontLabel : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/menutitle
@@ -1587,9 +1191,8 @@ pub fn CTFontUIFontType::menu_title() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontMenuTitle)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::menu_title()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontMenuTitle : UInt32 = 11U
+pub let kCTFontUIFontMenuTitle : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/menuitem
@@ -1597,9 +1200,8 @@ pub fn CTFontUIFontType::menu_item() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontMenuItem)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::menu_item()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontMenuItem : UInt32 = 12U
+pub let kCTFontUIFontMenuItem : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/menuitemmark
@@ -1607,9 +1209,8 @@ pub fn CTFontUIFontType::menu_item_mark() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontMenuItemMark)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::menu_item_mark()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontMenuItemMark : UInt32 = 13U
+pub let kCTFontUIFontMenuItemMark : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/menuitemcmdkey
@@ -1617,9 +1218,8 @@ pub fn CTFontUIFontType::menu_item_cmd_key() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontMenuItemCmdKey)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::menu_item_cmd_key()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontMenuItemCmdKey : UInt32 = 14U
+pub let kCTFontUIFontMenuItemCmdKey : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/windowtitle
@@ -1627,9 +1227,8 @@ pub fn CTFontUIFontType::window_title() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontWindowTitle)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::window_title()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontWindowTitle : UInt32 = 15U
+pub let kCTFontUIFontWindowTitle : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/pushbutton
@@ -1637,9 +1236,8 @@ pub fn CTFontUIFontType::push_button() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontPushButton)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::push_button()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontPushButton : UInt32 = 16U
+pub let kCTFontUIFontPushButton : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/utilitywindowtitle
@@ -1647,9 +1245,8 @@ pub fn CTFontUIFontType::utility_window_title() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontUtilityWindowTitle)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::utility_window_title()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontUtilityWindowTitle : UInt32 = 17U
+pub let kCTFontUIFontUtilityWindowTitle : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/alertheader
@@ -1657,9 +1254,8 @@ pub fn CTFontUIFontType::alert_header() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontAlertHeader)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::alert_header()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontAlertHeader : UInt32 = 18U
+pub let kCTFontUIFontAlertHeader : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/systemdetail
@@ -1667,9 +1263,8 @@ pub fn CTFontUIFontType::system_detail() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontSystemDetail)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::system_detail()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontSystemDetail : UInt32 = 19U
+pub let kCTFontUIFontSystemDetail : UInt = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/emphasizedsystemdetail
@@ -1677,9 +1272,8 @@ pub fn CTFontUIFontType::emphasized_system_detail() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontEmphasizedSystemDetail)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::emphasized_system_detail()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontEmphasizedSystemDetail : UInt32 = 20U
+pub let kCTFontUIFontEmphasizedSystemDetail : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/toolbar
@@ -1687,9 +1281,8 @@ pub fn CTFontUIFontType::toolbar() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontToolbar)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::toolbar()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontToolbar : UInt32 = 21U
+pub let kCTFontUIFontToolbar : UInt = 21U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/smalltoolbar
@@ -1697,9 +1290,8 @@ pub fn CTFontUIFontType::small_toolbar() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontSmallToolbar)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::small_toolbar()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontSmallToolbar : UInt32 = 22U
+pub let kCTFontUIFontSmallToolbar : UInt = 22U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/message
@@ -1707,9 +1299,8 @@ pub fn CTFontUIFontType::message() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontMessage)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::message()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontMessage : UInt32 = 23U
+pub let kCTFontUIFontMessage : UInt = 23U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/palette
@@ -1717,9 +1308,8 @@ pub fn CTFontUIFontType::palette() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontPalette)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::palette()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontPalette : UInt32 = 24U
+pub let kCTFontUIFontPalette : UInt = 24U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/tooltip
@@ -1727,9 +1317,8 @@ pub fn CTFontUIFontType::tool_tip() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontToolTip)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::tool_tip()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontToolTip : UInt32 = 25U
+pub let kCTFontUIFontToolTip : UInt = 25U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/controlcontent
@@ -1737,9 +1326,8 @@ pub fn CTFontUIFontType::control_content() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUIFontControlContent)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::control_content()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUIFontControlContent : UInt32 = 26U
+pub let kCTFontUIFontControlContent : UInt = 26U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontnofonttype
@@ -1747,9 +1335,8 @@ pub fn CTFontUIFontType::no_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontNoFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::no_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontNoFontType : UInt32 = 4294967295U
+pub let kCTFontNoFontType : UInt = 4294967295U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontuserfonttype
@@ -1757,9 +1344,8 @@ pub fn CTFontUIFontType::user_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUserFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::user_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUserFontType : UInt32 = 0U
+pub let kCTFontUserFontType : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontuserfixedpitchfonttype
@@ -1767,9 +1353,8 @@ pub fn CTFontUIFontType::user_fixed_pitch_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUserFixedPitchFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::user_fixed_pitch_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUserFixedPitchFontType : UInt32 = 1U
+pub let kCTFontUserFixedPitchFontType : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontsystemfonttype
@@ -1777,9 +1362,8 @@ pub fn CTFontUIFontType::system_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontSystemFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::system_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontSystemFontType : UInt32 = 2U
+pub let kCTFontSystemFontType : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontemphasizedsystemfonttype
@@ -1787,9 +1371,8 @@ pub fn CTFontUIFontType::emphasized_system_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontEmphasizedSystemFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::emphasized_system_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontEmphasizedSystemFontType : UInt32 = 3U
+pub let kCTFontEmphasizedSystemFontType : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontsmallsystemfonttype
@@ -1797,9 +1380,8 @@ pub fn CTFontUIFontType::small_system_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontSmallSystemFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::small_system_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontSmallSystemFontType : UInt32 = 4U
+pub let kCTFontSmallSystemFontType : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontsmallemphasizedsystemfonttype
@@ -1807,9 +1389,8 @@ pub fn CTFontUIFontType::small_emphasized_system_font_type() -> CTFontUIFontType
   CTFontUIFontType(kCTFontSmallEmphasizedSystemFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::small_emphasized_system_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontSmallEmphasizedSystemFontType : UInt32 = 5U
+pub let kCTFontSmallEmphasizedSystemFontType : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontminisystemfonttype
@@ -1817,9 +1398,8 @@ pub fn CTFontUIFontType::mini_system_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontMiniSystemFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::mini_system_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontMiniSystemFontType : UInt32 = 6U
+pub let kCTFontMiniSystemFontType : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontminiemphasizedsystemfonttype
@@ -1827,9 +1407,8 @@ pub fn CTFontUIFontType::mini_emphasized_system_font_type() -> CTFontUIFontType 
   CTFontUIFontType(kCTFontMiniEmphasizedSystemFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::mini_emphasized_system_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontMiniEmphasizedSystemFontType : UInt32 = 7U
+pub let kCTFontMiniEmphasizedSystemFontType : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontviewsfonttype
@@ -1837,9 +1416,8 @@ pub fn CTFontUIFontType::views_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontViewsFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::views_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontViewsFontType : UInt32 = 8U
+pub let kCTFontViewsFontType : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontapplicationfonttype
@@ -1847,9 +1425,8 @@ pub fn CTFontUIFontType::application_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontApplicationFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::application_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontApplicationFontType : UInt32 = 9U
+pub let kCTFontApplicationFontType : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontlabelfonttype
@@ -1857,9 +1434,8 @@ pub fn CTFontUIFontType::label_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontLabelFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::label_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontLabelFontType : UInt32 = 10U
+pub let kCTFontLabelFontType : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontmenutitlefonttype
@@ -1867,9 +1443,8 @@ pub fn CTFontUIFontType::menu_title_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontMenuTitleFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::menu_title_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontMenuTitleFontType : UInt32 = 11U
+pub let kCTFontMenuTitleFontType : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontmenuitemfonttype
@@ -1877,9 +1452,8 @@ pub fn CTFontUIFontType::menu_item_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontMenuItemFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::menu_item_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontMenuItemFontType : UInt32 = 12U
+pub let kCTFontMenuItemFontType : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontmenuitemmarkfonttype
@@ -1887,9 +1461,8 @@ pub fn CTFontUIFontType::menu_item_mark_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontMenuItemMarkFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::menu_item_mark_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontMenuItemMarkFontType : UInt32 = 13U
+pub let kCTFontMenuItemMarkFontType : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontmenuitemcmdkeyfonttype
@@ -1897,9 +1470,8 @@ pub fn CTFontUIFontType::menu_item_cmd_key_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontMenuItemCmdKeyFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::menu_item_cmd_key_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontMenuItemCmdKeyFontType : UInt32 = 14U
+pub let kCTFontMenuItemCmdKeyFontType : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontwindowtitlefonttype
@@ -1907,9 +1479,8 @@ pub fn CTFontUIFontType::window_title_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontWindowTitleFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::window_title_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontWindowTitleFontType : UInt32 = 15U
+pub let kCTFontWindowTitleFontType : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontpushbuttonfonttype
@@ -1917,9 +1488,8 @@ pub fn CTFontUIFontType::push_button_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontPushButtonFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::push_button_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontPushButtonFontType : UInt32 = 16U
+pub let kCTFontPushButtonFontType : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontutilitywindowtitlefonttype
@@ -1927,9 +1497,8 @@ pub fn CTFontUIFontType::utility_window_title_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontUtilityWindowTitleFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::utility_window_title_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontUtilityWindowTitleFontType : UInt32 = 17U
+pub let kCTFontUtilityWindowTitleFontType : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontalertheaderfonttype
@@ -1937,9 +1506,8 @@ pub fn CTFontUIFontType::alert_header_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontAlertHeaderFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::alert_header_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontAlertHeaderFontType : UInt32 = 18U
+pub let kCTFontAlertHeaderFontType : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontsystemdetailfonttype
@@ -1947,9 +1515,8 @@ pub fn CTFontUIFontType::system_detail_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontSystemDetailFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::system_detail_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontSystemDetailFontType : UInt32 = 19U
+pub let kCTFontSystemDetailFontType : UInt = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontemphasizedsystemdetailfonttype
@@ -1957,9 +1524,8 @@ pub fn CTFontUIFontType::emphasized_system_detail_font_type() -> CTFontUIFontTyp
   CTFontUIFontType(kCTFontEmphasizedSystemDetailFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::emphasized_system_detail_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontEmphasizedSystemDetailFontType : UInt32 = 20U
+pub let kCTFontEmphasizedSystemDetailFontType : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfonttoolbarfonttype
@@ -1967,9 +1533,8 @@ pub fn CTFontUIFontType::toolbar_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontToolbarFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::toolbar_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontToolbarFontType : UInt32 = 21U
+pub let kCTFontToolbarFontType : UInt = 21U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontsmalltoolbarfonttype
@@ -1977,9 +1542,8 @@ pub fn CTFontUIFontType::small_toolbar_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontSmallToolbarFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::small_toolbar_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontSmallToolbarFontType : UInt32 = 22U
+pub let kCTFontSmallToolbarFontType : UInt = 22U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontmessagefonttype
@@ -1987,9 +1551,8 @@ pub fn CTFontUIFontType::message_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontMessageFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::message_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontMessageFontType : UInt32 = 23U
+pub let kCTFontMessageFontType : UInt = 23U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontpalettefonttype
@@ -1997,9 +1560,8 @@ pub fn CTFontUIFontType::palette_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontPaletteFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::palette_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontPaletteFontType : UInt32 = 24U
+pub let kCTFontPaletteFontType : UInt = 24U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfonttooltipfonttype
@@ -2007,9 +1569,8 @@ pub fn CTFontUIFontType::tool_tip_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontToolTipFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::tool_tip_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontToolTipFontType : UInt32 = 25U
+pub let kCTFontToolTipFontType : UInt = 25U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontuifonttype/kctfontcontrolcontentfonttype
@@ -2017,343 +1578,332 @@ pub fn CTFontUIFontType::control_content_font_type() -> CTFontUIFontType {
   CTFontUIFontType(kCTFontControlContentFontType)
 }
 
-///|
 /// Raw value of `CTFontUIFontType::control_content_font_type()` (usable as a `match` pattern on `.0`).
-pub let kCTFontControlContentFontType : UInt32 = 26U
+pub let kCTFontControlContentFontType : UInt = 26U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablebase
-pub let kCTFontTableBASE : UInt32 = 1111577413U
+pub let kCTFontTableBASE : UInt = 1111577413U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecbdt
-pub let kCTFontTableCBDT : UInt32 = 1128416340U
+pub let kCTFontTableCBDT : UInt = 1128416340U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecblc
-pub let kCTFontTableCBLC : UInt32 = 1128418371U
+pub let kCTFontTableCBLC : UInt = 1128418371U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecff
-pub let kCTFontTableCFF : UInt32 = 1128678944U
+pub let kCTFontTableCFF : UInt = 1128678944U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecff2
-pub let kCTFontTableCFF2 : UInt32 = 1128678962U
+pub let kCTFontTableCFF2 : UInt = 1128678962U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecolr
-pub let kCTFontTableCOLR : UInt32 = 1129270354U
+pub let kCTFontTableCOLR : UInt = 1129270354U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecpal
-pub let kCTFontTableCPAL : UInt32 = 1129333068U
+pub let kCTFontTableCPAL : UInt = 1129333068U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttabledsig
-pub let kCTFontTableDSIG : UInt32 = 1146308935U
+pub let kCTFontTableDSIG : UInt = 1146308935U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableebdt
-pub let kCTFontTableEBDT : UInt32 = 1161970772U
+pub let kCTFontTableEBDT : UInt = 1161970772U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableeblc
-pub let kCTFontTableEBLC : UInt32 = 1161972803U
+pub let kCTFontTableEBLC : UInt = 1161972803U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableebsc
-pub let kCTFontTableEBSC : UInt32 = 1161974595U
+pub let kCTFontTableEBSC : UInt = 1161974595U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablegdef
-pub let kCTFontTableGDEF : UInt32 = 1195656518U
+pub let kCTFontTableGDEF : UInt = 1195656518U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablegpos
-pub let kCTFontTableGPOS : UInt32 = 1196445523U
+pub let kCTFontTableGPOS : UInt = 1196445523U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablegsub
-pub let kCTFontTableGSUB : UInt32 = 1196643650U
+pub let kCTFontTableGSUB : UInt = 1196643650U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablehvar
-pub let kCTFontTableHVAR : UInt32 = 1213612370U
+pub let kCTFontTableHVAR : UInt = 1213612370U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablejstf
-pub let kCTFontTableJSTF : UInt32 = 1246975046U
+pub let kCTFontTableJSTF : UInt = 1246975046U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableltsh
-pub let kCTFontTableLTSH : UInt32 = 1280594760U
+pub let kCTFontTableLTSH : UInt = 1280594760U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablemath
-pub let kCTFontTableMATH : UInt32 = 1296127048U
+pub let kCTFontTableMATH : UInt = 1296127048U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablemerg
-pub let kCTFontTableMERG : UInt32 = 1296388679U
+pub let kCTFontTableMERG : UInt = 1296388679U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablemvar
-pub let kCTFontTableMVAR : UInt32 = 1297498450U
+pub let kCTFontTableMVAR : UInt = 1297498450U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableos2
-pub let kCTFontTableOS2 : UInt32 = 1330851634U
+pub let kCTFontTableOS2 : UInt = 1330851634U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablepclt
-pub let kCTFontTablePCLT : UInt32 = 1346587732U
+pub let kCTFontTablePCLT : UInt = 1346587732U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablestat
-pub let kCTFontTableSTAT : UInt32 = 1398030676U
+pub let kCTFontTableSTAT : UInt = 1398030676U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablesvg
-pub let kCTFontTableSVG : UInt32 = 1398163232U
+pub let kCTFontTableSVG : UInt = 1398163232U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablevdmx
-pub let kCTFontTableVDMX : UInt32 = 1447316824U
+pub let kCTFontTableVDMX : UInt = 1447316824U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablevorg
-pub let kCTFontTableVORG : UInt32 = 1448038983U
+pub let kCTFontTableVORG : UInt = 1448038983U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablevvar
-pub let kCTFontTableVVAR : UInt32 = 1448493394U
+pub let kCTFontTableVVAR : UInt = 1448493394U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablezapf
-pub let kCTFontTableZapf : UInt32 = 1516335206U
+pub let kCTFontTableZapf : UInt = 1516335206U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableacnt
-pub let kCTFontTableAcnt : UInt32 = 1633906292U
+pub let kCTFontTableAcnt : UInt = 1633906292U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableankr
-pub let kCTFontTableAnkr : UInt32 = 1634626418U
+pub let kCTFontTableAnkr : UInt = 1634626418U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableavar
-pub let kCTFontTableAvar : UInt32 = 1635148146U
+pub let kCTFontTableAvar : UInt = 1635148146U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablebdat
-pub let kCTFontTableBdat : UInt32 = 1650745716U
+pub let kCTFontTableBdat : UInt = 1650745716U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablebhed
-pub let kCTFontTableBhed : UInt32 = 1651008868U
+pub let kCTFontTableBhed : UInt = 1651008868U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablebloc
-pub let kCTFontTableBloc : UInt32 = 1651273571U
+pub let kCTFontTableBloc : UInt = 1651273571U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablebsln
-pub let kCTFontTableBsln : UInt32 = 1651731566U
+pub let kCTFontTableBsln : UInt = 1651731566U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecidg
-pub let kCTFontTableCidg : UInt32 = 1667851367U
+pub let kCTFontTableCidg : UInt = 1667851367U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecmap
-pub let kCTFontTableCmap : UInt32 = 1668112752U
+pub let kCTFontTableCmap : UInt = 1668112752U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecvar
-pub let kCTFontTableCvar : UInt32 = 1668702578U
+pub let kCTFontTableCvar : UInt = 1668702578U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablecvt
-pub let kCTFontTableCvt : UInt32 = 1668707360U
+pub let kCTFontTableCvt : UInt = 1668707360U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablefdsc
-pub let kCTFontTableFdsc : UInt32 = 1717859171U
+pub let kCTFontTableFdsc : UInt = 1717859171U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablefeat
-pub let kCTFontTableFeat : UInt32 = 1717920116U
+pub let kCTFontTableFeat : UInt = 1717920116U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablefmtx
-pub let kCTFontTableFmtx : UInt32 = 1718449272U
+pub let kCTFontTableFmtx : UInt = 1718449272U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablefond
-pub let kCTFontTableFond : UInt32 = 1718578788U
+pub let kCTFontTableFond : UInt = 1718578788U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablefpgm
-pub let kCTFontTableFpgm : UInt32 = 1718642541U
+pub let kCTFontTableFpgm : UInt = 1718642541U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablefvar
-pub let kCTFontTableFvar : UInt32 = 1719034226U
+pub let kCTFontTableFvar : UInt = 1719034226U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablegasp
-pub let kCTFontTableGasp : UInt32 = 1734439792U
+pub let kCTFontTableGasp : UInt = 1734439792U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableglyf
-pub let kCTFontTableGlyf : UInt32 = 1735162214U
+pub let kCTFontTableGlyf : UInt = 1735162214U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablegvar
-pub let kCTFontTableGvar : UInt32 = 1735811442U
+pub let kCTFontTableGvar : UInt = 1735811442U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablehdmx
-pub let kCTFontTableHdmx : UInt32 = 1751412088U
+pub let kCTFontTableHdmx : UInt = 1751412088U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablehead
-pub let kCTFontTableHead : UInt32 = 1751474532U
+pub let kCTFontTableHead : UInt = 1751474532U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablehhea
-pub let kCTFontTableHhea : UInt32 = 1751672161U
+pub let kCTFontTableHhea : UInt = 1751672161U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablehmtx
-pub let kCTFontTableHmtx : UInt32 = 1752003704U
+pub let kCTFontTableHmtx : UInt = 1752003704U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablehsty
-pub let kCTFontTableHsty : UInt32 = 1752396921U
+pub let kCTFontTableHsty : UInt = 1752396921U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablejust
-pub let kCTFontTableJust : UInt32 = 1786082164U
+pub let kCTFontTableJust : UInt = 1786082164U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablekern
-pub let kCTFontTableKern : UInt32 = 1801810542U
+pub let kCTFontTableKern : UInt = 1801810542U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablekerx
-pub let kCTFontTableKerx : UInt32 = 1801810552U
+pub let kCTFontTableKerx : UInt = 1801810552U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablelcar
-pub let kCTFontTableLcar : UInt32 = 1818452338U
+pub let kCTFontTableLcar : UInt = 1818452338U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableloca
-pub let kCTFontTableLoca : UInt32 = 1819239265U
+pub let kCTFontTableLoca : UInt = 1819239265U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableltag
-pub let kCTFontTableLtag : UInt32 = 1819566439U
+pub let kCTFontTableLtag : UInt = 1819566439U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablemaxp
-pub let kCTFontTableMaxp : UInt32 = 1835104368U
+pub let kCTFontTableMaxp : UInt = 1835104368U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablemeta
-pub let kCTFontTableMeta : UInt32 = 1835365473U
+pub let kCTFontTableMeta : UInt = 1835365473U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablemort
-pub let kCTFontTableMort : UInt32 = 1836020340U
+pub let kCTFontTableMort : UInt = 1836020340U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablemorx
-pub let kCTFontTableMorx : UInt32 = 1836020344U
+pub let kCTFontTableMorx : UInt = 1836020344U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablename
-pub let kCTFontTableName : UInt32 = 1851878757U
+pub let kCTFontTableName : UInt = 1851878757U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableopbd
-pub let kCTFontTableOpbd : UInt32 = 1869636196U
+pub let kCTFontTableOpbd : UInt = 1869636196U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablepost
-pub let kCTFontTablePost : UInt32 = 1886352244U
+pub let kCTFontTablePost : UInt = 1886352244U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableprep
-pub let kCTFontTablePrep : UInt32 = 1886545264U
+pub let kCTFontTablePrep : UInt = 1886545264U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttableprop
-pub let kCTFontTableProp : UInt32 = 1886547824U
+pub let kCTFontTableProp : UInt = 1886547824U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablesbit
-pub let kCTFontTableSbit : UInt32 = 1935829364U
+pub let kCTFontTableSbit : UInt = 1935829364U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablesbix
-pub let kCTFontTableSbix : UInt32 = 1935829368U
+pub let kCTFontTableSbix : UInt = 1935829368U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttabletrak
-pub let kCTFontTableTrak : UInt32 = 1953653099U
+pub let kCTFontTableTrak : UInt = 1953653099U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablevhea
-pub let kCTFontTableVhea : UInt32 = 1986553185U
+pub let kCTFontTableVhea : UInt = 1986553185U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablevmtx
-pub let kCTFontTableVmtx : UInt32 = 1986884728U
+pub let kCTFontTableVmtx : UInt = 1986884728U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttablexref
-pub let kCTFontTableXref : UInt32 = 2020762982U
+pub let kCTFontTableXref : UInt = 2020762982U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfonttableoptions/kctfonttableoptionnooptions
-pub fn CTFontTableOptions::no_options() -> @Objc2Runtime.Bitflags[
-  CTFontTableOptions,
-] {
+pub fn CTFontTableOptions::no_options() -> @Objc2Runtime.Bitflags[CTFontTableOptions] {
   @Objc2Runtime.Bitflags::new(0L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfonttableoptions/excludesynthetic
-pub fn CTFontTableOptions::exclude_synthetic() -> @Objc2Runtime.Bitflags[
-  CTFontTableOptions,
-] {
+pub fn CTFontTableOptions::exclude_synthetic() -> @Objc2Runtime.Bitflags[CTFontTableOptions] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyoptions/kctfontcollectioncopydefaultoptions
-pub fn CTFontCollectionCopyOptions::default_options() -> @Objc2Runtime.Bitflags[
-  CTFontCollectionCopyOptions,
-] {
+pub fn CTFontCollectionCopyOptions::default_options() -> @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions] {
   @Objc2Runtime.Bitflags::new(0L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyoptions/unique
-pub fn CTFontCollectionCopyOptions::unique() -> @Objc2Runtime.Bitflags[
-  CTFontCollectionCopyOptions,
-] {
+pub fn CTFontCollectionCopyOptions::unique() -> @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyoptions/standardsort
-pub fn CTFontCollectionCopyOptions::standard_sort() -> @Objc2Runtime.Bitflags[
-  CTFontCollectionCopyOptions,
-] {
+pub fn CTFontCollectionCopyOptions::standard_sort() -> @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
@@ -2363,7 +1913,6 @@ pub fn CTFontManagerError::file_not_found() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorFileNotFound)
 }
 
-///|
 /// Raw value of `CTFontManagerError::file_not_found()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorFileNotFound : Int64 = 101L
 
@@ -2373,7 +1922,6 @@ pub fn CTFontManagerError::insufficient_permissions() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorInsufficientPermissions)
 }
 
-///|
 /// Raw value of `CTFontManagerError::insufficient_permissions()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorInsufficientPermissions : Int64 = 102L
 
@@ -2383,7 +1931,6 @@ pub fn CTFontManagerError::unrecognized_format() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorUnrecognizedFormat)
 }
 
-///|
 /// Raw value of `CTFontManagerError::unrecognized_format()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorUnrecognizedFormat : Int64 = 103L
 
@@ -2393,7 +1940,6 @@ pub fn CTFontManagerError::invalid_font_data() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorInvalidFontData)
 }
 
-///|
 /// Raw value of `CTFontManagerError::invalid_font_data()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorInvalidFontData : Int64 = 104L
 
@@ -2403,7 +1949,6 @@ pub fn CTFontManagerError::already_registered() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorAlreadyRegistered)
 }
 
-///|
 /// Raw value of `CTFontManagerError::already_registered()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorAlreadyRegistered : Int64 = 105L
 
@@ -2413,7 +1958,6 @@ pub fn CTFontManagerError::exceeded_resource_limit() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorExceededResourceLimit)
 }
 
-///|
 /// Raw value of `CTFontManagerError::exceeded_resource_limit()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorExceededResourceLimit : Int64 = 106L
 
@@ -2423,7 +1967,6 @@ pub fn CTFontManagerError::asset_not_found() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorAssetNotFound)
 }
 
-///|
 /// Raw value of `CTFontManagerError::asset_not_found()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorAssetNotFound : Int64 = 107L
 
@@ -2433,7 +1976,6 @@ pub fn CTFontManagerError::not_registered() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorNotRegistered)
 }
 
-///|
 /// Raw value of `CTFontManagerError::not_registered()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorNotRegistered : Int64 = 201L
 
@@ -2443,7 +1985,6 @@ pub fn CTFontManagerError::in_use() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorInUse)
 }
 
-///|
 /// Raw value of `CTFontManagerError::in_use()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorInUse : Int64 = 202L
 
@@ -2453,7 +1994,6 @@ pub fn CTFontManagerError::system_required() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorSystemRequired)
 }
 
-///|
 /// Raw value of `CTFontManagerError::system_required()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorSystemRequired : Int64 = 203L
 
@@ -2463,7 +2003,6 @@ pub fn CTFontManagerError::registration_failed() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorRegistrationFailed)
 }
 
-///|
 /// Raw value of `CTFontManagerError::registration_failed()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorRegistrationFailed : Int64 = 301L
 
@@ -2473,7 +2012,6 @@ pub fn CTFontManagerError::missing_entitlement() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorMissingEntitlement)
 }
 
-///|
 /// Raw value of `CTFontManagerError::missing_entitlement()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorMissingEntitlement : Int64 = 302L
 
@@ -2483,7 +2021,6 @@ pub fn CTFontManagerError::insufficient_info() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorInsufficientInfo)
 }
 
-///|
 /// Raw value of `CTFontManagerError::insufficient_info()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorInsufficientInfo : Int64 = 303L
 
@@ -2493,7 +2030,6 @@ pub fn CTFontManagerError::cancelled_by_user() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorCancelledByUser)
 }
 
-///|
 /// Raw value of `CTFontManagerError::cancelled_by_user()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorCancelledByUser : Int64 = 304L
 
@@ -2503,7 +2039,6 @@ pub fn CTFontManagerError::duplicated_name() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorDuplicatedName)
 }
 
-///|
 /// Raw value of `CTFontManagerError::duplicated_name()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorDuplicatedName : Int64 = 305L
 
@@ -2513,7 +2048,6 @@ pub fn CTFontManagerError::invalid_file_path() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorInvalidFilePath)
 }
 
-///|
 /// Raw value of `CTFontManagerError::invalid_file_path()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorInvalidFilePath : Int64 = 306L
 
@@ -2523,7 +2057,6 @@ pub fn CTFontManagerError::unsupported_scope() -> CTFontManagerError {
   CTFontManagerError(kCTFontManagerErrorUnsupportedScope)
 }
 
-///|
 /// Raw value of `CTFontManagerError::unsupported_scope()` (usable as a `match` pattern on `.0`).
 pub let kCTFontManagerErrorUnsupportedScope : Int64 = 307L
 
@@ -2533,9 +2066,8 @@ pub fn CTFontManagerScope::none() -> CTFontManagerScope {
   CTFontManagerScope(kCTFontManagerScopeNone)
 }
 
-///|
 /// Raw value of `CTFontManagerScope::none()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerScopeNone : UInt32 = 0U
+pub let kCTFontManagerScopeNone : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerscope/process
@@ -2543,9 +2075,8 @@ pub fn CTFontManagerScope::process() -> CTFontManagerScope {
   CTFontManagerScope(kCTFontManagerScopeProcess)
 }
 
-///|
 /// Raw value of `CTFontManagerScope::process()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerScopeProcess : UInt32 = 1U
+pub let kCTFontManagerScopeProcess : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerscope/persistent
@@ -2553,9 +2084,8 @@ pub fn CTFontManagerScope::persistent() -> CTFontManagerScope {
   CTFontManagerScope(kCTFontManagerScopePersistent)
 }
 
-///|
 /// Raw value of `CTFontManagerScope::persistent()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerScopePersistent : UInt32 = 2U
+pub let kCTFontManagerScopePersistent : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerscope/session
@@ -2563,9 +2093,8 @@ pub fn CTFontManagerScope::session() -> CTFontManagerScope {
   CTFontManagerScope(kCTFontManagerScopeSession)
 }
 
-///|
 /// Raw value of `CTFontManagerScope::session()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerScopeSession : UInt32 = 3U
+pub let kCTFontManagerScopeSession : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerscope/user
@@ -2573,9 +2102,8 @@ pub fn CTFontManagerScope::user() -> CTFontManagerScope {
   CTFontManagerScope(kCTFontManagerScopeUser)
 }
 
-///|
 /// Raw value of `CTFontManagerScope::user()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerScopeUser : UInt32 = 2U
+pub let kCTFontManagerScopeUser : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerautoactivationsetting/default
@@ -2583,9 +2111,8 @@ pub fn CTFontManagerAutoActivationSetting::default() -> CTFontManagerAutoActivat
   CTFontManagerAutoActivationSetting(kCTFontManagerAutoActivationDefault)
 }
 
-///|
 /// Raw value of `CTFontManagerAutoActivationSetting::default()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerAutoActivationDefault : UInt32 = 0U
+pub let kCTFontManagerAutoActivationDefault : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerautoactivationsetting/disabled
@@ -2593,9 +2120,8 @@ pub fn CTFontManagerAutoActivationSetting::disabled() -> CTFontManagerAutoActiva
   CTFontManagerAutoActivationSetting(kCTFontManagerAutoActivationDisabled)
 }
 
-///|
 /// Raw value of `CTFontManagerAutoActivationSetting::disabled()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerAutoActivationDisabled : UInt32 = 1U
+pub let kCTFontManagerAutoActivationDisabled : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerautoactivationsetting/enabled
@@ -2603,9 +2129,8 @@ pub fn CTFontManagerAutoActivationSetting::enabled() -> CTFontManagerAutoActivat
   CTFontManagerAutoActivationSetting(kCTFontManagerAutoActivationEnabled)
 }
 
-///|
 /// Raw value of `CTFontManagerAutoActivationSetting::enabled()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerAutoActivationEnabled : UInt32 = 2U
+pub let kCTFontManagerAutoActivationEnabled : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerautoactivationsetting/promptuser
@@ -2613,9 +2138,8 @@ pub fn CTFontManagerAutoActivationSetting::prompt_user() -> CTFontManagerAutoAct
   CTFontManagerAutoActivationSetting(kCTFontManagerAutoActivationPromptUser)
 }
 
-///|
 /// Raw value of `CTFontManagerAutoActivationSetting::prompt_user()` (usable as a `match` pattern on `.0`).
-pub let kCTFontManagerAutoActivationPromptUser : UInt32 = 3U
+pub let kCTFontManagerAutoActivationPromptUser : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctframeprogression/toptobottom
@@ -2623,9 +2147,8 @@ pub fn CTFrameProgression::top_to_bottom() -> CTFrameProgression {
   CTFrameProgression(kCTFrameProgressionTopToBottom)
 }
 
-///|
 /// Raw value of `CTFrameProgression::top_to_bottom()` (usable as a `match` pattern on `.0`).
-pub let kCTFrameProgressionTopToBottom : UInt32 = 0U
+pub let kCTFrameProgressionTopToBottom : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctframeprogression/righttoleft
@@ -2633,9 +2156,8 @@ pub fn CTFrameProgression::right_to_left() -> CTFrameProgression {
   CTFrameProgression(kCTFrameProgressionRightToLeft)
 }
 
-///|
 /// Raw value of `CTFrameProgression::right_to_left()` (usable as a `match` pattern on `.0`).
-pub let kCTFrameProgressionRightToLeft : UInt32 = 1U
+pub let kCTFrameProgressionRightToLeft : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctframeprogression/lefttoright
@@ -2643,9 +2165,8 @@ pub fn CTFrameProgression::left_to_right() -> CTFrameProgression {
   CTFrameProgression(kCTFrameProgressionLeftToRight)
 }
 
-///|
 /// Raw value of `CTFrameProgression::left_to_right()` (usable as a `match` pattern on `.0`).
-pub let kCTFrameProgressionLeftToRight : UInt32 = 2U
+pub let kCTFrameProgressionLeftToRight : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctframepathfillrule/evenodd
@@ -2653,9 +2174,8 @@ pub fn CTFramePathFillRule::even_odd() -> CTFramePathFillRule {
   CTFramePathFillRule(kCTFramePathFillEvenOdd)
 }
 
-///|
 /// Raw value of `CTFramePathFillRule::even_odd()` (usable as a `match` pattern on `.0`).
-pub let kCTFramePathFillEvenOdd : UInt32 = 0U
+pub let kCTFramePathFillEvenOdd : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctframepathfillrule/windingnumber
@@ -2663,55 +2183,42 @@ pub fn CTFramePathFillRule::winding_number() -> CTFramePathFillRule {
   CTFramePathFillRule(kCTFramePathFillWindingNumber)
 }
 
-///|
 /// Raw value of `CTFramePathFillRule::winding_number()` (usable as a `match` pattern on `.0`).
-pub let kCTFramePathFillWindingNumber : UInt32 = 1U
+pub let kCTFramePathFillWindingNumber : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlineboundsoptions/excludetypographicleading
-pub fn CTLineBoundsOptions::exclude_typographic_leading() -> @Objc2Runtime.Bitflags[
-  CTLineBoundsOptions,
-] {
+pub fn CTLineBoundsOptions::exclude_typographic_leading() -> @Objc2Runtime.Bitflags[CTLineBoundsOptions] {
   @Objc2Runtime.Bitflags::new(1L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlineboundsoptions/excludetypographicshifts
-pub fn CTLineBoundsOptions::exclude_typographic_shifts() -> @Objc2Runtime.Bitflags[
-  CTLineBoundsOptions,
-] {
+pub fn CTLineBoundsOptions::exclude_typographic_shifts() -> @Objc2Runtime.Bitflags[CTLineBoundsOptions] {
   @Objc2Runtime.Bitflags::new(2L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlineboundsoptions/usehangingpunctuation
-pub fn CTLineBoundsOptions::use_hanging_punctuation() -> @Objc2Runtime.Bitflags[
-  CTLineBoundsOptions,
-] {
+pub fn CTLineBoundsOptions::use_hanging_punctuation() -> @Objc2Runtime.Bitflags[CTLineBoundsOptions] {
   @Objc2Runtime.Bitflags::new(4L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlineboundsoptions/useglyphpathbounds
-pub fn CTLineBoundsOptions::use_glyph_path_bounds() -> @Objc2Runtime.Bitflags[
-  CTLineBoundsOptions,
-] {
+pub fn CTLineBoundsOptions::use_glyph_path_bounds() -> @Objc2Runtime.Bitflags[CTLineBoundsOptions] {
   @Objc2Runtime.Bitflags::new(8L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlineboundsoptions/useopticalbounds
-pub fn CTLineBoundsOptions::use_optical_bounds() -> @Objc2Runtime.Bitflags[
-  CTLineBoundsOptions,
-] {
+pub fn CTLineBoundsOptions::use_optical_bounds() -> @Objc2Runtime.Bitflags[CTLineBoundsOptions] {
   @Objc2Runtime.Bitflags::new(16L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlineboundsoptions/includelanguageextents
-pub fn CTLineBoundsOptions::include_language_extents() -> @Objc2Runtime.Bitflags[
-  CTLineBoundsOptions,
-] {
+pub fn CTLineBoundsOptions::include_language_extents() -> @Objc2Runtime.Bitflags[CTLineBoundsOptions] {
   @Objc2Runtime.Bitflags::new(32L)
 }
 
@@ -2721,9 +2228,8 @@ pub fn CTLineTruncationType::start() -> CTLineTruncationType {
   CTLineTruncationType(kCTLineTruncationStart)
 }
 
-///|
 /// Raw value of `CTLineTruncationType::start()` (usable as a `match` pattern on `.0`).
-pub let kCTLineTruncationStart : UInt32 = 0U
+pub let kCTLineTruncationStart : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinetruncationtype/end
@@ -2731,9 +2237,8 @@ pub fn CTLineTruncationType::end() -> CTLineTruncationType {
   CTLineTruncationType(kCTLineTruncationEnd)
 }
 
-///|
 /// Raw value of `CTLineTruncationType::end()` (usable as a `match` pattern on `.0`).
-pub let kCTLineTruncationEnd : UInt32 = 1U
+pub let kCTLineTruncationEnd : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinetruncationtype/middle
@@ -2741,9 +2246,8 @@ pub fn CTLineTruncationType::middle() -> CTLineTruncationType {
   CTLineTruncationType(kCTLineTruncationMiddle)
 }
 
-///|
 /// Raw value of `CTLineTruncationType::middle()` (usable as a `match` pattern on `.0`).
-pub let kCTLineTruncationMiddle : UInt32 = 2U
+pub let kCTLineTruncationMiddle : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctcharactercollection/identitymapping
@@ -2751,7 +2255,6 @@ pub fn CTCharacterCollection::identity_mapping() -> CTCharacterCollection {
   CTCharacterCollection(kCTCharacterCollectionIdentityMapping)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::identity_mapping()` (usable as a `match` pattern on `.0`).
 pub let kCTCharacterCollectionIdentityMapping : UInt16 = 0
 
@@ -2761,7 +2264,6 @@ pub fn CTCharacterCollection::adobe_cns1() -> CTCharacterCollection {
   CTCharacterCollection(kCTCharacterCollectionAdobeCNS1)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_cns1()` (usable as a `match` pattern on `.0`).
 pub let kCTCharacterCollectionAdobeCNS1 : UInt16 = 1
 
@@ -2771,7 +2273,6 @@ pub fn CTCharacterCollection::adobe_gb1() -> CTCharacterCollection {
   CTCharacterCollection(kCTCharacterCollectionAdobeGB1)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_gb1()` (usable as a `match` pattern on `.0`).
 pub let kCTCharacterCollectionAdobeGB1 : UInt16 = 2
 
@@ -2781,7 +2282,6 @@ pub fn CTCharacterCollection::adobe_japan1() -> CTCharacterCollection {
   CTCharacterCollection(kCTCharacterCollectionAdobeJapan1)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_japan1()` (usable as a `match` pattern on `.0`).
 pub let kCTCharacterCollectionAdobeJapan1 : UInt16 = 3
 
@@ -2791,7 +2291,6 @@ pub fn CTCharacterCollection::adobe_japan2() -> CTCharacterCollection {
   CTCharacterCollection(kCTCharacterCollectionAdobeJapan2)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_japan2()` (usable as a `match` pattern on `.0`).
 pub let kCTCharacterCollectionAdobeJapan2 : UInt16 = 4
 
@@ -2801,7 +2300,6 @@ pub fn CTCharacterCollection::adobe_korea1() -> CTCharacterCollection {
   CTCharacterCollection(kCTCharacterCollectionAdobeKorea1)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_korea1()` (usable as a `match` pattern on `.0`).
 pub let kCTCharacterCollectionAdobeKorea1 : UInt16 = 5
 
@@ -2811,7 +2309,6 @@ pub fn CTCharacterCollection::identity_mapping_character_collection() -> CTChara
   CTCharacterCollection(kCTIdentityMappingCharacterCollection)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::identity_mapping_character_collection()` (usable as a `match` pattern on `.0`).
 pub let kCTIdentityMappingCharacterCollection : UInt16 = 0
 
@@ -2821,7 +2318,6 @@ pub fn CTCharacterCollection::adobe_cns1_character_collection() -> CTCharacterCo
   CTCharacterCollection(kCTAdobeCNS1CharacterCollection)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_cns1_character_collection()` (usable as a `match` pattern on `.0`).
 pub let kCTAdobeCNS1CharacterCollection : UInt16 = 1
 
@@ -2831,7 +2327,6 @@ pub fn CTCharacterCollection::adobe_gb1_character_collection() -> CTCharacterCol
   CTCharacterCollection(kCTAdobeGB1CharacterCollection)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_gb1_character_collection()` (usable as a `match` pattern on `.0`).
 pub let kCTAdobeGB1CharacterCollection : UInt16 = 2
 
@@ -2841,7 +2336,6 @@ pub fn CTCharacterCollection::adobe_japan1_character_collection() -> CTCharacter
   CTCharacterCollection(kCTAdobeJapan1CharacterCollection)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_japan1_character_collection()` (usable as a `match` pattern on `.0`).
 pub let kCTAdobeJapan1CharacterCollection : UInt16 = 3
 
@@ -2851,7 +2345,6 @@ pub fn CTCharacterCollection::adobe_japan2_character_collection() -> CTCharacter
   CTCharacterCollection(kCTAdobeJapan2CharacterCollection)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_japan2_character_collection()` (usable as a `match` pattern on `.0`).
 pub let kCTAdobeJapan2CharacterCollection : UInt16 = 4
 
@@ -2861,85 +2354,84 @@ pub fn CTCharacterCollection::adobe_korea1_character_collection() -> CTCharacter
   CTCharacterCollection(kCTAdobeKorea1CharacterCollection)
 }
 
-///|
 /// Raw value of `CTCharacterCollection::adobe_korea1_character_collection()` (usable as a `match` pattern on `.0`).
 pub let kCTAdobeKorea1CharacterCollection : UInt16 = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/left
-pub let kCTTextAlignmentLeft : Int32 = 0
+pub let kCTTextAlignmentLeft : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/right
-pub let kCTTextAlignmentRight : Int32 = 1
+pub let kCTTextAlignmentRight : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/center
-pub let kCTTextAlignmentCenter : Int32 = 2
+pub let kCTTextAlignmentCenter : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/justified
-pub let kCTTextAlignmentJustified : Int32 = 3
+pub let kCTTextAlignmentJustified : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/natural
-pub let kCTTextAlignmentNatural : Int32 = 4
+pub let kCTTextAlignmentNatural : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/kctlefttextalignment
-pub let kCTLeftTextAlignment : Int32 = 0
+pub let kCTLeftTextAlignment : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/kctrighttextalignment
-pub let kCTRightTextAlignment : Int32 = 1
+pub let kCTRightTextAlignment : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/kctcentertextalignment
-pub let kCTCenterTextAlignment : Int32 = 2
+pub let kCTCenterTextAlignment : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/kctjustifiedtextalignment
-pub let kCTJustifiedTextAlignment : Int32 = 3
+pub let kCTJustifiedTextAlignment : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cttextalignment/kctnaturaltextalignment
-pub let kCTNaturalTextAlignment : Int32 = 4
+pub let kCTNaturalTextAlignment : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinebreakmode/bywordwrapping
-pub let kCTLineBreakByWordWrapping : Int32 = 0
+pub let kCTLineBreakByWordWrapping : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinebreakmode/bycharwrapping
-pub let kCTLineBreakByCharWrapping : Int32 = 1
+pub let kCTLineBreakByCharWrapping : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinebreakmode/byclipping
-pub let kCTLineBreakByClipping : Int32 = 2
+pub let kCTLineBreakByClipping : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinebreakmode/bytruncatinghead
-pub let kCTLineBreakByTruncatingHead : Int32 = 3
+pub let kCTLineBreakByTruncatingHead : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinebreakmode/bytruncatingtail
-pub let kCTLineBreakByTruncatingTail : Int32 = 4
+pub let kCTLineBreakByTruncatingTail : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinebreakmode/bytruncatingmiddle
-pub let kCTLineBreakByTruncatingMiddle : Int32 = 5
+pub let kCTLineBreakByTruncatingMiddle : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctwritingdirection/natural
-pub let kCTWritingDirectionNatural : Int32 = -1
+pub let kCTWritingDirectionNatural : Int = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctwritingdirection/lefttoright
-pub let kCTWritingDirectionLeftToRight : Int32 = 0
+pub let kCTWritingDirectionLeftToRight : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctwritingdirection/righttoleft
-pub let kCTWritingDirectionRightToLeft : Int32 = 1
+pub let kCTWritingDirectionRightToLeft : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/alignment
@@ -2947,9 +2439,8 @@ pub fn CTParagraphStyleSpecifier::alignment() -> CTParagraphStyleSpecifier {
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierAlignment)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::alignment()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierAlignment : UInt32 = 0U
+pub let kCTParagraphStyleSpecifierAlignment : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/firstlineheadindent
@@ -2957,9 +2448,8 @@ pub fn CTParagraphStyleSpecifier::first_line_head_indent() -> CTParagraphStyleSp
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierFirstLineHeadIndent)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::first_line_head_indent()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierFirstLineHeadIndent : UInt32 = 1U
+pub let kCTParagraphStyleSpecifierFirstLineHeadIndent : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/headindent
@@ -2967,9 +2457,8 @@ pub fn CTParagraphStyleSpecifier::head_indent() -> CTParagraphStyleSpecifier {
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierHeadIndent)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::head_indent()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierHeadIndent : UInt32 = 2U
+pub let kCTParagraphStyleSpecifierHeadIndent : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/tailindent
@@ -2977,9 +2466,8 @@ pub fn CTParagraphStyleSpecifier::tail_indent() -> CTParagraphStyleSpecifier {
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierTailIndent)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::tail_indent()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierTailIndent : UInt32 = 3U
+pub let kCTParagraphStyleSpecifierTailIndent : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/tabstops
@@ -2987,9 +2475,8 @@ pub fn CTParagraphStyleSpecifier::tab_stops() -> CTParagraphStyleSpecifier {
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierTabStops)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::tab_stops()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierTabStops : UInt32 = 4U
+pub let kCTParagraphStyleSpecifierTabStops : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/defaulttabinterval
@@ -2997,9 +2484,8 @@ pub fn CTParagraphStyleSpecifier::default_tab_interval() -> CTParagraphStyleSpec
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierDefaultTabInterval)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::default_tab_interval()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierDefaultTabInterval : UInt32 = 5U
+pub let kCTParagraphStyleSpecifierDefaultTabInterval : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/linebreakmode
@@ -3007,9 +2493,8 @@ pub fn CTParagraphStyleSpecifier::line_break_mode() -> CTParagraphStyleSpecifier
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierLineBreakMode)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::line_break_mode()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierLineBreakMode : UInt32 = 6U
+pub let kCTParagraphStyleSpecifierLineBreakMode : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/lineheightmultiple
@@ -3017,9 +2502,8 @@ pub fn CTParagraphStyleSpecifier::line_height_multiple() -> CTParagraphStyleSpec
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierLineHeightMultiple)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::line_height_multiple()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierLineHeightMultiple : UInt32 = 7U
+pub let kCTParagraphStyleSpecifierLineHeightMultiple : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/maximumlineheight
@@ -3027,9 +2511,8 @@ pub fn CTParagraphStyleSpecifier::maximum_line_height() -> CTParagraphStyleSpeci
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierMaximumLineHeight)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::maximum_line_height()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierMaximumLineHeight : UInt32 = 8U
+pub let kCTParagraphStyleSpecifierMaximumLineHeight : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/minimumlineheight
@@ -3037,9 +2520,8 @@ pub fn CTParagraphStyleSpecifier::minimum_line_height() -> CTParagraphStyleSpeci
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierMinimumLineHeight)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::minimum_line_height()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierMinimumLineHeight : UInt32 = 9U
+pub let kCTParagraphStyleSpecifierMinimumLineHeight : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/linespacing
@@ -3047,9 +2529,8 @@ pub fn CTParagraphStyleSpecifier::line_spacing() -> CTParagraphStyleSpecifier {
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierLineSpacing)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::line_spacing()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierLineSpacing : UInt32 = 10U
+pub let kCTParagraphStyleSpecifierLineSpacing : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/paragraphspacing
@@ -3057,9 +2538,8 @@ pub fn CTParagraphStyleSpecifier::paragraph_spacing() -> CTParagraphStyleSpecifi
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierParagraphSpacing)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::paragraph_spacing()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierParagraphSpacing : UInt32 = 11U
+pub let kCTParagraphStyleSpecifierParagraphSpacing : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/paragraphspacingbefore
@@ -3067,9 +2547,8 @@ pub fn CTParagraphStyleSpecifier::paragraph_spacing_before() -> CTParagraphStyle
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierParagraphSpacingBefore)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::paragraph_spacing_before()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierParagraphSpacingBefore : UInt32 = 12U
+pub let kCTParagraphStyleSpecifierParagraphSpacingBefore : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/basewritingdirection
@@ -3077,9 +2556,8 @@ pub fn CTParagraphStyleSpecifier::base_writing_direction() -> CTParagraphStyleSp
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierBaseWritingDirection)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::base_writing_direction()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierBaseWritingDirection : UInt32 = 13U
+pub let kCTParagraphStyleSpecifierBaseWritingDirection : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/maximumlinespacing
@@ -3087,9 +2565,8 @@ pub fn CTParagraphStyleSpecifier::maximum_line_spacing() -> CTParagraphStyleSpec
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierMaximumLineSpacing)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::maximum_line_spacing()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierMaximumLineSpacing : UInt32 = 14U
+pub let kCTParagraphStyleSpecifierMaximumLineSpacing : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/minimumlinespacing
@@ -3097,9 +2574,8 @@ pub fn CTParagraphStyleSpecifier::minimum_line_spacing() -> CTParagraphStyleSpec
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierMinimumLineSpacing)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::minimum_line_spacing()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierMinimumLineSpacing : UInt32 = 15U
+pub let kCTParagraphStyleSpecifierMinimumLineSpacing : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/linespacingadjustment
@@ -3107,9 +2583,8 @@ pub fn CTParagraphStyleSpecifier::line_spacing_adjustment() -> CTParagraphStyleS
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierLineSpacingAdjustment)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::line_spacing_adjustment()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierLineSpacingAdjustment : UInt32 = 16U
+pub let kCTParagraphStyleSpecifierLineSpacingAdjustment : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/lineboundsoptions
@@ -3117,9 +2592,8 @@ pub fn CTParagraphStyleSpecifier::line_bounds_options() -> CTParagraphStyleSpeci
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierLineBoundsOptions)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::line_bounds_options()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierLineBoundsOptions : UInt32 = 17U
+pub let kCTParagraphStyleSpecifierLineBoundsOptions : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylespecifier/count
@@ -3127,81 +2601,80 @@ pub fn CTParagraphStyleSpecifier::count() -> CTParagraphStyleSpecifier {
   CTParagraphStyleSpecifier(kCTParagraphStyleSpecifierCount)
 }
 
-///|
 /// Raw value of `CTParagraphStyleSpecifier::count()` (usable as a `match` pattern on `.0`).
-pub let kCTParagraphStyleSpecifierCount : UInt32 = 18U
+pub let kCTParagraphStyleSpecifierCount : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyalignment/invalid
-pub let kCTRubyAlignmentInvalid : Int32 = -1
+pub let kCTRubyAlignmentInvalid : Int = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyalignment/auto
-pub let kCTRubyAlignmentAuto : Int32 = 0
+pub let kCTRubyAlignmentAuto : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyalignment/start
-pub let kCTRubyAlignmentStart : Int32 = 1
+pub let kCTRubyAlignmentStart : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyalignment/center
-pub let kCTRubyAlignmentCenter : Int32 = 2
+pub let kCTRubyAlignmentCenter : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyalignment/end
-pub let kCTRubyAlignmentEnd : Int32 = 3
+pub let kCTRubyAlignmentEnd : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyalignment/distributeletter
-pub let kCTRubyAlignmentDistributeLetter : Int32 = 4
+pub let kCTRubyAlignmentDistributeLetter : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyalignment/distributespace
-pub let kCTRubyAlignmentDistributeSpace : Int32 = 5
+pub let kCTRubyAlignmentDistributeSpace : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyalignment/lineedge
-pub let kCTRubyAlignmentLineEdge : Int32 = 6
+pub let kCTRubyAlignmentLineEdge : Int = 6
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyoverhang/invalid
-pub let kCTRubyOverhangInvalid : Int32 = -1
+pub let kCTRubyOverhangInvalid : Int = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyoverhang/auto
-pub let kCTRubyOverhangAuto : Int32 = 0
+pub let kCTRubyOverhangAuto : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyoverhang/start
-pub let kCTRubyOverhangStart : Int32 = 1
+pub let kCTRubyOverhangStart : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyoverhang/end
-pub let kCTRubyOverhangEnd : Int32 = 2
+pub let kCTRubyOverhangEnd : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyoverhang/none
-pub let kCTRubyOverhangNone : Int32 = 3
+pub let kCTRubyOverhangNone : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyposition/before
-pub let kCTRubyPositionBefore : Int32 = 0
+pub let kCTRubyPositionBefore : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyposition/after
-pub let kCTRubyPositionAfter : Int32 = 1
+pub let kCTRubyPositionAfter : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyposition/intercharacter
-pub let kCTRubyPositionInterCharacter : Int32 = 2
+pub let kCTRubyPositionInterCharacter : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyposition/inline
-pub let kCTRubyPositionInline : Int32 = 3
+pub let kCTRubyPositionInline : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyposition/count
-pub let kCTRubyPositionCount : Int32 = 4
+pub let kCTRubyPositionCount : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrunstatus/kctrunstatusnostatus
@@ -3223,19 +2696,17 @@ pub fn CTRunStatus::non_monotonic() -> @Objc2Runtime.Bitflags[CTRunStatus] {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctrunstatus/hasnonidentitymatrix
-pub fn CTRunStatus::has_non_identity_matrix() -> @Objc2Runtime.Bitflags[
-  CTRunStatus,
-] {
+pub fn CTRunStatus::has_non_identity_matrix() -> @Objc2Runtime.Bitflags[CTRunStatus] {
   @Objc2Runtime.Bitflags::new(4L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctrundelegateversion1
-pub let kCTRunDelegateVersion1 : UInt32 = 1U
+pub let kCTRunDelegateVersion1 : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctrundelegatecurrentversion
-pub let kCTRunDelegateCurrentVersion : UInt32 = 1U
+pub let kCTRunDelegateCurrentVersion : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctunderlinestyle/kctunderlinestylenone
@@ -3263,2856 +2734,2845 @@ pub fn CTUnderlineStyle::double() -> @Objc2Runtime.Bitflags[CTUnderlineStyle] {
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patternsolid
-pub fn CTUnderlineStyleModifiers::pattern_solid() -> @Objc2Runtime.Bitflags[
-  CTUnderlineStyleModifiers,
-] {
+pub fn CTUnderlineStyleModifiers::pattern_solid() -> @Objc2Runtime.Bitflags[CTUnderlineStyleModifiers] {
   @Objc2Runtime.Bitflags::new(0L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patterndot
-pub fn CTUnderlineStyleModifiers::pattern_dot() -> @Objc2Runtime.Bitflags[
-  CTUnderlineStyleModifiers,
-] {
+pub fn CTUnderlineStyleModifiers::pattern_dot() -> @Objc2Runtime.Bitflags[CTUnderlineStyleModifiers] {
   @Objc2Runtime.Bitflags::new(256L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patterndash
-pub fn CTUnderlineStyleModifiers::pattern_dash() -> @Objc2Runtime.Bitflags[
-  CTUnderlineStyleModifiers,
-] {
+pub fn CTUnderlineStyleModifiers::pattern_dash() -> @Objc2Runtime.Bitflags[CTUnderlineStyleModifiers] {
   @Objc2Runtime.Bitflags::new(512L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patterndashdot
-pub fn CTUnderlineStyleModifiers::pattern_dash_dot() -> @Objc2Runtime.Bitflags[
-  CTUnderlineStyleModifiers,
-] {
+pub fn CTUnderlineStyleModifiers::pattern_dash_dot() -> @Objc2Runtime.Bitflags[CTUnderlineStyleModifiers] {
   @Objc2Runtime.Bitflags::new(768L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctunderlinestylemodifiers/patterndashdotdot
-pub fn CTUnderlineStyleModifiers::pattern_dash_dot_dot() -> @Objc2Runtime.Bitflags[
-  CTUnderlineStyleModifiers,
-] {
+pub fn CTUnderlineStyleModifiers::pattern_dash_dot_dot() -> @Objc2Runtime.Bitflags[CTUnderlineStyleModifiers] {
   @Objc2Runtime.Bitflags::new(1024L)
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctwritingdirectionembedding
-pub let kCTWritingDirectionEmbedding : UInt32 = 0U
+pub let kCTWritingDirectionEmbedding : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctwritingdirectionoverride
-pub let kCTWritingDirectionOverride : UInt32 = 2U
+pub let kCTWritingDirectionOverride : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalltypographicfeaturestype
-pub let kAllTypographicFeaturesType : Int32 = 0
+pub let kAllTypographicFeaturesType : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kligaturestype
-pub let kLigaturesType : Int32 = 1
+pub let kLigaturesType : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcursiveconnectiontype
-pub let kCursiveConnectionType : Int32 = 2
+pub let kCursiveConnectionType : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klettercasetype
-pub let kLetterCaseType : Int32 = 3
+pub let kLetterCaseType : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kverticalsubstitutiontype
-pub let kVerticalSubstitutionType : Int32 = 4
+pub let kVerticalSubstitutionType : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klinguisticrearrangementtype
-pub let kLinguisticRearrangementType : Int32 = 5
+pub let kLinguisticRearrangementType : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knumberspacingtype
-pub let kNumberSpacingType : Int32 = 6
+pub let kNumberSpacingType : Int = 6
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksmartswashtype
-pub let kSmartSwashType : Int32 = 8
+pub let kSmartSwashType : Int = 8
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdiacriticstype
-pub let kDiacriticsType : Int32 = 9
+pub let kDiacriticsType : Int = 9
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kverticalpositiontype
-pub let kVerticalPositionType : Int32 = 10
+pub let kVerticalPositionType : Int = 10
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfractionstype
-pub let kFractionsType : Int32 = 11
+pub let kFractionsType : Int = 11
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/koverlappingcharacterstype
-pub let kOverlappingCharactersType : Int32 = 13
+pub let kOverlappingCharactersType : Int = 13
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktypographicextrastype
-pub let kTypographicExtrasType : Int32 = 14
+pub let kTypographicExtrasType : Int = 14
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmathematicalextrastype
-pub let kMathematicalExtrasType : Int32 = 15
+pub let kMathematicalExtrasType : Int = 15
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kornamentsetstype
-pub let kOrnamentSetsType : Int32 = 16
+pub let kOrnamentSetsType : Int = 16
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcharacteralternativestype
-pub let kCharacterAlternativesType : Int32 = 17
+pub let kCharacterAlternativesType : Int = 17
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdesigncomplexitytype
-pub let kDesignComplexityType : Int32 = 18
+pub let kDesignComplexityType : Int = 18
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstyleoptionstype
-pub let kStyleOptionsType : Int32 = 19
+pub let kStyleOptionsType : Int = 19
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcharactershapetype
-pub let kCharacterShapeType : Int32 = 20
+pub let kCharacterShapeType : Int = 20
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knumbercasetype
-pub let kNumberCaseType : Int32 = 21
+pub let kNumberCaseType : Int = 21
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktextspacingtype
-pub let kTextSpacingType : Int32 = 22
+pub let kTextSpacingType : Int = 22
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktransliterationtype
-pub let kTransliterationType : Int32 = 23
+pub let kTransliterationType : Int = 23
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kannotationtype
-pub let kAnnotationType : Int32 = 24
+pub let kAnnotationType : Int = 24
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkanaspacingtype
-pub let kKanaSpacingType : Int32 = 25
+pub let kKanaSpacingType : Int = 25
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kideographicspacingtype
-pub let kIdeographicSpacingType : Int32 = 26
+pub let kIdeographicSpacingType : Int = 26
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kunicodedecompositiontype
-pub let kUnicodeDecompositionType : Int32 = 27
+pub let kUnicodeDecompositionType : Int = 27
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krubykanatype
-pub let kRubyKanaType : Int32 = 28
+pub let kRubyKanaType : Int = 28
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjksymbolalternativestype
-pub let kCJKSymbolAlternativesType : Int32 = 29
+pub let kCJKSymbolAlternativesType : Int = 29
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kideographicalternativestype
-pub let kIdeographicAlternativesType : Int32 = 30
+pub let kIdeographicAlternativesType : Int = 30
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjkverticalromanplacementtype
-pub let kCJKVerticalRomanPlacementType : Int32 = 31
+pub let kCJKVerticalRomanPlacementType : Int = 31
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kitaliccjkromantype
-pub let kItalicCJKRomanType : Int32 = 32
+pub let kItalicCJKRomanType : Int = 32
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcasesensitivelayouttype
-pub let kCaseSensitiveLayoutType : Int32 = 33
+pub let kCaseSensitiveLayoutType : Int = 33
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalternatekanatype
-pub let kAlternateKanaType : Int32 = 34
+pub let kAlternateKanaType : Int = 34
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalternativestype
-pub let kStylisticAlternativesType : Int32 = 35
+pub let kStylisticAlternativesType : Int = 35
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcontextualalternatestype
-pub let kContextualAlternatesType : Int32 = 36
+pub let kContextualAlternatesType : Int = 36
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klowercasetype
-pub let kLowerCaseType : Int32 = 37
+pub let kLowerCaseType : Int = 37
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kuppercasetype
-pub let kUpperCaseType : Int32 = 38
+pub let kUpperCaseType : Int = 38
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klanguagetagtype
-pub let kLanguageTagType : Int32 = 39
+pub let kLanguageTagType : Int = 39
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjkromanspacingtype
-pub let kCJKRomanSpacingType : Int32 = 103
+pub let kCJKRomanSpacingType : Int = 103
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klastfeaturetype
-pub let kLastFeatureType : Int32 = -1
+pub let kLastFeatureType : Int = -1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalltypefeaturesonselector
-pub let kAllTypeFeaturesOnSelector : UInt32 = 0U
+pub let kAllTypeFeaturesOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalltypefeaturesoffselector
-pub let kAllTypeFeaturesOffSelector : UInt32 = 1U
+pub let kAllTypeFeaturesOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krequiredligaturesonselector
-pub let kRequiredLigaturesOnSelector : UInt32 = 0U
+pub let kRequiredLigaturesOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krequiredligaturesoffselector
-pub let kRequiredLigaturesOffSelector : UInt32 = 1U
+pub let kRequiredLigaturesOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcommonligaturesonselector
-pub let kCommonLigaturesOnSelector : UInt32 = 2U
+pub let kCommonLigaturesOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcommonligaturesoffselector
-pub let kCommonLigaturesOffSelector : UInt32 = 3U
+pub let kCommonLigaturesOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krareligaturesonselector
-pub let kRareLigaturesOnSelector : UInt32 = 4U
+pub let kRareLigaturesOnSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krareligaturesoffselector
-pub let kRareLigaturesOffSelector : UInt32 = 5U
+pub let kRareLigaturesOffSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klogosonselector
-pub let kLogosOnSelector : UInt32 = 6U
+pub let kLogosOnSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klogosoffselector
-pub let kLogosOffSelector : UInt32 = 7U
+pub let kLogosOffSelector : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krebuspicturesonselector
-pub let kRebusPicturesOnSelector : UInt32 = 8U
+pub let kRebusPicturesOnSelector : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krebuspicturesoffselector
-pub let kRebusPicturesOffSelector : UInt32 = 9U
+pub let kRebusPicturesOffSelector : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdiphthongligaturesonselector
-pub let kDiphthongLigaturesOnSelector : UInt32 = 10U
+pub let kDiphthongLigaturesOnSelector : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdiphthongligaturesoffselector
-pub let kDiphthongLigaturesOffSelector : UInt32 = 11U
+pub let kDiphthongLigaturesOffSelector : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksquaredligaturesonselector
-pub let kSquaredLigaturesOnSelector : UInt32 = 12U
+pub let kSquaredLigaturesOnSelector : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksquaredligaturesoffselector
-pub let kSquaredLigaturesOffSelector : UInt32 = 13U
+pub let kSquaredLigaturesOffSelector : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kabbrevsquaredligaturesonselector
-pub let kAbbrevSquaredLigaturesOnSelector : UInt32 = 14U
+pub let kAbbrevSquaredLigaturesOnSelector : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kabbrevsquaredligaturesoffselector
-pub let kAbbrevSquaredLigaturesOffSelector : UInt32 = 15U
+pub let kAbbrevSquaredLigaturesOffSelector : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksymbolligaturesonselector
-pub let kSymbolLigaturesOnSelector : UInt32 = 16U
+pub let kSymbolLigaturesOnSelector : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksymbolligaturesoffselector
-pub let kSymbolLigaturesOffSelector : UInt32 = 17U
+pub let kSymbolLigaturesOffSelector : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcontextualligaturesonselector
-pub let kContextualLigaturesOnSelector : UInt32 = 18U
+pub let kContextualLigaturesOnSelector : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcontextualligaturesoffselector
-pub let kContextualLigaturesOffSelector : UInt32 = 19U
+pub let kContextualLigaturesOffSelector : UInt = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khistoricalligaturesonselector
-pub let kHistoricalLigaturesOnSelector : UInt32 = 20U
+pub let kHistoricalLigaturesOnSelector : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khistoricalligaturesoffselector
-pub let kHistoricalLigaturesOffSelector : UInt32 = 21U
+pub let kHistoricalLigaturesOffSelector : UInt = 21U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kunconnectedselector
-pub let kUnconnectedSelector : UInt32 = 0U
+pub let kUnconnectedSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpartiallyconnectedselector
-pub let kPartiallyConnectedSelector : UInt32 = 1U
+pub let kPartiallyConnectedSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcursiveselector
-pub let kCursiveSelector : UInt32 = 2U
+pub let kCursiveSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kupperandlowercaseselector
-pub let kUpperAndLowerCaseSelector : UInt32 = 0U
+pub let kUpperAndLowerCaseSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kallcapsselector
-pub let kAllCapsSelector : UInt32 = 1U
+pub let kAllCapsSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalllowercaseselector
-pub let kAllLowerCaseSelector : UInt32 = 2U
+pub let kAllLowerCaseSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksmallcapsselector
-pub let kSmallCapsSelector : UInt32 = 3U
+pub let kSmallCapsSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinitialcapsselector
-pub let kInitialCapsSelector : UInt32 = 4U
+pub let kInitialCapsSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinitialcapsandsmallcapsselector
-pub let kInitialCapsAndSmallCapsSelector : UInt32 = 5U
+pub let kInitialCapsAndSmallCapsSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksubstituteverticalformsonselector
-pub let kSubstituteVerticalFormsOnSelector : UInt32 = 0U
+pub let kSubstituteVerticalFormsOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksubstituteverticalformsoffselector
-pub let kSubstituteVerticalFormsOffSelector : UInt32 = 1U
+pub let kSubstituteVerticalFormsOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klinguisticrearrangementonselector
-pub let kLinguisticRearrangementOnSelector : UInt32 = 0U
+pub let kLinguisticRearrangementOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klinguisticrearrangementoffselector
-pub let kLinguisticRearrangementOffSelector : UInt32 = 1U
+pub let kLinguisticRearrangementOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmonospacednumbersselector
-pub let kMonospacedNumbersSelector : UInt32 = 0U
+pub let kMonospacedNumbersSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproportionalnumbersselector
-pub let kProportionalNumbersSelector : UInt32 = 1U
+pub let kProportionalNumbersSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kthirdwidthnumbersselector
-pub let kThirdWidthNumbersSelector : UInt32 = 2U
+pub let kThirdWidthNumbersSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kquarterwidthnumbersselector
-pub let kQuarterWidthNumbersSelector : UInt32 = 3U
+pub let kQuarterWidthNumbersSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kwordinitialswashesonselector
-pub let kWordInitialSwashesOnSelector : UInt32 = 0U
+pub let kWordInitialSwashesOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kwordinitialswashesoffselector
-pub let kWordInitialSwashesOffSelector : UInt32 = 1U
+pub let kWordInitialSwashesOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kwordfinalswashesonselector
-pub let kWordFinalSwashesOnSelector : UInt32 = 2U
+pub let kWordFinalSwashesOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kwordfinalswashesoffselector
-pub let kWordFinalSwashesOffSelector : UInt32 = 3U
+pub let kWordFinalSwashesOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klineinitialswashesonselector
-pub let kLineInitialSwashesOnSelector : UInt32 = 4U
+pub let kLineInitialSwashesOnSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klineinitialswashesoffselector
-pub let kLineInitialSwashesOffSelector : UInt32 = 5U
+pub let kLineInitialSwashesOffSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klinefinalswashesonselector
-pub let kLineFinalSwashesOnSelector : UInt32 = 6U
+pub let kLineFinalSwashesOnSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klinefinalswashesoffselector
-pub let kLineFinalSwashesOffSelector : UInt32 = 7U
+pub let kLineFinalSwashesOffSelector : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knonfinalswashesonselector
-pub let kNonFinalSwashesOnSelector : UInt32 = 8U
+pub let kNonFinalSwashesOnSelector : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knonfinalswashesoffselector
-pub let kNonFinalSwashesOffSelector : UInt32 = 9U
+pub let kNonFinalSwashesOffSelector : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kshowdiacriticsselector
-pub let kShowDiacriticsSelector : UInt32 = 0U
+pub let kShowDiacriticsSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khidediacriticsselector
-pub let kHideDiacriticsSelector : UInt32 = 1U
+pub let kHideDiacriticsSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdecomposediacriticsselector
-pub let kDecomposeDiacriticsSelector : UInt32 = 2U
+pub let kDecomposeDiacriticsSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knormalpositionselector
-pub let kNormalPositionSelector : UInt32 = 0U
+pub let kNormalPositionSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksuperiorsselector
-pub let kSuperiorsSelector : UInt32 = 1U
+pub let kSuperiorsSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinferiorsselector
-pub let kInferiorsSelector : UInt32 = 2U
+pub let kInferiorsSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kordinalsselector
-pub let kOrdinalsSelector : UInt32 = 3U
+pub let kOrdinalsSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kscientificinferiorsselector
-pub let kScientificInferiorsSelector : UInt32 = 4U
+pub let kScientificInferiorsSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knofractionsselector
-pub let kNoFractionsSelector : UInt32 = 0U
+pub let kNoFractionsSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kverticalfractionsselector
-pub let kVerticalFractionsSelector : UInt32 = 1U
+pub let kVerticalFractionsSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdiagonalfractionsselector
-pub let kDiagonalFractionsSelector : UInt32 = 2U
+pub let kDiagonalFractionsSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpreventoverlaponselector
-pub let kPreventOverlapOnSelector : UInt32 = 0U
+pub let kPreventOverlapOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpreventoverlapoffselector
-pub let kPreventOverlapOffSelector : UInt32 = 1U
+pub let kPreventOverlapOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khyphenstoemdashonselector
-pub let kHyphensToEmDashOnSelector : UInt32 = 0U
+pub let kHyphensToEmDashOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khyphenstoemdashoffselector
-pub let kHyphensToEmDashOffSelector : UInt32 = 1U
+pub let kHyphensToEmDashOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khyphentoendashonselector
-pub let kHyphenToEnDashOnSelector : UInt32 = 2U
+pub let kHyphenToEnDashOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khyphentoendashoffselector
-pub let kHyphenToEnDashOffSelector : UInt32 = 3U
+pub let kHyphenToEnDashOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kslashedzeroonselector
-pub let kSlashedZeroOnSelector : UInt32 = 4U
+pub let kSlashedZeroOnSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kslashedzerooffselector
-pub let kSlashedZeroOffSelector : UInt32 = 5U
+pub let kSlashedZeroOffSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kforminterrobangonselector
-pub let kFormInterrobangOnSelector : UInt32 = 6U
+pub let kFormInterrobangOnSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kforminterrobangoffselector
-pub let kFormInterrobangOffSelector : UInt32 = 7U
+pub let kFormInterrobangOffSelector : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksmartquotesonselector
-pub let kSmartQuotesOnSelector : UInt32 = 8U
+pub let kSmartQuotesOnSelector : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksmartquotesoffselector
-pub let kSmartQuotesOffSelector : UInt32 = 9U
+pub let kSmartQuotesOffSelector : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kperiodstoellipsisonselector
-pub let kPeriodsToEllipsisOnSelector : UInt32 = 10U
+pub let kPeriodsToEllipsisOnSelector : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kperiodstoellipsisoffselector
-pub let kPeriodsToEllipsisOffSelector : UInt32 = 11U
+pub let kPeriodsToEllipsisOffSelector : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khyphentominusonselector
-pub let kHyphenToMinusOnSelector : UInt32 = 0U
+pub let kHyphenToMinusOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khyphentominusoffselector
-pub let kHyphenToMinusOffSelector : UInt32 = 1U
+pub let kHyphenToMinusOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kasterisktomultiplyonselector
-pub let kAsteriskToMultiplyOnSelector : UInt32 = 2U
+pub let kAsteriskToMultiplyOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kasterisktomultiplyoffselector
-pub let kAsteriskToMultiplyOffSelector : UInt32 = 3U
+pub let kAsteriskToMultiplyOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kslashtodivideonselector
-pub let kSlashToDivideOnSelector : UInt32 = 4U
+pub let kSlashToDivideOnSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kslashtodivideoffselector
-pub let kSlashToDivideOffSelector : UInt32 = 5U
+pub let kSlashToDivideOffSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinequalityligaturesonselector
-pub let kInequalityLigaturesOnSelector : UInt32 = 6U
+pub let kInequalityLigaturesOnSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinequalityligaturesoffselector
-pub let kInequalityLigaturesOffSelector : UInt32 = 7U
+pub let kInequalityLigaturesOffSelector : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kexponentsonselector
-pub let kExponentsOnSelector : UInt32 = 8U
+pub let kExponentsOnSelector : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kexponentsoffselector
-pub let kExponentsOffSelector : UInt32 = 9U
+pub let kExponentsOffSelector : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmathematicalgreekonselector
-pub let kMathematicalGreekOnSelector : UInt32 = 10U
+pub let kMathematicalGreekOnSelector : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmathematicalgreekoffselector
-pub let kMathematicalGreekOffSelector : UInt32 = 11U
+pub let kMathematicalGreekOffSelector : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knoornamentsselector
-pub let kNoOrnamentsSelector : UInt32 = 0U
+pub let kNoOrnamentsSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdingbatsselector
-pub let kDingbatsSelector : UInt32 = 1U
+pub let kDingbatsSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpicharactersselector
-pub let kPiCharactersSelector : UInt32 = 2U
+pub let kPiCharactersSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfleuronsselector
-pub let kFleuronsSelector : UInt32 = 3U
+pub let kFleuronsSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdecorativebordersselector
-pub let kDecorativeBordersSelector : UInt32 = 4U
+pub let kDecorativeBordersSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinternationalsymbolsselector
-pub let kInternationalSymbolsSelector : UInt32 = 5U
+pub let kInternationalSymbolsSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmathsymbolsselector
-pub let kMathSymbolsSelector : UInt32 = 6U
+pub let kMathSymbolsSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knoalternatesselector
-pub let kNoAlternatesSelector : UInt32 = 0U
+pub let kNoAlternatesSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdesignlevel1selector
-pub let kDesignLevel1Selector : UInt32 = 0U
+pub let kDesignLevel1Selector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdesignlevel2selector
-pub let kDesignLevel2Selector : UInt32 = 1U
+pub let kDesignLevel2Selector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdesignlevel3selector
-pub let kDesignLevel3Selector : UInt32 = 2U
+pub let kDesignLevel3Selector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdesignlevel4selector
-pub let kDesignLevel4Selector : UInt32 = 3U
+pub let kDesignLevel4Selector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdesignlevel5selector
-pub let kDesignLevel5Selector : UInt32 = 4U
+pub let kDesignLevel5Selector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knostyleoptionsselector
-pub let kNoStyleOptionsSelector : UInt32 = 0U
+pub let kNoStyleOptionsSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdisplaytextselector
-pub let kDisplayTextSelector : UInt32 = 1U
+pub let kDisplayTextSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kengravedtextselector
-pub let kEngravedTextSelector : UInt32 = 2U
+pub let kEngravedTextSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/killuminatedcapsselector
-pub let kIlluminatedCapsSelector : UInt32 = 3U
+pub let kIlluminatedCapsSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktitlingcapsselector
-pub let kTitlingCapsSelector : UInt32 = 4U
+pub let kTitlingCapsSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktallcapsselector
-pub let kTallCapsSelector : UInt32 = 5U
+pub let kTallCapsSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktraditionalcharactersselector
-pub let kTraditionalCharactersSelector : UInt32 = 0U
+pub let kTraditionalCharactersSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksimplifiedcharactersselector
-pub let kSimplifiedCharactersSelector : UInt32 = 1U
+pub let kSimplifiedCharactersSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjis1978charactersselector
-pub let kJIS1978CharactersSelector : UInt32 = 2U
+pub let kJIS1978CharactersSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjis1983charactersselector
-pub let kJIS1983CharactersSelector : UInt32 = 3U
+pub let kJIS1983CharactersSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjis1990charactersselector
-pub let kJIS1990CharactersSelector : UInt32 = 4U
+pub let kJIS1990CharactersSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktraditionalaltoneselector
-pub let kTraditionalAltOneSelector : UInt32 = 5U
+pub let kTraditionalAltOneSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktraditionalalttwoselector
-pub let kTraditionalAltTwoSelector : UInt32 = 6U
+pub let kTraditionalAltTwoSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktraditionalaltthreeselector
-pub let kTraditionalAltThreeSelector : UInt32 = 7U
+pub let kTraditionalAltThreeSelector : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktraditionalaltfourselector
-pub let kTraditionalAltFourSelector : UInt32 = 8U
+pub let kTraditionalAltFourSelector : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktraditionalaltfiveselector
-pub let kTraditionalAltFiveSelector : UInt32 = 9U
+pub let kTraditionalAltFiveSelector : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kexpertcharactersselector
-pub let kExpertCharactersSelector : UInt32 = 10U
+pub let kExpertCharactersSelector : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjis2004charactersselector
-pub let kJIS2004CharactersSelector : UInt32 = 11U
+pub let kJIS2004CharactersSelector : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khojocharactersselector
-pub let kHojoCharactersSelector : UInt32 = 12U
+pub let kHojoCharactersSelector : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knlccharactersselector
-pub let kNLCCharactersSelector : UInt32 = 13U
+pub let kNLCCharactersSelector : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktraditionalnamescharactersselector
-pub let kTraditionalNamesCharactersSelector : UInt32 = 14U
+pub let kTraditionalNamesCharactersSelector : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klowercasenumbersselector
-pub let kLowerCaseNumbersSelector : UInt32 = 0U
+pub let kLowerCaseNumbersSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kuppercasenumbersselector
-pub let kUpperCaseNumbersSelector : UInt32 = 1U
+pub let kUpperCaseNumbersSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproportionaltextselector
-pub let kProportionalTextSelector : UInt32 = 0U
+pub let kProportionalTextSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmonospacedtextselector
-pub let kMonospacedTextSelector : UInt32 = 1U
+pub let kMonospacedTextSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khalfwidthtextselector
-pub let kHalfWidthTextSelector : UInt32 = 2U
+pub let kHalfWidthTextSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kthirdwidthtextselector
-pub let kThirdWidthTextSelector : UInt32 = 3U
+pub let kThirdWidthTextSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kquarterwidthtextselector
-pub let kQuarterWidthTextSelector : UInt32 = 4U
+pub let kQuarterWidthTextSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kaltproportionaltextselector
-pub let kAltProportionalTextSelector : UInt32 = 5U
+pub let kAltProportionalTextSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalthalfwidthtextselector
-pub let kAltHalfWidthTextSelector : UInt32 = 6U
+pub let kAltHalfWidthTextSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knotransliterationselector
-pub let kNoTransliterationSelector : UInt32 = 0U
+pub let kNoTransliterationSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khanjatohangulselector
-pub let kHanjaToHangulSelector : UInt32 = 1U
+pub let kHanjaToHangulSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khiraganatokatakanaselector
-pub let kHiraganaToKatakanaSelector : UInt32 = 2U
+pub let kHiraganaToKatakanaSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkatakanatohiraganaselector
-pub let kKatakanaToHiraganaSelector : UInt32 = 3U
+pub let kKatakanaToHiraganaSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkanatoromanizationselector
-pub let kKanaToRomanizationSelector : UInt32 = 4U
+pub let kKanaToRomanizationSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kromanizationtohiraganaselector
-pub let kRomanizationToHiraganaSelector : UInt32 = 5U
+pub let kRomanizationToHiraganaSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kromanizationtokatakanaselector
-pub let kRomanizationToKatakanaSelector : UInt32 = 6U
+pub let kRomanizationToKatakanaSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khanjatohangulaltoneselector
-pub let kHanjaToHangulAltOneSelector : UInt32 = 7U
+pub let kHanjaToHangulAltOneSelector : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khanjatohangulalttwoselector
-pub let kHanjaToHangulAltTwoSelector : UInt32 = 8U
+pub let kHanjaToHangulAltTwoSelector : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khanjatohangulaltthreeselector
-pub let kHanjaToHangulAltThreeSelector : UInt32 = 9U
+pub let kHanjaToHangulAltThreeSelector : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knoannotationselector
-pub let kNoAnnotationSelector : UInt32 = 0U
+pub let kNoAnnotationSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kboxannotationselector
-pub let kBoxAnnotationSelector : UInt32 = 1U
+pub let kBoxAnnotationSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kroundedboxannotationselector
-pub let kRoundedBoxAnnotationSelector : UInt32 = 2U
+pub let kRoundedBoxAnnotationSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcircleannotationselector
-pub let kCircleAnnotationSelector : UInt32 = 3U
+pub let kCircleAnnotationSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinvertedcircleannotationselector
-pub let kInvertedCircleAnnotationSelector : UInt32 = 4U
+pub let kInvertedCircleAnnotationSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kparenthesisannotationselector
-pub let kParenthesisAnnotationSelector : UInt32 = 5U
+pub let kParenthesisAnnotationSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kperiodannotationselector
-pub let kPeriodAnnotationSelector : UInt32 = 6U
+pub let kPeriodAnnotationSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kromannumeralannotationselector
-pub let kRomanNumeralAnnotationSelector : UInt32 = 7U
+pub let kRomanNumeralAnnotationSelector : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdiamondannotationselector
-pub let kDiamondAnnotationSelector : UInt32 = 8U
+pub let kDiamondAnnotationSelector : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinvertedboxannotationselector
-pub let kInvertedBoxAnnotationSelector : UInt32 = 9U
+pub let kInvertedBoxAnnotationSelector : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kinvertedroundedboxannotationselector
-pub let kInvertedRoundedBoxAnnotationSelector : UInt32 = 10U
+pub let kInvertedRoundedBoxAnnotationSelector : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfullwidthkanaselector
-pub let kFullWidthKanaSelector : UInt32 = 0U
+pub let kFullWidthKanaSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproportionalkanaselector
-pub let kProportionalKanaSelector : UInt32 = 1U
+pub let kProportionalKanaSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfullwidthideographsselector
-pub let kFullWidthIdeographsSelector : UInt32 = 0U
+pub let kFullWidthIdeographsSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproportionalideographsselector
-pub let kProportionalIdeographsSelector : UInt32 = 1U
+pub let kProportionalIdeographsSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khalfwidthideographsselector
-pub let kHalfWidthIdeographsSelector : UInt32 = 2U
+pub let kHalfWidthIdeographsSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcanonicalcompositiononselector
-pub let kCanonicalCompositionOnSelector : UInt32 = 0U
+pub let kCanonicalCompositionOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcanonicalcompositionoffselector
-pub let kCanonicalCompositionOffSelector : UInt32 = 1U
+pub let kCanonicalCompositionOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcompatibilitycompositiononselector
-pub let kCompatibilityCompositionOnSelector : UInt32 = 2U
+pub let kCompatibilityCompositionOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcompatibilitycompositionoffselector
-pub let kCompatibilityCompositionOffSelector : UInt32 = 3U
+pub let kCompatibilityCompositionOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktranscodingcompositiononselector
-pub let kTranscodingCompositionOnSelector : UInt32 = 4U
+pub let kTranscodingCompositionOnSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktranscodingcompositionoffselector
-pub let kTranscodingCompositionOffSelector : UInt32 = 5U
+pub let kTranscodingCompositionOffSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knorubykanaselector
-pub let kNoRubyKanaSelector : UInt32 = 0U
+pub let kNoRubyKanaSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krubykanaselector
-pub let kRubyKanaSelector : UInt32 = 1U
+pub let kRubyKanaSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krubykanaonselector
-pub let kRubyKanaOnSelector : UInt32 = 2U
+pub let kRubyKanaOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/krubykanaoffselector
-pub let kRubyKanaOffSelector : UInt32 = 3U
+pub let kRubyKanaOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knocjksymbolalternativesselector
-pub let kNoCJKSymbolAlternativesSelector : UInt32 = 0U
+pub let kNoCJKSymbolAlternativesSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjksymbolaltoneselector
-pub let kCJKSymbolAltOneSelector : UInt32 = 1U
+pub let kCJKSymbolAltOneSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjksymbolalttwoselector
-pub let kCJKSymbolAltTwoSelector : UInt32 = 2U
+pub let kCJKSymbolAltTwoSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjksymbolaltthreeselector
-pub let kCJKSymbolAltThreeSelector : UInt32 = 3U
+pub let kCJKSymbolAltThreeSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjksymbolaltfourselector
-pub let kCJKSymbolAltFourSelector : UInt32 = 4U
+pub let kCJKSymbolAltFourSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjksymbolaltfiveselector
-pub let kCJKSymbolAltFiveSelector : UInt32 = 5U
+pub let kCJKSymbolAltFiveSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knoideographicalternativesselector
-pub let kNoIdeographicAlternativesSelector : UInt32 = 0U
+pub let kNoIdeographicAlternativesSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kideographicaltoneselector
-pub let kIdeographicAltOneSelector : UInt32 = 1U
+pub let kIdeographicAltOneSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kideographicalttwoselector
-pub let kIdeographicAltTwoSelector : UInt32 = 2U
+pub let kIdeographicAltTwoSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kideographicaltthreeselector
-pub let kIdeographicAltThreeSelector : UInt32 = 3U
+pub let kIdeographicAltThreeSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kideographicaltfourselector
-pub let kIdeographicAltFourSelector : UInt32 = 4U
+pub let kIdeographicAltFourSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kideographicaltfiveselector
-pub let kIdeographicAltFiveSelector : UInt32 = 5U
+pub let kIdeographicAltFiveSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjkverticalromancenteredselector
-pub let kCJKVerticalRomanCenteredSelector : UInt32 = 0U
+pub let kCJKVerticalRomanCenteredSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjkverticalromanhbaselineselector
-pub let kCJKVerticalRomanHBaselineSelector : UInt32 = 1U
+pub let kCJKVerticalRomanHBaselineSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knocjkitalicromanselector
-pub let kNoCJKItalicRomanSelector : UInt32 = 0U
+pub let kNoCJKItalicRomanSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjkitalicromanselector
-pub let kCJKItalicRomanSelector : UInt32 = 1U
+pub let kCJKItalicRomanSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjkitalicromanonselector
-pub let kCJKItalicRomanOnSelector : UInt32 = 2U
+pub let kCJKItalicRomanOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcjkitalicromanoffselector
-pub let kCJKItalicRomanOffSelector : UInt32 = 3U
+pub let kCJKItalicRomanOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcasesensitivelayoutonselector
-pub let kCaseSensitiveLayoutOnSelector : UInt32 = 0U
+pub let kCaseSensitiveLayoutOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcasesensitivelayoutoffselector
-pub let kCaseSensitiveLayoutOffSelector : UInt32 = 1U
+pub let kCaseSensitiveLayoutOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcasesensitivespacingonselector
-pub let kCaseSensitiveSpacingOnSelector : UInt32 = 2U
+pub let kCaseSensitiveSpacingOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcasesensitivespacingoffselector
-pub let kCaseSensitiveSpacingOffSelector : UInt32 = 3U
+pub let kCaseSensitiveSpacingOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalternatehorizkanaonselector
-pub let kAlternateHorizKanaOnSelector : UInt32 = 0U
+pub let kAlternateHorizKanaOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalternatehorizkanaoffselector
-pub let kAlternateHorizKanaOffSelector : UInt32 = 1U
+pub let kAlternateHorizKanaOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalternatevertkanaonselector
-pub let kAlternateVertKanaOnSelector : UInt32 = 2U
+pub let kAlternateVertKanaOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kalternatevertkanaoffselector
-pub let kAlternateVertKanaOffSelector : UInt32 = 3U
+pub let kAlternateVertKanaOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/knostylisticalternatesselector
-pub let kNoStylisticAlternatesSelector : UInt32 = 0U
+pub let kNoStylisticAlternatesSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltoneonselector
-pub let kStylisticAltOneOnSelector : UInt32 = 2U
+pub let kStylisticAltOneOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltoneoffselector
-pub let kStylisticAltOneOffSelector : UInt32 = 3U
+pub let kStylisticAltOneOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalttwoonselector
-pub let kStylisticAltTwoOnSelector : UInt32 = 4U
+pub let kStylisticAltTwoOnSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalttwooffselector
-pub let kStylisticAltTwoOffSelector : UInt32 = 5U
+pub let kStylisticAltTwoOffSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltthreeonselector
-pub let kStylisticAltThreeOnSelector : UInt32 = 6U
+pub let kStylisticAltThreeOnSelector : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltthreeoffselector
-pub let kStylisticAltThreeOffSelector : UInt32 = 7U
+pub let kStylisticAltThreeOffSelector : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltfouronselector
-pub let kStylisticAltFourOnSelector : UInt32 = 8U
+pub let kStylisticAltFourOnSelector : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltfouroffselector
-pub let kStylisticAltFourOffSelector : UInt32 = 9U
+pub let kStylisticAltFourOffSelector : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltfiveonselector
-pub let kStylisticAltFiveOnSelector : UInt32 = 10U
+pub let kStylisticAltFiveOnSelector : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltfiveoffselector
-pub let kStylisticAltFiveOffSelector : UInt32 = 11U
+pub let kStylisticAltFiveOffSelector : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltsixonselector
-pub let kStylisticAltSixOnSelector : UInt32 = 12U
+pub let kStylisticAltSixOnSelector : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltsixoffselector
-pub let kStylisticAltSixOffSelector : UInt32 = 13U
+pub let kStylisticAltSixOffSelector : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltsevenonselector
-pub let kStylisticAltSevenOnSelector : UInt32 = 14U
+pub let kStylisticAltSevenOnSelector : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltsevenoffselector
-pub let kStylisticAltSevenOffSelector : UInt32 = 15U
+pub let kStylisticAltSevenOffSelector : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalteightonselector
-pub let kStylisticAltEightOnSelector : UInt32 = 16U
+pub let kStylisticAltEightOnSelector : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalteightoffselector
-pub let kStylisticAltEightOffSelector : UInt32 = 17U
+pub let kStylisticAltEightOffSelector : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltnineonselector
-pub let kStylisticAltNineOnSelector : UInt32 = 18U
+pub let kStylisticAltNineOnSelector : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltnineoffselector
-pub let kStylisticAltNineOffSelector : UInt32 = 19U
+pub let kStylisticAltNineOffSelector : UInt = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalttenonselector
-pub let kStylisticAltTenOnSelector : UInt32 = 20U
+pub let kStylisticAltTenOnSelector : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalttenoffselector
-pub let kStylisticAltTenOffSelector : UInt32 = 21U
+pub let kStylisticAltTenOffSelector : UInt = 21U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltelevenonselector
-pub let kStylisticAltElevenOnSelector : UInt32 = 22U
+pub let kStylisticAltElevenOnSelector : UInt = 22U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltelevenoffselector
-pub let kStylisticAltElevenOffSelector : UInt32 = 23U
+pub let kStylisticAltElevenOffSelector : UInt = 23U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalttwelveonselector
-pub let kStylisticAltTwelveOnSelector : UInt32 = 24U
+pub let kStylisticAltTwelveOnSelector : UInt = 24U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalttwelveoffselector
-pub let kStylisticAltTwelveOffSelector : UInt32 = 25U
+pub let kStylisticAltTwelveOffSelector : UInt = 25U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltthirteenonselector
-pub let kStylisticAltThirteenOnSelector : UInt32 = 26U
+pub let kStylisticAltThirteenOnSelector : UInt = 26U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltthirteenoffselector
-pub let kStylisticAltThirteenOffSelector : UInt32 = 27U
+pub let kStylisticAltThirteenOffSelector : UInt = 27U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltfourteenonselector
-pub let kStylisticAltFourteenOnSelector : UInt32 = 28U
+pub let kStylisticAltFourteenOnSelector : UInt = 28U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltfourteenoffselector
-pub let kStylisticAltFourteenOffSelector : UInt32 = 29U
+pub let kStylisticAltFourteenOffSelector : UInt = 29U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltfifteenonselector
-pub let kStylisticAltFifteenOnSelector : UInt32 = 30U
+pub let kStylisticAltFifteenOnSelector : UInt = 30U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltfifteenoffselector
-pub let kStylisticAltFifteenOffSelector : UInt32 = 31U
+pub let kStylisticAltFifteenOffSelector : UInt = 31U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltsixteenonselector
-pub let kStylisticAltSixteenOnSelector : UInt32 = 32U
+pub let kStylisticAltSixteenOnSelector : UInt = 32U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltsixteenoffselector
-pub let kStylisticAltSixteenOffSelector : UInt32 = 33U
+pub let kStylisticAltSixteenOffSelector : UInt = 33U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltseventeenonselector
-pub let kStylisticAltSeventeenOnSelector : UInt32 = 34U
+pub let kStylisticAltSeventeenOnSelector : UInt = 34U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltseventeenoffselector
-pub let kStylisticAltSeventeenOffSelector : UInt32 = 35U
+pub let kStylisticAltSeventeenOffSelector : UInt = 35U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalteighteenonselector
-pub let kStylisticAltEighteenOnSelector : UInt32 = 36U
+pub let kStylisticAltEighteenOnSelector : UInt = 36U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalteighteenoffselector
-pub let kStylisticAltEighteenOffSelector : UInt32 = 37U
+pub let kStylisticAltEighteenOffSelector : UInt = 37U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltnineteenonselector
-pub let kStylisticAltNineteenOnSelector : UInt32 = 38U
+pub let kStylisticAltNineteenOnSelector : UInt = 38U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticaltnineteenoffselector
-pub let kStylisticAltNineteenOffSelector : UInt32 = 39U
+pub let kStylisticAltNineteenOffSelector : UInt = 39U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalttwentyonselector
-pub let kStylisticAltTwentyOnSelector : UInt32 = 40U
+pub let kStylisticAltTwentyOnSelector : UInt = 40U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstylisticalttwentyoffselector
-pub let kStylisticAltTwentyOffSelector : UInt32 = 41U
+pub let kStylisticAltTwentyOffSelector : UInt = 41U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcontextualalternatesonselector
-pub let kContextualAlternatesOnSelector : UInt32 = 0U
+pub let kContextualAlternatesOnSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcontextualalternatesoffselector
-pub let kContextualAlternatesOffSelector : UInt32 = 1U
+pub let kContextualAlternatesOffSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kswashalternatesonselector
-pub let kSwashAlternatesOnSelector : UInt32 = 2U
+pub let kSwashAlternatesOnSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kswashalternatesoffselector
-pub let kSwashAlternatesOffSelector : UInt32 = 3U
+pub let kSwashAlternatesOffSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcontextualswashalternatesonselector
-pub let kContextualSwashAlternatesOnSelector : UInt32 = 4U
+pub let kContextualSwashAlternatesOnSelector : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kcontextualswashalternatesoffselector
-pub let kContextualSwashAlternatesOffSelector : UInt32 = 5U
+pub let kContextualSwashAlternatesOffSelector : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdefaultlowercaseselector
-pub let kDefaultLowerCaseSelector : UInt32 = 0U
+pub let kDefaultLowerCaseSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klowercasesmallcapsselector
-pub let kLowerCaseSmallCapsSelector : UInt32 = 1U
+pub let kLowerCaseSmallCapsSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klowercasepetitecapsselector
-pub let kLowerCasePetiteCapsSelector : UInt32 = 2U
+pub let kLowerCasePetiteCapsSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdefaultuppercaseselector
-pub let kDefaultUpperCaseSelector : UInt32 = 0U
+pub let kDefaultUpperCaseSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kuppercasesmallcapsselector
-pub let kUpperCaseSmallCapsSelector : UInt32 = 1U
+pub let kUpperCaseSmallCapsSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kuppercasepetitecapsselector
-pub let kUpperCasePetiteCapsSelector : UInt32 = 2U
+pub let kUpperCasePetiteCapsSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/khalfwidthcjkromanselector
-pub let kHalfWidthCJKRomanSelector : UInt32 = 0U
+pub let kHalfWidthCJKRomanSelector : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproportionalcjkromanselector
-pub let kProportionalCJKRomanSelector : UInt32 = 1U
+pub let kProportionalCJKRomanSelector : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kdefaultcjkromanselector
-pub let kDefaultCJKRomanSelector : UInt32 = 2U
+pub let kDefaultCJKRomanSelector : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfullwidthcjkromanselector
-pub let kFullWidthCJKRomanSelector : UInt32 = 3U
+pub let kFullWidthCJKRomanSelector : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksfntlookupsimplearray
-pub let kSFNTLookupSimpleArray : UInt32 = 0U
+pub let kSFNTLookupSimpleArray : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksfntlookupsegmentsingle
-pub let kSFNTLookupSegmentSingle : UInt32 = 2U
+pub let kSFNTLookupSegmentSingle : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksfntlookupsegmentarray
-pub let kSFNTLookupSegmentArray : UInt32 = 4U
+pub let kSFNTLookupSegmentArray : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksfntlookupsingletable
-pub let kSFNTLookupSingleTable : UInt32 = 6U
+pub let kSFNTLookupSingleTable : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksfntlookuptrimmedarray
-pub let kSFNTLookupTrimmedArray : UInt32 = 8U
+pub let kSFNTLookupTrimmedArray : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ksfntlookupvector
-pub let kSFNTLookupVector : UInt32 = 10U
+pub let kSFNTLookupVector : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstclassendoftext
-pub let kSTClassEndOfText : UInt32 = 0U
+pub let kSTClassEndOfText : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstclassoutofbounds
-pub let kSTClassOutOfBounds : UInt32 = 1U
+pub let kSTClassOutOfBounds : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstclassdeletedglyph
-pub let kSTClassDeletedGlyph : UInt32 = 2U
+pub let kSTClassDeletedGlyph : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstclassendofline
-pub let kSTClassEndOfLine : UInt32 = 3U
+pub let kSTClassEndOfLine : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstsetmark
-pub let kSTSetMark : UInt32 = 32768U
+pub let kSTSetMark : UInt = 32768U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstnoadvance
-pub let kSTNoAdvance : UInt32 = 16384U
+pub let kSTNoAdvance : UInt = 16384U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstmarkend
-pub let kSTMarkEnd : UInt32 = 8192U
+pub let kSTMarkEnd : UInt = 8192U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstligactionmask
-pub let kSTLigActionMask : UInt32 = 16383U
+pub let kSTLigActionMask : UInt = 16383U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstrearrverbmask
-pub let kSTRearrVerbMask : UInt32 = 15U
+pub let kSTRearrVerbMask : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstxhasligaction
-pub let kSTXHasLigAction : UInt32 = 8192U
+pub let kSTXHasLigAction : UInt = 8192U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kstkcrossstreamreset
-pub let kSTKCrossStreamReset : UInt32 = 8192U
+pub let kSTKCrossStreamReset : UInt = 8192U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klcartag
-pub let kLCARTag : UInt32 = 1818452338U
+pub let kLCARTag : UInt = 1818452338U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klcarcurrentversion
-pub let kLCARCurrentVersion : UInt32 = 65536U
+pub let kLCARCurrentVersion : UInt = 65536U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klcarlinearformat
-pub let kLCARLinearFormat : UInt32 = 0U
+pub let kLCARLinearFormat : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/klcarctlpointformat
-pub let kLCARCtlPointFormat : UInt32 = 1U
+pub let kLCARCtlPointFormat : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjusttag
-pub let kJUSTTag : UInt32 = 1786082164U
+pub let kJUSTTag : UInt = 1786082164U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustcurrentversion
-pub let kJUSTCurrentVersion : UInt32 = 65536U
+pub let kJUSTCurrentVersion : UInt = 65536U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjuststandardformat
-pub let kJUSTStandardFormat : UInt32 = 0U
+pub let kJUSTStandardFormat : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustnoglyphcode
-pub let kJUSTnoGlyphcode : UInt32 = 65535U
+pub let kJUSTnoGlyphcode : UInt = 65535U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustpcdecompositionaction
-pub let kJUSTpcDecompositionAction : UInt32 = 0U
+pub let kJUSTpcDecompositionAction : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustpcunconditionaladdaction
-pub let kJUSTpcUnconditionalAddAction : UInt32 = 1U
+pub let kJUSTpcUnconditionalAddAction : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustpcconditionaladdaction
-pub let kJUSTpcConditionalAddAction : UInt32 = 2U
+pub let kJUSTpcConditionalAddAction : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustpcglyphstretchaction
-pub let kJUSTpcGlyphStretchAction : UInt32 = 3U
+pub let kJUSTpcGlyphStretchAction : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustpcductilityaction
-pub let kJUSTpcDuctilityAction : UInt32 = 4U
+pub let kJUSTpcDuctilityAction : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustpcglyphrepeataddaction
-pub let kJUSTpcGlyphRepeatAddAction : UInt32 = 5U
+pub let kJUSTpcGlyphRepeatAddAction : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustkashidapriority
-pub let kJUSTKashidaPriority : UInt32 = 0U
+pub let kJUSTKashidaPriority : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustspacepriority
-pub let kJUSTSpacePriority : UInt32 = 1U
+pub let kJUSTSpacePriority : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustletterpriority
-pub let kJUSTLetterPriority : UInt32 = 2U
+pub let kJUSTLetterPriority : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustnullpriority
-pub let kJUSTNullPriority : UInt32 = 3U
+pub let kJUSTNullPriority : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustprioritycount
-pub let kJUSTPriorityCount : UInt32 = 4U
+pub let kJUSTPriorityCount : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustoverridepriority
-pub let kJUSTOverridePriority : UInt32 = 32768U
+pub let kJUSTOverridePriority : UInt = 32768U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustoverridelimits
-pub let kJUSTOverrideLimits : UInt32 = 16384U
+pub let kJUSTOverrideLimits : UInt = 16384U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustoverrideunlimited
-pub let kJUSTOverrideUnlimited : UInt32 = 8192U
+pub let kJUSTOverrideUnlimited : UInt = 8192U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustunlimited
-pub let kJUSTUnlimited : UInt32 = 4096U
+pub let kJUSTUnlimited : UInt = 4096U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kjustprioritymask
-pub let kJUSTPriorityMask : UInt32 = 3U
+pub let kJUSTPriorityMask : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kopbdtag
-pub let kOPBDTag : UInt32 = 1869636196U
+pub let kOPBDTag : UInt = 1869636196U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kopbdcurrentversion
-pub let kOPBDCurrentVersion : UInt32 = 65536U
+pub let kOPBDCurrentVersion : UInt = 65536U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kopbddistanceformat
-pub let kOPBDDistanceFormat : UInt32 = 0U
+pub let kOPBDDistanceFormat : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kopbdcontrolpointformat
-pub let kOPBDControlPointFormat : UInt32 = 1U
+pub let kOPBDControlPointFormat : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmorttag
-pub let kMORTTag : Int32 = 1836020340
+pub let kMORTTag : Int = 1836020340
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcurrentversion
-pub let kMORTCurrentVersion : Int32 = 65536
+pub let kMORTCurrentVersion : Int = 65536
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcoververtical
-pub let kMORTCoverVertical : Int32 = 32768
+pub let kMORTCoverVertical : Int = 32768
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcoverdescending
-pub let kMORTCoverDescending : Int32 = 16384
+pub let kMORTCoverDescending : Int = 16384
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcoverignorevertical
-pub let kMORTCoverIgnoreVertical : Int32 = 8192
+pub let kMORTCoverIgnoreVertical : Int = 8192
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcovertypemask
-pub let kMORTCoverTypeMask : Int32 = 15
+pub let kMORTCoverTypeMask : Int = 15
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortrearrangementtype
-pub let kMORTRearrangementType : Int32 = 0
+pub let kMORTRearrangementType : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcontextualtype
-pub let kMORTContextualType : Int32 = 1
+pub let kMORTContextualType : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortligaturetype
-pub let kMORTLigatureType : Int32 = 2
+pub let kMORTLigatureType : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortswashtype
-pub let kMORTSwashType : Int32 = 4
+pub let kMORTSwashType : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortinsertiontype
-pub let kMORTInsertionType : Int32 = 5
+pub let kMORTInsertionType : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortliglastaction
-pub let kMORTLigLastAction : Int32 = -2147483648
+pub let kMORTLigLastAction : Int = -2147483648
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortligstoreligature
-pub let kMORTLigStoreLigature : Int32 = 1073741824
+pub let kMORTLigStoreLigature : Int = 1073741824
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortligformoffsetmask
-pub let kMORTLigFormOffsetMask : Int32 = 1073741823
+pub let kMORTLigFormOffsetMask : Int = 1073741823
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortligformoffsetshift
-pub let kMORTLigFormOffsetShift : Int32 = 2
+pub let kMORTLigFormOffsetShift : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortranoaction
-pub let kMORTraNoAction : Int32 = 0
+pub let kMORTraNoAction : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortraxa
-pub let kMORTraxA : Int32 = 1
+pub let kMORTraxA : Int = 1
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortradx
-pub let kMORTraDx : Int32 = 2
+pub let kMORTraDx : Int = 2
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortradxa
-pub let kMORTraDxA : Int32 = 3
+pub let kMORTraDxA : Int = 3
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortraxab
-pub let kMORTraxAB : Int32 = 4
+pub let kMORTraxAB : Int = 4
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortraxba
-pub let kMORTraxBA : Int32 = 5
+pub let kMORTraxBA : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortracdx
-pub let kMORTraCDx : Int32 = 6
+pub let kMORTraCDx : Int = 6
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortradcx
-pub let kMORTraDCx : Int32 = 7
+pub let kMORTraDCx : Int = 7
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortracdxa
-pub let kMORTraCDxA : Int32 = 8
+pub let kMORTraCDxA : Int = 8
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortradcxa
-pub let kMORTraDCxA : Int32 = 9
+pub let kMORTraDCxA : Int = 9
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortradxab
-pub let kMORTraDxAB : Int32 = 10
+pub let kMORTraDxAB : Int = 10
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortradxba
-pub let kMORTraDxBA : Int32 = 11
+pub let kMORTraDxBA : Int = 11
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortracdxab
-pub let kMORTraCDxAB : Int32 = 12
+pub let kMORTraCDxAB : Int = 12
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortracdxba
-pub let kMORTraCDxBA : Int32 = 13
+pub let kMORTraCDxBA : Int = 13
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortradcxab
-pub let kMORTraDCxAB : Int32 = 14
+pub let kMORTraDCxAB : Int = 14
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortradcxba
-pub let kMORTraDCxBA : Int32 = 15
+pub let kMORTraDCxBA : Int = 15
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortdoinsertionsbefore
-pub let kMORTDoInsertionsBefore : Int32 = 128
+pub let kMORTDoInsertionsBefore : Int = 128
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortissplitvowelpiece
-pub let kMORTIsSplitVowelPiece : Int32 = 64
+pub let kMORTIsSplitVowelPiece : Int = 64
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortinsertionscountmask
-pub let kMORTInsertionsCountMask : Int32 = 63
+pub let kMORTInsertionsCountMask : Int = 63
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcurrinsertkashidalike
-pub let kMORTCurrInsertKashidaLike : Int32 = 8192
+pub let kMORTCurrInsertKashidaLike : Int = 8192
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortmarkinsertkashidalike
-pub let kMORTMarkInsertKashidaLike : Int32 = 4096
+pub let kMORTMarkInsertKashidaLike : Int = 4096
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcurrinsertbefore
-pub let kMORTCurrInsertBefore : Int32 = 2048
+pub let kMORTCurrInsertBefore : Int = 2048
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortmarkinsertbefore
-pub let kMORTMarkInsertBefore : Int32 = 1024
+pub let kMORTMarkInsertBefore : Int = 1024
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortmarkjusttablecountmask
-pub let kMORTMarkJustTableCountMask : Int32 = 16256
+pub let kMORTMarkJustTableCountMask : Int = 16256
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortmarkjusttablecountshift
-pub let kMORTMarkJustTableCountShift : Int32 = 7
+pub let kMORTMarkJustTableCountShift : Int = 7
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcurrjusttablecountmask
-pub let kMORTCurrJustTableCountMask : Int32 = 127
+pub let kMORTCurrJustTableCountMask : Int = 127
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcurrjusttablecountshift
-pub let kMORTCurrJustTableCountShift : Int32 = 0
+pub let kMORTCurrJustTableCountShift : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcurrinsertcountmask
-pub let kMORTCurrInsertCountMask : Int32 = 992
+pub let kMORTCurrInsertCountMask : Int = 992
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortcurrinsertcountshift
-pub let kMORTCurrInsertCountShift : Int32 = 5
+pub let kMORTCurrInsertCountShift : Int = 5
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortmarkinsertcountmask
-pub let kMORTMarkInsertCountMask : Int32 = 31
+pub let kMORTMarkInsertCountMask : Int = 31
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmortmarkinsertcountshift
-pub let kMORTMarkInsertCountShift : Int32 = 0
+pub let kMORTMarkInsertCountShift : Int = 0
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmorxtag
-pub let kMORXTag : Int32 = 1836020344
+pub let kMORXTag : Int = 1836020344
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmorxcurrentversion
-pub let kMORXCurrentVersion : Int32 = 131072
+pub let kMORXCurrentVersion : Int = 131072
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmorxcoververtical
-pub let kMORXCoverVertical : Int32 = -2147483648
+pub let kMORXCoverVertical : Int = -2147483648
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmorxcoverdescending
-pub let kMORXCoverDescending : Int32 = 1073741824
+pub let kMORXCoverDescending : Int = 1073741824
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmorxcoverignorevertical
-pub let kMORXCoverIgnoreVertical : Int32 = 536870912
+pub let kMORXCoverIgnoreVertical : Int = 536870912
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmorxcoverlogicalorder
-pub let kMORXCoverLogicalOrder : Int32 = 268435456
+pub let kMORXCoverLogicalOrder : Int = 268435456
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kmorxcovertypemask
-pub let kMORXCoverTypeMask : Int32 = 255
+pub let kMORXCoverTypeMask : Int = 255
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproptag
-pub let kPROPTag : UInt32 = 1886547824U
+pub let kPROPTag : UInt = 1886547824U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropcurrentversion
-pub let kPROPCurrentVersion : UInt32 = 196608U
+pub let kPROPCurrentVersion : UInt = 196608U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproppairoffsetshift
-pub let kPROPPairOffsetShift : UInt32 = 8U
+pub let kPROPPairOffsetShift : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproppairoffsetsign
-pub let kPROPPairOffsetSign : UInt32 = 7U
+pub let kPROPPairOffsetSign : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropisfloatermask
-pub let kPROPIsFloaterMask : UInt32 = 32768U
+pub let kPROPIsFloaterMask : UInt = 32768U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropcanhangltmask
-pub let kPROPCanHangLTMask : UInt32 = 16384U
+pub let kPROPCanHangLTMask : UInt = 16384U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropcanhangrbmask
-pub let kPROPCanHangRBMask : UInt32 = 8192U
+pub let kPROPCanHangRBMask : UInt = 8192U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropuserlpairmask
-pub let kPROPUseRLPairMask : UInt32 = 4096U
+pub let kPROPUseRLPairMask : UInt = 4096U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproppairoffsetmask
-pub let kPROPPairOffsetMask : UInt32 = 3840U
+pub let kPROPPairOffsetMask : UInt = 3840U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproprightconnectmask
-pub let kPROPRightConnectMask : UInt32 = 128U
+pub let kPROPRightConnectMask : UInt = 128U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropzeroreserved
-pub let kPROPZeroReserved : UInt32 = 96U
+pub let kPROPZeroReserved : UInt = 96U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropdirectionmask
-pub let kPROPDirectionMask : UInt32 = 31U
+pub let kPROPDirectionMask : UInt = 31U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropldirectionclass
-pub let kPROPLDirectionClass : UInt32 = 0U
+pub let kPROPLDirectionClass : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproprdirectionclass
-pub let kPROPRDirectionClass : UInt32 = 1U
+pub let kPROPRDirectionClass : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropaldirectionclass
-pub let kPROPALDirectionClass : UInt32 = 2U
+pub let kPROPALDirectionClass : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropendirectionclass
-pub let kPROPENDirectionClass : UInt32 = 3U
+pub let kPROPENDirectionClass : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropesdirectionclass
-pub let kPROPESDirectionClass : UInt32 = 4U
+pub let kPROPESDirectionClass : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropetdirectionclass
-pub let kPROPETDirectionClass : UInt32 = 5U
+pub let kPROPETDirectionClass : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropandirectionclass
-pub let kPROPANDirectionClass : UInt32 = 6U
+pub let kPROPANDirectionClass : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropcsdirectionclass
-pub let kPROPCSDirectionClass : UInt32 = 7U
+pub let kPROPCSDirectionClass : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproppsdirectionclass
-pub let kPROPPSDirectionClass : UInt32 = 8U
+pub let kPROPPSDirectionClass : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropsdirectionclass
-pub let kPROPSDirectionClass : UInt32 = 9U
+pub let kPROPSDirectionClass : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropwsdirectionclass
-pub let kPROPWSDirectionClass : UInt32 = 10U
+pub let kPROPWSDirectionClass : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropondirectionclass
-pub let kPROPONDirectionClass : UInt32 = 11U
+pub let kPROPONDirectionClass : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropsendirectionclass
-pub let kPROPSENDirectionClass : UInt32 = 12U
+pub let kPROPSENDirectionClass : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproplredirectionclass
-pub let kPROPLREDirectionClass : UInt32 = 13U
+pub let kPROPLREDirectionClass : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproplrodirectionclass
-pub let kPROPLRODirectionClass : UInt32 = 14U
+pub let kPROPLRODirectionClass : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproprledirectionclass
-pub let kPROPRLEDirectionClass : UInt32 = 15U
+pub let kPROPRLEDirectionClass : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproprlodirectionclass
-pub let kPROPRLODirectionClass : UInt32 = 16U
+pub let kPROPRLODirectionClass : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kproppdfdirectionclass
-pub let kPROPPDFDirectionClass : UInt32 = 17U
+pub let kPROPPDFDirectionClass : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropnsmdirectionclass
-pub let kPROPNSMDirectionClass : UInt32 = 18U
+pub let kPROPNSMDirectionClass : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropbndirectionclass
-pub let kPROPBNDirectionClass : UInt32 = 19U
+pub let kPROPBNDirectionClass : UInt = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kpropnumdirectionclasses
-pub let kPROPNumDirectionClasses : UInt32 = 20U
+pub let kPROPNumDirectionClasses : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktraktag
-pub let kTRAKTag : UInt32 = 1953653099U
+pub let kTRAKTag : UInt = 1953653099U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktrakcurrentversion
-pub let kTRAKCurrentVersion : UInt32 = 65536U
+pub let kTRAKCurrentVersion : UInt = 65536U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ktrakuniformformat
-pub let kTRAKUniformFormat : UInt32 = 0U
+pub let kTRAKUniformFormat : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerntag
-pub let kKERNTag : UInt32 = 1801810542U
+pub let kKERNTag : UInt = 1801810542U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerncurrentversion
-pub let kKERNCurrentVersion : UInt32 = 65536U
+pub let kKERNCurrentVersion : UInt = 65536U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernvertical
-pub let kKERNVertical : UInt32 = 32768U
+pub let kKERNVertical : UInt = 32768U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernresetcrossstream
-pub let kKERNResetCrossStream : UInt32 = 32768U
+pub let kKERNResetCrossStream : UInt = 32768U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerncrossstream
-pub let kKERNCrossStream : UInt32 = 16384U
+pub let kKERNCrossStream : UInt = 16384U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernvariation
-pub let kKERNVariation : UInt32 = 8192U
+pub let kKERNVariation : UInt = 8192U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernunusedbits
-pub let kKERNUnusedBits : UInt32 = 7936U
+pub let kKERNUnusedBits : UInt = 7936U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernformatmask
-pub let kKERNFormatMask : UInt32 = 255U
+pub let kKERNFormatMask : UInt = 255U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernorderedlist
-pub let kKERNOrderedList : UInt32 = 0U
+pub let kKERNOrderedList : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernstatetable
-pub let kKERNStateTable : UInt32 = 1U
+pub let kKERNStateTable : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernsimplearray
-pub let kKERNSimpleArray : UInt32 = 2U
+pub let kKERNSimpleArray : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernindexarray
-pub let kKERNIndexArray : UInt32 = 3U
+pub let kKERNIndexArray : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernlinestart
-pub let kKERNLineStart : UInt32 = 1U
+pub let kKERNLineStart : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernlineendkerning
-pub let kKERNLineEndKerning : UInt32 = 2U
+pub let kKERNLineEndKerning : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernnocrosskerning
-pub let kKERNNoCrossKerning : UInt32 = 4U
+pub let kKERNNoCrossKerning : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernnotesrequested
-pub let kKERNNotesRequested : UInt32 = 8U
+pub let kKERNNotesRequested : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernnostakenote
-pub let kKERNNoStakeNote : UInt32 = 1U
+pub let kKERNNoStakeNote : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerncrossstreamresetnote
-pub let kKERNCrossStreamResetNote : UInt32 = 2U
+pub let kKERNCrossStreamResetNote : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkernnotapplied
-pub let kKERNNotApplied : UInt32 = 1U
+pub let kKERNNotApplied : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxtag
-pub let kKERXTag : Int32 = 1801810552
+pub let kKERXTag : Int = 1801810552
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxcurrentversion
-pub let kKERXCurrentVersion : Int32 = 131072
+pub let kKERXCurrentVersion : Int = 131072
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxvertical
-pub let kKERXVertical : Int32 = -2147483648
+pub let kKERXVertical : Int = -2147483648
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxresetcrossstream
-pub let kKERXResetCrossStream : Int32 = 32768
+pub let kKERXResetCrossStream : Int = 32768
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxcrossstream
-pub let kKERXCrossStream : Int32 = 1073741824
+pub let kKERXCrossStream : Int = 1073741824
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxvariation
-pub let kKERXVariation : Int32 = 536870912
+pub let kKERXVariation : Int = 536870912
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxdescending
-pub let kKERXDescending : Int32 = 268435456
+pub let kKERXDescending : Int = 268435456
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxunusedbits
-pub let kKERXUnusedBits : Int32 = 268435200
+pub let kKERXUnusedBits : Int = 268435200
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxformatmask
-pub let kKERXFormatMask : Int32 = 255
+pub let kKERXFormatMask : Int = 255
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxorderedlist
-pub let kKERXOrderedList : UInt32 = 0U
+pub let kKERXOrderedList : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxstatetable
-pub let kKERXStateTable : UInt32 = 1U
+pub let kKERXStateTable : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxsimplearray
-pub let kKERXSimpleArray : UInt32 = 2U
+pub let kKERXSimpleArray : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxcontrolpoint
-pub let kKERXControlPoint : UInt32 = 4U
+pub let kKERXControlPoint : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxindexarray
-pub let kKERXIndexArray : UInt32 = 6U
+pub let kKERXIndexArray : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxlinestart
-pub let kKERXLineStart : UInt32 = 1U
+pub let kKERXLineStart : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxlineendkerning
-pub let kKERXLineEndKerning : UInt32 = 2U
+pub let kKERXLineEndKerning : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxnocrosskerning
-pub let kKERXNoCrossKerning : UInt32 = 4U
+pub let kKERXNoCrossKerning : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxnotesrequested
-pub let kKERXNotesRequested : UInt32 = 8U
+pub let kKERXNotesRequested : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxnostakenote
-pub let kKERXNoStakeNote : UInt32 = 1U
+pub let kKERXNoStakeNote : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxcrossstreamresetnote
-pub let kKERXCrossStreamResetNote : UInt32 = 2U
+pub let kKERXCrossStreamResetNote : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxnotapplied
-pub let kKERXNotApplied : UInt32 = 1U
+pub let kKERXNotApplied : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxactiontypemask
-pub let kKERXActionTypeMask : UInt32 = 3221225472U
+pub let kKERXActionTypeMask : UInt = 3221225472U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxactiontypecontrolpoints
-pub let kKERXActionTypeControlPoints : UInt32 = 0U
+pub let kKERXActionTypeControlPoints : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxactiontypeanchorpoints
-pub let kKERXActionTypeAnchorPoints : UInt32 = 1073741824U
+pub let kKERXActionTypeAnchorPoints : UInt = 1073741824U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxactiontypecoordinates
-pub let kKERXActionTypeCoordinates : UInt32 = 2147483648U
+pub let kKERXActionTypeCoordinates : UInt = 2147483648U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxunusedflags
-pub let kKERXUnusedFlags : UInt32 = 1056964608U
+pub let kKERXUnusedFlags : UInt = 1056964608U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxactionoffsetmask
-pub let kKERXActionOffsetMask : UInt32 = 16777215U
+pub let kKERXActionOffsetMask : UInt = 16777215U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kkerxvaluesarelong
-pub let kKERXValuesAreLong : UInt32 = 1U
+pub let kKERXValuesAreLong : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslntag
-pub let kBSLNTag : UInt32 = 1651731566U
+pub let kBSLNTag : UInt = 1651731566U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslncurrentversion
-pub let kBSLNCurrentVersion : UInt32 = 65536U
+pub let kBSLNCurrentVersion : UInt = 65536U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslndistanceformatnomap
-pub let kBSLNDistanceFormatNoMap : UInt32 = 0U
+pub let kBSLNDistanceFormatNoMap : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslndistanceformatwithmap
-pub let kBSLNDistanceFormatWithMap : UInt32 = 1U
+pub let kBSLNDistanceFormatWithMap : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslncontrolpointformatnomap
-pub let kBSLNControlPointFormatNoMap : UInt32 = 2U
+pub let kBSLNControlPointFormatNoMap : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslncontrolpointformatwithmap
-pub let kBSLNControlPointFormatWithMap : UInt32 = 3U
+pub let kBSLNControlPointFormatWithMap : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnromanbaseline
-pub let kBSLNRomanBaseline : UInt32 = 0U
+pub let kBSLNRomanBaseline : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnideographiccenterbaseline
-pub let kBSLNIdeographicCenterBaseline : UInt32 = 1U
+pub let kBSLNIdeographicCenterBaseline : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnideographiclowbaseline
-pub let kBSLNIdeographicLowBaseline : UInt32 = 2U
+pub let kBSLNIdeographicLowBaseline : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnhangingbaseline
-pub let kBSLNHangingBaseline : UInt32 = 3U
+pub let kBSLNHangingBaseline : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnmathbaseline
-pub let kBSLNMathBaseline : UInt32 = 4U
+pub let kBSLNMathBaseline : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnideographichighbaseline
-pub let kBSLNIdeographicHighBaseline : UInt32 = 5U
+pub let kBSLNIdeographicHighBaseline : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnlastbaseline
-pub let kBSLNLastBaseline : UInt32 = 31U
+pub let kBSLNLastBaseline : UInt = 31U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnnumbaselineclasses
-pub let kBSLNNumBaselineClasses : UInt32 = 32U
+pub let kBSLNNumBaselineClasses : UInt = 32U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnnobaseline
-pub let kBSLNNoBaseline : UInt32 = 255U
+pub let kBSLNNoBaseline : UInt = 255U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kbslnnobaselineoverride
-pub let kBSLNNoBaselineOverride : UInt32 = 255U
+pub let kBSLNNoBaselineOverride : UInt = 255U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kankrcurrentversion
-pub let kANKRCurrentVersion : UInt32 = 0U
+pub let kANKRCurrentVersion : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kltagcurrentversion
-pub let kLTAGCurrentVersion : UInt32 = 1U
+pub let kLTAGCurrentVersion : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntdirectory
-pub let sizeof_sfntDirectory : UInt32 = 12U
+pub let sizeof_sfntDirectory : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/cmapfonttabletag
-pub let cmapFontTableTag : UInt32 = 1668112752U
+pub let cmapFontTableTag : UInt = 1668112752U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontunicodeplatform
-pub let kFontUnicodePlatform : UInt32 = 0U
+pub let kFontUnicodePlatform : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmacintoshplatform
-pub let kFontMacintoshPlatform : UInt32 = 1U
+pub let kFontMacintoshPlatform : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontreservedplatform
-pub let kFontReservedPlatform : UInt32 = 2U
+pub let kFontReservedPlatform : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmicrosoftplatform
-pub let kFontMicrosoftPlatform : UInt32 = 3U
+pub let kFontMicrosoftPlatform : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontcustomplatform
-pub let kFontCustomPlatform : UInt32 = 4U
+pub let kFontCustomPlatform : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontunicodedefaultsemantics
-pub let kFontUnicodeDefaultSemantics : UInt32 = 0U
+pub let kFontUnicodeDefaultSemantics : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontunicodev1_1semantics
-pub let kFontUnicodeV1_1Semantics : UInt32 = 1U
+pub let kFontUnicodeV1_1Semantics : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontiso10646_1993semantics
-pub let kFontISO10646_1993Semantics : UInt32 = 2U
+pub let kFontISO10646_1993Semantics : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontunicodev2_0bmponlysemantics
-pub let kFontUnicodeV2_0BMPOnlySemantics : UInt32 = 3U
+pub let kFontUnicodeV2_0BMPOnlySemantics : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontunicodev2_0fullcoveragesemantics
-pub let kFontUnicodeV2_0FullCoverageSemantics : UInt32 = 4U
+pub let kFontUnicodeV2_0FullCoverageSemantics : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontunicodev4_0variationsequencesemantics
-pub let kFontUnicodeV4_0VariationSequenceSemantics : UInt32 = 5U
+pub let kFontUnicodeV4_0VariationSequenceSemantics : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontunicode_fullrepertoire
-pub let kFontUnicode_FullRepertoire : UInt32 = 6U
+pub let kFontUnicode_FullRepertoire : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontromanscript
-pub let kFontRomanScript : UInt32 = 0U
+pub let kFontRomanScript : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontjapanesescript
-pub let kFontJapaneseScript : UInt32 = 1U
+pub let kFontJapaneseScript : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttraditionalchinesescript
-pub let kFontTraditionalChineseScript : UInt32 = 2U
+pub let kFontTraditionalChineseScript : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontchinesescript
-pub let kFontChineseScript : UInt32 = 2U
+pub let kFontChineseScript : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkoreanscript
-pub let kFontKoreanScript : UInt32 = 3U
+pub let kFontKoreanScript : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontarabicscript
-pub let kFontArabicScript : UInt32 = 4U
+pub let kFontArabicScript : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonthebrewscript
-pub let kFontHebrewScript : UInt32 = 5U
+pub let kFontHebrewScript : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgreekscript
-pub let kFontGreekScript : UInt32 = 6U
+pub let kFontGreekScript : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontcyrillicscript
-pub let kFontCyrillicScript : UInt32 = 7U
+pub let kFontCyrillicScript : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontrussian
-pub let kFontRussian : UInt32 = 7U
+pub let kFontRussian : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontrsymbolscript
-pub let kFontRSymbolScript : UInt32 = 8U
+pub let kFontRSymbolScript : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontdevanagariscript
-pub let kFontDevanagariScript : UInt32 = 9U
+pub let kFontDevanagariScript : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgurmukhiscript
-pub let kFontGurmukhiScript : UInt32 = 10U
+pub let kFontGurmukhiScript : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgujaratiscript
-pub let kFontGujaratiScript : UInt32 = 11U
+pub let kFontGujaratiScript : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontoriyascript
-pub let kFontOriyaScript : UInt32 = 12U
+pub let kFontOriyaScript : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontbengaliscript
-pub let kFontBengaliScript : UInt32 = 13U
+pub let kFontBengaliScript : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttamilscript
-pub let kFontTamilScript : UInt32 = 14U
+pub let kFontTamilScript : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontteluguscript
-pub let kFontTeluguScript : UInt32 = 15U
+pub let kFontTeluguScript : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkannadascript
-pub let kFontKannadaScript : UInt32 = 16U
+pub let kFontKannadaScript : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmalayalamscript
-pub let kFontMalayalamScript : UInt32 = 17U
+pub let kFontMalayalamScript : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsinhalesescript
-pub let kFontSinhaleseScript : UInt32 = 18U
+pub let kFontSinhaleseScript : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontburmesescript
-pub let kFontBurmeseScript : UInt32 = 19U
+pub let kFontBurmeseScript : UInt = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkhmerscript
-pub let kFontKhmerScript : UInt32 = 20U
+pub let kFontKhmerScript : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontthaiscript
-pub let kFontThaiScript : UInt32 = 21U
+pub let kFontThaiScript : UInt = 21U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlaotianscript
-pub let kFontLaotianScript : UInt32 = 22U
+pub let kFontLaotianScript : UInt = 22U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgeorgianscript
-pub let kFontGeorgianScript : UInt32 = 23U
+pub let kFontGeorgianScript : UInt = 23U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontarmenianscript
-pub let kFontArmenianScript : UInt32 = 24U
+pub let kFontArmenianScript : UInt = 24U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsimplechinesescript
-pub let kFontSimpleChineseScript : UInt32 = 25U
+pub let kFontSimpleChineseScript : UInt = 25U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttibetanscript
-pub let kFontTibetanScript : UInt32 = 26U
+pub let kFontTibetanScript : UInt = 26U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmongolianscript
-pub let kFontMongolianScript : UInt32 = 27U
+pub let kFontMongolianScript : UInt = 27U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgeezscript
-pub let kFontGeezScript : UInt32 = 28U
+pub let kFontGeezScript : UInt = 28U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontethiopicscript
-pub let kFontEthiopicScript : UInt32 = 28U
+pub let kFontEthiopicScript : UInt = 28U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontamharicscript
-pub let kFontAmharicScript : UInt32 = 28U
+pub let kFontAmharicScript : UInt = 28U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontslavicscript
-pub let kFontSlavicScript : UInt32 = 29U
+pub let kFontSlavicScript : UInt = 29U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonteasteuropeanromanscript
-pub let kFontEastEuropeanRomanScript : UInt32 = 29U
+pub let kFontEastEuropeanRomanScript : UInt = 29U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontvietnamesescript
-pub let kFontVietnameseScript : UInt32 = 30U
+pub let kFontVietnameseScript : UInt = 30U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontextendedarabicscript
-pub let kFontExtendedArabicScript : UInt32 = 31U
+pub let kFontExtendedArabicScript : UInt = 31U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsindhiscript
-pub let kFontSindhiScript : UInt32 = 31U
+pub let kFontSindhiScript : UInt = 31U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontuninterpretedscript
-pub let kFontUninterpretedScript : UInt32 = 32U
+pub let kFontUninterpretedScript : UInt = 32U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmicrosoftsymbolscript
-pub let kFontMicrosoftSymbolScript : UInt32 = 0U
+pub let kFontMicrosoftSymbolScript : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmicrosoftstandardscript
-pub let kFontMicrosoftStandardScript : UInt32 = 1U
+pub let kFontMicrosoftStandardScript : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmicrosoftucs4script
-pub let kFontMicrosoftUCS4Script : UInt32 = 10U
+pub let kFontMicrosoftUCS4Script : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontcustom8bitscript
-pub let kFontCustom8BitScript : UInt32 = 0U
+pub let kFontCustom8BitScript : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontcustom816bitscript
-pub let kFontCustom816BitScript : UInt32 = 1U
+pub let kFontCustom816BitScript : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontcustom16bitscript
-pub let kFontCustom16BitScript : UInt32 = 2U
+pub let kFontCustom16BitScript : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontenglishlanguage
-pub let kFontEnglishLanguage : UInt32 = 0U
+pub let kFontEnglishLanguage : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontfrenchlanguage
-pub let kFontFrenchLanguage : UInt32 = 1U
+pub let kFontFrenchLanguage : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgermanlanguage
-pub let kFontGermanLanguage : UInt32 = 2U
+pub let kFontGermanLanguage : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontitalianlanguage
-pub let kFontItalianLanguage : UInt32 = 3U
+pub let kFontItalianLanguage : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontdutchlanguage
-pub let kFontDutchLanguage : UInt32 = 4U
+pub let kFontDutchLanguage : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontswedishlanguage
-pub let kFontSwedishLanguage : UInt32 = 5U
+pub let kFontSwedishLanguage : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontspanishlanguage
-pub let kFontSpanishLanguage : UInt32 = 6U
+pub let kFontSpanishLanguage : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontdanishlanguage
-pub let kFontDanishLanguage : UInt32 = 7U
+pub let kFontDanishLanguage : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontportugueselanguage
-pub let kFontPortugueseLanguage : UInt32 = 8U
+pub let kFontPortugueseLanguage : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontnorwegianlanguage
-pub let kFontNorwegianLanguage : UInt32 = 9U
+pub let kFontNorwegianLanguage : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonthebrewlanguage
-pub let kFontHebrewLanguage : UInt32 = 10U
+pub let kFontHebrewLanguage : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontjapaneselanguage
-pub let kFontJapaneseLanguage : UInt32 = 11U
+pub let kFontJapaneseLanguage : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontarabiclanguage
-pub let kFontArabicLanguage : UInt32 = 12U
+pub let kFontArabicLanguage : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontfinnishlanguage
-pub let kFontFinnishLanguage : UInt32 = 13U
+pub let kFontFinnishLanguage : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgreeklanguage
-pub let kFontGreekLanguage : UInt32 = 14U
+pub let kFontGreekLanguage : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonticelandiclanguage
-pub let kFontIcelandicLanguage : UInt32 = 15U
+pub let kFontIcelandicLanguage : UInt = 15U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmalteselanguage
-pub let kFontMalteseLanguage : UInt32 = 16U
+pub let kFontMalteseLanguage : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontturkishlanguage
-pub let kFontTurkishLanguage : UInt32 = 17U
+pub let kFontTurkishLanguage : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontcroatianlanguage
-pub let kFontCroatianLanguage : UInt32 = 18U
+pub let kFontCroatianLanguage : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttradchineselanguage
-pub let kFontTradChineseLanguage : UInt32 = 19U
+pub let kFontTradChineseLanguage : UInt = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonturdulanguage
-pub let kFontUrduLanguage : UInt32 = 20U
+pub let kFontUrduLanguage : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonthindilanguage
-pub let kFontHindiLanguage : UInt32 = 21U
+pub let kFontHindiLanguage : UInt = 21U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontthailanguage
-pub let kFontThaiLanguage : UInt32 = 22U
+pub let kFontThaiLanguage : UInt = 22U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkoreanlanguage
-pub let kFontKoreanLanguage : UInt32 = 23U
+pub let kFontKoreanLanguage : UInt = 23U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlithuanianlanguage
-pub let kFontLithuanianLanguage : UInt32 = 24U
+pub let kFontLithuanianLanguage : UInt = 24U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontpolishlanguage
-pub let kFontPolishLanguage : UInt32 = 25U
+pub let kFontPolishLanguage : UInt = 25U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonthungarianlanguage
-pub let kFontHungarianLanguage : UInt32 = 26U
+pub let kFontHungarianLanguage : UInt = 26U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontestonianlanguage
-pub let kFontEstonianLanguage : UInt32 = 27U
+pub let kFontEstonianLanguage : UInt = 27U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlettishlanguage
-pub let kFontLettishLanguage : UInt32 = 28U
+pub let kFontLettishLanguage : UInt = 28U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlatvianlanguage
-pub let kFontLatvianLanguage : UInt32 = 28U
+pub let kFontLatvianLanguage : UInt = 28U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsaamisklanguage
-pub let kFontSaamiskLanguage : UInt32 = 29U
+pub let kFontSaamiskLanguage : UInt = 29U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlappishlanguage
-pub let kFontLappishLanguage : UInt32 = 29U
+pub let kFontLappishLanguage : UInt = 29U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontfaeroeselanguage
-pub let kFontFaeroeseLanguage : UInt32 = 30U
+pub let kFontFaeroeseLanguage : UInt = 30U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontfarsilanguage
-pub let kFontFarsiLanguage : UInt32 = 31U
+pub let kFontFarsiLanguage : UInt = 31U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontpersianlanguage
-pub let kFontPersianLanguage : UInt32 = 31U
+pub let kFontPersianLanguage : UInt = 31U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontrussianlanguage
-pub let kFontRussianLanguage : UInt32 = 32U
+pub let kFontRussianLanguage : UInt = 32U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsimpchineselanguage
-pub let kFontSimpChineseLanguage : UInt32 = 33U
+pub let kFontSimpChineseLanguage : UInt = 33U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontflemishlanguage
-pub let kFontFlemishLanguage : UInt32 = 34U
+pub let kFontFlemishLanguage : UInt = 34U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontirishlanguage
-pub let kFontIrishLanguage : UInt32 = 35U
+pub let kFontIrishLanguage : UInt = 35U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontalbanianlanguage
-pub let kFontAlbanianLanguage : UInt32 = 36U
+pub let kFontAlbanianLanguage : UInt = 36U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontromanianlanguage
-pub let kFontRomanianLanguage : UInt32 = 37U
+pub let kFontRomanianLanguage : UInt = 37U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontczechlanguage
-pub let kFontCzechLanguage : UInt32 = 38U
+pub let kFontCzechLanguage : UInt = 38U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontslovaklanguage
-pub let kFontSlovakLanguage : UInt32 = 39U
+pub let kFontSlovakLanguage : UInt = 39U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontslovenianlanguage
-pub let kFontSlovenianLanguage : UInt32 = 40U
+pub let kFontSlovenianLanguage : UInt = 40U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontyiddishlanguage
-pub let kFontYiddishLanguage : UInt32 = 41U
+pub let kFontYiddishLanguage : UInt = 41U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontserbianlanguage
-pub let kFontSerbianLanguage : UInt32 = 42U
+pub let kFontSerbianLanguage : UInt = 42U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmacedonianlanguage
-pub let kFontMacedonianLanguage : UInt32 = 43U
+pub let kFontMacedonianLanguage : UInt = 43U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontbulgarianlanguage
-pub let kFontBulgarianLanguage : UInt32 = 44U
+pub let kFontBulgarianLanguage : UInt = 44U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontukrainianlanguage
-pub let kFontUkrainianLanguage : UInt32 = 45U
+pub let kFontUkrainianLanguage : UInt = 45U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontbyelorussianlanguage
-pub let kFontByelorussianLanguage : UInt32 = 46U
+pub let kFontByelorussianLanguage : UInt = 46U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontuzbeklanguage
-pub let kFontUzbekLanguage : UInt32 = 47U
+pub let kFontUzbekLanguage : UInt = 47U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkazakhlanguage
-pub let kFontKazakhLanguage : UInt32 = 48U
+pub let kFontKazakhLanguage : UInt = 48U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontazerbaijanilanguage
-pub let kFontAzerbaijaniLanguage : UInt32 = 49U
+pub let kFontAzerbaijaniLanguage : UInt = 49U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontazerbaijanarlanguage
-pub let kFontAzerbaijanArLanguage : UInt32 = 50U
+pub let kFontAzerbaijanArLanguage : UInt = 50U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontarmenianlanguage
-pub let kFontArmenianLanguage : UInt32 = 51U
+pub let kFontArmenianLanguage : UInt = 51U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgeorgianlanguage
-pub let kFontGeorgianLanguage : UInt32 = 52U
+pub let kFontGeorgianLanguage : UInt = 52U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmoldavianlanguage
-pub let kFontMoldavianLanguage : UInt32 = 53U
+pub let kFontMoldavianLanguage : UInt = 53U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkirghizlanguage
-pub let kFontKirghizLanguage : UInt32 = 54U
+pub let kFontKirghizLanguage : UInt = 54U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttajikilanguage
-pub let kFontTajikiLanguage : UInt32 = 55U
+pub let kFontTajikiLanguage : UInt = 55U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontturkmenlanguage
-pub let kFontTurkmenLanguage : UInt32 = 56U
+pub let kFontTurkmenLanguage : UInt = 56U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmongolianlanguage
-pub let kFontMongolianLanguage : UInt32 = 57U
+pub let kFontMongolianLanguage : UInt = 57U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmongoliancyrlanguage
-pub let kFontMongolianCyrLanguage : UInt32 = 58U
+pub let kFontMongolianCyrLanguage : UInt = 58U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontpashtolanguage
-pub let kFontPashtoLanguage : UInt32 = 59U
+pub let kFontPashtoLanguage : UInt = 59U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkurdishlanguage
-pub let kFontKurdishLanguage : UInt32 = 60U
+pub let kFontKurdishLanguage : UInt = 60U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkashmirilanguage
-pub let kFontKashmiriLanguage : UInt32 = 61U
+pub let kFontKashmiriLanguage : UInt = 61U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsindhilanguage
-pub let kFontSindhiLanguage : UInt32 = 62U
+pub let kFontSindhiLanguage : UInt = 62U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttibetanlanguage
-pub let kFontTibetanLanguage : UInt32 = 63U
+pub let kFontTibetanLanguage : UInt = 63U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontnepalilanguage
-pub let kFontNepaliLanguage : UInt32 = 64U
+pub let kFontNepaliLanguage : UInt = 64U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsanskritlanguage
-pub let kFontSanskritLanguage : UInt32 = 65U
+pub let kFontSanskritLanguage : UInt = 65U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmarathilanguage
-pub let kFontMarathiLanguage : UInt32 = 66U
+pub let kFontMarathiLanguage : UInt = 66U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontbengalilanguage
-pub let kFontBengaliLanguage : UInt32 = 67U
+pub let kFontBengaliLanguage : UInt = 67U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontassameselanguage
-pub let kFontAssameseLanguage : UInt32 = 68U
+pub let kFontAssameseLanguage : UInt = 68U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgujaratilanguage
-pub let kFontGujaratiLanguage : UInt32 = 69U
+pub let kFontGujaratiLanguage : UInt = 69U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontpunjabilanguage
-pub let kFontPunjabiLanguage : UInt32 = 70U
+pub let kFontPunjabiLanguage : UInt = 70U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontoriyalanguage
-pub let kFontOriyaLanguage : UInt32 = 71U
+pub let kFontOriyaLanguage : UInt = 71U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmalayalamlanguage
-pub let kFontMalayalamLanguage : UInt32 = 72U
+pub let kFontMalayalamLanguage : UInt = 72U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkannadalanguage
-pub let kFontKannadaLanguage : UInt32 = 73U
+pub let kFontKannadaLanguage : UInt = 73U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttamillanguage
-pub let kFontTamilLanguage : UInt32 = 74U
+pub let kFontTamilLanguage : UInt = 74U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttelugulanguage
-pub let kFontTeluguLanguage : UInt32 = 75U
+pub let kFontTeluguLanguage : UInt = 75U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsinhaleselanguage
-pub let kFontSinhaleseLanguage : UInt32 = 76U
+pub let kFontSinhaleseLanguage : UInt = 76U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontburmeselanguage
-pub let kFontBurmeseLanguage : UInt32 = 77U
+pub let kFontBurmeseLanguage : UInt = 77U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontkhmerlanguage
-pub let kFontKhmerLanguage : UInt32 = 78U
+pub let kFontKhmerLanguage : UInt = 78U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlaolanguage
-pub let kFontLaoLanguage : UInt32 = 79U
+pub let kFontLaoLanguage : UInt = 79U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontvietnameselanguage
-pub let kFontVietnameseLanguage : UInt32 = 80U
+pub let kFontVietnameseLanguage : UInt = 80U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontindonesianlanguage
-pub let kFontIndonesianLanguage : UInt32 = 81U
+pub let kFontIndonesianLanguage : UInt = 81U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttagaloglanguage
-pub let kFontTagalogLanguage : UInt32 = 82U
+pub let kFontTagalogLanguage : UInt = 82U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmalayromanlanguage
-pub let kFontMalayRomanLanguage : UInt32 = 83U
+pub let kFontMalayRomanLanguage : UInt = 83U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmalayarabiclanguage
-pub let kFontMalayArabicLanguage : UInt32 = 84U
+pub let kFontMalayArabicLanguage : UInt = 84U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontamhariclanguage
-pub let kFontAmharicLanguage : UInt32 = 85U
+pub let kFontAmharicLanguage : UInt = 85U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttigrinyalanguage
-pub let kFontTigrinyaLanguage : UInt32 = 86U
+pub let kFontTigrinyaLanguage : UInt = 86U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontgallalanguage
-pub let kFontGallaLanguage : UInt32 = 87U
+pub let kFontGallaLanguage : UInt = 87U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontoromolanguage
-pub let kFontOromoLanguage : UInt32 = 87U
+pub let kFontOromoLanguage : UInt = 87U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsomalilanguage
-pub let kFontSomaliLanguage : UInt32 = 88U
+pub let kFontSomaliLanguage : UInt = 88U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontswahililanguage
-pub let kFontSwahiliLanguage : UInt32 = 89U
+pub let kFontSwahiliLanguage : UInt = 89U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontruandalanguage
-pub let kFontRuandaLanguage : UInt32 = 90U
+pub let kFontRuandaLanguage : UInt = 90U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontrundilanguage
-pub let kFontRundiLanguage : UInt32 = 91U
+pub let kFontRundiLanguage : UInt = 91U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontchewalanguage
-pub let kFontChewaLanguage : UInt32 = 92U
+pub let kFontChewaLanguage : UInt = 92U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmalagasylanguage
-pub let kFontMalagasyLanguage : UInt32 = 93U
+pub let kFontMalagasyLanguage : UInt = 93U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontesperantolanguage
-pub let kFontEsperantoLanguage : UInt32 = 94U
+pub let kFontEsperantoLanguage : UInt = 94U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontwelshlanguage
-pub let kFontWelshLanguage : UInt32 = 128U
+pub let kFontWelshLanguage : UInt = 128U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontbasquelanguage
-pub let kFontBasqueLanguage : UInt32 = 129U
+pub let kFontBasqueLanguage : UInt = 129U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontcatalanlanguage
-pub let kFontCatalanLanguage : UInt32 = 130U
+pub let kFontCatalanLanguage : UInt = 130U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlatinlanguage
-pub let kFontLatinLanguage : UInt32 = 131U
+pub let kFontLatinLanguage : UInt = 131U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontquechualanguage
-pub let kFontQuechuaLanguage : UInt32 = 132U
+pub let kFontQuechuaLanguage : UInt = 132U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontguaranilanguage
-pub let kFontGuaraniLanguage : UInt32 = 133U
+pub let kFontGuaraniLanguage : UInt = 133U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontaymaralanguage
-pub let kFontAymaraLanguage : UInt32 = 134U
+pub let kFontAymaraLanguage : UInt = 134U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttatarlanguage
-pub let kFontTatarLanguage : UInt32 = 135U
+pub let kFontTatarLanguage : UInt = 135U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontuighurlanguage
-pub let kFontUighurLanguage : UInt32 = 136U
+pub let kFontUighurLanguage : UInt = 136U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontdzongkhalanguage
-pub let kFontDzongkhaLanguage : UInt32 = 137U
+pub let kFontDzongkhaLanguage : UInt = 137U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontjavaneseromlanguage
-pub let kFontJavaneseRomLanguage : UInt32 = 138U
+pub let kFontJavaneseRomLanguage : UInt = 138U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsundaneseromlanguage
-pub let kFontSundaneseRomLanguage : UInt32 = 139U
+pub let kFontSundaneseRomLanguage : UInt = 139U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontnoplatformcode
-pub let kFontNoPlatformCode : UInt32 = 4294967295U
+pub let kFontNoPlatformCode : UInt = 4294967295U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontnoscriptcode
-pub let kFontNoScriptCode : UInt32 = 4294967295U
+pub let kFontNoScriptCode : UInt = 4294967295U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontnolanguagecode
-pub let kFontNoLanguageCode : UInt32 = 4294967295U
+pub let kFontNoLanguageCode : UInt = 4294967295U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntcmapsubheader
-pub let sizeof_sfntCMapSubHeader : UInt32 = 6U
+pub let sizeof_sfntCMapSubHeader : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntcmapextendedsubheader
-pub let sizeof_sfntCMapExtendedSubHeader : UInt32 = 12U
+pub let sizeof_sfntCMapExtendedSubHeader : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntcmapencoding
-pub let sizeof_sfntCMapEncoding : UInt32 = 8U
+pub let sizeof_sfntCMapEncoding : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntcmapheader
-pub let sizeof_sfntCMapHeader : UInt32 = 4U
+pub let sizeof_sfntCMapHeader : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/namefonttabletag
-pub let nameFontTableTag : UInt32 = 1851878757U
+pub let nameFontTableTag : UInt = 1851878757U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontcopyrightname
-pub let kFontCopyrightName : UInt32 = 0U
+pub let kFontCopyrightName : UInt = 0U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontfamilyname
-pub let kFontFamilyName : UInt32 = 1U
+pub let kFontFamilyName : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontstylename
-pub let kFontStyleName : UInt32 = 2U
+pub let kFontStyleName : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontuniquename
-pub let kFontUniqueName : UInt32 = 3U
+pub let kFontUniqueName : UInt = 3U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontfullname
-pub let kFontFullName : UInt32 = 4U
+pub let kFontFullName : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontversionname
-pub let kFontVersionName : UInt32 = 5U
+pub let kFontVersionName : UInt = 5U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontpostscriptname
-pub let kFontPostscriptName : UInt32 = 6U
+pub let kFontPostscriptName : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfonttrademarkname
-pub let kFontTrademarkName : UInt32 = 7U
+pub let kFontTrademarkName : UInt = 7U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmanufacturername
-pub let kFontManufacturerName : UInt32 = 8U
+pub let kFontManufacturerName : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontdesignername
-pub let kFontDesignerName : UInt32 = 9U
+pub let kFontDesignerName : UInt = 9U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontdescriptionname
-pub let kFontDescriptionName : UInt32 = 10U
+pub let kFontDescriptionName : UInt = 10U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontvendorurlname
-pub let kFontVendorURLName : UInt32 = 11U
+pub let kFontVendorURLName : UInt = 11U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontdesignerurlname
-pub let kFontDesignerURLName : UInt32 = 12U
+pub let kFontDesignerURLName : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlicensedescriptionname
-pub let kFontLicenseDescriptionName : UInt32 = 13U
+pub let kFontLicenseDescriptionName : UInt = 13U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlicenseinfourlname
-pub let kFontLicenseInfoURLName : UInt32 = 14U
+pub let kFontLicenseInfoURLName : UInt = 14U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontpreferredfamilyname
-pub let kFontPreferredFamilyName : UInt32 = 16U
+pub let kFontPreferredFamilyName : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontpreferredsubfamilyname
-pub let kFontPreferredSubfamilyName : UInt32 = 17U
+pub let kFontPreferredSubfamilyName : UInt = 17U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontmaccompatiblefullname
-pub let kFontMacCompatibleFullName : UInt32 = 18U
+pub let kFontMacCompatibleFullName : UInt = 18U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontsampletextname
-pub let kFontSampleTextName : UInt32 = 19U
+pub let kFontSampleTextName : UInt = 19U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontpostscriptcidname
-pub let kFontPostScriptCIDName : UInt32 = 20U
+pub let kFontPostScriptCIDName : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontlastreservedname
-pub let kFontLastReservedName : UInt32 = 255U
+pub let kFontLastReservedName : UInt = 255U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kfontnonamecode
-pub let kFontNoNameCode : UInt32 = 4294967295U
+pub let kFontNoNameCode : UInt = 4294967295U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntnamerecord
-pub let sizeof_sfntNameRecord : UInt32 = 12U
+pub let sizeof_sfntNameRecord : UInt = 12U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntnameheader
-pub let sizeof_sfntNameHeader : UInt32 = 6U
+pub let sizeof_sfntNameHeader : UInt = 6U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/variationfonttabletag
-pub let variationFontTableTag : UInt32 = 1719034226U
+pub let variationFontTableTag : UInt = 1719034226U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntvariationaxis
-pub let sizeof_sfntVariationAxis : UInt32 = 20U
+pub let sizeof_sfntVariationAxis : UInt = 20U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntinstance
-pub let sizeof_sfntInstance : UInt32 = 4U
+pub let sizeof_sfntInstance : UInt = 4U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntvariationheader
-pub let sizeof_sfntVariationHeader : UInt32 = 16U
+pub let sizeof_sfntVariationHeader : UInt = 16U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/descriptorfonttabletag
-pub let descriptorFontTableTag : UInt32 = 1717859171U
+pub let descriptorFontTableTag : UInt = 1717859171U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/sizeof_sfntdescriptorheader
-pub let sizeof_sfntDescriptorHeader : UInt32 = 8U
+pub let sizeof_sfntDescriptorHeader : UInt = 8U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/featurefonttabletag
-pub let featureFontTableTag : UInt32 = 1717920116U
+pub let featureFontTableTag : UInt = 1717920116U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/os2fonttabletag
-pub let os2FontTableTag : UInt32 = 1330851634U
+pub let os2FontTableTag : UInt = 1330851634U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/nonglyphid
-pub let nonGlyphID : UInt32 = 65535U
+pub let nonGlyphID : UInt = 65535U
 
 ///|
 extern "C" fn objc2_ffi_ct_font_descriptor_get_type_id() -> Int64 = "CTFontDescriptorGetTypeID"
 
-///|
 /// Returns the type identifier for Core Text font descriptor
 ///             references.
 ///
@@ -6120,17 +5580,13 @@ extern "C" fn objc2_ffi_ct_font_descriptor_get_type_id() -> Int64 = "CTFontDescr
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorgettypeid()
 pub fn ct_font_descriptor_get_type_id() -> UInt64 {
-  objc2_ffi_ct_font_descriptor_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_font_descriptor_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_with_name_and_size(
-  name : @CoreFoundation.CFString,
-  size : Double,
-) -> CTFontDescriptor = "CTFontDescriptorCreateWithNameAndSize"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_with_name_and_size(name : @CoreFoundation.CFString, size : Double) -> CTFontDescriptor = "CTFontDescriptorCreateWithNameAndSize"
 
-///|
 /// Creates a new font descriptor with the provided PostScript name and size.
 ///
 /// Parameters:
@@ -6145,23 +5601,15 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_with_name_and_size(
 /// If you are trying to create a system UI font descriptor (with name beginning with a "."), you should create a font with CTFontCreateUIFontForLanguage() or appropriate AppKit/UIKit APIs instead, then use CTFontCopyFontDescriptor() to get its font descriptor.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatewithnameandsize(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_create_with_name_and_size(
-  name : S,
-  size : Double,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_create_with_name_and_size(name : S, size : Double) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   let name = name.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_with_name_and_size(name, size),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_with_name_and_size(name, size))
 }
 
 ///|
 #borrow(attributes)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_with_attributes(
-  attributes : @CoreFoundation.CFDictionary,
-) -> CTFontDescriptor = "CTFontDescriptorCreateWithAttributes"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_with_attributes(attributes : @CoreFoundation.CFDictionary) -> CTFontDescriptor = "CTFontDescriptorCreateWithAttributes"
 
-///|
 /// Creates a new font descriptor reference from a dictionary of attributes.
 ///
 /// Parameters:
@@ -6171,23 +5619,15 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_with_attributes(
 /// Returns: This function creates a new font descriptor with the attributes specified. This dictionary can contain arbitrary attributes that will be preserved, however unrecognized attributes will be ignored on font creation and and may not be preserved over the round trip (descriptor -> font -> descriptor).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatewithattributes(_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] ct_font_descriptor_create_with_attributes(
-  attributes : S,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn[S : @CoreFoundation.AsCFDictionary] ct_font_descriptor_create_with_attributes(attributes : S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   let attributes = attributes.as_cfdictionary()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_with_attributes(attributes),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_with_attributes(attributes))
 }
 
 ///|
 #borrow(original, attributes)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_attributes(
-  original : CTFontDescriptor,
-  attributes : @CoreFoundation.CFDictionary,
-) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithAttributes"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_attributes(original : CTFontDescriptor, attributes : @CoreFoundation.CFDictionary) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithAttributes"
 
-///|
 /// Creates a copy of the original font descriptor with new attributes.
 ///
 /// Parameters:
@@ -6205,26 +5645,15 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_attributes(
 /// kCTFontVariationAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithattributes(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] ct_font_descriptor_create_copy_with_attributes(
-  original : CTFontDescriptor,
-  attributes : S,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn[S : @CoreFoundation.AsCFDictionary] ct_font_descriptor_create_copy_with_attributes(original : CTFontDescriptor, attributes : S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   let attributes = attributes.as_cfdictionary()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_copy_with_attributes(
-      original, attributes,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_copy_with_attributes(original, attributes))
 }
 
 ///|
 #borrow(original, family)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_family(
-  original : CTFontDescriptor,
-  family : @CoreFoundation.CFString,
-) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithFamily"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_family(original : CTFontDescriptor, family : @CoreFoundation.CFString) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithFamily"
 
-///|
 /// Returns a new font descriptor in the specified family based on the traits of the original descriptor.
 ///
 /// Parameters:
@@ -6237,25 +5666,15 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_family(
 /// Returns: Returns a new font reference with the original traits in the given family, or NULL if none found in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithfamily(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_create_copy_with_family(
-  original : CTFontDescriptor,
-  family : S,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_create_copy_with_family(original : CTFontDescriptor, family : S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   let family = family.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_copy_with_family(original, family),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_copy_with_family(original, family))
 }
 
 ///|
 #borrow(original)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_symbolic_traits(
-  original : CTFontDescriptor,
-  sym_trait_value : Int32,
-  sym_trait_mask : Int32,
-) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithSymbolicTraits"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_symbolic_traits(original : CTFontDescriptor, sym_trait_value : Int32, sym_trait_mask : Int32) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithSymbolicTraits"
 
-///|
 /// Returns a new font descriptor based on the original descriptor having the specified symbolic traits.
 ///
 /// Parameters:
@@ -6271,29 +5690,14 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_symbolic_traits(
 /// Returns: Returns a new font descriptor reference in the same family with the given symbolic traits, or NULL if none found in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithsymbolictraits(_:_:_:)
-pub fn ct_font_descriptor_create_copy_with_symbolic_traits(
-  original : CTFontDescriptor,
-  sym_trait_value : @Objc2Runtime.Bitflags[CTFontSymbolicTraits],
-  sym_trait_mask : @Objc2Runtime.Bitflags[CTFontSymbolicTraits],
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_copy_with_symbolic_traits(
-      original,
-      sym_trait_value.bits().to_int(),
-      sym_trait_mask.bits().to_int(),
-    ),
-  )
+pub fn ct_font_descriptor_create_copy_with_symbolic_traits(original : CTFontDescriptor, sym_trait_value : @Objc2Runtime.Bitflags[CTFontSymbolicTraits], sym_trait_mask : @Objc2Runtime.Bitflags[CTFontSymbolicTraits]) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_copy_with_symbolic_traits(original, sym_trait_value.bits().to_int(), sym_trait_mask.bits().to_int()))
 }
 
 ///|
 #borrow(original, variation_identifier)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_variation(
-  original : CTFontDescriptor,
-  variation_identifier : @CoreFoundation.CFNumber,
-  variation_value : Double,
-) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithVariation"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_variation(original : CTFontDescriptor, variation_identifier : @CoreFoundation.CFNumber, variation_value : Double) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithVariation"
 
-///|
 /// Creates a copy of the original font descriptor with a new variation instance.
 ///
 /// This is a convenience method for easily creating new variation font instances and is equivalent to creating a copy of descriptor with kCTFontVariationAttribute and the specified identifier/value pair.
@@ -6313,27 +5717,14 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_variation(
 /// kCTFontVariationAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithvariation(_:_:_:)
-pub fn ct_font_descriptor_create_copy_with_variation(
-  original : CTFontDescriptor,
-  variation_identifier : @CoreFoundation.CFNumber,
-  variation_value : Double,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_copy_with_variation(
-      original, variation_identifier, variation_value,
-    ),
-  )
+pub fn ct_font_descriptor_create_copy_with_variation(original : CTFontDescriptor, variation_identifier : @CoreFoundation.CFNumber, variation_value : Double) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_copy_with_variation(original, variation_identifier, variation_value))
 }
 
 ///|
 #borrow(original, feature_type_identifier, feature_selector_identifier)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_feature(
-  original : CTFontDescriptor,
-  feature_type_identifier : @CoreFoundation.CFNumber,
-  feature_selector_identifier : @CoreFoundation.CFNumber,
-) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithFeature"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_feature(original : CTFontDescriptor, feature_type_identifier : @CoreFoundation.CFNumber, feature_selector_identifier : @CoreFoundation.CFNumber) -> CTFontDescriptor = "CTFontDescriptorCreateCopyWithFeature"
 
-///|
 /// Copies a font descriptor with new feature setting.
 ///
 /// This is a convenience method to more easily toggle the state of individual features.
@@ -6354,26 +5745,14 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_copy_with_feature(
 /// kCTFontFeatureSettingsAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithfeature(_:_:_:)
-pub fn ct_font_descriptor_create_copy_with_feature(
-  original : CTFontDescriptor,
-  feature_type_identifier : @CoreFoundation.CFNumber,
-  feature_selector_identifier : @CoreFoundation.CFNumber,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_copy_with_feature(
-      original, feature_type_identifier, feature_selector_identifier,
-    ),
-  )
+pub fn ct_font_descriptor_create_copy_with_feature(original : CTFontDescriptor, feature_type_identifier : @CoreFoundation.CFNumber, feature_selector_identifier : @CoreFoundation.CFNumber) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_copy_with_feature(original, feature_type_identifier, feature_selector_identifier))
 }
 
 ///|
 #borrow(descriptor, mandatory_attributes)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_matching_font_descriptors(
-  descriptor : CTFontDescriptor,
-  mandatory_attributes : @CoreFoundation.CFSet,
-) -> @CoreFoundation.CFArray = "CTFontDescriptorCreateMatchingFontDescriptors"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_matching_font_descriptors(descriptor : CTFontDescriptor, mandatory_attributes : @CoreFoundation.CFSet) -> @CoreFoundation.CFArray = "CTFontDescriptorCreateMatchingFontDescriptors"
 
-///|
 /// Returns an array of font normalized font descriptors matching the provided descriptor.
 ///
 /// Parameters:
@@ -6386,29 +5765,18 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_matching_font_descriptors(
 /// Returns: This function returns a retained array of normalized font descriptors matching the attributes present in descriptor. If descriptor itself is normalized then the array will contain only one item, the original descriptor.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatematchingfontdescriptors(_:_:)
-pub fn ct_font_descriptor_create_matching_font_descriptors(
-  descriptor : CTFontDescriptor,
-  mandatory_attributes : @CoreFoundation.CFSet?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn ct_font_descriptor_create_matching_font_descriptors(descriptor : CTFontDescriptor, mandatory_attributes : @CoreFoundation.CFSet?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let objc2_mandatory_attributes_raw = match mandatory_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfset()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_matching_font_descriptors(
-      descriptor, objc2_mandatory_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_matching_font_descriptors(descriptor, objc2_mandatory_attributes_raw))
 }
 
 ///|
 #borrow(descriptor, mandatory_attributes)
-extern "C" fn objc2_ffi_ct_font_descriptor_create_matching_font_descriptor(
-  descriptor : CTFontDescriptor,
-  mandatory_attributes : @CoreFoundation.CFSet,
-) -> CTFontDescriptor = "CTFontDescriptorCreateMatchingFontDescriptor"
+extern "C" fn objc2_ffi_ct_font_descriptor_create_matching_font_descriptor(descriptor : CTFontDescriptor, mandatory_attributes : @CoreFoundation.CFSet) -> CTFontDescriptor = "CTFontDescriptorCreateMatchingFontDescriptor"
 
-///|
 /// Returns an the single preferred matching font descriptor based on the original descriptor and system precedence.
 ///
 /// Parameters:
@@ -6421,77 +5789,40 @@ extern "C" fn objc2_ffi_ct_font_descriptor_create_matching_font_descriptor(
 /// Returns: This function returns a retained normalized font descriptor matching the attributes present in descriptor. The original descriptor may be returned in normalized form.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatematchingfontdescriptor(_:_:)
-pub fn ct_font_descriptor_create_matching_font_descriptor(
-  descriptor : CTFontDescriptor,
-  mandatory_attributes : @CoreFoundation.CFSet?,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn ct_font_descriptor_create_matching_font_descriptor(descriptor : CTFontDescriptor, mandatory_attributes : @CoreFoundation.CFSet?) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   let objc2_mandatory_attributes_raw = match mandatory_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfset()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_create_matching_font_descriptor(
-      descriptor, objc2_mandatory_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_create_matching_font_descriptor(descriptor, objc2_mandatory_attributes_raw))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptormatchfontdescriptorswithprogresshandler(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_descriptor_match_font_descriptors_with_progress_handler(
-  descriptors : S,
-  mandatory_attributes : @CoreFoundation.CFSet?,
-  progress_block : (CTFontDescriptorMatchingState, @CoreFoundation.CFDictionary) -> Bool,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_descriptor_match_font_descriptors_with_progress_handler(descriptors : S, mandatory_attributes : @CoreFoundation.CFSet?, progress_block : (CTFontDescriptorMatchingState, @CoreFoundation.CFDictionary) -> Bool) -> Bool {
   let descriptors = descriptors.as_cfarray()
-  ct_font_descriptor_match_font_descriptors_with_progress_handler_raw(
-    descriptors,
-    mandatory_attributes,
-    objc2_blk_bool_of_u32_oCFDictionary(fn(objc2_b0, objc2_b1) {
-      progress_block(
-        (
-          @Objc2Runtime.enum_from_i64(
-            objc2_b0.to_uint64().reinterpret_as_int64(),
-          ) : CTFontDescriptorMatchingState),
-        objc2_b1,
-      )
-    }).unwrap(),
-  )
+  ct_font_descriptor_match_font_descriptors_with_progress_handler_raw(descriptors, mandatory_attributes, objc2_blk_bool_of_u32_oCFDictionary(fn(objc2_b0, objc2_b1) { progress_block((@Objc2Runtime.enum_from_i64(objc2_b0.to_uint64().reinterpret_as_int64()) : CTFontDescriptorMatchingState), objc2_b1) }).unwrap())
 }
 
 ///|
 #borrow(descriptors, mandatory_attributes, progress_block)
-extern "C" fn objc2_ffi_ct_font_descriptor_match_font_descriptors_with_progress_handler(
-  descriptors : @CoreFoundation.CFArray,
-  mandatory_attributes : @CoreFoundation.CFSet,
-  progress_block : @Objc2Runtime.Block,
-) -> Bool = "objc2_CTFontDescriptorMatchFontDescriptorsWithProgressHandler"
+extern "C" fn objc2_ffi_ct_font_descriptor_match_font_descriptors_with_progress_handler(descriptors : @CoreFoundation.CFArray, mandatory_attributes : @CoreFoundation.CFSet, progress_block : @Objc2Runtime.Block) -> Bool = "objc2_CTFontDescriptorMatchFontDescriptorsWithProgressHandler"
 
-///|
 /// Raw form of `ct_font_descriptor_match_font_descriptors_with_progress_handler`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_descriptor_match_font_descriptors_with_progress_handler_raw(
-  descriptors : S,
-  mandatory_attributes : @CoreFoundation.CFSet?,
-  progress_block : @Objc2Runtime.Block,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_descriptor_match_font_descriptors_with_progress_handler_raw(descriptors : S, mandatory_attributes : @CoreFoundation.CFSet?, progress_block : @Objc2Runtime.Block) -> Bool {
   let descriptors = descriptors.as_cfarray()
   let objc2_mandatory_attributes_raw = match mandatory_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfset()
   }
-  objc2_ffi_ct_font_descriptor_match_font_descriptors_with_progress_handler(
-    descriptors, objc2_mandatory_attributes_raw, progress_block,
-  )
+  objc2_ffi_ct_font_descriptor_match_font_descriptors_with_progress_handler(descriptors, objc2_mandatory_attributes_raw, progress_block)
 }
 
 ///|
 #borrow(descriptor)
-extern "C" fn objc2_ffi_ct_font_descriptor_copy_attributes(
-  descriptor : CTFontDescriptor,
-) -> @CoreFoundation.CFDictionary = "CTFontDescriptorCopyAttributes"
+extern "C" fn objc2_ffi_ct_font_descriptor_copy_attributes(descriptor : CTFontDescriptor) -> @CoreFoundation.CFDictionary = "CTFontDescriptorCopyAttributes"
 
-///|
 /// Returns the attributes dictionary of the font descriptor.
 ///
 /// Parameters:
@@ -6501,22 +5832,14 @@ extern "C" fn objc2_ffi_ct_font_descriptor_copy_attributes(
 /// Returns: A retained reference to the font descriptor attributes dictionary. This dictionary will contain the minimum number of attributes to fully specify this particular font descriptor.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcopyattributes(_:)
-pub fn ct_font_descriptor_copy_attributes(
-  descriptor : CTFontDescriptor,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_copy_attributes(descriptor),
-  )
+pub fn ct_font_descriptor_copy_attributes(descriptor : CTFontDescriptor) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_copy_attributes(descriptor))
 }
 
 ///|
 #borrow(descriptor, attribute)
-extern "C" fn objc2_ffi_ct_font_descriptor_copy_attribute(
-  descriptor : CTFontDescriptor,
-  attribute : @CoreFoundation.CFString,
-) -> CFType = "CTFontDescriptorCopyAttribute"
+extern "C" fn objc2_ffi_ct_font_descriptor_copy_attribute(descriptor : CTFontDescriptor, attribute : @CoreFoundation.CFString) -> CFType = "CTFontDescriptorCopyAttribute"
 
-///|
 /// Returns the value associated with an arbitrary attribute.
 ///
 /// Parameters:
@@ -6529,22 +5852,14 @@ extern "C" fn objc2_ffi_ct_font_descriptor_copy_attribute(
 /// Returns: A retained reference to the requested attribute, or NULL if the requested attribute is not present. Refer to the attribute definitions for documentation as to how each attribute is packaged as a CFType.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcopyattribute(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_copy_attribute(
-  descriptor : CTFontDescriptor,
-  attribute : S,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_copy_attribute(descriptor : CTFontDescriptor, attribute : S) -> @Objc2Runtime.CFRetained[CFType]? {
   let attribute = attribute.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_descriptor_copy_attribute(descriptor, attribute),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_descriptor_copy_attribute(descriptor, attribute))
 }
 
 ///|
 #borrow(descriptor, attribute)
-extern "C" fn objc2_cfp_ct_font_descriptor_copy_localized_attribute(
-  descriptor : CTFontDescriptor,
-  attribute : @CoreFoundation.CFString,
-) -> CFType = "objc2_CTFontDescriptorCopyLocalizedAttribute"
+extern "C" fn objc2_cfp_ct_font_descriptor_copy_localized_attribute(descriptor : CTFontDescriptor, attribute : @CoreFoundation.CFString) -> CFType = "objc2_CTFontDescriptorCopyLocalizedAttribute"
 
 ///|
 /// function    CTFontDescriptorCopyLocalizedAttribute
@@ -6566,10 +5881,7 @@ extern "C" fn objc2_cfp_ct_font_descriptor_copy_localized_attribute(
 /// Returns: A retained reference to the requested attribute, or NULL if the requested attribute is not present. Refer to the attribute definitions for documentation as to how each attribute is packaged as a CFType.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcopylocalizedattribute(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_copy_localized_attribute(
-  descriptor : CTFontDescriptor,
-  attribute : S,
-) -> CFType {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_copy_localized_attribute(descriptor : CTFontDescriptor, attribute : S) -> CFType {
   let attribute = attribute.as_cfstring()
   objc2_cfp_ct_font_descriptor_copy_localized_attribute(descriptor, attribute)
 }
@@ -6577,31 +5889,19 @@ pub fn[S : @CoreFoundation.AsCFString] ct_font_descriptor_copy_localized_attribu
 ///|
 extern "C" fn objc2_ffi_ct_font_get_type_id() -> Int64 = "CTFontGetTypeID"
 
-///|
 /// Returns the type identifier for Core Text font references.
 ///
 /// Returns: The identifier for the opaque type CTFontRef.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgettypeid()
 pub fn ct_font_get_type_id() -> UInt64 {
-  objc2_ffi_ct_font_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_font_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_ct_font_create_with_name(
-  name : @CoreFoundation.CFString,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-) -> CTFont = "objc2_CTFontCreateWithName"
+extern "C" fn objc2_ffi_ct_font_create_with_name(name : @CoreFoundation.CFString, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double) -> CTFont = "objc2_CTFontCreateWithName"
 
-///|
 /// Returns a new font reference for the given name.
 ///
 /// This function uses font descriptor matching so only registered fonts can be returned; see CTFontManager.h for more information. If you are trying to create a system UI font (with name beginning with a "."), you should use CTFontCreateUIFontForLanguage() or appropriate AppKit/UIKit APIs instead.
@@ -6619,48 +5919,19 @@ extern "C" fn objc2_ffi_ct_font_create_with_name(
 /// Returns: This function will return a CTFontRef that best matches the name provided with size and matrix attributes. The name parameter is the only required parameters, and default values will be used for unspecified parameters. A best match will be found if all parameters cannot be matched identically.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithname(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_create_with_name(
-  name : S,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_with_name(name : S, size : Double, matrix : @CoreFoundation.CGAffineTransform?) -> @Objc2Runtime.CFRetained[CTFont]? {
   let name = name.as_cfstring()
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_with_name(
-      name, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3,
-      matrix_f4, matrix_f5,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_with_name(name, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5))
 }
 
 ///|
 #borrow(descriptor)
-extern "C" fn objc2_ffi_ct_font_create_with_font_descriptor(
-  descriptor : CTFontDescriptor,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-) -> CTFont = "objc2_CTFontCreateWithFontDescriptor"
+extern "C" fn objc2_ffi_ct_font_create_with_font_descriptor(descriptor : CTFontDescriptor, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double) -> CTFont = "objc2_CTFontCreateWithFontDescriptor"
 
-///|
 /// Returns a new font reference that best matches the font descriptor.
 ///
 /// Parameters:
@@ -6676,48 +5947,18 @@ extern "C" fn objc2_ffi_ct_font_create_with_font_descriptor(
 /// Returns: This function will return a CTFontRef that best matches the attributes provided with the font descriptor. The size and matrix parameters will override any specified in the font descriptor, unless they are unspecified. A best match font will always be returned, and default values will be used for any unspecified.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithfontdescriptor(_:_:_:)
-pub fn ct_font_create_with_font_descriptor(
-  descriptor : CTFontDescriptor,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+pub fn ct_font_create_with_font_descriptor(descriptor : CTFontDescriptor, size : Double, matrix : @CoreFoundation.CGAffineTransform?) -> @Objc2Runtime.CFRetained[CTFont]? {
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_with_font_descriptor(
-      descriptor, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3,
-      matrix_f4, matrix_f5,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_with_font_descriptor(descriptor, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5))
 }
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_ct_font_create_with_name_and_options(
-  name : @CoreFoundation.CFString,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-  options : Int64,
-) -> CTFont = "objc2_CTFontCreateWithNameAndOptions"
+extern "C" fn objc2_ffi_ct_font_create_with_name_and_options(name : @CoreFoundation.CFString, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, options : Int64) -> CTFont = "objc2_CTFontCreateWithNameAndOptions"
 
-///|
 /// Returns a new font reference for the given name.
 ///
 /// This function uses font descriptor matching so only registered fonts can be returned; see CTFontManager.h for more information. If you are trying to create a system UI font (with name beginning with a "."), you should use CTFontCreateUIFontForLanguage() or appropriate AppKit/UIKit APIs instead.
@@ -6738,58 +5979,19 @@ extern "C" fn objc2_ffi_ct_font_create_with_name_and_options(
 /// Returns: This function will return a CTFontRef that best matches the name provided with size and matrix attributes. The name parameter is the only required parameters, and default values will be used for unspecified parameters. A best match will be found if all parameters cannot be matched identically.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithnameandoptions(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_create_with_name_and_options(
-  name : S,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  options : @Objc2Runtime.Bitflags[CTFontOptions],
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_with_name_and_options(name : S, size : Double, matrix : @CoreFoundation.CGAffineTransform?, options : @Objc2Runtime.Bitflags[CTFontOptions]) -> @Objc2Runtime.CFRetained[CTFont]? {
   let name = name.as_cfstring()
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_with_name_and_options(
-      name,
-      size,
-      objc2_matrix_some,
-      matrix_f0,
-      matrix_f1,
-      matrix_f2,
-      matrix_f3,
-      matrix_f4,
-      matrix_f5,
-      options.bits(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_with_name_and_options(name, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5, options.bits()))
 }
 
 ///|
 #borrow(descriptor)
-extern "C" fn objc2_ffi_ct_font_create_with_font_descriptor_and_options(
-  descriptor : CTFontDescriptor,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-  options : Int64,
-) -> CTFont = "objc2_CTFontCreateWithFontDescriptorAndOptions"
+extern "C" fn objc2_ffi_ct_font_create_with_font_descriptor_and_options(descriptor : CTFontDescriptor, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, options : Int64) -> CTFont = "objc2_CTFontCreateWithFontDescriptorAndOptions"
 
-///|
 /// Returns a new font reference that best matches the font descriptor.
 ///
 /// Parameters:
@@ -6808,50 +6010,18 @@ extern "C" fn objc2_ffi_ct_font_create_with_font_descriptor_and_options(
 /// Returns: This function will return a CTFontRef that best matches the attributes provided with the font descriptor. The size and matrix parameters will override any specified in the font descriptor, unless they are unspecified. A best match font will always be returned, and default values will be used for any unspecified.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithfontdescriptorandoptions(_:_:_:_:)
-pub fn ct_font_create_with_font_descriptor_and_options(
-  descriptor : CTFontDescriptor,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  options : @Objc2Runtime.Bitflags[CTFontOptions],
-) -> @Objc2Runtime.CFRetained[CTFont]? {
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+pub fn ct_font_create_with_font_descriptor_and_options(descriptor : CTFontDescriptor, size : Double, matrix : @CoreFoundation.CGAffineTransform?, options : @Objc2Runtime.Bitflags[CTFontOptions]) -> @Objc2Runtime.CFRetained[CTFont]? {
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_with_font_descriptor_and_options(
-      descriptor,
-      size,
-      objc2_matrix_some,
-      matrix_f0,
-      matrix_f1,
-      matrix_f2,
-      matrix_f3,
-      matrix_f4,
-      matrix_f5,
-      options.bits(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_with_font_descriptor_and_options(descriptor, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5, options.bits()))
 }
 
 ///|
 #borrow(language)
-extern "C" fn objc2_ffi_ct_font_create_ui_font_for_language(
-  ui_type : Int32,
-  size : Double,
-  language : @CoreFoundation.CFString,
-) -> CTFont = "CTFontCreateUIFontForLanguage"
+extern "C" fn objc2_ffi_ct_font_create_ui_font_for_language(ui_type : Int32, size : Double, language : @CoreFoundation.CFString) -> CTFont = "CTFontCreateUIFontForLanguage"
 
-///|
 /// Returns the special UI font for the given language and UI type.
 ///
 /// Parameters:
@@ -6867,54 +6037,29 @@ extern "C" fn objc2_ffi_ct_font_create_ui_font_for_language(
 /// Returns: This function returns the correct font for various UI uses. The only required parameter is the uiType selector, unspecified optional parameters will use default values.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreateuifontforlanguage(_:_:_:)
-pub fn ct_font_create_ui_font_for_language(
-  ui_type : CTFontUIFontType,
-  size : Double,
-  language : @CoreFoundation.CFString?,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn ct_font_create_ui_font_for_language(ui_type : CTFontUIFontType, size : Double, language : @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[CTFont]? {
   let objc2_language_raw = match language {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_ui_font_for_language(
-      @Objc2Runtime.enum_to_i32(ui_type),
-      size,
-      objc2_language_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_ui_font_for_language(@Objc2Runtime.enum_to_i32(ui_type), size, objc2_language_raw))
 }
 
 ///|
 #borrow(font)
 extern "C" fn objc2_ffi_ct_font_get_ui_font_type(font : CTFont) -> Int32 = "CTFontGetUIFontType"
 
-///|
 /// Get the CTFontUIFontType of UI font. Note that this value may differ from the uiType parameter originally passed to CTFontCreateUIFontForLanguage, as the system may use a different uiType value internally.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetuifonttype(_:)
 pub fn ct_font_get_ui_font_type(font : CTFont) -> CTFontUIFontType {
-  (
-    @Objc2Runtime.enum_from_i32(objc2_ffi_ct_font_get_ui_font_type(font)) :
-    CTFontUIFontType)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_ct_font_get_ui_font_type(font)) : CTFontUIFontType)
 }
 
 ///|
 #borrow(font, attributes)
-extern "C" fn objc2_ffi_ct_font_create_copy_with_attributes(
-  font : CTFont,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-  attributes : CTFontDescriptor,
-) -> CTFont = "objc2_CTFontCreateCopyWithAttributes"
+extern "C" fn objc2_ffi_ct_font_create_copy_with_attributes(font : CTFont, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, attributes : CTFontDescriptor) -> CTFont = "objc2_CTFontCreateCopyWithAttributes"
 
-///|
 /// Returns a new font with additional attributes based on the original font.
 ///
 /// This function provides a mechanism to quickly change attributes on a given font reference in response to user actions. For instance, the size can be changed in response to a user manipulating a size slider.
@@ -6935,54 +6080,22 @@ extern "C" fn objc2_ffi_ct_font_create_copy_with_attributes(
 /// Returns: Returns a new font reference converted from the original with the specified attributes.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatecopywithattributes(_:_:_:_:)
-pub fn ct_font_create_copy_with_attributes(
-  font : CTFont,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  attributes : CTFontDescriptor?,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+pub fn ct_font_create_copy_with_attributes(font : CTFont, size : Double, matrix : @CoreFoundation.CGAffineTransform?, attributes : CTFontDescriptor?) -> @Objc2Runtime.CFRetained[CTFont]? {
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
   let objc2_attributes_raw = match attributes {
     Some(v) => v
     None => null_ctfontdescriptor()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_copy_with_attributes(
-      font, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3,
-      matrix_f4, matrix_f5, objc2_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_copy_with_attributes(font, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5, objc2_attributes_raw))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_create_copy_with_symbolic_traits(
-  font : CTFont,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-  sym_trait_value : Int32,
-  sym_trait_mask : Int32,
-) -> CTFont = "objc2_CTFontCreateCopyWithSymbolicTraits"
+extern "C" fn objc2_ffi_ct_font_create_copy_with_symbolic_traits(font : CTFont, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, sym_trait_value : Int32, sym_trait_mask : Int32) -> CTFont = "objc2_CTFontCreateCopyWithSymbolicTraits"
 
-///|
 /// Returns a new font based on the original font with the specified symbolic traits.
 ///
 /// Parameters:
@@ -7004,59 +6117,18 @@ extern "C" fn objc2_ffi_ct_font_create_copy_with_symbolic_traits(
 /// Returns: Returns a new font reference in the same family with the given symbolic traits, or NULL if none found in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatecopywithsymbolictraits(_:_:_:_:_:)
-pub fn ct_font_create_copy_with_symbolic_traits(
-  font : CTFont,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  sym_trait_value : @Objc2Runtime.Bitflags[CTFontSymbolicTraits],
-  sym_trait_mask : @Objc2Runtime.Bitflags[CTFontSymbolicTraits],
-) -> @Objc2Runtime.CFRetained[CTFont]? {
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+pub fn ct_font_create_copy_with_symbolic_traits(font : CTFont, size : Double, matrix : @CoreFoundation.CGAffineTransform?, sym_trait_value : @Objc2Runtime.Bitflags[CTFontSymbolicTraits], sym_trait_mask : @Objc2Runtime.Bitflags[CTFontSymbolicTraits]) -> @Objc2Runtime.CFRetained[CTFont]? {
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_copy_with_symbolic_traits(
-      font,
-      size,
-      objc2_matrix_some,
-      matrix_f0,
-      matrix_f1,
-      matrix_f2,
-      matrix_f3,
-      matrix_f4,
-      matrix_f5,
-      sym_trait_value.bits().to_int(),
-      sym_trait_mask.bits().to_int(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_copy_with_symbolic_traits(font, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5, sym_trait_value.bits().to_int(), sym_trait_mask.bits().to_int()))
 }
 
 ///|
 #borrow(font, family)
-extern "C" fn objc2_ffi_ct_font_create_copy_with_family(
-  font : CTFont,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-  family : @CoreFoundation.CFString,
-) -> CTFont = "objc2_CTFontCreateCopyWithFamily"
+extern "C" fn objc2_ffi_ct_font_create_copy_with_family(font : CTFont, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, family : @CoreFoundation.CFString) -> CTFont = "objc2_CTFontCreateCopyWithFamily"
 
-///|
 /// Returns a new font in the specified family based on the traits of the original font.
 ///
 /// Parameters:
@@ -7075,44 +6147,19 @@ extern "C" fn objc2_ffi_ct_font_create_copy_with_family(
 /// Returns: Returns a new font reference with the original traits in the given family. NULL if non found in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatecopywithfamily(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_create_copy_with_family(
-  font : CTFont,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  family : S,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_copy_with_family(font : CTFont, size : Double, matrix : @CoreFoundation.CGAffineTransform?, family : S) -> @Objc2Runtime.CFRetained[CTFont]? {
   let family = family.as_cfstring()
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_copy_with_family(
-      font, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3,
-      matrix_f4, matrix_f5, family,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_copy_with_family(font, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5, family))
 }
 
 ///|
 #borrow(current_font, string)
-extern "C" fn objc2_ffi_ct_font_create_for_string(
-  current_font : CTFont,
-  string : @CoreFoundation.CFString,
-  range_location : Int64,
-  range_length : Int64,
-) -> CTFont = "objc2_CTFontCreateForString"
+extern "C" fn objc2_ffi_ct_font_create_for_string(current_font : CTFont, string : @CoreFoundation.CFString, range_location : Int64, range_length : Int64) -> CTFont = "objc2_CTFontCreateForString"
 
-///|
 /// Returns a new font reference that can best map the given string range based on the current font.
 ///
 /// This function is to be used when the current font does not cover the given range of the string. The current font itself will not be returned, but preference is given to fonts in its cascade list.
@@ -7134,33 +6181,15 @@ extern "C" fn objc2_ffi_ct_font_create_for_string(
 /// kCTFontCascadeListAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreateforstring(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_create_for_string(
-  current_font : CTFont,
-  string : S,
-  range : @CoreFoundation.CFRange,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_for_string(current_font : CTFont, string : S, range : @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CTFont]? {
   let string = string.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_for_string(
-      current_font,
-      string,
-      range.location,
-      range.length,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_for_string(current_font, string, range.location, range.length))
 }
 
 ///|
 #borrow(current_font, string, language)
-extern "C" fn objc2_ffi_ct_font_create_for_string_with_language(
-  current_font : CTFont,
-  string : @CoreFoundation.CFString,
-  range_location : Int64,
-  range_length : Int64,
-  language : @CoreFoundation.CFString,
-) -> CTFont = "objc2_CTFontCreateForStringWithLanguage"
+extern "C" fn objc2_ffi_ct_font_create_for_string_with_language(current_font : CTFont, string : @CoreFoundation.CFString, range_location : Int64, range_length : Int64, language : @CoreFoundation.CFString) -> CTFont = "objc2_CTFontCreateForStringWithLanguage"
 
-///|
 /// Returns a new font reference that can best map the given string range based on the current font and language specified.
 ///
 /// The current font itself can be returned if it covers the string provided.
@@ -7185,35 +6214,19 @@ extern "C" fn objc2_ffi_ct_font_create_for_string_with_language(
 /// kCTFontCascadeListAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreateforstringwithlanguage(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_create_for_string_with_language(
-  current_font : CTFont,
-  string : S,
-  range : @CoreFoundation.CFRange,
-  language : @CoreFoundation.CFString?,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_create_for_string_with_language(current_font : CTFont, string : S, range : @CoreFoundation.CFRange, language : @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[CTFont]? {
   let string = string.as_cfstring()
   let objc2_language_raw = match language {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_for_string_with_language(
-      current_font,
-      string,
-      range.location,
-      range.length,
-      objc2_language_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_for_string_with_language(current_font, string, range.location, range.length, objc2_language_raw))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_font_descriptor(
-  font : CTFont,
-) -> CTFontDescriptor = "CTFontCopyFontDescriptor"
+extern "C" fn objc2_ffi_ct_font_copy_font_descriptor(font : CTFont) -> CTFontDescriptor = "CTFontCopyFontDescriptor"
 
-///|
 /// Returns the normalized font descriptors for the given font reference.
 ///
 /// Parameters:
@@ -7223,20 +6236,14 @@ extern "C" fn objc2_ffi_ct_font_copy_font_descriptor(
 /// Returns: This function returns a normalized font descriptor for a font. The font descriptor contains enough information to recreate this font at a later time.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfontdescriptor(_:)
-pub fn ct_font_copy_font_descriptor(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn ct_font_copy_font_descriptor(font : CTFont) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_font_descriptor(font))
 }
 
 ///|
 #borrow(font, attribute)
-extern "C" fn objc2_ffi_ct_font_copy_attribute(
-  font : CTFont,
-  attribute : @CoreFoundation.CFString,
-) -> CFType = "CTFontCopyAttribute"
+extern "C" fn objc2_ffi_ct_font_copy_attribute(font : CTFont, attribute : @CoreFoundation.CFString) -> CFType = "CTFontCopyAttribute"
 
-///|
 /// Returns the value associated with an arbitrary attribute.
 ///
 /// Parameters:
@@ -7249,14 +6256,9 @@ extern "C" fn objc2_ffi_ct_font_copy_attribute(
 /// Returns: This function returns a retained reference to an arbitrary attribute. If the requested attribute is not present, NULL is returned. Refer to the attribute definitions for documentation as to how each attribute is packaged as a CFType.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyattribute(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_attribute(
-  font : CTFont,
-  attribute : S,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_attribute(font : CTFont, attribute : S) -> @Objc2Runtime.CFRetained[CFType]? {
   let attribute = attribute.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_copy_attribute(font, attribute),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_attribute(font, attribute))
 }
 
 ///|
@@ -7273,10 +6275,10 @@ pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_attribute(
 pub extern "C" fn ct_font_get_size(font : CTFont) -> Double = "CTFontGetSize"
 
 ///|
+
 #borrow(font)
 extern "C" fn objc2_pack_ct_font_get_matrix(font : CTFont) -> Double = "objc2_CTFontGetMatrix_pack"
 
-///|
 /// Returns the transformation matrix of the font.
 ///
 /// Parameters:
@@ -7288,22 +6290,13 @@ extern "C" fn objc2_pack_ct_font_get_matrix(font : CTFont) -> Double = "objc2_CT
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetmatrix(_:)
 pub fn ct_font_get_matrix(font : CTFont) -> @CoreFoundation.CGAffineTransform {
   let objc2_v0 = objc2_pack_ct_font_get_matrix(font)
-  (
-    {
-      a: objc2_v0,
-      b: @Objc2Runtime.lane_f64(1),
-      c: @Objc2Runtime.lane_f64(2),
-      d: @Objc2Runtime.lane_f64(3),
-      tx: @Objc2Runtime.lane_f64(4),
-      ty: @Objc2Runtime.lane_f64(5),
-    } : @CoreFoundation.CGAffineTransform)
+  ({ a: objc2_v0, b: @Objc2Runtime.lane_f64(1), c: @Objc2Runtime.lane_f64(2), d: @Objc2Runtime.lane_f64(3), tx: @Objc2Runtime.lane_f64(4), ty: @Objc2Runtime.lane_f64(5) } : @CoreFoundation.CGAffineTransform)
 }
 
 ///|
 #borrow(font)
 extern "C" fn objc2_ffi_ct_font_get_symbolic_traits(font : CTFont) -> Int32 = "CTFontGetSymbolicTraits"
 
-///|
 /// Returns the symbolic font traits.
 ///
 /// Parameters:
@@ -7313,17 +6306,14 @@ extern "C" fn objc2_ffi_ct_font_get_symbolic_traits(font : CTFont) -> Int32 = "C
 /// Returns: This function returns the symbolic traits of the font. This is equivalent to the kCTFontSymbolicTrait of traits dictionary. See CTFontTraits.h for a definition of the font traits.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetsymbolictraits(_:)
-pub fn ct_font_get_symbolic_traits(font : CTFont) -> UInt32 {
-  objc2_ffi_ct_font_get_symbolic_traits(font).reinterpret_as_uint()
+pub fn ct_font_get_symbolic_traits(font : CTFont) -> UInt {
+  (objc2_ffi_ct_font_get_symbolic_traits(font)).reinterpret_as_uint()
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_traits(
-  font : CTFont,
-) -> @CoreFoundation.CFDictionary = "CTFontCopyTraits"
+extern "C" fn objc2_ffi_ct_font_copy_traits(font : CTFont) -> @CoreFoundation.CFDictionary = "CTFontCopyTraits"
 
-///|
 /// Returns the font traits dictionary.
 ///
 /// Parameters:
@@ -7333,20 +6323,14 @@ extern "C" fn objc2_ffi_ct_font_copy_traits(
 /// Returns: This function returns a retained reference to the font traits dictionary. Individual traits can be accessed with the trait key constants. See CTFontTraits.h for a definition of the font traits.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopytraits(_:)
-pub fn ct_font_copy_traits(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn ct_font_copy_traits(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_traits(font))
 }
 
 ///|
 #borrow(font, language_pref_list)
-extern "C" fn objc2_ffi_ct_font_copy_default_cascade_list_for_languages(
-  font : CTFont,
-  language_pref_list : @CoreFoundation.CFArray,
-) -> @CoreFoundation.CFArray = "CTFontCopyDefaultCascadeListForLanguages"
+extern "C" fn objc2_ffi_ct_font_copy_default_cascade_list_for_languages(font : CTFont, language_pref_list : @CoreFoundation.CFArray) -> @CoreFoundation.CFArray = "CTFontCopyDefaultCascadeListForLanguages"
 
-///|
 /// Return an ordered list of CTFontDescriptorRef's for font fallback derived from the system default fallback according to the given language preferences, making a reasonable attempt to match the given font's style, weight, and width.
 ///
 /// Parameters:
@@ -7359,28 +6343,18 @@ extern "C" fn objc2_ffi_ct_font_copy_default_cascade_list_for_languages(
 /// Returns: The ordered list of fallback fonts - ordered array of CTFontDescriptors.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopydefaultcascadelistforlanguages(_:_:)
-pub fn ct_font_copy_default_cascade_list_for_languages(
-  font : CTFont,
-  language_pref_list : @CoreFoundation.CFArray?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn ct_font_copy_default_cascade_list_for_languages(font : CTFont, language_pref_list : @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let objc2_language_pref_list_raw = match language_pref_list {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_copy_default_cascade_list_for_languages(
-      font, objc2_language_pref_list_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_default_cascade_list_for_languages(font, objc2_language_pref_list_raw))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_post_script_name(
-  font : CTFont,
-) -> @CoreFoundation.CFString = "CTFontCopyPostScriptName"
+extern "C" fn objc2_ffi_ct_font_copy_post_script_name(font : CTFont) -> @CoreFoundation.CFString = "CTFontCopyPostScriptName"
 
-///|
 /// Returns the PostScript name.
 ///
 /// Parameters:
@@ -7390,19 +6364,14 @@ extern "C" fn objc2_ffi_ct_font_copy_post_script_name(
 /// Returns: This function returns a retained reference to the PostScript name of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopypostscriptname(_:)
-pub fn ct_font_copy_post_script_name(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn ct_font_copy_post_script_name(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_post_script_name(font))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_family_name(
-  font : CTFont,
-) -> @CoreFoundation.CFString = "CTFontCopyFamilyName"
+extern "C" fn objc2_ffi_ct_font_copy_family_name(font : CTFont) -> @CoreFoundation.CFString = "CTFontCopyFamilyName"
 
-///|
 /// Returns the family name.
 ///
 /// Parameters:
@@ -7412,19 +6381,14 @@ extern "C" fn objc2_ffi_ct_font_copy_family_name(
 /// Returns: This function returns a retained reference to the family name of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfamilyname(_:)
-pub fn ct_font_copy_family_name(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn ct_font_copy_family_name(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_family_name(font))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_full_name(
-  font : CTFont,
-) -> @CoreFoundation.CFString = "CTFontCopyFullName"
+extern "C" fn objc2_ffi_ct_font_copy_full_name(font : CTFont) -> @CoreFoundation.CFString = "CTFontCopyFullName"
 
-///|
 /// Returns the display name.
 ///
 /// Parameters:
@@ -7434,19 +6398,14 @@ extern "C" fn objc2_ffi_ct_font_copy_full_name(
 /// Returns: This function returns a retained reference to the full name of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfullname(_:)
-pub fn ct_font_copy_full_name(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn ct_font_copy_full_name(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_full_name(font))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_display_name(
-  font : CTFont,
-) -> @CoreFoundation.CFString = "CTFontCopyDisplayName"
+extern "C" fn objc2_ffi_ct_font_copy_display_name(font : CTFont) -> @CoreFoundation.CFString = "CTFontCopyDisplayName"
 
-///|
 /// Returns the display name.
 ///
 /// Parameters:
@@ -7456,20 +6415,14 @@ extern "C" fn objc2_ffi_ct_font_copy_display_name(
 /// Returns: This function returns a retained reference to the localized display name of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopydisplayname(_:)
-pub fn ct_font_copy_display_name(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn ct_font_copy_display_name(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_display_name(font))
 }
 
 ///|
 #borrow(font, name_key)
-extern "C" fn objc2_ffi_ct_font_copy_name(
-  font : CTFont,
-  name_key : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "CTFontCopyName"
+extern "C" fn objc2_ffi_ct_font_copy_name(font : CTFont, name_key : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "CTFontCopyName"
 
-///|
 /// Returns a reference to the requested name.
 ///
 /// Parameters:
@@ -7482,22 +6435,15 @@ extern "C" fn objc2_ffi_ct_font_copy_name(
 /// Returns: This function creates the requested name for the font, or NULL if the font does not have an entry for the requested name. The Unicode version of the name will be preferred, otherwise the first available will be used.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyname(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_name(
-  font : CTFont,
-  name_key : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_name(font : CTFont, name_key : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   let name_key = name_key.as_cfstring()
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_name(font, name_key))
 }
 
 ///|
 #borrow(font, name_key)
-extern "C" fn objc2_ffi_ct_font_copy_localized_name(
-  font : CTFont,
-  name_key : @CoreFoundation.CFString,
-) -> @CoreFoundation.CFString = "objc2_CTFontCopyLocalizedName"
+extern "C" fn objc2_ffi_ct_font_copy_localized_name(font : CTFont, name_key : @CoreFoundation.CFString) -> @CoreFoundation.CFString = "objc2_CTFontCopyLocalizedName"
 
-///|
 /// Returns a reference to a localized font name.
 ///
 /// Localized names are necessary for presentation to a human but are rarely appropriate for programmatic use. CoreText provides localizations for common names but will not attempt any sort of automated translation.
@@ -7519,23 +6465,15 @@ extern "C" fn objc2_ffi_ct_font_copy_localized_name(
 /// CTFontCopyFeatures
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopylocalizedname(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_localized_name(
-  font : CTFont,
-  name_key : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_copy_localized_name(font : CTFont, name_key : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   let name_key = name_key.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_copy_localized_name(font, name_key),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_localized_name(font, name_key))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_character_set(
-  font : CTFont,
-) -> @CoreFoundation.CFCharacterSet = "CTFontCopyCharacterSet"
+extern "C" fn objc2_ffi_ct_font_copy_character_set(font : CTFont) -> @CoreFoundation.CFCharacterSet = "CTFontCopyCharacterSet"
 
-///|
 /// Returns the Unicode character set of the font.
 ///
 /// Parameters:
@@ -7545,9 +6483,7 @@ extern "C" fn objc2_ffi_ct_font_copy_character_set(
 /// Returns: This function returns a retained reference to the font's character set. This character set covers the nominal referenced by the font's Unicode cmap table (or equivalent).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopycharacterset(_:)
-pub fn ct_font_copy_character_set(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFCharacterSet]? {
+pub fn ct_font_copy_character_set(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFCharacterSet]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_character_set(font))
 }
 
@@ -7555,7 +6491,6 @@ pub fn ct_font_copy_character_set(
 #borrow(font)
 extern "C" fn objc2_ffi_ct_font_get_string_encoding(font : CTFont) -> Int32 = "CTFontGetStringEncoding"
 
-///|
 /// Returns the best string encoding for legacy format support.
 ///
 /// Parameters:
@@ -7565,17 +6500,14 @@ extern "C" fn objc2_ffi_ct_font_get_string_encoding(font : CTFont) -> Int32 = "C
 /// Returns: This function returns the best string encoding for the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetstringencoding(_:)
-pub fn ct_font_get_string_encoding(font : CTFont) -> UInt32 {
-  objc2_ffi_ct_font_get_string_encoding(font).reinterpret_as_uint()
+pub fn ct_font_get_string_encoding(font : CTFont) -> UInt {
+  (objc2_ffi_ct_font_get_string_encoding(font)).reinterpret_as_uint()
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_supported_languages(
-  font : CTFont,
-) -> @CoreFoundation.CFArray = "CTFontCopySupportedLanguages"
+extern "C" fn objc2_ffi_ct_font_copy_supported_languages(font : CTFont) -> @CoreFoundation.CFArray = "CTFontCopySupportedLanguages"
 
-///|
 /// Returns an array of languages supported by the font.
 ///
 /// Parameters:
@@ -7585,12 +6517,8 @@ extern "C" fn objc2_ffi_ct_font_copy_supported_languages(
 /// Returns: This function returns a retained reference to an array of languages supported by the font. The array contains language identifier strings as CFStringRefs. The format of the language identifier will conform to UTS #35.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopysupportedlanguages(_:)
-pub fn ct_font_copy_supported_languages(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_copy_supported_languages(font),
-  )
+pub fn ct_font_copy_supported_languages(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_supported_languages(font))
 }
 
 ///|
@@ -7617,12 +6545,7 @@ pub fn ct_font_copy_supported_languages(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetglyphsforcharacters(_:_:_:_:)
 #borrow(font, characters, glyphs)
-pub extern "C" fn ct_font_get_glyphs_for_characters(
-  font : CTFont,
-  characters : Bytes,
-  glyphs : Bytes,
-  count : Int64,
-) -> Bool = "objc2_CTFontGetGlyphsForCharacters"
+pub extern "C" fn ct_font_get_glyphs_for_characters(font : CTFont, characters : Bytes, glyphs : Bytes, count : Int64) -> Bool = "objc2_CTFontGetGlyphsForCharacters"
 
 ///|
 /// Returns the scaled font ascent metric.
@@ -7667,7 +6590,6 @@ pub extern "C" fn ct_font_get_leading(font : CTFont) -> Double = "CTFontGetLeadi
 #borrow(font)
 extern "C" fn objc2_ffi_ct_font_get_units_per_em(font : CTFont) -> Int32 = "CTFontGetUnitsPerEm"
 
-///|
 /// Returns the units per em metric.
 ///
 /// Parameters:
@@ -7677,8 +6599,8 @@ extern "C" fn objc2_ffi_ct_font_get_units_per_em(font : CTFont) -> Int32 = "CTFo
 /// Returns: This function returns the units per em of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetunitsperem(_:)
-pub fn ct_font_get_units_per_em(font : CTFont) -> UInt32 {
-  objc2_ffi_ct_font_get_units_per_em(font).reinterpret_as_uint()
+pub fn ct_font_get_units_per_em(font : CTFont) -> UInt {
+  (objc2_ffi_ct_font_get_units_per_em(font)).reinterpret_as_uint()
 }
 
 ///|
@@ -7695,10 +6617,10 @@ pub fn ct_font_get_units_per_em(font : CTFont) -> UInt32 {
 pub extern "C" fn ct_font_get_glyph_count(font : CTFont) -> Int64 = "CTFontGetGlyphCount"
 
 ///|
+
 #borrow(font)
 extern "C" fn objc2_pack_ct_font_get_bounding_box(font : CTFont) -> Double = "objc2_CTFontGetBoundingBox_pack"
 
-///|
 /// Returns the scaled bounding box.
 ///
 /// Parameters:
@@ -7710,14 +6632,7 @@ extern "C" fn objc2_pack_ct_font_get_bounding_box(font : CTFont) -> Double = "ob
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetboundingbox(_:)
 pub fn ct_font_get_bounding_box(font : CTFont) -> @CoreFoundation.CGRect {
   let objc2_v0 = objc2_pack_ct_font_get_bounding_box(font)
-  (
-    {
-      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
-      size: {
-        width: @Objc2Runtime.lane_f64(2),
-        height: @Objc2Runtime.lane_f64(3),
-      },
-    } : @CoreFoundation.CGRect)
+  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
 }
 
 ///|
@@ -7787,12 +6702,8 @@ pub extern "C" fn ct_font_get_x_height(font : CTFont) -> Double = "CTFontGetXHei
 
 ///|
 #borrow(font, glyph_name)
-extern "C" fn objc2_ffi_ct_font_get_glyph_with_name(
-  font : CTFont,
-  glyph_name : @CoreFoundation.CFString,
-) -> Int32 = "CTFontGetGlyphWithName"
+extern "C" fn objc2_ffi_ct_font_get_glyph_with_name(font : CTFont, glyph_name : @CoreFoundation.CFString) -> Int32 = "CTFontGetGlyphWithName"
 
-///|
 /// Returns the CGGlyph for the specified glyph name.
 ///
 /// Parameters:
@@ -7805,22 +6716,15 @@ extern "C" fn objc2_ffi_ct_font_get_glyph_with_name(
 /// Returns: The glyph with the specified name or 0 if the name is not recognized; this glyph can be used with other Core Text glyph data accessors or with Quartz.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetglyphwithname(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_get_glyph_with_name(
-  font : CTFont,
-  glyph_name : S,
-) -> UInt16 {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_get_glyph_with_name(font : CTFont, glyph_name : S) -> UInt16 {
   let glyph_name = glyph_name.as_cfstring()
-  objc2_ffi_ct_font_get_glyph_with_name(font, glyph_name).to_uint16()
+  (objc2_ffi_ct_font_get_glyph_with_name(font, glyph_name)).to_uint16()
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_name_for_glyph(
-  font : CTFont,
-  glyph : Int32,
-) -> @CoreFoundation.CFString = "CTFontCopyNameForGlyph"
+extern "C" fn objc2_ffi_ct_font_copy_name_for_glyph(font : CTFont, glyph : Int32) -> @CoreFoundation.CFString = "CTFontCopyNameForGlyph"
 
-///|
 /// Returns the name for the specified glyph.
 ///
 /// Parameters:
@@ -7835,26 +6739,15 @@ extern "C" fn objc2_ffi_ct_font_copy_name_for_glyph(
 /// CTFontGetGlyphWithName
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopynameforglyph(_:_:)
-pub fn ct_font_copy_name_for_glyph(
-  font : CTFont,
-  glyph : UInt16,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_copy_name_for_glyph(font, glyph.to_int()),
-  )
+pub fn ct_font_copy_name_for_glyph(font : CTFont, glyph : UInt16) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_name_for_glyph(font, glyph.to_int()))
 }
 
 ///|
-#borrow(font, glyphs, bounding_rects)
-extern "C" fn objc2_pack_ct_font_get_bounding_rects_for_glyphs(
-  font : CTFont,
-  orientation : Int32,
-  glyphs : Bytes,
-  bounding_rects : @Objc2Runtime.Ptr,
-  count : Int64,
-) -> Double = "objc2_CTFontGetBoundingRectsForGlyphs_pack"
 
-///|
+#borrow(font, glyphs, bounding_rects)
+extern "C" fn objc2_pack_ct_font_get_bounding_rects_for_glyphs(font : CTFont, orientation : Int32, glyphs : Bytes, bounding_rects : @Objc2Runtime.Ptr, count : Int64) -> Double = "objc2_CTFontGetBoundingRectsForGlyphs_pack"
+
 /// Calculates the bounding rects for an array of glyphs and returns the overall bounding rect for the run.
 ///
 /// Parameters:
@@ -7876,41 +6769,16 @@ extern "C" fn objc2_pack_ct_font_get_bounding_rects_for_glyphs(
 /// Returns: This function returns the overall bounding rectangle for an array or run of glyphs. The bounding rects of the individual glyphs are returned through the boundingRects parameter. These are the design metrics from the font transformed in font space.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetboundingrectsforglyphs(_:_:_:_:_:)
-pub fn ct_font_get_bounding_rects_for_glyphs(
-  font : CTFont,
-  orientation : CTFontOrientation,
-  glyphs : Bytes,
-  bounding_rects : @Objc2Runtime.Ptr,
-  count : Int64,
-) -> @CoreFoundation.CGRect {
-  let objc2_v0 = objc2_pack_ct_font_get_bounding_rects_for_glyphs(
-    font,
-    @Objc2Runtime.enum_to_i32(orientation),
-    glyphs,
-    bounding_rects,
-    count,
-  )
-  (
-    {
-      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
-      size: {
-        width: @Objc2Runtime.lane_f64(2),
-        height: @Objc2Runtime.lane_f64(3),
-      },
-    } : @CoreFoundation.CGRect)
+pub fn ct_font_get_bounding_rects_for_glyphs(font : CTFont, orientation : CTFontOrientation, glyphs : Bytes, bounding_rects : @Objc2Runtime.Ptr, count : Int64) -> @CoreFoundation.CGRect {
+  let objc2_v0 = objc2_pack_ct_font_get_bounding_rects_for_glyphs(font, @Objc2Runtime.enum_to_i32(orientation), glyphs, bounding_rects, count)
+  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
 }
 
 ///|
-#borrow(font, glyphs, bounding_rects)
-extern "C" fn objc2_pack_ct_font_get_optical_bounds_for_glyphs(
-  font : CTFont,
-  glyphs : Bytes,
-  bounding_rects : @Objc2Runtime.Ptr,
-  count : Int64,
-  options : Int64,
-) -> Double = "objc2_CTFontGetOpticalBoundsForGlyphs_pack"
 
-///|
+#borrow(font, glyphs, bounding_rects)
+extern "C" fn objc2_pack_ct_font_get_optical_bounds_for_glyphs(font : CTFont, glyphs : Bytes, bounding_rects : @Objc2Runtime.Ptr, count : Int64, options : Int64) -> Double = "objc2_CTFontGetOpticalBoundsForGlyphs_pack"
+
 /// Calculates the optical bounding rects for an array of glyphs and returns the overall optical bounding rect for the run.
 ///
 /// Fonts may specify the optical edges of glyphs that can be used to make the edges of lines of text line up in a more visually pleasing way. This function returns bounding rects corresponding to this information if present in a font, otherwise it returns typographic bounding rects (composed of the font's ascent and descent and a glyph's advance width).
@@ -7934,41 +6802,15 @@ extern "C" fn objc2_pack_ct_font_get_optical_bounds_for_glyphs(
 /// Returns: This function returns the overall bounding rectangle for an array or run of glyphs. The bounding rects of the individual glyphs are returned through the boundingRects parameter. These are the design metrics from the font transformed in font space.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetopticalboundsforglyphs(_:_:_:_:_:)
-pub fn ct_font_get_optical_bounds_for_glyphs(
-  font : CTFont,
-  glyphs : Bytes,
-  bounding_rects : @Objc2Runtime.Ptr,
-  count : Int64,
-  options : UInt64,
-) -> @CoreFoundation.CGRect {
-  let objc2_v0 = objc2_pack_ct_font_get_optical_bounds_for_glyphs(
-    font,
-    glyphs,
-    bounding_rects,
-    count,
-    options.reinterpret_as_int64(),
-  )
-  (
-    {
-      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
-      size: {
-        width: @Objc2Runtime.lane_f64(2),
-        height: @Objc2Runtime.lane_f64(3),
-      },
-    } : @CoreFoundation.CGRect)
+pub fn ct_font_get_optical_bounds_for_glyphs(font : CTFont, glyphs : Bytes, bounding_rects : @Objc2Runtime.Ptr, count : Int64, options : UInt64) -> @CoreFoundation.CGRect {
+  let objc2_v0 = objc2_pack_ct_font_get_optical_bounds_for_glyphs(font, glyphs, bounding_rects, count, options.reinterpret_as_int64())
+  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
 }
 
 ///|
 #borrow(font, glyphs, advances)
-extern "C" fn objc2_ffi_ct_font_get_advances_for_glyphs(
-  font : CTFont,
-  orientation : Int32,
-  glyphs : Bytes,
-  advances : @Objc2Runtime.Ptr,
-  count : Int64,
-) -> Double = "objc2_CTFontGetAdvancesForGlyphs"
+extern "C" fn objc2_ffi_ct_font_get_advances_for_glyphs(font : CTFont, orientation : Int32, glyphs : Bytes, advances : @Objc2Runtime.Ptr, count : Int64) -> Double = "objc2_CTFontGetAdvancesForGlyphs"
 
-///|
 /// Calculates the advances for an array of glyphs and returns the summed advance.
 ///
 /// Parameters:
@@ -7990,20 +6832,8 @@ extern "C" fn objc2_ffi_ct_font_get_advances_for_glyphs(
 /// Returns: This function returns the summed glyph advance of an array of glyphs. Individual glyph advances are passed back via the advances parameter. These are the ideal metrics for each glyph scaled and transformed in font space.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetadvancesforglyphs(_:_:_:_:_:)
-pub fn ct_font_get_advances_for_glyphs(
-  font : CTFont,
-  orientation : CTFontOrientation,
-  glyphs : Bytes,
-  advances : @Objc2Runtime.Ptr,
-  count : Int64,
-) -> Double {
-  objc2_ffi_ct_font_get_advances_for_glyphs(
-    font,
-    @Objc2Runtime.enum_to_i32(orientation),
-    glyphs,
-    advances,
-    count,
-  )
+pub fn ct_font_get_advances_for_glyphs(font : CTFont, orientation : CTFontOrientation, glyphs : Bytes, advances : @Objc2Runtime.Ptr, count : Int64) -> Double {
+  objc2_ffi_ct_font_get_advances_for_glyphs(font, @Objc2Runtime.enum_to_i32(orientation), glyphs, advances, count)
 }
 
 ///|
@@ -8024,28 +6854,12 @@ pub fn ct_font_get_advances_for_glyphs(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetverticaltranslationsforglyphs(_:_:_:_:)
 #borrow(font, glyphs, translations)
-pub extern "C" fn ct_font_get_vertical_translations_for_glyphs(
-  font : CTFont,
-  glyphs : Bytes,
-  translations : @Objc2Runtime.Ptr,
-  count : Int64,
-) -> Unit = "objc2_CTFontGetVerticalTranslationsForGlyphs"
+pub extern "C" fn ct_font_get_vertical_translations_for_glyphs(font : CTFont, glyphs : Bytes, translations : @Objc2Runtime.Ptr, count : Int64) -> Unit = "objc2_CTFontGetVerticalTranslationsForGlyphs"
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_create_path_for_glyph(
-  font : CTFont,
-  glyph : Int32,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-) -> @CoreGraphics.CGPath = "objc2_CTFontCreatePathForGlyph"
+extern "C" fn objc2_ffi_ct_font_create_path_for_glyph(font : CTFont, glyph : Int32, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double) -> @CoreGraphics.CGPath = "objc2_CTFontCreatePathForGlyph"
 
-///|
 /// Creates a path for the specified glyph.
 ///
 /// Creates a path from the outlines of the glyph for the specified font. The path will reflect the font point size, matrix, and transform parameter, in that order. The transform parameter will most commonly be used to provide a translation to the desired glyph origin.
@@ -8063,46 +6877,18 @@ extern "C" fn objc2_ffi_ct_font_create_path_for_glyph(
 /// Returns: A retained CGPath reference containing the glyph outlines or NULL if there is no such glyph or it has no outline.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatepathforglyph(_:_:_:)
-pub fn ct_font_create_path_for_glyph(
-  font : CTFont,
-  glyph : UInt16,
-  matrix : @CoreFoundation.CGAffineTransform?,
-) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]? {
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+pub fn ct_font_create_path_for_glyph(font : CTFont, glyph : UInt16, matrix : @CoreFoundation.CGAffineTransform?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]? {
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_path_for_glyph(
-      font,
-      glyph.to_int(),
-      objc2_matrix_some,
-      matrix_f0,
-      matrix_f1,
-      matrix_f2,
-      matrix_f3,
-      matrix_f4,
-      matrix_f5,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_path_for_glyph(font, glyph.to_int(), objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_variation_axes(
-  font : CTFont,
-) -> @CoreFoundation.CFArray = "CTFontCopyVariationAxes"
+extern "C" fn objc2_ffi_ct_font_copy_variation_axes(font : CTFont) -> @CoreFoundation.CFArray = "CTFontCopyVariationAxes"
 
-///|
 /// Returns an array of variation axis dictionaries.
 ///
 /// Each variation axis dictionary contains the five kCTFontVariationAxis* keys above, and kCTFontVariationAxisNameKey values will be localized when supported by the font; for programmatic uses kCTFontVariationAxesAttribute may be used instead.
@@ -8116,19 +6902,14 @@ extern "C" fn objc2_ffi_ct_font_copy_variation_axes(
 /// kCTFontVariationAxesAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyvariationaxes(_:)
-pub fn ct_font_copy_variation_axes(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn ct_font_copy_variation_axes(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_variation_axes(font))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_variation(
-  font : CTFont,
-) -> @CoreFoundation.CFDictionary = "CTFontCopyVariation"
+extern "C" fn objc2_ffi_ct_font_copy_variation(font : CTFont) -> @CoreFoundation.CFDictionary = "CTFontCopyVariation"
 
-///|
 /// Returns a variation dictionary.
 ///
 /// This function describes the current configuration of a variation font: a dictionary of number values with variation identifier number keys. As of macOS 10.12 and iOS 10.0, only non-default values (as determined by the variation axis) are returned.
@@ -8143,19 +6924,14 @@ extern "C" fn objc2_ffi_ct_font_copy_variation(
 /// kCTFontVariationAxisDefaultValueKey
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyvariation(_:)
-pub fn ct_font_copy_variation(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn ct_font_copy_variation(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_variation(font))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_features(
-  font : CTFont,
-) -> @CoreFoundation.CFArray = "CTFontCopyFeatures"
+extern "C" fn objc2_ffi_ct_font_copy_features(font : CTFont) -> @CoreFoundation.CFArray = "CTFontCopyFeatures"
 
-///|
 /// Returns an array of font features
 ///
 /// The returned value describes the features available for the provided font. Each array value is a feature dictionary describing a feature type, with related selector dictionaries in an array under the kCTFontFeatureTypeSelectorsKey.
@@ -8169,19 +6945,14 @@ extern "C" fn objc2_ffi_ct_font_copy_features(
 /// Returns: This function returns an array of font feature dictionaries for the font reference.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfeatures(_:)
-pub fn ct_font_copy_features(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn ct_font_copy_features(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_features(font))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_feature_settings(
-  font : CTFont,
-) -> @CoreFoundation.CFArray = "CTFontCopyFeatureSettings"
+extern "C" fn objc2_ffi_ct_font_copy_feature_settings(font : CTFont) -> @CoreFoundation.CFArray = "CTFontCopyFeatureSettings"
 
-///|
 /// Returns an array of font feature setting tuples
 ///
 /// A setting tuple is a dictionary of a kCTFontFeatureTypeIdentifierKey key-value pair and a kCTFontFeatureSelectorIdentifierKey key-value pair. Each tuple corresponds to an enabled non-default setting. It is the caller's responsibility to handle exclusive and non-exclusive settings as necessary.
@@ -8193,9 +6964,7 @@ extern "C" fn objc2_ffi_ct_font_copy_feature_settings(
 /// Returns: This function returns a normalized array of font feature setting dictionaries. The array will only contain the non-default settings that should be applied to the font, or NULL if the default settings should be used.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfeaturesettings(_:)
-pub fn ct_font_copy_feature_settings(
-  font : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn ct_font_copy_feature_settings(font : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_feature_settings(font))
 }
 
@@ -8213,26 +6982,12 @@ pub fn ct_font_copy_feature_settings(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopygraphicsfont(_:_:)
 #borrow(font)
-pub extern "C" fn ct_font_copy_graphics_font(
-  font : CTFont,
-) -> @CoreGraphics.CGFont = "objc2_CTFontCopyGraphicsFont"
+pub extern "C" fn ct_font_copy_graphics_font(font : CTFont) -> @CoreGraphics.CGFont = "objc2_CTFontCopyGraphicsFont"
 
 ///|
 #borrow(graphics_font, attributes)
-extern "C" fn objc2_ffi_ct_font_create_with_graphics_font(
-  graphics_font : @CoreGraphics.CGFont,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-  attributes : CTFontDescriptor,
-) -> CTFont = "objc2_CTFontCreateWithGraphicsFont"
+extern "C" fn objc2_ffi_ct_font_create_with_graphics_font(graphics_font : @CoreGraphics.CGFont, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, attributes : CTFontDescriptor) -> CTFont = "objc2_CTFontCreateWithGraphicsFont"
 
-///|
 /// Creates a new font reference from a CGFontRef.
 ///
 /// Parameters:
@@ -8251,35 +7006,16 @@ extern "C" fn objc2_ffi_ct_font_create_with_graphics_font(
 /// Returns: This function returns a new font reference for an existing CGFontRef with the specified size, matrix, and additional attributes.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithgraphicsfont(_:_:_:_:)
-pub fn ct_font_create_with_graphics_font(
-  graphics_font : @CoreGraphics.CGFont,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  attributes : CTFontDescriptor?,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+pub fn ct_font_create_with_graphics_font(graphics_font : @CoreGraphics.CGFont, size : Double, matrix : @CoreFoundation.CGAffineTransform?, attributes : CTFontDescriptor?) -> @Objc2Runtime.CFRetained[CTFont]? {
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
   let objc2_attributes_raw = match attributes {
     Some(v) => v
     None => null_ctfontdescriptor()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_with_graphics_font(
-      graphics_font, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3,
-      matrix_f4, matrix_f5, objc2_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_with_graphics_font(graphics_font, size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5, objc2_attributes_raw))
 }
 
 ///|
@@ -8302,20 +7038,8 @@ pub extern "C" fn ct_font_get_platform_font(font : CTFont) -> CTFontDescriptor =
 
 ///|
 #borrow(attributes)
-extern "C" fn objc2_ffi_ct_font_create_with_platform_font(
-  platform_font : Int32,
-  size : Double,
-  matrix_some : Bool,
-  matrix_f0 : Double,
-  matrix_f1 : Double,
-  matrix_f2 : Double,
-  matrix_f3 : Double,
-  matrix_f4 : Double,
-  matrix_f5 : Double,
-  attributes : CTFontDescriptor,
-) -> CTFont = "objc2_CTFontCreateWithPlatformFont"
+extern "C" fn objc2_ffi_ct_font_create_with_platform_font(platform_font : Int32, size : Double, matrix_some : Bool, matrix_f0 : Double, matrix_f1 : Double, matrix_f2 : Double, matrix_f3 : Double, matrix_f4 : Double, matrix_f5 : Double, attributes : CTFontDescriptor) -> CTFont = "objc2_CTFontCreateWithPlatformFont"
 
-///|
 /// Creates a new font reference from an ATSFontRef.
 ///
 /// Parameters:
@@ -8336,58 +7060,23 @@ extern "C" fn objc2_ffi_ct_font_create_with_platform_font(
 /// Deprecated: macOS 11.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithplatformfont(_:_:_:_:)
-pub fn ct_font_create_with_platform_font(
-  platform_font : UInt32,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  attributes : CTFontDescriptor?,
-) -> @Objc2Runtime.CFRetained[CTFont]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_create_with_platform_font", b"CTFontCreateWithPlatformFont",
-  )
-  let (
-    objc2_matrix_some,
-    matrix_f0,
-    matrix_f1,
-    matrix_f2,
-    matrix_f3,
-    matrix_f4,
-    matrix_f5,
-  ) = match matrix {
-    Some(objc2_s) =>
-      (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
+pub fn ct_font_create_with_platform_font(platform_font : UInt, size : Double, matrix : @CoreFoundation.CGAffineTransform?, attributes : CTFontDescriptor?) -> @Objc2Runtime.CFRetained[CTFont]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_create_with_platform_font", b"CTFontCreateWithPlatformFont")
+  let (objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5) = match matrix {
+    Some(objc2_s) => (true, objc2_s.a, objc2_s.b, objc2_s.c, objc2_s.d, objc2_s.tx, objc2_s.ty)
     None => (false, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
   }
   let objc2_attributes_raw = match attributes {
     Some(v) => v
     None => null_ctfontdescriptor()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_with_platform_font(
-      platform_font.reinterpret_as_int(),
-      size,
-      objc2_matrix_some,
-      matrix_f0,
-      matrix_f1,
-      matrix_f2,
-      matrix_f3,
-      matrix_f4,
-      matrix_f5,
-      objc2_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_with_platform_font(platform_font.reinterpret_as_int(), size, objc2_matrix_some, matrix_f0, matrix_f1, matrix_f2, matrix_f3, matrix_f4, matrix_f5, objc2_attributes_raw))
 }
 
 ///|
 #borrow(name)
-extern "C" fn objc2_ffi_ct_font_create_with_quickdraw_instance(
-  name : Bytes,
-  identifier : Int32,
-  style : Int32,
-  size : Double,
-) -> CTFont = "objc2_CTFontCreateWithQuickdrawInstance"
+extern "C" fn objc2_ffi_ct_font_create_with_quickdraw_instance(name : Bytes, identifier : Int32, style : Int32, size : Double) -> CTFont = "objc2_CTFontCreateWithQuickdrawInstance"
 
-///|
 /// Returns a font reference for the given Quickdraw instance.
 ///
 /// This function is provided for compatibility support between Core Text and clients needing to support Quickdraw font references.
@@ -8410,30 +7099,15 @@ extern "C" fn objc2_ffi_ct_font_create_with_quickdraw_instance(
 /// Deprecated: macOS 10.15 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatewithquickdrawinstance(_:_:_:_:)
-pub fn ct_font_create_with_quickdraw_instance(
-  name : Bytes,
-  identifier : Int32,
-  style : Int32,
-  size : Double,
-) -> @Objc2Runtime.CFRetained[CTFont]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_create_with_quickdraw_instance", b"CTFontCreateWithQuickdrawInstance",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_create_with_quickdraw_instance(
-      name, identifier, style, size,
-    ),
-  )
+pub fn ct_font_create_with_quickdraw_instance(name : Bytes, identifier : Int32, style : Int32, size : Double) -> @Objc2Runtime.CFRetained[CTFont]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_create_with_quickdraw_instance", b"CTFontCreateWithQuickdrawInstance")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_create_with_quickdraw_instance(name, identifier, style, size))
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_available_tables(
-  font : CTFont,
-  options : Int32,
-) -> @CoreFoundation.CFArray = "CTFontCopyAvailableTables"
+extern "C" fn objc2_ffi_ct_font_copy_available_tables(font : CTFont, options : Int32) -> @CoreFoundation.CFArray = "CTFontCopyAvailableTables"
 
-///|
 /// Returns an array of font table tags.
 ///
 /// Parameters:
@@ -8447,20 +7121,14 @@ extern "C" fn objc2_ffi_ct_font_copy_available_tables(
 ///             <code>CTFontTableTag tag = (CTFontTableTag)(uintptr_t)CFArrayGetValueAtIndex(tags, index);</code>
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyavailabletables(_:_:)
-pub fn ct_font_copy_available_tables(
-  font : CTFont,
-  options : @Objc2Runtime.Bitflags[CTFontTableOptions],
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_copy_available_tables(font, options.bits().to_int()),
-  )
+pub fn ct_font_copy_available_tables(font : CTFont, options : @Objc2Runtime.Bitflags[CTFontTableOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_available_tables(font, options.bits().to_int()))
 }
 
 ///|
 #borrow(font)
 extern "C" fn objc2_ffi_ct_font_has_table(font : CTFont, tag : Int32) -> Bool = "CTFontHasTable"
 
-///|
 /// Determine whether a table is present in a font.
 ///
 /// This is a convenience function to avoid requesting an array of table tags or any table data. It behaves according as if using `kCTFontTableOptionNoOptions`.
@@ -8475,19 +7143,14 @@ extern "C" fn objc2_ffi_ct_font_has_table(font : CTFont, tag : Int32) -> Bool = 
 /// Returns: Returns true if the call was successful and the requested table is present.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfonthastable(_:_:)
-pub fn ct_font_has_table(font : CTFont, tag : UInt32) -> Bool {
+pub fn ct_font_has_table(font : CTFont, tag : UInt) -> Bool {
   objc2_ffi_ct_font_has_table(font, tag.reinterpret_as_int())
 }
 
 ///|
 #borrow(font)
-extern "C" fn objc2_ffi_ct_font_copy_table(
-  font : CTFont,
-  table : Int32,
-  options : Int32,
-) -> @CoreFoundation.CFData = "CTFontCopyTable"
+extern "C" fn objc2_ffi_ct_font_copy_table(font : CTFont, table : Int32, options : Int32) -> @CoreFoundation.CFData = "CTFontCopyTable"
 
-///|
 /// Returns a reference to the font table data.
 ///
 /// Parameters:
@@ -8503,35 +7166,14 @@ extern "C" fn objc2_ffi_ct_font_copy_table(
 /// Returns: This function returns a retained reference to the font table data as CFDataRef or NULL if the table is not present.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopytable(_:_:_:)
-pub fn ct_font_copy_table(
-  font : CTFont,
-  table : UInt32,
-  options : @Objc2Runtime.Bitflags[CTFontTableOptions],
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_copy_table(
-      font,
-      table.reinterpret_as_int(),
-      options.bits().to_int(),
-    ),
-  )
+pub fn ct_font_copy_table(font : CTFont, table : UInt, options : @Objc2Runtime.Bitflags[CTFontTableOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_copy_table(font, table.reinterpret_as_int(), options.bits().to_int()))
 }
 
 ///|
 #borrow(font, glyphs_d, glyphs_i, positions_d, positions_i, context)
-extern "C" fn objc2_ffi_ct_font_draw_glyphs(
-  font : CTFont,
-  glyphs_d : FixedArray[Double],
-  glyphs_i : FixedArray[Int64],
-  glyphs_n : Int64,
-  positions_d : FixedArray[Double],
-  positions_i : FixedArray[Int64],
-  positions_n : Int64,
-  count : Int64,
-  context : @CoreGraphics.CGContext,
-) -> Unit = "objc2_CTFontDrawGlyphs"
+extern "C" fn objc2_ffi_ct_font_draw_glyphs(font : CTFont, glyphs_d : FixedArray[Double], glyphs_i : FixedArray[Int64], glyphs_n : Int64, positions_d : FixedArray[Double], positions_i : FixedArray[Int64], positions_n : Int64, count : Int64, context : @CoreGraphics.CGContext) -> Unit = "objc2_CTFontDrawGlyphs"
 
-///|
 /// Renders the given glyphs from the CTFont at the given positions in the CGContext.
 ///
 /// This function will modify the CGContext's font, text size, and text matrix if specified in the CTFont. These attributes will not be restored.
@@ -8554,33 +7196,15 @@ extern "C" fn objc2_ffi_ct_font_draw_glyphs(
 ///   CGContext used to render the glyphs.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdrawglyphs(_:_:_:_:_:)
-pub fn ct_font_draw_glyphs(
-  font : CTFont,
-  glyphs : ArrayView[Int32],
-  positions : ArrayView[@CoreFoundation.CGPoint],
-  count : UInt64,
-  context : @CoreGraphics.CGContext,
-) -> Unit {
-  let objc2_glyphs_d : FixedArray[Double] = FixedArray::make(
-    glyphs.length() * 0,
-    0.0,
-  )
-  let objc2_glyphs_i : FixedArray[Int64] = FixedArray::make(
-    glyphs.length() * 1,
-    0L,
-  )
+pub fn ct_font_draw_glyphs(font : CTFont, glyphs : ArrayView[Int32], positions : ArrayView[@CoreFoundation.CGPoint], count : UInt64, context : @CoreGraphics.CGContext) -> Unit {
+  let objc2_glyphs_d : FixedArray[Double] = FixedArray::make(glyphs.length() * 0, 0.0)
+  let objc2_glyphs_i : FixedArray[Int64] = FixedArray::make(glyphs.length() * 1, 0L)
   for objc2_k, objc2_el in glyphs {
     let objc2_e0 = objc2_el
     objc2_glyphs_i[objc2_k * 1 + 0] = objc2_e0.to_int64()
   }
-  let objc2_positions_d : FixedArray[Double] = FixedArray::make(
-    positions.length() * 2,
-    0.0,
-  )
-  let objc2_positions_i : FixedArray[Int64] = FixedArray::make(
-    positions.length() * 0,
-    0L,
-  )
+  let objc2_positions_d : FixedArray[Double] = FixedArray::make(positions.length() * 2, 0.0)
+  let objc2_positions_i : FixedArray[Int64] = FixedArray::make(positions.length() * 0, 0L)
   for objc2_k, objc2_el in positions {
     let objc2_e0 = objc2_el.x
     let objc2_e1 = objc2_el.y
@@ -8593,29 +7217,13 @@ pub fn ct_font_draw_glyphs(
   if positions.length().to_uint64() < count {
     abort("positions: fewer than count elements")
   }
-  objc2_ffi_ct_font_draw_glyphs(
-    font,
-    objc2_glyphs_d,
-    objc2_glyphs_i,
-    glyphs.length().to_int64(),
-    objc2_positions_d,
-    objc2_positions_i,
-    positions.length().to_int64(),
-    count.reinterpret_as_int64(),
-    context,
-  )
+  objc2_ffi_ct_font_draw_glyphs(font, objc2_glyphs_d, objc2_glyphs_i, glyphs.length().to_int64(), objc2_positions_d, objc2_positions_i, positions.length().to_int64(), count.reinterpret_as_int64(), context)
 }
 
 ///|
 #borrow(font, positions)
-extern "C" fn objc2_ffi_ct_font_get_ligature_caret_positions(
-  font : CTFont,
-  glyph : Int32,
-  positions : Bytes,
-  max_positions : Int64,
-) -> Int64 = "objc2_CTFontGetLigatureCaretPositions"
+extern "C" fn objc2_ffi_ct_font_get_ligature_caret_positions(font : CTFont, glyph : Int32, positions : Bytes, max_positions : Int64) -> Int64 = "objc2_CTFontGetLigatureCaretPositions"
 
-///|
 /// Returns caret positions within a glyph.
 ///
 /// This function is used to obtain caret positions for a specific glyph.
@@ -8641,112 +7249,54 @@ extern "C" fn objc2_ffi_ct_font_get_ligature_caret_positions(
 /// Returns: Returns the number of caret positions for the specified glyph.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetligaturecaretpositions(_:_:_:_:)
-pub fn ct_font_get_ligature_caret_positions(
-  font : CTFont,
-  glyph : UInt16,
-  positions : Bytes,
-  max_positions : Int64,
-) -> Int64 {
-  objc2_ffi_ct_font_get_ligature_caret_positions(
-    font,
-    glyph.to_int(),
-    positions,
-    max_positions,
-  )
+pub fn ct_font_get_ligature_caret_positions(font : CTFont, glyph : UInt16, positions : Bytes, max_positions : Int64) -> Int64 {
+  objc2_ffi_ct_font_get_ligature_caret_positions(font, glyph.to_int(), positions, max_positions)
 }
 
 ///|
-#borrow(font, provider)
-extern "C" fn objc2_pack_ct_font_get_typographic_bounds_for_adaptive_image_provider(
-  font : CTFont,
-  provider : Object,
-) -> Double = "objc2_CTFontGetTypographicBoundsForAdaptiveImageProvider_pack"
 
-///|
+#borrow(font, provider)
+extern "C" fn objc2_pack_ct_font_get_typographic_bounds_for_adaptive_image_provider(font : CTFont, provider : Object) -> Double = "objc2_CTFontGetTypographicBoundsForAdaptiveImageProvider_pack"
+
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgettypographicboundsforadaptiveimageprovider(_:_:)
-pub fn ct_font_get_typographic_bounds_for_adaptive_image_provider(
-  font : CTFont,
-  provider : CTAdaptiveImageProviding?,
-) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_get_typographic_bounds_for_adaptive_image_provider", b"CTFontGetTypographicBoundsForAdaptiveImageProvider",
-  )
-  @Objc2Runtime.require_os(
-    "ct_font_get_typographic_bounds_for_adaptive_image_provider", 150000, 180000,
-    180000, 110000, 20000, 180000,
-  )
-  let objc2_v0 = objc2_pack_ct_font_get_typographic_bounds_for_adaptive_image_provider(
-    font,
-    @Objc2Runtime.object_or_none(provider.map(fn(x) { x.as_object() })),
-  )
-  (
-    {
-      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
-      size: {
-        width: @Objc2Runtime.lane_f64(2),
-        height: @Objc2Runtime.lane_f64(3),
-      },
-    } : @CoreFoundation.CGRect)
+pub fn ct_font_get_typographic_bounds_for_adaptive_image_provider(font : CTFont, provider : CTAdaptiveImageProviding?) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_get_typographic_bounds_for_adaptive_image_provider", b"CTFontGetTypographicBoundsForAdaptiveImageProvider")
+  @Objc2Runtime.require_os("ct_font_get_typographic_bounds_for_adaptive_image_provider", 150000, 180000, 180000, 110000, 20000, 180000)
+  let objc2_v0 = objc2_pack_ct_font_get_typographic_bounds_for_adaptive_image_provider(font, @Objc2Runtime.object_or_none(provider.map(fn(x) { x.as_object() })))
+  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
 }
 
 ///|
 #borrow(font, provider, context)
-extern "C" fn objc2_ffi_ct_font_draw_image_from_adaptive_image_provider_at_point(
-  font : CTFont,
-  provider : Object,
-  point_f0 : Double,
-  point_f1 : Double,
-  context : @CoreGraphics.CGContext,
-) -> Unit = "objc2_CTFontDrawImageFromAdaptiveImageProviderAtPoint"
+extern "C" fn objc2_ffi_ct_font_draw_image_from_adaptive_image_provider_at_point(font : CTFont, provider : Object, point_f0 : Double, point_f1 : Double, context : @CoreGraphics.CGContext) -> Unit = "objc2_CTFontDrawImageFromAdaptiveImageProviderAtPoint"
 
-///|
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdrawimagefromadaptiveimageprovideratpoint(_:_:_:_:)
-pub fn ct_font_draw_image_from_adaptive_image_provider_at_point(
-  font : CTFont,
-  provider : CTAdaptiveImageProviding,
-  point : @CoreFoundation.CGPoint,
-  context : @CoreGraphics.CGContext,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_draw_image_from_adaptive_image_provider_at_point", b"CTFontDrawImageFromAdaptiveImageProviderAtPoint",
-  )
-  @Objc2Runtime.require_os(
-    "ct_font_draw_image_from_adaptive_image_provider_at_point", 150000, 180000, 180000,
-    110000, 20000, 180000,
-  )
-  objc2_ffi_ct_font_draw_image_from_adaptive_image_provider_at_point(
-    font,
-    provider.as_object(),
-    point.x,
-    point.y,
-    context,
-  )
+pub fn ct_font_draw_image_from_adaptive_image_provider_at_point(font : CTFont, provider : CTAdaptiveImageProviding, point : @CoreFoundation.CGPoint, context : @CoreGraphics.CGContext) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_draw_image_from_adaptive_image_provider_at_point", b"CTFontDrawImageFromAdaptiveImageProviderAtPoint")
+  @Objc2Runtime.require_os("ct_font_draw_image_from_adaptive_image_provider_at_point", 150000, 180000, 180000, 110000, 20000, 180000)
+  objc2_ffi_ct_font_draw_image_from_adaptive_image_provider_at_point(font, provider.as_object(), point.x, point.y, context)
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_font_collection_get_type_id() -> Int64 = "CTFontCollectionGetTypeID"
 
-///|
 /// Returns the type identifier for Core Text font collection references.
 ///
 /// Returns: The identifier for the opaque types CTFontCollectionRef or CTMutableFontCollectionRef.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectiongettypeid()
 pub fn ct_font_collection_get_type_id() -> UInt64 {
-  objc2_ffi_ct_font_collection_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_font_collection_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(options)
-extern "C" fn objc2_ffi_ct_font_collection_create_from_available_fonts(
-  options : @CoreFoundation.CFDictionary,
-) -> CTFontCollection = "CTFontCollectionCreateFromAvailableFonts"
+extern "C" fn objc2_ffi_ct_font_collection_create_from_available_fonts(options : @CoreFoundation.CFDictionary) -> CTFontCollection = "CTFontCollectionCreateFromAvailableFonts"
 
-///|
 /// Returns a new font collection matching all available fonts.
 ///
 /// Parameters:
@@ -8756,26 +7306,18 @@ extern "C" fn objc2_ffi_ct_font_collection_create_from_available_fonts(
 /// Returns: This function creates a new collection containing all fonts available to the current application.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatefromavailablefonts(_:)
-pub fn ct_font_collection_create_from_available_fonts(
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
+pub fn ct_font_collection_create_from_available_fonts(options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_create_from_available_fonts(objc2_options_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_create_from_available_fonts(objc2_options_raw))
 }
 
 ///|
 #borrow(query_descriptors, options)
-extern "C" fn objc2_ffi_ct_font_collection_create_with_font_descriptors(
-  query_descriptors : @CoreFoundation.CFArray,
-  options : @CoreFoundation.CFDictionary,
-) -> CTFontCollection = "CTFontCollectionCreateWithFontDescriptors"
+extern "C" fn objc2_ffi_ct_font_collection_create_with_font_descriptors(query_descriptors : @CoreFoundation.CFArray, options : @CoreFoundation.CFDictionary) -> CTFontCollection = "CTFontCollectionCreateWithFontDescriptors"
 
-///|
 /// Returns a new collection based on the array of font descriptors.
 ///
 /// Parameters:
@@ -8788,10 +7330,7 @@ extern "C" fn objc2_ffi_ct_font_collection_create_with_font_descriptors(
 /// Returns: This function creates a new collection based on the provided font descriptors. The contents of this collection is defined by matching the provided descriptors against all available font descriptors.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatewithfontdescriptors(_:_:)
-pub fn ct_font_collection_create_with_font_descriptors(
-  query_descriptors : @CoreFoundation.CFArray?,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
+pub fn ct_font_collection_create_with_font_descriptors(query_descriptors : @CoreFoundation.CFArray?, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
   let objc2_query_descriptors_raw = match query_descriptors {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
@@ -8800,22 +7339,13 @@ pub fn ct_font_collection_create_with_font_descriptors(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_create_with_font_descriptors(
-      objc2_query_descriptors_raw, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_create_with_font_descriptors(objc2_query_descriptors_raw, objc2_options_raw))
 }
 
 ///|
 #borrow(original, query_descriptors, options)
-extern "C" fn objc2_ffi_ct_font_collection_create_copy_with_font_descriptors(
-  original : CTFontCollection,
-  query_descriptors : @CoreFoundation.CFArray,
-  options : @CoreFoundation.CFDictionary,
-) -> CTFontCollection = "CTFontCollectionCreateCopyWithFontDescriptors"
+extern "C" fn objc2_ffi_ct_font_collection_create_copy_with_font_descriptors(original : CTFontCollection, query_descriptors : @CoreFoundation.CFArray, options : @CoreFoundation.CFDictionary) -> CTFontCollection = "CTFontCollectionCreateCopyWithFontDescriptors"
 
-///|
 /// Returns a copy of the original collection augmented with the new font descriptors.
 ///
 /// Parameters:
@@ -8831,11 +7361,7 @@ extern "C" fn objc2_ffi_ct_font_collection_create_copy_with_font_descriptors(
 /// Returns: This function creates a copy of the original font collection augmented by the new font descriptors and options. The new font descriptors are merged with the existing descriptors to create a single set.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatecopywithfontdescriptors(_:_:_:)
-pub fn ct_font_collection_create_copy_with_font_descriptors(
-  original : CTFontCollection,
-  query_descriptors : @CoreFoundation.CFArray?,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
+pub fn ct_font_collection_create_copy_with_font_descriptors(original : CTFontCollection, query_descriptors : @CoreFoundation.CFArray?, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
   let objc2_query_descriptors_raw = match query_descriptors {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
@@ -8844,20 +7370,13 @@ pub fn ct_font_collection_create_copy_with_font_descriptors(
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_create_copy_with_font_descriptors(
-      original, objc2_query_descriptors_raw, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_create_copy_with_font_descriptors(original, objc2_query_descriptors_raw, objc2_options_raw))
 }
 
 ///|
 #borrow(original)
-extern "C" fn objc2_ffi_ct_font_collection_create_mutable_copy(
-  original : CTFontCollection,
-) -> CTMutableFontCollection = "objc2_CTFontCollectionCreateMutableCopy"
+extern "C" fn objc2_ffi_ct_font_collection_create_mutable_copy(original : CTFontCollection) -> CTMutableFontCollection = "objc2_CTFontCollectionCreateMutableCopy"
 
-///|
 /// Returns a mutable copy of the original collection.
 ///
 /// Parameters:
@@ -8867,24 +7386,15 @@ extern "C" fn objc2_ffi_ct_font_collection_create_mutable_copy(
 /// Returns: This function creates a mutable copy of the original font collection.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatemutablecopy(_:)
-pub fn ct_font_collection_create_mutable_copy(
-  original : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_collection_create_mutable_copy", b"CTFontCollectionCreateMutableCopy",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_create_mutable_copy(original),
-  )
+pub fn ct_font_collection_create_mutable_copy(original : CTFontCollection) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_collection_create_mutable_copy", b"CTFontCollectionCreateMutableCopy")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_create_mutable_copy(original))
 }
 
 ///|
 #borrow(collection)
-extern "C" fn objc2_ffi_ct_font_collection_copy_query_descriptors(
-  collection : CTFontCollection,
-) -> @CoreFoundation.CFArray = "objc2_CTFontCollectionCopyQueryDescriptors"
+extern "C" fn objc2_ffi_ct_font_collection_copy_query_descriptors(collection : CTFontCollection) -> @CoreFoundation.CFArray = "objc2_CTFontCollectionCopyQueryDescriptors"
 
-///|
 /// Returns the array of descriptors to match.
 ///
 /// Parameters:
@@ -8894,25 +7404,15 @@ extern "C" fn objc2_ffi_ct_font_collection_copy_query_descriptors(
 /// Returns: This function returns a retained reference to the array of descriptors to be used to query (match) the system font database. The return value is undefined if CTFontCollectionCreateFromAvailableFonts was used to create the collection.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyquerydescriptors(_:)
-pub fn ct_font_collection_copy_query_descriptors(
-  collection : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_collection_copy_query_descriptors", b"CTFontCollectionCopyQueryDescriptors",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_copy_query_descriptors(collection),
-  )
+pub fn ct_font_collection_copy_query_descriptors(collection : CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_collection_copy_query_descriptors", b"CTFontCollectionCopyQueryDescriptors")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_copy_query_descriptors(collection))
 }
 
 ///|
 #borrow(collection, descriptors)
-extern "C" fn objc2_ffi_ct_font_collection_set_query_descriptors(
-  collection : CTMutableFontCollection,
-  descriptors : @CoreFoundation.CFArray,
-) -> Unit = "objc2_CTFontCollectionSetQueryDescriptors"
+extern "C" fn objc2_ffi_ct_font_collection_set_query_descriptors(collection : CTMutableFontCollection, descriptors : @CoreFoundation.CFArray) -> Unit = "objc2_CTFontCollectionSetQueryDescriptors"
 
-///|
 /// Replaces the array of descriptors to match.
 ///
 /// Parameters:
@@ -8923,29 +7423,19 @@ extern "C" fn objc2_ffi_ct_font_collection_set_query_descriptors(
 ///   An array of CTFontDescriptorRef. May be NULL to represent an empty collection, in which case the matching descriptors will also be NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectionsetquerydescriptors(_:_:)
-pub fn ct_font_collection_set_query_descriptors(
-  collection : CTMutableFontCollection,
-  descriptors : @CoreFoundation.CFArray?,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_collection_set_query_descriptors", b"CTFontCollectionSetQueryDescriptors",
-  )
+pub fn ct_font_collection_set_query_descriptors(collection : CTMutableFontCollection, descriptors : @CoreFoundation.CFArray?) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_collection_set_query_descriptors", b"CTFontCollectionSetQueryDescriptors")
   let objc2_descriptors_raw = match descriptors {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  objc2_ffi_ct_font_collection_set_query_descriptors(
-    collection, objc2_descriptors_raw,
-  )
+  objc2_ffi_ct_font_collection_set_query_descriptors(collection, objc2_descriptors_raw)
 }
 
 ///|
 #borrow(collection)
-extern "C" fn objc2_ffi_ct_font_collection_copy_exclusion_descriptors(
-  collection : CTFontCollection,
-) -> @CoreFoundation.CFArray = "objc2_CTFontCollectionCopyExclusionDescriptors"
+extern "C" fn objc2_ffi_ct_font_collection_copy_exclusion_descriptors(collection : CTFontCollection) -> @CoreFoundation.CFArray = "objc2_CTFontCollectionCopyExclusionDescriptors"
 
-///|
 /// Returns the array of descriptors to exclude from the match.
 ///
 /// Parameters:
@@ -8955,25 +7445,15 @@ extern "C" fn objc2_ffi_ct_font_collection_copy_exclusion_descriptors(
 /// Returns: This function returns a retained reference to the array of descriptors to be used to query (match) the system font database.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyexclusiondescriptors(_:)
-pub fn ct_font_collection_copy_exclusion_descriptors(
-  collection : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_collection_copy_exclusion_descriptors", b"CTFontCollectionCopyExclusionDescriptors",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_copy_exclusion_descriptors(collection),
-  )
+pub fn ct_font_collection_copy_exclusion_descriptors(collection : CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_collection_copy_exclusion_descriptors", b"CTFontCollectionCopyExclusionDescriptors")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_copy_exclusion_descriptors(collection))
 }
 
 ///|
 #borrow(collection, descriptors)
-extern "C" fn objc2_ffi_ct_font_collection_set_exclusion_descriptors(
-  collection : CTMutableFontCollection,
-  descriptors : @CoreFoundation.CFArray,
-) -> Unit = "objc2_CTFontCollectionSetExclusionDescriptors"
+extern "C" fn objc2_ffi_ct_font_collection_set_exclusion_descriptors(collection : CTMutableFontCollection, descriptors : @CoreFoundation.CFArray) -> Unit = "objc2_CTFontCollectionSetExclusionDescriptors"
 
-///|
 /// Replaces the array of descriptors to exclude from the match.
 ///
 /// Parameters:
@@ -8984,29 +7464,19 @@ extern "C" fn objc2_ffi_ct_font_collection_set_exclusion_descriptors(
 ///   An array of CTFontDescriptorRef. May be NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectionsetexclusiondescriptors(_:_:)
-pub fn ct_font_collection_set_exclusion_descriptors(
-  collection : CTMutableFontCollection,
-  descriptors : @CoreFoundation.CFArray?,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_collection_set_exclusion_descriptors", b"CTFontCollectionSetExclusionDescriptors",
-  )
+pub fn ct_font_collection_set_exclusion_descriptors(collection : CTMutableFontCollection, descriptors : @CoreFoundation.CFArray?) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_collection_set_exclusion_descriptors", b"CTFontCollectionSetExclusionDescriptors")
   let objc2_descriptors_raw = match descriptors {
     Some(v) => v
     None => @CoreFoundation.null_cfarray()
   }
-  objc2_ffi_ct_font_collection_set_exclusion_descriptors(
-    collection, objc2_descriptors_raw,
-  )
+  objc2_ffi_ct_font_collection_set_exclusion_descriptors(collection, objc2_descriptors_raw)
 }
 
 ///|
 #borrow(collection)
-extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors(
-  collection : CTFontCollection,
-) -> @CoreFoundation.CFArray = "CTFontCollectionCreateMatchingFontDescriptors"
+extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors(collection : CTFontCollection) -> @CoreFoundation.CFArray = "CTFontCollectionCreateMatchingFontDescriptors"
 
-///|
 /// Returns an array of font descriptors matching the collection.
 ///
 /// Parameters:
@@ -9016,23 +7486,14 @@ extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors(
 /// Returns: An array of CTFontDescriptors matching the collection definition or NULL if there are none.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatematchingfontdescriptors(_:)
-pub fn ct_font_collection_create_matching_font_descriptors(
-  collection : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_create_matching_font_descriptors(collection),
-  )
+pub fn ct_font_collection_create_matching_font_descriptors(collection : CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_create_matching_font_descriptors(collection))
 }
 
 ///|
 #borrow(collection, sort_callback, ref_con)
-extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_sorted_with_callback(
-  collection : CTFontCollection,
-  sort_callback : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> @CoreFoundation.CFArray = "CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback"
+extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_sorted_with_callback(collection : CTFontCollection, sort_callback : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> @CoreFoundation.CFArray = "CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback"
 
-///|
 /// Returns the array of matching font descriptors sorted with the callback function.
 ///
 /// Parameters:
@@ -9048,26 +7509,14 @@ extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_sort
 /// Returns: An array of CTFontDescriptors matching the criteria of the collection, sorted by the results of the sorting callback function, or NULL if there are none.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatematchingfontdescriptorssortedwithcallback(_:_:_:)
-pub fn ct_font_collection_create_matching_font_descriptors_sorted_with_callback(
-  collection : CTFontCollection,
-  sort_callback : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_create_matching_font_descriptors_sorted_with_callback(
-      collection, sort_callback, ref_con,
-    ),
-  )
+pub fn ct_font_collection_create_matching_font_descriptors_sorted_with_callback(collection : CTFontCollection, sort_callback : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_create_matching_font_descriptors_sorted_with_callback(collection, sort_callback, ref_con))
 }
 
 ///|
 #borrow(collection, options)
-extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_with_options(
-  collection : CTFontCollection,
-  options : @CoreFoundation.CFDictionary,
-) -> @CoreFoundation.CFArray = "CTFontCollectionCreateMatchingFontDescriptorsWithOptions"
+extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_with_options(collection : CTFontCollection, options : @CoreFoundation.CFDictionary) -> @CoreFoundation.CFArray = "CTFontCollectionCreateMatchingFontDescriptorsWithOptions"
 
-///|
 /// Returns an array of font descriptors matching the collection.
 ///
 /// Parameters:
@@ -9080,30 +7529,18 @@ extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_with
 /// Returns: An array of CTFontDescriptors matching the collection definition or NULL if there are none.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatematchingfontdescriptorswithoptions(_:_:)
-pub fn ct_font_collection_create_matching_font_descriptors_with_options(
-  collection : CTFontCollection,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn ct_font_collection_create_matching_font_descriptors_with_options(collection : CTFontCollection, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_create_matching_font_descriptors_with_options(
-      collection, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_create_matching_font_descriptors_with_options(collection, objc2_options_raw))
 }
 
 ///|
 #borrow(collection, family_name, options)
-extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_for_family(
-  collection : CTFontCollection,
-  family_name : @CoreFoundation.CFString,
-  options : @CoreFoundation.CFDictionary,
-) -> @CoreFoundation.CFArray = "objc2_CTFontCollectionCreateMatchingFontDescriptorsForFamily"
+extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_for_family(collection : CTFontCollection, family_name : @CoreFoundation.CFString, options : @CoreFoundation.CFDictionary) -> @CoreFoundation.CFArray = "objc2_CTFontCollectionCreateMatchingFontDescriptorsForFamily"
 
-///|
 /// Returns an array of font descriptors matching the specified family, one descriptor for each style in the collection.
 ///
 /// Parameters:
@@ -9116,35 +7553,20 @@ extern "C" fn objc2_ffi_ct_font_collection_create_matching_font_descriptors_for_
 /// Returns: An array of CTFontDescriptors matching the specified family in the collection or NULL if there are none.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatematchingfontdescriptorsforfamily(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_collection_create_matching_font_descriptors_for_family(
-  collection : CTFontCollection,
-  family_name : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_collection_create_matching_font_descriptors_for_family(collection : CTFontCollection, family_name : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let family_name = family_name.as_cfstring()
-  @Objc2Runtime.require_symbol(
-    "ct_font_collection_create_matching_font_descriptors_for_family", b"CTFontCollectionCreateMatchingFontDescriptorsForFamily",
-  )
+  @Objc2Runtime.require_symbol("ct_font_collection_create_matching_font_descriptors_for_family", b"CTFontCollectionCreateMatchingFontDescriptorsForFamily")
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_create_matching_font_descriptors_for_family(
-      collection, family_name, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_create_matching_font_descriptors_for_family(collection, family_name, objc2_options_raw))
 }
 
 ///|
 #borrow(collection, attribute_name)
-extern "C" fn objc2_ffi_ct_font_collection_copy_font_attribute(
-  collection : CTFontCollection,
-  attribute_name : @CoreFoundation.CFString,
-  options : Int32,
-) -> @CoreFoundation.CFArray = "CTFontCollectionCopyFontAttribute"
+extern "C" fn objc2_ffi_ct_font_collection_copy_font_attribute(collection : CTFontCollection, attribute_name : @CoreFoundation.CFString, options : Int32) -> @CoreFoundation.CFArray = "CTFontCollectionCopyFontAttribute"
 
-///|
 /// Returns an array of font descriptor attribute values.
 ///
 /// Parameters:
@@ -9160,30 +7582,15 @@ extern "C" fn objc2_ffi_ct_font_collection_copy_font_attribute(
 /// Returns: An array containing one value for each descriptor. With kCTFontCollectionCopyDefaultOptions, the values will be in the same order as the results from CTFontCollectionCreateMatchingFontDescriptors and NULL values will be transformed to kCFNull. When the kCTFontCollectionCopyUnique is set, duplicate values will be removed. When kCTFontCollectionCopyStandardSort is set, the values will be sorted in standard UI order.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyfontattribute(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_font_collection_copy_font_attribute(
-  collection : CTFontCollection,
-  attribute_name : S,
-  options : @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions],
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_font_collection_copy_font_attribute(collection : CTFontCollection, attribute_name : S, options : @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let attribute_name = attribute_name.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_copy_font_attribute(
-      collection,
-      attribute_name,
-      options.bits().to_int(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_copy_font_attribute(collection, attribute_name, options.bits().to_int()))
 }
 
 ///|
 #borrow(collection, attribute_names)
-extern "C" fn objc2_ffi_ct_font_collection_copy_font_attributes(
-  collection : CTFontCollection,
-  attribute_names : @CoreFoundation.CFSet,
-  options : Int32,
-) -> @CoreFoundation.CFArray = "CTFontCollectionCopyFontAttributes"
+extern "C" fn objc2_ffi_ct_font_collection_copy_font_attributes(collection : CTFontCollection, attribute_names : @CoreFoundation.CFSet, options : Int32) -> @CoreFoundation.CFArray = "CTFontCollectionCopyFontAttributes"
 
-///|
 /// Returns an array of dictionaries containing font descriptor attribute values.
 ///
 /// Parameters:
@@ -9199,84 +7606,52 @@ extern "C" fn objc2_ffi_ct_font_collection_copy_font_attributes(
 /// Returns: An array containing one CFDictionary value for each descriptor mapping the requested attribute names. With kCTFontCollectionCopyDefaultOptions, the values will be in the same order as the results from CTFontCollectionCreateMatchingFontDescriptors. When the kCTFontCollectionCopyUnique is set, duplicate values will be removed. When kCTFontCollectionCopyStandardSort is set, the values will be sorted in standard UI order.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyfontattributes(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFSet] ct_font_collection_copy_font_attributes(
-  collection : CTFontCollection,
-  attribute_names : S,
-  options : @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions],
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn[S : @CoreFoundation.AsCFSet] ct_font_collection_copy_font_attributes(collection : CTFontCollection, attribute_names : S, options : @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let attribute_names = attribute_names.as_cfset()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_collection_copy_font_attributes(
-      collection,
-      attribute_names,
-      options.bits().to_int(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_collection_copy_font_attributes(collection, attribute_names, options.bits().to_int()))
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_font_manager_copy_available_post_script_names() -> @CoreFoundation.CFArray = "CTFontManagerCopyAvailablePostScriptNames"
 
-///|
 /// Returns an array of unique PostScript font names.
 ///
 /// Returns: An array of CFStrings.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercopyavailablepostscriptnames()
-pub fn ct_font_manager_copy_available_post_script_names() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_manager_copy_available_post_script_names(),
-  )
+pub fn ct_font_manager_copy_available_post_script_names() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_manager_copy_available_post_script_names())
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_font_manager_copy_available_font_family_names() -> @CoreFoundation.CFArray = "CTFontManagerCopyAvailableFontFamilyNames"
 
-///|
 /// Returns an array of visible font family names sorted for UI display.
 ///
 /// Returns: An array of CFStrings.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercopyavailablefontfamilynames()
-pub fn ct_font_manager_copy_available_font_family_names() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_manager_copy_available_font_family_names(),
-  )
+pub fn ct_font_manager_copy_available_font_family_names() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_manager_copy_available_font_family_names())
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_font_manager_copy_available_font_urls() -> @CoreFoundation.CFArray = "objc2_CTFontManagerCopyAvailableFontURLs"
 
-///|
 /// Returns an array of font URLs.
 ///
 /// Returns: An array of CFURLs.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercopyavailablefonturls()
-pub fn ct_font_manager_copy_available_font_urls() -> @Objc2Runtime.CFRetained[
-  @CoreFoundation.CFArray,
-]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_copy_available_font_urls", b"CTFontManagerCopyAvailableFontURLs",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_manager_copy_available_font_urls(),
-  )
+pub fn ct_font_manager_copy_available_font_urls() -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_manager_copy_available_font_urls", b"CTFontManagerCopyAvailableFontURLs")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_manager_copy_available_font_urls())
 }
 
 ///|
 #borrow(family1, family2, context)
-extern "C" fn objc2_ffi_ct_font_manager_compare_font_family_names(
-  family1 : @Objc2Runtime.Ptr,
-  family2 : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> Int64 = "objc2_CTFontManagerCompareFontFamilyNames"
+extern "C" fn objc2_ffi_ct_font_manager_compare_font_family_names(family1 : @Objc2Runtime.Ptr, family2 : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> Int64 = "objc2_CTFontManagerCompareFontFamilyNames"
 
-///|
 /// A CFComparatorFunction to compare font family names and sort them according to Apple guidelines.
 ///
 /// This function compares font family names and sorts them in the preferred order for display in user interfaces.
@@ -9292,29 +7667,15 @@ extern "C" fn objc2_ffi_ct_font_manager_compare_font_family_names(
 /// Returns: A CFComparisonResult value indicating the sort order for the two family names. kCFComparisonResultGreaterThan if family1 is greater than family2, kCFComparisonResultLessThan if family1 is less than family2, and kCFComparisonResultEqualTo if they are equal.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercomparefontfamilynames(_:_:_:)
-pub fn ct_font_manager_compare_font_family_names(
-  family1 : @Objc2Runtime.Ptr,
-  family2 : @Objc2Runtime.Ptr,
-  context : @Objc2Runtime.Ptr,
-) -> @CoreFoundation.CFComparisonResult raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_compare_font_family_names", b"CTFontManagerCompareFontFamilyNames",
-  )
-  (
-    @Objc2Runtime.enum_from_i64(
-      objc2_ffi_ct_font_manager_compare_font_family_names(
-        family1, family2, context,
-      ),
-    ) : @CoreFoundation.CFComparisonResult)
+pub fn ct_font_manager_compare_font_family_names(family1 : @Objc2Runtime.Ptr, family2 : @Objc2Runtime.Ptr, context : @Objc2Runtime.Ptr) -> @CoreFoundation.CFComparisonResult raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_manager_compare_font_family_names", b"CTFontManagerCompareFontFamilyNames")
+  (@Objc2Runtime.enum_from_i64(objc2_ffi_ct_font_manager_compare_font_family_names(family1, family2, context)) : @CoreFoundation.CFComparisonResult)
 }
 
 ///|
 #borrow(file_url)
-extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptors_from_url(
-  file_url : @CoreFoundation.CFURL,
-) -> @CoreFoundation.CFArray = "CTFontManagerCreateFontDescriptorsFromURL"
+extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptors_from_url(file_url : @CoreFoundation.CFURL) -> @CoreFoundation.CFArray = "CTFontManagerCreateFontDescriptorsFromURL"
 
-///|
 /// Returns an array of font descriptors representing each of the fonts in the specified URL.
 ///             Note: these font descriptors are not available through font descriptor matching.
 ///
@@ -9325,21 +7686,14 @@ extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptors_from_url(
 /// Returns: An array of CTFontDescriptors or NULL if there are no valid fonts.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercreatefontdescriptorsfromurl(_:)
-pub fn ct_font_manager_create_font_descriptors_from_url(
-  file_url : @CoreFoundation.CFURL,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_manager_create_font_descriptors_from_url(file_url),
-  )
+pub fn ct_font_manager_create_font_descriptors_from_url(file_url : @CoreFoundation.CFURL) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_manager_create_font_descriptors_from_url(file_url))
 }
 
 ///|
 #borrow(data)
-extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptor_from_data(
-  data : @CoreFoundation.CFData,
-) -> CTFontDescriptor = "CTFontManagerCreateFontDescriptorFromData"
+extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptor_from_data(data : @CoreFoundation.CFData) -> CTFontDescriptor = "CTFontManagerCreateFontDescriptorFromData"
 
-///|
 /// Returns a font descriptor representing the font in the supplied data.
 ///             Note: the font descriptor is not available through font descriptor matching.
 ///
@@ -9352,22 +7706,15 @@ extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptor_from_data(
 /// Returns: A font descriptor created from the data or NULL if it is not a valid font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercreatefontdescriptorfromdata(_:)
-pub fn[S : @CoreFoundation.AsCFData] ct_font_manager_create_font_descriptor_from_data(
-  data : S,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn[S : @CoreFoundation.AsCFData] ct_font_manager_create_font_descriptor_from_data(data : S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   let data = data.as_cfdata()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_manager_create_font_descriptor_from_data(data),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_manager_create_font_descriptor_from_data(data))
 }
 
 ///|
 #borrow(data)
-extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptors_from_data(
-  data : @CoreFoundation.CFData,
-) -> @CoreFoundation.CFArray = "CTFontManagerCreateFontDescriptorsFromData"
+extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptors_from_data(data : @CoreFoundation.CFData) -> @CoreFoundation.CFArray = "CTFontManagerCreateFontDescriptorsFromData"
 
-///|
 /// Returns an array of font descriptors for the fonts in the supplied data.
 ///             Note: the font descriptors are not available through font descriptor matching.
 ///
@@ -9378,23 +7725,15 @@ extern "C" fn objc2_ffi_ct_font_manager_create_font_descriptors_from_data(
 /// Returns: An array of font descriptors. This can be an empty array in the event of invalid or unsupported font data.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercreatefontdescriptorsfromdata(_:)
-pub fn[S : @CoreFoundation.AsCFData] ct_font_manager_create_font_descriptors_from_data(
-  data : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn[S : @CoreFoundation.AsCFData] ct_font_manager_create_font_descriptors_from_data(data : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let data = data.as_cfdata()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_manager_create_font_descriptors_from_data(data),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_manager_create_font_descriptors_from_data(data))
 }
 
 ///|
 #borrow(font_url)
-extern "C" fn objc2_ffi_ct_font_manager_register_fonts_for_url(
-  font_url : @CoreFoundation.CFURL,
-  scope : Int32,
-) -> Bool = "objc2_CTFontManagerRegisterFontsForURL"
+extern "C" fn objc2_ffi_ct_font_manager_register_fonts_for_url(font_url : @CoreFoundation.CFURL, scope : Int32) -> Bool = "objc2_CTFontManagerRegisterFontsForURL"
 
-///|
 /// Registers fonts from the specified font URL with the font manager. Registered fonts participate in font descriptor matching.
 ///
 /// Parameters:
@@ -9410,14 +7749,8 @@ extern "C" fn objc2_ffi_ct_font_manager_register_fonts_for_url(
 /// Returns: Returns true if registration of the fonts was successful.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontsforurl(_:_:_:)
-fn objc2_ce_ct_font_manager_register_fonts_for_url(
-  font_url : @CoreFoundation.CFURL,
-  scope : CTFontManagerScope,
-) -> Bool {
-  objc2_ffi_ct_font_manager_register_fonts_for_url(
-    font_url,
-    @Objc2Runtime.enum_to_i32(scope),
-  )
+fn objc2_ce_ct_font_manager_register_fonts_for_url(font_url : @CoreFoundation.CFURL, scope : CTFontManagerScope) -> Bool {
+  objc2_ffi_ct_font_manager_register_fonts_for_url(font_url, @Objc2Runtime.enum_to_i32(scope))
 }
 
 ///|
@@ -9438,10 +7771,7 @@ fn objc2_ce_ct_font_manager_register_fonts_for_url(
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontsforurl(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ct_font_manager_register_fonts_for_url(
-  font_url : @CoreFoundation.CFURL,
-  scope : CTFontManagerScope,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn ct_font_manager_register_fonts_for_url(font_url : @CoreFoundation.CFURL, scope : CTFontManagerScope) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_ct_font_manager_register_fonts_for_url(font_url, scope)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -9449,12 +7779,8 @@ pub fn ct_font_manager_register_fonts_for_url(
 
 ///|
 #borrow(font_url)
-extern "C" fn objc2_ffi_ct_font_manager_unregister_fonts_for_url(
-  font_url : @CoreFoundation.CFURL,
-  scope : Int32,
-) -> Bool = "objc2_CTFontManagerUnregisterFontsForURL"
+extern "C" fn objc2_ffi_ct_font_manager_unregister_fonts_for_url(font_url : @CoreFoundation.CFURL, scope : Int32) -> Bool = "objc2_CTFontManagerUnregisterFontsForURL"
 
-///|
 /// Unregisters fonts from the specified font URL with the font manager. Unregistered fonts do not participate in font descriptor matching.
 ///             iOS note: only fonts registered with CTFontManagerRegisterFontsForURL or CTFontManagerRegisterFontsForURLs can be unregistered with this API.
 ///
@@ -9471,14 +7797,8 @@ extern "C" fn objc2_ffi_ct_font_manager_unregister_fonts_for_url(
 /// Returns: Returns true if unregistration of the fonts was successful.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)
-fn objc2_ce_ct_font_manager_unregister_fonts_for_url(
-  font_url : @CoreFoundation.CFURL,
-  scope : CTFontManagerScope,
-) -> Bool {
-  objc2_ffi_ct_font_manager_unregister_fonts_for_url(
-    font_url,
-    @Objc2Runtime.enum_to_i32(scope),
-  )
+fn objc2_ce_ct_font_manager_unregister_fonts_for_url(font_url : @CoreFoundation.CFURL, scope : CTFontManagerScope) -> Bool {
+  objc2_ffi_ct_font_manager_unregister_fonts_for_url(font_url, @Objc2Runtime.enum_to_i32(scope))
 }
 
 ///|
@@ -9500,13 +7820,8 @@ fn objc2_ce_ct_font_manager_unregister_fonts_for_url(
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)
 ///
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ct_font_manager_unregister_fonts_for_url(
-  font_url : @CoreFoundation.CFURL,
-  scope : CTFontManagerScope,
-) -> Bool raise @Objc2Runtime.CocoaError {
-  let objc2_v = objc2_ce_ct_font_manager_unregister_fonts_for_url(
-    font_url, scope,
-  )
+pub fn ct_font_manager_unregister_fonts_for_url(font_url : @CoreFoundation.CFURL, scope : CTFontManagerScope) -> Bool raise @Objc2Runtime.CocoaError {
+  let objc2_v = objc2_ce_ct_font_manager_unregister_fonts_for_url(font_url, scope)
   @Objc2Runtime.check_cferror()
   objc2_v
 }
@@ -9529,15 +7844,11 @@ pub fn ct_font_manager_unregister_fonts_for_url(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregistergraphicsfont(_:_:)
 #borrow(font)
-extern "C" fn objc2_ce_ct_font_manager_register_graphics_font(
-  font : @CoreGraphics.CGFont,
-) -> Bool = "objc2_CTFontManagerRegisterGraphicsFont"
+extern "C" fn objc2_ce_ct_font_manager_register_graphics_font(font : @CoreGraphics.CGFont) -> Bool = "objc2_CTFontManagerRegisterGraphicsFont"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ct_font_manager_register_graphics_font(
-  font : @CoreGraphics.CGFont,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn ct_font_manager_register_graphics_font(font : @CoreGraphics.CGFont) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_ct_font_manager_register_graphics_font(font)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -9557,15 +7868,11 @@ pub fn ct_font_manager_register_graphics_font(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregistergraphicsfont(_:_:)
 #borrow(font)
-extern "C" fn objc2_ce_ct_font_manager_unregister_graphics_font(
-  font : @CoreGraphics.CGFont,
-) -> Bool = "objc2_CTFontManagerUnregisterGraphicsFont"
+extern "C" fn objc2_ce_ct_font_manager_unregister_graphics_font(font : @CoreGraphics.CGFont) -> Bool = "objc2_CTFontManagerUnregisterGraphicsFont"
 
 ///|
 /// Raises `@Objc2Runtime.CocoaError::Failed` with the `CFErrorRef` the call reports.
-pub fn ct_font_manager_unregister_graphics_font(
-  font : @CoreGraphics.CGFont,
-) -> Bool raise @Objc2Runtime.CocoaError {
+pub fn ct_font_manager_unregister_graphics_font(font : @CoreGraphics.CGFont) -> Bool raise @Objc2Runtime.CocoaError {
   let objc2_v = objc2_ce_ct_font_manager_unregister_graphics_font(font)
   @Objc2Runtime.check_cferror()
   objc2_v
@@ -9573,12 +7880,8 @@ pub fn ct_font_manager_unregister_graphics_font(
 
 ///|
 #borrow(font_urls)
-extern "C" fn objc2_ffi_ct_font_manager_register_fonts_for_urls(
-  font_urls : @CoreFoundation.CFArray,
-  scope : Int32,
-) -> Bool = "objc2_CTFontManagerRegisterFontsForURLs"
+extern "C" fn objc2_ffi_ct_font_manager_register_fonts_for_urls(font_urls : @CoreFoundation.CFArray, scope : Int32) -> Bool = "objc2_CTFontManagerRegisterFontsForURLs"
 
-///|
 /// Registers fonts from the specified font URLs with the font manager. Registered fonts are discoverable through font descriptor matching.
 ///
 /// Parameters:
@@ -9596,25 +7899,15 @@ extern "C" fn objc2_ffi_ct_font_manager_register_fonts_for_urls(
 /// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontsforurls(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_for_urls(
-  font_urls : S,
-  scope : CTFontManagerScope,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_for_urls(font_urls : S, scope : CTFontManagerScope) -> Bool {
   let font_urls = font_urls.as_cfarray()
-  objc2_ffi_ct_font_manager_register_fonts_for_urls(
-    font_urls,
-    @Objc2Runtime.enum_to_i32(scope),
-  )
+  objc2_ffi_ct_font_manager_register_fonts_for_urls(font_urls, @Objc2Runtime.enum_to_i32(scope))
 }
 
 ///|
 #borrow(font_urls)
-extern "C" fn objc2_ffi_ct_font_manager_unregister_fonts_for_urls(
-  font_urls : @CoreFoundation.CFArray,
-  scope : Int32,
-) -> Bool = "objc2_CTFontManagerUnregisterFontsForURLs"
+extern "C" fn objc2_ffi_ct_font_manager_unregister_fonts_for_urls(font_urls : @CoreFoundation.CFArray, scope : Int32) -> Bool = "objc2_CTFontManagerUnregisterFontsForURLs"
 
-///|
 /// Unregisters fonts from the specified font URLs with the font manager. Unregistered fonts do not participate in font descriptor matching.
 ///             iOS note: only fonts registered with CTFontManagerRegisterFontsForURL or CTFontManagerRegisterFontsForURLs can be unregistered with this API.
 ///
@@ -9633,15 +7926,9 @@ extern "C" fn objc2_ffi_ct_font_manager_unregister_fonts_for_urls(
 /// Deprecated: macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurls(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_fonts_for_urls(
-  font_urls : S,
-  scope : CTFontManagerScope,
-) -> Bool {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_fonts_for_urls(font_urls : S, scope : CTFontManagerScope) -> Bool {
   let font_urls = font_urls.as_cfarray()
-  objc2_ffi_ct_font_manager_unregister_fonts_for_urls(
-    font_urls,
-    @Objc2Runtime.enum_to_i32(scope),
-  )
+  objc2_ffi_ct_font_manager_unregister_fonts_for_urls(font_urls, @Objc2Runtime.enum_to_i32(scope))
 }
 
 ///|
@@ -9663,46 +7950,20 @@ pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_fonts_for_urls(
 ///   Block called as errors are discovered or upon completion. The errors parameter contains an array of CFError references. An empty array indicates no errors. Each error reference will contain a CFArray of font URLs corresponding to kCTFontManagerErrorFontURLsKey. These URLs represent the font files that caused the error, and were not successfully registered. Note, the handler may be called multiple times during the registration process. The done parameter will be set to true when the registration process has completed. The handler should return false if the operation is to be stopped. This may be desirable after receiving an error.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfonturls(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_urls(
-  font_urls : S,
-  scope : CTFontManagerScope,
-  enabled : Bool,
-  registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_urls(font_urls : S, scope : CTFontManagerScope, enabled : Bool, registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit {
   let font_urls = font_urls.as_cfarray()
-  ct_font_manager_register_font_urls_raw(
-    font_urls,
-    scope,
-    enabled,
-    objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap(),
-  )
+  ct_font_manager_register_font_urls_raw(font_urls, scope, enabled, objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap())
 }
 
 ///|
 #borrow(font_urls, registration_handler)
-extern "C" fn objc2_ffi_ct_font_manager_register_font_urls(
-  font_urls : @CoreFoundation.CFArray,
-  scope : Int32,
-  enabled : Bool,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit = "objc2_CTFontManagerRegisterFontURLs"
+extern "C" fn objc2_ffi_ct_font_manager_register_font_urls(font_urls : @CoreFoundation.CFArray, scope : Int32, enabled : Bool, registration_handler : @Objc2Runtime.Block) -> Unit = "objc2_CTFontManagerRegisterFontURLs"
 
-///|
 /// Raw form of `ct_font_manager_register_font_urls`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_urls_raw(
-  font_urls : S,
-  scope : CTFontManagerScope,
-  enabled : Bool,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_urls_raw(font_urls : S, scope : CTFontManagerScope, enabled : Bool, registration_handler : @Objc2Runtime.Block) -> Unit {
   let font_urls = font_urls.as_cfarray()
-  objc2_ffi_ct_font_manager_register_font_urls(
-    font_urls,
-    @Objc2Runtime.enum_to_i32(scope),
-    enabled,
-    registration_handler,
-  )
+  objc2_ffi_ct_font_manager_register_font_urls(font_urls, @Objc2Runtime.enum_to_i32(scope), enabled, registration_handler)
 }
 
 ///|
@@ -9720,41 +7981,20 @@ pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_urls_raw(
 ///   Block called as errors are discovered or upon completion. The errors parameter will be an empty array if all files are unregistered. Otherwise, it will contain an array of CFError references. Each error reference will contain a CFArray of font URLs corresponding to kCTFontManagerErrorFontURLsKey. These URLs represent the font files that caused the error, and were not successfully unregistered. Note, the handler may be called multiple times during the unregistration process. The done parameter will be set to true when the unregistration process has completed. The handler should return false if the operation is to be stopped. This may be desirable after receiving an error.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfonturls(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_urls(
-  font_urls : S,
-  scope : CTFontManagerScope,
-  registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_urls(font_urls : S, scope : CTFontManagerScope, registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit {
   let font_urls = font_urls.as_cfarray()
-  ct_font_manager_unregister_font_urls_raw(
-    font_urls,
-    scope,
-    objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap(),
-  )
+  ct_font_manager_unregister_font_urls_raw(font_urls, scope, objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap())
 }
 
 ///|
 #borrow(font_urls, registration_handler)
-extern "C" fn objc2_ffi_ct_font_manager_unregister_font_urls(
-  font_urls : @CoreFoundation.CFArray,
-  scope : Int32,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit = "objc2_CTFontManagerUnregisterFontURLs"
+extern "C" fn objc2_ffi_ct_font_manager_unregister_font_urls(font_urls : @CoreFoundation.CFArray, scope : Int32, registration_handler : @Objc2Runtime.Block) -> Unit = "objc2_CTFontManagerUnregisterFontURLs"
 
-///|
 /// Raw form of `ct_font_manager_unregister_font_urls`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_urls_raw(
-  font_urls : S,
-  scope : CTFontManagerScope,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_urls_raw(font_urls : S, scope : CTFontManagerScope, registration_handler : @Objc2Runtime.Block) -> Unit {
   let font_urls = font_urls.as_cfarray()
-  objc2_ffi_ct_font_manager_unregister_font_urls(
-    font_urls,
-    @Objc2Runtime.enum_to_i32(scope),
-    registration_handler,
-  )
+  objc2_ffi_ct_font_manager_unregister_font_urls(font_urls, @Objc2Runtime.enum_to_i32(scope), registration_handler)
 }
 
 ///|
@@ -9776,46 +8016,20 @@ pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_urls_raw(
 ///   Block called as errors are discovered or upon completion. The errors parameter contains an array of CFError references. An empty array indicates no errors. Each error reference will contain a CFArray of font descriptors corresponding to kCTFontManagerErrorFontDescriptorsKey. These represent the font descriptors that caused the error, and were not successfully registered. Note, the handler may be called multiple times during the registration process. The done parameter will be set to true when the registration process has completed. The handler should return false if the operation is to be stopped. This may be desirable after receiving an error.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontdescriptors(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_descriptors(
-  font_descriptors : S,
-  scope : CTFontManagerScope,
-  enabled : Bool,
-  registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_descriptors(font_descriptors : S, scope : CTFontManagerScope, enabled : Bool, registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit {
   let font_descriptors = font_descriptors.as_cfarray()
-  ct_font_manager_register_font_descriptors_raw(
-    font_descriptors,
-    scope,
-    enabled,
-    objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap(),
-  )
+  ct_font_manager_register_font_descriptors_raw(font_descriptors, scope, enabled, objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap())
 }
 
 ///|
 #borrow(font_descriptors, registration_handler)
-extern "C" fn objc2_ffi_ct_font_manager_register_font_descriptors(
-  font_descriptors : @CoreFoundation.CFArray,
-  scope : Int32,
-  enabled : Bool,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit = "objc2_CTFontManagerRegisterFontDescriptors"
+extern "C" fn objc2_ffi_ct_font_manager_register_font_descriptors(font_descriptors : @CoreFoundation.CFArray, scope : Int32, enabled : Bool, registration_handler : @Objc2Runtime.Block) -> Unit = "objc2_CTFontManagerRegisterFontDescriptors"
 
-///|
 /// Raw form of `ct_font_manager_register_font_descriptors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_descriptors_raw(
-  font_descriptors : S,
-  scope : CTFontManagerScope,
-  enabled : Bool,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_descriptors_raw(font_descriptors : S, scope : CTFontManagerScope, enabled : Bool, registration_handler : @Objc2Runtime.Block) -> Unit {
   let font_descriptors = font_descriptors.as_cfarray()
-  objc2_ffi_ct_font_manager_register_font_descriptors(
-    font_descriptors,
-    @Objc2Runtime.enum_to_i32(scope),
-    enabled,
-    registration_handler,
-  )
+  objc2_ffi_ct_font_manager_register_font_descriptors(font_descriptors, @Objc2Runtime.enum_to_i32(scope), enabled, registration_handler)
 }
 
 ///|
@@ -9832,41 +8046,20 @@ pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_font_descriptors_
 ///   Block called as errors are discovered or upon completion. The errors parameter will be an empty array if all font descriptors are unregistered. Otherwise, it will contain an array of CFError references. Each error reference will contain a CFArray of font descriptors corresponding to kCTFontManagerErrorFontDescriptorsKey. These represent the font descriptors that caused the error, and were not successfully unregistered. Note, the handler may be called multiple times during the unregistration process. The done parameter will be set to true when the unregistration process has completed. The handler should return false if the operation is to be stopped. This may be desirable after receiving an error.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontdescriptors(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_descriptors(
-  font_descriptors : S,
-  scope : CTFontManagerScope,
-  registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_descriptors(font_descriptors : S, scope : CTFontManagerScope, registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit {
   let font_descriptors = font_descriptors.as_cfarray()
-  ct_font_manager_unregister_font_descriptors_raw(
-    font_descriptors,
-    scope,
-    objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap(),
-  )
+  ct_font_manager_unregister_font_descriptors_raw(font_descriptors, scope, objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap())
 }
 
 ///|
 #borrow(font_descriptors, registration_handler)
-extern "C" fn objc2_ffi_ct_font_manager_unregister_font_descriptors(
-  font_descriptors : @CoreFoundation.CFArray,
-  scope : Int32,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit = "objc2_CTFontManagerUnregisterFontDescriptors"
+extern "C" fn objc2_ffi_ct_font_manager_unregister_font_descriptors(font_descriptors : @CoreFoundation.CFArray, scope : Int32, registration_handler : @Objc2Runtime.Block) -> Unit = "objc2_CTFontManagerUnregisterFontDescriptors"
 
-///|
 /// Raw form of `ct_font_manager_unregister_font_descriptors`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_descriptors_raw(
-  font_descriptors : S,
-  scope : CTFontManagerScope,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_descriptors_raw(font_descriptors : S, scope : CTFontManagerScope, registration_handler : @Objc2Runtime.Block) -> Unit {
   let font_descriptors = font_descriptors.as_cfarray()
-  objc2_ffi_ct_font_manager_unregister_font_descriptors(
-    font_descriptors,
-    @Objc2Runtime.enum_to_i32(scope),
-    registration_handler,
-  )
+  objc2_ffi_ct_font_manager_unregister_font_descriptors(font_descriptors, @Objc2Runtime.enum_to_i32(scope), registration_handler)
 }
 
 ///|
@@ -9892,69 +8085,31 @@ pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_unregister_font_descriptor
 ///   Block called as errors are discovered, or upon completion. The errors parameter contains an array of CFError references. An empty array indicates no errors. Each error reference will contain a CFArray of font asset names corresponding to kCTFontManagerErrorFontAssetNameKey. These represent the font asset names that were not successfully registered. Note, the handler may be called multiple times during the registration process. The done parameter will be set to true when the registration process has completed. The handler should return false if the operation is to be stopped. This may be desirable after receiving an error.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontswithassetnames(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_with_asset_names(
-  font_asset_names : S,
-  bundle : @CoreFoundation.CFBundle?,
-  scope : CTFontManagerScope,
-  enabled : Bool,
-  registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_with_asset_names(font_asset_names : S, bundle : @CoreFoundation.CFBundle?, scope : CTFontManagerScope, enabled : Bool, registration_handler : (@CoreFoundation.CFArray, Bool) -> Bool) -> Unit raise @Objc2Runtime.CocoaError {
   let font_asset_names = font_asset_names.as_cfarray()
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_register_fonts_with_asset_names", b"CTFontManagerRegisterFontsWithAssetNames",
-  )
-  ct_font_manager_register_fonts_with_asset_names_raw(
-    font_asset_names,
-    bundle,
-    scope,
-    enabled,
-    objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap(),
-  )
+  @Objc2Runtime.require_symbol("ct_font_manager_register_fonts_with_asset_names", b"CTFontManagerRegisterFontsWithAssetNames")
+  ct_font_manager_register_fonts_with_asset_names_raw(font_asset_names, bundle, scope, enabled, objc2_blk_bool_of_oCFArray_bool(registration_handler).unwrap())
 }
 
 ///|
 #borrow(font_asset_names, bundle, registration_handler)
-extern "C" fn objc2_ffi_ct_font_manager_register_fonts_with_asset_names(
-  font_asset_names : @CoreFoundation.CFArray,
-  bundle : @CoreFoundation.CFBundle,
-  scope : Int32,
-  enabled : Bool,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit = "objc2_CTFontManagerRegisterFontsWithAssetNames"
+extern "C" fn objc2_ffi_ct_font_manager_register_fonts_with_asset_names(font_asset_names : @CoreFoundation.CFArray, bundle : @CoreFoundation.CFBundle, scope : Int32, enabled : Bool, registration_handler : @Objc2Runtime.Block) -> Unit = "objc2_CTFontManagerRegisterFontsWithAssetNames"
 
-///|
 /// Raw form of `ct_font_manager_register_fonts_with_asset_names`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_with_asset_names_raw(
-  font_asset_names : S,
-  bundle : @CoreFoundation.CFBundle?,
-  scope : CTFontManagerScope,
-  enabled : Bool,
-  registration_handler : @Objc2Runtime.Block,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_register_fonts_with_asset_names_raw(font_asset_names : S, bundle : @CoreFoundation.CFBundle?, scope : CTFontManagerScope, enabled : Bool, registration_handler : @Objc2Runtime.Block) -> Unit raise @Objc2Runtime.CocoaError {
   let font_asset_names = font_asset_names.as_cfarray()
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_register_fonts_with_asset_names_raw", b"CTFontManagerRegisterFontsWithAssetNames",
-  )
+  @Objc2Runtime.require_symbol("ct_font_manager_register_fonts_with_asset_names_raw", b"CTFontManagerRegisterFontsWithAssetNames")
   let objc2_bundle_raw = match bundle {
     Some(v) => v
     None => @CoreFoundation.null_cfbundle()
   }
-  objc2_ffi_ct_font_manager_register_fonts_with_asset_names(
-    font_asset_names,
-    objc2_bundle_raw,
-    @Objc2Runtime.enum_to_i32(scope),
-    enabled,
-    registration_handler,
-  )
+  objc2_ffi_ct_font_manager_register_fonts_with_asset_names(font_asset_names, objc2_bundle_raw, @Objc2Runtime.enum_to_i32(scope), enabled, registration_handler)
 }
 
 ///|
 #borrow(descriptors)
-extern "C" fn objc2_cfp_ct_font_manager_enable_font_descriptors(
-  descriptors : @CoreFoundation.CFArray,
-  enable : Bool,
-) -> Unit = "objc2_CTFontManagerEnableFontDescriptors"
+extern "C" fn objc2_cfp_ct_font_manager_enable_font_descriptors(descriptors : @CoreFoundation.CFArray, enable : Bool) -> Unit = "objc2_CTFontManagerEnableFontDescriptors"
 
 ///|
 /// Enables or disables the matching font descriptors for font descriptor matching.
@@ -9967,21 +8122,15 @@ extern "C" fn objc2_cfp_ct_font_manager_enable_font_descriptors(
 ///   Boolean value indicating whether the fonts matching descriptors should be enabled for font descriptor matching.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerenablefontdescriptors(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_enable_font_descriptors(
-  descriptors : S,
-  enable : Bool,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_enable_font_descriptors(descriptors : S, enable : Bool) -> Unit {
   let descriptors = descriptors.as_cfarray()
   objc2_cfp_ct_font_manager_enable_font_descriptors(descriptors, enable)
 }
 
 ///|
 #borrow(font_url)
-extern "C" fn objc2_ffi_ct_font_manager_get_scope_for_url(
-  font_url : @CoreFoundation.CFURL,
-) -> Int32 = "objc2_CTFontManagerGetScopeForURL"
+extern "C" fn objc2_ffi_ct_font_manager_get_scope_for_url(font_url : @CoreFoundation.CFURL) -> Int32 = "objc2_CTFontManagerGetScopeForURL"
 
-///|
 /// Returns the registration scope of the specified URL.
 ///
 /// Parameters:
@@ -9991,25 +8140,14 @@ extern "C" fn objc2_ffi_ct_font_manager_get_scope_for_url(
 /// Returns: Returns the registration scope of the specified URL, will return kCTFontManagerScopeNone if not currently registered.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagergetscopeforurl(_:)
-pub fn ct_font_manager_get_scope_for_url(
-  font_url : @CoreFoundation.CFURL,
-) -> CTFontManagerScope raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_get_scope_for_url", b"CTFontManagerGetScopeForURL",
-  )
-  (
-    @Objc2Runtime.enum_from_i32(
-      objc2_ffi_ct_font_manager_get_scope_for_url(font_url),
-    ) : CTFontManagerScope)
+pub fn ct_font_manager_get_scope_for_url(font_url : @CoreFoundation.CFURL) -> CTFontManagerScope raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_manager_get_scope_for_url", b"CTFontManagerGetScopeForURL")
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_ct_font_manager_get_scope_for_url(font_url)) : CTFontManagerScope)
 }
 
 ///|
-extern "C" fn objc2_ffi_ct_font_manager_copy_registered_font_descriptors(
-  scope : Int32,
-  enabled : Bool,
-) -> @CoreFoundation.CFArray = "objc2_CTFontManagerCopyRegisteredFontDescriptors"
+extern "C" fn objc2_ffi_ct_font_manager_copy_registered_font_descriptors(scope : Int32, enabled : Bool) -> @CoreFoundation.CFArray = "objc2_CTFontManagerCopyRegisteredFontDescriptors"
 
-///|
 /// Returns the font descriptors that were registered with the font manager.
 ///
 /// In the case the persistent scope is specified, only macOS can return fonts registered by any process. Other platforms can only return font descriptors registered by the application's process.
@@ -10024,19 +8162,9 @@ extern "C" fn objc2_ffi_ct_font_manager_copy_registered_font_descriptors(
 /// Returns: Array of of font descriptors registered by the application. Array may be empty if nothing is registered.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercopyregisteredfontdescriptors(_:_:)
-pub fn ct_font_manager_copy_registered_font_descriptors(
-  scope : CTFontManagerScope,
-  enabled : Bool,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_copy_registered_font_descriptors", b"CTFontManagerCopyRegisteredFontDescriptors",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_manager_copy_registered_font_descriptors(
-      @Objc2Runtime.enum_to_i32(scope),
-      enabled,
-    ),
-  )
+pub fn ct_font_manager_copy_registered_font_descriptors(scope : CTFontManagerScope, enabled : Bool) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_manager_copy_registered_font_descriptors", b"CTFontManagerCopyRegisteredFontDescriptors")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_manager_copy_registered_font_descriptors(@Objc2Runtime.enum_to_i32(scope), enabled))
 }
 
 ///|
@@ -10052,38 +8180,22 @@ pub fn ct_font_manager_copy_registered_font_descriptors(
 ///   Block called after request operation completes. Block takes a single parameter containing an array of those descriptors that could not be resolved/found. The array can be empty if all descriptors were resolved.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerrequestfonts(_:_:)
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_request_fonts(
-  font_descriptors : S,
-  completion_handler : (@CoreFoundation.CFArray) -> Unit,
-) -> Unit raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_request_fonts(font_descriptors : S, completion_handler : (@CoreFoundation.CFArray) -> Unit) -> Unit raise @Objc2Runtime.CocoaError {
   let font_descriptors = font_descriptors.as_cfarray()
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_request_fonts", b"CTFontManagerRequestFonts",
-  )
-  ct_font_manager_request_fonts_raw(
-    font_descriptors,
-    objc2_blk_v_of_oCFArray(completion_handler).unwrap(),
-  )
+  @Objc2Runtime.require_symbol("ct_font_manager_request_fonts", b"CTFontManagerRequestFonts")
+  ct_font_manager_request_fonts_raw(font_descriptors, objc2_blk_v_of_oCFArray(completion_handler).unwrap())
 }
 
 ///|
 #borrow(font_descriptors, completion_handler)
-extern "C" fn objc2_cfp_ct_font_manager_request_fonts_raw(
-  font_descriptors : @CoreFoundation.CFArray,
-  completion_handler : @Objc2Runtime.Block,
-) -> Unit = "objc2_CTFontManagerRequestFonts"
+extern "C" fn objc2_cfp_ct_font_manager_request_fonts_raw(font_descriptors : @CoreFoundation.CFArray, completion_handler : @Objc2Runtime.Block) -> Unit = "objc2_CTFontManagerRequestFonts"
 
 ///|
 /// Raw form of `ct_font_manager_request_fonts`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_request_fonts_raw(
-  font_descriptors : S,
-  completion_handler : @Objc2Runtime.Block,
-) -> Unit {
+pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_request_fonts_raw(font_descriptors : S, completion_handler : @Objc2Runtime.Block) -> Unit {
   let font_descriptors = font_descriptors.as_cfarray()
-  objc2_cfp_ct_font_manager_request_fonts_raw(
-    font_descriptors, completion_handler,
-  )
+  objc2_cfp_ct_font_manager_request_fonts_raw(font_descriptors, completion_handler)
 }
 
 ///|
@@ -10099,9 +8211,7 @@ pub fn[S : @CoreFoundation.AsCFArray] ct_font_manager_request_fonts_raw(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagerissupportedfont(_:)
 #borrow(font_url)
-pub extern "C" fn ct_font_manager_is_supported_font(
-  font_url : @CoreFoundation.CFURL,
-) -> Bool = "objc2_CTFontManagerIsSupportedFont"
+pub extern "C" fn ct_font_manager_is_supported_font(font_url : @CoreFoundation.CFURL) -> Bool = "objc2_CTFontManagerIsSupportedFont"
 
 ///|
 /// Creates a CFRunLoopSourceRef that will be used to convey font requests from CTFontManager.
@@ -10117,51 +8227,26 @@ pub extern "C" fn ct_font_manager_is_supported_font(
 /// Deprecated: macOS 11.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagercreatefontrequestrunloopsource(_:_:)
-pub fn ct_font_manager_create_font_request_run_loop_source(
-  source_order : Int64,
-  create_matches_callback : (@CoreFoundation.CFDictionary, Int32) -> @CoreFoundation.CFArray,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_create_font_request_run_loop_source", b"CTFontManagerCreateFontRequestRunLoopSource",
-  )
-  ct_font_manager_create_font_request_run_loop_source_raw(
-    source_order,
-    objc2_blk_oCFArray_of_oCFDictionary_i32(create_matches_callback).unwrap(),
-  )
+pub fn ct_font_manager_create_font_request_run_loop_source(source_order : Int64, create_matches_callback : (@CoreFoundation.CFDictionary, Int) -> @CoreFoundation.CFArray) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_manager_create_font_request_run_loop_source", b"CTFontManagerCreateFontRequestRunLoopSource")
+  ct_font_manager_create_font_request_run_loop_source_raw(source_order, objc2_blk_oCFArray_of_oCFDictionary_i32(create_matches_callback).unwrap())
 }
 
 ///|
 #borrow(create_matches_callback)
-extern "C" fn objc2_ffi_ct_font_manager_create_font_request_run_loop_source(
-  source_order : Int64,
-  create_matches_callback : @Objc2Runtime.Block,
-) -> @CoreFoundation.CFRunLoopSource = "objc2_CTFontManagerCreateFontRequestRunLoopSource"
+extern "C" fn objc2_ffi_ct_font_manager_create_font_request_run_loop_source(source_order : Int64, create_matches_callback : @Objc2Runtime.Block) -> @CoreFoundation.CFRunLoopSource = "objc2_CTFontManagerCreateFontRequestRunLoopSource"
 
-///|
 /// Raw form of `ct_font_manager_create_font_request_run_loop_source`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
-pub fn ct_font_manager_create_font_request_run_loop_source_raw(
-  source_order : Int64,
-  create_matches_callback : @Objc2Runtime.Block,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_create_font_request_run_loop_source_raw", b"CTFontManagerCreateFontRequestRunLoopSource",
-  )
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_font_manager_create_font_request_run_loop_source(
-      source_order, create_matches_callback,
-    ),
-  )
+pub fn ct_font_manager_create_font_request_run_loop_source_raw(source_order : Int64, create_matches_callback : @Objc2Runtime.Block) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFRunLoopSource]? raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_manager_create_font_request_run_loop_source_raw", b"CTFontManagerCreateFontRequestRunLoopSource")
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_font_manager_create_font_request_run_loop_source(source_order, create_matches_callback))
 }
 
 ///|
 #borrow(bundle_identifier)
-extern "C" fn objc2_ffi_ct_font_manager_set_auto_activation_setting(
-  bundle_identifier : @CoreFoundation.CFString,
-  setting : Int32,
-) -> Unit = "objc2_CTFontManagerSetAutoActivationSetting"
+extern "C" fn objc2_ffi_ct_font_manager_set_auto_activation_setting(bundle_identifier : @CoreFoundation.CFString, setting : Int32) -> Unit = "objc2_CTFontManagerSetAutoActivationSetting"
 
-///|
 /// Sets the auto-activation for the specified bundle identifier.
 ///
 /// Parameters:
@@ -10175,30 +8260,19 @@ extern "C" fn objc2_ffi_ct_font_manager_set_auto_activation_setting(
 /// Function will apply the setting to the appropriate preferences location.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagersetautoactivationsetting(_:_:)
-pub fn ct_font_manager_set_auto_activation_setting(
-  bundle_identifier : @CoreFoundation.CFString?,
-  setting : CTFontManagerAutoActivationSetting,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_set_auto_activation_setting", b"CTFontManagerSetAutoActivationSetting",
-  )
+pub fn ct_font_manager_set_auto_activation_setting(bundle_identifier : @CoreFoundation.CFString?, setting : CTFontManagerAutoActivationSetting) -> Unit raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_manager_set_auto_activation_setting", b"CTFontManagerSetAutoActivationSetting")
   let objc2_bundle_identifier_raw = match bundle_identifier {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  objc2_ffi_ct_font_manager_set_auto_activation_setting(
-    objc2_bundle_identifier_raw,
-    @Objc2Runtime.enum_to_i32(setting),
-  )
+  objc2_ffi_ct_font_manager_set_auto_activation_setting(objc2_bundle_identifier_raw, @Objc2Runtime.enum_to_i32(setting))
 }
 
 ///|
 #borrow(bundle_identifier)
-extern "C" fn objc2_ffi_ct_font_manager_get_auto_activation_setting(
-  bundle_identifier : @CoreFoundation.CFString,
-) -> Int32 = "objc2_CTFontManagerGetAutoActivationSetting"
+extern "C" fn objc2_ffi_ct_font_manager_get_auto_activation_setting(bundle_identifier : @CoreFoundation.CFString) -> Int32 = "objc2_CTFontManagerGetAutoActivationSetting"
 
-///|
 /// Accessor for the auto-activation setting.
 ///
 /// Parameters:
@@ -10210,40 +8284,30 @@ extern "C" fn objc2_ffi_ct_font_manager_get_auto_activation_setting(
 /// Returns: Will return the auto-activation setting for specified bundle identifier.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontmanagergetautoactivationsetting(_:)
-pub fn ct_font_manager_get_auto_activation_setting(
-  bundle_identifier : @CoreFoundation.CFString?,
-) -> CTFontManagerAutoActivationSetting raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "ct_font_manager_get_auto_activation_setting", b"CTFontManagerGetAutoActivationSetting",
-  )
+pub fn ct_font_manager_get_auto_activation_setting(bundle_identifier : @CoreFoundation.CFString?) -> CTFontManagerAutoActivationSetting raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("ct_font_manager_get_auto_activation_setting", b"CTFontManagerGetAutoActivationSetting")
   let objc2_bundle_identifier_raw = match bundle_identifier {
     Some(v) => v
     None => @CoreFoundation.null_cfstring()
   }
-  (
-    @Objc2Runtime.enum_from_i32(
-      objc2_ffi_ct_font_manager_get_auto_activation_setting(
-        objc2_bundle_identifier_raw,
-      ),
-    ) : CTFontManagerAutoActivationSetting)
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_ct_font_manager_get_auto_activation_setting(objc2_bundle_identifier_raw)) : CTFontManagerAutoActivationSetting)
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_frame_get_type_id() -> Int64 = "CTFrameGetTypeID"
 
-///|
 /// Returns the CFType of the frame object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframegettypeid()
 pub fn ct_frame_get_type_id() -> UInt64 {
-  objc2_ffi_ct_frame_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_frame_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
+
 #borrow(frame)
 extern "C" fn objc2_pack_ct_frame_get_string_range(frame : CTFrame) -> Int64 = "objc2_CTFrameGetStringRange_pack"
 
-///|
 /// Returns the range of characters that were originally requested
 ///             to fill the frame.
 ///
@@ -10259,18 +8323,14 @@ extern "C" fn objc2_pack_ct_frame_get_string_range(frame : CTFrame) -> Int64 = "
 /// Docs: https://developer.apple.com/documentation/coretext/ctframegetstringrange(_:)
 pub fn ct_frame_get_string_range(frame : CTFrame) -> @CoreFoundation.CFRange {
   let objc2_v0 = objc2_pack_ct_frame_get_string_range(frame)
-  (
-    { location: objc2_v0, length: @Objc2Runtime.lane_i64(1), } :
-    @CoreFoundation.CFRange)
+  ({ location: objc2_v0, length: @Objc2Runtime.lane_i64(1) } : @CoreFoundation.CFRange)
 }
 
 ///|
-#borrow(frame)
-extern "C" fn objc2_pack_ct_frame_get_visible_string_range(
-  frame : CTFrame,
-) -> Int64 = "objc2_CTFrameGetVisibleStringRange_pack"
 
-///|
+#borrow(frame)
+extern "C" fn objc2_pack_ct_frame_get_visible_string_range(frame : CTFrame) -> Int64 = "objc2_CTFrameGetVisibleStringRange_pack"
+
 /// Returns the range of characters that actually fit in the
 ///             frame.
 ///
@@ -10289,13 +8349,9 @@ extern "C" fn objc2_pack_ct_frame_get_visible_string_range(
 ///             in the frame, then an empty range will be returned.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframegetvisiblestringrange(_:)
-pub fn ct_frame_get_visible_string_range(
-  frame : CTFrame,
-) -> @CoreFoundation.CFRange {
+pub fn ct_frame_get_visible_string_range(frame : CTFrame) -> @CoreFoundation.CFRange {
   let objc2_v0 = objc2_pack_ct_frame_get_visible_string_range(frame)
-  (
-    { location: objc2_v0, length: @Objc2Runtime.lane_i64(1), } :
-    @CoreFoundation.CFRange)
+  ({ location: objc2_v0, length: @Objc2Runtime.lane_i64(1) } : @CoreFoundation.CFRange)
 }
 
 ///|
@@ -10311,11 +8367,8 @@ pub extern "C" fn ct_frame_get_path(frame : CTFrame) -> @CoreGraphics.CGPath = "
 
 ///|
 #borrow(frame)
-extern "C" fn objc2_ffi_ct_frame_get_frame_attributes(
-  frame : CTFrame,
-) -> @CoreFoundation.CFDictionary = "CTFrameGetFrameAttributes"
+extern "C" fn objc2_ffi_ct_frame_get_frame_attributes(frame : CTFrame) -> @CoreFoundation.CFDictionary = "CTFrameGetFrameAttributes"
 
-///|
 /// Returns the frame attributes used to create the frame.
 ///
 /// It is possible to create a frame with an attributes dictionary
@@ -10333,9 +8386,7 @@ extern "C" fn objc2_ffi_ct_frame_get_frame_attributes(
 ///             will return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframegetframeattributes(_:)
-pub fn ct_frame_get_frame_attributes(
-  frame : CTFrame,
-) -> @CoreFoundation.CFDictionary? {
+pub fn ct_frame_get_frame_attributes(frame : CTFrame) -> @CoreFoundation.CFDictionary? {
   let objc2_r = objc2_ffi_ct_frame_get_frame_attributes(frame)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -10363,20 +8414,12 @@ pub fn ct_frame_get_frame_attributes(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframegetlines(_:)
 #borrow(frame)
-pub extern "C" fn ct_frame_get_lines(
-  frame : CTFrame,
-) -> @CoreFoundation.CFArray = "CTFrameGetLines"
+pub extern "C" fn ct_frame_get_lines(frame : CTFrame) -> @CoreFoundation.CFArray = "CTFrameGetLines"
 
 ///|
 #borrow(frame, origins)
-extern "C" fn objc2_ffi_ct_frame_get_line_origins(
-  frame : CTFrame,
-  range_location : Int64,
-  range_length : Int64,
-  origins : @Objc2Runtime.Ptr,
-) -> Unit = "objc2_CTFrameGetLineOrigins"
+extern "C" fn objc2_ffi_ct_frame_get_line_origins(frame : CTFrame, range_location : Int64, range_length : Int64, origins : @Objc2Runtime.Ptr) -> Unit = "objc2_CTFrameGetLineOrigins"
 
-///|
 /// Copies a range of line origins for a frame.
 ///
 /// This function will copy a range of CGPoint structures. Each
@@ -10407,17 +8450,8 @@ extern "C" fn objc2_ffi_ct_frame_get_line_origins(
 ///   on framesetting in the first place.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframegetlineorigins(_:_:_:)
-pub fn ct_frame_get_line_origins(
-  frame : CTFrame,
-  range : @CoreFoundation.CFRange,
-  origins : @Objc2Runtime.Ptr,
-) -> Unit {
-  objc2_ffi_ct_frame_get_line_origins(
-    frame,
-    range.location,
-    range.length,
-    origins,
-  )
+pub fn ct_frame_get_line_origins(frame : CTFrame, range : @CoreFoundation.CFRange, origins : @Objc2Runtime.Ptr) -> Unit {
+  objc2_ffi_ct_frame_get_line_origins(frame, range.location, range.length, origins)
 }
 
 ///|
@@ -10439,29 +8473,22 @@ pub fn ct_frame_get_line_origins(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframedraw(_:_:)
 #borrow(frame, context)
-pub extern "C" fn ct_frame_draw(
-  frame : CTFrame,
-  context : @CoreGraphics.CGContext,
-) -> Unit = "CTFrameDraw"
+pub extern "C" fn ct_frame_draw(frame : CTFrame, context : @CoreGraphics.CGContext) -> Unit = "CTFrameDraw"
 
 ///|
 extern "C" fn objc2_ffi_ct_line_get_type_id() -> Int64 = "CTLineGetTypeID"
 
-///|
 /// Returns the CFType of the line object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegettypeid()
 pub fn ct_line_get_type_id() -> UInt64 {
-  objc2_ffi_ct_line_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_line_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(attr_string)
-extern "C" fn objc2_ffi_ct_line_create_with_attributed_string(
-  attr_string : @CoreFoundation.CFAttributedString,
-) -> CTLine = "CTLineCreateWithAttributedString"
+extern "C" fn objc2_ffi_ct_line_create_with_attributed_string(attr_string : @CoreFoundation.CFAttributedString) -> CTLine = "CTLineCreateWithAttributedString"
 
-///|
 /// Creates a single immutable line object directly from an
 ///             attributed string.
 ///
@@ -10478,25 +8505,15 @@ extern "C" fn objc2_ffi_ct_line_create_with_attributed_string(
 /// Returns: This function will return a reference to a CTLine object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinecreatewithattributedstring(_:)
-pub fn[S : @CoreFoundation.AsCFAttributedString] ct_line_create_with_attributed_string(
-  attr_string : S,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_line_create_with_attributed_string(attr_string : S) -> @Objc2Runtime.CFRetained[CTLine]? {
   let attr_string = attr_string.as_cfattributedstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_line_create_with_attributed_string(attr_string),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_line_create_with_attributed_string(attr_string))
 }
 
 ///|
 #borrow(line, truncation_token)
-extern "C" fn objc2_ffi_ct_line_create_truncated_line(
-  line : CTLine,
-  width : Double,
-  truncation_type : Int32,
-  truncation_token : CTLine,
-) -> CTLine = "CTLineCreateTruncatedLine"
+extern "C" fn objc2_ffi_ct_line_create_truncated_line(line : CTLine, width : Double, truncation_type : Int32, truncation_token : CTLine) -> CTLine = "CTLineCreateTruncatedLine"
 
-///|
 /// Creates a truncated line from an existing line.
 ///
 /// Parameters:
@@ -10525,35 +8542,18 @@ extern "C" fn objc2_ffi_ct_line_create_truncated_line(
 ///             NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinecreatetruncatedline(_:_:_:_:)
-pub fn ct_line_create_truncated_line(
-  line : CTLine,
-  width : Double,
-  truncation_type : CTLineTruncationType,
-  truncation_token : CTLine?,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
+pub fn ct_line_create_truncated_line(line : CTLine, width : Double, truncation_type : CTLineTruncationType, truncation_token : CTLine?) -> @Objc2Runtime.CFRetained[CTLine]? {
   let objc2_truncation_token_raw = match truncation_token {
     Some(v) => v
     None => null_ctline()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_line_create_truncated_line(
-      line,
-      width,
-      @Objc2Runtime.enum_to_i32(truncation_type),
-      objc2_truncation_token_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_line_create_truncated_line(line, width, @Objc2Runtime.enum_to_i32(truncation_type), objc2_truncation_token_raw))
 }
 
 ///|
 #borrow(line)
-extern "C" fn objc2_ffi_ct_line_create_justified_line(
-  line : CTLine,
-  justification_factor : Double,
-  justification_width : Double,
-) -> CTLine = "CTLineCreateJustifiedLine"
+extern "C" fn objc2_ffi_ct_line_create_justified_line(line : CTLine, justification_factor : Double, justification_width : Double) -> CTLine = "CTLineCreateJustifiedLine"
 
-///|
 /// Creates a justified line from an existing line.
 ///
 /// Parameters:
@@ -10577,16 +8577,8 @@ extern "C" fn objc2_ffi_ct_line_create_justified_line(
 ///             NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinecreatejustifiedline(_:_:_:)
-pub fn ct_line_create_justified_line(
-  line : CTLine,
-  justification_factor : Double,
-  justification_width : Double,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_line_create_justified_line(
-      line, justification_factor, justification_width,
-    ),
-  )
+pub fn ct_line_create_justified_line(line : CTLine, justification_factor : Double, justification_width : Double) -> @Objc2Runtime.CFRetained[CTLine]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_line_create_justified_line(line, justification_factor, justification_width))
 }
 
 ///|
@@ -10616,15 +8608,13 @@ pub extern "C" fn ct_line_get_glyph_count(line : CTLine) -> Int64 = "CTLineGetGl
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetglyphruns(_:)
 #borrow(line)
-pub extern "C" fn ct_line_get_glyph_runs(
-  line : CTLine,
-) -> @CoreFoundation.CFArray = "CTLineGetGlyphRuns"
+pub extern "C" fn ct_line_get_glyph_runs(line : CTLine) -> @CoreFoundation.CFArray = "CTLineGetGlyphRuns"
 
 ///|
+
 #borrow(line)
 extern "C" fn objc2_pack_ct_line_get_string_range(line : CTLine) -> Int64 = "objc2_CTLineGetStringRange_pack"
 
-///|
 /// Gets the range of characters that originally spawned the glyphs
 ///             in the line.
 ///
@@ -10639,9 +8629,7 @@ extern "C" fn objc2_pack_ct_line_get_string_range(line : CTLine) -> Int64 = "obj
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetstringrange(_:)
 pub fn ct_line_get_string_range(line : CTLine) -> @CoreFoundation.CFRange {
   let objc2_v0 = objc2_pack_ct_line_get_string_range(line)
-  (
-    { location: objc2_v0, length: @Objc2Runtime.lane_i64(1), } :
-    @CoreFoundation.CFRange)
+  ({ location: objc2_v0, length: @Objc2Runtime.lane_i64(1) } : @CoreFoundation.CFRange)
 }
 
 ///|
@@ -10666,11 +8654,7 @@ pub fn ct_line_get_string_range(line : CTLine) -> @CoreFoundation.CFRange {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetpenoffsetforflush(_:_:_:)
 #borrow(line)
-pub extern "C" fn ct_line_get_pen_offset_for_flush(
-  line : CTLine,
-  flush_factor : Double,
-  flush_width : Double,
-) -> Double = "CTLineGetPenOffsetForFlush"
+pub extern "C" fn ct_line_get_pen_offset_for_flush(line : CTLine, flush_factor : Double, flush_width : Double) -> Double = "CTLineGetPenOffsetForFlush"
 
 ///|
 /// Draws a line.
@@ -10691,16 +8675,12 @@ pub extern "C" fn ct_line_get_pen_offset_for_flush(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinedraw(_:_:)
 #borrow(line, context)
-pub extern "C" fn ct_line_draw(
-  line : CTLine,
-  context : @CoreGraphics.CGContext,
-) -> Unit = "CTLineDraw"
+pub extern "C" fn ct_line_draw(line : CTLine, context : @CoreGraphics.CGContext) -> Unit = "CTLineDraw"
 
 ///|
 #borrow(line)
 extern "C" fn objc2_ffi_ct_line_get_typographic_bounds(line : CTLine) -> Double = "objc2_CTLineGetTypographicBounds"
 
-///|
 /// Calculates the typographic bounds for a line.
 ///
 /// A line's typographic width is the distance to the rightmost
@@ -10729,26 +8709,16 @@ extern "C" fn objc2_ffi_ct_line_get_typographic_bounds(line : CTLine) -> Double 
 /// CTLineGetTrailingWhitespaceWidth
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegettypographicbounds(_:_:_:_:)
-pub fn ct_line_get_typographic_bounds(
-  line : CTLine,
-) -> (Double, Double, Double, Double) {
+pub fn ct_line_get_typographic_bounds(line : CTLine) -> (Double, Double, Double, Double) {
   let objc2_r = objc2_ffi_ct_line_get_typographic_bounds(line)
-  (
-    objc2_r,
-    @Objc2Runtime.lane_f64(0),
-    @Objc2Runtime.lane_f64(1),
-    @Objc2Runtime.lane_f64(2),
-  )
+  (objc2_r, @Objc2Runtime.lane_f64(0), @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2))
 }
 
 ///|
-#borrow(line)
-extern "C" fn objc2_pack_ct_line_get_bounds_with_options(
-  line : CTLine,
-  options : Int64,
-) -> Double = "objc2_CTLineGetBoundsWithOptions_pack"
 
-///|
+#borrow(line)
+extern "C" fn objc2_pack_ct_line_get_bounds_with_options(line : CTLine, options : Int64) -> Double = "objc2_CTLineGetBoundsWithOptions_pack"
+
 /// Calculates the bounds for a line.
 ///
 /// Parameters:
@@ -10764,22 +8734,9 @@ extern "C" fn objc2_pack_ct_line_get_bounds_with_options(
 ///             is invalid this function will return CGRectNull.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetboundswithoptions(_:_:)
-pub fn ct_line_get_bounds_with_options(
-  line : CTLine,
-  options : @Objc2Runtime.Bitflags[CTLineBoundsOptions],
-) -> @CoreFoundation.CGRect {
-  let objc2_v0 = objc2_pack_ct_line_get_bounds_with_options(
-    line,
-    options.bits(),
-  )
-  (
-    {
-      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
-      size: {
-        width: @Objc2Runtime.lane_f64(2),
-        height: @Objc2Runtime.lane_f64(3),
-      },
-    } : @CoreFoundation.CGRect)
+pub fn ct_line_get_bounds_with_options(line : CTLine, options : @Objc2Runtime.Bitflags[CTLineBoundsOptions]) -> @CoreFoundation.CGRect {
+  let objc2_v0 = objc2_pack_ct_line_get_bounds_with_options(line, options.bits())
+  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
 }
 
 ///|
@@ -10799,18 +8756,13 @@ pub fn ct_line_get_bounds_with_options(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegettrailingwhitespacewidth(_:)
 #borrow(line)
-pub extern "C" fn ct_line_get_trailing_whitespace_width(
-  line : CTLine,
-) -> Double = "CTLineGetTrailingWhitespaceWidth"
+pub extern "C" fn ct_line_get_trailing_whitespace_width(line : CTLine) -> Double = "CTLineGetTrailingWhitespaceWidth"
 
 ///|
+
 #borrow(line, context)
-extern "C" fn objc2_pack_ct_line_get_image_bounds(
-  line : CTLine,
-  context : @CoreGraphics.CGContext,
-) -> Double = "objc2_CTLineGetImageBounds_pack"
+extern "C" fn objc2_pack_ct_line_get_image_bounds(line : CTLine, context : @CoreGraphics.CGContext) -> Double = "objc2_CTLineGetImageBounds_pack"
 
-///|
 /// Calculates the image bounds for a line.
 ///
 /// The image bounds for a line is the union of all non-empty glyph
@@ -10837,34 +8789,19 @@ extern "C" fn objc2_pack_ct_line_get_image_bounds(
 /// CTLineGetPenOffsetForFlush
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetimagebounds(_:_:)
-pub fn ct_line_get_image_bounds(
-  line : CTLine,
-  context : @CoreGraphics.CGContext?,
-) -> @CoreFoundation.CGRect {
+pub fn ct_line_get_image_bounds(line : CTLine, context : @CoreGraphics.CGContext?) -> @CoreFoundation.CGRect {
   let objc2_context_raw = match context {
     Some(v) => v
     None => @CoreGraphics.null_cgcontext()
   }
   let objc2_v0 = objc2_pack_ct_line_get_image_bounds(line, objc2_context_raw)
-  (
-    {
-      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
-      size: {
-        width: @Objc2Runtime.lane_f64(2),
-        height: @Objc2Runtime.lane_f64(3),
-      },
-    } : @CoreFoundation.CGRect)
+  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
 }
 
 ///|
 #borrow(line)
-extern "C" fn objc2_ffi_ct_line_get_string_index_for_position(
-  line : CTLine,
-  position_f0 : Double,
-  position_f1 : Double,
-) -> Int64 = "objc2_CTLineGetStringIndexForPosition"
+extern "C" fn objc2_ffi_ct_line_get_string_index_for_position(line : CTLine, position_f0 : Double, position_f1 : Double) -> Int64 = "objc2_CTLineGetStringIndexForPosition"
 
-///|
 /// Performs hit testing.
 ///
 /// This function can be used to determine the string index for a
@@ -10887,22 +8824,14 @@ extern "C" fn objc2_ffi_ct_line_get_string_index_for_position(
 ///             failure, this function will return kCFNotFound.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetstringindexforposition(_:_:)
-pub fn ct_line_get_string_index_for_position(
-  line : CTLine,
-  position : @CoreFoundation.CGPoint,
-) -> Int64 {
+pub fn ct_line_get_string_index_for_position(line : CTLine, position : @CoreFoundation.CGPoint) -> Int64 {
   objc2_ffi_ct_line_get_string_index_for_position(line, position.x, position.y)
 }
 
 ///|
 #borrow(line, secondary_offset)
-extern "C" fn objc2_ffi_ct_line_get_offset_for_string_index(
-  line : CTLine,
-  char_index : Int64,
-  secondary_offset : Bytes,
-) -> Double = "objc2_CTLineGetOffsetForStringIndex"
+extern "C" fn objc2_ffi_ct_line_get_offset_for_string_index(line : CTLine, char_index : Int64, secondary_offset : Bytes) -> Double = "objc2_CTLineGetOffsetForStringIndex"
 
-///|
 /// Determines the graphical offset(s) for a string index.
 ///
 /// This function returns the graphical offset(s) corresponding to
@@ -10934,20 +8863,10 @@ extern "C" fn objc2_ffi_ct_line_get_offset_for_string_index(
 ///             the event of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetoffsetforstringindex(_:_:_:)
-pub fn ct_line_get_offset_for_string_index(
-  line : CTLine,
-  char_index : Int64,
-  secondary_offset : Ref[Double]?,
-) -> Double {
-  let objc2_secondary_offset_buf = @Objc2Runtime.ref_opt_f64_buf(
-    secondary_offset,
-  )
-  defer @Objc2Runtime.ref_opt_f64_back(
-    objc2_secondary_offset_buf, secondary_offset,
-  )
-  objc2_ffi_ct_line_get_offset_for_string_index(
-    line, char_index, objc2_secondary_offset_buf,
-  )
+pub fn ct_line_get_offset_for_string_index(line : CTLine, char_index : Int64, secondary_offset : Ref[Double]?) -> Double {
+  let objc2_secondary_offset_buf = @Objc2Runtime.ref_opt_f64_buf(secondary_offset)
+  defer @Objc2Runtime.ref_opt_f64_back(objc2_secondary_offset_buf, secondary_offset)
+  objc2_ffi_ct_line_get_offset_for_string_index(line, char_index, objc2_secondary_offset_buf)
 }
 
 ///|
@@ -10960,43 +8879,30 @@ pub fn ct_line_get_offset_for_string_index(
 ///   The offset parameter is relative to the line origin. The leadingEdge parameter of this block refers to logical order.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlineenumeratecaretoffsets(_:_:)
-pub fn ct_line_enumerate_caret_offsets(
-  line : CTLine,
-  block : (Double, Int64, Bool) -> Bool,
-) -> Unit {
-  ct_line_enumerate_caret_offsets_raw(
-    line,
-    objc2_blk_v_of_f64_i64_bool_stop(block).unwrap(),
-  )
+pub fn ct_line_enumerate_caret_offsets(line : CTLine, block : (Double, Int64, Bool) -> Bool) -> Unit {
+  ct_line_enumerate_caret_offsets_raw(line, objc2_blk_v_of_f64_i64_bool_stop(block).unwrap())
 }
 
 ///|
 /// Raw form of `ct_line_enumerate_caret_offsets`: takes a prebuilt `@Objc2Runtime.Block`
 /// (`block_*` runs on the invoking thread, `block_main_*` hops to the main queue).
 #borrow(line, block)
-pub extern "C" fn ct_line_enumerate_caret_offsets_raw(
-  line : CTLine,
-  block : @Objc2Runtime.Block,
-) -> Unit = "objc2_CTLineEnumerateCaretOffsets"
+pub extern "C" fn ct_line_enumerate_caret_offsets_raw(line : CTLine, block : @Objc2Runtime.Block) -> Unit = "objc2_CTLineEnumerateCaretOffsets"
 
 ///|
 extern "C" fn objc2_ffi_ct_typesetter_get_type_id() -> Int64 = "CTTypesetterGetTypeID"
 
-///|
 /// Returns the CFType of the typesetter object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettergettypeid()
 pub fn ct_typesetter_get_type_id() -> UInt64 {
-  objc2_ffi_ct_typesetter_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_typesetter_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(string)
-extern "C" fn objc2_ffi_ct_typesetter_create_with_attributed_string(
-  string : @CoreFoundation.CFAttributedString,
-) -> CTTypesetter = "CTTypesetterCreateWithAttributedString"
+extern "C" fn objc2_ffi_ct_typesetter_create_with_attributed_string(string : @CoreFoundation.CFAttributedString) -> CTTypesetter = "CTTypesetterCreateWithAttributedString"
 
-///|
 /// Creates an immutable typesetter object using an attributed
 ///             string.
 ///
@@ -11012,23 +8918,15 @@ extern "C" fn objc2_ffi_ct_typesetter_create_with_attributed_string(
 /// Returns: This function will return a reference to a CTTypesetter.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettercreatewithattributedstring(_:)
-pub fn[S : @CoreFoundation.AsCFAttributedString] ct_typesetter_create_with_attributed_string(
-  string : S,
-) -> @Objc2Runtime.CFRetained[CTTypesetter]? {
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_typesetter_create_with_attributed_string(string : S) -> @Objc2Runtime.CFRetained[CTTypesetter]? {
   let string = string.as_cfattributedstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_typesetter_create_with_attributed_string(string),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_typesetter_create_with_attributed_string(string))
 }
 
 ///|
 #borrow(string, options)
-extern "C" fn objc2_ffi_ct_typesetter_create_with_attributed_string_and_options(
-  string : @CoreFoundation.CFAttributedString,
-  options : @CoreFoundation.CFDictionary,
-) -> CTTypesetter = "CTTypesetterCreateWithAttributedStringAndOptions"
+extern "C" fn objc2_ffi_ct_typesetter_create_with_attributed_string_and_options(string : @CoreFoundation.CFAttributedString, options : @CoreFoundation.CFDictionary) -> CTTypesetter = "CTTypesetterCreateWithAttributedStringAndOptions"
 
-///|
 /// Creates an immutable typesetter object using an attributed
 ///             string and a dictionary of options.
 ///
@@ -11051,32 +8949,19 @@ extern "C" fn objc2_ffi_ct_typesetter_create_with_attributed_string_and_options(
 /// kCTTypesetterOptionAllowUnboundedLayout
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettercreatewithattributedstringandoptions(_:_:)
-pub fn[S : @CoreFoundation.AsCFAttributedString] ct_typesetter_create_with_attributed_string_and_options(
-  string : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CTTypesetter]? {
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_typesetter_create_with_attributed_string_and_options(string : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTTypesetter]? {
   let string = string.as_cfattributedstring()
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_typesetter_create_with_attributed_string_and_options(
-      string, objc2_options_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_typesetter_create_with_attributed_string_and_options(string, objc2_options_raw))
 }
 
 ///|
 #borrow(typesetter)
-extern "C" fn objc2_ffi_ct_typesetter_create_line_with_offset(
-  typesetter : CTTypesetter,
-  string_range_location : Int64,
-  string_range_length : Int64,
-  offset : Double,
-) -> CTLine = "objc2_CTTypesetterCreateLineWithOffset"
+extern "C" fn objc2_ffi_ct_typesetter_create_line_with_offset(typesetter : CTTypesetter, string_range_location : Int64, string_range_length : Int64, offset : Double) -> CTLine = "objc2_CTTypesetterCreateLineWithOffset"
 
-///|
 /// Creates an immutable line from the typesetter.
 ///
 /// The resultant line will consist of glyphs in the correct visual
@@ -11099,44 +8984,19 @@ extern "C" fn objc2_ffi_ct_typesetter_create_line_with_offset(
 /// Returns: This function will return a reference to a CTLine.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettercreatelinewithoffset(_:_:_:)
-pub fn ct_typesetter_create_line_with_offset(
-  typesetter : CTTypesetter,
-  string_range : @CoreFoundation.CFRange,
-  offset : Double,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_typesetter_create_line_with_offset(
-      typesetter,
-      string_range.location,
-      string_range.length,
-      offset,
-    ),
-  )
+pub fn ct_typesetter_create_line_with_offset(typesetter : CTTypesetter, string_range : @CoreFoundation.CFRange, offset : Double) -> @Objc2Runtime.CFRetained[CTLine]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_typesetter_create_line_with_offset(typesetter, string_range.location, string_range.length, offset))
 }
 
 ///|
 #borrow(typesetter)
-extern "C" fn objc2_ffi_ct_typesetter_create_line(
-  typesetter : CTTypesetter,
-  string_range_location : Int64,
-  string_range_length : Int64,
-) -> CTLine = "objc2_CTTypesetterCreateLine"
+extern "C" fn objc2_ffi_ct_typesetter_create_line(typesetter : CTTypesetter, string_range_location : Int64, string_range_length : Int64) -> CTLine = "objc2_CTTypesetterCreateLine"
 
-///|
 /// Equivalent to CTTypesetterCreateLineWithOffset with offset = 0.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettercreateline(_:_:)
-pub fn ct_typesetter_create_line(
-  typesetter : CTTypesetter,
-  string_range : @CoreFoundation.CFRange,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_typesetter_create_line(
-      typesetter,
-      string_range.location,
-      string_range.length,
-    ),
-  )
+pub fn ct_typesetter_create_line(typesetter : CTTypesetter, string_range : @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CTLine]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_typesetter_create_line(typesetter, string_range.location, string_range.length))
 }
 
 ///|
@@ -11166,23 +9026,14 @@ pub fn ct_typesetter_create_line(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettersuggestlinebreakwithoffset(_:_:_:_:)
 #borrow(typesetter)
-pub extern "C" fn ct_typesetter_suggest_line_break_with_offset(
-  typesetter : CTTypesetter,
-  start_index : Int64,
-  width : Double,
-  offset : Double,
-) -> Int64 = "CTTypesetterSuggestLineBreakWithOffset"
+pub extern "C" fn ct_typesetter_suggest_line_break_with_offset(typesetter : CTTypesetter, start_index : Int64, width : Double, offset : Double) -> Int64 = "CTTypesetterSuggestLineBreakWithOffset"
 
 ///|
 /// Equivalent to CTTypesetterSuggestLineBreakWithOffset with offset = 0.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettersuggestlinebreak(_:_:_:)
 #borrow(typesetter)
-pub extern "C" fn ct_typesetter_suggest_line_break(
-  typesetter : CTTypesetter,
-  start_index : Int64,
-  width : Double,
-) -> Int64 = "CTTypesetterSuggestLineBreak"
+pub extern "C" fn ct_typesetter_suggest_line_break(typesetter : CTTypesetter, start_index : Int64, width : Double) -> Int64 = "CTTypesetterSuggestLineBreak"
 
 ///|
 /// Suggests a cluster line break point based on the width provided.
@@ -11216,42 +9067,29 @@ pub extern "C" fn ct_typesetter_suggest_line_break(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettersuggestclusterbreakwithoffset(_:_:_:_:)
 #borrow(typesetter)
-pub extern "C" fn ct_typesetter_suggest_cluster_break_with_offset(
-  typesetter : CTTypesetter,
-  start_index : Int64,
-  width : Double,
-  offset : Double,
-) -> Int64 = "CTTypesetterSuggestClusterBreakWithOffset"
+pub extern "C" fn ct_typesetter_suggest_cluster_break_with_offset(typesetter : CTTypesetter, start_index : Int64, width : Double, offset : Double) -> Int64 = "CTTypesetterSuggestClusterBreakWithOffset"
 
 ///|
 /// Equivalent to CTTypesetterSuggestClusterBreakWithOffset with offset = 0.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettersuggestclusterbreak(_:_:_:)
 #borrow(typesetter)
-pub extern "C" fn ct_typesetter_suggest_cluster_break(
-  typesetter : CTTypesetter,
-  start_index : Int64,
-  width : Double,
-) -> Int64 = "CTTypesetterSuggestClusterBreak"
+pub extern "C" fn ct_typesetter_suggest_cluster_break(typesetter : CTTypesetter, start_index : Int64, width : Double) -> Int64 = "CTTypesetterSuggestClusterBreak"
 
 ///|
 extern "C" fn objc2_ffi_ct_framesetter_get_type_id() -> Int64 = "CTFramesetterGetTypeID"
 
-///|
 /// Returns the CFType of the framesetter object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframesettergettypeid()
 pub fn ct_framesetter_get_type_id() -> UInt64 {
-  objc2_ffi_ct_framesetter_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_framesetter_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(typesetter)
-extern "C" fn objc2_ffi_ct_framesetter_create_with_typesetter(
-  typesetter : CTTypesetter,
-) -> CTFramesetter = "CTFramesetterCreateWithTypesetter"
+extern "C" fn objc2_ffi_ct_framesetter_create_with_typesetter(typesetter : CTTypesetter) -> CTFramesetter = "CTFramesetterCreateWithTypesetter"
 
-///|
 /// Creates a framesetter directly from a typesetter.
 ///
 /// Each framesetter uses a typesetter internally to perform
@@ -11268,21 +9106,14 @@ extern "C" fn objc2_ffi_ct_framesetter_create_with_typesetter(
 /// CTTypesetterCreateWithAttributedStringAndOptions
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframesettercreatewithtypesetter(_:)
-pub fn ct_framesetter_create_with_typesetter(
-  typesetter : CTTypesetter,
-) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_framesetter_create_with_typesetter(typesetter),
-  )
+pub fn ct_framesetter_create_with_typesetter(typesetter : CTTypesetter) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_framesetter_create_with_typesetter(typesetter))
 }
 
 ///|
 #borrow(attr_string)
-extern "C" fn objc2_ffi_ct_framesetter_create_with_attributed_string(
-  attr_string : @CoreFoundation.CFAttributedString,
-) -> CTFramesetter = "CTFramesetterCreateWithAttributedString"
+extern "C" fn objc2_ffi_ct_framesetter_create_with_attributed_string(attr_string : @CoreFoundation.CFAttributedString) -> CTFramesetter = "CTFramesetterCreateWithAttributedString"
 
-///|
 /// Creates an immutable framesetter object from an attributed
 ///             string.
 ///
@@ -11296,26 +9127,15 @@ extern "C" fn objc2_ffi_ct_framesetter_create_with_attributed_string(
 /// Returns: This function will return a reference to a CTFramesetter object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframesettercreatewithattributedstring(_:)
-pub fn[S : @CoreFoundation.AsCFAttributedString] ct_framesetter_create_with_attributed_string(
-  attr_string : S,
-) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
+pub fn[S : @CoreFoundation.AsCFAttributedString] ct_framesetter_create_with_attributed_string(attr_string : S) -> @Objc2Runtime.CFRetained[CTFramesetter]? {
   let attr_string = attr_string.as_cfattributedstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_framesetter_create_with_attributed_string(attr_string),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_framesetter_create_with_attributed_string(attr_string))
 }
 
 ///|
 #borrow(framesetter, path, frame_attributes)
-extern "C" fn objc2_ffi_ct_framesetter_create_frame(
-  framesetter : CTFramesetter,
-  string_range_location : Int64,
-  string_range_length : Int64,
-  path : @CoreGraphics.CGPath,
-  frame_attributes : @CoreFoundation.CFDictionary,
-) -> CTFrame = "objc2_CTFramesetterCreateFrame"
+extern "C" fn objc2_ffi_ct_framesetter_create_frame(framesetter : CTFramesetter, string_range_location : Int64, string_range_length : Int64, path : @CoreGraphics.CGPath, frame_attributes : @CoreFoundation.CFDictionary) -> CTFrame = "objc2_CTFramesetterCreateFrame"
 
-///|
 /// Creates an immutable frame from a framesetter.
 ///
 /// This call will create a frame full of glyphs in the shape of
@@ -11346,25 +9166,12 @@ extern "C" fn objc2_ffi_ct_framesetter_create_frame(
 /// Returns: This function will return a reference to a new CTFrame object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframesettercreateframe(_:_:_:_:)
-pub fn ct_framesetter_create_frame(
-  framesetter : CTFramesetter,
-  string_range : @CoreFoundation.CFRange,
-  path : @CoreGraphics.CGPath,
-  frame_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CTFrame]? {
+pub fn ct_framesetter_create_frame(framesetter : CTFramesetter, string_range : @CoreFoundation.CFRange, path : @CoreGraphics.CGPath, frame_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFrame]? {
   let objc2_frame_attributes_raw = match frame_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_framesetter_create_frame(
-      framesetter,
-      string_range.location,
-      string_range.length,
-      path,
-      objc2_frame_attributes_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_framesetter_create_frame(framesetter, string_range.location, string_range.length, path, objc2_frame_attributes_raw))
 }
 
 ///|
@@ -11385,22 +9192,13 @@ pub fn ct_framesetter_create_frame(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframesettergettypesetter(_:)
 #borrow(framesetter)
-pub extern "C" fn ct_framesetter_get_typesetter(
-  framesetter : CTFramesetter,
-) -> CTTypesetter = "CTFramesetterGetTypesetter"
+pub extern "C" fn ct_framesetter_get_typesetter(framesetter : CTFramesetter) -> CTTypesetter = "CTFramesetterGetTypesetter"
 
 ///|
+
 #borrow(framesetter, frame_attributes)
-extern "C" fn objc2_pack_ct_framesetter_suggest_frame_size_with_constraints(
-  framesetter : CTFramesetter,
-  string_range_location : Int64,
-  string_range_length : Int64,
-  frame_attributes : @CoreFoundation.CFDictionary,
-  constraints_f0 : Double,
-  constraints_f1 : Double,
-) -> Double = "objc2_CTFramesetterSuggestFrameSizeWithConstraints_pack"
+extern "C" fn objc2_pack_ct_framesetter_suggest_frame_size_with_constraints(framesetter : CTFramesetter, string_range_location : Int64, string_range_length : Int64, frame_attributes : @CoreFoundation.CFDictionary, constraints_f0 : Double, constraints_f1 : Double) -> Double = "objc2_CTFramesetterSuggestFrameSizeWithConstraints_pack"
 
-///|
 /// Determines the frame size needed for a string range.
 ///
 /// This function may be used to determine how much space is needed
@@ -11433,57 +9231,30 @@ extern "C" fn objc2_pack_ct_framesetter_suggest_frame_size_with_constraints(
 /// Returns: The actual dimensions for the given string range and constraints.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframesettersuggestframesizewithconstraints(_:_:_:_:_:)
-pub fn ct_framesetter_suggest_frame_size_with_constraints(
-  framesetter : CTFramesetter,
-  string_range : @CoreFoundation.CFRange,
-  frame_attributes : @CoreFoundation.CFDictionary?,
-  constraints : @CoreFoundation.CGSize,
-) -> (@CoreFoundation.CGSize, @CoreFoundation.CFRange) {
+pub fn ct_framesetter_suggest_frame_size_with_constraints(framesetter : CTFramesetter, string_range : @CoreFoundation.CFRange, frame_attributes : @CoreFoundation.CFDictionary?, constraints : @CoreFoundation.CGSize) -> (@CoreFoundation.CGSize, @CoreFoundation.CFRange) {
   let objc2_frame_attributes_raw = match frame_attributes {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  let objc2_v0 = objc2_pack_ct_framesetter_suggest_frame_size_with_constraints(
-    framesetter,
-    string_range.location,
-    string_range.length,
-    objc2_frame_attributes_raw,
-    constraints.width,
-    constraints.height,
-  )
-  let objc2_ret = (
-    { width: objc2_v0, height: @Objc2Runtime.lane_f64(1), } :
-    @CoreFoundation.CGSize)
-  (
-    objc2_ret,
-    (
-      {
-        location: @Objc2Runtime.lane_i64(2),
-        length: @Objc2Runtime.lane_i64(3),
-      } : @CoreFoundation.CFRange),
-  )
+  let objc2_v0 = objc2_pack_ct_framesetter_suggest_frame_size_with_constraints(framesetter, string_range.location, string_range.length, objc2_frame_attributes_raw, constraints.width, constraints.height)
+  let objc2_ret = ({ width: objc2_v0, height: @Objc2Runtime.lane_f64(1) } : @CoreFoundation.CGSize)
+  (objc2_ret, ({ location: @Objc2Runtime.lane_i64(2), length: @Objc2Runtime.lane_i64(3) } : @CoreFoundation.CFRange))
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_glyph_info_get_type_id() -> Int64 = "CTGlyphInfoGetTypeID"
 
-///|
 /// Returns the CFType of the glyph info object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfogettypeid()
 pub fn ct_glyph_info_get_type_id() -> UInt64 {
-  objc2_ffi_ct_glyph_info_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_glyph_info_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(glyph_name, font, base_string)
-extern "C" fn objc2_ffi_ct_glyph_info_create_with_glyph_name(
-  glyph_name : @CoreFoundation.CFString,
-  font : CTFont,
-  base_string : @CoreFoundation.CFString,
-) -> CTGlyphInfo = "CTGlyphInfoCreateWithGlyphName"
+extern "C" fn objc2_ffi_ct_glyph_info_create_with_glyph_name(glyph_name : @CoreFoundation.CFString, font : CTFont, base_string : @CoreFoundation.CFString) -> CTGlyphInfo = "CTGlyphInfoCreateWithGlyphName"
 
-///|
 /// Creates an immutable glyph info object.
 ///
 /// This function creates an immutable glyph info object for a glyph
@@ -11503,29 +9274,16 @@ extern "C" fn objc2_ffi_ct_glyph_info_create_with_glyph_name(
 /// Returns: This function will return a reference to a CTGlyphInfo object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfocreatewithglyphname(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ct_glyph_info_create_with_glyph_name(
-  glyph_name : S,
-  font : CTFont,
-  base_string : S2,
-) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFString] ct_glyph_info_create_with_glyph_name(glyph_name : S, font : CTFont, base_string : S2) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
   let glyph_name = glyph_name.as_cfstring()
   let base_string = base_string.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_glyph_info_create_with_glyph_name(
-      glyph_name, font, base_string,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_glyph_info_create_with_glyph_name(glyph_name, font, base_string))
 }
 
 ///|
 #borrow(font, base_string)
-extern "C" fn objc2_ffi_ct_glyph_info_create_with_glyph(
-  glyph : Int32,
-  font : CTFont,
-  base_string : @CoreFoundation.CFString,
-) -> CTGlyphInfo = "CTGlyphInfoCreateWithGlyph"
+extern "C" fn objc2_ffi_ct_glyph_info_create_with_glyph(glyph : Int32, font : CTFont, base_string : @CoreFoundation.CFString) -> CTGlyphInfo = "CTGlyphInfoCreateWithGlyph"
 
-///|
 /// Creates an immutable glyph info object.
 ///
 /// This function creates an immutable glyph info object for a glyph
@@ -11545,26 +9303,15 @@ extern "C" fn objc2_ffi_ct_glyph_info_create_with_glyph(
 /// Returns: This function will return a reference to a CTGlyphInfo object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfocreatewithglyph(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_glyph_info_create_with_glyph(
-  glyph : UInt16,
-  font : CTFont,
-  base_string : S,
-) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_glyph_info_create_with_glyph(glyph : UInt16, font : CTFont, base_string : S) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
   let base_string = base_string.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_glyph_info_create_with_glyph(glyph.to_int(), font, base_string),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_glyph_info_create_with_glyph(glyph.to_int(), font, base_string))
 }
 
 ///|
 #borrow(base_string)
-extern "C" fn objc2_ffi_ct_glyph_info_create_with_character_identifier(
-  cid : Int32,
-  collection : Int32,
-  base_string : @CoreFoundation.CFString,
-) -> CTGlyphInfo = "CTGlyphInfoCreateWithCharacterIdentifier"
+extern "C" fn objc2_ffi_ct_glyph_info_create_with_character_identifier(cid : Int32, collection : Int32, base_string : @CoreFoundation.CFString) -> CTGlyphInfo = "CTGlyphInfoCreateWithCharacterIdentifier"
 
-///|
 /// Creates an immutable glyph info object.
 ///
 /// This function creates an immutable glyph info object for a
@@ -11584,28 +9331,15 @@ extern "C" fn objc2_ffi_ct_glyph_info_create_with_character_identifier(
 /// Returns: This function will return a reference to a CTGlyphInfo object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfocreatewithcharacteridentifier(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_glyph_info_create_with_character_identifier(
-  cid : UInt16,
-  collection : CTCharacterCollection,
-  base_string : S,
-) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_glyph_info_create_with_character_identifier(cid : UInt16, collection : CTCharacterCollection, base_string : S) -> @Objc2Runtime.CFRetained[CTGlyphInfo]? {
   let base_string = base_string.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_glyph_info_create_with_character_identifier(
-      cid.to_int(),
-      @Objc2Runtime.enum_to_i32(collection),
-      base_string,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_glyph_info_create_with_character_identifier(cid.to_int(), @Objc2Runtime.enum_to_i32(collection), base_string))
 }
 
 ///|
 #borrow(glyph_info)
-extern "C" fn objc2_ffi_ct_glyph_info_get_glyph_name(
-  glyph_info : CTGlyphInfo,
-) -> @CoreFoundation.CFString = "CTGlyphInfoGetGlyphName"
+extern "C" fn objc2_ffi_ct_glyph_info_get_glyph_name(glyph_info : CTGlyphInfo) -> @CoreFoundation.CFString = "CTGlyphInfoGetGlyphName"
 
-///|
 /// Gets the glyph name for a glyph info, if applicable.
 ///
 /// This function will return the glyph name.
@@ -11618,9 +9352,7 @@ extern "C" fn objc2_ffi_ct_glyph_info_get_glyph_name(
 ///             be returned. Otherwise, this function will return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfogetglyphname(_:)
-pub fn ct_glyph_info_get_glyph_name(
-  glyph_info : CTGlyphInfo,
-) -> @CoreFoundation.CFString? {
+pub fn ct_glyph_info_get_glyph_name(glyph_info : CTGlyphInfo) -> @CoreFoundation.CFString? {
   let objc2_r = objc2_ffi_ct_glyph_info_get_glyph_name(glyph_info)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -11631,11 +9363,8 @@ pub fn ct_glyph_info_get_glyph_name(
 
 ///|
 #borrow(glyph_info)
-extern "C" fn objc2_ffi_ct_glyph_info_get_glyph(
-  glyph_info : CTGlyphInfo,
-) -> Int32 = "CTGlyphInfoGetGlyph"
+extern "C" fn objc2_ffi_ct_glyph_info_get_glyph(glyph_info : CTGlyphInfo) -> Int32 = "CTGlyphInfoGetGlyph"
 
-///|
 /// Gets the glyph for a glyph info, if applicable.
 ///
 /// This function will return the glyph.
@@ -11649,16 +9378,13 @@ extern "C" fn objc2_ffi_ct_glyph_info_get_glyph(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfogetglyph(_:)
 pub fn ct_glyph_info_get_glyph(glyph_info : CTGlyphInfo) -> UInt16 {
-  objc2_ffi_ct_glyph_info_get_glyph(glyph_info).to_uint16()
+  (objc2_ffi_ct_glyph_info_get_glyph(glyph_info)).to_uint16()
 }
 
 ///|
 #borrow(glyph_info)
-extern "C" fn objc2_ffi_ct_glyph_info_get_character_identifier(
-  glyph_info : CTGlyphInfo,
-) -> Int32 = "CTGlyphInfoGetCharacterIdentifier"
+extern "C" fn objc2_ffi_ct_glyph_info_get_character_identifier(glyph_info : CTGlyphInfo) -> Int32 = "CTGlyphInfoGetCharacterIdentifier"
 
-///|
 /// Gets the character identifier for a glyph info.
 ///
 /// This function will return the character identifier.
@@ -11671,19 +9397,14 @@ extern "C" fn objc2_ffi_ct_glyph_info_get_character_identifier(
 ///             it will be returned. Otherwise, this function will return 0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfogetcharacteridentifier(_:)
-pub fn ct_glyph_info_get_character_identifier(
-  glyph_info : CTGlyphInfo,
-) -> UInt16 {
-  objc2_ffi_ct_glyph_info_get_character_identifier(glyph_info).to_uint16()
+pub fn ct_glyph_info_get_character_identifier(glyph_info : CTGlyphInfo) -> UInt16 {
+  (objc2_ffi_ct_glyph_info_get_character_identifier(glyph_info)).to_uint16()
 }
 
 ///|
 #borrow(glyph_info)
-extern "C" fn objc2_ffi_ct_glyph_info_get_character_collection(
-  glyph_info : CTGlyphInfo,
-) -> Int32 = "CTGlyphInfoGetCharacterCollection"
+extern "C" fn objc2_ffi_ct_glyph_info_get_character_collection(glyph_info : CTGlyphInfo) -> Int32 = "CTGlyphInfoGetCharacterCollection"
 
-///|
 /// Gets the character collection for a glyph info.
 ///
 /// This function will return the character collection. If the glyph
@@ -11699,34 +9420,24 @@ extern "C" fn objc2_ffi_ct_glyph_info_get_character_collection(
 ///             glyph info.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfogetcharactercollection(_:)
-pub fn ct_glyph_info_get_character_collection(
-  glyph_info : CTGlyphInfo,
-) -> CTCharacterCollection {
-  (
-    @Objc2Runtime.enum_from_i32(
-      objc2_ffi_ct_glyph_info_get_character_collection(glyph_info),
-    ) : CTCharacterCollection)
+pub fn ct_glyph_info_get_character_collection(glyph_info : CTGlyphInfo) -> CTCharacterCollection {
+  (@Objc2Runtime.enum_from_i32(objc2_ffi_ct_glyph_info_get_character_collection(glyph_info)) : CTCharacterCollection)
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_paragraph_style_get_type_id() -> Int64 = "CTParagraphStyleGetTypeID"
 
-///|
 /// Returns the CFType of the paragraph style object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylegettypeid()
 pub fn ct_paragraph_style_get_type_id() -> UInt64 {
-  objc2_ffi_ct_paragraph_style_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_paragraph_style_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(settings)
-extern "C" fn objc2_ffi_ct_paragraph_style_create(
-  settings : @Objc2Runtime.Ptr,
-  setting_count : Int64,
-) -> CTParagraphStyle = "CTParagraphStyleCreate"
+extern "C" fn objc2_ffi_ct_paragraph_style_create(settings : @Objc2Runtime.Ptr, setting_count : Int64) -> CTParagraphStyle = "CTParagraphStyleCreate"
 
-///|
 /// Creates an immutable paragraph style.
 ///
 /// Using this function is the easiest and most efficient way to
@@ -11755,25 +9466,14 @@ extern "C" fn objc2_ffi_ct_paragraph_style_create(
 ///             object. Otherwise, this function will return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylecreate(_:_:)
-pub fn ct_paragraph_style_create(
-  settings : @Objc2Runtime.Ptr,
-  setting_count : UInt64,
-) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_paragraph_style_create(
-      settings,
-      setting_count.reinterpret_as_int64(),
-    ),
-  )
+pub fn ct_paragraph_style_create(settings : @Objc2Runtime.Ptr, setting_count : UInt64) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_paragraph_style_create(settings, setting_count.reinterpret_as_int64()))
 }
 
 ///|
 #borrow(paragraph_style)
-extern "C" fn objc2_ffi_ct_paragraph_style_create_copy(
-  paragraph_style : CTParagraphStyle,
-) -> CTParagraphStyle = "CTParagraphStyleCreateCopy"
+extern "C" fn objc2_ffi_ct_paragraph_style_create_copy(paragraph_style : CTParagraphStyle) -> CTParagraphStyle = "CTParagraphStyleCreateCopy"
 
-///|
 /// Creates an immutable copy of a paragraph style.
 ///
 /// Parameters:
@@ -11786,24 +9486,14 @@ extern "C" fn objc2_ffi_ct_paragraph_style_create_copy(
 ///             "paragraphStyle".
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylecreatecopy(_:)
-pub fn ct_paragraph_style_create_copy(
-  paragraph_style : CTParagraphStyle,
-) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_paragraph_style_create_copy(paragraph_style),
-  )
+pub fn ct_paragraph_style_create_copy(paragraph_style : CTParagraphStyle) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_paragraph_style_create_copy(paragraph_style))
 }
 
 ///|
 #borrow(paragraph_style, value_buffer)
-extern "C" fn objc2_ffi_ct_paragraph_style_get_value_for_specifier(
-  paragraph_style : CTParagraphStyle,
-  spec : Int32,
-  value_buffer_size : Int64,
-  value_buffer : Bytes,
-) -> Bool = "objc2_CTParagraphStyleGetValueForSpecifier"
+extern "C" fn objc2_ffi_ct_paragraph_style_get_value_for_specifier(paragraph_style : CTParagraphStyle, spec : Int32, value_buffer_size : Int64, value_buffer : Bytes) -> Bool = "objc2_CTParagraphStyleGetValueForSpecifier"
 
-///|
 /// Obtains the current value for a single setting specifier.
 ///
 /// This function will return the current value of the specifier
@@ -11838,41 +9528,24 @@ extern "C" fn objc2_ffi_ct_paragraph_style_get_value_for_specifier(
 ///             indicating that one or more of the parameters is not valid.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylegetvalueforspecifier(_:_:_:_:)
-pub fn ct_paragraph_style_get_value_for_specifier(
-  paragraph_style : CTParagraphStyle,
-  spec : CTParagraphStyleSpecifier,
-  value_buffer_size : UInt64,
-  value_buffer : Bytes,
-) -> Bool {
-  objc2_ffi_ct_paragraph_style_get_value_for_specifier(
-    paragraph_style,
-    @Objc2Runtime.enum_to_i32(spec),
-    value_buffer_size.reinterpret_as_int64(),
-    value_buffer,
-  )
+pub fn ct_paragraph_style_get_value_for_specifier(paragraph_style : CTParagraphStyle, spec : CTParagraphStyleSpecifier, value_buffer_size : UInt64, value_buffer : Bytes) -> Bool {
+  objc2_ffi_ct_paragraph_style_get_value_for_specifier(paragraph_style, @Objc2Runtime.enum_to_i32(spec), value_buffer_size.reinterpret_as_int64(), value_buffer)
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_ruby_annotation_get_type_id() -> Int64 = "CTRubyAnnotationGetTypeID"
 
-///|
 /// Returns the CFType of the ruby annotation object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationgettypeid()
 pub fn ct_ruby_annotation_get_type_id() -> UInt64 {
-  objc2_ffi_ct_ruby_annotation_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_ruby_annotation_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(text)
-extern "C" fn objc2_ffi_ct_ruby_annotation_create(
-  alignment : Int32,
-  overhang : Int32,
-  size_factor : Double,
-  text : @CoreFoundation.CFString,
-) -> CTRubyAnnotation = "CTRubyAnnotationCreate"
+extern "C" fn objc2_ffi_ct_ruby_annotation_create(alignment : Int32, overhang : Int32, size_factor : Double, text : @CoreFoundation.CFString) -> CTRubyAnnotation = "CTRubyAnnotationCreate"
 
-///|
 /// Creates an immutable ruby annotation object.
 ///
 /// Using this function is the easiest and most efficient way to
@@ -11894,29 +9567,15 @@ extern "C" fn objc2_ffi_ct_ruby_annotation_create(
 /// Returns: This function will return a reference to a CTRubyAnnotation object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationcreate(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] ct_ruby_annotation_create(
-  alignment : Int32,
-  overhang : Int32,
-  size_factor : Double,
-  text : S,
-) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
+pub fn[S : @CoreFoundation.AsCFString] ct_ruby_annotation_create(alignment : Int32, overhang : Int32, size_factor : Double, text : S) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
   let text = text.as_cfstring()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_ruby_annotation_create(alignment, overhang, size_factor, text),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_ruby_annotation_create(alignment, overhang, size_factor, text))
 }
 
 ///|
 #borrow(string, attributes)
-extern "C" fn objc2_ffi_ct_ruby_annotation_create_with_attributes(
-  alignment : Int32,
-  overhang : Int32,
-  position : Int32,
-  string : @CoreFoundation.CFString,
-  attributes : @CoreFoundation.CFDictionary,
-) -> CTRubyAnnotation = "CTRubyAnnotationCreateWithAttributes"
+extern "C" fn objc2_ffi_ct_ruby_annotation_create_with_attributes(alignment : Int32, overhang : Int32, position : Int32, string : @CoreFoundation.CFString, attributes : @CoreFoundation.CFDictionary) -> CTRubyAnnotation = "CTRubyAnnotationCreateWithAttributes"
 
-///|
 /// Creates an immutable ruby annotation object.
 ///
 /// Using this function to create a ruby annotation object with more precise
@@ -11944,29 +9603,16 @@ extern "C" fn objc2_ffi_ct_ruby_annotation_create_with_attributes(
 /// Returns: This function will return a reference to a CTRubyAnnotation object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationcreatewithattributes(_:_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] ct_ruby_annotation_create_with_attributes(
-  alignment : Int32,
-  overhang : Int32,
-  position : Int32,
-  string : S,
-  attributes : S2,
-) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
+pub fn[S : @CoreFoundation.AsCFString, S2 : @CoreFoundation.AsCFDictionary] ct_ruby_annotation_create_with_attributes(alignment : Int32, overhang : Int32, position : Int32, string : S, attributes : S2) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
   let string = string.as_cfstring()
   let attributes = attributes.as_cfdictionary()
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_ruby_annotation_create_with_attributes(
-      alignment, overhang, position, string, attributes,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_ruby_annotation_create_with_attributes(alignment, overhang, position, string, attributes))
 }
 
 ///|
 #borrow(ruby_annotation)
-extern "C" fn objc2_ffi_ct_ruby_annotation_create_copy(
-  ruby_annotation : CTRubyAnnotation,
-) -> CTRubyAnnotation = "CTRubyAnnotationCreateCopy"
+extern "C" fn objc2_ffi_ct_ruby_annotation_create_copy(ruby_annotation : CTRubyAnnotation) -> CTRubyAnnotation = "CTRubyAnnotationCreateCopy"
 
-///|
 /// Creates an immutable copy of a ruby annotation object.
 ///
 /// Parameters:
@@ -11979,12 +9625,8 @@ extern "C" fn objc2_ffi_ct_ruby_annotation_create_copy(
 ///             "rubyAnnotation".
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationcreatecopy(_:)
-pub fn ct_ruby_annotation_create_copy(
-  ruby_annotation : CTRubyAnnotation,
-) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_ruby_annotation_create_copy(ruby_annotation),
-  )
+pub fn ct_ruby_annotation_create_copy(ruby_annotation : CTRubyAnnotation) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_ruby_annotation_create_copy(ruby_annotation))
 }
 
 ///|
@@ -11999,9 +9641,7 @@ pub fn ct_ruby_annotation_create_copy(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationgetalignment(_:)
 #borrow(ruby_annotation)
-pub extern "C" fn ct_ruby_annotation_get_alignment(
-  ruby_annotation : CTRubyAnnotation,
-) -> Int32 = "CTRubyAnnotationGetAlignment"
+pub extern "C" fn ct_ruby_annotation_get_alignment(ruby_annotation : CTRubyAnnotation) -> Int32 = "CTRubyAnnotationGetAlignment"
 
 ///|
 /// Get the overhang value of a ruby annotation object.
@@ -12015,9 +9655,7 @@ pub extern "C" fn ct_ruby_annotation_get_alignment(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationgetoverhang(_:)
 #borrow(ruby_annotation)
-pub extern "C" fn ct_ruby_annotation_get_overhang(
-  ruby_annotation : CTRubyAnnotation,
-) -> Int32 = "CTRubyAnnotationGetOverhang"
+pub extern "C" fn ct_ruby_annotation_get_overhang(ruby_annotation : CTRubyAnnotation) -> Int32 = "CTRubyAnnotationGetOverhang"
 
 ///|
 /// Get the size factor of a ruby annotation object.
@@ -12031,18 +9669,12 @@ pub extern "C" fn ct_ruby_annotation_get_overhang(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationgetsizefactor(_:)
 #borrow(ruby_annotation)
-pub extern "C" fn ct_ruby_annotation_get_size_factor(
-  ruby_annotation : CTRubyAnnotation,
-) -> Double = "CTRubyAnnotationGetSizeFactor"
+pub extern "C" fn ct_ruby_annotation_get_size_factor(ruby_annotation : CTRubyAnnotation) -> Double = "CTRubyAnnotationGetSizeFactor"
 
 ///|
 #borrow(ruby_annotation)
-extern "C" fn objc2_ffi_ct_ruby_annotation_get_text_for_position(
-  ruby_annotation : CTRubyAnnotation,
-  position : Int32,
-) -> @CoreFoundation.CFString = "CTRubyAnnotationGetTextForPosition"
+extern "C" fn objc2_ffi_ct_ruby_annotation_get_text_for_position(ruby_annotation : CTRubyAnnotation, position : Int32) -> @CoreFoundation.CFString = "CTRubyAnnotationGetTextForPosition"
 
-///|
 /// Get the ruby text for a particular position in a ruby annotation.
 ///
 /// Parameters:
@@ -12056,13 +9688,8 @@ extern "C" fn objc2_ffi_ct_ruby_annotation_get_text_for_position(
 ///             function will return a CFStringRef for the text. Otherwise it will return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationgettextforposition(_:_:)
-pub fn ct_ruby_annotation_get_text_for_position(
-  ruby_annotation : CTRubyAnnotation,
-  position : Int32,
-) -> @CoreFoundation.CFString? {
-  let objc2_r = objc2_ffi_ct_ruby_annotation_get_text_for_position(
-    ruby_annotation, position,
-  )
+pub fn ct_ruby_annotation_get_text_for_position(ruby_annotation : CTRubyAnnotation, position : Int32) -> @CoreFoundation.CFString? {
+  let objc2_r = objc2_ffi_ct_ruby_annotation_get_text_for_position(ruby_annotation, position)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
   } else {
@@ -12073,12 +9700,11 @@ pub fn ct_ruby_annotation_get_text_for_position(
 ///|
 extern "C" fn objc2_ffi_ct_run_get_type_id() -> Int64 = "CTRunGetTypeID"
 
-///|
 /// Returns the CFType of the run object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungettypeid()
 pub fn ct_run_get_type_id() -> UInt64 {
-  objc2_ffi_ct_run_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_run_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
@@ -12114,15 +9740,12 @@ pub extern "C" fn ct_run_get_glyph_count(run : CTRun) -> Int64 = "CTRunGetGlyphC
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetattributes(_:)
 #borrow(run)
-pub extern "C" fn ct_run_get_attributes(
-  run : CTRun,
-) -> @CoreFoundation.CFDictionary = "CTRunGetAttributes"
+pub extern "C" fn ct_run_get_attributes(run : CTRun) -> @CoreFoundation.CFDictionary = "CTRunGetAttributes"
 
 ///|
 #borrow(run)
 extern "C" fn objc2_ffi_ct_run_get_status(run : CTRun) -> Int32 = "CTRunGetStatus"
 
-///|
 /// Returns the run's status.
 ///
 /// In addition to attributes, runs also have status that can be
@@ -12140,8 +9763,8 @@ extern "C" fn objc2_ffi_ct_run_get_status(run : CTRun) -> Int32 = "CTRunGetStatu
 /// Returns: The run's status.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetstatus(_:)
-pub fn ct_run_get_status(run : CTRun) -> UInt32 {
-  objc2_ffi_ct_run_get_status(run).reinterpret_as_uint()
+pub fn ct_run_get_status(run : CTRun) -> UInt {
+  (objc2_ffi_ct_run_get_status(run)).reinterpret_as_uint()
 }
 
 ///|
@@ -12166,14 +9789,8 @@ pub extern "C" fn ct_run_get_glyphs_ptr(run : CTRun) -> @Objc2Runtime.Ptr = "CTR
 
 ///|
 #borrow(run, buffer)
-extern "C" fn objc2_ffi_ct_run_get_glyphs(
-  run : CTRun,
-  range_location : Int64,
-  range_length : Int64,
-  buffer : Bytes,
-) -> Unit = "objc2_CTRunGetGlyphs"
+extern "C" fn objc2_ffi_ct_run_get_glyphs(run : CTRun, range_location : Int64, range_length : Int64, buffer : Bytes) -> Unit = "objc2_CTRunGetGlyphs"
 
-///|
 /// Copies a range of glyphs into user-provided buffer.
 ///
 /// Parameters:
@@ -12191,11 +9808,7 @@ extern "C" fn objc2_ffi_ct_run_get_glyphs(
 ///   allocated to at least the value specified by the range's length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetglyphs(_:_:_:)
-pub fn ct_run_get_glyphs(
-  run : CTRun,
-  range : @CoreFoundation.CFRange,
-  buffer : Bytes,
-) -> Unit {
+pub fn ct_run_get_glyphs(run : CTRun, range : @CoreFoundation.CFRange, buffer : Bytes) -> Unit {
   objc2_ffi_ct_run_get_glyphs(run, range.location, range.length, buffer)
 }
 
@@ -12223,14 +9836,8 @@ pub extern "C" fn ct_run_get_positions_ptr(run : CTRun) -> @Objc2Runtime.Ptr = "
 
 ///|
 #borrow(run, buffer)
-extern "C" fn objc2_ffi_ct_run_get_positions(
-  run : CTRun,
-  range_location : Int64,
-  range_length : Int64,
-  buffer : @Objc2Runtime.Ptr,
-) -> Unit = "objc2_CTRunGetPositions"
+extern "C" fn objc2_ffi_ct_run_get_positions(run : CTRun, range_location : Int64, range_length : Int64, buffer : @Objc2Runtime.Ptr) -> Unit = "objc2_CTRunGetPositions"
 
-///|
 /// Copies a range of glyph positions into a user-provided buffer.
 ///
 /// The glyph positions in a run are relative to the origin of the
@@ -12252,11 +9859,7 @@ extern "C" fn objc2_ffi_ct_run_get_positions(
 ///   length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetpositions(_:_:_:)
-pub fn ct_run_get_positions(
-  run : CTRun,
-  range : @CoreFoundation.CFRange,
-  buffer : @Objc2Runtime.Ptr,
-) -> Unit {
+pub fn ct_run_get_positions(run : CTRun, range : @CoreFoundation.CFRange, buffer : @Objc2Runtime.Ptr) -> Unit {
   objc2_ffi_ct_run_get_positions(run, range.location, range.length, buffer)
 }
 
@@ -12286,14 +9889,8 @@ pub extern "C" fn ct_run_get_advances_ptr(run : CTRun) -> @Objc2Runtime.Ptr = "C
 
 ///|
 #borrow(run, buffer)
-extern "C" fn objc2_ffi_ct_run_get_advances(
-  run : CTRun,
-  range_location : Int64,
-  range_length : Int64,
-  buffer : @Objc2Runtime.Ptr,
-) -> Unit = "objc2_CTRunGetAdvances"
+extern "C" fn objc2_ffi_ct_run_get_advances(run : CTRun, range_location : Int64, range_length : Int64, buffer : @Objc2Runtime.Ptr) -> Unit = "objc2_CTRunGetAdvances"
 
-///|
 /// Copies a range of glyph advances into a user-provided buffer.
 ///
 /// Parameters:
@@ -12312,11 +9909,7 @@ extern "C" fn objc2_ffi_ct_run_get_advances(
 ///   length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetadvances(_:_:_:)
-pub fn ct_run_get_advances(
-  run : CTRun,
-  range : @CoreFoundation.CFRange,
-  buffer : @Objc2Runtime.Ptr,
-) -> Unit {
+pub fn ct_run_get_advances(run : CTRun, range : @CoreFoundation.CFRange, buffer : @Objc2Runtime.Ptr) -> Unit {
   objc2_ffi_ct_run_get_advances(run, range.location, range.length, buffer)
 }
 
@@ -12341,20 +9934,12 @@ pub fn ct_run_get_advances(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetstringindicesptr(_:)
 #borrow(run)
-pub extern "C" fn ct_run_get_string_indices_ptr(
-  run : CTRun,
-) -> @Objc2Runtime.Ptr = "CTRunGetStringIndicesPtr"
+pub extern "C" fn ct_run_get_string_indices_ptr(run : CTRun) -> @Objc2Runtime.Ptr = "CTRunGetStringIndicesPtr"
 
 ///|
 #borrow(run, buffer)
-extern "C" fn objc2_ffi_ct_run_get_string_indices(
-  run : CTRun,
-  range_location : Int64,
-  range_length : Int64,
-  buffer : Bytes,
-) -> Unit = "objc2_CTRunGetStringIndices"
+extern "C" fn objc2_ffi_ct_run_get_string_indices(run : CTRun, range_location : Int64, range_length : Int64, buffer : Bytes) -> Unit = "objc2_CTRunGetStringIndices"
 
-///|
 /// Copies a range of string indices into a user-provided buffer.
 ///
 /// The indices are the character indices that originally spawned the
@@ -12377,19 +9962,15 @@ extern "C" fn objc2_ffi_ct_run_get_string_indices(
 ///   length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetstringindices(_:_:_:)
-pub fn ct_run_get_string_indices(
-  run : CTRun,
-  range : @CoreFoundation.CFRange,
-  buffer : Bytes,
-) -> Unit {
+pub fn ct_run_get_string_indices(run : CTRun, range : @CoreFoundation.CFRange, buffer : Bytes) -> Unit {
   objc2_ffi_ct_run_get_string_indices(run, range.location, range.length, buffer)
 }
 
 ///|
+
 #borrow(run)
 extern "C" fn objc2_pack_ct_run_get_string_range(run : CTRun) -> Int64 = "objc2_CTRunGetStringRange_pack"
 
-///|
 /// Gets the range of characters that originally spawned the glyphs
 ///             in the run.
 ///
@@ -12403,20 +9984,13 @@ extern "C" fn objc2_pack_ct_run_get_string_range(run : CTRun) -> Int64 = "objc2_
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetstringrange(_:)
 pub fn ct_run_get_string_range(run : CTRun) -> @CoreFoundation.CFRange {
   let objc2_v0 = objc2_pack_ct_run_get_string_range(run)
-  (
-    { location: objc2_v0, length: @Objc2Runtime.lane_i64(1), } :
-    @CoreFoundation.CFRange)
+  ({ location: objc2_v0, length: @Objc2Runtime.lane_i64(1) } : @CoreFoundation.CFRange)
 }
 
 ///|
 #borrow(run)
-extern "C" fn objc2_ffi_ct_run_get_typographic_bounds(
-  run : CTRun,
-  range_location : Int64,
-  range_length : Int64,
-) -> Double = "objc2_CTRunGetTypographicBounds"
+extern "C" fn objc2_ffi_ct_run_get_typographic_bounds(run : CTRun, range_location : Int64, range_length : Int64) -> Double = "objc2_CTRunGetTypographicBounds"
 
-///|
 /// Gets the typographic bounds of the run.
 ///
 /// Parameters:
@@ -12445,33 +10019,16 @@ extern "C" fn objc2_ffi_ct_run_get_typographic_bounds(
 ///             invalid, then this function will always return zero.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungettypographicbounds(_:_:_:_:_:)
-pub fn ct_run_get_typographic_bounds(
-  run : CTRun,
-  range : @CoreFoundation.CFRange,
-) -> (Double, Double, Double, Double) {
-  let objc2_r = objc2_ffi_ct_run_get_typographic_bounds(
-    run,
-    range.location,
-    range.length,
-  )
-  (
-    objc2_r,
-    @Objc2Runtime.lane_f64(0),
-    @Objc2Runtime.lane_f64(1),
-    @Objc2Runtime.lane_f64(2),
-  )
+pub fn ct_run_get_typographic_bounds(run : CTRun, range : @CoreFoundation.CFRange) -> (Double, Double, Double, Double) {
+  let objc2_r = objc2_ffi_ct_run_get_typographic_bounds(run, range.location, range.length)
+  (objc2_r, @Objc2Runtime.lane_f64(0), @Objc2Runtime.lane_f64(1), @Objc2Runtime.lane_f64(2))
 }
 
 ///|
-#borrow(run, context)
-extern "C" fn objc2_pack_ct_run_get_image_bounds(
-  run : CTRun,
-  context : @CoreGraphics.CGContext,
-  range_location : Int64,
-  range_length : Int64,
-) -> Double = "objc2_CTRunGetImageBounds_pack"
 
-///|
+#borrow(run, context)
+extern "C" fn objc2_pack_ct_run_get_image_bounds(run : CTRun, context : @CoreGraphics.CGContext, range_location : Int64, range_length : Int64) -> Double = "objc2_CTRunGetImageBounds_pack"
+
 /// Calculates the image bounds for a glyph range.
 ///
 /// The image bounds for a run is the union of all non-empty glyph
@@ -12506,36 +10063,20 @@ extern "C" fn objc2_pack_ct_run_get_image_bounds(
 /// CTRunGetTypographicBounds
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetimagebounds(_:_:_:)
-pub fn ct_run_get_image_bounds(
-  run : CTRun,
-  context : @CoreGraphics.CGContext?,
-  range : @CoreFoundation.CFRange,
-) -> @CoreFoundation.CGRect {
+pub fn ct_run_get_image_bounds(run : CTRun, context : @CoreGraphics.CGContext?, range : @CoreFoundation.CFRange) -> @CoreFoundation.CGRect {
   let objc2_context_raw = match context {
     Some(v) => v
     None => @CoreGraphics.null_cgcontext()
   }
-  let objc2_v0 = objc2_pack_ct_run_get_image_bounds(
-    run,
-    objc2_context_raw,
-    range.location,
-    range.length,
-  )
-  (
-    {
-      origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1), },
-      size: {
-        width: @Objc2Runtime.lane_f64(2),
-        height: @Objc2Runtime.lane_f64(3),
-      },
-    } : @CoreFoundation.CGRect)
+  let objc2_v0 = objc2_pack_ct_run_get_image_bounds(run, objc2_context_raw, range.location, range.length)
+  ({ origin: { x: objc2_v0, y: @Objc2Runtime.lane_f64(1) }, size: { width: @Objc2Runtime.lane_f64(2), height: @Objc2Runtime.lane_f64(3) } } : @CoreFoundation.CGRect)
 }
 
 ///|
+
 #borrow(run)
 extern "C" fn objc2_pack_ct_run_get_text_matrix(run : CTRun) -> Double = "objc2_CTRunGetTextMatrix_pack"
 
-///|
 /// Returns the text matrix needed to draw this run.
 ///
 /// To properly draw the glyphs in a run, the fields 'tx' and 'ty' of
@@ -12551,28 +10092,13 @@ extern "C" fn objc2_pack_ct_run_get_text_matrix(run : CTRun) -> Double = "objc2_
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungettextmatrix(_:)
 pub fn ct_run_get_text_matrix(run : CTRun) -> @CoreFoundation.CGAffineTransform {
   let objc2_v0 = objc2_pack_ct_run_get_text_matrix(run)
-  (
-    {
-      a: objc2_v0,
-      b: @Objc2Runtime.lane_f64(1),
-      c: @Objc2Runtime.lane_f64(2),
-      d: @Objc2Runtime.lane_f64(3),
-      tx: @Objc2Runtime.lane_f64(4),
-      ty: @Objc2Runtime.lane_f64(5),
-    } : @CoreFoundation.CGAffineTransform)
+  ({ a: objc2_v0, b: @Objc2Runtime.lane_f64(1), c: @Objc2Runtime.lane_f64(2), d: @Objc2Runtime.lane_f64(3), tx: @Objc2Runtime.lane_f64(4), ty: @Objc2Runtime.lane_f64(5) } : @CoreFoundation.CGAffineTransform)
 }
 
 ///|
 #borrow(run_ref, advances_buffer, origins_buffer)
-extern "C" fn objc2_ffi_ct_run_get_base_advances_and_origins(
-  run_ref : CTRun,
-  range_location : Int64,
-  range_length : Int64,
-  advances_buffer : @Objc2Runtime.Ptr,
-  origins_buffer : @Objc2Runtime.Ptr,
-) -> Unit = "objc2_CTRunGetBaseAdvancesAndOrigins"
+extern "C" fn objc2_ffi_ct_run_get_base_advances_and_origins(run_ref : CTRun, range_location : Int64, range_length : Int64, advances_buffer : @Objc2Runtime.Ptr, origins_buffer : @Objc2Runtime.Ptr) -> Unit = "objc2_CTRunGetBaseAdvancesAndOrigins"
 
-///|
 /// Copies a range of base advances and/or origins into user-provided
 ///             buffers.
 ///
@@ -12608,31 +10134,14 @@ extern "C" fn objc2_ffi_ct_run_get_base_advances_and_origins(
 ///   specified by the range's length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetbaseadvancesandorigins(_:_:_:_:)
-pub fn ct_run_get_base_advances_and_origins(
-  run_ref : CTRun,
-  range : @CoreFoundation.CFRange,
-  advances_buffer : @Objc2Runtime.Ptr,
-  origins_buffer : @Objc2Runtime.Ptr,
-) -> Unit {
-  objc2_ffi_ct_run_get_base_advances_and_origins(
-    run_ref,
-    range.location,
-    range.length,
-    advances_buffer,
-    origins_buffer,
-  )
+pub fn ct_run_get_base_advances_and_origins(run_ref : CTRun, range : @CoreFoundation.CFRange, advances_buffer : @Objc2Runtime.Ptr, origins_buffer : @Objc2Runtime.Ptr) -> Unit {
+  objc2_ffi_ct_run_get_base_advances_and_origins(run_ref, range.location, range.length, advances_buffer, origins_buffer)
 }
 
 ///|
 #borrow(run, context)
-extern "C" fn objc2_ffi_ct_run_draw(
-  run : CTRun,
-  context : @CoreGraphics.CGContext,
-  range_location : Int64,
-  range_length : Int64,
-) -> Unit = "objc2_CTRunDraw"
+extern "C" fn objc2_ffi_ct_run_draw(run : CTRun, context : @CoreGraphics.CGContext, range_location : Int64, range_length : Int64) -> Unit = "objc2_CTRunDraw"
 
-///|
 /// Draws a complete run or part of one.
 ///
 /// This is a convenience call, since the run could also be drawn by
@@ -12659,33 +10168,24 @@ extern "C" fn objc2_ffi_ct_run_draw(
 ///   the range's start index to the end of the run.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrundraw(_:_:_:)
-pub fn ct_run_draw(
-  run : CTRun,
-  context : @CoreGraphics.CGContext,
-  range : @CoreFoundation.CFRange,
-) -> Unit {
+pub fn ct_run_draw(run : CTRun, context : @CoreGraphics.CGContext, range : @CoreFoundation.CFRange) -> Unit {
   objc2_ffi_ct_run_draw(run, context, range.location, range.length)
 }
 
 ///|
 extern "C" fn objc2_ffi_ct_run_delegate_get_type_id() -> Int64 = "CTRunDelegateGetTypeID"
 
-///|
 /// Returns the CFType of CTRunDelegate objects.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrundelegategettypeid()
 pub fn ct_run_delegate_get_type_id() -> UInt64 {
-  objc2_ffi_ct_run_delegate_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_run_delegate_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(callbacks, ref_con)
-extern "C" fn objc2_ffi_ct_run_delegate_create(
-  callbacks : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> CTRunDelegate = "CTRunDelegateCreate"
+extern "C" fn objc2_ffi_ct_run_delegate_create(callbacks : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> CTRunDelegate = "CTRunDelegateCreate"
 
-///|
 /// Creates an immutable instance of a run delegate.
 ///
 /// This function creates an immutable instance of a run delegate
@@ -12701,13 +10201,8 @@ extern "C" fn objc2_ffi_ct_run_delegate_create(
 ///             object. Otherwise, this function will return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrundelegatecreate(_:_:)
-pub fn ct_run_delegate_create(
-  callbacks : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[CTRunDelegate]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_run_delegate_create(callbacks, ref_con),
-  )
+pub fn ct_run_delegate_create(callbacks : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[CTRunDelegate]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_run_delegate_create(callbacks, ref_con))
 }
 
 ///|
@@ -12724,30 +10219,22 @@ pub fn ct_run_delegate_create(
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrundelegategetrefcon(_:)
 #borrow(run_delegate)
-pub extern "C" fn ct_run_delegate_get_ref_con(
-  run_delegate : CTRunDelegate,
-) -> @Objc2Runtime.Ptr = "CTRunDelegateGetRefCon"
+pub extern "C" fn ct_run_delegate_get_ref_con(run_delegate : CTRunDelegate) -> @Objc2Runtime.Ptr = "CTRunDelegateGetRefCon"
 
 ///|
 extern "C" fn objc2_ffi_ct_text_tab_get_type_id() -> Int64 = "CTTextTabGetTypeID"
 
-///|
 /// Returns the CFType of the text tab object
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttexttabgettypeid()
 pub fn ct_text_tab_get_type_id() -> UInt64 {
-  objc2_ffi_ct_text_tab_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_ct_text_tab_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(options)
-extern "C" fn objc2_ffi_ct_text_tab_create(
-  alignment : Int32,
-  location : Double,
-  options : @CoreFoundation.CFDictionary,
-) -> CTTextTab = "CTTextTabCreate"
+extern "C" fn objc2_ffi_ct_text_tab_create(alignment : Int32, location : Double, options : @CoreFoundation.CFDictionary) -> CTTextTab = "CTTextTabCreate"
 
-///|
 /// Creates and initializes a new text tab.
 ///
 /// Parameters:
@@ -12767,18 +10254,12 @@ extern "C" fn objc2_ffi_ct_text_tab_create(
 /// Returns: The new CTTextTab.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttexttabcreate(_:_:_:)
-pub fn ct_text_tab_create(
-  alignment : Int32,
-  location : Double,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CTTextTab]? {
+pub fn ct_text_tab_create(alignment : Int32, location : Double, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTTextTab]? {
   let objc2_options_raw = match options {
     Some(v) => v
     None => @CoreFoundation.null_cfdictionary()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_ct_text_tab_create(alignment, location, objc2_options_raw),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_ct_text_tab_create(alignment, location, objc2_options_raw))
 }
 
 ///|
@@ -12809,11 +10290,8 @@ pub extern "C" fn ct_text_tab_get_location(tab : CTTextTab) -> Double = "CTTextT
 
 ///|
 #borrow(tab)
-extern "C" fn objc2_ffi_ct_text_tab_get_options(
-  tab : CTTextTab,
-) -> @CoreFoundation.CFDictionary = "CTTextTabGetOptions"
+extern "C" fn objc2_ffi_ct_text_tab_get_options(tab : CTTextTab) -> @CoreFoundation.CFDictionary = "CTTextTabGetOptions"
 
-///|
 /// Returns the dictionary of attributes associated with the tab.
 ///
 /// Parameters:
@@ -12824,9 +10302,7 @@ extern "C" fn objc2_ffi_ct_text_tab_get_options(
 ///             no dictionary is present.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttexttabgetoptions(_:)
-pub fn ct_text_tab_get_options(
-  tab : CTTextTab,
-) -> @CoreFoundation.CFDictionary? {
+pub fn ct_text_tab_get_options(tab : CTTextTab) -> @CoreFoundation.CFDictionary? {
   let objc2_r = objc2_ffi_ct_text_tab_get_options(tab)
   if @Objc2Runtime.cftype_is_null(objc2_r) {
     None
@@ -12838,7 +10314,6 @@ pub fn ct_text_tab_get_options(
 ///|
 extern "C" fn objc2_ffi_ct_get_core_text_version() -> Int32 = "CTGetCoreTextVersion"
 
-///|
 /// Returns the version of the CoreText framework.
 ///
 /// This function returns a number indicating the version of the
@@ -12859,8 +10334,8 @@ extern "C" fn objc2_ffi_ct_get_core_text_version() -> Int32 = "CTGetCoreTextVers
 /// Deprecated: macOS 11.0, iOS 14.0, tvOS 14.0, watchOS 7.0, visionOS 1.0 (at or below the minimum OS).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctgetcoretextversion()
-pub fn ct_get_core_text_version() -> UInt32 {
-  objc2_ffi_ct_get_core_text_version().reinterpret_as_uint()
+pub fn ct_get_core_text_version() -> UInt {
+  (objc2_ffi_ct_get_core_text_version()).reinterpret_as_uint()
 }
 
 ///|
@@ -12870,11 +10345,7 @@ pub fn ct_get_core_text_version() -> UInt32 {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontsymbolictrait
 pub fn k_ct_font_symbolic_trait() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontSymbolicTrait").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontSymbolicTrait").as_ptr()))
 }
 
 ///|
@@ -12884,11 +10355,7 @@ pub fn k_ct_font_symbolic_trait() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontweighttrait
 pub fn k_ct_font_weight_trait() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontWeightTrait").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontWeightTrait").as_ptr()))
 }
 
 ///|
@@ -12898,11 +10365,7 @@ pub fn k_ct_font_weight_trait() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontwidthtrait
 pub fn k_ct_font_width_trait() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontWidthTrait").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontWidthTrait").as_ptr()))
 }
 
 ///|
@@ -12912,11 +10375,7 @@ pub fn k_ct_font_width_trait() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontslanttrait
 pub fn k_ct_font_slant_trait() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontSlantTrait").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontSlantTrait").as_ptr()))
 }
 
 ///|
@@ -12926,11 +10385,7 @@ pub fn k_ct_font_slant_trait() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonturlattribute
 pub fn k_ct_font_url_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontURLAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontURLAttribute").as_ptr()))
 }
 
 ///|
@@ -12940,11 +10395,7 @@ pub fn k_ct_font_url_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontnameattribute
 pub fn k_ct_font_name_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontNameAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontNameAttribute").as_ptr()))
 }
 
 ///|
@@ -12954,11 +10405,7 @@ pub fn k_ct_font_name_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdisplaynameattribute
 pub fn k_ct_font_display_name_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDisplayNameAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDisplayNameAttribute").as_ptr()))
 }
 
 ///|
@@ -12968,11 +10415,7 @@ pub fn k_ct_font_display_name_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfamilynameattribute
 pub fn k_ct_font_family_name_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFamilyNameAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFamilyNameAttribute").as_ptr()))
 }
 
 ///|
@@ -12982,11 +10425,7 @@ pub fn k_ct_font_family_name_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontstylenameattribute
 pub fn k_ct_font_style_name_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontStyleNameAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontStyleNameAttribute").as_ptr()))
 }
 
 ///|
@@ -12996,11 +10435,7 @@ pub fn k_ct_font_style_name_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttraitsattribute
 pub fn k_ct_font_traits_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontTraitsAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontTraitsAttribute").as_ptr()))
 }
 
 ///|
@@ -13014,11 +10449,7 @@ pub fn k_ct_font_traits_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvariationattribute
 pub fn k_ct_font_variation_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVariationAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVariationAttribute").as_ptr()))
 }
 
 ///|
@@ -13030,11 +10461,7 @@ pub fn k_ct_font_variation_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvariationaxesattribute
 pub fn k_ct_font_variation_axes_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVariationAxesAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVariationAxesAttribute").as_ptr()))
 }
 
 ///|
@@ -13044,11 +10471,7 @@ pub fn k_ct_font_variation_axes_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontsizeattribute
 pub fn k_ct_font_size_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontSizeAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontSizeAttribute").as_ptr()))
 }
 
 ///|
@@ -13058,11 +10481,7 @@ pub fn k_ct_font_size_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmatrixattribute
 pub fn k_ct_font_matrix_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontMatrixAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontMatrixAttribute").as_ptr()))
 }
 
 ///|
@@ -13074,11 +10493,7 @@ pub fn k_ct_font_matrix_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontcascadelistattribute
 pub fn k_ct_font_cascade_list_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontCascadeListAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontCascadeListAttribute").as_ptr()))
 }
 
 ///|
@@ -13088,11 +10503,7 @@ pub fn k_ct_font_cascade_list_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontcharactersetattribute
 pub fn k_ct_font_character_set_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontCharacterSetAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontCharacterSetAttribute").as_ptr()))
 }
 
 ///|
@@ -13102,11 +10513,7 @@ pub fn k_ct_font_character_set_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontlanguagesattribute
 pub fn k_ct_font_languages_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontLanguagesAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontLanguagesAttribute").as_ptr()))
 }
 
 ///|
@@ -13116,11 +10523,7 @@ pub fn k_ct_font_languages_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontbaselineadjustattribute
 pub fn k_ct_font_baseline_adjust_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontBaselineAdjustAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontBaselineAdjustAttribute").as_ptr()))
 }
 
 ///|
@@ -13130,11 +10533,7 @@ pub fn k_ct_font_baseline_adjust_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmacintoshencodingsattribute
 pub fn k_ct_font_macintosh_encodings_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontMacintoshEncodingsAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontMacintoshEncodingsAttribute").as_ptr()))
 }
 
 ///|
@@ -13147,11 +10546,7 @@ pub fn k_ct_font_macintosh_encodings_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeaturesattribute
 pub fn k_ct_font_features_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeaturesAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeaturesAttribute").as_ptr()))
 }
 
 ///|
@@ -13169,11 +10564,7 @@ pub fn k_ct_font_features_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeaturesettingsattribute
 pub fn k_ct_font_feature_settings_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureSettingsAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureSettingsAttribute").as_ptr()))
 }
 
 ///|
@@ -13185,11 +10576,7 @@ pub fn k_ct_font_feature_settings_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfixedadvanceattribute
 pub fn k_ct_font_fixed_advance_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFixedAdvanceAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFixedAdvanceAttribute").as_ptr()))
 }
 
 ///|
@@ -13199,11 +10586,7 @@ pub fn k_ct_font_fixed_advance_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontorientationattribute
 pub fn k_ct_font_orientation_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontOrientationAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontOrientationAttribute").as_ptr()))
 }
 
 ///|
@@ -13213,11 +10596,7 @@ pub fn k_ct_font_orientation_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontformatattribute
 pub fn k_ct_font_format_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFormatAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFormatAttribute").as_ptr()))
 }
 
 ///|
@@ -13227,11 +10606,7 @@ pub fn k_ct_font_format_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontregistrationscopeattribute
 pub fn k_ct_font_registration_scope_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontRegistrationScopeAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontRegistrationScopeAttribute").as_ptr()))
 }
 
 ///|
@@ -13241,11 +10616,7 @@ pub fn k_ct_font_registration_scope_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontpriorityattribute
 pub fn k_ct_font_priority_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontPriorityAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontPriorityAttribute").as_ptr()))
 }
 
 ///|
@@ -13255,11 +10626,7 @@ pub fn k_ct_font_priority_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontenabledattribute
 pub fn k_ct_font_enabled_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontEnabledAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontEnabledAttribute").as_ptr()))
 }
 
 ///|
@@ -13269,11 +10636,7 @@ pub fn k_ct_font_enabled_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdownloadableattribute
 pub fn k_ct_font_downloadable_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDownloadableAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDownloadableAttribute").as_ptr()))
 }
 
 ///|
@@ -13283,11 +10646,7 @@ pub fn k_ct_font_downloadable_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdownloadedattribute
 pub fn k_ct_font_downloaded_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDownloadedAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDownloadedAttribute").as_ptr()))
 }
 
 ///|
@@ -13297,11 +10656,7 @@ pub fn k_ct_font_downloaded_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontopticalsizeattribute
 pub fn k_ct_font_optical_size_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontOpticalSizeAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontOpticalSizeAttribute").as_ptr()))
 }
 
 ///|
@@ -13311,91 +10666,55 @@ pub fn k_ct_font_optical_size_attribute() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptorlanguageattribute
 pub fn k_ct_font_descriptor_language_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorLanguageAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorLanguageAttribute").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptormatchingsourcedescriptor
 pub fn k_ct_font_descriptor_matching_source_descriptor() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingSourceDescriptor").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingSourceDescriptor").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptormatchingdescriptors
 pub fn k_ct_font_descriptor_matching_descriptors() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingDescriptors").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingDescriptors").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptormatchingresult
 pub fn k_ct_font_descriptor_matching_result() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingResult").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingResult").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptormatchingpercentage
 pub fn k_ct_font_descriptor_matching_percentage() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingPercentage").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingPercentage").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptormatchingcurrentassetsize
 pub fn k_ct_font_descriptor_matching_current_asset_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingCurrentAssetSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingCurrentAssetSize").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptormatchingtotaldownloadedsize
 pub fn k_ct_font_descriptor_matching_total_downloaded_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingTotalDownloadedSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingTotalDownloadedSize").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptormatchingtotalassetsize
 pub fn k_ct_font_descriptor_matching_total_asset_size() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingTotalAssetSize").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingTotalAssetSize").as_ptr()))
 }
 
 ///|
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptormatchingerror
 pub fn k_ct_font_descriptor_matching_error() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingError").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptorMatchingError").as_ptr()))
 }
 
 ///|
@@ -13403,11 +10722,7 @@ pub fn k_ct_font_descriptor_matching_error() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontcopyrightnamekey
 pub fn k_ct_font_copyright_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontCopyrightNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontCopyrightNameKey").as_ptr()))
 }
 
 ///|
@@ -13415,11 +10730,7 @@ pub fn k_ct_font_copyright_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfamilynamekey
 pub fn k_ct_font_family_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFamilyNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFamilyNameKey").as_ptr()))
 }
 
 ///|
@@ -13427,11 +10738,7 @@ pub fn k_ct_font_family_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontsubfamilynamekey
 pub fn k_ct_font_sub_family_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontSubFamilyNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontSubFamilyNameKey").as_ptr()))
 }
 
 ///|
@@ -13439,11 +10746,7 @@ pub fn k_ct_font_sub_family_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontstylenamekey
 pub fn k_ct_font_style_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontStyleNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontStyleNameKey").as_ptr()))
 }
 
 ///|
@@ -13454,11 +10757,7 @@ pub fn k_ct_font_style_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontuniquenamekey
 pub fn k_ct_font_unique_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontUniqueNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontUniqueNameKey").as_ptr()))
 }
 
 ///|
@@ -13466,11 +10765,7 @@ pub fn k_ct_font_unique_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfullnamekey
 pub fn k_ct_font_full_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFullNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFullNameKey").as_ptr()))
 }
 
 ///|
@@ -13478,11 +10773,7 @@ pub fn k_ct_font_full_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontversionnamekey
 pub fn k_ct_font_version_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVersionNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVersionNameKey").as_ptr()))
 }
 
 ///|
@@ -13490,11 +10781,7 @@ pub fn k_ct_font_version_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontpostscriptnamekey
 pub fn k_ct_font_post_script_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontPostScriptNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontPostScriptNameKey").as_ptr()))
 }
 
 ///|
@@ -13502,11 +10789,7 @@ pub fn k_ct_font_post_script_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfonttrademarknamekey
 pub fn k_ct_font_trademark_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontTrademarkNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontTrademarkNameKey").as_ptr()))
 }
 
 ///|
@@ -13514,11 +10797,7 @@ pub fn k_ct_font_trademark_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmanufacturernamekey
 pub fn k_ct_font_manufacturer_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontManufacturerNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontManufacturerNameKey").as_ptr()))
 }
 
 ///|
@@ -13526,11 +10805,7 @@ pub fn k_ct_font_manufacturer_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdesignernamekey
 pub fn k_ct_font_designer_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDesignerNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDesignerNameKey").as_ptr()))
 }
 
 ///|
@@ -13538,11 +10813,7 @@ pub fn k_ct_font_designer_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdescriptionnamekey
 pub fn k_ct_font_description_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDescriptionNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDescriptionNameKey").as_ptr()))
 }
 
 ///|
@@ -13550,11 +10821,7 @@ pub fn k_ct_font_description_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvendorurlnamekey
 pub fn k_ct_font_vendor_url_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVendorURLNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVendorURLNameKey").as_ptr()))
 }
 
 ///|
@@ -13562,11 +10829,7 @@ pub fn k_ct_font_vendor_url_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontdesignerurlnamekey
 pub fn k_ct_font_designer_url_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontDesignerURLNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontDesignerURLNameKey").as_ptr()))
 }
 
 ///|
@@ -13574,11 +10837,7 @@ pub fn k_ct_font_designer_url_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontlicensenamekey
 pub fn k_ct_font_license_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontLicenseNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontLicenseNameKey").as_ptr()))
 }
 
 ///|
@@ -13586,11 +10845,7 @@ pub fn k_ct_font_license_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontlicenseurlnamekey
 pub fn k_ct_font_license_url_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontLicenseURLNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontLicenseURLNameKey").as_ptr()))
 }
 
 ///|
@@ -13598,11 +10853,7 @@ pub fn k_ct_font_license_url_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontsampletextnamekey
 pub fn k_ct_font_sample_text_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontSampleTextNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontSampleTextNameKey").as_ptr()))
 }
 
 ///|
@@ -13610,11 +10861,7 @@ pub fn k_ct_font_sample_text_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontpostscriptcidnamekey
 pub fn k_ct_font_post_script_cid_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontPostScriptCIDNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontPostScriptCIDNameKey").as_ptr()))
 }
 
 ///|
@@ -13624,11 +10871,7 @@ pub fn k_ct_font_post_script_cid_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvariationaxisidentifierkey
 pub fn k_ct_font_variation_axis_identifier_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVariationAxisIdentifierKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVariationAxisIdentifierKey").as_ptr()))
 }
 
 ///|
@@ -13638,11 +10881,7 @@ pub fn k_ct_font_variation_axis_identifier_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvariationaxisminimumvaluekey
 pub fn k_ct_font_variation_axis_minimum_value_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVariationAxisMinimumValueKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVariationAxisMinimumValueKey").as_ptr()))
 }
 
 ///|
@@ -13652,11 +10891,7 @@ pub fn k_ct_font_variation_axis_minimum_value_key() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvariationaxismaximumvaluekey
 pub fn k_ct_font_variation_axis_maximum_value_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVariationAxisMaximumValueKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVariationAxisMaximumValueKey").as_ptr()))
 }
 
 ///|
@@ -13666,11 +10901,7 @@ pub fn k_ct_font_variation_axis_maximum_value_key() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvariationaxisdefaultvaluekey
 pub fn k_ct_font_variation_axis_default_value_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVariationAxisDefaultValueKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVariationAxisDefaultValueKey").as_ptr()))
 }
 
 ///|
@@ -13680,11 +10911,7 @@ pub fn k_ct_font_variation_axis_default_value_key() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvariationaxisnamekey
 pub fn k_ct_font_variation_axis_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVariationAxisNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVariationAxisNameKey").as_ptr()))
 }
 
 ///|
@@ -13694,11 +10921,7 @@ pub fn k_ct_font_variation_axis_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontvariationaxishiddenkey
 pub fn k_ct_font_variation_axis_hidden_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontVariationAxisHiddenKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontVariationAxisHiddenKey").as_ptr()))
 }
 
 ///|
@@ -13708,11 +10931,7 @@ pub fn k_ct_font_variation_axis_hidden_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontopentypefeaturetag
 pub fn k_ct_font_open_type_feature_tag() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontOpenTypeFeatureTag").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontOpenTypeFeatureTag").as_ptr()))
 }
 
 ///|
@@ -13722,11 +10941,7 @@ pub fn k_ct_font_open_type_feature_tag() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontopentypefeaturevalue
 pub fn k_ct_font_open_type_feature_value() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontOpenTypeFeatureValue").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontOpenTypeFeatureValue").as_ptr()))
 }
 
 ///|
@@ -13736,11 +10951,7 @@ pub fn k_ct_font_open_type_feature_value() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeaturetypeidentifierkey
 pub fn k_ct_font_feature_type_identifier_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureTypeIdentifierKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureTypeIdentifierKey").as_ptr()))
 }
 
 ///|
@@ -13750,11 +10961,7 @@ pub fn k_ct_font_feature_type_identifier_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeaturetypenamekey
 pub fn k_ct_font_feature_type_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureTypeNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureTypeNameKey").as_ptr()))
 }
 
 ///|
@@ -13764,11 +10971,7 @@ pub fn k_ct_font_feature_type_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeaturetypeexclusivekey
 pub fn k_ct_font_feature_type_exclusive_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureTypeExclusiveKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureTypeExclusiveKey").as_ptr()))
 }
 
 ///|
@@ -13778,11 +10981,7 @@ pub fn k_ct_font_feature_type_exclusive_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeaturetypeselectorskey
 pub fn k_ct_font_feature_type_selectors_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureTypeSelectorsKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureTypeSelectorsKey").as_ptr()))
 }
 
 ///|
@@ -13792,11 +10991,7 @@ pub fn k_ct_font_feature_type_selectors_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeatureselectoridentifierkey
 pub fn k_ct_font_feature_selector_identifier_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureSelectorIdentifierKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureSelectorIdentifierKey").as_ptr()))
 }
 
 ///|
@@ -13806,11 +11001,7 @@ pub fn k_ct_font_feature_selector_identifier_key() -> @CoreFoundation.CFString? 
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeatureselectornamekey
 pub fn k_ct_font_feature_selector_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureSelectorNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureSelectorNameKey").as_ptr()))
 }
 
 ///|
@@ -13820,11 +11011,7 @@ pub fn k_ct_font_feature_selector_name_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeatureselectordefaultkey
 pub fn k_ct_font_feature_selector_default_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureSelectorDefaultKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureSelectorDefaultKey").as_ptr()))
 }
 
 ///|
@@ -13834,11 +11021,7 @@ pub fn k_ct_font_feature_selector_default_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeatureselectorsettingkey
 pub fn k_ct_font_feature_selector_setting_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureSelectorSettingKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureSelectorSettingKey").as_ptr()))
 }
 
 ///|
@@ -13848,11 +11031,7 @@ pub fn k_ct_font_feature_selector_setting_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeaturesampletextkey
 pub fn k_ct_font_feature_sample_text_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureSampleTextKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureSampleTextKey").as_ptr()))
 }
 
 ///|
@@ -13862,11 +11041,7 @@ pub fn k_ct_font_feature_sample_text_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontfeaturetooltiptextkey
 pub fn k_ct_font_feature_tooltip_text_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontFeatureTooltipTextKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontFeatureTooltipTextKey").as_ptr()))
 }
 
 ///|
@@ -13876,11 +11051,7 @@ pub fn k_ct_font_feature_tooltip_text_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineclassroman
 pub fn k_ct_baseline_class_roman() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineClassRoman").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineClassRoman").as_ptr()))
 }
 
 ///|
@@ -13890,11 +11061,7 @@ pub fn k_ct_baseline_class_roman() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineclassideographiccentered
 pub fn k_ct_baseline_class_ideographic_centered() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineClassIdeographicCentered").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineClassIdeographicCentered").as_ptr()))
 }
 
 ///|
@@ -13904,11 +11071,7 @@ pub fn k_ct_baseline_class_ideographic_centered() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineclassideographiclow
 pub fn k_ct_baseline_class_ideographic_low() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineClassIdeographicLow").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineClassIdeographicLow").as_ptr()))
 }
 
 ///|
@@ -13918,11 +11081,7 @@ pub fn k_ct_baseline_class_ideographic_low() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineclassideographichigh
 pub fn k_ct_baseline_class_ideographic_high() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineClassIdeographicHigh").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineClassIdeographicHigh").as_ptr()))
 }
 
 ///|
@@ -13932,11 +11091,7 @@ pub fn k_ct_baseline_class_ideographic_high() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineclasshanging
 pub fn k_ct_baseline_class_hanging() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineClassHanging").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineClassHanging").as_ptr()))
 }
 
 ///|
@@ -13946,11 +11101,7 @@ pub fn k_ct_baseline_class_hanging() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineclassmath
 pub fn k_ct_baseline_class_math() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineClassMath").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineClassMath").as_ptr()))
 }
 
 ///|
@@ -13960,11 +11111,7 @@ pub fn k_ct_baseline_class_math() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselinereferencefont
 pub fn k_ct_baseline_reference_font() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineReferenceFont").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineReferenceFont").as_ptr()))
 }
 
 ///|
@@ -13974,11 +11121,7 @@ pub fn k_ct_baseline_reference_font() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineoriginalfont
 pub fn k_ct_baseline_original_font() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineOriginalFont").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineOriginalFont").as_ptr()))
 }
 
 ///|
@@ -13988,11 +11131,7 @@ pub fn k_ct_baseline_original_font() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontcollectionremoveduplicatesoption
 pub fn k_ct_font_collection_remove_duplicates_option() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontCollectionRemoveDuplicatesOption").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontCollectionRemoveDuplicatesOption").as_ptr()))
 }
 
 ///|
@@ -14002,11 +11141,7 @@ pub fn k_ct_font_collection_remove_duplicates_option() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontcollectionincludedisabledfontsoption
 pub fn k_ct_font_collection_include_disabled_fonts_option() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontCollectionIncludeDisabledFontsOption").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontCollectionIncludeDisabledFontsOption").as_ptr()))
 }
 
 ///|
@@ -14016,11 +11151,7 @@ pub fn k_ct_font_collection_include_disabled_fonts_option() -> @CoreFoundation.C
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontcollectiondisallowautoactivationoption
 pub fn k_ct_font_collection_disallow_auto_activation_option() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontCollectionDisallowAutoActivationOption").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontCollectionDisallowAutoActivationOption").as_ptr()))
 }
 
 ///|
@@ -14030,11 +11161,7 @@ pub fn k_ct_font_collection_disallow_auto_activation_option() -> @CoreFoundation
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmanagererrordomain
 pub fn k_ct_font_manager_error_domain() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontManagerErrorDomain").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontManagerErrorDomain").as_ptr()))
 }
 
 ///|
@@ -14044,11 +11171,7 @@ pub fn k_ct_font_manager_error_domain() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmanagererrorfonturlskey
 pub fn k_ct_font_manager_error_font_urls_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontManagerErrorFontURLsKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontManagerErrorFontURLsKey").as_ptr()))
 }
 
 ///|
@@ -14058,11 +11181,7 @@ pub fn k_ct_font_manager_error_font_urls_key() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmanagererrorfontdescriptorskey
 pub fn k_ct_font_manager_error_font_descriptors_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontManagerErrorFontDescriptorsKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontManagerErrorFontDescriptorsKey").as_ptr()))
 }
 
 ///|
@@ -14072,11 +11191,7 @@ pub fn k_ct_font_manager_error_font_descriptors_key() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmanagererrorfontassetnamekey
 pub fn k_ct_font_manager_error_font_asset_name_key() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontManagerErrorFontAssetNameKey").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontManagerErrorFontAssetNameKey").as_ptr()))
 }
 
 ///|
@@ -14086,11 +11201,7 @@ pub fn k_ct_font_manager_error_font_asset_name_key() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontregistrationuserinfoattribute
 pub fn k_ct_font_registration_user_info_attribute() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontRegistrationUserInfoAttribute").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontRegistrationUserInfoAttribute").as_ptr()))
 }
 
 ///|
@@ -14100,11 +11211,7 @@ pub fn k_ct_font_registration_user_info_attribute() -> @CoreFoundation.CFString?
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmanagerbundleidentifier
 pub fn k_ct_font_manager_bundle_identifier() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontManagerBundleIdentifier").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontManagerBundleIdentifier").as_ptr()))
 }
 
 ///|
@@ -14118,13 +11225,7 @@ pub fn k_ct_font_manager_bundle_identifier() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontmanagerregisteredfontschangednotification
 pub fn k_ct_font_manager_registered_fonts_changed_notification() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(
-        b"kCTFontManagerRegisteredFontsChangedNotification",
-      ).as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontManagerRegisteredFontsChangedNotification").as_ptr()))
 }
 
 ///|
@@ -14139,11 +11240,7 @@ pub fn k_ct_font_manager_registered_fonts_changed_notification() -> @CoreFoundat
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctframeprogressionattributename
 pub fn k_ct_frame_progression_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFrameProgressionAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFrameProgressionAttributeName").as_ptr()))
 }
 
 ///|
@@ -14157,11 +11254,7 @@ pub fn k_ct_frame_progression_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctframepathfillruleattributename
 pub fn k_ct_frame_path_fill_rule_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFramePathFillRuleAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFramePathFillRuleAttributeName").as_ptr()))
 }
 
 ///|
@@ -14175,11 +11268,7 @@ pub fn k_ct_frame_path_fill_rule_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctframepathwidthattributename
 pub fn k_ct_frame_path_width_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFramePathWidthAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFramePathWidthAttributeName").as_ptr()))
 }
 
 ///|
@@ -14193,11 +11282,7 @@ pub fn k_ct_frame_path_width_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctframeclippingpathsattributename
 pub fn k_ct_frame_clipping_paths_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFrameClippingPathsAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFrameClippingPathsAttributeName").as_ptr()))
 }
 
 ///|
@@ -14210,11 +11295,7 @@ pub fn k_ct_frame_clipping_paths_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctframepathclippingpathattributename
 pub fn k_ct_frame_path_clipping_path_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFramePathClippingPathAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFramePathClippingPathAttributeName").as_ptr()))
 }
 
 ///|
@@ -14228,11 +11309,7 @@ pub fn k_ct_frame_path_clipping_path_attribute_name() -> @CoreFoundation.CFStrin
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kcttypesetteroptionallowunboundedlayout
 pub fn k_ct_typesetter_option_allow_unbounded_layout() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTTypesetterOptionAllowUnboundedLayout").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTTypesetterOptionAllowUnboundedLayout").as_ptr()))
 }
 
 ///|
@@ -14246,11 +11323,7 @@ pub fn k_ct_typesetter_option_allow_unbounded_layout() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kcttypesetteroptiondisablebidiprocessing
 pub fn k_ct_typesetter_option_disable_bidi_processing() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTTypesetterOptionDisableBidiProcessing").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTTypesetterOptionDisableBidiProcessing").as_ptr()))
 }
 
 ///|
@@ -14263,11 +11336,7 @@ pub fn k_ct_typesetter_option_disable_bidi_processing() -> @CoreFoundation.CFStr
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kcttypesetteroptionforcedembeddinglevel
 pub fn k_ct_typesetter_option_forced_embedding_level() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTTypesetterOptionForcedEmbeddingLevel").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTTypesetterOptionForcedEmbeddingLevel").as_ptr()))
 }
 
 ///|
@@ -14277,11 +11346,7 @@ pub fn k_ct_typesetter_option_forced_embedding_level() -> @CoreFoundation.CFStri
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctrubyannotationsizefactorattributename
 pub fn k_ct_ruby_annotation_size_factor_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTRubyAnnotationSizeFactorAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTRubyAnnotationSizeFactorAttributeName").as_ptr()))
 }
 
 ///|
@@ -14294,11 +11359,7 @@ pub fn k_ct_ruby_annotation_size_factor_attribute_name() -> @CoreFoundation.CFSt
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctrubyannotationscaletofitattributename
 pub fn k_ct_ruby_annotation_scale_to_fit_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTRubyAnnotationScaleToFitAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTRubyAnnotationScaleToFitAttributeName").as_ptr()))
 }
 
 ///|
@@ -14308,11 +11369,7 @@ pub fn k_ct_ruby_annotation_scale_to_fit_attribute_name() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctfontattributename
 pub fn k_ct_font_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTFontAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTFontAttributeName").as_ptr()))
 }
 
 ///|
@@ -14330,11 +11387,7 @@ pub fn k_ct_font_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctforegroundcolorfromcontextattributename
 pub fn k_ct_foreground_color_from_context_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTForegroundColorFromContextAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTForegroundColorFromContextAttributeName").as_ptr()))
 }
 
 ///|
@@ -14354,11 +11407,7 @@ pub fn k_ct_foreground_color_from_context_attribute_name() -> @CoreFoundation.CF
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctkernattributename
 pub fn k_ct_kern_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTKernAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTKernAttributeName").as_ptr()))
 }
 
 ///|
@@ -14384,11 +11433,7 @@ pub fn k_ct_kern_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kcttrackingattributename
 pub fn k_ct_tracking_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTTrackingAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTTrackingAttributeName").as_ptr()))
 }
 
 ///|
@@ -14407,11 +11452,7 @@ pub fn k_ct_tracking_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctligatureattributename
 pub fn k_ct_ligature_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTLigatureAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTLigatureAttributeName").as_ptr()))
 }
 
 ///|
@@ -14421,11 +11462,7 @@ pub fn k_ct_ligature_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctforegroundcolorattributename
 pub fn k_ct_foreground_color_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTForegroundColorAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTForegroundColorAttributeName").as_ptr()))
 }
 
 ///|
@@ -14435,11 +11472,7 @@ pub fn k_ct_foreground_color_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbackgroundcolorattributename
 pub fn k_ct_background_color_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBackgroundColorAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBackgroundColorAttributeName").as_ptr()))
 }
 
 ///|
@@ -14455,11 +11488,7 @@ pub fn k_ct_background_color_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctparagraphstyleattributename
 pub fn k_ct_paragraph_style_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTParagraphStyleAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTParagraphStyleAttributeName").as_ptr()))
 }
 
 ///|
@@ -14474,11 +11503,7 @@ pub fn k_ct_paragraph_style_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctstrokewidthattributename
 pub fn k_ct_stroke_width_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTStrokeWidthAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTStrokeWidthAttributeName").as_ptr()))
 }
 
 ///|
@@ -14488,11 +11513,7 @@ pub fn k_ct_stroke_width_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctstrokecolorattributename
 pub fn k_ct_stroke_color_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTStrokeColorAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTStrokeColorAttributeName").as_ptr()))
 }
 
 ///|
@@ -14508,11 +11529,7 @@ pub fn k_ct_stroke_color_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctunderlinestyleattributename
 pub fn k_ct_underline_style_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTUnderlineStyleAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTUnderlineStyleAttributeName").as_ptr()))
 }
 
 ///|
@@ -14524,11 +11541,7 @@ pub fn k_ct_underline_style_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctsuperscriptattributename
 pub fn k_ct_superscript_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTSuperscriptAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTSuperscriptAttributeName").as_ptr()))
 }
 
 ///|
@@ -14538,11 +11551,7 @@ pub fn k_ct_superscript_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctunderlinecolorattributename
 pub fn k_ct_underline_color_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTUnderlineColorAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTUnderlineColorAttributeName").as_ptr()))
 }
 
 ///|
@@ -14554,11 +11563,7 @@ pub fn k_ct_underline_color_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctverticalformsattributename
 pub fn k_ct_vertical_forms_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTVerticalFormsAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTVerticalFormsAttributeName").as_ptr()))
 }
 
 ///|
@@ -14572,11 +11577,7 @@ pub fn k_ct_vertical_forms_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kcthorizontalinverticalformsattributename
 pub fn k_ct_horizontal_in_vertical_forms_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTHorizontalInVerticalFormsAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTHorizontalInVerticalFormsAttributeName").as_ptr()))
 }
 
 ///|
@@ -14590,11 +11591,7 @@ pub fn k_ct_horizontal_in_vertical_forms_attribute_name() -> @CoreFoundation.CFS
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctglyphinfoattributename
 pub fn k_ct_glyph_info_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTGlyphInfoAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTGlyphInfoAttributeName").as_ptr()))
 }
 
 ///|
@@ -14607,11 +11604,7 @@ pub fn k_ct_glyph_info_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctcharactershapeattributename
 pub fn k_ct_character_shape_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTCharacterShapeAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTCharacterShapeAttributeName").as_ptr()))
 }
 
 ///|
@@ -14624,11 +11617,7 @@ pub fn k_ct_character_shape_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctlanguageattributename
 pub fn k_ct_language_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTLanguageAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTLanguageAttributeName").as_ptr()))
 }
 
 ///|
@@ -14647,11 +11636,7 @@ pub fn k_ct_language_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctrundelegateattributename
 pub fn k_ct_run_delegate_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTRunDelegateAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTRunDelegateAttributeName").as_ptr()))
 }
 
 ///|
@@ -14671,11 +11656,7 @@ pub fn k_ct_run_delegate_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineclassattributename
 pub fn k_ct_baseline_class_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineClassAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineClassAttributeName").as_ptr()))
 }
 
 ///|
@@ -14697,11 +11678,7 @@ pub fn k_ct_baseline_class_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineinfoattributename
 pub fn k_ct_baseline_info_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineInfoAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineInfoAttributeName").as_ptr()))
 }
 
 ///|
@@ -14725,11 +11702,7 @@ pub fn k_ct_baseline_info_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselinereferenceinfoattributename
 pub fn k_ct_baseline_reference_info_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineReferenceInfoAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineReferenceInfoAttributeName").as_ptr()))
 }
 
 ///|
@@ -14747,11 +11720,7 @@ pub fn k_ct_baseline_reference_info_attribute_name() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctbaselineoffsetattributename
 pub fn k_ct_baseline_offset_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTBaselineOffsetAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTBaselineOffsetAttributeName").as_ptr()))
 }
 
 ///|
@@ -14781,11 +11750,7 @@ pub fn k_ct_baseline_offset_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctwritingdirectionattributename
 pub fn k_ct_writing_direction_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTWritingDirectionAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTWritingDirectionAttributeName").as_ptr()))
 }
 
 ///|
@@ -14796,11 +11761,7 @@ pub fn k_ct_writing_direction_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctrubyannotationattributename
 pub fn k_ct_ruby_annotation_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTRubyAnnotationAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTRubyAnnotationAttributeName").as_ptr()))
 }
 
 ///|
@@ -14812,11 +11773,7 @@ pub fn k_ct_ruby_annotation_attribute_name() -> @CoreFoundation.CFString? {
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kctadaptiveimageproviderattributename
 pub fn k_ct_adaptive_image_provider_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTAdaptiveImageProviderAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTAdaptiveImageProviderAttributeName").as_ptr()))
 }
 
 ///|
@@ -14831,121 +11788,72 @@ pub fn k_ct_adaptive_image_provider_attribute_name() -> @CoreFoundation.CFString
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/kcttabcolumnterminatorsattributename
 pub fn k_ct_tab_column_terminators_attribute_name() -> @CoreFoundation.CFString? {
-  @CoreFoundation.adopt_cfstring(
-    @CoreFoundation.CFString::from_ptr(
-      @Objc2Runtime.symbol_cf(b"kCTTabColumnTerminatorsAttributeName").as_ptr(),
-    ),
-  )
+  @CoreFoundation.adopt_cfstring(@CoreFoundation.CFString::from_ptr(@Objc2Runtime.symbol_cf(b"kCTTabColumnTerminatorsAttributeName").as_ptr()))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_bool_of_u32_oCFDictionary_ffi(
-  invoke : FuncRef[
-    (
-      (UInt32, @CoreFoundation.CFDictionary) -> Bool,
-      UInt32,
-      @CoreFoundation.CFDictionary,
-    ) -> Int32,
-  ],
-  closure : (UInt32, @CoreFoundation.CFDictionary) -> Bool,
+  invoke : FuncRef[(((UInt, @CoreFoundation.CFDictionary) -> Bool), UInt, @CoreFoundation.CFDictionary) -> Int],
+  closure : (UInt, @CoreFoundation.CFDictionary) -> Bool,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_text_blk_bool_of_u32_oCFDictionary"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_bool_of_u32_oCFDictionary(
-  f : (UInt32, @CoreFoundation.CFDictionary) -> Bool,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_bool_of_u32_oCFDictionary_ffi(
-      fn(g, x0, x1) { if g(x0, x1) { 1 } else { 0 } },
-      f,
-    ),
-  )
+fn objc2_blk_bool_of_u32_oCFDictionary(f : (UInt, @CoreFoundation.CFDictionary) -> Bool) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_bool_of_u32_oCFDictionary_ffi(fn(g, x0, x1) { if g(x0, x1) { 1 } else { 0 } }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_bool_of_oCFArray_bool_ffi(
-  invoke : FuncRef[
-    ((@CoreFoundation.CFArray, Bool) -> Bool, @CoreFoundation.CFArray, Int32) -> Int32,
-  ],
+  invoke : FuncRef[(((@CoreFoundation.CFArray, Bool) -> Bool), @CoreFoundation.CFArray, Int) -> Int],
   closure : (@CoreFoundation.CFArray, Bool) -> Bool,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_text_blk_bool_of_oCFArray_bool"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_bool_of_oCFArray_bool(
-  f : (@CoreFoundation.CFArray, Bool) -> Bool,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_bool_of_oCFArray_bool_ffi(
-      fn(g, x0, x1) { if g(x0, x1 != 0) { 1 } else { 0 } },
-      f,
-    ),
-  )
+fn objc2_blk_bool_of_oCFArray_bool(f : (@CoreFoundation.CFArray, Bool) -> Bool) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_bool_of_oCFArray_bool_ffi(fn(g, x0, x1) { if g(x0, (x1 != 0)) { 1 } else { 0 } }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_oCFArray_ffi(
-  invoke : FuncRef[
-    ((@CoreFoundation.CFArray) -> Unit, @CoreFoundation.CFArray) -> Unit,
-  ],
+  invoke : FuncRef[(((@CoreFoundation.CFArray) -> Unit), @CoreFoundation.CFArray) -> Unit],
   closure : (@CoreFoundation.CFArray) -> Unit,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_text_blk_v_of_oCFArray"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_oCFArray(
-  f : (@CoreFoundation.CFArray) -> Unit,
-) -> @Objc2Runtime.Block? {
+fn objc2_blk_v_of_oCFArray(f : (@CoreFoundation.CFArray) -> Unit) -> @Objc2Runtime.Block? {
   @Objc2Runtime.adopt_block(objc2_blk_v_of_oCFArray_ffi(fn(g, x0) { g(x0) }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_oCFArray_of_oCFDictionary_i32_ffi(
-  invoke : FuncRef[
-    (
-      (@CoreFoundation.CFDictionary, Int32) -> @CoreFoundation.CFArray,
-      @CoreFoundation.CFDictionary,
-      Int32,
-    ) -> @CoreFoundation.CFArray,
-  ],
-  closure : (@CoreFoundation.CFDictionary, Int32) -> @CoreFoundation.CFArray,
+  invoke : FuncRef[(((@CoreFoundation.CFDictionary, Int) -> @CoreFoundation.CFArray), @CoreFoundation.CFDictionary, Int) -> @CoreFoundation.CFArray],
+  closure : (@CoreFoundation.CFDictionary, Int) -> @CoreFoundation.CFArray,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_text_blk_oCFArray_of_oCFDictionary_i32"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_oCFArray_of_oCFDictionary_i32(
-  f : (@CoreFoundation.CFDictionary, Int32) -> @CoreFoundation.CFArray,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_oCFArray_of_oCFDictionary_i32_ffi(fn(g, x0, x1) { g(x0, x1) }, f),
-  )
+fn objc2_blk_oCFArray_of_oCFDictionary_i32(f : (@CoreFoundation.CFDictionary, Int) -> @CoreFoundation.CFArray) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_oCFArray_of_oCFDictionary_i32_ffi(fn(g, x0, x1) { g(x0, x1) }, f))
 }
 
 ///|
 #borrow(closure)
 extern "C" fn objc2_blk_v_of_f64_i64_bool_stop_ffi(
-  invoke : FuncRef[
-    ((Double, Int64, Bool) -> Bool, Double, Int64, Int32) -> Int32,
-  ],
+  invoke : FuncRef[(((Double, Int64, Bool) -> Bool), Double, Int64, Int) -> Int],
   closure : (Double, Int64, Bool) -> Bool,
 ) -> @Objc2Runtime.NullableObject = "objc2_core_text_blk_v_of_f64_i64_bool_stop"
 
 ///|
 /// Block builder (generated shape; runs on the invoking thread).
-fn objc2_blk_v_of_f64_i64_bool_stop(
-  f : (Double, Int64, Bool) -> Bool,
-) -> @Objc2Runtime.Block? {
-  @Objc2Runtime.adopt_block(
-    objc2_blk_v_of_f64_i64_bool_stop_ffi(
-      fn(g, x0, x1, x2) { if g(x0, x1, x2 != 0) { 1 } else { 0 } },
-      f,
-    ),
-  )
+fn objc2_blk_v_of_f64_i64_bool_stop(f : (Double, Int64, Bool) -> Bool) -> @Objc2Runtime.Block? {
+  @Objc2Runtime.adopt_block(objc2_blk_v_of_f64_i64_bool_stop_ffi(fn(g, x0, x1, x2) { if g(x0, x1, (x2 != 0)) { 1 } else { 0 } }, f))
 }
 
 ///|
@@ -14967,10 +11875,7 @@ fn objc2_blk_v_of_f64_i64_bool_stop(
 /// kCTFontVariationAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithattributes(_:_:)
-pub fn[S : @CoreFoundation.AsCFDictionary] CTFontDescriptor::create_copy_with_attributes(
-  self : CTFontDescriptor,
-  attributes : S,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn[S : @CoreFoundation.AsCFDictionary] CTFontDescriptor::create_copy_with_attributes(self : CTFontDescriptor, attributes : S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   let attributes = attributes.as_cfdictionary()
   ct_font_descriptor_create_copy_with_attributes(self, attributes)
 }
@@ -14989,10 +11894,7 @@ pub fn[S : @CoreFoundation.AsCFDictionary] CTFontDescriptor::create_copy_with_at
 /// Returns: Returns a new font reference with the original traits in the given family, or NULL if none found in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithfamily(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::create_copy_with_family(
-  self : CTFontDescriptor,
-  family : S,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::create_copy_with_family(self : CTFontDescriptor, family : S) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   let family = family.as_cfstring()
   ct_font_descriptor_create_copy_with_family(self, family)
 }
@@ -15014,14 +11916,8 @@ pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::create_copy_with_family
 /// Returns: Returns a new font descriptor reference in the same family with the given symbolic traits, or NULL if none found in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithsymbolictraits(_:_:_:)
-pub fn CTFontDescriptor::create_copy_with_symbolic_traits(
-  self : CTFontDescriptor,
-  sym_trait_value : @Objc2Runtime.Bitflags[CTFontSymbolicTraits],
-  sym_trait_mask : @Objc2Runtime.Bitflags[CTFontSymbolicTraits],
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
-  ct_font_descriptor_create_copy_with_symbolic_traits(
-    self, sym_trait_value, sym_trait_mask,
-  )
+pub fn CTFontDescriptor::create_copy_with_symbolic_traits(self : CTFontDescriptor, sym_trait_value : @Objc2Runtime.Bitflags[CTFontSymbolicTraits], sym_trait_mask : @Objc2Runtime.Bitflags[CTFontSymbolicTraits]) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+  ct_font_descriptor_create_copy_with_symbolic_traits(self, sym_trait_value, sym_trait_mask)
 }
 
 ///|
@@ -15045,14 +11941,8 @@ pub fn CTFontDescriptor::create_copy_with_symbolic_traits(
 /// kCTFontVariationAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithvariation(_:_:_:)
-pub fn CTFontDescriptor::create_copy_with_variation(
-  self : CTFontDescriptor,
-  variation_identifier : @CoreFoundation.CFNumber,
-  variation_value : Double,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
-  ct_font_descriptor_create_copy_with_variation(
-    self, variation_identifier, variation_value,
-  )
+pub fn CTFontDescriptor::create_copy_with_variation(self : CTFontDescriptor, variation_identifier : @CoreFoundation.CFNumber, variation_value : Double) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+  ct_font_descriptor_create_copy_with_variation(self, variation_identifier, variation_value)
 }
 
 ///|
@@ -15077,14 +11967,8 @@ pub fn CTFontDescriptor::create_copy_with_variation(
 /// kCTFontFeatureSettingsAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatecopywithfeature(_:_:_:)
-pub fn CTFontDescriptor::create_copy_with_feature(
-  self : CTFontDescriptor,
-  feature_type_identifier : @CoreFoundation.CFNumber,
-  feature_selector_identifier : @CoreFoundation.CFNumber,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
-  ct_font_descriptor_create_copy_with_feature(
-    self, feature_type_identifier, feature_selector_identifier,
-  )
+pub fn CTFontDescriptor::create_copy_with_feature(self : CTFontDescriptor, feature_type_identifier : @CoreFoundation.CFNumber, feature_selector_identifier : @CoreFoundation.CFNumber) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+  ct_font_descriptor_create_copy_with_feature(self, feature_type_identifier, feature_selector_identifier)
 }
 
 ///|
@@ -15101,13 +11985,8 @@ pub fn CTFontDescriptor::create_copy_with_feature(
 /// Returns: This function returns a retained array of normalized font descriptors matching the attributes present in descriptor. If descriptor itself is normalized then the array will contain only one item, the original descriptor.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatematchingfontdescriptors(_:_:)
-pub fn CTFontDescriptor::create_matching_font_descriptors(
-  self : CTFontDescriptor,
-  mandatory_attributes : @CoreFoundation.CFSet?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  ct_font_descriptor_create_matching_font_descriptors(
-    self, mandatory_attributes,
-  )
+pub fn CTFontDescriptor::create_matching_font_descriptors(self : CTFontDescriptor, mandatory_attributes : @CoreFoundation.CFSet?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  ct_font_descriptor_create_matching_font_descriptors(self, mandatory_attributes)
 }
 
 ///|
@@ -15124,10 +12003,7 @@ pub fn CTFontDescriptor::create_matching_font_descriptors(
 /// Returns: This function returns a retained normalized font descriptor matching the attributes present in descriptor. The original descriptor may be returned in normalized form.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcreatematchingfontdescriptor(_:_:)
-pub fn CTFontDescriptor::create_matching_font_descriptor(
-  self : CTFontDescriptor,
-  mandatory_attributes : @CoreFoundation.CFSet?,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn CTFontDescriptor::create_matching_font_descriptor(self : CTFontDescriptor, mandatory_attributes : @CoreFoundation.CFSet?) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   ct_font_descriptor_create_matching_font_descriptor(self, mandatory_attributes)
 }
 
@@ -15142,9 +12018,7 @@ pub fn CTFontDescriptor::create_matching_font_descriptor(
 /// Returns: A retained reference to the font descriptor attributes dictionary. This dictionary will contain the minimum number of attributes to fully specify this particular font descriptor.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcopyattributes(_:)
-pub fn CTFontDescriptor::copy_attributes(
-  self : CTFontDescriptor,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn CTFontDescriptor::copy_attributes(self : CTFontDescriptor) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   ct_font_descriptor_copy_attributes(self)
 }
 
@@ -15162,20 +12036,14 @@ pub fn CTFontDescriptor::copy_attributes(
 /// Returns: A retained reference to the requested attribute, or NULL if the requested attribute is not present. Refer to the attribute definitions for documentation as to how each attribute is packaged as a CFType.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdescriptorcopyattribute(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::copy_attribute(
-  self : CTFontDescriptor,
-  attribute : S,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::copy_attribute(self : CTFontDescriptor, attribute : S) -> @Objc2Runtime.CFRetained[CFType]? {
   let attribute = attribute.as_cfstring()
   ct_font_descriptor_copy_attribute(self, attribute)
 }
 
 ///|
 /// Method form of `ct_font_descriptor_copy_localized_attribute`.
-pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::copy_localized_attribute(
-  self : CTFontDescriptor,
-  attribute : S,
-) -> CFType {
+pub fn[S : @CoreFoundation.AsCFString] CTFontDescriptor::copy_localized_attribute(self : CTFontDescriptor, attribute : S) -> CFType {
   let attribute = attribute.as_cfstring()
   ct_font_descriptor_copy_localized_attribute(self, attribute)
 }
@@ -15211,12 +12079,7 @@ pub fn CTFont::ui_font_type(self : CTFont) -> CTFontUIFontType {
 /// Returns: Returns a new font reference converted from the original with the specified attributes.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatecopywithattributes(_:_:_:_:)
-pub fn CTFont::create_copy_with_attributes(
-  self : CTFont,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  attributes : CTFontDescriptor?,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn CTFont::create_copy_with_attributes(self : CTFont, size : Double, matrix : @CoreFoundation.CGAffineTransform?, attributes : CTFontDescriptor?) -> @Objc2Runtime.CFRetained[CTFont]? {
   ct_font_create_copy_with_attributes(self, size, matrix, attributes)
 }
 
@@ -15243,16 +12106,8 @@ pub fn CTFont::create_copy_with_attributes(
 /// Returns: Returns a new font reference in the same family with the given symbolic traits, or NULL if none found in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatecopywithsymbolictraits(_:_:_:_:_:)
-pub fn CTFont::create_copy_with_symbolic_traits(
-  self : CTFont,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  sym_trait_value : @Objc2Runtime.Bitflags[CTFontSymbolicTraits],
-  sym_trait_mask : @Objc2Runtime.Bitflags[CTFontSymbolicTraits],
-) -> @Objc2Runtime.CFRetained[CTFont]? {
-  ct_font_create_copy_with_symbolic_traits(
-    self, size, matrix, sym_trait_value, sym_trait_mask,
-  )
+pub fn CTFont::create_copy_with_symbolic_traits(self : CTFont, size : Double, matrix : @CoreFoundation.CGAffineTransform?, sym_trait_value : @Objc2Runtime.Bitflags[CTFontSymbolicTraits], sym_trait_mask : @Objc2Runtime.Bitflags[CTFontSymbolicTraits]) -> @Objc2Runtime.CFRetained[CTFont]? {
+  ct_font_create_copy_with_symbolic_traits(self, size, matrix, sym_trait_value, sym_trait_mask)
 }
 
 ///|
@@ -15275,12 +12130,7 @@ pub fn CTFont::create_copy_with_symbolic_traits(
 /// Returns: Returns a new font reference with the original traits in the given family. NULL if non found in the system.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatecopywithfamily(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFont::create_copy_with_family(
-  self : CTFont,
-  size : Double,
-  matrix : @CoreFoundation.CGAffineTransform?,
-  family : S,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFont::create_copy_with_family(self : CTFont, size : Double, matrix : @CoreFoundation.CGAffineTransform?, family : S) -> @Objc2Runtime.CFRetained[CTFont]? {
   let family = family.as_cfstring()
   ct_font_create_copy_with_family(self, size, matrix, family)
 }
@@ -15308,11 +12158,7 @@ pub fn[S : @CoreFoundation.AsCFString] CTFont::create_copy_with_family(
 /// kCTFontCascadeListAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreateforstring(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFont::create_for_string(
-  self : CTFont,
-  string : S,
-  range : @CoreFoundation.CFRange,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFont::create_for_string(self : CTFont, string : S, range : @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CTFont]? {
   let string = string.as_cfstring()
   ct_font_create_for_string(self, string, range)
 }
@@ -15343,12 +12189,7 @@ pub fn[S : @CoreFoundation.AsCFString] CTFont::create_for_string(
 /// kCTFontCascadeListAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreateforstringwithlanguage(_:_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFont::create_for_string_with_language(
-  self : CTFont,
-  string : S,
-  range : @CoreFoundation.CFRange,
-  language : @CoreFoundation.CFString?,
-) -> @Objc2Runtime.CFRetained[CTFont]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFont::create_for_string_with_language(self : CTFont, string : S, range : @CoreFoundation.CFRange, language : @CoreFoundation.CFString?) -> @Objc2Runtime.CFRetained[CTFont]? {
   let string = string.as_cfstring()
   ct_font_create_for_string_with_language(self, string, range, language)
 }
@@ -15364,9 +12205,7 @@ pub fn[S : @CoreFoundation.AsCFString] CTFont::create_for_string_with_language(
 /// Returns: This function returns a normalized font descriptor for a font. The font descriptor contains enough information to recreate this font at a later time.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfontdescriptor(_:)
-pub fn CTFont::copy_font_descriptor(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
+pub fn CTFont::copy_font_descriptor(self : CTFont) -> @Objc2Runtime.CFRetained[CTFontDescriptor]? {
   ct_font_copy_font_descriptor(self)
 }
 
@@ -15384,10 +12223,7 @@ pub fn CTFont::copy_font_descriptor(
 /// Returns: This function returns a retained reference to an arbitrary attribute. If the requested attribute is not present, NULL is returned. Refer to the attribute definitions for documentation as to how each attribute is packaged as a CFType.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyattribute(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_attribute(
-  self : CTFont,
-  attribute : S,
-) -> @Objc2Runtime.CFRetained[CFType]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_attribute(self : CTFont, attribute : S) -> @Objc2Runtime.CFRetained[CFType]? {
   let attribute = attribute.as_cfstring()
   ct_font_copy_attribute(self, attribute)
 }
@@ -15424,7 +12260,7 @@ pub fn CTFont::matrix(self : CTFont) -> @CoreFoundation.CGAffineTransform {
 /// Returns: This function returns the symbolic traits of the font. This is equivalent to the kCTFontSymbolicTrait of traits dictionary. See CTFontTraits.h for a definition of the font traits.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetsymbolictraits(_:)
-pub fn CTFont::symbolic_traits(self : CTFont) -> UInt32 {
+pub fn CTFont::symbolic_traits(self : CTFont) -> UInt {
   ct_font_get_symbolic_traits(self)
 }
 
@@ -15439,9 +12275,7 @@ pub fn CTFont::symbolic_traits(self : CTFont) -> UInt32 {
 /// Returns: This function returns a retained reference to the font traits dictionary. Individual traits can be accessed with the trait key constants. See CTFontTraits.h for a definition of the font traits.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopytraits(_:)
-pub fn CTFont::copy_traits(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn CTFont::copy_traits(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   ct_font_copy_traits(self)
 }
 
@@ -15459,10 +12293,7 @@ pub fn CTFont::copy_traits(
 /// Returns: The ordered list of fallback fonts - ordered array of CTFontDescriptors.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopydefaultcascadelistforlanguages(_:_:)
-pub fn CTFont::copy_default_cascade_list_for_languages(
-  self : CTFont,
-  language_pref_list : @CoreFoundation.CFArray?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CTFont::copy_default_cascade_list_for_languages(self : CTFont, language_pref_list : @CoreFoundation.CFArray?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   ct_font_copy_default_cascade_list_for_languages(self, language_pref_list)
 }
 
@@ -15477,9 +12308,7 @@ pub fn CTFont::copy_default_cascade_list_for_languages(
 /// Returns: This function returns a retained reference to the PostScript name of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopypostscriptname(_:)
-pub fn CTFont::copy_post_script_name(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn CTFont::copy_post_script_name(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   ct_font_copy_post_script_name(self)
 }
 
@@ -15494,9 +12323,7 @@ pub fn CTFont::copy_post_script_name(
 /// Returns: This function returns a retained reference to the family name of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfamilyname(_:)
-pub fn CTFont::copy_family_name(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn CTFont::copy_family_name(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   ct_font_copy_family_name(self)
 }
 
@@ -15511,9 +12338,7 @@ pub fn CTFont::copy_family_name(
 /// Returns: This function returns a retained reference to the full name of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfullname(_:)
-pub fn CTFont::copy_full_name(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn CTFont::copy_full_name(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   ct_font_copy_full_name(self)
 }
 
@@ -15528,9 +12353,7 @@ pub fn CTFont::copy_full_name(
 /// Returns: This function returns a retained reference to the localized display name of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopydisplayname(_:)
-pub fn CTFont::copy_display_name(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn CTFont::copy_display_name(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   ct_font_copy_display_name(self)
 }
 
@@ -15548,10 +12371,7 @@ pub fn CTFont::copy_display_name(
 /// Returns: This function creates the requested name for the font, or NULL if the font does not have an entry for the requested name. The Unicode version of the name will be preferred, otherwise the first available will be used.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyname(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_name(
-  self : CTFont,
-  name_key : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_name(self : CTFont, name_key : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   let name_key = name_key.as_cfstring()
   ct_font_copy_name(self, name_key)
 }
@@ -15579,10 +12399,7 @@ pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_name(
 /// CTFontCopyFeatures
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopylocalizedname(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_localized_name(
-  self : CTFont,
-  name_key : S,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_localized_name(self : CTFont, name_key : S) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   let name_key = name_key.as_cfstring()
   ct_font_copy_localized_name(self, name_key)
 }
@@ -15598,9 +12415,7 @@ pub fn[S : @CoreFoundation.AsCFString] CTFont::copy_localized_name(
 /// Returns: This function returns a retained reference to the font's character set. This character set covers the nominal referenced by the font's Unicode cmap table (or equivalent).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopycharacterset(_:)
-pub fn CTFont::copy_character_set(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFCharacterSet]? {
+pub fn CTFont::copy_character_set(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFCharacterSet]? {
   ct_font_copy_character_set(self)
 }
 
@@ -15615,7 +12430,7 @@ pub fn CTFont::copy_character_set(
 /// Returns: This function returns the best string encoding for the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetstringencoding(_:)
-pub fn CTFont::string_encoding(self : CTFont) -> UInt32 {
+pub fn CTFont::string_encoding(self : CTFont) -> UInt {
   ct_font_get_string_encoding(self)
 }
 
@@ -15630,20 +12445,13 @@ pub fn CTFont::string_encoding(self : CTFont) -> UInt32 {
 /// Returns: This function returns a retained reference to an array of languages supported by the font. The array contains language identifier strings as CFStringRefs. The format of the language identifier will conform to UTS #35.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopysupportedlanguages(_:)
-pub fn CTFont::copy_supported_languages(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CTFont::copy_supported_languages(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   ct_font_copy_supported_languages(self)
 }
 
 ///|
 /// Method form of `ct_font_get_glyphs_for_characters`.
-pub fn CTFont::glyphs_for_characters(
-  self : CTFont,
-  characters : Bytes,
-  glyphs : Bytes,
-  count : Int64,
-) -> Bool {
+pub fn CTFont::glyphs_for_characters(self : CTFont, characters : Bytes, glyphs : Bytes, count : Int64) -> Bool {
   ct_font_get_glyphs_for_characters(self, characters, glyphs, count)
 }
 
@@ -15676,7 +12484,7 @@ pub fn CTFont::leading(self : CTFont) -> Double {
 /// Returns: This function returns the units per em of the font.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetunitsperem(_:)
-pub fn CTFont::units_per_em(self : CTFont) -> UInt32 {
+pub fn CTFont::units_per_em(self : CTFont) -> UInt {
   ct_font_get_units_per_em(self)
 }
 
@@ -15745,10 +12553,7 @@ pub fn CTFont::x_height(self : CTFont) -> Double {
 /// Returns: The glyph with the specified name or 0 if the name is not recognized; this glyph can be used with other Core Text glyph data accessors or with Quartz.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetglyphwithname(_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFont::glyph_with_name(
-  self : CTFont,
-  glyph_name : S,
-) -> UInt16 {
+pub fn[S : @CoreFoundation.AsCFString] CTFont::glyph_with_name(self : CTFont, glyph_name : S) -> UInt16 {
   let glyph_name = glyph_name.as_cfstring()
   ct_font_get_glyph_with_name(self, glyph_name)
 }
@@ -15769,10 +12574,7 @@ pub fn[S : @CoreFoundation.AsCFString] CTFont::glyph_with_name(
 /// CTFontGetGlyphWithName
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopynameforglyph(_:_:)
-pub fn CTFont::copy_name_for_glyph(
-  self : CTFont,
-  glyph : UInt16,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+pub fn CTFont::copy_name_for_glyph(self : CTFont, glyph : UInt16) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
   ct_font_copy_name_for_glyph(self, glyph)
 }
 
@@ -15799,16 +12601,8 @@ pub fn CTFont::copy_name_for_glyph(
 /// Returns: This function returns the overall bounding rectangle for an array or run of glyphs. The bounding rects of the individual glyphs are returned through the boundingRects parameter. These are the design metrics from the font transformed in font space.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetboundingrectsforglyphs(_:_:_:_:_:)
-pub fn CTFont::bounding_rects_for_glyphs(
-  self : CTFont,
-  orientation : CTFontOrientation,
-  glyphs : Bytes,
-  bounding_rects : @Objc2Runtime.Ptr,
-  count : Int64,
-) -> @CoreFoundation.CGRect {
-  ct_font_get_bounding_rects_for_glyphs(
-    self, orientation, glyphs, bounding_rects, count,
-  )
+pub fn CTFont::bounding_rects_for_glyphs(self : CTFont, orientation : CTFontOrientation, glyphs : Bytes, bounding_rects : @Objc2Runtime.Ptr, count : Int64) -> @CoreFoundation.CGRect {
+  ct_font_get_bounding_rects_for_glyphs(self, orientation, glyphs, bounding_rects, count)
 }
 
 ///|
@@ -15836,16 +12630,8 @@ pub fn CTFont::bounding_rects_for_glyphs(
 /// Returns: This function returns the overall bounding rectangle for an array or run of glyphs. The bounding rects of the individual glyphs are returned through the boundingRects parameter. These are the design metrics from the font transformed in font space.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetopticalboundsforglyphs(_:_:_:_:_:)
-pub fn CTFont::optical_bounds_for_glyphs(
-  self : CTFont,
-  glyphs : Bytes,
-  bounding_rects : @Objc2Runtime.Ptr,
-  count : Int64,
-  options : UInt64,
-) -> @CoreFoundation.CGRect {
-  ct_font_get_optical_bounds_for_glyphs(
-    self, glyphs, bounding_rects, count, options,
-  )
+pub fn CTFont::optical_bounds_for_glyphs(self : CTFont, glyphs : Bytes, bounding_rects : @Objc2Runtime.Ptr, count : Int64, options : UInt64) -> @CoreFoundation.CGRect {
+  ct_font_get_optical_bounds_for_glyphs(self, glyphs, bounding_rects, count, options)
 }
 
 ///|
@@ -15871,27 +12657,14 @@ pub fn CTFont::optical_bounds_for_glyphs(
 /// Returns: This function returns the summed glyph advance of an array of glyphs. Individual glyph advances are passed back via the advances parameter. These are the ideal metrics for each glyph scaled and transformed in font space.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetadvancesforglyphs(_:_:_:_:_:)
-pub fn CTFont::advances_for_glyphs(
-  self : CTFont,
-  orientation : CTFontOrientation,
-  glyphs : Bytes,
-  advances : @Objc2Runtime.Ptr,
-  count : Int64,
-) -> Double {
+pub fn CTFont::advances_for_glyphs(self : CTFont, orientation : CTFontOrientation, glyphs : Bytes, advances : @Objc2Runtime.Ptr, count : Int64) -> Double {
   ct_font_get_advances_for_glyphs(self, orientation, glyphs, advances, count)
 }
 
 ///|
 /// Method form of `ct_font_get_vertical_translations_for_glyphs`.
-pub fn CTFont::vertical_translations_for_glyphs(
-  self : CTFont,
-  glyphs : Bytes,
-  translations : @Objc2Runtime.Ptr,
-  count : Int64,
-) -> Unit {
-  ct_font_get_vertical_translations_for_glyphs(
-    self, glyphs, translations, count,
-  )
+pub fn CTFont::vertical_translations_for_glyphs(self : CTFont, glyphs : Bytes, translations : @Objc2Runtime.Ptr, count : Int64) -> Unit {
+  ct_font_get_vertical_translations_for_glyphs(self, glyphs, translations, count)
 }
 
 ///|
@@ -15913,11 +12686,7 @@ pub fn CTFont::vertical_translations_for_glyphs(
 /// Returns: A retained CGPath reference containing the glyph outlines or NULL if there is no such glyph or it has no outline.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcreatepathforglyph(_:_:_:)
-pub fn CTFont::create_path_for_glyph(
-  self : CTFont,
-  glyph : UInt16,
-  matrix : @CoreFoundation.CGAffineTransform?,
-) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]? {
+pub fn CTFont::create_path_for_glyph(self : CTFont, glyph : UInt16, matrix : @CoreFoundation.CGAffineTransform?) -> @Objc2Runtime.CFRetained[@CoreGraphics.CGPath]? {
   ct_font_create_path_for_glyph(self, glyph, matrix)
 }
 
@@ -15936,9 +12705,7 @@ pub fn CTFont::create_path_for_glyph(
 /// kCTFontVariationAxesAttribute
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyvariationaxes(_:)
-pub fn CTFont::copy_variation_axes(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CTFont::copy_variation_axes(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   ct_font_copy_variation_axes(self)
 }
 
@@ -15958,9 +12725,7 @@ pub fn CTFont::copy_variation_axes(
 /// kCTFontVariationAxisDefaultValueKey
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyvariation(_:)
-pub fn CTFont::copy_variation(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
+pub fn CTFont::copy_variation(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFDictionary]? {
   ct_font_copy_variation(self)
 }
 
@@ -15979,9 +12744,7 @@ pub fn CTFont::copy_variation(
 /// Returns: This function returns an array of font feature dictionaries for the font reference.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfeatures(_:)
-pub fn CTFont::copy_features(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CTFont::copy_features(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   ct_font_copy_features(self)
 }
 
@@ -15998,9 +12761,7 @@ pub fn CTFont::copy_features(
 /// Returns: This function returns a normalized array of font feature setting dictionaries. The array will only contain the non-default settings that should be applied to the font, or NULL if the default settings should be used.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyfeaturesettings(_:)
-pub fn CTFont::copy_feature_settings(
-  self : CTFont,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CTFont::copy_feature_settings(self : CTFont) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   ct_font_copy_feature_settings(self)
 }
 
@@ -16031,10 +12792,7 @@ pub fn CTFont::platform_font(self : CTFont) -> CTFontDescriptor {
 ///             <code>CTFontTableTag tag = (CTFontTableTag)(uintptr_t)CFArrayGetValueAtIndex(tags, index);</code>
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopyavailabletables(_:_:)
-pub fn CTFont::copy_available_tables(
-  self : CTFont,
-  options : @Objc2Runtime.Bitflags[CTFontTableOptions],
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CTFont::copy_available_tables(self : CTFont, options : @Objc2Runtime.Bitflags[CTFontTableOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   ct_font_copy_available_tables(self, options)
 }
 
@@ -16054,7 +12812,7 @@ pub fn CTFont::copy_available_tables(
 /// Returns: Returns true if the call was successful and the requested table is present.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfonthastable(_:_:)
-pub fn CTFont::has_table(self : CTFont, tag : UInt32) -> Bool {
+pub fn CTFont::has_table(self : CTFont, tag : UInt) -> Bool {
   ct_font_has_table(self, tag)
 }
 
@@ -16075,11 +12833,7 @@ pub fn CTFont::has_table(self : CTFont, tag : UInt32) -> Bool {
 /// Returns: This function returns a retained reference to the font table data as CFDataRef or NULL if the table is not present.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcopytable(_:_:_:)
-pub fn CTFont::copy_table(
-  self : CTFont,
-  table : UInt32,
-  options : @Objc2Runtime.Bitflags[CTFontTableOptions],
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
+pub fn CTFont::copy_table(self : CTFont, table : UInt, options : @Objc2Runtime.Bitflags[CTFontTableOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFData]? {
   ct_font_copy_table(self, table, options)
 }
 
@@ -16107,13 +12861,7 @@ pub fn CTFont::copy_table(
 ///   CGContext used to render the glyphs.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdrawglyphs(_:_:_:_:_:)
-pub fn CTFont::draw_glyphs(
-  self : CTFont,
-  glyphs : ArrayView[Int32],
-  positions : ArrayView[@CoreFoundation.CGPoint],
-  count : UInt64,
-  context : @CoreGraphics.CGContext,
-) -> Unit {
+pub fn CTFont::draw_glyphs(self : CTFont, glyphs : ArrayView[Int32], positions : ArrayView[@CoreFoundation.CGPoint], count : UInt64, context : @CoreGraphics.CGContext) -> Unit {
   ct_font_draw_glyphs(self, glyphs, positions, count, context)
 }
 
@@ -16144,12 +12892,7 @@ pub fn CTFont::draw_glyphs(
 /// Returns: Returns the number of caret positions for the specified glyph.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgetligaturecaretpositions(_:_:_:_:)
-pub fn CTFont::ligature_caret_positions(
-  self : CTFont,
-  glyph : UInt16,
-  positions : Bytes,
-  max_positions : Int64,
-) -> Int64 {
+pub fn CTFont::ligature_caret_positions(self : CTFont, glyph : UInt16, positions : Bytes, max_positions : Int64) -> Int64 {
   ct_font_get_ligature_caret_positions(self, glyph, positions, max_positions)
 }
 
@@ -16158,10 +12901,7 @@ pub fn CTFont::ligature_caret_positions(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontgettypographicboundsforadaptiveimageprovider(_:_:)
-pub fn CTFont::typographic_bounds_for_adaptive_image_provider(
-  self : CTFont,
-  provider : CTAdaptiveImageProviding?,
-) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
+pub fn CTFont::typographic_bounds_for_adaptive_image_provider(self : CTFont, provider : CTAdaptiveImageProviding?) -> @CoreFoundation.CGRect raise @Objc2Runtime.CocoaError {
   ct_font_get_typographic_bounds_for_adaptive_image_provider(self, provider)
 }
 
@@ -16170,15 +12910,8 @@ pub fn CTFont::typographic_bounds_for_adaptive_image_provider(
 /// Since: macOS 15.0, iOS 18.0, tvOS 18.0, watchOS 11.0, visionOS 2.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontdrawimagefromadaptiveimageprovideratpoint(_:_:_:_:)
-pub fn CTFont::draw_image_from_adaptive_image_provider_at_point(
-  self : CTFont,
-  provider : CTAdaptiveImageProviding,
-  point : @CoreFoundation.CGPoint,
-  context : @CoreGraphics.CGContext,
-) -> Unit raise @Objc2Runtime.CocoaError {
-  ct_font_draw_image_from_adaptive_image_provider_at_point(
-    self, provider, point, context,
-  )
+pub fn CTFont::draw_image_from_adaptive_image_provider_at_point(self : CTFont, provider : CTAdaptiveImageProviding, point : @CoreFoundation.CGPoint, context : @CoreGraphics.CGContext) -> Unit raise @Objc2Runtime.CocoaError {
+  ct_font_draw_image_from_adaptive_image_provider_at_point(self, provider, point, context)
 }
 
 ///|
@@ -16198,14 +12931,8 @@ pub fn CTFont::draw_image_from_adaptive_image_provider_at_point(
 /// Returns: This function creates a copy of the original font collection augmented by the new font descriptors and options. The new font descriptors are merged with the existing descriptors to create a single set.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatecopywithfontdescriptors(_:_:_:)
-pub fn CTFontCollection::create_copy_with_font_descriptors(
-  self : CTFontCollection,
-  query_descriptors : @CoreFoundation.CFArray?,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
-  ct_font_collection_create_copy_with_font_descriptors(
-    self, query_descriptors, options,
-  )
+pub fn CTFontCollection::create_copy_with_font_descriptors(self : CTFontCollection, query_descriptors : @CoreFoundation.CFArray?, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFontCollection]? {
+  ct_font_collection_create_copy_with_font_descriptors(self, query_descriptors, options)
 }
 
 ///|
@@ -16219,9 +12946,7 @@ pub fn CTFontCollection::create_copy_with_font_descriptors(
 /// Returns: This function creates a mutable copy of the original font collection.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatemutablecopy(_:)
-pub fn CTFontCollection::create_mutable_copy(
-  self : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? raise @Objc2Runtime.CocoaError {
+pub fn CTFontCollection::create_mutable_copy(self : CTFontCollection) -> @Objc2Runtime.CFRetained[CTMutableFontCollection]? raise @Objc2Runtime.CocoaError {
   ct_font_collection_create_mutable_copy(self)
 }
 
@@ -16236,9 +12961,7 @@ pub fn CTFontCollection::create_mutable_copy(
 /// Returns: This function returns a retained reference to the array of descriptors to be used to query (match) the system font database. The return value is undefined if CTFontCollectionCreateFromAvailableFonts was used to create the collection.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyquerydescriptors(_:)
-pub fn CTFontCollection::copy_query_descriptors(
-  self : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn CTFontCollection::copy_query_descriptors(self : CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   ct_font_collection_copy_query_descriptors(self)
 }
 
@@ -16253,9 +12976,7 @@ pub fn CTFontCollection::copy_query_descriptors(
 /// Returns: This function returns a retained reference to the array of descriptors to be used to query (match) the system font database.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyexclusiondescriptors(_:)
-pub fn CTFontCollection::copy_exclusion_descriptors(
-  self : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn CTFontCollection::copy_exclusion_descriptors(self : CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   ct_font_collection_copy_exclusion_descriptors(self)
 }
 
@@ -16270,9 +12991,7 @@ pub fn CTFontCollection::copy_exclusion_descriptors(
 /// Returns: An array of CTFontDescriptors matching the collection definition or NULL if there are none.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatematchingfontdescriptors(_:)
-pub fn CTFontCollection::create_matching_font_descriptors(
-  self : CTFontCollection,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn CTFontCollection::create_matching_font_descriptors(self : CTFontCollection) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   ct_font_collection_create_matching_font_descriptors(self)
 }
 
@@ -16293,14 +13012,8 @@ pub fn CTFontCollection::create_matching_font_descriptors(
 /// Returns: An array of CTFontDescriptors matching the criteria of the collection, sorted by the results of the sorting callback function, or NULL if there are none.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatematchingfontdescriptorssortedwithcallback(_:_:_:)
-pub fn CTFontCollection::create_matching_font_descriptors_sorted_with_callback(
-  self : CTFontCollection,
-  sort_callback : @Objc2Runtime.Ptr,
-  ref_con : @Objc2Runtime.Ptr,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  ct_font_collection_create_matching_font_descriptors_sorted_with_callback(
-    self, sort_callback, ref_con,
-  )
+pub fn CTFontCollection::create_matching_font_descriptors_sorted_with_callback(self : CTFontCollection, sort_callback : @Objc2Runtime.Ptr, ref_con : @Objc2Runtime.Ptr) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  ct_font_collection_create_matching_font_descriptors_sorted_with_callback(self, sort_callback, ref_con)
 }
 
 ///|
@@ -16317,13 +13030,8 @@ pub fn CTFontCollection::create_matching_font_descriptors_sorted_with_callback(
 /// Returns: An array of CTFontDescriptors matching the collection definition or NULL if there are none.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatematchingfontdescriptorswithoptions(_:_:)
-pub fn CTFontCollection::create_matching_font_descriptors_with_options(
-  self : CTFontCollection,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
-  ct_font_collection_create_matching_font_descriptors_with_options(
-    self, options,
-  )
+pub fn CTFontCollection::create_matching_font_descriptors_with_options(self : CTFontCollection, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+  ct_font_collection_create_matching_font_descriptors_with_options(self, options)
 }
 
 ///|
@@ -16340,15 +13048,9 @@ pub fn CTFontCollection::create_matching_font_descriptors_with_options(
 /// Returns: An array of CTFontDescriptors matching the specified family in the collection or NULL if there are none.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncreatematchingfontdescriptorsforfamily(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFontCollection::create_matching_font_descriptors_for_family(
-  self : CTFontCollection,
-  family_name : S,
-  options : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
+pub fn[S : @CoreFoundation.AsCFString] CTFontCollection::create_matching_font_descriptors_for_family(self : CTFontCollection, family_name : S, options : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? raise @Objc2Runtime.CocoaError {
   let family_name = family_name.as_cfstring()
-  ct_font_collection_create_matching_font_descriptors_for_family(
-    self, family_name, options,
-  )
+  ct_font_collection_create_matching_font_descriptors_for_family(self, family_name, options)
 }
 
 ///|
@@ -16368,11 +13070,7 @@ pub fn[S : @CoreFoundation.AsCFString] CTFontCollection::create_matching_font_de
 /// Returns: An array containing one value for each descriptor. With kCTFontCollectionCopyDefaultOptions, the values will be in the same order as the results from CTFontCollectionCreateMatchingFontDescriptors and NULL values will be transformed to kCFNull. When the kCTFontCollectionCopyUnique is set, duplicate values will be removed. When kCTFontCollectionCopyStandardSort is set, the values will be sorted in standard UI order.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyfontattribute(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFString] CTFontCollection::copy_font_attribute(
-  self : CTFontCollection,
-  attribute_name : S,
-  options : @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions],
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn[S : @CoreFoundation.AsCFString] CTFontCollection::copy_font_attribute(self : CTFontCollection, attribute_name : S, options : @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let attribute_name = attribute_name.as_cfstring()
   ct_font_collection_copy_font_attribute(self, attribute_name, options)
 }
@@ -16394,11 +13092,7 @@ pub fn[S : @CoreFoundation.AsCFString] CTFontCollection::copy_font_attribute(
 /// Returns: An array containing one CFDictionary value for each descriptor mapping the requested attribute names. With kCTFontCollectionCopyDefaultOptions, the values will be in the same order as the results from CTFontCollectionCreateMatchingFontDescriptors. When the kCTFontCollectionCopyUnique is set, duplicate values will be removed. When kCTFontCollectionCopyStandardSort is set, the values will be sorted in standard UI order.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctfontcollectioncopyfontattributes(_:_:_:)
-pub fn[S : @CoreFoundation.AsCFSet] CTFontCollection::copy_font_attributes(
-  self : CTFontCollection,
-  attribute_names : S,
-  options : @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions],
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
+pub fn[S : @CoreFoundation.AsCFSet] CTFontCollection::copy_font_attributes(self : CTFontCollection, attribute_names : S, options : @Objc2Runtime.Bitflags[CTFontCollectionCopyOptions]) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFArray]? {
   let attribute_names = attribute_names.as_cfset()
   ct_font_collection_copy_font_attributes(self, attribute_names, options)
 }
@@ -16471,9 +13165,7 @@ pub fn CTFrame::path(self : CTFrame) -> @CoreGraphics.CGPath {
 ///             will return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframegetframeattributes(_:)
-pub fn CTFrame::frame_attributes(
-  self : CTFrame,
-) -> @CoreFoundation.CFDictionary? {
+pub fn CTFrame::frame_attributes(self : CTFrame) -> @CoreFoundation.CFDictionary? {
   ct_frame_get_frame_attributes(self)
 }
 
@@ -16515,11 +13207,7 @@ pub fn CTFrame::lines(self : CTFrame) -> @CoreFoundation.CFArray {
 ///   on framesetting in the first place.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframegetlineorigins(_:_:_:)
-pub fn CTFrame::line_origins(
-  self : CTFrame,
-  range : @CoreFoundation.CFRange,
-  origins : @Objc2Runtime.Ptr,
-) -> Unit {
+pub fn CTFrame::line_origins(self : CTFrame, range : @CoreFoundation.CFRange, origins : @Objc2Runtime.Ptr) -> Unit {
   ct_frame_get_line_origins(self, range, origins)
 }
 
@@ -16559,12 +13247,7 @@ pub fn CTFrame::draw(self : CTFrame, context : @CoreGraphics.CGContext) -> Unit 
 ///             NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinecreatetruncatedline(_:_:_:_:)
-pub fn CTLine::create_truncated_line(
-  self : CTLine,
-  width : Double,
-  truncation_type : CTLineTruncationType,
-  truncation_token : CTLine?,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
+pub fn CTLine::create_truncated_line(self : CTLine, width : Double, truncation_type : CTLineTruncationType, truncation_token : CTLine?) -> @Objc2Runtime.CFRetained[CTLine]? {
   ct_line_create_truncated_line(self, width, truncation_type, truncation_token)
 }
 
@@ -16593,11 +13276,7 @@ pub fn CTLine::create_truncated_line(
 ///             NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinecreatejustifiedline(_:_:_:)
-pub fn CTLine::create_justified_line(
-  self : CTLine,
-  justification_factor : Double,
-  justification_width : Double,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
+pub fn CTLine::create_justified_line(self : CTLine, justification_factor : Double, justification_width : Double) -> @Objc2Runtime.CFRetained[CTLine]? {
   ct_line_create_justified_line(self, justification_factor, justification_width)
 }
 
@@ -16633,11 +13312,7 @@ pub fn CTLine::string_range(self : CTLine) -> @CoreFoundation.CFRange {
 
 ///|
 /// Method form of `ct_line_get_pen_offset_for_flush`.
-pub fn CTLine::pen_offset_for_flush(
-  self : CTLine,
-  flush_factor : Double,
-  flush_width : Double,
-) -> Double {
+pub fn CTLine::pen_offset_for_flush(self : CTLine, flush_factor : Double, flush_width : Double) -> Double {
   ct_line_get_pen_offset_for_flush(self, flush_factor, flush_width)
 }
 
@@ -16677,9 +13352,7 @@ pub fn CTLine::draw(self : CTLine, context : @CoreGraphics.CGContext) -> Unit {
 /// CTLineGetTrailingWhitespaceWidth
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegettypographicbounds(_:_:_:_:)
-pub fn CTLine::typographic_bounds(
-  self : CTLine,
-) -> (Double, Double, Double, Double) {
+pub fn CTLine::typographic_bounds(self : CTLine) -> (Double, Double, Double, Double) {
   ct_line_get_typographic_bounds(self)
 }
 
@@ -16700,10 +13373,7 @@ pub fn CTLine::typographic_bounds(
 ///             is invalid this function will return CGRectNull.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetboundswithoptions(_:_:)
-pub fn CTLine::bounds_with_options(
-  self : CTLine,
-  options : @Objc2Runtime.Bitflags[CTLineBoundsOptions],
-) -> @CoreFoundation.CGRect {
+pub fn CTLine::bounds_with_options(self : CTLine, options : @Objc2Runtime.Bitflags[CTLineBoundsOptions]) -> @CoreFoundation.CGRect {
   ct_line_get_bounds_with_options(self, options)
 }
 
@@ -16741,10 +13411,7 @@ pub fn CTLine::trailing_whitespace_width(self : CTLine) -> Double {
 /// CTLineGetPenOffsetForFlush
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetimagebounds(_:_:)
-pub fn CTLine::image_bounds(
-  self : CTLine,
-  context : @CoreGraphics.CGContext?,
-) -> @CoreFoundation.CGRect {
+pub fn CTLine::image_bounds(self : CTLine, context : @CoreGraphics.CGContext?) -> @CoreFoundation.CGRect {
   ct_line_get_image_bounds(self, context)
 }
 
@@ -16772,10 +13439,7 @@ pub fn CTLine::image_bounds(
 ///             failure, this function will return kCFNotFound.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetstringindexforposition(_:_:)
-pub fn CTLine::string_index_for_position(
-  self : CTLine,
-  position : @CoreFoundation.CGPoint,
-) -> Int64 {
+pub fn CTLine::string_index_for_position(self : CTLine, position : @CoreFoundation.CGPoint) -> Int64 {
   ct_line_get_string_index_for_position(self, position)
 }
 
@@ -16812,11 +13476,7 @@ pub fn CTLine::string_index_for_position(
 ///             the event of failure.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlinegetoffsetforstringindex(_:_:_:)
-pub fn CTLine::offset_for_string_index(
-  self : CTLine,
-  char_index : Int64,
-  secondary_offset : Ref[Double]?,
-) -> Double {
+pub fn CTLine::offset_for_string_index(self : CTLine, char_index : Int64, secondary_offset : Ref[Double]?) -> Double {
   ct_line_get_offset_for_string_index(self, char_index, secondary_offset)
 }
 
@@ -16831,19 +13491,13 @@ pub fn CTLine::offset_for_string_index(
 ///   The offset parameter is relative to the line origin. The leadingEdge parameter of this block refers to logical order.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctlineenumeratecaretoffsets(_:_:)
-pub fn CTLine::enumerate_caret_offsets(
-  self : CTLine,
-  block : (Double, Int64, Bool) -> Bool,
-) -> Unit {
+pub fn CTLine::enumerate_caret_offsets(self : CTLine, block : (Double, Int64, Bool) -> Bool) -> Unit {
   ct_line_enumerate_caret_offsets(self, block)
 }
 
 ///|
 /// Method form of `ct_line_enumerate_caret_offsets_raw`.
-pub fn CTLine::enumerate_caret_offsets_raw(
-  self : CTLine,
-  block : @Objc2Runtime.Block,
-) -> Unit {
+pub fn CTLine::enumerate_caret_offsets_raw(self : CTLine, block : @Objc2Runtime.Block) -> Unit {
   ct_line_enumerate_caret_offsets_raw(self, block)
 }
 
@@ -16871,11 +13525,7 @@ pub fn CTLine::enumerate_caret_offsets_raw(
 /// Returns: This function will return a reference to a CTLine.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettercreatelinewithoffset(_:_:_:)
-pub fn CTTypesetter::create_line_with_offset(
-  self : CTTypesetter,
-  string_range : @CoreFoundation.CFRange,
-  offset : Double,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
+pub fn CTTypesetter::create_line_with_offset(self : CTTypesetter, string_range : @CoreFoundation.CFRange, offset : Double) -> @Objc2Runtime.CFRetained[CTLine]? {
   ct_typesetter_create_line_with_offset(self, string_range, offset)
 }
 
@@ -16884,54 +13534,31 @@ pub fn CTTypesetter::create_line_with_offset(
 /// Equivalent to CTTypesetterCreateLineWithOffset with offset = 0.0.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/cttypesettercreateline(_:_:)
-pub fn CTTypesetter::create_line(
-  self : CTTypesetter,
-  string_range : @CoreFoundation.CFRange,
-) -> @Objc2Runtime.CFRetained[CTLine]? {
+pub fn CTTypesetter::create_line(self : CTTypesetter, string_range : @CoreFoundation.CFRange) -> @Objc2Runtime.CFRetained[CTLine]? {
   ct_typesetter_create_line(self, string_range)
 }
 
 ///|
 /// Method form of `ct_typesetter_suggest_line_break_with_offset`.
-pub fn CTTypesetter::suggest_line_break_with_offset(
-  self : CTTypesetter,
-  start_index : Int64,
-  width : Double,
-  offset : Double,
-) -> Int64 {
+pub fn CTTypesetter::suggest_line_break_with_offset(self : CTTypesetter, start_index : Int64, width : Double, offset : Double) -> Int64 {
   ct_typesetter_suggest_line_break_with_offset(self, start_index, width, offset)
 }
 
 ///|
 /// Method form of `ct_typesetter_suggest_line_break`.
-pub fn CTTypesetter::suggest_line_break(
-  self : CTTypesetter,
-  start_index : Int64,
-  width : Double,
-) -> Int64 {
+pub fn CTTypesetter::suggest_line_break(self : CTTypesetter, start_index : Int64, width : Double) -> Int64 {
   ct_typesetter_suggest_line_break(self, start_index, width)
 }
 
 ///|
 /// Method form of `ct_typesetter_suggest_cluster_break_with_offset`.
-pub fn CTTypesetter::suggest_cluster_break_with_offset(
-  self : CTTypesetter,
-  start_index : Int64,
-  width : Double,
-  offset : Double,
-) -> Int64 {
-  ct_typesetter_suggest_cluster_break_with_offset(
-    self, start_index, width, offset,
-  )
+pub fn CTTypesetter::suggest_cluster_break_with_offset(self : CTTypesetter, start_index : Int64, width : Double, offset : Double) -> Int64 {
+  ct_typesetter_suggest_cluster_break_with_offset(self, start_index, width, offset)
 }
 
 ///|
 /// Method form of `ct_typesetter_suggest_cluster_break`.
-pub fn CTTypesetter::suggest_cluster_break(
-  self : CTTypesetter,
-  start_index : Int64,
-  width : Double,
-) -> Int64 {
+pub fn CTTypesetter::suggest_cluster_break(self : CTTypesetter, start_index : Int64, width : Double) -> Int64 {
   ct_typesetter_suggest_cluster_break(self, start_index, width)
 }
 
@@ -16967,12 +13594,7 @@ pub fn CTTypesetter::suggest_cluster_break(
 /// Returns: This function will return a reference to a new CTFrame object.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframesettercreateframe(_:_:_:_:)
-pub fn CTFramesetter::create_frame(
-  self : CTFramesetter,
-  string_range : @CoreFoundation.CFRange,
-  path : @CoreGraphics.CGPath,
-  frame_attributes : @CoreFoundation.CFDictionary?,
-) -> @Objc2Runtime.CFRetained[CTFrame]? {
+pub fn CTFramesetter::create_frame(self : CTFramesetter, string_range : @CoreFoundation.CFRange, path : @CoreGraphics.CGPath, frame_attributes : @CoreFoundation.CFDictionary?) -> @Objc2Runtime.CFRetained[CTFrame]? {
   ct_framesetter_create_frame(self, string_range, path, frame_attributes)
 }
 
@@ -17016,15 +13638,8 @@ pub fn CTFramesetter::typesetter(self : CTFramesetter) -> CTTypesetter {
 /// Returns: The actual dimensions for the given string range and constraints.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctframesettersuggestframesizewithconstraints(_:_:_:_:_:)
-pub fn CTFramesetter::suggest_frame_size_with_constraints(
-  self : CTFramesetter,
-  string_range : @CoreFoundation.CFRange,
-  frame_attributes : @CoreFoundation.CFDictionary?,
-  constraints : @CoreFoundation.CGSize,
-) -> (@CoreFoundation.CGSize, @CoreFoundation.CFRange) {
-  ct_framesetter_suggest_frame_size_with_constraints(
-    self, string_range, frame_attributes, constraints,
-  )
+pub fn CTFramesetter::suggest_frame_size_with_constraints(self : CTFramesetter, string_range : @CoreFoundation.CFRange, frame_attributes : @CoreFoundation.CFDictionary?, constraints : @CoreFoundation.CGSize) -> (@CoreFoundation.CGSize, @CoreFoundation.CFRange) {
+  ct_framesetter_suggest_frame_size_with_constraints(self, string_range, frame_attributes, constraints)
 }
 
 ///|
@@ -17098,9 +13713,7 @@ pub fn CTGlyphInfo::character_identifier(self : CTGlyphInfo) -> UInt16 {
 ///             glyph info.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctglyphinfogetcharactercollection(_:)
-pub fn CTGlyphInfo::character_collection(
-  self : CTGlyphInfo,
-) -> CTCharacterCollection {
+pub fn CTGlyphInfo::character_collection(self : CTGlyphInfo) -> CTCharacterCollection {
   ct_glyph_info_get_character_collection(self)
 }
 
@@ -17118,9 +13731,7 @@ pub fn CTGlyphInfo::character_collection(
 ///             "paragraphStyle".
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylecreatecopy(_:)
-pub fn CTParagraphStyle::create_copy(
-  self : CTParagraphStyle,
-) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
+pub fn CTParagraphStyle::create_copy(self : CTParagraphStyle) -> @Objc2Runtime.CFRetained[CTParagraphStyle]? {
   ct_paragraph_style_create_copy(self)
 }
 
@@ -17160,15 +13771,8 @@ pub fn CTParagraphStyle::create_copy(
 ///             indicating that one or more of the parameters is not valid.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctparagraphstylegetvalueforspecifier(_:_:_:_:)
-pub fn CTParagraphStyle::value_for_specifier(
-  self : CTParagraphStyle,
-  spec : CTParagraphStyleSpecifier,
-  value_buffer_size : UInt64,
-  value_buffer : Bytes,
-) -> Bool {
-  ct_paragraph_style_get_value_for_specifier(
-    self, spec, value_buffer_size, value_buffer,
-  )
+pub fn CTParagraphStyle::value_for_specifier(self : CTParagraphStyle, spec : CTParagraphStyleSpecifier, value_buffer_size : UInt64, value_buffer : Bytes) -> Bool {
+  ct_paragraph_style_get_value_for_specifier(self, spec, value_buffer_size, value_buffer)
 }
 
 ///|
@@ -17185,9 +13789,7 @@ pub fn CTParagraphStyle::value_for_specifier(
 ///             "rubyAnnotation".
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationcreatecopy(_:)
-pub fn CTRubyAnnotation::create_copy(
-  self : CTRubyAnnotation,
-) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
+pub fn CTRubyAnnotation::create_copy(self : CTRubyAnnotation) -> @Objc2Runtime.CFRetained[CTRubyAnnotation]? {
   ct_ruby_annotation_create_copy(self)
 }
 
@@ -17224,10 +13826,7 @@ pub fn CTRubyAnnotation::size_factor(self : CTRubyAnnotation) -> Double {
 ///             function will return a CFStringRef for the text. Otherwise it will return NULL.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrubyannotationgettextforposition(_:_:)
-pub fn CTRubyAnnotation::text_for_position(
-  self : CTRubyAnnotation,
-  position : Int32,
-) -> @CoreFoundation.CFString? {
+pub fn CTRubyAnnotation::text_for_position(self : CTRubyAnnotation, position : Int32) -> @CoreFoundation.CFString? {
   ct_ruby_annotation_get_text_for_position(self, position)
 }
 
@@ -17262,7 +13861,7 @@ pub fn CTRun::attributes(self : CTRun) -> @CoreFoundation.CFDictionary {
 /// Returns: The run's status.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetstatus(_:)
-pub fn CTRun::status(self : CTRun) -> UInt32 {
+pub fn CTRun::status(self : CTRun) -> UInt {
   ct_run_get_status(self)
 }
 
@@ -17291,11 +13890,7 @@ pub fn CTRun::glyphs_ptr(self : CTRun) -> @Objc2Runtime.Ptr {
 ///   allocated to at least the value specified by the range's length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetglyphs(_:_:_:)
-pub fn CTRun::glyphs(
-  self : CTRun,
-  range : @CoreFoundation.CFRange,
-  buffer : Bytes,
-) -> Unit {
+pub fn CTRun::glyphs(self : CTRun, range : @CoreFoundation.CFRange, buffer : Bytes) -> Unit {
   ct_run_get_glyphs(self, range, buffer)
 }
 
@@ -17328,11 +13923,7 @@ pub fn CTRun::positions_ptr(self : CTRun) -> @Objc2Runtime.Ptr {
 ///   length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetpositions(_:_:_:)
-pub fn CTRun::positions(
-  self : CTRun,
-  range : @CoreFoundation.CFRange,
-  buffer : @Objc2Runtime.Ptr,
-) -> Unit {
+pub fn CTRun::positions(self : CTRun, range : @CoreFoundation.CFRange, buffer : @Objc2Runtime.Ptr) -> Unit {
   ct_run_get_positions(self, range, buffer)
 }
 
@@ -17362,11 +13953,7 @@ pub fn CTRun::advances_ptr(self : CTRun) -> @Objc2Runtime.Ptr {
 ///   length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetadvances(_:_:_:)
-pub fn CTRun::advances(
-  self : CTRun,
-  range : @CoreFoundation.CFRange,
-  buffer : @Objc2Runtime.Ptr,
-) -> Unit {
+pub fn CTRun::advances(self : CTRun, range : @CoreFoundation.CFRange, buffer : @Objc2Runtime.Ptr) -> Unit {
   ct_run_get_advances(self, range, buffer)
 }
 
@@ -17400,11 +13987,7 @@ pub fn CTRun::string_indices_ptr(self : CTRun) -> @Objc2Runtime.Ptr {
 ///   length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetstringindices(_:_:_:)
-pub fn CTRun::string_indices(
-  self : CTRun,
-  range : @CoreFoundation.CFRange,
-  buffer : Bytes,
-) -> Unit {
+pub fn CTRun::string_indices(self : CTRun, range : @CoreFoundation.CFRange, buffer : Bytes) -> Unit {
   ct_run_get_string_indices(self, range, buffer)
 }
 
@@ -17455,10 +14038,7 @@ pub fn CTRun::string_range(self : CTRun) -> @CoreFoundation.CFRange {
 ///             invalid, then this function will always return zero.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungettypographicbounds(_:_:_:_:_:)
-pub fn CTRun::typographic_bounds(
-  self : CTRun,
-  range : @CoreFoundation.CFRange,
-) -> (Double, Double, Double, Double) {
+pub fn CTRun::typographic_bounds(self : CTRun, range : @CoreFoundation.CFRange) -> (Double, Double, Double, Double) {
   ct_run_get_typographic_bounds(self, range)
 }
 
@@ -17498,11 +14078,7 @@ pub fn CTRun::typographic_bounds(
 /// CTRunGetTypographicBounds
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetimagebounds(_:_:_:)
-pub fn CTRun::image_bounds(
-  self : CTRun,
-  context : @CoreGraphics.CGContext?,
-  range : @CoreFoundation.CFRange,
-) -> @CoreFoundation.CGRect {
+pub fn CTRun::image_bounds(self : CTRun, context : @CoreGraphics.CGContext?, range : @CoreFoundation.CFRange) -> @CoreFoundation.CGRect {
   ct_run_get_image_bounds(self, context, range)
 }
 
@@ -17562,15 +14138,8 @@ pub fn CTRun::text_matrix(self : CTRun) -> @CoreFoundation.CGAffineTransform {
 ///   specified by the range's length.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrungetbaseadvancesandorigins(_:_:_:_:)
-pub fn CTRun::base_advances_and_origins(
-  self : CTRun,
-  range : @CoreFoundation.CFRange,
-  advances_buffer : @Objc2Runtime.Ptr,
-  origins_buffer : @Objc2Runtime.Ptr,
-) -> Unit {
-  ct_run_get_base_advances_and_origins(
-    self, range, advances_buffer, origins_buffer,
-  )
+pub fn CTRun::base_advances_and_origins(self : CTRun, range : @CoreFoundation.CFRange, advances_buffer : @Objc2Runtime.Ptr, origins_buffer : @Objc2Runtime.Ptr) -> Unit {
+  ct_run_get_base_advances_and_origins(self, range, advances_buffer, origins_buffer)
 }
 
 ///|
@@ -17601,11 +14170,7 @@ pub fn CTRun::base_advances_and_origins(
 ///   the range's start index to the end of the run.
 ///
 /// Docs: https://developer.apple.com/documentation/coretext/ctrundraw(_:_:_:)
-pub fn CTRun::draw(
-  self : CTRun,
-  context : @CoreGraphics.CGContext,
-  range : @CoreFoundation.CFRange,
-) -> Unit {
+pub fn CTRun::draw(self : CTRun, context : @CoreGraphics.CGContext, range : @CoreFoundation.CFRange) -> Unit {
   ct_run_draw(self, context, range)
 }
 
@@ -17658,19 +14223,13 @@ pub fn ct_font_create_with_quickdraw_instance_available() -> Bool {
 ///|
 /// Whether `ct_font_get_typographic_bounds_for_adaptive_image_provider` is available on the running OS.
 pub fn ct_font_get_typographic_bounds_for_adaptive_image_provider_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(
-    b"CTFontGetTypographicBoundsForAdaptiveImageProvider",
-  )
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"CTFontGetTypographicBoundsForAdaptiveImageProvider")
 }
 
 ///|
 /// Whether `ct_font_draw_image_from_adaptive_image_provider_at_point` is available on the running OS.
 pub fn ct_font_draw_image_from_adaptive_image_provider_at_point_available() -> Bool {
-  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) &&
-  @Objc2Runtime.symbol_available(
-    b"CTFontDrawImageFromAdaptiveImageProviderAtPoint",
-  )
+  @Objc2Runtime.os_available(150000, 180000, 180000, 110000, 20000, 180000) && @Objc2Runtime.symbol_available(b"CTFontDrawImageFromAdaptiveImageProviderAtPoint")
 }
 
 ///|
@@ -17706,9 +14265,7 @@ pub fn ct_font_collection_set_exclusion_descriptors_available() -> Bool {
 ///|
 /// Whether `ct_font_collection_create_matching_font_descriptors_for_family` is available on the running OS.
 pub fn ct_font_collection_create_matching_font_descriptors_for_family_available() -> Bool {
-  @Objc2Runtime.symbol_available(
-    b"CTFontCollectionCreateMatchingFontDescriptorsForFamily",
-  )
+  @Objc2Runtime.symbol_available(b"CTFontCollectionCreateMatchingFontDescriptorsForFamily")
 }
 
 ///|

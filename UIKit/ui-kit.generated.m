@@ -51,7 +51,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -29908,7 +29908,7 @@ void *objc2_UIWritingToolsCoordinatorTextAnimationDebugDescription(int64_t anima
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_id_id_stop_invoke(void *objc2_blk, void * a0, void * a1, void * a2, signed char *objc2_stop) {
+static void objc2_ui_kit_blk_v_of_id_id_id_stop_invoke(void *objc2_blk, void * a0, void * a1, void * a2, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -29938,7 +29938,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_id_id_stop(void *call, void *c
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_f64_id_bool_stop_invoke(void *objc2_blk, double a0, void * a1, signed char a2, signed char *objc2_stop) {
+static void objc2_ui_kit_blk_v_of_f64_id_bool_stop_invoke(void *objc2_blk, double a0, void * a1, objc2_BOOL a2, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -29968,7 +29968,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_f64_id_bool_stop(void *call, void
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_stop_invoke(void *objc2_blk, void * a0, signed char *objc2_stop) {
+static void objc2_ui_kit_blk_v_of_id_stop_invoke(void *objc2_blk, void * a0, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -29998,7 +29998,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_stop(void *call, void *closure
 }
 
 ///|
-static signed char objc2_ui_kit_blk_bool_of_id_id_id_invoke(void *objc2_blk, void * a0, void * a1, void * a2) {
+static objc2_BOOL objc2_ui_kit_blk_bool_of_id_id_id_invoke(void *objc2_blk, void * a0, void * a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30011,7 +30011,7 @@ static signed char objc2_ui_kit_blk_bool_of_id_id_id_invoke(void *objc2_blk, voi
     objc2_r = ((int32_t (*)(void *, void *, void *, void *))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a1, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a2, 5 /* OBJC2_FAMILY_OTHER */));
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_bool_of_id_id_id_desc = {
@@ -30026,7 +30026,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_bool_of_id_id_id(void *call, void *clo
 }
 
 ///|
-static signed char objc2_ui_kit_blk_bool_of_id_sCGRect_f64_id_invoke(void *objc2_blk, void * a0, objc2_struct_CGRect a1, double a2, void * a3) {
+static objc2_BOOL objc2_ui_kit_blk_bool_of_id_sCGRect_f64_id_invoke(void *objc2_blk, void * a0, objc2_struct_CGRect a1, double a2, void * a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30039,7 +30039,7 @@ static signed char objc2_ui_kit_blk_bool_of_id_sCGRect_f64_id_invoke(void *objc2
     objc2_r = ((int32_t (*)(void *, void *, double, double, double, double, double, void *))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (double)a1.f0, (double)a1.f1, (double)a1.f2, (double)a1.f3, a2, objc2_wrap_returned(a3, 5 /* OBJC2_FAMILY_OTHER */));
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_bool_of_id_sCGRect_f64_id_desc = {
@@ -30054,7 +30054,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_bool_of_id_sCGRect_f64_id(void *call, 
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_sCGRect_sCGRect_id_s_NSRange_stop_invoke(void *objc2_blk, objc2_struct_CGRect a0, objc2_struct_CGRect a1, void * a2, objc2_struct__NSRange a3, signed char *objc2_stop) {
+static void objc2_ui_kit_blk_v_of_sCGRect_sCGRect_id_s_NSRange_stop_invoke(void *objc2_blk, objc2_struct_CGRect a0, objc2_struct_CGRect a1, void * a2, objc2_struct__NSRange a3, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30084,7 +30084,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_sCGRect_sCGRect_id_s_NSRange_stop
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_sCGRect_stop_invoke(void *objc2_blk, objc2_struct_CGRect a0, signed char *objc2_stop) {
+static void objc2_ui_kit_blk_v_of_sCGRect_stop_invoke(void *objc2_blk, objc2_struct_CGRect a0, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30285,7 +30285,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_id_of_id_id_id(void *call, void *closu
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_bool_bool_invoke(void *objc2_blk, signed char a0, signed char a1) {
+static void objc2_ui_kit_blk_v_of_bool_bool_invoke(void *objc2_blk, objc2_BOOL a0, objc2_BOOL a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30311,7 +30311,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_bool_bool(void *call, void *closu
 }
 
 ///|
-static void objc2_ui_kit_blk_main_v_of_bool_bool_call(void *objc2_blk, signed char a0, signed char a1) {
+static void objc2_ui_kit_blk_main_v_of_bool_bool_call(void *objc2_blk, objc2_BOOL a0, objc2_BOOL a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30326,8 +30326,8 @@ static void objc2_ui_kit_blk_main_v_of_bool_bool_call(void *objc2_blk, signed ch
 }
 
 struct objc2_ui_kit_blk_main_v_of_bool_bool_pkt {
-  signed char a0;
-  signed char a1;
+  objc2_BOOL a0;
+  objc2_BOOL a1;
 };
 
 static void objc2_ui_kit_blk_main_v_of_bool_bool_run(void *objc2_blk, void *objc2_p) {
@@ -30338,7 +30338,7 @@ static void objc2_ui_kit_blk_main_v_of_bool_bool_run(void *objc2_blk, void *objc
   objc2_hop_free(k);
 }
 
-static void objc2_ui_kit_blk_main_v_of_bool_bool_invoke(void *objc2_blk, signed char a0, signed char a1) {
+static void objc2_ui_kit_blk_main_v_of_bool_bool_invoke(void *objc2_blk, objc2_BOOL a0, objc2_BOOL a1) {
   if (objc2_is_main_thread() != 0) {
     objc2_ui_kit_blk_main_v_of_bool_bool_call(objc2_blk, a0, a1);
     return;
@@ -30620,7 +30620,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_main_v_of_id_i64_sCGRect(void *call, v
 }
 
 ///|
-static signed char objc2_ui_kit_blk_bool_of_id_sCGPoint_invoke(void *objc2_blk, void * a0, objc2_struct_CGPoint a1) {
+static objc2_BOOL objc2_ui_kit_blk_bool_of_id_sCGPoint_invoke(void *objc2_blk, void * a0, objc2_struct_CGPoint a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30633,7 +30633,7 @@ static signed char objc2_ui_kit_blk_bool_of_id_sCGPoint_invoke(void *objc2_blk, 
     objc2_r = ((int32_t (*)(void *, void *, double, double))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (double)a1.f0, (double)a1.f1);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_ui_kit_blk_bool_of_id_sCGPoint_desc = {
@@ -30842,7 +30842,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_u64(void *call, void *closure)
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_bool_id_id_invoke(void *objc2_blk, void * a0, signed char a1, void * a2, void * a3) {
+static void objc2_ui_kit_blk_v_of_id_bool_id_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2, void * a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30868,7 +30868,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_bool_id_id(void *call, void *c
 }
 
 ///|
-static void objc2_ui_kit_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, signed char a1, void * a2) {
+static void objc2_ui_kit_blk_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30894,7 +30894,7 @@ MOONBIT_FFI_EXPORT void *objc2_ui_kit_blk_v_of_id_bool_id(void *call, void *clos
 }
 
 ///|
-static void objc2_ui_kit_blk_main_v_of_id_bool_id_call(void *objc2_blk, void * a0, signed char a1, void * a2) {
+static void objc2_ui_kit_blk_main_v_of_id_bool_id_call(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -30910,7 +30910,7 @@ static void objc2_ui_kit_blk_main_v_of_id_bool_id_call(void *objc2_blk, void * a
 
 struct objc2_ui_kit_blk_main_v_of_id_bool_id_pkt {
   void * a0;
-  signed char a1;
+  objc2_BOOL a1;
   void * a2;
 };
 
@@ -30924,7 +30924,7 @@ static void objc2_ui_kit_blk_main_v_of_id_bool_id_run(void *objc2_blk, void *obj
   objc2_hop_free(k);
 }
 
-static void objc2_ui_kit_blk_main_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, signed char a1, void * a2) {
+static void objc2_ui_kit_blk_main_v_of_id_bool_id_invoke(void *objc2_blk, void * a0, objc2_BOOL a1, void * a2) {
   if (objc2_is_main_thread() != 0) {
     objc2_ui_kit_blk_main_v_of_id_bool_id_call(objc2_blk, a0, a1, a2);
     return;

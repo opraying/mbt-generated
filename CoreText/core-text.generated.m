@@ -52,7 +52,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -1458,7 +1458,7 @@ void objc2_CTRunDraw(void *run, void *context, int64_t range_location, int64_t r
 }
 
 ///|
-static signed char objc2_core_text_blk_bool_of_u32_oCFDictionary_invoke(void *objc2_blk, uint32_t a0, void * a1) {
+static objc2_BOOL objc2_core_text_blk_bool_of_u32_oCFDictionary_invoke(void *objc2_blk, uint32_t a0, void * a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -1471,7 +1471,7 @@ static signed char objc2_core_text_blk_bool_of_u32_oCFDictionary_invoke(void *ob
     objc2_r = ((int32_t (*)(void *, uint32_t, void *))b->call)(objc2_cl, a0, a1);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_core_text_blk_bool_of_u32_oCFDictionary_desc = {
@@ -1486,7 +1486,7 @@ MOONBIT_FFI_EXPORT void *objc2_core_text_blk_bool_of_u32_oCFDictionary(void *cal
 }
 
 ///|
-static signed char objc2_core_text_blk_bool_of_oCFArray_bool_invoke(void *objc2_blk, void * a0, signed char a1) {
+static objc2_BOOL objc2_core_text_blk_bool_of_oCFArray_bool_invoke(void *objc2_blk, void * a0, objc2_BOOL a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -1499,7 +1499,7 @@ static signed char objc2_core_text_blk_bool_of_oCFArray_bool_invoke(void *objc2_
     objc2_r = ((int32_t (*)(void *, void *, int32_t))b->call)(objc2_cl, a0, (int32_t)(a1 != 0));
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_core_text_blk_bool_of_oCFArray_bool_desc = {
@@ -1568,7 +1568,7 @@ MOONBIT_FFI_EXPORT void *objc2_core_text_blk_oCFArray_of_oCFDictionary_i32(void 
 }
 
 ///|
-static void objc2_core_text_blk_v_of_f64_i64_bool_stop_invoke(void *objc2_blk, double a0, int64_t a1, signed char a2, signed char *objc2_stop) {
+static void objc2_core_text_blk_v_of_f64_i64_bool_stop_invoke(void *objc2_blk, double a0, int64_t a1, objc2_BOOL a2, objc2_BOOL *objc2_stop) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);

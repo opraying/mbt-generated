@@ -51,7 +51,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -1835,18 +1835,21 @@ int32_t objc2_IOConnectSetCFProperty(int32_t connect, void *property_name, void 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOConnectCallMethod(int32_t connection, int32_t selector, void *input, int32_t input_cnt, void *input_struct, int64_t input_struct_cnt, void *output, void *output_cnt, void *output_struct, void *output_struct_cnt) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return IOConnectCallMethod(connection, selector, objc2_bytes_or_null(input), input_cnt, input_struct, input_struct_cnt, objc2_bytes_or_null(output), objc2_bytes_or_null(output_cnt), output_struct, objc2_bytes_or_null(output_struct_cnt));
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOConnectCallAsyncMethod(int32_t connection, int32_t selector, int32_t wake_port, void *reference, int32_t reference_cnt, void *input, int32_t input_cnt, void *input_struct, int64_t input_struct_cnt, void *output, void *output_cnt, void *output_struct, void *output_struct_cnt) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return IOConnectCallAsyncMethod(connection, selector, wake_port, objc2_bytes_or_null(reference), reference_cnt, objc2_bytes_or_null(input), input_cnt, input_struct, input_struct_cnt, objc2_bytes_or_null(output), objc2_bytes_or_null(output_cnt), output_struct, objc2_bytes_or_null(output_struct_cnt));
 }
 
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IOConnectCallStructMethod(int32_t connection, int32_t selector, void *input_struct, int64_t input_struct_cnt, void *output_struct, void *output_struct_cnt) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return IOConnectCallStructMethod(connection, selector, input_struct, input_struct_cnt, output_struct, objc2_bytes_or_null(output_struct_cnt));
 }
 
@@ -1863,6 +1866,7 @@ int32_t objc2_IOConnectCallScalarMethod(int32_t connection, int32_t selector, vo
   __builtin_memset(&output, 0, sizeof(output));
   objc2_struct_scalar_u32 output_cnt;
   __builtin_memset(&output_cnt, 0, sizeof(output_cnt));
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   int32_t objc2_r = (int32_t)IOConnectCallScalarMethod(connection, selector, objc2_bytes_or_null(input), input_cnt, (void *)&output, (void *)&output_cnt);
   objc2_set_lane_i64(0, (int64_t)(output.value));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(output_cnt.value));
@@ -2214,9 +2218,9 @@ int32_t objc2_IODataQueueDequeue(void *data, void *data_size) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_IODataQueueWaitForAvailableData(int32_t notification_port) {
-  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   objc2_struct__IODataQueueMemory data_queue;
   __builtin_memset(&data_queue, 0, sizeof(data_queue));
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   int32_t objc2_r = (int32_t)IODataQueueWaitForAvailableData((void *)&data_queue, notification_port);
   objc2_set_lane_i64(0, (int64_t)(int32_t)(data_queue.f0));
   objc2_set_lane_i64(1, (int64_t)(int32_t)(data_queue.f1));

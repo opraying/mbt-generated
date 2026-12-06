@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -47,7 +44,7 @@ pub fn JSClass::from_ptr(p : @Objc2Runtime.Ptr) -> JSClass {
 }
 
 ///|
-pub impl Eq for JSClass with fn equal(self, other) {
+pub impl Eq for JSClass with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -93,7 +90,7 @@ pub fn JSValueRef::from_ptr(p : @Objc2Runtime.Ptr) -> JSValueRef {
 }
 
 ///|
-pub impl Eq for JSValueRef with fn equal(self, other) {
+pub impl Eq for JSValueRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -139,7 +136,7 @@ pub fn JSObject::from_ptr(p : @Objc2Runtime.Ptr) -> JSObject {
 }
 
 ///|
-pub impl Eq for JSObject with fn equal(self, other) {
+pub impl Eq for JSObject with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -185,7 +182,7 @@ pub fn JSString::from_ptr(p : @Objc2Runtime.Ptr) -> JSString {
 }
 
 ///|
-pub impl Eq for JSString with fn equal(self, other) {
+pub impl Eq for JSString with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -218,9 +215,7 @@ extern "C" fn objc2_jscontextref_to_ptr(p : JSContextRef) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jscontextref_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> JSContextRef = "objc2_assume_object"
+extern "C" fn objc2_jscontextref_from_ptr(p : @Objc2Runtime.Ptr) -> JSContextRef = "objc2_assume_object"
 
 ///|
 pub fn JSContextRef::as_ptr(self : JSContextRef) -> @Objc2Runtime.Ptr {
@@ -233,7 +228,7 @@ pub fn JSContextRef::from_ptr(p : @Objc2Runtime.Ptr) -> JSContextRef {
 }
 
 ///|
-pub impl Eq for JSContextRef with fn equal(self, other) {
+pub impl Eq for JSContextRef with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -262,15 +257,11 @@ pub fn adopt_jscontextgroup(p : JSContextGroup) -> JSContextGroup? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jscontextgroup_to_ptr(
-  p : JSContextGroup,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_jscontextgroup_to_ptr(p : JSContextGroup) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jscontextgroup_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> JSContextGroup = "objc2_assume_object"
+extern "C" fn objc2_jscontextgroup_from_ptr(p : @Objc2Runtime.Ptr) -> JSContextGroup = "objc2_assume_object"
 
 ///|
 pub fn JSContextGroup::as_ptr(self : JSContextGroup) -> @Objc2Runtime.Ptr {
@@ -283,7 +274,7 @@ pub fn JSContextGroup::from_ptr(p : @Objc2Runtime.Ptr) -> JSContextGroup {
 }
 
 ///|
-pub impl Eq for JSContextGroup with fn equal(self, other) {
+pub impl Eq for JSContextGroup with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -312,15 +303,11 @@ pub fn adopt_jsglobalcontext(p : JSGlobalContext) -> JSGlobalContext? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jsglobalcontext_to_ptr(
-  p : JSGlobalContext,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_jsglobalcontext_to_ptr(p : JSGlobalContext) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jsglobalcontext_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> JSGlobalContext = "objc2_assume_object"
+extern "C" fn objc2_jsglobalcontext_from_ptr(p : @Objc2Runtime.Ptr) -> JSGlobalContext = "objc2_assume_object"
 
 ///|
 pub fn JSGlobalContext::as_ptr(self : JSGlobalContext) -> @Objc2Runtime.Ptr {
@@ -333,7 +320,7 @@ pub fn JSGlobalContext::from_ptr(p : @Objc2Runtime.Ptr) -> JSGlobalContext {
 }
 
 ///|
-pub impl Eq for JSGlobalContext with fn equal(self, other) {
+pub impl Eq for JSGlobalContext with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -349,14 +336,10 @@ pub extern "C" fn null_jspropertynamearray() -> JSPropertyNameArray = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jspropertynamearray_is_null(
-  p : JSPropertyNameArray,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_jspropertynamearray_is_null(p : JSPropertyNameArray) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_jspropertynamearray(
-  p : JSPropertyNameArray,
-) -> JSPropertyNameArray? {
+pub fn adopt_jspropertynamearray(p : JSPropertyNameArray) -> JSPropertyNameArray? {
   if objc2_jspropertynamearray_is_null(p) {
     None
   } else {
@@ -366,32 +349,24 @@ pub fn adopt_jspropertynamearray(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jspropertynamearray_to_ptr(
-  p : JSPropertyNameArray,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_jspropertynamearray_to_ptr(p : JSPropertyNameArray) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jspropertynamearray_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> JSPropertyNameArray = "objc2_assume_object"
+extern "C" fn objc2_jspropertynamearray_from_ptr(p : @Objc2Runtime.Ptr) -> JSPropertyNameArray = "objc2_assume_object"
 
 ///|
-pub fn JSPropertyNameArray::as_ptr(
-  self : JSPropertyNameArray,
-) -> @Objc2Runtime.Ptr {
+pub fn JSPropertyNameArray::as_ptr(self : JSPropertyNameArray) -> @Objc2Runtime.Ptr {
   objc2_jspropertynamearray_to_ptr(self)
 }
 
 ///|
-pub fn JSPropertyNameArray::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> JSPropertyNameArray {
+pub fn JSPropertyNameArray::from_ptr(p : @Objc2Runtime.Ptr) -> JSPropertyNameArray {
   objc2_jspropertynamearray_from_ptr(p)
 }
 
 ///|
-pub impl Eq for JSPropertyNameArray with fn equal(self, other) {
+pub impl Eq for JSPropertyNameArray with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -407,14 +382,10 @@ pub extern "C" fn null_jspropertynameaccumulator() -> JSPropertyNameAccumulator 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jspropertynameaccumulator_is_null(
-  p : JSPropertyNameAccumulator,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_jspropertynameaccumulator_is_null(p : JSPropertyNameAccumulator) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_jspropertynameaccumulator(
-  p : JSPropertyNameAccumulator,
-) -> JSPropertyNameAccumulator? {
+pub fn adopt_jspropertynameaccumulator(p : JSPropertyNameAccumulator) -> JSPropertyNameAccumulator? {
   if objc2_jspropertynameaccumulator_is_null(p) {
     None
   } else {
@@ -424,34 +395,27 @@ pub fn adopt_jspropertynameaccumulator(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jspropertynameaccumulator_to_ptr(
-  p : JSPropertyNameAccumulator,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_jspropertynameaccumulator_to_ptr(p : JSPropertyNameAccumulator) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_jspropertynameaccumulator_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> JSPropertyNameAccumulator = "objc2_assume_object"
+extern "C" fn objc2_jspropertynameaccumulator_from_ptr(p : @Objc2Runtime.Ptr) -> JSPropertyNameAccumulator = "objc2_assume_object"
 
 ///|
-pub fn JSPropertyNameAccumulator::as_ptr(
-  self : JSPropertyNameAccumulator,
-) -> @Objc2Runtime.Ptr {
+pub fn JSPropertyNameAccumulator::as_ptr(self : JSPropertyNameAccumulator) -> @Objc2Runtime.Ptr {
   objc2_jspropertynameaccumulator_to_ptr(self)
 }
 
 ///|
-pub fn JSPropertyNameAccumulator::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> JSPropertyNameAccumulator {
+pub fn JSPropertyNameAccumulator::from_ptr(p : @Objc2Runtime.Ptr) -> JSPropertyNameAccumulator {
   objc2_jspropertynameaccumulator_from_ptr(p)
 }
 
 ///|
-pub impl Eq for JSPropertyNameAccumulator with fn equal(self, other) {
+pub impl Eq for JSPropertyNameAccumulator with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend JSPropertyNameAccumulator with Eq::{equal, not_equal}
+

@@ -51,7 +51,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -3671,7 +3671,7 @@ void objc2_nw_ws_options_set_client_request_handler(void *options, void *client_
 }
 
 ///|
-static signed char objc2_network_blk_bool_of_cstr_i32_ptr_u64_invoke(void *objc2_blk, const char * a0, int32_t a1, void * a2, uint64_t a3) {
+static objc2_BOOL objc2_network_blk_bool_of_cstr_i32_ptr_u64_invoke(void *objc2_blk, const char * a0, int32_t a1, void * a2, uint64_t a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -3684,7 +3684,7 @@ static signed char objc2_network_blk_bool_of_cstr_i32_ptr_u64_invoke(void *objc2
     objc2_r = ((int32_t (*)(void *, void *, int32_t, void *, int64_t))b->call)(objc2_cl, objc2_cstr_to_bytes(a0), a1, a2, (int64_t)a3);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_network_blk_bool_of_cstr_i32_ptr_u64_desc = {
@@ -3699,7 +3699,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_bool_of_cstr_i32_ptr_u64(void *call, 
 }
 
 ///|
-static signed char objc2_network_blk_bool_of_ptr_u64_invoke(void *objc2_blk, void * a0, uint64_t a1) {
+static objc2_BOOL objc2_network_blk_bool_of_ptr_u64_invoke(void *objc2_blk, void * a0, uint64_t a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -3712,7 +3712,7 @@ static signed char objc2_network_blk_bool_of_ptr_u64_invoke(void *objc2_blk, voi
     objc2_r = ((int32_t (*)(void *, void *, int64_t))b->call)(objc2_cl, a0, (int64_t)a1);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_network_blk_bool_of_ptr_u64_desc = {
@@ -3753,7 +3753,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_v_of_cstr(void *call, void *closure) 
 }
 
 ///|
-static signed char objc2_network_blk_bool_of_i32_invoke(void *objc2_blk, int32_t a0) {
+static objc2_BOOL objc2_network_blk_bool_of_i32_invoke(void *objc2_blk, int32_t a0) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -3766,7 +3766,7 @@ static signed char objc2_network_blk_bool_of_i32_invoke(void *objc2_blk, int32_t
     objc2_r = ((int32_t (*)(void *, int32_t))b->call)(objc2_cl, a0);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_network_blk_bool_of_i32_desc = {
@@ -3781,7 +3781,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_bool_of_i32(void *call, void *closure
 }
 
 ///|
-static void objc2_network_blk_v_of_id_id_bool_invoke(void *objc2_blk, void * a0, void * a1, signed char a2) {
+static void objc2_network_blk_v_of_id_id_bool_invoke(void *objc2_blk, void * a0, void * a1, objc2_BOOL a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -3833,7 +3833,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_v_of_i32_id(void *call, void *closure
 }
 
 ///|
-static void objc2_network_blk_v_of_id_id_bool_id_invoke(void *objc2_blk, void * a0, void * a1, signed char a2, void * a3) {
+static void objc2_network_blk_v_of_id_id_bool_id_invoke(void *objc2_blk, void * a0, void * a1, objc2_BOOL a2, void * a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -3859,7 +3859,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_v_of_id_id_bool_id(void *call, void *
 }
 
 ///|
-static signed char objc2_network_blk_bool_of_i32_u64_u32_id_id_invoke(void *objc2_blk, int32_t a0, uint64_t a1, uint32_t a2, void * a3, void * a4) {
+static objc2_BOOL objc2_network_blk_bool_of_i32_u64_u32_id_id_invoke(void *objc2_blk, int32_t a0, uint64_t a1, uint32_t a2, void * a3, void * a4) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -3872,7 +3872,7 @@ static signed char objc2_network_blk_bool_of_i32_u64_u32_id_id_invoke(void *objc
     objc2_r = ((int32_t (*)(void *, int32_t, int64_t, uint32_t, void *, void *))b->call)(objc2_cl, a0, (int64_t)a1, a2, objc2_wrap_returned(a3, 5 /* OBJC2_FAMILY_OTHER */), objc2_wrap_returned(a4, 5 /* OBJC2_FAMILY_OTHER */));
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_network_blk_bool_of_i32_u64_u32_id_id_desc = {
@@ -3887,7 +3887,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_bool_of_i32_u64_u32_id_id(void *call,
 }
 
 ///|
-static signed char objc2_network_blk_bool_of_id_u64_u64_invoke(void *objc2_blk, void * a0, uint64_t a1, uint64_t a2) {
+static objc2_BOOL objc2_network_blk_bool_of_id_u64_u64_invoke(void *objc2_blk, void * a0, uint64_t a1, uint64_t a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -3900,7 +3900,7 @@ static signed char objc2_network_blk_bool_of_id_u64_u64_invoke(void *objc2_blk, 
     objc2_r = ((int32_t (*)(void *, void *, int64_t, int64_t))b->call)(objc2_cl, objc2_wrap_returned(a0, 5 /* OBJC2_FAMILY_OTHER */), (int64_t)a1, (int64_t)a2);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_network_blk_bool_of_id_u64_u64_desc = {
@@ -3941,7 +3941,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_v_of_ptr(void *call, void *closure) {
 }
 
 ///|
-static signed char objc2_network_blk_bool_of_ptr_invoke(void *objc2_blk, void * a0) {
+static objc2_BOOL objc2_network_blk_bool_of_ptr_invoke(void *objc2_blk, void * a0) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -3954,7 +3954,7 @@ static signed char objc2_network_blk_bool_of_ptr_invoke(void *objc2_blk, void * 
     objc2_r = ((int32_t (*)(void *, void *))b->call)(objc2_cl, a0);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_network_blk_bool_of_ptr_desc = {
@@ -4025,7 +4025,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_u64_of_id(void *call, void *closure) 
 }
 
 ///|
-static void objc2_network_blk_v_of_id_id_u64_bool_invoke(void *objc2_blk, void * a0, void * a1, uint64_t a2, signed char a3) {
+static void objc2_network_blk_v_of_id_id_u64_bool_invoke(void *objc2_blk, void * a0, void * a1, uint64_t a2, objc2_BOOL a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -4051,7 +4051,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_v_of_id_id_u64_bool(void *call, void 
 }
 
 ///|
-static uint64_t objc2_network_blk_u64_of_ptr_u64_bool_invoke(void *objc2_blk, void * a0, uint64_t a1, signed char a2) {
+static uint64_t objc2_network_blk_u64_of_ptr_u64_bool_invoke(void *objc2_blk, void * a0, uint64_t a1, objc2_BOOL a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -4079,7 +4079,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_u64_of_ptr_u64_bool(void *call, void 
 }
 
 ///|
-static signed char objc2_network_blk_bool_of_cstr_invoke(void *objc2_blk, const char * a0) {
+static objc2_BOOL objc2_network_blk_bool_of_cstr_invoke(void *objc2_blk, const char * a0) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -4092,7 +4092,7 @@ static signed char objc2_network_blk_bool_of_cstr_invoke(void *objc2_blk, const 
     objc2_r = ((int32_t (*)(void *, void *))b->call)(objc2_cl, objc2_cstr_to_bytes(a0));
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_network_blk_bool_of_cstr_desc = {
@@ -4107,7 +4107,7 @@ MOONBIT_FFI_EXPORT void *objc2_network_blk_bool_of_cstr(void *call, void *closur
 }
 
 ///|
-static signed char objc2_network_blk_bool_of_cstr_cstr_invoke(void *objc2_blk, const char * a0, const char * a1) {
+static objc2_BOOL objc2_network_blk_bool_of_cstr_cstr_invoke(void *objc2_blk, const char * a0, const char * a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -4120,7 +4120,7 @@ static signed char objc2_network_blk_bool_of_cstr_cstr_invoke(void *objc2_blk, c
     objc2_r = ((int32_t (*)(void *, void *, void *))b->call)(objc2_cl, objc2_cstr_to_bytes(a0), objc2_cstr_to_bytes(a1));
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_network_blk_bool_of_cstr_cstr_desc = {

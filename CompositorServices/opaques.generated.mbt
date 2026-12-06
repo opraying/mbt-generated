@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -47,7 +44,7 @@ pub fn CpView::from_ptr(p : @Objc2Runtime.Ptr) -> CpView {
 }
 
 ///|
-pub impl Eq for CpView with fn equal(self, other) {
+pub impl Eq for CpView with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -93,7 +90,7 @@ pub fn CpFrame::from_ptr(p : @Objc2Runtime.Ptr) -> CpFrame {
 }
 
 ///|
-pub impl Eq for CpFrame with fn equal(self, other) {
+pub impl Eq for CpFrame with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -139,7 +136,7 @@ pub fn CpDrawable::from_ptr(p : @Objc2Runtime.Ptr) -> CpDrawable {
 }
 
 ///|
-pub impl Eq for CpDrawable with fn equal(self, other) {
+pub impl Eq for CpDrawable with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -168,15 +165,11 @@ pub fn adopt_cpframetiming(p : CpFrameTiming) -> CpFrameTiming? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpframetiming_to_ptr(
-  p : CpFrameTiming,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cpframetiming_to_ptr(p : CpFrameTiming) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpframetiming_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CpFrameTiming = "objc2_assume_object"
+extern "C" fn objc2_cpframetiming_from_ptr(p : @Objc2Runtime.Ptr) -> CpFrameTiming = "objc2_assume_object"
 
 ///|
 pub fn CpFrameTiming::as_ptr(self : CpFrameTiming) -> @Objc2Runtime.Ptr {
@@ -189,7 +182,7 @@ pub fn CpFrameTiming::from_ptr(p : @Objc2Runtime.Ptr) -> CpFrameTiming {
 }
 
 ///|
-pub impl Eq for CpFrameTiming with fn equal(self, other) {
+pub impl Eq for CpFrameTiming with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -218,15 +211,11 @@ pub fn adopt_cphovereffect(p : CpHoverEffect) -> CpHoverEffect? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cphovereffect_to_ptr(
-  p : CpHoverEffect,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cphovereffect_to_ptr(p : CpHoverEffect) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cphovereffect_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CpHoverEffect = "objc2_assume_object"
+extern "C" fn objc2_cphovereffect_from_ptr(p : @Objc2Runtime.Ptr) -> CpHoverEffect = "objc2_assume_object"
 
 ///|
 pub fn CpHoverEffect::as_ptr(self : CpHoverEffect) -> @Objc2Runtime.Ptr {
@@ -239,7 +228,7 @@ pub fn CpHoverEffect::from_ptr(p : @Objc2Runtime.Ptr) -> CpHoverEffect {
 }
 
 ///|
-pub impl Eq for CpHoverEffect with fn equal(self, other) {
+pub impl Eq for CpHoverEffect with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -268,15 +257,11 @@ pub fn adopt_cptrackingarea(p : CpTrackingArea) -> CpTrackingArea? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cptrackingarea_to_ptr(
-  p : CpTrackingArea,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cptrackingarea_to_ptr(p : CpTrackingArea) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cptrackingarea_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CpTrackingArea = "objc2_assume_object"
+extern "C" fn objc2_cptrackingarea_from_ptr(p : @Objc2Runtime.Ptr) -> CpTrackingArea = "objc2_assume_object"
 
 ///|
 pub fn CpTrackingArea::as_ptr(self : CpTrackingArea) -> @Objc2Runtime.Ptr {
@@ -289,7 +274,7 @@ pub fn CpTrackingArea::from_ptr(p : @Objc2Runtime.Ptr) -> CpTrackingArea {
 }
 
 ///|
-pub impl Eq for CpTrackingArea with fn equal(self, other) {
+pub impl Eq for CpTrackingArea with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -318,15 +303,11 @@ pub fn adopt_cpdrawablearray(p : CpDrawableArray) -> CpDrawableArray? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpdrawablearray_to_ptr(
-  p : CpDrawableArray,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cpdrawablearray_to_ptr(p : CpDrawableArray) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpdrawablearray_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CpDrawableArray = "objc2_assume_object"
+extern "C" fn objc2_cpdrawablearray_from_ptr(p : @Objc2Runtime.Ptr) -> CpDrawableArray = "objc2_assume_object"
 
 ///|
 pub fn CpDrawableArray::as_ptr(self : CpDrawableArray) -> @Objc2Runtime.Ptr {
@@ -339,7 +320,7 @@ pub fn CpDrawableArray::from_ptr(p : @Objc2Runtime.Ptr) -> CpDrawableArray {
 }
 
 ///|
-pub impl Eq for CpDrawableArray with fn equal(self, other) {
+pub impl Eq for CpDrawableArray with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -368,15 +349,11 @@ pub fn adopt_cpviewtexturemap(p : CpViewTextureMap) -> CpViewTextureMap? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpviewtexturemap_to_ptr(
-  p : CpViewTextureMap,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cpviewtexturemap_to_ptr(p : CpViewTextureMap) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpviewtexturemap_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CpViewTextureMap = "objc2_assume_object"
+extern "C" fn objc2_cpviewtexturemap_from_ptr(p : @Objc2Runtime.Ptr) -> CpViewTextureMap = "objc2_assume_object"
 
 ///|
 pub fn CpViewTextureMap::as_ptr(self : CpViewTextureMap) -> @Objc2Runtime.Ptr {
@@ -389,7 +366,7 @@ pub fn CpViewTextureMap::from_ptr(p : @Objc2Runtime.Ptr) -> CpViewTextureMap {
 }
 
 ///|
-pub impl Eq for CpViewTextureMap with fn equal(self, other) {
+pub impl Eq for CpViewTextureMap with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -418,15 +395,11 @@ pub fn adopt_cptexturetopology(p : CpTextureTopology) -> CpTextureTopology? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cptexturetopology_to_ptr(
-  p : CpTextureTopology,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cptexturetopology_to_ptr(p : CpTextureTopology) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cptexturetopology_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CpTextureTopology = "objc2_assume_object"
+extern "C" fn objc2_cptexturetopology_from_ptr(p : @Objc2Runtime.Ptr) -> CpTextureTopology = "objc2_assume_object"
 
 ///|
 pub fn CpTextureTopology::as_ptr(self : CpTextureTopology) -> @Objc2Runtime.Ptr {
@@ -439,7 +412,7 @@ pub fn CpTextureTopology::from_ptr(p : @Objc2Runtime.Ptr) -> CpTextureTopology {
 }
 
 ///|
-pub impl Eq for CpTextureTopology with fn equal(self, other) {
+pub impl Eq for CpTextureTopology with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -455,14 +428,10 @@ pub extern "C" fn null_cpdrawablerendercontext() -> CpDrawableRenderContext = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpdrawablerendercontext_is_null(
-  p : CpDrawableRenderContext,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cpdrawablerendercontext_is_null(p : CpDrawableRenderContext) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cpdrawablerendercontext(
-  p : CpDrawableRenderContext,
-) -> CpDrawableRenderContext? {
+pub fn adopt_cpdrawablerendercontext(p : CpDrawableRenderContext) -> CpDrawableRenderContext? {
   if objc2_cpdrawablerendercontext_is_null(p) {
     None
   } else {
@@ -472,34 +441,27 @@ pub fn adopt_cpdrawablerendercontext(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpdrawablerendercontext_to_ptr(
-  p : CpDrawableRenderContext,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cpdrawablerendercontext_to_ptr(p : CpDrawableRenderContext) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cpdrawablerendercontext_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CpDrawableRenderContext = "objc2_assume_object"
+extern "C" fn objc2_cpdrawablerendercontext_from_ptr(p : @Objc2Runtime.Ptr) -> CpDrawableRenderContext = "objc2_assume_object"
 
 ///|
-pub fn CpDrawableRenderContext::as_ptr(
-  self : CpDrawableRenderContext,
-) -> @Objc2Runtime.Ptr {
+pub fn CpDrawableRenderContext::as_ptr(self : CpDrawableRenderContext) -> @Objc2Runtime.Ptr {
   objc2_cpdrawablerendercontext_to_ptr(self)
 }
 
 ///|
-pub fn CpDrawableRenderContext::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CpDrawableRenderContext {
+pub fn CpDrawableRenderContext::from_ptr(p : @Objc2Runtime.Ptr) -> CpDrawableRenderContext {
   objc2_cpdrawablerendercontext_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CpDrawableRenderContext with fn equal(self, other) {
+pub impl Eq for CpDrawableRenderContext with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
 ///|
 pub extend CpDrawableRenderContext with Eq::{equal, not_equal}
+

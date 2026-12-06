@@ -51,7 +51,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -372,6 +372,8 @@ int32_t AudioComponentInstanceNew(void *in_component, void **out_instance);
 ///|
 void AudioComponentInstantiate(void *in_component, int32_t in_options, void *in_completion_handler);
 ///|
+int32_t AudioComponentInstanceDispose(void *in_instance);
+///|
 void *AudioComponentRegister(void *in_desc, void *in_name, int32_t in_version, void *in_factory);
 ///|
 /* AudioComponentCopyConfigurationInfo: not on every platform; resolved at run time. */
@@ -404,6 +406,10 @@ int32_t AudioCodecProduceOutputPackets(void *in_codec, void *out_output_data, vo
 int32_t AudioCodecAppendInputBufferList(void *in_codec, void *in_buffer_list, void *io_number_packets, void *in_packet_description, void *out_bytes_consumed);
 ///|
 int32_t AudioCodecProduceOutputBufferList(void *in_codec, void *io_buffer_list, void *io_number_packets, void *out_packet_description, void *out_status);
+///|
+int32_t AudioUnitInitialize(void *in_unit);
+///|
+int32_t AudioUnitUninitialize(void *in_unit);
 ///|
 int32_t AudioUnitGetPropertyInfo(void *in_unit, int32_t in_id, int32_t in_scope, int32_t in_element, void *out_data_size, void *out_writable);
 ///|
@@ -440,6 +446,10 @@ static void *objc2_wk_AudioUnitExtensionSetComponentList;
 static void *objc2_na_AudioUnitExtensionCopyComponentList(void *extension_identifier) { void * objc2_z; __builtin_memset(&objc2_z, 0, sizeof(objc2_z)); return objc2_z; }
 static void *objc2_wk_AudioUnitExtensionCopyComponentList;
 #define AudioUnitExtensionCopyComponentList ((void * (*)(void *extension_identifier))objc2_weak_symbol(&objc2_wk_AudioUnitExtensionCopyComponentList, "AudioUnitExtensionCopyComponentList", (void *)objc2_na_AudioUnitExtensionCopyComponentList))
+///|
+int32_t AudioOutputUnitStart(void *ci);
+///|
+int32_t AudioOutputUnitStop(void *ci);
 ///|
 int32_t MusicDeviceStartNote(void *in_unit, int32_t in_instrument, int32_t in_group_id, void *out_note_instance_id, int32_t in_offset_sample_frame, void *in_params);
 ///|
@@ -1755,6 +1765,13 @@ void objc2_AudioComponentInstantiate(void *in_component, int32_t in_options, voi
 
 ///|
 MOONBIT_FFI_EXPORT
+int32_t objc2_AudioComponentInstanceDispose(void *in_instance) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  return AudioComponentInstanceDispose(in_instance);
+}
+
+///|
+MOONBIT_FFI_EXPORT
 void *objc2_AudioComponentRegister(uint32_t in_desc_f0, uint32_t in_desc_f1, uint32_t in_desc_f2, uint32_t in_desc_f3, uint32_t in_desc_f4, void *in_name, int32_t in_version, void *in_factory) {
   objc2_struct_AudioComponentDescription in_desc;
   in_desc.f0 = in_desc_f0;
@@ -1886,6 +1903,20 @@ int32_t objc2_AudioCodecProduceOutputBufferList(void *in_codec, void *io_buffer_
   objc2_set_lane_i64(1, (int64_t)(int32_t)(out_packet_description.f1));
   objc2_set_lane_i64(2, (int64_t)(int32_t)(out_packet_description.f2));
   return objc2_r;
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioUnitInitialize(void *in_unit) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  return AudioUnitInitialize(in_unit);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioUnitUninitialize(void *in_unit) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  return AudioUnitUninitialize(in_unit);
 }
 
 ///|
@@ -2044,6 +2075,20 @@ int32_t objc2_AudioUnitExtensionSetComponentList(void *extension_identifier, voi
 MOONBIT_FFI_EXPORT
 void *objc2_AudioUnitExtensionCopyComponentList(void *extension_identifier) {
   return AudioUnitExtensionCopyComponentList(extension_identifier);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioOutputUnitStart(void *ci) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  return AudioOutputUnitStart(ci);
+}
+
+///|
+MOONBIT_FFI_EXPORT
+int32_t objc2_AudioOutputUnitStop(void *ci) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
+  return AudioOutputUnitStop(ci);
 }
 
 ///|
@@ -4645,7 +4690,7 @@ MOONBIT_FFI_EXPORT void *objc2_audio_toolbox_blk_i32_of_i64_u8_i64_ptr(void *cal
 }
 
 ///|
-static signed char objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1, void * a2, void * a3, void * a4, void * a5) {
+static objc2_BOOL objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1, void * a2, void * a3, void * a4, void * a5) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -4658,7 +4703,7 @@ static signed char objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_ptr_ptr_invok
     objc2_r = ((int32_t (*)(void *, void *, void *, void *, void *, void *, void *))b->call)(objc2_cl, a0, a1, a2, a3, a4, a5);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_ptr_ptr_desc = {
@@ -4673,7 +4718,7 @@ MOONBIT_FFI_EXPORT void *objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_ptr_ptr
 }
 
 ///|
-static signed char objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1, void * a2, void * a3) {
+static objc2_BOOL objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1, void * a2, void * a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -4686,7 +4731,7 @@ static signed char objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_invoke(void *
     objc2_r = ((int32_t (*)(void *, void *, void *, void *, void *))b->call)(objc2_cl, a0, a1, a2, a3);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr_desc = {
@@ -4701,7 +4746,7 @@ MOONBIT_FFI_EXPORT void *objc2_audio_toolbox_blk_bool_of_ptr_ptr_ptr_ptr(void *c
 }
 
 ///|
-static void objc2_audio_toolbox_blk_v_of_u8_u8_id_bool_invoke(void *objc2_blk, uint8_t a0, uint8_t a1, void * a2, signed char a3) {
+static void objc2_audio_toolbox_blk_v_of_u8_u8_id_bool_invoke(void *objc2_blk, uint8_t a0, uint8_t a1, void * a2, objc2_BOOL a3) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);

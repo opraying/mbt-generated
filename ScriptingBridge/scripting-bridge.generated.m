@@ -6,6 +6,9 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_id_array_alloc(int64_t n);
+void objc2_id_array_free_ptr(void ***p);
+
 enum {
   OBJC2_FAMILY_ALLOC = 0,
   OBJC2_FAMILY_NEW = 1,
@@ -49,7 +52,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -144,7 +147,10 @@ void *objc2_SBApplication_initWithElementCode_properties_data_(void *obj, int32_
 MOONBIT_FFI_EXPORT
 void *objc2_SBElementArray_initWithObjects_count_(void *obj, void **objects, int64_t objects_n, int64_t cnt) {
   void *objc2_s_ = OBJC2_SEL("initWithObjects:count:", initWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }
@@ -164,7 +170,10 @@ void *objc2_SBElementArray_arrayWithObjects_count_(void **objects, int64_t objec
     __atomic_store_n(&objc2_cls_, objc2_c_, __ATOMIC_RELAXED);
   }
   void *objc2_s_ = OBJC2_SEL("arrayWithObjects:count:", arrayWithObjects:count:);
-  void *objects_ids[objects_n > 0 ? objects_n : 1];
+  void *objects_stack[64];
+  void **objects_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (objects_n > 64) ? (void **)objc2_id_array_alloc(objects_n) : (void **)0;
+  void **objects_ids = (objects_n > 64) ? objects_heap : objects_stack;
+  if (objects_n > 64 && !objects_heap) { objects_ids = objects_stack; objects_n = 0; }
   for (int64_t objects_k = 0; objects_k < objects_n; objects_k++) {
     objects_ids[objects_k] = objc2_unwrap(objects[objects_k]);
   }

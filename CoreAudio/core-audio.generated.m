@@ -51,7 +51,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -453,6 +453,7 @@ int32_t objc2_AudioObjectGetPropertyDataSize(int32_t in_object_id, uint32_t in_a
   in_address.f0 = in_address_f0;
   in_address.f1 = in_address_f1;
   in_address.f2 = in_address_f2;
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return AudioObjectGetPropertyDataSize(in_object_id, (void *)&in_address, in_qualifier_data_size, objc2_bytes_or_null(in_qualifier_data), objc2_bytes_or_null(out_data_size));
 }
 
@@ -463,6 +464,7 @@ int32_t objc2_AudioObjectGetPropertyData(int32_t in_object_id, uint32_t in_addre
   in_address.f0 = in_address_f0;
   in_address.f1 = in_address_f1;
   in_address.f2 = in_address_f2;
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return AudioObjectGetPropertyData(in_object_id, (void *)&in_address, in_qualifier_data_size, objc2_bytes_or_null(in_qualifier_data), objc2_bytes_or_null(io_data_size), objc2_bytes_or_null(out_data));
 }
 
@@ -473,6 +475,7 @@ int32_t objc2_AudioObjectSetPropertyData(int32_t in_object_id, uint32_t in_addre
   in_address.f0 = in_address_f0;
   in_address.f1 = in_address_f1;
   in_address.f2 = in_address_f2;
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return AudioObjectSetPropertyData(in_object_id, (void *)&in_address, in_qualifier_data_size, objc2_bytes_or_null(in_qualifier_data), in_data_size, objc2_bytes_or_null(in_data));
 }
 
@@ -483,6 +486,7 @@ int32_t objc2_AudioObjectAddPropertyListener(int32_t in_object_id, uint32_t in_a
   in_address.f0 = in_address_f0;
   in_address.f1 = in_address_f1;
   in_address.f2 = in_address_f2;
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return AudioObjectAddPropertyListener(in_object_id, (void *)&in_address, in_listener, objc2_bytes_or_null(in_client_data));
 }
 
@@ -493,6 +497,7 @@ int32_t objc2_AudioObjectRemovePropertyListener(int32_t in_object_id, uint32_t i
   in_address.f0 = in_address_f0;
   in_address.f1 = in_address_f1;
   in_address.f2 = in_address_f2;
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return AudioObjectRemovePropertyListener(in_object_id, (void *)&in_address, in_listener, objc2_bytes_or_null(in_client_data));
 }
 

@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -75,19 +72,17 @@ pub fn CMClock::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMClock? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMClock with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMClock with as_cftype(self) {
   objc2_cmclock_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMClock with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMClock with from_cftype(cf) {
   objc2_cmclock_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmclock_retained(
-  p : CMClock,
-) -> @Objc2Runtime.CFRetained[CMClock]? {
+pub fn adopt_cmclock_retained(p : CMClock) -> @Objc2Runtime.CFRetained[CMClock]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -97,7 +92,7 @@ pub fn retain_cmclock(p : CMClock) -> @Objc2Runtime.CFRetained[CMClock]? {
 }
 
 ///|
-pub impl Eq for CMClock with fn equal(self, other) {
+pub impl Eq for CMClock with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -143,7 +138,7 @@ pub fn CMBuffer::from_ptr(p : @Objc2Runtime.Ptr) -> CMBuffer {
 }
 
 ///|
-pub impl Eq for CMBuffer with fn equal(self, other) {
+pub impl Eq for CMBuffer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -190,15 +185,11 @@ pub fn CMTimebase::from_ptr(p : @Objc2Runtime.Ptr) -> CMTimebase {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimebase_to_cftype(
-  p : CMTimebase,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmtimebase_to_cftype(p : CMTimebase) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimebase_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMTimebase = "objc2_assume_object"
+extern "C" fn objc2_cmtimebase_from_cftype(p : @Objc2Runtime.CFType) -> CMTimebase = "objc2_assume_object"
 
 ///|
 pub fn CMTimebase::as_cftype(self : CMTimebase) -> @Objc2Runtime.CFType {
@@ -221,31 +212,27 @@ pub fn CMTimebase::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMTimebase? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTimebase with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMTimebase with as_cftype(self) {
   objc2_cmtimebase_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTimebase with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMTimebase with from_cftype(cf) {
   objc2_cmtimebase_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmtimebase_retained(
-  p : CMTimebase,
-) -> @Objc2Runtime.CFRetained[CMTimebase]? {
+pub fn adopt_cmtimebase_retained(p : CMTimebase) -> @Objc2Runtime.CFRetained[CMTimebase]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmtimebase(
-  p : CMTimebase,
-) -> @Objc2Runtime.CFRetained[CMTimebase]? {
+pub fn retain_cmtimebase(p : CMTimebase) -> @Objc2Runtime.CFRetained[CMTimebase]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMTimebase with fn equal(self, other) {
+pub impl Eq for CMTimebase with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -278,9 +265,7 @@ extern "C" fn objc2_cmmemorypool_to_ptr(p : CMMemoryPool) -> @Objc2Runtime.Ptr =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmemorypool_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMemoryPool = "objc2_assume_object"
+extern "C" fn objc2_cmmemorypool_from_ptr(p : @Objc2Runtime.Ptr) -> CMMemoryPool = "objc2_assume_object"
 
 ///|
 pub fn CMMemoryPool::as_ptr(self : CMMemoryPool) -> @Objc2Runtime.Ptr {
@@ -294,15 +279,11 @@ pub fn CMMemoryPool::from_ptr(p : @Objc2Runtime.Ptr) -> CMMemoryPool {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmemorypool_to_cftype(
-  p : CMMemoryPool,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmmemorypool_to_cftype(p : CMMemoryPool) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmemorypool_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMMemoryPool = "objc2_assume_object"
+extern "C" fn objc2_cmmemorypool_from_cftype(p : @Objc2Runtime.CFType) -> CMMemoryPool = "objc2_assume_object"
 
 ///|
 pub fn CMMemoryPool::as_cftype(self : CMMemoryPool) -> @Objc2Runtime.CFType {
@@ -316,9 +297,7 @@ pub fn CMMemoryPool::from_cftype(cf : @Objc2Runtime.CFType) -> CMMemoryPool {
 
 ///|
 /// `Some` when `cf` really is a CMMemoryPool (`CMMemoryPoolGetTypeID`).
-pub fn CMMemoryPool::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMemoryPool? {
+pub fn CMMemoryPool::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMMemoryPool? {
   if @Objc2Runtime.cf_is_type(cf, b"CMMemoryPoolGetTypeID") {
     Some(objc2_cmmemorypool_from_cftype(cf))
   } else {
@@ -327,31 +306,27 @@ pub fn CMMemoryPool::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMemoryPool with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMMemoryPool with as_cftype(self) {
   objc2_cmmemorypool_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMemoryPool with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMMemoryPool with from_cftype(cf) {
   objc2_cmmemorypool_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmmemorypool_retained(
-  p : CMMemoryPool,
-) -> @Objc2Runtime.CFRetained[CMMemoryPool]? {
+pub fn adopt_cmmemorypool_retained(p : CMMemoryPool) -> @Objc2Runtime.CFRetained[CMMemoryPool]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmmemorypool(
-  p : CMMemoryPool,
-) -> @Objc2Runtime.CFRetained[CMMemoryPool]? {
+pub fn retain_cmmemorypool(p : CMMemoryPool) -> @Objc2Runtime.CFRetained[CMMemoryPool]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMMemoryPool with fn equal(self, other) {
+pub impl Eq for CMMemoryPool with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -380,15 +355,11 @@ pub fn adopt_cmblockbuffer(p : CMBlockBuffer) -> CMBlockBuffer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmblockbuffer_to_ptr(
-  p : CMBlockBuffer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmblockbuffer_to_ptr(p : CMBlockBuffer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmblockbuffer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMBlockBuffer = "objc2_assume_object"
+extern "C" fn objc2_cmblockbuffer_from_ptr(p : @Objc2Runtime.Ptr) -> CMBlockBuffer = "objc2_assume_object"
 
 ///|
 pub fn CMBlockBuffer::as_ptr(self : CMBlockBuffer) -> @Objc2Runtime.Ptr {
@@ -402,15 +373,11 @@ pub fn CMBlockBuffer::from_ptr(p : @Objc2Runtime.Ptr) -> CMBlockBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmblockbuffer_to_cftype(
-  p : CMBlockBuffer,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmblockbuffer_to_cftype(p : CMBlockBuffer) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmblockbuffer_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMBlockBuffer = "objc2_assume_object"
+extern "C" fn objc2_cmblockbuffer_from_cftype(p : @Objc2Runtime.CFType) -> CMBlockBuffer = "objc2_assume_object"
 
 ///|
 pub fn CMBlockBuffer::as_cftype(self : CMBlockBuffer) -> @Objc2Runtime.CFType {
@@ -424,9 +391,7 @@ pub fn CMBlockBuffer::from_cftype(cf : @Objc2Runtime.CFType) -> CMBlockBuffer {
 
 ///|
 /// `Some` when `cf` really is a CMBlockBuffer (`CMBlockBufferGetTypeID`).
-pub fn CMBlockBuffer::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMBlockBuffer? {
+pub fn CMBlockBuffer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMBlockBuffer? {
   if @Objc2Runtime.cf_is_type(cf, b"CMBlockBufferGetTypeID") {
     Some(objc2_cmblockbuffer_from_cftype(cf))
   } else {
@@ -435,31 +400,27 @@ pub fn CMBlockBuffer::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMBlockBuffer with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMBlockBuffer with as_cftype(self) {
   objc2_cmblockbuffer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMBlockBuffer with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMBlockBuffer with from_cftype(cf) {
   objc2_cmblockbuffer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmblockbuffer_retained(
-  p : CMBlockBuffer,
-) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+pub fn adopt_cmblockbuffer_retained(p : CMBlockBuffer) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmblockbuffer(
-  p : CMBlockBuffer,
-) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
+pub fn retain_cmblockbuffer(p : CMBlockBuffer) -> @Objc2Runtime.CFRetained[CMBlockBuffer]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMBlockBuffer with fn equal(self, other) {
+pub impl Eq for CMBlockBuffer with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -488,15 +449,11 @@ pub fn adopt_cmbufferqueue(p : CMBufferQueue) -> CMBufferQueue? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmbufferqueue_to_ptr(
-  p : CMBufferQueue,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmbufferqueue_to_ptr(p : CMBufferQueue) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmbufferqueue_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMBufferQueue = "objc2_assume_object"
+extern "C" fn objc2_cmbufferqueue_from_ptr(p : @Objc2Runtime.Ptr) -> CMBufferQueue = "objc2_assume_object"
 
 ///|
 pub fn CMBufferQueue::as_ptr(self : CMBufferQueue) -> @Objc2Runtime.Ptr {
@@ -510,15 +467,11 @@ pub fn CMBufferQueue::from_ptr(p : @Objc2Runtime.Ptr) -> CMBufferQueue {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmbufferqueue_to_cftype(
-  p : CMBufferQueue,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmbufferqueue_to_cftype(p : CMBufferQueue) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmbufferqueue_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMBufferQueue = "objc2_assume_object"
+extern "C" fn objc2_cmbufferqueue_from_cftype(p : @Objc2Runtime.CFType) -> CMBufferQueue = "objc2_assume_object"
 
 ///|
 pub fn CMBufferQueue::as_cftype(self : CMBufferQueue) -> @Objc2Runtime.CFType {
@@ -532,9 +485,7 @@ pub fn CMBufferQueue::from_cftype(cf : @Objc2Runtime.CFType) -> CMBufferQueue {
 
 ///|
 /// `Some` when `cf` really is a CMBufferQueue (`CMBufferQueueGetTypeID`).
-pub fn CMBufferQueue::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMBufferQueue? {
+pub fn CMBufferQueue::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMBufferQueue? {
   if @Objc2Runtime.cf_is_type(cf, b"CMBufferQueueGetTypeID") {
     Some(objc2_cmbufferqueue_from_cftype(cf))
   } else {
@@ -543,31 +494,27 @@ pub fn CMBufferQueue::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMBufferQueue with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMBufferQueue with as_cftype(self) {
   objc2_cmbufferqueue_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMBufferQueue with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMBufferQueue with from_cftype(cf) {
   objc2_cmbufferqueue_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmbufferqueue_retained(
-  p : CMBufferQueue,
-) -> @Objc2Runtime.CFRetained[CMBufferQueue]? {
+pub fn adopt_cmbufferqueue_retained(p : CMBufferQueue) -> @Objc2Runtime.CFRetained[CMBufferQueue]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmbufferqueue(
-  p : CMBufferQueue,
-) -> @Objc2Runtime.CFRetained[CMBufferQueue]? {
+pub fn retain_cmbufferqueue(p : CMBufferQueue) -> @Objc2Runtime.CFRetained[CMBufferQueue]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMBufferQueue with fn equal(self, other) {
+pub impl Eq for CMBufferQueue with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -596,15 +543,11 @@ pub fn adopt_cmsimplequeue(p : CMSimpleQueue) -> CMSimpleQueue? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsimplequeue_to_ptr(
-  p : CMSimpleQueue,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmsimplequeue_to_ptr(p : CMSimpleQueue) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsimplequeue_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMSimpleQueue = "objc2_assume_object"
+extern "C" fn objc2_cmsimplequeue_from_ptr(p : @Objc2Runtime.Ptr) -> CMSimpleQueue = "objc2_assume_object"
 
 ///|
 pub fn CMSimpleQueue::as_ptr(self : CMSimpleQueue) -> @Objc2Runtime.Ptr {
@@ -618,15 +561,11 @@ pub fn CMSimpleQueue::from_ptr(p : @Objc2Runtime.Ptr) -> CMSimpleQueue {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsimplequeue_to_cftype(
-  p : CMSimpleQueue,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmsimplequeue_to_cftype(p : CMSimpleQueue) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsimplequeue_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMSimpleQueue = "objc2_assume_object"
+extern "C" fn objc2_cmsimplequeue_from_cftype(p : @Objc2Runtime.CFType) -> CMSimpleQueue = "objc2_assume_object"
 
 ///|
 pub fn CMSimpleQueue::as_cftype(self : CMSimpleQueue) -> @Objc2Runtime.CFType {
@@ -640,9 +579,7 @@ pub fn CMSimpleQueue::from_cftype(cf : @Objc2Runtime.CFType) -> CMSimpleQueue {
 
 ///|
 /// `Some` when `cf` really is a CMSimpleQueue (`CMSimpleQueueGetTypeID`).
-pub fn CMSimpleQueue::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMSimpleQueue? {
+pub fn CMSimpleQueue::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMSimpleQueue? {
   if @Objc2Runtime.cf_is_type(cf, b"CMSimpleQueueGetTypeID") {
     Some(objc2_cmsimplequeue_from_cftype(cf))
   } else {
@@ -651,31 +588,27 @@ pub fn CMSimpleQueue::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSimpleQueue with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMSimpleQueue with as_cftype(self) {
   objc2_cmsimplequeue_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSimpleQueue with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMSimpleQueue with from_cftype(cf) {
   objc2_cmsimplequeue_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmsimplequeue_retained(
-  p : CMSimpleQueue,
-) -> @Objc2Runtime.CFRetained[CMSimpleQueue]? {
+pub fn adopt_cmsimplequeue_retained(p : CMSimpleQueue) -> @Objc2Runtime.CFRetained[CMSimpleQueue]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmsimplequeue(
-  p : CMSimpleQueue,
-) -> @Objc2Runtime.CFRetained[CMSimpleQueue]? {
+pub fn retain_cmsimplequeue(p : CMSimpleQueue) -> @Objc2Runtime.CFRetained[CMSimpleQueue]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMSimpleQueue with fn equal(self, other) {
+pub impl Eq for CMSimpleQueue with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -704,15 +637,11 @@ pub fn adopt_cmsamplebuffer(p : CMSampleBuffer) -> CMSampleBuffer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsamplebuffer_to_ptr(
-  p : CMSampleBuffer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmsamplebuffer_to_ptr(p : CMSampleBuffer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsamplebuffer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMSampleBuffer = "objc2_assume_object"
+extern "C" fn objc2_cmsamplebuffer_from_ptr(p : @Objc2Runtime.Ptr) -> CMSampleBuffer = "objc2_assume_object"
 
 ///|
 pub fn CMSampleBuffer::as_ptr(self : CMSampleBuffer) -> @Objc2Runtime.Ptr {
@@ -726,15 +655,11 @@ pub fn CMSampleBuffer::from_ptr(p : @Objc2Runtime.Ptr) -> CMSampleBuffer {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsamplebuffer_to_cftype(
-  p : CMSampleBuffer,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmsamplebuffer_to_cftype(p : CMSampleBuffer) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsamplebuffer_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMSampleBuffer = "objc2_assume_object"
+extern "C" fn objc2_cmsamplebuffer_from_cftype(p : @Objc2Runtime.CFType) -> CMSampleBuffer = "objc2_assume_object"
 
 ///|
 pub fn CMSampleBuffer::as_cftype(self : CMSampleBuffer) -> @Objc2Runtime.CFType {
@@ -748,9 +673,7 @@ pub fn CMSampleBuffer::from_cftype(cf : @Objc2Runtime.CFType) -> CMSampleBuffer 
 
 ///|
 /// `Some` when `cf` really is a CMSampleBuffer (`CMSampleBufferGetTypeID`).
-pub fn CMSampleBuffer::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMSampleBuffer? {
+pub fn CMSampleBuffer::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMSampleBuffer? {
   if @Objc2Runtime.cf_is_type(cf, b"CMSampleBufferGetTypeID") {
     Some(objc2_cmsamplebuffer_from_cftype(cf))
   } else {
@@ -759,31 +682,27 @@ pub fn CMSampleBuffer::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSampleBuffer with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMSampleBuffer with as_cftype(self) {
   objc2_cmsamplebuffer_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSampleBuffer with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMSampleBuffer with from_cftype(cf) {
   objc2_cmsamplebuffer_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmsamplebuffer_retained(
-  p : CMSampleBuffer,
-) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+pub fn adopt_cmsamplebuffer_retained(p : CMSampleBuffer) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmsamplebuffer(
-  p : CMSampleBuffer,
-) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
+pub fn retain_cmsamplebuffer(p : CMSampleBuffer) -> @Objc2Runtime.CFRetained[CMSampleBuffer]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMSampleBuffer with fn equal(self, other) {
+pub impl Eq for CMSampleBuffer with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -812,15 +731,11 @@ pub fn adopt_cmtagcollection(p : CMTagCollection) -> CMTagCollection? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtagcollection_to_ptr(
-  p : CMTagCollection,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmtagcollection_to_ptr(p : CMTagCollection) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtagcollection_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTagCollection = "objc2_assume_object"
+extern "C" fn objc2_cmtagcollection_from_ptr(p : @Objc2Runtime.Ptr) -> CMTagCollection = "objc2_assume_object"
 
 ///|
 pub fn CMTagCollection::as_ptr(self : CMTagCollection) -> @Objc2Runtime.Ptr {
@@ -834,35 +749,25 @@ pub fn CMTagCollection::from_ptr(p : @Objc2Runtime.Ptr) -> CMTagCollection {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtagcollection_to_cftype(
-  p : CMTagCollection,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmtagcollection_to_cftype(p : CMTagCollection) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtagcollection_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMTagCollection = "objc2_assume_object"
+extern "C" fn objc2_cmtagcollection_from_cftype(p : @Objc2Runtime.CFType) -> CMTagCollection = "objc2_assume_object"
 
 ///|
-pub fn CMTagCollection::as_cftype(
-  self : CMTagCollection,
-) -> @Objc2Runtime.CFType {
+pub fn CMTagCollection::as_cftype(self : CMTagCollection) -> @Objc2Runtime.CFType {
   objc2_cmtagcollection_to_cftype(self)
 }
 
 ///|
-pub fn CMTagCollection::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTagCollection {
+pub fn CMTagCollection::from_cftype(cf : @Objc2Runtime.CFType) -> CMTagCollection {
   objc2_cmtagcollection_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMTagCollection (`CMTagCollectionGetTypeID`).
-pub fn CMTagCollection::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTagCollection? {
+pub fn CMTagCollection::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMTagCollection? {
   if @Objc2Runtime.cf_is_type(cf, b"CMTagCollectionGetTypeID") {
     Some(objc2_cmtagcollection_from_cftype(cf))
   } else {
@@ -871,31 +776,27 @@ pub fn CMTagCollection::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTagCollection with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMTagCollection with as_cftype(self) {
   objc2_cmtagcollection_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTagCollection with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMTagCollection with from_cftype(cf) {
   objc2_cmtagcollection_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmtagcollection_retained(
-  p : CMTagCollection,
-) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
+pub fn adopt_cmtagcollection_retained(p : CMTagCollection) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmtagcollection(
-  p : CMTagCollection,
-) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
+pub fn retain_cmtagcollection(p : CMTagCollection) -> @Objc2Runtime.CFRetained[CMTagCollection]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMTagCollection with fn equal(self, other) {
+pub impl Eq for CMTagCollection with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -924,15 +825,11 @@ pub fn adopt_cmclockortimebase(p : CMClockOrTimebase) -> CMClockOrTimebase? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclockortimebase_to_ptr(
-  p : CMClockOrTimebase,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmclockortimebase_to_ptr(p : CMClockOrTimebase) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclockortimebase_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMClockOrTimebase = "objc2_assume_object"
+extern "C" fn objc2_cmclockortimebase_from_ptr(p : @Objc2Runtime.Ptr) -> CMClockOrTimebase = "objc2_assume_object"
 
 ///|
 pub fn CMClockOrTimebase::as_ptr(self : CMClockOrTimebase) -> @Objc2Runtime.Ptr {
@@ -945,7 +842,7 @@ pub fn CMClockOrTimebase::from_ptr(p : @Objc2Runtime.Ptr) -> CMClockOrTimebase {
 }
 
 ///|
-pub impl Eq for CMClockOrTimebase with fn equal(self, other) {
+pub impl Eq for CMClockOrTimebase with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -974,32 +871,24 @@ pub fn adopt_cmattachmentbearer(p : CMAttachmentBearer) -> CMAttachmentBearer? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmattachmentbearer_to_ptr(
-  p : CMAttachmentBearer,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmattachmentbearer_to_ptr(p : CMAttachmentBearer) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmattachmentbearer_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMAttachmentBearer = "objc2_assume_object"
+extern "C" fn objc2_cmattachmentbearer_from_ptr(p : @Objc2Runtime.Ptr) -> CMAttachmentBearer = "objc2_assume_object"
 
 ///|
-pub fn CMAttachmentBearer::as_ptr(
-  self : CMAttachmentBearer,
-) -> @Objc2Runtime.Ptr {
+pub fn CMAttachmentBearer::as_ptr(self : CMAttachmentBearer) -> @Objc2Runtime.Ptr {
   objc2_cmattachmentbearer_to_ptr(self)
 }
 
 ///|
-pub fn CMAttachmentBearer::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMAttachmentBearer {
+pub fn CMAttachmentBearer::from_ptr(p : @Objc2Runtime.Ptr) -> CMAttachmentBearer {
   objc2_cmattachmentbearer_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CMAttachmentBearer with fn equal(self, other) {
+pub impl Eq for CMAttachmentBearer with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -1015,14 +904,10 @@ pub extern "C" fn null_cmformatdescription() -> CMFormatDescription = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmformatdescription_is_null(
-  p : CMFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmformatdescription_is_null(p : CMFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmformatdescription(
-  p : CMFormatDescription,
-) -> CMFormatDescription? {
+pub fn adopt_cmformatdescription(p : CMFormatDescription) -> CMFormatDescription? {
   if objc2_cmformatdescription_is_null(p) {
     None
   } else {
@@ -1032,61 +917,43 @@ pub fn adopt_cmformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmformatdescription_to_ptr(
-  p : CMFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmformatdescription_to_ptr(p : CMFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMFormatDescription::as_ptr(
-  self : CMFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMFormatDescription::as_ptr(self : CMFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMFormatDescription {
+pub fn CMFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMFormatDescription {
   objc2_cmformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmformatdescription_to_cftype(
-  p : CMFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmformatdescription_to_cftype(p : CMFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMFormatDescription::as_cftype(
-  self : CMFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMFormatDescription::as_cftype(self : CMFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMFormatDescription {
+pub fn CMFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMFormatDescription {
   objc2_cmformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMFormatDescription (`CMFormatDescriptionGetTypeID`).
-pub fn CMFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMFormatDescription? {
+pub fn CMFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMFormatDescription? {
   if @Objc2Runtime.cf_is_type(cf, b"CMFormatDescriptionGetTypeID") {
     Some(objc2_cmformatdescription_from_cftype(cf))
   } else {
@@ -1095,31 +962,27 @@ pub fn CMFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMFormatDescription with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMFormatDescription with as_cftype(self) {
   objc2_cmformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMFormatDescription with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMFormatDescription with from_cftype(cf) {
   objc2_cmformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmformatdescription_retained(
-  p : CMFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMFormatDescription]? {
+pub fn adopt_cmformatdescription_retained(p : CMFormatDescription) -> @Objc2Runtime.CFRetained[CMFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmformatdescription(
-  p : CMFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMFormatDescription]? {
+pub fn retain_cmformatdescription(p : CMFormatDescription) -> @Objc2Runtime.CFRetained[CMFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMFormatDescription with fn equal(self, other) {
+pub impl Eq for CMFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1135,14 +998,10 @@ pub extern "C" fn null_cmtaggedbuffergroup() -> CMTaggedBufferGroup = "objc2_nul
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroup_is_null(
-  p : CMTaggedBufferGroup,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmtaggedbuffergroup_is_null(p : CMTaggedBufferGroup) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmtaggedbuffergroup(
-  p : CMTaggedBufferGroup,
-) -> CMTaggedBufferGroup? {
+pub fn adopt_cmtaggedbuffergroup(p : CMTaggedBufferGroup) -> CMTaggedBufferGroup? {
   if objc2_cmtaggedbuffergroup_is_null(p) {
     None
   } else {
@@ -1152,61 +1011,43 @@ pub fn adopt_cmtaggedbuffergroup(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroup_to_ptr(
-  p : CMTaggedBufferGroup,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroup_to_ptr(p : CMTaggedBufferGroup) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroup_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTaggedBufferGroup = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroup_from_ptr(p : @Objc2Runtime.Ptr) -> CMTaggedBufferGroup = "objc2_assume_object"
 
 ///|
-pub fn CMTaggedBufferGroup::as_ptr(
-  self : CMTaggedBufferGroup,
-) -> @Objc2Runtime.Ptr {
+pub fn CMTaggedBufferGroup::as_ptr(self : CMTaggedBufferGroup) -> @Objc2Runtime.Ptr {
   objc2_cmtaggedbuffergroup_to_ptr(self)
 }
 
 ///|
-pub fn CMTaggedBufferGroup::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTaggedBufferGroup {
+pub fn CMTaggedBufferGroup::from_ptr(p : @Objc2Runtime.Ptr) -> CMTaggedBufferGroup {
   objc2_cmtaggedbuffergroup_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroup_to_cftype(
-  p : CMTaggedBufferGroup,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroup_to_cftype(p : CMTaggedBufferGroup) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroup_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMTaggedBufferGroup = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroup_from_cftype(p : @Objc2Runtime.CFType) -> CMTaggedBufferGroup = "objc2_assume_object"
 
 ///|
-pub fn CMTaggedBufferGroup::as_cftype(
-  self : CMTaggedBufferGroup,
-) -> @Objc2Runtime.CFType {
+pub fn CMTaggedBufferGroup::as_cftype(self : CMTaggedBufferGroup) -> @Objc2Runtime.CFType {
   objc2_cmtaggedbuffergroup_to_cftype(self)
 }
 
 ///|
-pub fn CMTaggedBufferGroup::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTaggedBufferGroup {
+pub fn CMTaggedBufferGroup::from_cftype(cf : @Objc2Runtime.CFType) -> CMTaggedBufferGroup {
   objc2_cmtaggedbuffergroup_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMTaggedBufferGroup (`CMTaggedBufferGroupGetTypeID`).
-pub fn CMTaggedBufferGroup::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTaggedBufferGroup? {
+pub fn CMTaggedBufferGroup::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMTaggedBufferGroup? {
   if @Objc2Runtime.cf_is_type(cf, b"CMTaggedBufferGroupGetTypeID") {
     Some(objc2_cmtaggedbuffergroup_from_cftype(cf))
   } else {
@@ -1215,31 +1056,27 @@ pub fn CMTaggedBufferGroup::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTaggedBufferGroup with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for CMTaggedBufferGroup with as_cftype(self) {
   objc2_cmtaggedbuffergroup_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTaggedBufferGroup with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for CMTaggedBufferGroup with from_cftype(cf) {
   objc2_cmtaggedbuffergroup_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmtaggedbuffergroup_retained(
-  p : CMTaggedBufferGroup,
-) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? {
+pub fn adopt_cmtaggedbuffergroup_retained(p : CMTaggedBufferGroup) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmtaggedbuffergroup(
-  p : CMTaggedBufferGroup,
-) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? {
+pub fn retain_cmtaggedbuffergroup(p : CMTaggedBufferGroup) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroup]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMTaggedBufferGroup with fn equal(self, other) {
+pub impl Eq for CMTaggedBufferGroup with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1255,14 +1092,10 @@ pub extern "C" fn null_cmmutabletagcollection() -> CMMutableTagCollection = "obj
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmutabletagcollection_is_null(
-  p : CMMutableTagCollection,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmmutabletagcollection_is_null(p : CMMutableTagCollection) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmmutabletagcollection(
-  p : CMMutableTagCollection,
-) -> CMMutableTagCollection? {
+pub fn adopt_cmmutabletagcollection(p : CMMutableTagCollection) -> CMMutableTagCollection? {
   if objc2_cmmutabletagcollection_is_null(p) {
     None
   } else {
@@ -1272,74 +1105,52 @@ pub fn adopt_cmmutabletagcollection(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmutabletagcollection_to_ptr(
-  p : CMMutableTagCollection,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmmutabletagcollection_to_ptr(p : CMMutableTagCollection) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmutabletagcollection_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMutableTagCollection = "objc2_assume_object"
+extern "C" fn objc2_cmmutabletagcollection_from_ptr(p : @Objc2Runtime.Ptr) -> CMMutableTagCollection = "objc2_assume_object"
 
 ///|
-pub fn CMMutableTagCollection::as_ptr(
-  self : CMMutableTagCollection,
-) -> @Objc2Runtime.Ptr {
+pub fn CMMutableTagCollection::as_ptr(self : CMMutableTagCollection) -> @Objc2Runtime.Ptr {
   objc2_cmmutabletagcollection_to_ptr(self)
 }
 
 ///|
-pub fn CMMutableTagCollection::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMutableTagCollection {
+pub fn CMMutableTagCollection::from_ptr(p : @Objc2Runtime.Ptr) -> CMMutableTagCollection {
   objc2_cmmutabletagcollection_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmutabletagcollection_to_cmtagcollection(
-  p : CMMutableTagCollection,
-) -> CMTagCollection = "objc2_assume_object"
+extern "C" fn objc2_cmmutabletagcollection_to_cmtagcollection(p : CMMutableTagCollection) -> CMTagCollection = "objc2_assume_object"
 
 ///|
-pub fn CMMutableTagCollection::as_cmtagcollection(
-  self : CMMutableTagCollection,
-) -> CMTagCollection {
+pub fn CMMutableTagCollection::as_cmtagcollection(self : CMMutableTagCollection) -> CMTagCollection {
   objc2_cmmutabletagcollection_to_cmtagcollection(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmutabletagcollection_to_cftype(
-  p : CMMutableTagCollection,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmmutabletagcollection_to_cftype(p : CMMutableTagCollection) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmutabletagcollection_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMMutableTagCollection = "objc2_assume_object"
+extern "C" fn objc2_cmmutabletagcollection_from_cftype(p : @Objc2Runtime.CFType) -> CMMutableTagCollection = "objc2_assume_object"
 
 ///|
-pub fn CMMutableTagCollection::as_cftype(
-  self : CMMutableTagCollection,
-) -> @Objc2Runtime.CFType {
+pub fn CMMutableTagCollection::as_cftype(self : CMMutableTagCollection) -> @Objc2Runtime.CFType {
   objc2_cmmutabletagcollection_to_cftype(self)
 }
 
 ///|
-pub fn CMMutableTagCollection::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMutableTagCollection {
+pub fn CMMutableTagCollection::from_cftype(cf : @Objc2Runtime.CFType) -> CMMutableTagCollection {
   objc2_cmmutabletagcollection_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMMutableTagCollection (`CMTagCollectionGetTypeID`).
-pub fn CMMutableTagCollection::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMutableTagCollection? {
+pub fn CMMutableTagCollection::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMMutableTagCollection? {
   if @Objc2Runtime.cf_is_type(cf, b"CMTagCollectionGetTypeID") {
     Some(objc2_cmmutabletagcollection_from_cftype(cf))
   } else {
@@ -1348,35 +1159,27 @@ pub fn CMMutableTagCollection::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMutableTagCollection with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMMutableTagCollection with as_cftype(self) {
   objc2_cmmutabletagcollection_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMutableTagCollection with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMMutableTagCollection with from_cftype(cf) {
   objc2_cmmutabletagcollection_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmmutabletagcollection_retained(
-  p : CMMutableTagCollection,
-) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? {
+pub fn adopt_cmmutabletagcollection_retained(p : CMMutableTagCollection) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmmutabletagcollection(
-  p : CMMutableTagCollection,
-) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? {
+pub fn retain_cmmutabletagcollection(p : CMMutableTagCollection) -> @Objc2Runtime.CFRetained[CMMutableTagCollection]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMMutableTagCollection with fn equal(self, other) {
+pub impl Eq for CMMutableTagCollection with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1392,14 +1195,10 @@ pub extern "C" fn null_cmtextdescriptionflavor() -> CMTextDescriptionFlavor = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextdescriptionflavor_is_null(
-  p : CMTextDescriptionFlavor,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmtextdescriptionflavor_is_null(p : CMTextDescriptionFlavor) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmtextdescriptionflavor(
-  p : CMTextDescriptionFlavor,
-) -> CMTextDescriptionFlavor? {
+pub fn adopt_cmtextdescriptionflavor(p : CMTextDescriptionFlavor) -> CMTextDescriptionFlavor? {
   if objc2_cmtextdescriptionflavor_is_null(p) {
     None
   } else {
@@ -1409,74 +1208,52 @@ pub fn adopt_cmtextdescriptionflavor(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextdescriptionflavor_to_ptr(
-  p : CMTextDescriptionFlavor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmtextdescriptionflavor_to_ptr(p : CMTextDescriptionFlavor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextdescriptionflavor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTextDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmtextdescriptionflavor_from_ptr(p : @Objc2Runtime.Ptr) -> CMTextDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMTextDescriptionFlavor::as_ptr(
-  self : CMTextDescriptionFlavor,
-) -> @Objc2Runtime.Ptr {
+pub fn CMTextDescriptionFlavor::as_ptr(self : CMTextDescriptionFlavor) -> @Objc2Runtime.Ptr {
   objc2_cmtextdescriptionflavor_to_ptr(self)
 }
 
 ///|
-pub fn CMTextDescriptionFlavor::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTextDescriptionFlavor {
+pub fn CMTextDescriptionFlavor::from_ptr(p : @Objc2Runtime.Ptr) -> CMTextDescriptionFlavor {
   objc2_cmtextdescriptionflavor_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextdescriptionflavor_to_cfstring(
-  p : CMTextDescriptionFlavor,
-) -> @CoreFoundation.CFString = "objc2_assume_object"
+extern "C" fn objc2_cmtextdescriptionflavor_to_cfstring(p : CMTextDescriptionFlavor) -> @CoreFoundation.CFString = "objc2_assume_object"
 
 ///|
-pub fn CMTextDescriptionFlavor::as_cfstring(
-  self : CMTextDescriptionFlavor,
-) -> @CoreFoundation.CFString {
+pub fn CMTextDescriptionFlavor::as_cfstring(self : CMTextDescriptionFlavor) -> @CoreFoundation.CFString {
   objc2_cmtextdescriptionflavor_to_cfstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextdescriptionflavor_to_cftype(
-  p : CMTextDescriptionFlavor,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmtextdescriptionflavor_to_cftype(p : CMTextDescriptionFlavor) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextdescriptionflavor_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMTextDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmtextdescriptionflavor_from_cftype(p : @Objc2Runtime.CFType) -> CMTextDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMTextDescriptionFlavor::as_cftype(
-  self : CMTextDescriptionFlavor,
-) -> @Objc2Runtime.CFType {
+pub fn CMTextDescriptionFlavor::as_cftype(self : CMTextDescriptionFlavor) -> @Objc2Runtime.CFType {
   objc2_cmtextdescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub fn CMTextDescriptionFlavor::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTextDescriptionFlavor {
+pub fn CMTextDescriptionFlavor::from_cftype(cf : @Objc2Runtime.CFType) -> CMTextDescriptionFlavor {
   objc2_cmtextdescriptionflavor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMTextDescriptionFlavor (`CMTextDescriptionFlavorGetTypeID`).
-pub fn CMTextDescriptionFlavor::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTextDescriptionFlavor? {
+pub fn CMTextDescriptionFlavor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMTextDescriptionFlavor? {
   if @Objc2Runtime.cf_is_type(cf, b"CMTextDescriptionFlavorGetTypeID") {
     Some(objc2_cmtextdescriptionflavor_from_cftype(cf))
   } else {
@@ -1485,35 +1262,27 @@ pub fn CMTextDescriptionFlavor::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTextDescriptionFlavor with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTextDescriptionFlavor with as_cftype(self) {
   objc2_cmtextdescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTextDescriptionFlavor with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTextDescriptionFlavor with from_cftype(cf) {
   objc2_cmtextdescriptionflavor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmtextdescriptionflavor_retained(
-  p : CMTextDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMTextDescriptionFlavor]? {
+pub fn adopt_cmtextdescriptionflavor_retained(p : CMTextDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMTextDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmtextdescriptionflavor(
-  p : CMTextDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMTextDescriptionFlavor]? {
+pub fn retain_cmtextdescriptionflavor(p : CMTextDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMTextDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMTextDescriptionFlavor with fn equal(self, other) {
+pub impl Eq for CMTextDescriptionFlavor with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1529,14 +1298,10 @@ pub extern "C" fn null_cmtextformatdescription() -> CMTextFormatDescription = "o
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextformatdescription_is_null(
-  p : CMTextFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmtextformatdescription_is_null(p : CMTextFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmtextformatdescription(
-  p : CMTextFormatDescription,
-) -> CMTextFormatDescription? {
+pub fn adopt_cmtextformatdescription(p : CMTextFormatDescription) -> CMTextFormatDescription? {
   if objc2_cmtextformatdescription_is_null(p) {
     None
   } else {
@@ -1546,74 +1311,52 @@ pub fn adopt_cmtextformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextformatdescription_to_ptr(
-  p : CMTextFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmtextformatdescription_to_ptr(p : CMTextFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTextFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtextformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMTextFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTextFormatDescription::as_ptr(
-  self : CMTextFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMTextFormatDescription::as_ptr(self : CMTextFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmtextformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMTextFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTextFormatDescription {
+pub fn CMTextFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMTextFormatDescription {
   objc2_cmtextformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextformatdescription_to_cmformatdescription(
-  p : CMTextFormatDescription,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtextformatdescription_to_cmformatdescription(p : CMTextFormatDescription) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTextFormatDescription::as_cmformatdescription(
-  self : CMTextFormatDescription,
-) -> CMFormatDescription {
+pub fn CMTextFormatDescription::as_cmformatdescription(self : CMTextFormatDescription) -> CMFormatDescription {
   objc2_cmtextformatdescription_to_cmformatdescription(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextformatdescription_to_cftype(
-  p : CMTextFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmtextformatdescription_to_cftype(p : CMTextFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtextformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMTextFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtextformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMTextFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTextFormatDescription::as_cftype(
-  self : CMTextFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMTextFormatDescription::as_cftype(self : CMTextFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmtextformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMTextFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTextFormatDescription {
+pub fn CMTextFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMTextFormatDescription {
   objc2_cmtextformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMTextFormatDescription (`CMTextFormatDescriptionGetTypeID`).
-pub fn CMTextFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTextFormatDescription? {
+pub fn CMTextFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMTextFormatDescription? {
   if @Objc2Runtime.cf_is_type(cf, b"CMTextFormatDescriptionGetTypeID") {
     Some(objc2_cmtextformatdescription_from_cftype(cf))
   } else {
@@ -1622,35 +1365,27 @@ pub fn CMTextFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTextFormatDescription with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTextFormatDescription with as_cftype(self) {
   objc2_cmtextformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTextFormatDescription with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTextFormatDescription with from_cftype(cf) {
   objc2_cmtextformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmtextformatdescription_retained(
-  p : CMTextFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? {
+pub fn adopt_cmtextformatdescription_retained(p : CMTextFormatDescription) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmtextformatdescription(
-  p : CMTextFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? {
+pub fn retain_cmtextformatdescription(p : CMTextFormatDescription) -> @Objc2Runtime.CFRetained[CMTextFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMTextFormatDescription with fn equal(self, other) {
+pub impl Eq for CMTextFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1666,14 +1401,10 @@ pub extern "C" fn null_cmaudioformatdescription() -> CMAudioFormatDescription = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmaudioformatdescription_is_null(
-  p : CMAudioFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmaudioformatdescription_is_null(p : CMAudioFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmaudioformatdescription(
-  p : CMAudioFormatDescription,
-) -> CMAudioFormatDescription? {
+pub fn adopt_cmaudioformatdescription(p : CMAudioFormatDescription) -> CMAudioFormatDescription? {
   if objc2_cmaudioformatdescription_is_null(p) {
     None
   } else {
@@ -1683,74 +1414,52 @@ pub fn adopt_cmaudioformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmaudioformatdescription_to_ptr(
-  p : CMAudioFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmaudioformatdescription_to_ptr(p : CMAudioFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmaudioformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMAudioFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmaudioformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMAudioFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMAudioFormatDescription::as_ptr(
-  self : CMAudioFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMAudioFormatDescription::as_ptr(self : CMAudioFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmaudioformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMAudioFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMAudioFormatDescription {
+pub fn CMAudioFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMAudioFormatDescription {
   objc2_cmaudioformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmaudioformatdescription_to_cmformatdescription(
-  p : CMAudioFormatDescription,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmaudioformatdescription_to_cmformatdescription(p : CMAudioFormatDescription) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMAudioFormatDescription::as_cmformatdescription(
-  self : CMAudioFormatDescription,
-) -> CMFormatDescription {
+pub fn CMAudioFormatDescription::as_cmformatdescription(self : CMAudioFormatDescription) -> CMFormatDescription {
   objc2_cmaudioformatdescription_to_cmformatdescription(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmaudioformatdescription_to_cftype(
-  p : CMAudioFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmaudioformatdescription_to_cftype(p : CMAudioFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmaudioformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMAudioFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmaudioformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMAudioFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMAudioFormatDescription::as_cftype(
-  self : CMAudioFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMAudioFormatDescription::as_cftype(self : CMAudioFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmaudioformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMAudioFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMAudioFormatDescription {
+pub fn CMAudioFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMAudioFormatDescription {
   objc2_cmaudioformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMAudioFormatDescription (`CMAudioFormatDescriptionGetTypeID`).
-pub fn CMAudioFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMAudioFormatDescription? {
+pub fn CMAudioFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMAudioFormatDescription? {
   if @Objc2Runtime.cf_is_type(cf, b"CMAudioFormatDescriptionGetTypeID") {
     Some(objc2_cmaudioformatdescription_from_cftype(cf))
   } else {
@@ -1759,35 +1468,27 @@ pub fn CMAudioFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMAudioFormatDescription with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMAudioFormatDescription with as_cftype(self) {
   objc2_cmaudioformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMAudioFormatDescription with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMAudioFormatDescription with from_cftype(cf) {
   objc2_cmaudioformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmaudioformatdescription_retained(
-  p : CMAudioFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? {
+pub fn adopt_cmaudioformatdescription_retained(p : CMAudioFormatDescription) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmaudioformatdescription(
-  p : CMAudioFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? {
+pub fn retain_cmaudioformatdescription(p : CMAudioFormatDescription) -> @Objc2Runtime.CFRetained[CMAudioFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMAudioFormatDescription with fn equal(self, other) {
+pub impl Eq for CMAudioFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1803,14 +1504,10 @@ pub extern "C" fn null_cmimagedescriptionflavor() -> CMImageDescriptionFlavor = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmimagedescriptionflavor_is_null(
-  p : CMImageDescriptionFlavor,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmimagedescriptionflavor_is_null(p : CMImageDescriptionFlavor) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmimagedescriptionflavor(
-  p : CMImageDescriptionFlavor,
-) -> CMImageDescriptionFlavor? {
+pub fn adopt_cmimagedescriptionflavor(p : CMImageDescriptionFlavor) -> CMImageDescriptionFlavor? {
   if objc2_cmimagedescriptionflavor_is_null(p) {
     None
   } else {
@@ -1820,74 +1517,52 @@ pub fn adopt_cmimagedescriptionflavor(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmimagedescriptionflavor_to_ptr(
-  p : CMImageDescriptionFlavor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmimagedescriptionflavor_to_ptr(p : CMImageDescriptionFlavor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmimagedescriptionflavor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMImageDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmimagedescriptionflavor_from_ptr(p : @Objc2Runtime.Ptr) -> CMImageDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMImageDescriptionFlavor::as_ptr(
-  self : CMImageDescriptionFlavor,
-) -> @Objc2Runtime.Ptr {
+pub fn CMImageDescriptionFlavor::as_ptr(self : CMImageDescriptionFlavor) -> @Objc2Runtime.Ptr {
   objc2_cmimagedescriptionflavor_to_ptr(self)
 }
 
 ///|
-pub fn CMImageDescriptionFlavor::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMImageDescriptionFlavor {
+pub fn CMImageDescriptionFlavor::from_ptr(p : @Objc2Runtime.Ptr) -> CMImageDescriptionFlavor {
   objc2_cmimagedescriptionflavor_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmimagedescriptionflavor_to_cfstring(
-  p : CMImageDescriptionFlavor,
-) -> @CoreFoundation.CFString = "objc2_assume_object"
+extern "C" fn objc2_cmimagedescriptionflavor_to_cfstring(p : CMImageDescriptionFlavor) -> @CoreFoundation.CFString = "objc2_assume_object"
 
 ///|
-pub fn CMImageDescriptionFlavor::as_cfstring(
-  self : CMImageDescriptionFlavor,
-) -> @CoreFoundation.CFString {
+pub fn CMImageDescriptionFlavor::as_cfstring(self : CMImageDescriptionFlavor) -> @CoreFoundation.CFString {
   objc2_cmimagedescriptionflavor_to_cfstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmimagedescriptionflavor_to_cftype(
-  p : CMImageDescriptionFlavor,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmimagedescriptionflavor_to_cftype(p : CMImageDescriptionFlavor) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmimagedescriptionflavor_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMImageDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmimagedescriptionflavor_from_cftype(p : @Objc2Runtime.CFType) -> CMImageDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMImageDescriptionFlavor::as_cftype(
-  self : CMImageDescriptionFlavor,
-) -> @Objc2Runtime.CFType {
+pub fn CMImageDescriptionFlavor::as_cftype(self : CMImageDescriptionFlavor) -> @Objc2Runtime.CFType {
   objc2_cmimagedescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub fn CMImageDescriptionFlavor::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMImageDescriptionFlavor {
+pub fn CMImageDescriptionFlavor::from_cftype(cf : @Objc2Runtime.CFType) -> CMImageDescriptionFlavor {
   objc2_cmimagedescriptionflavor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMImageDescriptionFlavor (`CMImageDescriptionFlavorGetTypeID`).
-pub fn CMImageDescriptionFlavor::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMImageDescriptionFlavor? {
+pub fn CMImageDescriptionFlavor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMImageDescriptionFlavor? {
   if @Objc2Runtime.cf_is_type(cf, b"CMImageDescriptionFlavorGetTypeID") {
     Some(objc2_cmimagedescriptionflavor_from_cftype(cf))
   } else {
@@ -1896,35 +1571,27 @@ pub fn CMImageDescriptionFlavor::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMImageDescriptionFlavor with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMImageDescriptionFlavor with as_cftype(self) {
   objc2_cmimagedescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMImageDescriptionFlavor with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMImageDescriptionFlavor with from_cftype(cf) {
   objc2_cmimagedescriptionflavor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmimagedescriptionflavor_retained(
-  p : CMImageDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMImageDescriptionFlavor]? {
+pub fn adopt_cmimagedescriptionflavor_retained(p : CMImageDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMImageDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmimagedescriptionflavor(
-  p : CMImageDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMImageDescriptionFlavor]? {
+pub fn retain_cmimagedescriptionflavor(p : CMImageDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMImageDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMImageDescriptionFlavor with fn equal(self, other) {
+pub impl Eq for CMImageDescriptionFlavor with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -1940,14 +1607,10 @@ pub extern "C" fn null_cmmuxedformatdescription() -> CMMuxedFormatDescription = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmuxedformatdescription_is_null(
-  p : CMMuxedFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmmuxedformatdescription_is_null(p : CMMuxedFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmmuxedformatdescription(
-  p : CMMuxedFormatDescription,
-) -> CMMuxedFormatDescription? {
+pub fn adopt_cmmuxedformatdescription(p : CMMuxedFormatDescription) -> CMMuxedFormatDescription? {
   if objc2_cmmuxedformatdescription_is_null(p) {
     None
   } else {
@@ -1957,74 +1620,52 @@ pub fn adopt_cmmuxedformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmuxedformatdescription_to_ptr(
-  p : CMMuxedFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmmuxedformatdescription_to_ptr(p : CMMuxedFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmuxedformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMuxedFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmmuxedformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMMuxedFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMMuxedFormatDescription::as_ptr(
-  self : CMMuxedFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMMuxedFormatDescription::as_ptr(self : CMMuxedFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmmuxedformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMMuxedFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMuxedFormatDescription {
+pub fn CMMuxedFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMMuxedFormatDescription {
   objc2_cmmuxedformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmuxedformatdescription_to_cmformatdescription(
-  p : CMMuxedFormatDescription,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmmuxedformatdescription_to_cmformatdescription(p : CMMuxedFormatDescription) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMMuxedFormatDescription::as_cmformatdescription(
-  self : CMMuxedFormatDescription,
-) -> CMFormatDescription {
+pub fn CMMuxedFormatDescription::as_cmformatdescription(self : CMMuxedFormatDescription) -> CMFormatDescription {
   objc2_cmmuxedformatdescription_to_cmformatdescription(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmuxedformatdescription_to_cftype(
-  p : CMMuxedFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmmuxedformatdescription_to_cftype(p : CMMuxedFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmuxedformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMMuxedFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmmuxedformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMMuxedFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMMuxedFormatDescription::as_cftype(
-  self : CMMuxedFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMMuxedFormatDescription::as_cftype(self : CMMuxedFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmmuxedformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMMuxedFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMuxedFormatDescription {
+pub fn CMMuxedFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMMuxedFormatDescription {
   objc2_cmmuxedformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMMuxedFormatDescription (`CMMuxedFormatDescriptionGetTypeID`).
-pub fn CMMuxedFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMuxedFormatDescription? {
+pub fn CMMuxedFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMMuxedFormatDescription? {
   if @Objc2Runtime.cf_is_type(cf, b"CMMuxedFormatDescriptionGetTypeID") {
     Some(objc2_cmmuxedformatdescription_from_cftype(cf))
   } else {
@@ -2033,35 +1674,27 @@ pub fn CMMuxedFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMuxedFormatDescription with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMMuxedFormatDescription with as_cftype(self) {
   objc2_cmmuxedformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMuxedFormatDescription with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMMuxedFormatDescription with from_cftype(cf) {
   objc2_cmmuxedformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmmuxedformatdescription_retained(
-  p : CMMuxedFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMMuxedFormatDescription]? {
+pub fn adopt_cmmuxedformatdescription_retained(p : CMMuxedFormatDescription) -> @Objc2Runtime.CFRetained[CMMuxedFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmmuxedformatdescription(
-  p : CMMuxedFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMMuxedFormatDescription]? {
+pub fn retain_cmmuxedformatdescription(p : CMMuxedFormatDescription) -> @Objc2Runtime.CFRetained[CMMuxedFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMMuxedFormatDescription with fn equal(self, other) {
+pub impl Eq for CMMuxedFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2077,14 +1710,10 @@ pub extern "C" fn null_cmsounddescriptionflavor() -> CMSoundDescriptionFlavor = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsounddescriptionflavor_is_null(
-  p : CMSoundDescriptionFlavor,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmsounddescriptionflavor_is_null(p : CMSoundDescriptionFlavor) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmsounddescriptionflavor(
-  p : CMSoundDescriptionFlavor,
-) -> CMSoundDescriptionFlavor? {
+pub fn adopt_cmsounddescriptionflavor(p : CMSoundDescriptionFlavor) -> CMSoundDescriptionFlavor? {
   if objc2_cmsounddescriptionflavor_is_null(p) {
     None
   } else {
@@ -2094,74 +1723,52 @@ pub fn adopt_cmsounddescriptionflavor(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsounddescriptionflavor_to_ptr(
-  p : CMSoundDescriptionFlavor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmsounddescriptionflavor_to_ptr(p : CMSoundDescriptionFlavor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsounddescriptionflavor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMSoundDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmsounddescriptionflavor_from_ptr(p : @Objc2Runtime.Ptr) -> CMSoundDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMSoundDescriptionFlavor::as_ptr(
-  self : CMSoundDescriptionFlavor,
-) -> @Objc2Runtime.Ptr {
+pub fn CMSoundDescriptionFlavor::as_ptr(self : CMSoundDescriptionFlavor) -> @Objc2Runtime.Ptr {
   objc2_cmsounddescriptionflavor_to_ptr(self)
 }
 
 ///|
-pub fn CMSoundDescriptionFlavor::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMSoundDescriptionFlavor {
+pub fn CMSoundDescriptionFlavor::from_ptr(p : @Objc2Runtime.Ptr) -> CMSoundDescriptionFlavor {
   objc2_cmsounddescriptionflavor_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsounddescriptionflavor_to_cfstring(
-  p : CMSoundDescriptionFlavor,
-) -> @CoreFoundation.CFString = "objc2_assume_object"
+extern "C" fn objc2_cmsounddescriptionflavor_to_cfstring(p : CMSoundDescriptionFlavor) -> @CoreFoundation.CFString = "objc2_assume_object"
 
 ///|
-pub fn CMSoundDescriptionFlavor::as_cfstring(
-  self : CMSoundDescriptionFlavor,
-) -> @CoreFoundation.CFString {
+pub fn CMSoundDescriptionFlavor::as_cfstring(self : CMSoundDescriptionFlavor) -> @CoreFoundation.CFString {
   objc2_cmsounddescriptionflavor_to_cfstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsounddescriptionflavor_to_cftype(
-  p : CMSoundDescriptionFlavor,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmsounddescriptionflavor_to_cftype(p : CMSoundDescriptionFlavor) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmsounddescriptionflavor_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMSoundDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmsounddescriptionflavor_from_cftype(p : @Objc2Runtime.CFType) -> CMSoundDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMSoundDescriptionFlavor::as_cftype(
-  self : CMSoundDescriptionFlavor,
-) -> @Objc2Runtime.CFType {
+pub fn CMSoundDescriptionFlavor::as_cftype(self : CMSoundDescriptionFlavor) -> @Objc2Runtime.CFType {
   objc2_cmsounddescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub fn CMSoundDescriptionFlavor::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMSoundDescriptionFlavor {
+pub fn CMSoundDescriptionFlavor::from_cftype(cf : @Objc2Runtime.CFType) -> CMSoundDescriptionFlavor {
   objc2_cmsounddescriptionflavor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMSoundDescriptionFlavor (`CMSoundDescriptionFlavorGetTypeID`).
-pub fn CMSoundDescriptionFlavor::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMSoundDescriptionFlavor? {
+pub fn CMSoundDescriptionFlavor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMSoundDescriptionFlavor? {
   if @Objc2Runtime.cf_is_type(cf, b"CMSoundDescriptionFlavorGetTypeID") {
     Some(objc2_cmsounddescriptionflavor_from_cftype(cf))
   } else {
@@ -2170,35 +1777,27 @@ pub fn CMSoundDescriptionFlavor::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSoundDescriptionFlavor with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMSoundDescriptionFlavor with as_cftype(self) {
   objc2_cmsounddescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMSoundDescriptionFlavor with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMSoundDescriptionFlavor with from_cftype(cf) {
   objc2_cmsounddescriptionflavor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmsounddescriptionflavor_retained(
-  p : CMSoundDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMSoundDescriptionFlavor]? {
+pub fn adopt_cmsounddescriptionflavor_retained(p : CMSoundDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMSoundDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmsounddescriptionflavor(
-  p : CMSoundDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMSoundDescriptionFlavor]? {
+pub fn retain_cmsounddescriptionflavor(p : CMSoundDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMSoundDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMSoundDescriptionFlavor with fn equal(self, other) {
+pub impl Eq for CMSoundDescriptionFlavor with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2214,14 +1813,10 @@ pub extern "C" fn null_cmvideoformatdescription() -> CMVideoFormatDescription = 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmvideoformatdescription_is_null(
-  p : CMVideoFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmvideoformatdescription_is_null(p : CMVideoFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmvideoformatdescription(
-  p : CMVideoFormatDescription,
-) -> CMVideoFormatDescription? {
+pub fn adopt_cmvideoformatdescription(p : CMVideoFormatDescription) -> CMVideoFormatDescription? {
   if objc2_cmvideoformatdescription_is_null(p) {
     None
   } else {
@@ -2231,74 +1826,52 @@ pub fn adopt_cmvideoformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmvideoformatdescription_to_ptr(
-  p : CMVideoFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmvideoformatdescription_to_ptr(p : CMVideoFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmvideoformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMVideoFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmvideoformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMVideoFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMVideoFormatDescription::as_ptr(
-  self : CMVideoFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMVideoFormatDescription::as_ptr(self : CMVideoFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmvideoformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMVideoFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMVideoFormatDescription {
+pub fn CMVideoFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMVideoFormatDescription {
   objc2_cmvideoformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmvideoformatdescription_to_cmformatdescription(
-  p : CMVideoFormatDescription,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmvideoformatdescription_to_cmformatdescription(p : CMVideoFormatDescription) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMVideoFormatDescription::as_cmformatdescription(
-  self : CMVideoFormatDescription,
-) -> CMFormatDescription {
+pub fn CMVideoFormatDescription::as_cmformatdescription(self : CMVideoFormatDescription) -> CMFormatDescription {
   objc2_cmvideoformatdescription_to_cmformatdescription(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmvideoformatdescription_to_cftype(
-  p : CMVideoFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmvideoformatdescription_to_cftype(p : CMVideoFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmvideoformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMVideoFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmvideoformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMVideoFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMVideoFormatDescription::as_cftype(
-  self : CMVideoFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMVideoFormatDescription::as_cftype(self : CMVideoFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmvideoformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMVideoFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMVideoFormatDescription {
+pub fn CMVideoFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMVideoFormatDescription {
   objc2_cmvideoformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMVideoFormatDescription (`CMVideoFormatDescriptionGetTypeID`).
-pub fn CMVideoFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMVideoFormatDescription? {
+pub fn CMVideoFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMVideoFormatDescription? {
   if @Objc2Runtime.cf_is_type(cf, b"CMVideoFormatDescriptionGetTypeID") {
     Some(objc2_cmvideoformatdescription_from_cftype(cf))
   } else {
@@ -2307,35 +1880,27 @@ pub fn CMVideoFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMVideoFormatDescription with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMVideoFormatDescription with as_cftype(self) {
   objc2_cmvideoformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMVideoFormatDescription with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMVideoFormatDescription with from_cftype(cf) {
   objc2_cmvideoformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmvideoformatdescription_retained(
-  p : CMVideoFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? {
+pub fn adopt_cmvideoformatdescription_retained(p : CMVideoFormatDescription) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmvideoformatdescription(
-  p : CMVideoFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? {
+pub fn retain_cmvideoformatdescription(p : CMVideoFormatDescription) -> @Objc2Runtime.CFRetained[CMVideoFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMVideoFormatDescription with fn equal(self, other) {
+pub impl Eq for CMVideoFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2351,14 +1916,10 @@ pub extern "C" fn null_cmbufferqueuetriggertoken() -> CMBufferQueueTriggerToken 
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmbufferqueuetriggertoken_is_null(
-  p : CMBufferQueueTriggerToken,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmbufferqueuetriggertoken_is_null(p : CMBufferQueueTriggerToken) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmbufferqueuetriggertoken(
-  p : CMBufferQueueTriggerToken,
-) -> CMBufferQueueTriggerToken? {
+pub fn adopt_cmbufferqueuetriggertoken(p : CMBufferQueueTriggerToken) -> CMBufferQueueTriggerToken? {
   if objc2_cmbufferqueuetriggertoken_is_null(p) {
     None
   } else {
@@ -2368,32 +1929,24 @@ pub fn adopt_cmbufferqueuetriggertoken(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmbufferqueuetriggertoken_to_ptr(
-  p : CMBufferQueueTriggerToken,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmbufferqueuetriggertoken_to_ptr(p : CMBufferQueueTriggerToken) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmbufferqueuetriggertoken_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMBufferQueueTriggerToken = "objc2_assume_object"
+extern "C" fn objc2_cmbufferqueuetriggertoken_from_ptr(p : @Objc2Runtime.Ptr) -> CMBufferQueueTriggerToken = "objc2_assume_object"
 
 ///|
-pub fn CMBufferQueueTriggerToken::as_ptr(
-  self : CMBufferQueueTriggerToken,
-) -> @Objc2Runtime.Ptr {
+pub fn CMBufferQueueTriggerToken::as_ptr(self : CMBufferQueueTriggerToken) -> @Objc2Runtime.Ptr {
   objc2_cmbufferqueuetriggertoken_to_ptr(self)
 }
 
 ///|
-pub fn CMBufferQueueTriggerToken::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMBufferQueueTriggerToken {
+pub fn CMBufferQueueTriggerToken::from_ptr(p : @Objc2Runtime.Ptr) -> CMBufferQueueTriggerToken {
   objc2_cmbufferqueuetriggertoken_from_ptr(p)
 }
 
 ///|
-pub impl Eq for CMBufferQueueTriggerToken with fn equal(self, other) {
+pub impl Eq for CMBufferQueueTriggerToken with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -2409,14 +1962,10 @@ pub extern "C" fn null_cmmetadatadescriptionflavor() -> CMMetadataDescriptionFla
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadatadescriptionflavor_is_null(
-  p : CMMetadataDescriptionFlavor,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmmetadatadescriptionflavor_is_null(p : CMMetadataDescriptionFlavor) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmmetadatadescriptionflavor(
-  p : CMMetadataDescriptionFlavor,
-) -> CMMetadataDescriptionFlavor? {
+pub fn adopt_cmmetadatadescriptionflavor(p : CMMetadataDescriptionFlavor) -> CMMetadataDescriptionFlavor? {
   if objc2_cmmetadatadescriptionflavor_is_null(p) {
     None
   } else {
@@ -2426,74 +1975,52 @@ pub fn adopt_cmmetadatadescriptionflavor(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadatadescriptionflavor_to_ptr(
-  p : CMMetadataDescriptionFlavor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmmetadatadescriptionflavor_to_ptr(p : CMMetadataDescriptionFlavor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadatadescriptionflavor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMetadataDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmmetadatadescriptionflavor_from_ptr(p : @Objc2Runtime.Ptr) -> CMMetadataDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMMetadataDescriptionFlavor::as_ptr(
-  self : CMMetadataDescriptionFlavor,
-) -> @Objc2Runtime.Ptr {
+pub fn CMMetadataDescriptionFlavor::as_ptr(self : CMMetadataDescriptionFlavor) -> @Objc2Runtime.Ptr {
   objc2_cmmetadatadescriptionflavor_to_ptr(self)
 }
 
 ///|
-pub fn CMMetadataDescriptionFlavor::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMetadataDescriptionFlavor {
+pub fn CMMetadataDescriptionFlavor::from_ptr(p : @Objc2Runtime.Ptr) -> CMMetadataDescriptionFlavor {
   objc2_cmmetadatadescriptionflavor_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadatadescriptionflavor_to_cfstring(
-  p : CMMetadataDescriptionFlavor,
-) -> @CoreFoundation.CFString = "objc2_assume_object"
+extern "C" fn objc2_cmmetadatadescriptionflavor_to_cfstring(p : CMMetadataDescriptionFlavor) -> @CoreFoundation.CFString = "objc2_assume_object"
 
 ///|
-pub fn CMMetadataDescriptionFlavor::as_cfstring(
-  self : CMMetadataDescriptionFlavor,
-) -> @CoreFoundation.CFString {
+pub fn CMMetadataDescriptionFlavor::as_cfstring(self : CMMetadataDescriptionFlavor) -> @CoreFoundation.CFString {
   objc2_cmmetadatadescriptionflavor_to_cfstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadatadescriptionflavor_to_cftype(
-  p : CMMetadataDescriptionFlavor,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmmetadatadescriptionflavor_to_cftype(p : CMMetadataDescriptionFlavor) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadatadescriptionflavor_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMMetadataDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmmetadatadescriptionflavor_from_cftype(p : @Objc2Runtime.CFType) -> CMMetadataDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMMetadataDescriptionFlavor::as_cftype(
-  self : CMMetadataDescriptionFlavor,
-) -> @Objc2Runtime.CFType {
+pub fn CMMetadataDescriptionFlavor::as_cftype(self : CMMetadataDescriptionFlavor) -> @Objc2Runtime.CFType {
   objc2_cmmetadatadescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub fn CMMetadataDescriptionFlavor::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMetadataDescriptionFlavor {
+pub fn CMMetadataDescriptionFlavor::from_cftype(cf : @Objc2Runtime.CFType) -> CMMetadataDescriptionFlavor {
   objc2_cmmetadatadescriptionflavor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMMetadataDescriptionFlavor (`CMMetadataDescriptionFlavorGetTypeID`).
-pub fn CMMetadataDescriptionFlavor::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMetadataDescriptionFlavor? {
+pub fn CMMetadataDescriptionFlavor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMMetadataDescriptionFlavor? {
   if @Objc2Runtime.cf_is_type(cf, b"CMMetadataDescriptionFlavorGetTypeID") {
     Some(objc2_cmmetadatadescriptionflavor_from_cftype(cf))
   } else {
@@ -2502,35 +2029,27 @@ pub fn CMMetadataDescriptionFlavor::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMetadataDescriptionFlavor with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMMetadataDescriptionFlavor with as_cftype(self) {
   objc2_cmmetadatadescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMetadataDescriptionFlavor with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMMetadataDescriptionFlavor with from_cftype(cf) {
   objc2_cmmetadatadescriptionflavor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmmetadatadescriptionflavor_retained(
-  p : CMMetadataDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMMetadataDescriptionFlavor]? {
+pub fn adopt_cmmetadatadescriptionflavor_retained(p : CMMetadataDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMMetadataDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmmetadatadescriptionflavor(
-  p : CMMetadataDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMMetadataDescriptionFlavor]? {
+pub fn retain_cmmetadatadescriptionflavor(p : CMMetadataDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMMetadataDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMMetadataDescriptionFlavor with fn equal(self, other) {
+pub impl Eq for CMMetadataDescriptionFlavor with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2546,14 +2065,10 @@ pub extern "C" fn null_cmmetadataformatdescription() -> CMMetadataFormatDescript
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadataformatdescription_is_null(
-  p : CMMetadataFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmmetadataformatdescription_is_null(p : CMMetadataFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmmetadataformatdescription(
-  p : CMMetadataFormatDescription,
-) -> CMMetadataFormatDescription? {
+pub fn adopt_cmmetadataformatdescription(p : CMMetadataFormatDescription) -> CMMetadataFormatDescription? {
   if objc2_cmmetadataformatdescription_is_null(p) {
     None
   } else {
@@ -2563,74 +2078,52 @@ pub fn adopt_cmmetadataformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadataformatdescription_to_ptr(
-  p : CMMetadataFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmmetadataformatdescription_to_ptr(p : CMMetadataFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadataformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMetadataFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmmetadataformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMMetadataFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMMetadataFormatDescription::as_ptr(
-  self : CMMetadataFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMMetadataFormatDescription::as_ptr(self : CMMetadataFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmmetadataformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMMetadataFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMMetadataFormatDescription {
+pub fn CMMetadataFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMMetadataFormatDescription {
   objc2_cmmetadataformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadataformatdescription_to_cmformatdescription(
-  p : CMMetadataFormatDescription,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmmetadataformatdescription_to_cmformatdescription(p : CMMetadataFormatDescription) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMMetadataFormatDescription::as_cmformatdescription(
-  self : CMMetadataFormatDescription,
-) -> CMFormatDescription {
+pub fn CMMetadataFormatDescription::as_cmformatdescription(self : CMMetadataFormatDescription) -> CMFormatDescription {
   objc2_cmmetadataformatdescription_to_cmformatdescription(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadataformatdescription_to_cftype(
-  p : CMMetadataFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmmetadataformatdescription_to_cftype(p : CMMetadataFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmmetadataformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMMetadataFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmmetadataformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMMetadataFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMMetadataFormatDescription::as_cftype(
-  self : CMMetadataFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMMetadataFormatDescription::as_cftype(self : CMMetadataFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmmetadataformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMMetadataFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMetadataFormatDescription {
+pub fn CMMetadataFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMMetadataFormatDescription {
   objc2_cmmetadataformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMMetadataFormatDescription (`CMMetadataFormatDescriptionGetTypeID`).
-pub fn CMMetadataFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMMetadataFormatDescription? {
+pub fn CMMetadataFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMMetadataFormatDescription? {
   if @Objc2Runtime.cf_is_type(cf, b"CMMetadataFormatDescriptionGetTypeID") {
     Some(objc2_cmmetadataformatdescription_from_cftype(cf))
   } else {
@@ -2639,35 +2132,27 @@ pub fn CMMetadataFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMetadataFormatDescription with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMMetadataFormatDescription with as_cftype(self) {
   objc2_cmmetadataformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMMetadataFormatDescription with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMMetadataFormatDescription with from_cftype(cf) {
   objc2_cmmetadataformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmmetadataformatdescription_retained(
-  p : CMMetadataFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
+pub fn adopt_cmmetadataformatdescription_retained(p : CMMetadataFormatDescription) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmmetadataformatdescription(
-  p : CMMetadataFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
+pub fn retain_cmmetadataformatdescription(p : CMMetadataFormatDescription) -> @Objc2Runtime.CFRetained[CMMetadataFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMMetadataFormatDescription with fn equal(self, other) {
+pub impl Eq for CMMetadataFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2683,14 +2168,10 @@ pub extern "C" fn null_cmtimecodedescriptionflavor() -> CMTimeCodeDescriptionFla
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodedescriptionflavor_is_null(
-  p : CMTimeCodeDescriptionFlavor,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmtimecodedescriptionflavor_is_null(p : CMTimeCodeDescriptionFlavor) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmtimecodedescriptionflavor(
-  p : CMTimeCodeDescriptionFlavor,
-) -> CMTimeCodeDescriptionFlavor? {
+pub fn adopt_cmtimecodedescriptionflavor(p : CMTimeCodeDescriptionFlavor) -> CMTimeCodeDescriptionFlavor? {
   if objc2_cmtimecodedescriptionflavor_is_null(p) {
     None
   } else {
@@ -2700,74 +2181,52 @@ pub fn adopt_cmtimecodedescriptionflavor(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodedescriptionflavor_to_ptr(
-  p : CMTimeCodeDescriptionFlavor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodedescriptionflavor_to_ptr(p : CMTimeCodeDescriptionFlavor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodedescriptionflavor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTimeCodeDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodedescriptionflavor_from_ptr(p : @Objc2Runtime.Ptr) -> CMTimeCodeDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMTimeCodeDescriptionFlavor::as_ptr(
-  self : CMTimeCodeDescriptionFlavor,
-) -> @Objc2Runtime.Ptr {
+pub fn CMTimeCodeDescriptionFlavor::as_ptr(self : CMTimeCodeDescriptionFlavor) -> @Objc2Runtime.Ptr {
   objc2_cmtimecodedescriptionflavor_to_ptr(self)
 }
 
 ///|
-pub fn CMTimeCodeDescriptionFlavor::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTimeCodeDescriptionFlavor {
+pub fn CMTimeCodeDescriptionFlavor::from_ptr(p : @Objc2Runtime.Ptr) -> CMTimeCodeDescriptionFlavor {
   objc2_cmtimecodedescriptionflavor_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodedescriptionflavor_to_cfstring(
-  p : CMTimeCodeDescriptionFlavor,
-) -> @CoreFoundation.CFString = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodedescriptionflavor_to_cfstring(p : CMTimeCodeDescriptionFlavor) -> @CoreFoundation.CFString = "objc2_assume_object"
 
 ///|
-pub fn CMTimeCodeDescriptionFlavor::as_cfstring(
-  self : CMTimeCodeDescriptionFlavor,
-) -> @CoreFoundation.CFString {
+pub fn CMTimeCodeDescriptionFlavor::as_cfstring(self : CMTimeCodeDescriptionFlavor) -> @CoreFoundation.CFString {
   objc2_cmtimecodedescriptionflavor_to_cfstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodedescriptionflavor_to_cftype(
-  p : CMTimeCodeDescriptionFlavor,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodedescriptionflavor_to_cftype(p : CMTimeCodeDescriptionFlavor) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodedescriptionflavor_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMTimeCodeDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodedescriptionflavor_from_cftype(p : @Objc2Runtime.CFType) -> CMTimeCodeDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMTimeCodeDescriptionFlavor::as_cftype(
-  self : CMTimeCodeDescriptionFlavor,
-) -> @Objc2Runtime.CFType {
+pub fn CMTimeCodeDescriptionFlavor::as_cftype(self : CMTimeCodeDescriptionFlavor) -> @Objc2Runtime.CFType {
   objc2_cmtimecodedescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub fn CMTimeCodeDescriptionFlavor::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTimeCodeDescriptionFlavor {
+pub fn CMTimeCodeDescriptionFlavor::from_cftype(cf : @Objc2Runtime.CFType) -> CMTimeCodeDescriptionFlavor {
   objc2_cmtimecodedescriptionflavor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMTimeCodeDescriptionFlavor (`CMTimeCodeDescriptionFlavorGetTypeID`).
-pub fn CMTimeCodeDescriptionFlavor::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTimeCodeDescriptionFlavor? {
+pub fn CMTimeCodeDescriptionFlavor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMTimeCodeDescriptionFlavor? {
   if @Objc2Runtime.cf_is_type(cf, b"CMTimeCodeDescriptionFlavorGetTypeID") {
     Some(objc2_cmtimecodedescriptionflavor_from_cftype(cf))
   } else {
@@ -2776,35 +2235,27 @@ pub fn CMTimeCodeDescriptionFlavor::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTimeCodeDescriptionFlavor with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTimeCodeDescriptionFlavor with as_cftype(self) {
   objc2_cmtimecodedescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTimeCodeDescriptionFlavor with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTimeCodeDescriptionFlavor with from_cftype(cf) {
   objc2_cmtimecodedescriptionflavor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmtimecodedescriptionflavor_retained(
-  p : CMTimeCodeDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMTimeCodeDescriptionFlavor]? {
+pub fn adopt_cmtimecodedescriptionflavor_retained(p : CMTimeCodeDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMTimeCodeDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmtimecodedescriptionflavor(
-  p : CMTimeCodeDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMTimeCodeDescriptionFlavor]? {
+pub fn retain_cmtimecodedescriptionflavor(p : CMTimeCodeDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMTimeCodeDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMTimeCodeDescriptionFlavor with fn equal(self, other) {
+pub impl Eq for CMTimeCodeDescriptionFlavor with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2820,14 +2271,10 @@ pub extern "C" fn null_cmtimecodeformatdescription() -> CMTimeCodeFormatDescript
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodeformatdescription_is_null(
-  p : CMTimeCodeFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmtimecodeformatdescription_is_null(p : CMTimeCodeFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmtimecodeformatdescription(
-  p : CMTimeCodeFormatDescription,
-) -> CMTimeCodeFormatDescription? {
+pub fn adopt_cmtimecodeformatdescription(p : CMTimeCodeFormatDescription) -> CMTimeCodeFormatDescription? {
   if objc2_cmtimecodeformatdescription_is_null(p) {
     None
   } else {
@@ -2837,74 +2284,52 @@ pub fn adopt_cmtimecodeformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodeformatdescription_to_ptr(
-  p : CMTimeCodeFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodeformatdescription_to_ptr(p : CMTimeCodeFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodeformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTimeCodeFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodeformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMTimeCodeFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTimeCodeFormatDescription::as_ptr(
-  self : CMTimeCodeFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMTimeCodeFormatDescription::as_ptr(self : CMTimeCodeFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmtimecodeformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMTimeCodeFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTimeCodeFormatDescription {
+pub fn CMTimeCodeFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMTimeCodeFormatDescription {
   objc2_cmtimecodeformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodeformatdescription_to_cmformatdescription(
-  p : CMTimeCodeFormatDescription,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodeformatdescription_to_cmformatdescription(p : CMTimeCodeFormatDescription) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTimeCodeFormatDescription::as_cmformatdescription(
-  self : CMTimeCodeFormatDescription,
-) -> CMFormatDescription {
+pub fn CMTimeCodeFormatDescription::as_cmformatdescription(self : CMTimeCodeFormatDescription) -> CMFormatDescription {
   objc2_cmtimecodeformatdescription_to_cmformatdescription(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodeformatdescription_to_cftype(
-  p : CMTimeCodeFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodeformatdescription_to_cftype(p : CMTimeCodeFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtimecodeformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMTimeCodeFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtimecodeformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMTimeCodeFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTimeCodeFormatDescription::as_cftype(
-  self : CMTimeCodeFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMTimeCodeFormatDescription::as_cftype(self : CMTimeCodeFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmtimecodeformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMTimeCodeFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTimeCodeFormatDescription {
+pub fn CMTimeCodeFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMTimeCodeFormatDescription {
   objc2_cmtimecodeformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMTimeCodeFormatDescription (`CMTimeCodeFormatDescriptionGetTypeID`).
-pub fn CMTimeCodeFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTimeCodeFormatDescription? {
+pub fn CMTimeCodeFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMTimeCodeFormatDescription? {
   if @Objc2Runtime.cf_is_type(cf, b"CMTimeCodeFormatDescriptionGetTypeID") {
     Some(objc2_cmtimecodeformatdescription_from_cftype(cf))
   } else {
@@ -2913,35 +2338,27 @@ pub fn CMTimeCodeFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTimeCodeFormatDescription with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTimeCodeFormatDescription with as_cftype(self) {
   objc2_cmtimecodeformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTimeCodeFormatDescription with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTimeCodeFormatDescription with from_cftype(cf) {
   objc2_cmtimecodeformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmtimecodeformatdescription_retained(
-  p : CMTimeCodeFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? {
+pub fn adopt_cmtimecodeformatdescription_retained(p : CMTimeCodeFormatDescription) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmtimecodeformatdescription(
-  p : CMTimeCodeFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? {
+pub fn retain_cmtimecodeformatdescription(p : CMTimeCodeFormatDescription) -> @Objc2Runtime.CFRetained[CMTimeCodeFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMTimeCodeFormatDescription with fn equal(self, other) {
+pub impl Eq for CMTimeCodeFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -2957,14 +2374,10 @@ pub extern "C" fn null_cmclosedcaptiondescriptionflavor() -> CMClosedCaptionDesc
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptiondescriptionflavor_is_null(
-  p : CMClosedCaptionDescriptionFlavor,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmclosedcaptiondescriptionflavor_is_null(p : CMClosedCaptionDescriptionFlavor) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmclosedcaptiondescriptionflavor(
-  p : CMClosedCaptionDescriptionFlavor,
-) -> CMClosedCaptionDescriptionFlavor? {
+pub fn adopt_cmclosedcaptiondescriptionflavor(p : CMClosedCaptionDescriptionFlavor) -> CMClosedCaptionDescriptionFlavor? {
   if objc2_cmclosedcaptiondescriptionflavor_is_null(p) {
     None
   } else {
@@ -2974,74 +2387,52 @@ pub fn adopt_cmclosedcaptiondescriptionflavor(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptiondescriptionflavor_to_ptr(
-  p : CMClosedCaptionDescriptionFlavor,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptiondescriptionflavor_to_ptr(p : CMClosedCaptionDescriptionFlavor) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptiondescriptionflavor_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMClosedCaptionDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptiondescriptionflavor_from_ptr(p : @Objc2Runtime.Ptr) -> CMClosedCaptionDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMClosedCaptionDescriptionFlavor::as_ptr(
-  self : CMClosedCaptionDescriptionFlavor,
-) -> @Objc2Runtime.Ptr {
+pub fn CMClosedCaptionDescriptionFlavor::as_ptr(self : CMClosedCaptionDescriptionFlavor) -> @Objc2Runtime.Ptr {
   objc2_cmclosedcaptiondescriptionflavor_to_ptr(self)
 }
 
 ///|
-pub fn CMClosedCaptionDescriptionFlavor::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMClosedCaptionDescriptionFlavor {
+pub fn CMClosedCaptionDescriptionFlavor::from_ptr(p : @Objc2Runtime.Ptr) -> CMClosedCaptionDescriptionFlavor {
   objc2_cmclosedcaptiondescriptionflavor_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptiondescriptionflavor_to_cfstring(
-  p : CMClosedCaptionDescriptionFlavor,
-) -> @CoreFoundation.CFString = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptiondescriptionflavor_to_cfstring(p : CMClosedCaptionDescriptionFlavor) -> @CoreFoundation.CFString = "objc2_assume_object"
 
 ///|
-pub fn CMClosedCaptionDescriptionFlavor::as_cfstring(
-  self : CMClosedCaptionDescriptionFlavor,
-) -> @CoreFoundation.CFString {
+pub fn CMClosedCaptionDescriptionFlavor::as_cfstring(self : CMClosedCaptionDescriptionFlavor) -> @CoreFoundation.CFString {
   objc2_cmclosedcaptiondescriptionflavor_to_cfstring(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptiondescriptionflavor_to_cftype(
-  p : CMClosedCaptionDescriptionFlavor,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptiondescriptionflavor_to_cftype(p : CMClosedCaptionDescriptionFlavor) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptiondescriptionflavor_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMClosedCaptionDescriptionFlavor = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptiondescriptionflavor_from_cftype(p : @Objc2Runtime.CFType) -> CMClosedCaptionDescriptionFlavor = "objc2_assume_object"
 
 ///|
-pub fn CMClosedCaptionDescriptionFlavor::as_cftype(
-  self : CMClosedCaptionDescriptionFlavor,
-) -> @Objc2Runtime.CFType {
+pub fn CMClosedCaptionDescriptionFlavor::as_cftype(self : CMClosedCaptionDescriptionFlavor) -> @Objc2Runtime.CFType {
   objc2_cmclosedcaptiondescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub fn CMClosedCaptionDescriptionFlavor::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMClosedCaptionDescriptionFlavor {
+pub fn CMClosedCaptionDescriptionFlavor::from_cftype(cf : @Objc2Runtime.CFType) -> CMClosedCaptionDescriptionFlavor {
   objc2_cmclosedcaptiondescriptionflavor_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMClosedCaptionDescriptionFlavor (`CMClosedCaptionDescriptionFlavorGetTypeID`).
-pub fn CMClosedCaptionDescriptionFlavor::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMClosedCaptionDescriptionFlavor? {
+pub fn CMClosedCaptionDescriptionFlavor::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMClosedCaptionDescriptionFlavor? {
   if @Objc2Runtime.cf_is_type(cf, b"CMClosedCaptionDescriptionFlavorGetTypeID") {
     Some(objc2_cmclosedcaptiondescriptionflavor_from_cftype(cf))
   } else {
@@ -3050,35 +2441,27 @@ pub fn CMClosedCaptionDescriptionFlavor::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMClosedCaptionDescriptionFlavor with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMClosedCaptionDescriptionFlavor with as_cftype(self) {
   objc2_cmclosedcaptiondescriptionflavor_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMClosedCaptionDescriptionFlavor with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMClosedCaptionDescriptionFlavor with from_cftype(cf) {
   objc2_cmclosedcaptiondescriptionflavor_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmclosedcaptiondescriptionflavor_retained(
-  p : CMClosedCaptionDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMClosedCaptionDescriptionFlavor]? {
+pub fn adopt_cmclosedcaptiondescriptionflavor_retained(p : CMClosedCaptionDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMClosedCaptionDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmclosedcaptiondescriptionflavor(
-  p : CMClosedCaptionDescriptionFlavor,
-) -> @Objc2Runtime.CFRetained[CMClosedCaptionDescriptionFlavor]? {
+pub fn retain_cmclosedcaptiondescriptionflavor(p : CMClosedCaptionDescriptionFlavor) -> @Objc2Runtime.CFRetained[CMClosedCaptionDescriptionFlavor]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMClosedCaptionDescriptionFlavor with fn equal(self, other) {
+pub impl Eq for CMClosedCaptionDescriptionFlavor with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3094,14 +2477,10 @@ pub extern "C" fn null_cmclosedcaptionformatdescription() -> CMClosedCaptionForm
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptionformatdescription_is_null(
-  p : CMClosedCaptionFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmclosedcaptionformatdescription_is_null(p : CMClosedCaptionFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmclosedcaptionformatdescription(
-  p : CMClosedCaptionFormatDescription,
-) -> CMClosedCaptionFormatDescription? {
+pub fn adopt_cmclosedcaptionformatdescription(p : CMClosedCaptionFormatDescription) -> CMClosedCaptionFormatDescription? {
   if objc2_cmclosedcaptionformatdescription_is_null(p) {
     None
   } else {
@@ -3111,74 +2490,52 @@ pub fn adopt_cmclosedcaptionformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptionformatdescription_to_ptr(
-  p : CMClosedCaptionFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptionformatdescription_to_ptr(p : CMClosedCaptionFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptionformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMClosedCaptionFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptionformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMClosedCaptionFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMClosedCaptionFormatDescription::as_ptr(
-  self : CMClosedCaptionFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMClosedCaptionFormatDescription::as_ptr(self : CMClosedCaptionFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmclosedcaptionformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMClosedCaptionFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMClosedCaptionFormatDescription {
+pub fn CMClosedCaptionFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMClosedCaptionFormatDescription {
   objc2_cmclosedcaptionformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptionformatdescription_to_cmformatdescription(
-  p : CMClosedCaptionFormatDescription,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptionformatdescription_to_cmformatdescription(p : CMClosedCaptionFormatDescription) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMClosedCaptionFormatDescription::as_cmformatdescription(
-  self : CMClosedCaptionFormatDescription,
-) -> CMFormatDescription {
+pub fn CMClosedCaptionFormatDescription::as_cmformatdescription(self : CMClosedCaptionFormatDescription) -> CMFormatDescription {
   objc2_cmclosedcaptionformatdescription_to_cmformatdescription(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptionformatdescription_to_cftype(
-  p : CMClosedCaptionFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptionformatdescription_to_cftype(p : CMClosedCaptionFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmclosedcaptionformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMClosedCaptionFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmclosedcaptionformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMClosedCaptionFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMClosedCaptionFormatDescription::as_cftype(
-  self : CMClosedCaptionFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMClosedCaptionFormatDescription::as_cftype(self : CMClosedCaptionFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmclosedcaptionformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMClosedCaptionFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMClosedCaptionFormatDescription {
+pub fn CMClosedCaptionFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMClosedCaptionFormatDescription {
   objc2_cmclosedcaptionformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMClosedCaptionFormatDescription (`CMClosedCaptionFormatDescriptionGetTypeID`).
-pub fn CMClosedCaptionFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMClosedCaptionFormatDescription? {
+pub fn CMClosedCaptionFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMClosedCaptionFormatDescription? {
   if @Objc2Runtime.cf_is_type(cf, b"CMClosedCaptionFormatDescriptionGetTypeID") {
     Some(objc2_cmclosedcaptionformatdescription_from_cftype(cf))
   } else {
@@ -3187,35 +2544,27 @@ pub fn CMClosedCaptionFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMClosedCaptionFormatDescription with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMClosedCaptionFormatDescription with as_cftype(self) {
   objc2_cmclosedcaptionformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMClosedCaptionFormatDescription with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMClosedCaptionFormatDescription with from_cftype(cf) {
   objc2_cmclosedcaptionformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmclosedcaptionformatdescription_retained(
-  p : CMClosedCaptionFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? {
+pub fn adopt_cmclosedcaptionformatdescription_retained(p : CMClosedCaptionFormatDescription) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmclosedcaptionformatdescription(
-  p : CMClosedCaptionFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? {
+pub fn retain_cmclosedcaptionformatdescription(p : CMClosedCaptionFormatDescription) -> @Objc2Runtime.CFRetained[CMClosedCaptionFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMClosedCaptionFormatDescription with fn equal(self, other) {
+pub impl Eq for CMClosedCaptionFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -3231,14 +2580,10 @@ pub extern "C" fn null_cmtaggedbuffergroupformatdescription() -> CMTaggedBufferG
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroupformatdescription_is_null(
-  p : CMTaggedBufferGroupFormatDescription,
-) -> Bool = "objc2_is_null"
+extern "C" fn objc2_cmtaggedbuffergroupformatdescription_is_null(p : CMTaggedBufferGroupFormatDescription) -> Bool = "objc2_is_null"
 
 ///|
-pub fn adopt_cmtaggedbuffergroupformatdescription(
-  p : CMTaggedBufferGroupFormatDescription,
-) -> CMTaggedBufferGroupFormatDescription? {
+pub fn adopt_cmtaggedbuffergroupformatdescription(p : CMTaggedBufferGroupFormatDescription) -> CMTaggedBufferGroupFormatDescription? {
   if objc2_cmtaggedbuffergroupformatdescription_is_null(p) {
     None
   } else {
@@ -3248,77 +2593,53 @@ pub fn adopt_cmtaggedbuffergroupformatdescription(
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroupformatdescription_to_ptr(
-  p : CMTaggedBufferGroupFormatDescription,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroupformatdescription_to_ptr(p : CMTaggedBufferGroupFormatDescription) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroupformatdescription_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTaggedBufferGroupFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroupformatdescription_from_ptr(p : @Objc2Runtime.Ptr) -> CMTaggedBufferGroupFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTaggedBufferGroupFormatDescription::as_ptr(
-  self : CMTaggedBufferGroupFormatDescription,
-) -> @Objc2Runtime.Ptr {
+pub fn CMTaggedBufferGroupFormatDescription::as_ptr(self : CMTaggedBufferGroupFormatDescription) -> @Objc2Runtime.Ptr {
   objc2_cmtaggedbuffergroupformatdescription_to_ptr(self)
 }
 
 ///|
-pub fn CMTaggedBufferGroupFormatDescription::from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> CMTaggedBufferGroupFormatDescription {
+pub fn CMTaggedBufferGroupFormatDescription::from_ptr(p : @Objc2Runtime.Ptr) -> CMTaggedBufferGroupFormatDescription {
   objc2_cmtaggedbuffergroupformatdescription_from_ptr(p)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroupformatdescription_to_cmformatdescription(
-  p : CMTaggedBufferGroupFormatDescription,
-) -> CMFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroupformatdescription_to_cmformatdescription(p : CMTaggedBufferGroupFormatDescription) -> CMFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTaggedBufferGroupFormatDescription::as_cmformatdescription(
-  self : CMTaggedBufferGroupFormatDescription,
-) -> CMFormatDescription {
+pub fn CMTaggedBufferGroupFormatDescription::as_cmformatdescription(self : CMTaggedBufferGroupFormatDescription) -> CMFormatDescription {
   objc2_cmtaggedbuffergroupformatdescription_to_cmformatdescription(self)
 }
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroupformatdescription_to_cftype(
-  p : CMTaggedBufferGroupFormatDescription,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroupformatdescription_to_cftype(p : CMTaggedBufferGroupFormatDescription) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_cmtaggedbuffergroupformatdescription_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> CMTaggedBufferGroupFormatDescription = "objc2_assume_object"
+extern "C" fn objc2_cmtaggedbuffergroupformatdescription_from_cftype(p : @Objc2Runtime.CFType) -> CMTaggedBufferGroupFormatDescription = "objc2_assume_object"
 
 ///|
-pub fn CMTaggedBufferGroupFormatDescription::as_cftype(
-  self : CMTaggedBufferGroupFormatDescription,
-) -> @Objc2Runtime.CFType {
+pub fn CMTaggedBufferGroupFormatDescription::as_cftype(self : CMTaggedBufferGroupFormatDescription) -> @Objc2Runtime.CFType {
   objc2_cmtaggedbuffergroupformatdescription_to_cftype(self)
 }
 
 ///|
-pub fn CMTaggedBufferGroupFormatDescription::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTaggedBufferGroupFormatDescription {
+pub fn CMTaggedBufferGroupFormatDescription::from_cftype(cf : @Objc2Runtime.CFType) -> CMTaggedBufferGroupFormatDescription {
   objc2_cmtaggedbuffergroupformatdescription_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a CMTaggedBufferGroupFormatDescription (`CMTaggedBufferGroupFormatDescriptionGetTypeID`).
-pub fn CMTaggedBufferGroupFormatDescription::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> CMTaggedBufferGroupFormatDescription? {
-  if @Objc2Runtime.cf_is_type(
-      cf, b"CMTaggedBufferGroupFormatDescriptionGetTypeID",
-    ) {
+pub fn CMTaggedBufferGroupFormatDescription::try_from_cftype(cf : @Objc2Runtime.CFType) -> CMTaggedBufferGroupFormatDescription? {
+  if @Objc2Runtime.cf_is_type(cf, b"CMTaggedBufferGroupFormatDescriptionGetTypeID") {
     Some(objc2_cmtaggedbuffergroupformatdescription_from_cftype(cf))
   } else {
     None
@@ -3326,37 +2647,30 @@ pub fn CMTaggedBufferGroupFormatDescription::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTaggedBufferGroupFormatDescription with fn as_cftype(
-  self,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTaggedBufferGroupFormatDescription with as_cftype(self) {
   objc2_cmtaggedbuffergroupformatdescription_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for CMTaggedBufferGroupFormatDescription with fn from_cftype(
-  cf,
-) {
+pub impl @Objc2Runtime.IsCFType for CMTaggedBufferGroupFormatDescription with from_cftype(cf) {
   objc2_cmtaggedbuffergroupformatdescription_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_cmtaggedbuffergroupformatdescription_retained(
-  p : CMTaggedBufferGroupFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? {
+pub fn adopt_cmtaggedbuffergroupformatdescription_retained(p : CMTaggedBufferGroupFormatDescription) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_cmtaggedbuffergroupformatdescription(
-  p : CMTaggedBufferGroupFormatDescription,
-) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? {
+pub fn retain_cmtaggedbuffergroupformatdescription(p : CMTaggedBufferGroupFormatDescription) -> @Objc2Runtime.CFRetained[CMTaggedBufferGroupFormatDescription]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for CMTaggedBufferGroupFormatDescription with fn equal(self, other) {
+pub impl Eq for CMTaggedBufferGroupFormatDescription with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend CMTaggedBufferGroupFormatDescription with Eq::{equal, not_equal}
+

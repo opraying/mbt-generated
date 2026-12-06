@@ -51,7 +51,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -3358,6 +3358,7 @@ void *objc2_AXUIElementCopyAttributeNames(void *element) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AXUIElementCopyAttributeValue(void *element, void *attribute) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   void *value = 0;
   int32_t os_status = AXUIElementCopyAttributeValue(element, attribute, &value);
   objc2_set_last_status(os_status);
@@ -3398,6 +3399,7 @@ int32_t objc2_AXUIElementIsAttributeSettable(void *element, void *attribute) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AXUIElementSetAttributeValue(void *element, void *attribute, void *value) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return AXUIElementSetAttributeValue(element, attribute, value);
 }
 
@@ -3428,6 +3430,7 @@ void *objc2_AXUIElementCopyParameterizedAttributeNames(void *element) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_AXUIElementCopyParameterizedAttributeValue(void *element, void *parameterized_attribute, void *parameter) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   void *result = 0;
   int32_t os_status = AXUIElementCopyParameterizedAttributeValue(element, parameterized_attribute, parameter, &result);
   objc2_set_last_status(os_status);
@@ -3458,6 +3461,7 @@ int32_t objc2_AXUIElementCopyActionDescription(void *element, void *action) {
 ///|
 MOONBIT_FFI_EXPORT
 int32_t objc2_AXUIElementPerformAction(void *element, void *action) {
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   return AXUIElementPerformAction(element, action);
 }
 

@@ -49,7 +49,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -1243,7 +1243,7 @@ MOONBIT_FFI_EXPORT void *objc2_media_extension_blk_main_v_of_f32_id(void *call, 
 }
 
 ///|
-static void objc2_media_extension_blk_v_of_sCMTime_bool_id_invoke(void *objc2_blk, objc2_struct_CMTime a0, signed char a1, void * a2) {
+static void objc2_media_extension_blk_v_of_sCMTime_bool_id_invoke(void *objc2_blk, objc2_struct_CMTime a0, objc2_BOOL a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -1269,7 +1269,7 @@ MOONBIT_FFI_EXPORT void *objc2_media_extension_blk_v_of_sCMTime_bool_id(void *ca
 }
 
 ///|
-static void objc2_media_extension_blk_main_v_of_sCMTime_bool_id_call(void *objc2_blk, objc2_struct_CMTime a0, signed char a1, void * a2) {
+static void objc2_media_extension_blk_main_v_of_sCMTime_bool_id_call(void *objc2_blk, objc2_struct_CMTime a0, objc2_BOOL a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -1285,7 +1285,7 @@ static void objc2_media_extension_blk_main_v_of_sCMTime_bool_id_call(void *objc2
 
 struct objc2_media_extension_blk_main_v_of_sCMTime_bool_id_pkt {
   objc2_struct_CMTime a0;
-  signed char a1;
+  objc2_BOOL a1;
   void * a2;
 };
 
@@ -1298,7 +1298,7 @@ static void objc2_media_extension_blk_main_v_of_sCMTime_bool_id_run(void *objc2_
   objc2_hop_free(k);
 }
 
-static void objc2_media_extension_blk_main_v_of_sCMTime_bool_id_invoke(void *objc2_blk, objc2_struct_CMTime a0, signed char a1, void * a2) {
+static void objc2_media_extension_blk_main_v_of_sCMTime_bool_id_invoke(void *objc2_blk, objc2_struct_CMTime a0, objc2_BOOL a1, void * a2) {
   if (objc2_is_main_thread() != 0) {
     objc2_media_extension_blk_main_v_of_sCMTime_bool_id_call(objc2_blk, a0, a1, a2);
     return;

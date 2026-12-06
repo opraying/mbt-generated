@@ -2,59 +2,36 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// C enum `CGLCPContextPriorityRequest`. Cases are `CGLCPContextPriorityRequest::<case>()`; the raw C constants stay
 /// `pub const` for `match` patterns on `.0`.
 #derive(Eq, Hash, Compare, Debug)
-pub(all) struct CGLCPContextPriorityRequest(UInt32)
+pub(all) struct CGLCPContextPriorityRequest(UInt)
 
-///|
 pub extend CGLCPContextPriorityRequest with Eq::{equal, not_equal}
 
-///|
 pub extend CGLCPContextPriorityRequest with Hash::{hash, hash_combine}
 
-///|
-pub extend CGLCPContextPriorityRequest with Compare::{
-  compare,
-  op_lt,
-  op_le,
-  op_ge,
-  op_gt,
-}
+pub extend CGLCPContextPriorityRequest with Compare::{compare, op_lt, op_le, op_ge, op_gt}
 
-///|
 pub extend CGLCPContextPriorityRequest with @debug.Debug::{to_repr}
 
-///|
-pub impl Show for CGLCPContextPriorityRequest with fn output(self, logger) {
+pub impl Show for CGLCPContextPriorityRequest with output(self, logger) {
   logger.write_string("CGLCPContextPriorityRequest(")
   logger.write_string(self.0.to_string())
   logger.write_string(")")
 }
 
-///|
 pub extend CGLCPContextPriorityRequest with Show::{output, to_string}
 
-///|
-pub impl @Objc2Runtime.CEnum for CGLCPContextPriorityRequest with fn to_raw(
-  self,
-) {
+pub impl @Objc2Runtime.CEnum for CGLCPContextPriorityRequest with to_raw(self) {
   self.0.reinterpret_as_int().to_int64()
 }
 
-///|
-pub impl @Objc2Runtime.CEnum for CGLCPContextPriorityRequest with fn from_raw(
-  raw,
-) {
+pub impl @Objc2Runtime.CEnum for CGLCPContextPriorityRequest with from_raw(raw) {
   CGLCPContextPriorityRequest(raw.to_int().reinterpret_as_uint())
 }
 
-///|
-pub extend CGLCPContextPriorityRequest with @Objc2Runtime.CEnum::{
-  to_raw,
-  from_raw,
-}
+pub extend CGLCPContextPriorityRequest with @Objc2Runtime.CEnum::{to_raw, from_raw}
 
 ///|
 pub let kCGLMonoscopicBit : Int64 = 1L
@@ -216,526 +193,518 @@ pub const CGL_VERSION_1_2 : Int64 = 1L
 pub const CGL_VERSION_1_3 : Int64 = 1L
 
 ///|
-pub let kCGLPFAAllRenderers : UInt32 = 1U
+pub let kCGLPFAAllRenderers : UInt = 1U
 
 ///|
-pub let kCGLPFATripleBuffer : UInt32 = 3U
+pub let kCGLPFATripleBuffer : UInt = 3U
 
 ///|
-pub let kCGLPFADoubleBuffer : UInt32 = 5U
+pub let kCGLPFADoubleBuffer : UInt = 5U
 
 ///|
-pub let kCGLPFAColorSize : UInt32 = 8U
+pub let kCGLPFAColorSize : UInt = 8U
 
 ///|
-pub let kCGLPFAAlphaSize : UInt32 = 11U
+pub let kCGLPFAAlphaSize : UInt = 11U
 
 ///|
-pub let kCGLPFADepthSize : UInt32 = 12U
+pub let kCGLPFADepthSize : UInt = 12U
 
 ///|
-pub let kCGLPFAStencilSize : UInt32 = 13U
+pub let kCGLPFAStencilSize : UInt = 13U
 
 ///|
-pub let kCGLPFAMinimumPolicy : UInt32 = 51U
+pub let kCGLPFAMinimumPolicy : UInt = 51U
 
 ///|
-pub let kCGLPFAMaximumPolicy : UInt32 = 52U
+pub let kCGLPFAMaximumPolicy : UInt = 52U
 
 ///|
-pub let kCGLPFASampleBuffers : UInt32 = 55U
+pub let kCGLPFASampleBuffers : UInt = 55U
 
 ///|
-pub let kCGLPFASamples : UInt32 = 56U
+pub let kCGLPFASamples : UInt = 56U
 
 ///|
-pub let kCGLPFAColorFloat : UInt32 = 58U
+pub let kCGLPFAColorFloat : UInt = 58U
 
 ///|
-pub let kCGLPFAMultisample : UInt32 = 59U
+pub let kCGLPFAMultisample : UInt = 59U
 
 ///|
-pub let kCGLPFASupersample : UInt32 = 60U
+pub let kCGLPFASupersample : UInt = 60U
 
 ///|
-pub let kCGLPFASampleAlpha : UInt32 = 61U
+pub let kCGLPFASampleAlpha : UInt = 61U
 
 ///|
-pub let kCGLPFARendererID : UInt32 = 70U
+pub let kCGLPFARendererID : UInt = 70U
 
 ///|
-pub let kCGLPFANoRecovery : UInt32 = 72U
+pub let kCGLPFANoRecovery : UInt = 72U
 
 ///|
-pub let kCGLPFAAccelerated : UInt32 = 73U
+pub let kCGLPFAAccelerated : UInt = 73U
 
 ///|
-pub let kCGLPFAClosestPolicy : UInt32 = 74U
+pub let kCGLPFAClosestPolicy : UInt = 74U
 
 ///|
-pub let kCGLPFABackingStore : UInt32 = 76U
+pub let kCGLPFABackingStore : UInt = 76U
 
 ///|
-pub let kCGLPFABackingVolatile : UInt32 = 77U
+pub let kCGLPFABackingVolatile : UInt = 77U
 
 ///|
-pub let kCGLPFADisplayMask : UInt32 = 84U
+pub let kCGLPFADisplayMask : UInt = 84U
 
 ///|
-pub let kCGLPFAAllowOfflineRenderers : UInt32 = 96U
+pub let kCGLPFAAllowOfflineRenderers : UInt = 96U
 
 ///|
-pub let kCGLPFAAcceleratedCompute : UInt32 = 97U
+pub let kCGLPFAAcceleratedCompute : UInt = 97U
 
 ///|
-pub let kCGLPFAOpenGLProfile : UInt32 = 99U
+pub let kCGLPFAOpenGLProfile : UInt = 99U
 
 ///|
-pub let kCGLPFASupportsAutomaticGraphicsSwitching : UInt32 = 101U
+pub let kCGLPFASupportsAutomaticGraphicsSwitching : UInt = 101U
 
 ///|
-pub let kCGLPFAVirtualScreenCount : UInt32 = 128U
+pub let kCGLPFAVirtualScreenCount : UInt = 128U
 
 ///|
-pub let kCGLPFAAuxBuffers : UInt32 = 7U
+pub let kCGLPFAAuxBuffers : UInt = 7U
 
 ///|
-pub let kCGLPFAAccumSize : UInt32 = 14U
+pub let kCGLPFAAccumSize : UInt = 14U
 
 ///|
-pub let kCGLPFAAuxDepthStencil : UInt32 = 57U
+pub let kCGLPFAAuxDepthStencil : UInt = 57U
 
 ///|
-pub let kCGLPFAStereo : UInt32 = 6U
+pub let kCGLPFAStereo : UInt = 6U
 
 ///|
-pub let kCGLPFAOffScreen : UInt32 = 53U
+pub let kCGLPFAOffScreen : UInt = 53U
 
 ///|
-pub let kCGLPFAWindow : UInt32 = 80U
+pub let kCGLPFAWindow : UInt = 80U
 
 ///|
-pub let kCGLPFACompliant : UInt32 = 83U
+pub let kCGLPFACompliant : UInt = 83U
 
 ///|
-pub let kCGLPFAPBuffer : UInt32 = 90U
+pub let kCGLPFAPBuffer : UInt = 90U
 
 ///|
-pub let kCGLPFARemotePBuffer : UInt32 = 91U
+pub let kCGLPFARemotePBuffer : UInt = 91U
 
 ///|
-pub let kCGLPFASingleRenderer : UInt32 = 71U
+pub let kCGLPFASingleRenderer : UInt = 71U
 
 ///|
-pub let kCGLPFARobust : UInt32 = 75U
+pub let kCGLPFARobust : UInt = 75U
 
 ///|
-pub let kCGLPFAMPSafe : UInt32 = 78U
+pub let kCGLPFAMPSafe : UInt = 78U
 
 ///|
-pub let kCGLPFAMultiScreen : UInt32 = 81U
+pub let kCGLPFAMultiScreen : UInt = 81U
 
 ///|
-pub let kCGLPFAFullScreen : UInt32 = 54U
+pub let kCGLPFAFullScreen : UInt = 54U
 
 ///|
-pub let kCGLRPOffScreen : UInt32 = 53U
+pub let kCGLRPOffScreen : UInt = 53U
 
 ///|
-pub let kCGLRPRendererID : UInt32 = 70U
+pub let kCGLRPRendererID : UInt = 70U
 
 ///|
-pub let kCGLRPAccelerated : UInt32 = 73U
+pub let kCGLRPAccelerated : UInt = 73U
 
 ///|
-pub let kCGLRPBackingStore : UInt32 = 76U
+pub let kCGLRPBackingStore : UInt = 76U
 
 ///|
-pub let kCGLRPWindow : UInt32 = 80U
+pub let kCGLRPWindow : UInt = 80U
 
 ///|
-pub let kCGLRPCompliant : UInt32 = 83U
+pub let kCGLRPCompliant : UInt = 83U
 
 ///|
-pub let kCGLRPDisplayMask : UInt32 = 84U
+pub let kCGLRPDisplayMask : UInt = 84U
 
 ///|
-pub let kCGLRPBufferModes : UInt32 = 100U
+pub let kCGLRPBufferModes : UInt = 100U
 
 ///|
-pub let kCGLRPColorModes : UInt32 = 103U
+pub let kCGLRPColorModes : UInt = 103U
 
 ///|
-pub let kCGLRPAccumModes : UInt32 = 104U
+pub let kCGLRPAccumModes : UInt = 104U
 
 ///|
-pub let kCGLRPDepthModes : UInt32 = 105U
+pub let kCGLRPDepthModes : UInt = 105U
 
 ///|
-pub let kCGLRPStencilModes : UInt32 = 106U
+pub let kCGLRPStencilModes : UInt = 106U
 
 ///|
-pub let kCGLRPMaxAuxBuffers : UInt32 = 107U
+pub let kCGLRPMaxAuxBuffers : UInt = 107U
 
 ///|
-pub let kCGLRPMaxSampleBuffers : UInt32 = 108U
+pub let kCGLRPMaxSampleBuffers : UInt = 108U
 
 ///|
-pub let kCGLRPMaxSamples : UInt32 = 109U
+pub let kCGLRPMaxSamples : UInt = 109U
 
 ///|
-pub let kCGLRPSampleModes : UInt32 = 110U
+pub let kCGLRPSampleModes : UInt = 110U
 
 ///|
-pub let kCGLRPSampleAlpha : UInt32 = 111U
+pub let kCGLRPSampleAlpha : UInt = 111U
 
 ///|
-pub let kCGLRPGPUVertProcCapable : UInt32 = 122U
+pub let kCGLRPGPUVertProcCapable : UInt = 122U
 
 ///|
-pub let kCGLRPGPUFragProcCapable : UInt32 = 123U
+pub let kCGLRPGPUFragProcCapable : UInt = 123U
 
 ///|
-pub let kCGLRPRendererCount : UInt32 = 128U
+pub let kCGLRPRendererCount : UInt = 128U
 
 ///|
-pub let kCGLRPOnline : UInt32 = 129U
+pub let kCGLRPOnline : UInt = 129U
 
 ///|
-pub let kCGLRPAcceleratedCompute : UInt32 = 130U
+pub let kCGLRPAcceleratedCompute : UInt = 130U
 
 ///|
-pub let kCGLRPVideoMemoryMegabytes : UInt32 = 131U
+pub let kCGLRPVideoMemoryMegabytes : UInt = 131U
 
 ///|
-pub let kCGLRPTextureMemoryMegabytes : UInt32 = 132U
+pub let kCGLRPTextureMemoryMegabytes : UInt = 132U
 
 ///|
-pub let kCGLRPMajorGLVersion : UInt32 = 133U
+pub let kCGLRPMajorGLVersion : UInt = 133U
 
 ///|
-pub let kCGLRPRegistryIDLow : UInt32 = 140U
+pub let kCGLRPRegistryIDLow : UInt = 140U
 
 ///|
-pub let kCGLRPRegistryIDHigh : UInt32 = 141U
+pub let kCGLRPRegistryIDHigh : UInt = 141U
 
 ///|
-pub let kCGLRPRemovable : UInt32 = 142U
+pub let kCGLRPRemovable : UInt = 142U
 
 ///|
-pub let kCGLRPRobust : UInt32 = 75U
+pub let kCGLRPRobust : UInt = 75U
 
 ///|
-pub let kCGLRPMPSafe : UInt32 = 78U
+pub let kCGLRPMPSafe : UInt = 78U
 
 ///|
-pub let kCGLRPMultiScreen : UInt32 = 81U
+pub let kCGLRPMultiScreen : UInt = 81U
 
 ///|
-pub let kCGLRPFullScreen : UInt32 = 54U
+pub let kCGLRPFullScreen : UInt = 54U
 
 ///|
-pub let kCGLRPVideoMemory : UInt32 = 120U
+pub let kCGLRPVideoMemory : UInt = 120U
 
 ///|
-pub let kCGLRPTextureMemory : UInt32 = 121U
+pub let kCGLRPTextureMemory : UInt = 121U
 
 ///|
-pub let kCGLCESwapRectangle : UInt32 = 201U
+pub let kCGLCESwapRectangle : UInt = 201U
 
 ///|
-pub let kCGLCESwapLimit : UInt32 = 203U
+pub let kCGLCESwapLimit : UInt = 203U
 
 ///|
-pub let kCGLCERasterization : UInt32 = 221U
+pub let kCGLCERasterization : UInt = 221U
 
 ///|
-pub let kCGLCEStateValidation : UInt32 = 301U
+pub let kCGLCEStateValidation : UInt = 301U
 
 ///|
-pub let kCGLCESurfaceBackingSize : UInt32 = 305U
+pub let kCGLCESurfaceBackingSize : UInt = 305U
 
 ///|
-pub let kCGLCEDisplayListOptimization : UInt32 = 307U
+pub let kCGLCEDisplayListOptimization : UInt = 307U
 
 ///|
-pub let kCGLCEMPEngine : UInt32 = 313U
+pub let kCGLCEMPEngine : UInt = 313U
 
 ///|
-pub let kCGLCECrashOnRemovedFunctions : UInt32 = 316U
+pub let kCGLCECrashOnRemovedFunctions : UInt = 316U
 
 ///|
-pub let kCGLCPGPURestartStatusNone : UInt32 = 0U
+pub let kCGLCPGPURestartStatusNone : UInt = 0U
 
 ///|
-pub let kCGLCPGPURestartStatusCaused : UInt32 = 1U
+pub let kCGLCPGPURestartStatusCaused : UInt = 1U
 
 ///|
-pub let kCGLCPGPURestartStatusBlacklisted : UInt32 = 2U
+pub let kCGLCPGPURestartStatusBlacklisted : UInt = 2U
 
 ///|
-pub let kCGLCPGPURestartStatusDenied : UInt32 = 2U
+pub let kCGLCPGPURestartStatusDenied : UInt = 2U
 
 ///|
-pub let kCGLCPSwapRectangle : UInt32 = 200U
+pub let kCGLCPSwapRectangle : UInt = 200U
 
 ///|
-pub let kCGLCPSwapInterval : UInt32 = 222U
+pub let kCGLCPSwapInterval : UInt = 222U
 
 ///|
-pub let kCGLCPDispatchTableSize : UInt32 = 224U
+pub let kCGLCPDispatchTableSize : UInt = 224U
 
 ///|
-pub let kCGLCPClientStorage : UInt32 = 226U
+pub let kCGLCPClientStorage : UInt = 226U
 
 ///|
-pub let kCGLCPSurfaceTexture : UInt32 = 228U
+pub let kCGLCPSurfaceTexture : UInt = 228U
 
 ///|
-pub let kCGLCPSurfaceOrder : UInt32 = 235U
+pub let kCGLCPSurfaceOrder : UInt = 235U
 
 ///|
-pub let kCGLCPSurfaceOpacity : UInt32 = 236U
+pub let kCGLCPSurfaceOpacity : UInt = 236U
 
 ///|
-pub let kCGLCPSurfaceBackingSize : UInt32 = 304U
+pub let kCGLCPSurfaceBackingSize : UInt = 304U
 
 ///|
-pub let kCGLCPSurfaceSurfaceVolatile : UInt32 = 306U
+pub let kCGLCPSurfaceSurfaceVolatile : UInt = 306U
 
 ///|
-pub let kCGLCPReclaimResources : UInt32 = 308U
+pub let kCGLCPReclaimResources : UInt = 308U
 
 ///|
-pub let kCGLCPCurrentRendererID : UInt32 = 309U
+pub let kCGLCPCurrentRendererID : UInt = 309U
 
 ///|
-pub let kCGLCPGPUVertexProcessing : UInt32 = 310U
+pub let kCGLCPGPUVertexProcessing : UInt = 310U
 
 ///|
-pub let kCGLCPGPUFragmentProcessing : UInt32 = 311U
+pub let kCGLCPGPUFragmentProcessing : UInt = 311U
 
 ///|
-pub let kCGLCPHasDrawable : UInt32 = 314U
+pub let kCGLCPHasDrawable : UInt = 314U
 
 ///|
-pub let kCGLCPMPSwapsInFlight : UInt32 = 315U
+pub let kCGLCPMPSwapsInFlight : UInt = 315U
 
 ///|
-pub let kCGLCPGPURestartStatus : UInt32 = 317U
+pub let kCGLCPGPURestartStatus : UInt = 317U
 
 ///|
-pub let kCGLCPAbortOnGPURestartStatusBlacklisted : UInt32 = 318U
+pub let kCGLCPAbortOnGPURestartStatusBlacklisted : UInt = 318U
 
 ///|
-pub let kCGLCPAbortOnGPURestartStatusDenied : UInt32 = 318U
+pub let kCGLCPAbortOnGPURestartStatusDenied : UInt = 318U
 
 ///|
-pub let kCGLCPSupportGPURestart : UInt32 = 319U
+pub let kCGLCPSupportGPURestart : UInt = 319U
 
 ///|
-pub let kCGLCPSupportSeparateAddressSpace : UInt32 = 320U
+pub let kCGLCPSupportSeparateAddressSpace : UInt = 320U
 
 ///|
-pub let kCGLCPContextPriorityRequest : UInt32 = 608U
+pub let kCGLCPContextPriorityRequest : UInt = 608U
 
 ///|
 pub fn CGLCPContextPriorityRequest::high() -> CGLCPContextPriorityRequest {
   CGLCPContextPriorityRequest(kCGLCPContextPriorityRequestHigh)
 }
 
-///|
 /// Raw value of `CGLCPContextPriorityRequest::high()` (usable as a `match` pattern on `.0`).
-pub let kCGLCPContextPriorityRequestHigh : UInt32 = 0U
+pub let kCGLCPContextPriorityRequestHigh : UInt = 0U
 
 ///|
 pub fn CGLCPContextPriorityRequest::normal() -> CGLCPContextPriorityRequest {
   CGLCPContextPriorityRequest(kCGLCPContextPriorityRequestNormal)
 }
 
-///|
 /// Raw value of `CGLCPContextPriorityRequest::normal()` (usable as a `match` pattern on `.0`).
-pub let kCGLCPContextPriorityRequestNormal : UInt32 = 1U
+pub let kCGLCPContextPriorityRequestNormal : UInt = 1U
 
 ///|
 pub fn CGLCPContextPriorityRequest::low() -> CGLCPContextPriorityRequest {
   CGLCPContextPriorityRequest(kCGLCPContextPriorityRequestLow)
 }
 
-///|
 /// Raw value of `CGLCPContextPriorityRequest::low()` (usable as a `match` pattern on `.0`).
-pub let kCGLCPContextPriorityRequestLow : UInt32 = 2U
+pub let kCGLCPContextPriorityRequestLow : UInt = 2U
 
 ///|
-pub let kCGLGOFormatCacheSize : UInt32 = 501U
+pub let kCGLGOFormatCacheSize : UInt = 501U
 
 ///|
-pub let kCGLGOClearFormatCache : UInt32 = 502U
+pub let kCGLGOClearFormatCache : UInt = 502U
 
 ///|
-pub let kCGLGORetainRenderers : UInt32 = 503U
+pub let kCGLGORetainRenderers : UInt = 503U
 
 ///|
-pub let kCGLGOUseBuildCache : UInt32 = 506U
+pub let kCGLGOUseBuildCache : UInt = 506U
 
 ///|
-pub let kCGLGOResetLibrary : UInt32 = 504U
+pub let kCGLGOResetLibrary : UInt = 504U
 
 ///|
-pub let kCGLGOUseErrorHandler : UInt32 = 505U
+pub let kCGLGOUseErrorHandler : UInt = 505U
 
 ///|
-pub let kCGLOGLPVersion_Legacy : UInt32 = 4096U
+pub let kCGLOGLPVersion_Legacy : UInt = 4096U
 
 ///|
-pub let kCGLOGLPVersion_3_2_Core : UInt32 = 12800U
+pub let kCGLOGLPVersion_3_2_Core : UInt = 12800U
 
 ///|
-pub let kCGLOGLPVersion_GL3_Core : UInt32 = 12800U
+pub let kCGLOGLPVersion_GL3_Core : UInt = 12800U
 
 ///|
-pub let kCGLOGLPVersion_GL4_Core : UInt32 = 16640U
+pub let kCGLOGLPVersion_GL4_Core : UInt = 16640U
 
 ///|
-pub let kCGLNoError : UInt32 = 0U
+pub let kCGLNoError : UInt = 0U
 
 ///|
-pub let kCGLBadAttribute : UInt32 = 10000U
+pub let kCGLBadAttribute : UInt = 10000U
 
 ///|
-pub let kCGLBadProperty : UInt32 = 10001U
+pub let kCGLBadProperty : UInt = 10001U
 
 ///|
-pub let kCGLBadPixelFormat : UInt32 = 10002U
+pub let kCGLBadPixelFormat : UInt = 10002U
 
 ///|
-pub let kCGLBadRendererInfo : UInt32 = 10003U
+pub let kCGLBadRendererInfo : UInt = 10003U
 
 ///|
-pub let kCGLBadContext : UInt32 = 10004U
+pub let kCGLBadContext : UInt = 10004U
 
 ///|
-pub let kCGLBadDrawable : UInt32 = 10005U
+pub let kCGLBadDrawable : UInt = 10005U
 
 ///|
-pub let kCGLBadDisplay : UInt32 = 10006U
+pub let kCGLBadDisplay : UInt = 10006U
 
 ///|
-pub let kCGLBadState : UInt32 = 10007U
+pub let kCGLBadState : UInt = 10007U
 
 ///|
-pub let kCGLBadValue : UInt32 = 10008U
+pub let kCGLBadValue : UInt = 10008U
 
 ///|
-pub let kCGLBadMatch : UInt32 = 10009U
+pub let kCGLBadMatch : UInt = 10009U
 
 ///|
-pub let kCGLBadEnumeration : UInt32 = 10010U
+pub let kCGLBadEnumeration : UInt = 10010U
 
 ///|
-pub let kCGLBadOffScreen : UInt32 = 10011U
+pub let kCGLBadOffScreen : UInt = 10011U
 
 ///|
-pub let kCGLBadFullScreen : UInt32 = 10012U
+pub let kCGLBadFullScreen : UInt = 10012U
 
 ///|
-pub let kCGLBadWindow : UInt32 = 10013U
+pub let kCGLBadWindow : UInt = 10013U
 
 ///|
-pub let kCGLBadAddress : UInt32 = 10014U
+pub let kCGLBadAddress : UInt = 10014U
 
 ///|
-pub let kCGLBadCodeModule : UInt32 = 10015U
+pub let kCGLBadCodeModule : UInt = 10015U
 
 ///|
-pub let kCGLBadAlloc : UInt32 = 10016U
+pub let kCGLBadAlloc : UInt = 10016U
 
 ///|
-pub let kCGLBadConnection : UInt32 = 10017U
+pub let kCGLBadConnection : UInt = 10017U
 
 ///|
-pub let kCGLRendererGenericID : UInt32 = 131584U
+pub let kCGLRendererGenericID : UInt = 131584U
 
 ///|
-pub let kCGLRendererGenericFloatID : UInt32 = 132096U
+pub let kCGLRendererGenericFloatID : UInt = 132096U
 
 ///|
-pub let kCGLRendererAppleSWID : UInt32 = 132608U
+pub let kCGLRendererAppleSWID : UInt = 132608U
 
 ///|
-pub let kCGLRendererATIRage128ID : UInt32 = 135168U
+pub let kCGLRendererATIRage128ID : UInt = 135168U
 
 ///|
-pub let kCGLRendererATIRadeonID : UInt32 = 135680U
+pub let kCGLRendererATIRadeonID : UInt = 135680U
 
 ///|
-pub let kCGLRendererATIRageProID : UInt32 = 136192U
+pub let kCGLRendererATIRageProID : UInt = 136192U
 
 ///|
-pub let kCGLRendererATIRadeon8500ID : UInt32 = 136704U
+pub let kCGLRendererATIRadeon8500ID : UInt = 136704U
 
 ///|
-pub let kCGLRendererATIRadeon9700ID : UInt32 = 137216U
+pub let kCGLRendererATIRadeon9700ID : UInt = 137216U
 
 ///|
-pub let kCGLRendererATIRadeonX1000ID : UInt32 = 137472U
+pub let kCGLRendererATIRadeonX1000ID : UInt = 137472U
 
 ///|
-pub let kCGLRendererATIRadeonX2000ID : UInt32 = 137728U
+pub let kCGLRendererATIRadeonX2000ID : UInt = 137728U
 
 ///|
-pub let kCGLRendererATIRadeonX3000ID : UInt32 = 137984U
+pub let kCGLRendererATIRadeonX3000ID : UInt = 137984U
 
 ///|
-pub let kCGLRendererATIRadeonX4000ID : UInt32 = 138240U
+pub let kCGLRendererATIRadeonX4000ID : UInt = 138240U
 
 ///|
-pub let kCGLRendererGeForce2MXID : UInt32 = 139264U
+pub let kCGLRendererGeForce2MXID : UInt = 139264U
 
 ///|
-pub let kCGLRendererGeForce3ID : UInt32 = 139776U
+pub let kCGLRendererGeForce3ID : UInt = 139776U
 
 ///|
-pub let kCGLRendererGeForceFXID : UInt32 = 140288U
+pub let kCGLRendererGeForceFXID : UInt = 140288U
 
 ///|
-pub let kCGLRendererGeForce8xxxID : UInt32 = 140800U
+pub let kCGLRendererGeForce8xxxID : UInt = 140800U
 
 ///|
-pub let kCGLRendererGeForceID : UInt32 = 141056U
+pub let kCGLRendererGeForceID : UInt = 141056U
 
 ///|
-pub let kCGLRendererVTBladeXP2ID : UInt32 = 143360U
+pub let kCGLRendererVTBladeXP2ID : UInt = 143360U
 
 ///|
-pub let kCGLRendererIntel900ID : UInt32 = 147456U
+pub let kCGLRendererIntel900ID : UInt = 147456U
 
 ///|
-pub let kCGLRendererIntelX3100ID : UInt32 = 147968U
+pub let kCGLRendererIntelX3100ID : UInt = 147968U
 
 ///|
-pub let kCGLRendererIntelHDID : UInt32 = 148224U
+pub let kCGLRendererIntelHDID : UInt = 148224U
 
 ///|
-pub let kCGLRendererIntelHD4000ID : UInt32 = 148480U
+pub let kCGLRendererIntelHD4000ID : UInt = 148480U
 
 ///|
-pub let kCGLRendererIntelHD5000ID : UInt32 = 148736U
+pub let kCGLRendererIntelHD5000ID : UInt = 148736U
 
 ///|
-pub let kCGLRendererMesa3DFXID : UInt32 = 262144U
+pub let kCGLRendererMesa3DFXID : UInt = 262144U
 
 ///|
 #borrow(ctx)
 extern "C" fn objc2_ffi_cgl_set_current_context(ctx : CGLContextObj) -> Int32 = "objc2_CGLSetCurrentContext"
 
-///|
-pub fn cgl_set_current_context_status(
-  ctx : CGLContextObj?,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_set_current_context_status", b"CGLSetCurrentContext",
-  )
+pub fn cgl_set_current_context_status(ctx : CGLContextObj?) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_set_current_context_status", b"CGLSetCurrentContext")
   let objc2_ctx_raw = match ctx {
     Some(v) => v
     None => null_cglcontextobj()
@@ -746,13 +715,8 @@ pub fn cgl_set_current_context_status(
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_current_context_status` returns the raw code.
 pub fn cgl_set_current_context(ctx : CGLContextObj?) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cgl_set_current_context", b"CGLSetCurrentContext",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_current_context_status(ctx),
-  )
+  @Objc2Runtime.require_symbol("cgl_set_current_context", b"CGLSetCurrentContext")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_current_context_status(ctx))
 }
 
 ///|
@@ -763,25 +727,12 @@ pub extern "C" fn cgl_get_current_context() -> CGLContextObj = "objc2_CGLGetCurr
 pub extern "C" fn cgl_get_share_group(ctx : CGLContextObj) -> CGLShareGroupObj = "objc2_CGLGetShareGroup"
 
 ///|
-pub extern "C" fn cgl_get_device_from_gl_renderer(
-  renderer_id : Int32,
-) -> ClDeviceId = "objc2_CGLGetDeviceFromGLRenderer"
+pub extern "C" fn cgl_get_device_from_gl_renderer(renderer_id : Int32) -> ClDeviceId = "objc2_CGLGetDeviceFromGLRenderer"
 
 ///|
 #borrow(ctx, io_surface)
-extern "C" fn objc2_ffi_cgl_tex_image_io_surface2_d(
-  ctx : CGLContextObj,
-  target : Int32,
-  internal_format : Int32,
-  width : Int32,
-  height : Int32,
-  format : Int32,
-  type_ : Int32,
-  io_surface : @IOSurface.IOSurface,
-  plane : Int32,
-) -> Int32 = "objc2_CGLTexImageIOSurface2D"
+extern "C" fn objc2_ffi_cgl_tex_image_io_surface2_d(ctx : CGLContextObj, target : Int32, internal_format : Int32, width : Int32, height : Int32, format : Int32, type_ : Int32, io_surface : @IOSurface.IOSurface, plane : Int32) -> Int32 = "objc2_CGLTexImageIOSurface2D"
 
-///|
 /// CGLTexImageIOSurface2D() allows you to bind a single image plane from an IOSurfaceRef to
 /// an OpenGL texture object.   It is the rough equivalent to glTexImage2D(), except that
 /// the underlying source data comes from an IOSurface rather than from an explicit pointer.
@@ -823,31 +774,9 @@ extern "C" fn objc2_ffi_cgl_tex_image_io_surface2_d(
 ///
 /// Note that CGLTexImageIOSurface2D for the most part doesn't care what the pixel format or bytes
 /// …
-pub fn cgl_tex_image_io_surface2_d_status(
-  ctx : CGLContextObj,
-  target : UInt32,
-  internal_format : UInt32,
-  width : Int32,
-  height : Int32,
-  format : UInt32,
-  type_ : UInt32,
-  io_surface : @IOSurface.IOSurface,
-  plane : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_tex_image_io_surface2_d_status", b"CGLTexImageIOSurface2D",
-  )
-  objc2_ffi_cgl_tex_image_io_surface2_d(
-    ctx,
-    target.reinterpret_as_int(),
-    internal_format.reinterpret_as_int(),
-    width,
-    height,
-    format.reinterpret_as_int(),
-    type_.reinterpret_as_int(),
-    io_surface,
-    plane.reinterpret_as_int(),
-  )
+pub fn cgl_tex_image_io_surface2_d_status(ctx : CGLContextObj, target : UInt, internal_format : UInt, width : Int32, height : Int32, format : UInt, type_ : UInt, io_surface : @IOSurface.IOSurface, plane : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_tex_image_io_surface2_d_status", b"CGLTexImageIOSurface2D")
+  objc2_ffi_cgl_tex_image_io_surface2_d(ctx, target.reinterpret_as_int(), internal_format.reinterpret_as_int(), width, height, format.reinterpret_as_int(), type_.reinterpret_as_int(), io_surface, plane.reinterpret_as_int())
 }
 
 ///|
@@ -894,41 +823,17 @@ pub fn cgl_tex_image_io_surface2_d_status(
 /// …
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_tex_image_io_surface2_d_status` returns the raw code.
-pub fn cgl_tex_image_io_surface2_d(
-  ctx : CGLContextObj,
-  target : UInt32,
-  internal_format : UInt32,
-  width : Int32,
-  height : Int32,
-  format : UInt32,
-  type_ : UInt32,
-  io_surface : @IOSurface.IOSurface,
-  plane : UInt32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cgl_tex_image_io_surface2_d", b"CGLTexImageIOSurface2D",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_tex_image_io_surface2_d_status(
-      ctx, target, internal_format, width, height, format, type_, io_surface, plane,
-    ),
-  )
+pub fn cgl_tex_image_io_surface2_d(ctx : CGLContextObj, target : UInt, internal_format : UInt, width : Int32, height : Int32, format : UInt, type_ : UInt, io_surface : @IOSurface.IOSurface, plane : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("cgl_tex_image_io_surface2_d", b"CGLTexImageIOSurface2D")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_tex_image_io_surface2_d_status(ctx, target, internal_format, width, height, format, type_, io_surface, plane))
 }
 
 ///|
 #borrow(attribs, npix)
-extern "C" fn objc2_ffi_cgl_choose_pixel_format(
-  attribs : Bytes,
-  npix : Bytes,
-) -> CGLPixelFormatObj = "objc2_CGLChoosePixelFormat"
+extern "C" fn objc2_ffi_cgl_choose_pixel_format(attribs : Bytes, npix : Bytes) -> CGLPixelFormatObj = "objc2_CGLChoosePixelFormat"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
-fn objc2_st_cgl_choose_pixel_format(
-  attribs : Bytes,
-  npix : Ref[Int32],
-) -> CGLPixelFormatObj {
+fn objc2_st_cgl_choose_pixel_format(attribs : Bytes, npix : Ref[Int]) -> CGLPixelFormatObj {
   let objc2_npix_buf = @Objc2Runtime.ref_i32_buf(npix)
   defer @Objc2Runtime.ref_i32_back(objc2_npix_buf, npix)
   objc2_ffi_cgl_choose_pixel_format(attribs, objc2_npix_buf)
@@ -936,13 +841,8 @@ fn objc2_st_cgl_choose_pixel_format(
 
 ///|
 /// Raw form of `cgl_choose_pixel_format`: the `CGLError` (0 = success) and the result.
-pub fn cgl_choose_pixel_format_status(
-  attribs : Bytes,
-  npix : Ref[Int32],
-) -> (Int32, CGLPixelFormatObj) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_choose_pixel_format_status", b"CGLChoosePixelFormat",
-  )
+pub fn cgl_choose_pixel_format_status(attribs : Bytes, npix : Ref[Int]) -> (Int, CGLPixelFormatObj) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_choose_pixel_format_status", b"CGLChoosePixelFormat")
   let objc2_v = objc2_st_cgl_choose_pixel_format(attribs, npix)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -951,13 +851,8 @@ pub fn cgl_choose_pixel_format_status(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_choose_pixel_format_status` returns the raw code.
-pub fn cgl_choose_pixel_format(
-  attribs : Bytes,
-  npix : Ref[Int32],
-) -> CGLPixelFormatObj raise {
-  @Objc2Runtime.require_symbol(
-    "cgl_choose_pixel_format", b"CGLChoosePixelFormat",
-  )
+pub fn cgl_choose_pixel_format(attribs : Bytes, npix : Ref[Int]) -> CGLPixelFormatObj raise {
+  @Objc2Runtime.require_symbol("cgl_choose_pixel_format", b"CGLChoosePixelFormat")
   let (objc2_s, objc2_v) = cgl_choose_pixel_format_status(attribs, npix)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, objc2_s)
   objc2_v
@@ -966,42 +861,22 @@ pub fn cgl_choose_pixel_format(
 ///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 #borrow(pix)
-pub extern "C" fn cgl_destroy_pixel_format_status(
-  pix : CGLPixelFormatObj,
-) -> Int32 = "objc2_CGLDestroyPixelFormat"
+pub extern "C" fn cgl_destroy_pixel_format_status(pix : CGLPixelFormatObj) -> Int32 = "objc2_CGLDestroyPixelFormat"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_destroy_pixel_format_status` returns the raw code.
 pub fn cgl_destroy_pixel_format(pix : CGLPixelFormatObj) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cgl_destroy_pixel_format", b"CGLDestroyPixelFormat",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_destroy_pixel_format_status(pix),
-  )
+  @Objc2Runtime.require_symbol("cgl_destroy_pixel_format", b"CGLDestroyPixelFormat")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_destroy_pixel_format_status(pix))
 }
 
 ///|
 #borrow(pix, value)
-extern "C" fn objc2_ffi_cgl_describe_pixel_format(
-  pix : CGLPixelFormatObj,
-  pix_num : Int32,
-  attrib : Int32,
-  value : Bytes,
-) -> Int32 = "objc2_CGLDescribePixelFormat"
+extern "C" fn objc2_ffi_cgl_describe_pixel_format(pix : CGLPixelFormatObj, pix_num : Int32, attrib : Int32, value : Bytes) -> Int32 = "objc2_CGLDescribePixelFormat"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
-pub fn cgl_describe_pixel_format_status(
-  pix : CGLPixelFormatObj,
-  pix_num : Int32,
-  attrib : Int32,
-  value : Ref[Int32],
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_describe_pixel_format_status", b"CGLDescribePixelFormat",
-  )
+pub fn cgl_describe_pixel_format_status(pix : CGLPixelFormatObj, pix_num : Int32, attrib : Int32, value : Ref[Int]) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_describe_pixel_format_status", b"CGLDescribePixelFormat")
   let objc2_value_buf = @Objc2Runtime.ref_i32_buf(value)
   defer @Objc2Runtime.ref_i32_back(objc2_value_buf, value)
   objc2_ffi_cgl_describe_pixel_format(pix, pix_num, attrib, objc2_value_buf)
@@ -1011,19 +886,9 @@ pub fn cgl_describe_pixel_format_status(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_describe_pixel_format_status` returns the raw code.
-pub fn cgl_describe_pixel_format(
-  pix : CGLPixelFormatObj,
-  pix_num : Int32,
-  attrib : Int32,
-  value : Ref[Int32],
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cgl_describe_pixel_format", b"CGLDescribePixelFormat",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_describe_pixel_format_status(pix, pix_num, attrib, value),
-  )
+pub fn cgl_describe_pixel_format(pix : CGLPixelFormatObj, pix_num : Int32, attrib : Int32, value : Ref[Int]) -> Unit raise {
+  @Objc2Runtime.require_symbol("cgl_describe_pixel_format", b"CGLDescribePixelFormat")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_describe_pixel_format_status(pix, pix_num, attrib, value))
 }
 
 ///|
@@ -1032,56 +897,32 @@ pub extern "C" fn cgl_release_pixel_format(pix : CGLPixelFormatObj) -> Unit = "o
 
 ///|
 #borrow(pix)
-pub extern "C" fn cgl_retain_pixel_format(
-  pix : CGLPixelFormatObj,
-) -> CGLPixelFormatObj = "objc2_CGLRetainPixelFormat"
+pub extern "C" fn cgl_retain_pixel_format(pix : CGLPixelFormatObj) -> CGLPixelFormatObj = "objc2_CGLRetainPixelFormat"
 
 ///|
 #borrow(pix)
-extern "C" fn objc2_ffi_cgl_get_pixel_format_retain_count(
-  pix : CGLPixelFormatObj,
-) -> Int32 = "objc2_CGLGetPixelFormatRetainCount"
+extern "C" fn objc2_ffi_cgl_get_pixel_format_retain_count(pix : CGLPixelFormatObj) -> Int32 = "objc2_CGLGetPixelFormatRetainCount"
 
-///|
-pub fn cgl_get_pixel_format_retain_count(
-  pix : CGLPixelFormatObj,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_get_pixel_format_retain_count", b"CGLGetPixelFormatRetainCount",
-  )
-  objc2_ffi_cgl_get_pixel_format_retain_count(pix).reinterpret_as_uint()
+pub fn cgl_get_pixel_format_retain_count(pix : CGLPixelFormatObj) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_get_pixel_format_retain_count", b"CGLGetPixelFormatRetainCount")
+  (objc2_ffi_cgl_get_pixel_format_retain_count(pix)).reinterpret_as_uint()
 }
 
 ///|
 #borrow(nrend)
-extern "C" fn objc2_ffi_cgl_query_renderer_info(
-  display_mask : Int32,
-  nrend : Bytes,
-) -> CGLRendererInfoObj = "objc2_CGLQueryRendererInfo"
+extern "C" fn objc2_ffi_cgl_query_renderer_info(display_mask : Int32, nrend : Bytes) -> CGLRendererInfoObj = "objc2_CGLQueryRendererInfo"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
-fn objc2_st_cgl_query_renderer_info(
-  display_mask : UInt32,
-  nrend : Ref[Int32],
-) -> CGLRendererInfoObj {
+fn objc2_st_cgl_query_renderer_info(display_mask : UInt, nrend : Ref[Int]) -> CGLRendererInfoObj {
   let objc2_nrend_buf = @Objc2Runtime.ref_i32_buf(nrend)
   defer @Objc2Runtime.ref_i32_back(objc2_nrend_buf, nrend)
-  objc2_ffi_cgl_query_renderer_info(
-    display_mask.reinterpret_as_int(),
-    objc2_nrend_buf,
-  )
+  objc2_ffi_cgl_query_renderer_info(display_mask.reinterpret_as_int(), objc2_nrend_buf)
 }
 
 ///|
 /// Raw form of `cgl_query_renderer_info`: the `CGLError` (0 = success) and the result.
-pub fn cgl_query_renderer_info_status(
-  display_mask : UInt32,
-  nrend : Ref[Int32],
-) -> (Int32, CGLRendererInfoObj) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_query_renderer_info_status", b"CGLQueryRendererInfo",
-  )
+pub fn cgl_query_renderer_info_status(display_mask : UInt, nrend : Ref[Int]) -> (Int, CGLRendererInfoObj) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_query_renderer_info_status", b"CGLQueryRendererInfo")
   let objc2_v = objc2_st_cgl_query_renderer_info(display_mask, nrend)
   (@Objc2Runtime.last_status(), objc2_v)
 }
@@ -1090,13 +931,8 @@ pub fn cgl_query_renderer_info_status(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_query_renderer_info_status` returns the raw code.
-pub fn cgl_query_renderer_info(
-  display_mask : UInt32,
-  nrend : Ref[Int32],
-) -> CGLRendererInfoObj raise {
-  @Objc2Runtime.require_symbol(
-    "cgl_query_renderer_info", b"CGLQueryRendererInfo",
-  )
+pub fn cgl_query_renderer_info(display_mask : UInt, nrend : Ref[Int]) -> CGLRendererInfoObj raise {
+  @Objc2Runtime.require_symbol("cgl_query_renderer_info", b"CGLQueryRendererInfo")
   let (objc2_s, objc2_v) = cgl_query_renderer_info_status(display_mask, nrend)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, objc2_s)
   objc2_v
@@ -1105,42 +941,22 @@ pub fn cgl_query_renderer_info(
 ///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 #borrow(rend)
-pub extern "C" fn cgl_destroy_renderer_info_status(
-  rend : CGLRendererInfoObj,
-) -> Int32 = "objc2_CGLDestroyRendererInfo"
+pub extern "C" fn cgl_destroy_renderer_info_status(rend : CGLRendererInfoObj) -> Int32 = "objc2_CGLDestroyRendererInfo"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_destroy_renderer_info_status` returns the raw code.
 pub fn cgl_destroy_renderer_info(rend : CGLRendererInfoObj) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cgl_destroy_renderer_info", b"CGLDestroyRendererInfo",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_destroy_renderer_info_status(rend),
-  )
+  @Objc2Runtime.require_symbol("cgl_destroy_renderer_info", b"CGLDestroyRendererInfo")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_destroy_renderer_info_status(rend))
 }
 
 ///|
 #borrow(rend, value)
-extern "C" fn objc2_ffi_cgl_describe_renderer(
-  rend : CGLRendererInfoObj,
-  rend_num : Int32,
-  prop : Int32,
-  value : Bytes,
-) -> Int32 = "objc2_CGLDescribeRenderer"
+extern "C" fn objc2_ffi_cgl_describe_renderer(rend : CGLRendererInfoObj, rend_num : Int32, prop : Int32, value : Bytes) -> Int32 = "objc2_CGLDescribeRenderer"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
-pub fn cgl_describe_renderer_status(
-  rend : CGLRendererInfoObj,
-  rend_num : Int32,
-  prop : Int32,
-  value : Ref[Int32]?,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_describe_renderer_status", b"CGLDescribeRenderer",
-  )
+pub fn cgl_describe_renderer_status(rend : CGLRendererInfoObj, rend_num : Int32, prop : Int32, value : Ref[Int]?) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_describe_renderer_status", b"CGLDescribeRenderer")
   let objc2_value_buf = @Objc2Runtime.ref_opt_i32_buf(value)
   defer @Objc2Runtime.ref_opt_i32_back(objc2_value_buf, value)
   objc2_ffi_cgl_describe_renderer(rend, rend_num, prop, objc2_value_buf)
@@ -1150,32 +966,17 @@ pub fn cgl_describe_renderer_status(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_describe_renderer_status` returns the raw code.
-pub fn cgl_describe_renderer(
-  rend : CGLRendererInfoObj,
-  rend_num : Int32,
-  prop : Int32,
-  value : Ref[Int32]?,
-) -> Unit raise {
+pub fn cgl_describe_renderer(rend : CGLRendererInfoObj, rend_num : Int32, prop : Int32, value : Ref[Int]?) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_describe_renderer", b"CGLDescribeRenderer")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_describe_renderer_status(rend, rend_num, prop, value),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_describe_renderer_status(rend, rend_num, prop, value))
 }
 
 ///|
 #borrow(pix, share)
-extern "C" fn objc2_ffi_cgl_create_context(
-  pix : CGLPixelFormatObj,
-  share : CGLContextObj,
-) -> CGLContextObj = "objc2_CGLCreateContext"
+extern "C" fn objc2_ffi_cgl_create_context(pix : CGLPixelFormatObj, share : CGLContextObj) -> CGLContextObj = "objc2_CGLCreateContext"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
-fn objc2_st_cgl_create_context(
-  pix : CGLPixelFormatObj,
-  share : CGLContextObj?,
-) -> CGLContextObj {
+fn objc2_st_cgl_create_context(pix : CGLPixelFormatObj, share : CGLContextObj?) -> CGLContextObj {
   let objc2_share_raw = match share {
     Some(v) => v
     None => null_cglcontextobj()
@@ -1185,10 +986,7 @@ fn objc2_st_cgl_create_context(
 
 ///|
 /// Raw form of `cgl_create_context`: the `CGLError` (0 = success) and the result.
-pub fn cgl_create_context_status(
-  pix : CGLPixelFormatObj,
-  share : CGLContextObj?,
-) -> (Int32, CGLContextObj) raise @Objc2Runtime.CocoaError {
+pub fn cgl_create_context_status(pix : CGLPixelFormatObj, share : CGLContextObj?) -> (Int, CGLContextObj) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cgl_create_context_status", b"CGLCreateContext")
   let objc2_v = objc2_st_cgl_create_context(pix, share)
   (@Objc2Runtime.last_status(), objc2_v)
@@ -1198,10 +996,7 @@ pub fn cgl_create_context_status(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_create_context_status` returns the raw code.
-pub fn cgl_create_context(
-  pix : CGLPixelFormatObj,
-  share : CGLContextObj?,
-) -> CGLContextObj raise {
+pub fn cgl_create_context(pix : CGLPixelFormatObj, share : CGLContextObj?) -> CGLContextObj raise {
   @Objc2Runtime.require_symbol("cgl_create_context", b"CGLCreateContext")
   let (objc2_s, objc2_v) = cgl_create_context_status(pix, share)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, objc2_s)
@@ -1217,27 +1012,15 @@ pub extern "C" fn cgl_destroy_context_status(ctx : CGLContextObj) -> Int32 = "ob
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_destroy_context_status` returns the raw code.
 pub fn cgl_destroy_context(ctx : CGLContextObj) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_destroy_context", b"CGLDestroyContext")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_destroy_context_status(ctx),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_destroy_context_status(ctx))
 }
 
 ///|
 #borrow(src, dst)
-extern "C" fn objc2_ffi_cgl_copy_context(
-  src : CGLContextObj,
-  dst : CGLContextObj,
-  mask : Int32,
-) -> Int32 = "objc2_CGLCopyContext"
+extern "C" fn objc2_ffi_cgl_copy_context(src : CGLContextObj, dst : CGLContextObj, mask : Int32) -> Int32 = "objc2_CGLCopyContext"
 
-///|
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
-pub fn cgl_copy_context_status(
-  src : CGLContextObj,
-  dst : CGLContextObj,
-  mask : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn cgl_copy_context_status(src : CGLContextObj, dst : CGLContextObj, mask : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cgl_copy_context_status", b"CGLCopyContext")
   objc2_ffi_cgl_copy_context(src, dst, mask.reinterpret_as_int())
 }
@@ -1246,16 +1029,9 @@ pub fn cgl_copy_context_status(
 /// Deprecated: macOS 10.8 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_copy_context_status` returns the raw code.
-pub fn cgl_copy_context(
-  src : CGLContextObj,
-  dst : CGLContextObj,
-  mask : UInt32,
-) -> Unit raise {
+pub fn cgl_copy_context(src : CGLContextObj, dst : CGLContextObj, mask : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_copy_context", b"CGLCopyContext")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_copy_context_status(src, dst, mask),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_copy_context_status(src, dst, mask))
 }
 
 ///|
@@ -1268,68 +1044,30 @@ pub extern "C" fn cgl_release_context(ctx : CGLContextObj) -> Unit = "objc2_CGLR
 
 ///|
 #borrow(ctx)
-extern "C" fn objc2_ffi_cgl_get_context_retain_count(
-  ctx : CGLContextObj,
-) -> Int32 = "objc2_CGLGetContextRetainCount"
+extern "C" fn objc2_ffi_cgl_get_context_retain_count(ctx : CGLContextObj) -> Int32 = "objc2_CGLGetContextRetainCount"
 
-///|
-pub fn cgl_get_context_retain_count(
-  ctx : CGLContextObj,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_get_context_retain_count", b"CGLGetContextRetainCount",
-  )
-  objc2_ffi_cgl_get_context_retain_count(ctx).reinterpret_as_uint()
+pub fn cgl_get_context_retain_count(ctx : CGLContextObj) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_get_context_retain_count", b"CGLGetContextRetainCount")
+  (objc2_ffi_cgl_get_context_retain_count(ctx)).reinterpret_as_uint()
 }
 
 ///|
 #borrow(ctx)
-pub extern "C" fn cgl_get_pixel_format(
-  ctx : CGLContextObj,
-) -> CGLPixelFormatObj = "objc2_CGLGetPixelFormat"
+pub extern "C" fn cgl_get_pixel_format(ctx : CGLContextObj) -> CGLPixelFormatObj = "objc2_CGLGetPixelFormat"
 
 ///|
-extern "C" fn objc2_ffi_cgl_create_p_buffer(
-  width : Int32,
-  height : Int32,
-  target : Int32,
-  internal_format : Int32,
-  max_level : Int32,
-) -> CGLPBufferObj = "objc2_CGLCreatePBuffer"
+extern "C" fn objc2_ffi_cgl_create_p_buffer(width : Int32, height : Int32, target : Int32, internal_format : Int32, max_level : Int32) -> CGLPBufferObj = "objc2_CGLCreatePBuffer"
 
-///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
-fn objc2_st_cgl_create_p_buffer(
-  width : Int32,
-  height : Int32,
-  target : UInt32,
-  internal_format : UInt32,
-  max_level : Int32,
-) -> CGLPBufferObj {
-  objc2_ffi_cgl_create_p_buffer(
-    width,
-    height,
-    target.reinterpret_as_int(),
-    internal_format.reinterpret_as_int(),
-    max_level,
-  )
+fn objc2_st_cgl_create_p_buffer(width : Int32, height : Int32, target : UInt, internal_format : UInt, max_level : Int32) -> CGLPBufferObj {
+  objc2_ffi_cgl_create_p_buffer(width, height, target.reinterpret_as_int(), internal_format.reinterpret_as_int(), max_level)
 }
 
 ///|
 /// Raw form of `cgl_create_p_buffer`: the `CGLError` (0 = success) and the result.
-pub fn cgl_create_p_buffer_status(
-  width : Int32,
-  height : Int32,
-  target : UInt32,
-  internal_format : UInt32,
-  max_level : Int32,
-) -> (Int32, CGLPBufferObj) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_create_p_buffer_status", b"CGLCreatePBuffer",
-  )
-  let objc2_v = objc2_st_cgl_create_p_buffer(
-    width, height, target, internal_format, max_level,
-  )
+pub fn cgl_create_p_buffer_status(width : Int32, height : Int32, target : UInt, internal_format : UInt, max_level : Int32) -> (Int, CGLPBufferObj) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_create_p_buffer_status", b"CGLCreatePBuffer")
+  let objc2_v = objc2_st_cgl_create_p_buffer(width, height, target, internal_format, max_level)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -1337,17 +1075,9 @@ pub fn cgl_create_p_buffer_status(
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_create_p_buffer_status` returns the raw code.
-pub fn cgl_create_p_buffer(
-  width : Int32,
-  height : Int32,
-  target : UInt32,
-  internal_format : UInt32,
-  max_level : Int32,
-) -> CGLPBufferObj raise {
+pub fn cgl_create_p_buffer(width : Int32, height : Int32, target : UInt, internal_format : UInt, max_level : Int32) -> CGLPBufferObj raise {
   @Objc2Runtime.require_symbol("cgl_create_p_buffer", b"CGLCreatePBuffer")
-  let (objc2_s, objc2_v) = cgl_create_p_buffer_status(
-    width, height, target, internal_format, max_level,
-  )
+  let (objc2_s, objc2_v) = cgl_create_p_buffer_status(width, height, target, internal_format, max_level)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, objc2_s)
   objc2_v
 }
@@ -1361,68 +1091,38 @@ pub extern "C" fn cgl_destroy_p_buffer_status(pbuffer : CGLPBufferObj) -> Int32 
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_destroy_p_buffer_status` returns the raw code.
 pub fn cgl_destroy_p_buffer(pbuffer : CGLPBufferObj) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_destroy_p_buffer", b"CGLDestroyPBuffer")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_destroy_p_buffer_status(pbuffer),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_destroy_p_buffer_status(pbuffer))
 }
 
 ///|
 #borrow(obj)
 extern "C" fn objc2_ffi_cgl_describe_p_buffer(obj : CGLPBufferObj) -> Int32 = "objc2_CGLDescribePBuffer"
 
-///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
-pub fn cgl_describe_p_buffer_status(
-  obj : CGLPBufferObj,
-) -> (Int32, Int32, Int32, UInt32, UInt32, Int32) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_describe_p_buffer_status", b"CGLDescribePBuffer",
-  )
+pub fn cgl_describe_p_buffer_status(obj : CGLPBufferObj) -> (Int32, Int32, Int32, UInt, UInt, Int32) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_describe_p_buffer_status", b"CGLDescribePBuffer")
   let objc2_r = objc2_ffi_cgl_describe_p_buffer(obj)
-  (
-    objc2_r,
-    @Objc2Runtime.lane_i32(0),
-    @Objc2Runtime.lane_i32(1),
-    @Objc2Runtime.lane_i32(2).reinterpret_as_uint(),
-    @Objc2Runtime.lane_i32(3).reinterpret_as_uint(),
-    @Objc2Runtime.lane_i32(4),
-  )
+  (objc2_r, @Objc2Runtime.lane_i32(0), @Objc2Runtime.lane_i32(1), (@Objc2Runtime.lane_i32(2)).reinterpret_as_uint(), (@Objc2Runtime.lane_i32(3)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(4))
 }
 
 ///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_describe_p_buffer_status` returns the raw code first.
-pub fn cgl_describe_p_buffer(
-  obj : CGLPBufferObj,
-) -> (Int32, Int32, UInt32, UInt32, Int32) raise {
+pub fn cgl_describe_p_buffer(obj : CGLPBufferObj) -> (Int32, Int32, UInt, UInt, Int32) raise {
   @Objc2Runtime.require_symbol("cgl_describe_p_buffer", b"CGLDescribePBuffer")
-  let (objc2_s, objc2_r0, objc2_r1, objc2_r2, objc2_r3, objc2_r4) = cgl_describe_p_buffer_status(
-    obj,
-  )
+  let (objc2_s, objc2_r0, objc2_r1, objc2_r2, objc2_r3, objc2_r4) = cgl_describe_p_buffer_status(obj)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, objc2_s)
   (objc2_r0, objc2_r1, objc2_r2, objc2_r3, objc2_r4)
 }
 
 ///|
 #borrow(ctx, pbuffer)
-extern "C" fn objc2_ffi_cgl_tex_image_p_buffer(
-  ctx : CGLContextObj,
-  pbuffer : CGLPBufferObj,
-  source : Int32,
-) -> Int32 = "objc2_CGLTexImagePBuffer"
+extern "C" fn objc2_ffi_cgl_tex_image_p_buffer(ctx : CGLContextObj, pbuffer : CGLPBufferObj, source : Int32) -> Int32 = "objc2_CGLTexImagePBuffer"
 
-///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
-pub fn cgl_tex_image_p_buffer_status(
-  ctx : CGLContextObj,
-  pbuffer : CGLPBufferObj,
-  source : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_tex_image_p_buffer_status", b"CGLTexImagePBuffer",
-  )
+pub fn cgl_tex_image_p_buffer_status(ctx : CGLContextObj, pbuffer : CGLPBufferObj, source : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_tex_image_p_buffer_status", b"CGLTexImagePBuffer")
   objc2_ffi_cgl_tex_image_p_buffer(ctx, pbuffer, source.reinterpret_as_int())
 }
 
@@ -1430,16 +1130,9 @@ pub fn cgl_tex_image_p_buffer_status(
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_tex_image_p_buffer_status` returns the raw code.
-pub fn cgl_tex_image_p_buffer(
-  ctx : CGLContextObj,
-  pbuffer : CGLPBufferObj,
-  source : UInt32,
-) -> Unit raise {
+pub fn cgl_tex_image_p_buffer(ctx : CGLContextObj, pbuffer : CGLPBufferObj, source : UInt) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_tex_image_p_buffer", b"CGLTexImagePBuffer")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_tex_image_p_buffer_status(ctx, pbuffer, source),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_tex_image_p_buffer_status(ctx, pbuffer, source))
 }
 
 ///|
@@ -1454,65 +1147,32 @@ pub extern "C" fn cgl_release_p_buffer(pbuffer : CGLPBufferObj) -> Unit = "objc2
 
 ///|
 #borrow(pbuffer)
-extern "C" fn objc2_ffi_cgl_get_p_buffer_retain_count(
-  pbuffer : CGLPBufferObj,
-) -> Int32 = "objc2_CGLGetPBufferRetainCount"
+extern "C" fn objc2_ffi_cgl_get_p_buffer_retain_count(pbuffer : CGLPBufferObj) -> Int32 = "objc2_CGLGetPBufferRetainCount"
 
-///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
-pub fn cgl_get_p_buffer_retain_count(
-  pbuffer : CGLPBufferObj,
-) -> UInt32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_get_p_buffer_retain_count", b"CGLGetPBufferRetainCount",
-  )
-  objc2_ffi_cgl_get_p_buffer_retain_count(pbuffer).reinterpret_as_uint()
+pub fn cgl_get_p_buffer_retain_count(pbuffer : CGLPBufferObj) -> UInt raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_get_p_buffer_retain_count", b"CGLGetPBufferRetainCount")
+  (objc2_ffi_cgl_get_p_buffer_retain_count(pbuffer)).reinterpret_as_uint()
 }
 
 ///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 #borrow(ctx, baseaddr)
-pub extern "C" fn cgl_set_off_screen_status(
-  ctx : CGLContextObj,
-  width : Int32,
-  height : Int32,
-  rowbytes : Int32,
-  baseaddr : Bytes,
-) -> Int32 = "objc2_CGLSetOffScreen"
+pub extern "C" fn cgl_set_off_screen_status(ctx : CGLContextObj, width : Int32, height : Int32, rowbytes : Int32, baseaddr : Bytes) -> Int32 = "objc2_CGLSetOffScreen"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_off_screen_status` returns the raw code.
-pub fn cgl_set_off_screen(
-  ctx : CGLContextObj,
-  width : Int32,
-  height : Int32,
-  rowbytes : Int32,
-  baseaddr : Bytes,
-) -> Unit raise {
+pub fn cgl_set_off_screen(ctx : CGLContextObj, width : Int32, height : Int32, rowbytes : Int32, baseaddr : Bytes) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_set_off_screen", b"CGLSetOffScreen")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_off_screen_status(ctx, width, height, rowbytes, baseaddr),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_off_screen_status(ctx, width, height, rowbytes, baseaddr))
 }
 
 ///|
 #borrow(ctx, width, height, rowbytes)
-extern "C" fn objc2_ffi_cgl_get_off_screen(
-  ctx : CGLContextObj,
-  width : Bytes,
-  height : Bytes,
-  rowbytes : Bytes,
-) -> @Objc2Runtime.Ptr = "objc2_CGLGetOffScreen"
+extern "C" fn objc2_ffi_cgl_get_off_screen(ctx : CGLContextObj, width : Bytes, height : Bytes, rowbytes : Bytes) -> @Objc2Runtime.Ptr = "objc2_CGLGetOffScreen"
 
-///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
-fn objc2_st_cgl_get_off_screen(
-  ctx : CGLContextObj,
-  width : Ref[Int32],
-  height : Ref[Int32],
-  rowbytes : Bytes,
-) -> @Objc2Runtime.Ptr {
+fn objc2_st_cgl_get_off_screen(ctx : CGLContextObj, width : Ref[Int], height : Ref[Int], rowbytes : Bytes) -> @Objc2Runtime.Ptr {
   let objc2_width_buf = @Objc2Runtime.ref_i32_buf(width)
   defer @Objc2Runtime.ref_i32_back(objc2_width_buf, width)
   let objc2_height_buf = @Objc2Runtime.ref_i32_buf(height)
@@ -1522,12 +1182,7 @@ fn objc2_st_cgl_get_off_screen(
 
 ///|
 /// Raw form of `cgl_get_off_screen`: the `CGLError` (0 = success) and the result.
-pub fn cgl_get_off_screen_status(
-  ctx : CGLContextObj,
-  width : Ref[Int32],
-  height : Ref[Int32],
-  rowbytes : Bytes,
-) -> (Int32, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
+pub fn cgl_get_off_screen_status(ctx : CGLContextObj, width : Ref[Int], height : Ref[Int], rowbytes : Bytes) -> (Int, @Objc2Runtime.Ptr) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cgl_get_off_screen_status", b"CGLGetOffScreen")
   let objc2_v = objc2_st_cgl_get_off_screen(ctx, width, height, rowbytes)
   (@Objc2Runtime.last_status(), objc2_v)
@@ -1537,16 +1192,9 @@ pub fn cgl_get_off_screen_status(
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_get_off_screen_status` returns the raw code.
-pub fn cgl_get_off_screen(
-  ctx : CGLContextObj,
-  width : Ref[Int32],
-  height : Ref[Int32],
-  rowbytes : Bytes,
-) -> @Objc2Runtime.Ptr raise {
+pub fn cgl_get_off_screen(ctx : CGLContextObj, width : Ref[Int], height : Ref[Int], rowbytes : Bytes) -> @Objc2Runtime.Ptr raise {
   @Objc2Runtime.require_symbol("cgl_get_off_screen", b"CGLGetOffScreen")
-  let (objc2_s, objc2_v) = cgl_get_off_screen_status(
-    ctx, width, height, rowbytes,
-  )
+  let (objc2_s, objc2_v) = cgl_get_off_screen_status(ctx, width, height, rowbytes)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, objc2_s)
   objc2_v
 }
@@ -1560,121 +1208,60 @@ pub extern "C" fn cgl_set_full_screen_status(ctx : CGLContextObj) -> Int32 = "ob
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_full_screen_status` returns the raw code.
 pub fn cgl_set_full_screen(ctx : CGLContextObj) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_set_full_screen", b"CGLSetFullScreen")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_full_screen_status(ctx),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_full_screen_status(ctx))
 }
 
 ///|
 #borrow(ctx)
-extern "C" fn objc2_ffi_cgl_set_full_screen_on_display(
-  ctx : CGLContextObj,
-  display_mask : Int32,
-) -> Int32 = "objc2_CGLSetFullScreenOnDisplay"
+extern "C" fn objc2_ffi_cgl_set_full_screen_on_display(ctx : CGLContextObj, display_mask : Int32) -> Int32 = "objc2_CGLSetFullScreenOnDisplay"
 
-///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
-pub fn cgl_set_full_screen_on_display_status(
-  ctx : CGLContextObj,
-  display_mask : UInt32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_set_full_screen_on_display_status", b"CGLSetFullScreenOnDisplay",
-  )
-  objc2_ffi_cgl_set_full_screen_on_display(
-    ctx,
-    display_mask.reinterpret_as_int(),
-  )
+pub fn cgl_set_full_screen_on_display_status(ctx : CGLContextObj, display_mask : UInt) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_set_full_screen_on_display_status", b"CGLSetFullScreenOnDisplay")
+  objc2_ffi_cgl_set_full_screen_on_display(ctx, display_mask.reinterpret_as_int())
 }
 
 ///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_full_screen_on_display_status` returns the raw code.
-pub fn cgl_set_full_screen_on_display(
-  ctx : CGLContextObj,
-  display_mask : UInt32,
-) -> Unit raise {
-  @Objc2Runtime.require_symbol(
-    "cgl_set_full_screen_on_display", b"CGLSetFullScreenOnDisplay",
-  )
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_full_screen_on_display_status(ctx, display_mask),
-  )
+pub fn cgl_set_full_screen_on_display(ctx : CGLContextObj, display_mask : UInt) -> Unit raise {
+  @Objc2Runtime.require_symbol("cgl_set_full_screen_on_display", b"CGLSetFullScreenOnDisplay")
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_full_screen_on_display_status(ctx, display_mask))
 }
 
 ///|
 #borrow(ctx, pbuffer)
-extern "C" fn objc2_ffi_cgl_set_p_buffer(
-  ctx : CGLContextObj,
-  pbuffer : CGLPBufferObj,
-  face : Int32,
-  level : Int32,
-  screen : Int32,
-) -> Int32 = "objc2_CGLSetPBuffer"
+extern "C" fn objc2_ffi_cgl_set_p_buffer(ctx : CGLContextObj, pbuffer : CGLPBufferObj, face : Int32, level : Int32, screen : Int32) -> Int32 = "objc2_CGLSetPBuffer"
 
-///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
-pub fn cgl_set_p_buffer_status(
-  ctx : CGLContextObj,
-  pbuffer : CGLPBufferObj,
-  face : UInt32,
-  level : Int32,
-  screen : Int32,
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn cgl_set_p_buffer_status(ctx : CGLContextObj, pbuffer : CGLPBufferObj, face : UInt, level : Int32, screen : Int32) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cgl_set_p_buffer_status", b"CGLSetPBuffer")
-  objc2_ffi_cgl_set_p_buffer(
-    ctx,
-    pbuffer,
-    face.reinterpret_as_int(),
-    level,
-    screen,
-  )
+  objc2_ffi_cgl_set_p_buffer(ctx, pbuffer, face.reinterpret_as_int(), level, screen)
 }
 
 ///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_p_buffer_status` returns the raw code.
-pub fn cgl_set_p_buffer(
-  ctx : CGLContextObj,
-  pbuffer : CGLPBufferObj,
-  face : UInt32,
-  level : Int32,
-  screen : Int32,
-) -> Unit raise {
+pub fn cgl_set_p_buffer(ctx : CGLContextObj, pbuffer : CGLPBufferObj, face : UInt, level : Int32, screen : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_set_p_buffer", b"CGLSetPBuffer")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_p_buffer_status(ctx, pbuffer, face, level, screen),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_p_buffer_status(ctx, pbuffer, face, level, screen))
 }
 
 ///|
 #borrow(ctx)
 extern "C" fn objc2_ffi_cgl_get_p_buffer(ctx : CGLContextObj) -> CGLPBufferObj = "objc2_CGLGetPBuffer"
 
-///|
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
-fn objc2_st_cgl_get_p_buffer(
-  ctx : CGLContextObj,
-) -> (CGLPBufferObj, UInt32, Int32, Int32) {
+fn objc2_st_cgl_get_p_buffer(ctx : CGLContextObj) -> (CGLPBufferObj, UInt, Int32, Int32) {
   let objc2_r = objc2_ffi_cgl_get_p_buffer(ctx)
-  (
-    objc2_r,
-    @Objc2Runtime.lane_i32(0).reinterpret_as_uint(),
-    @Objc2Runtime.lane_i32(1),
-    @Objc2Runtime.lane_i32(2),
-  )
+  (objc2_r, (@Objc2Runtime.lane_i32(0)).reinterpret_as_uint(), @Objc2Runtime.lane_i32(1), @Objc2Runtime.lane_i32(2))
 }
 
 ///|
 /// Raw form of `cgl_get_p_buffer`: the `CGLError` (0 = success) and the result.
-pub fn cgl_get_p_buffer_status(
-  ctx : CGLContextObj,
-) -> (Int32, (CGLPBufferObj, UInt32, Int32, Int32)) raise @Objc2Runtime.CocoaError {
+pub fn cgl_get_p_buffer_status(ctx : CGLContextObj) -> (Int, (CGLPBufferObj, UInt, Int32, Int32)) raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cgl_get_p_buffer_status", b"CGLGetPBuffer")
   let objc2_v = objc2_st_cgl_get_p_buffer(ctx)
   (@Objc2Runtime.last_status(), objc2_v)
@@ -1684,9 +1271,7 @@ pub fn cgl_get_p_buffer_status(
 /// Deprecated: macOS 10.7 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_get_p_buffer_status` returns the raw code.
-pub fn cgl_get_p_buffer(
-  ctx : CGLContextObj,
-) -> (CGLPBufferObj, UInt32, Int32, Int32) raise {
+pub fn cgl_get_p_buffer(ctx : CGLContextObj) -> (CGLPBufferObj, UInt, Int32, Int32) raise {
   @Objc2Runtime.require_symbol("cgl_get_p_buffer", b"CGLGetPBuffer")
   let (objc2_s, objc2_v) = cgl_get_p_buffer_status(ctx)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, objc2_s)
@@ -1702,10 +1287,7 @@ pub extern "C" fn cgl_clear_drawable_status(ctx : CGLContextObj) -> Int32 = "obj
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_clear_drawable_status` returns the raw code.
 pub fn cgl_clear_drawable(ctx : CGLContextObj) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_clear_drawable", b"CGLClearDrawable")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_clear_drawable_status(ctx),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_clear_drawable_status(ctx))
 }
 
 ///|
@@ -1717,63 +1299,39 @@ pub extern "C" fn cgl_flush_drawable_status(ctx : CGLContextObj) -> Int32 = "obj
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_flush_drawable_status` returns the raw code.
 pub fn cgl_flush_drawable(ctx : CGLContextObj) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_flush_drawable", b"CGLFlushDrawable")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_flush_drawable_status(ctx),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_flush_drawable_status(ctx))
 }
 
 ///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 #borrow(ctx)
-pub extern "C" fn cgl_enable_status(
-  ctx : CGLContextObj,
-  pname : Int32,
-) -> Int32 = "objc2_CGLEnable"
+pub extern "C" fn cgl_enable_status(ctx : CGLContextObj, pname : Int32) -> Int32 = "objc2_CGLEnable"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_enable_status` returns the raw code.
 pub fn cgl_enable(ctx : CGLContextObj, pname : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_enable", b"CGLEnable")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_enable_status(ctx, pname),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_enable_status(ctx, pname))
 }
 
 ///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 #borrow(ctx)
-pub extern "C" fn cgl_disable_status(
-  ctx : CGLContextObj,
-  pname : Int32,
-) -> Int32 = "objc2_CGLDisable"
+pub extern "C" fn cgl_disable_status(ctx : CGLContextObj, pname : Int32) -> Int32 = "objc2_CGLDisable"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_disable_status` returns the raw code.
 pub fn cgl_disable(ctx : CGLContextObj, pname : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_disable", b"CGLDisable")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_disable_status(ctx, pname),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_disable_status(ctx, pname))
 }
 
 ///|
 #borrow(ctx, enable)
-extern "C" fn objc2_ffi_cgl_is_enabled(
-  ctx : CGLContextObj,
-  pname : Int32,
-  enable : Bytes,
-) -> Int32 = "objc2_CGLIsEnabled"
+extern "C" fn objc2_ffi_cgl_is_enabled(ctx : CGLContextObj, pname : Int32, enable : Bytes) -> Int32 = "objc2_CGLIsEnabled"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
-pub fn cgl_is_enabled_status(
-  ctx : CGLContextObj,
-  pname : Int32,
-  enable : Ref[Int32],
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn cgl_is_enabled_status(ctx : CGLContextObj, pname : Int32, enable : Ref[Int]) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cgl_is_enabled_status", b"CGLIsEnabled")
   let objc2_enable_buf = @Objc2Runtime.ref_i32_buf(enable)
   defer @Objc2Runtime.ref_i32_back(objc2_enable_buf, enable)
@@ -1784,101 +1342,54 @@ pub fn cgl_is_enabled_status(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_is_enabled_status` returns the raw code.
-pub fn cgl_is_enabled(
-  ctx : CGLContextObj,
-  pname : Int32,
-  enable : Ref[Int32],
-) -> Unit raise {
+pub fn cgl_is_enabled(ctx : CGLContextObj, pname : Int32, enable : Ref[Int]) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_is_enabled", b"CGLIsEnabled")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_is_enabled_status(ctx, pname, enable),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_is_enabled_status(ctx, pname, enable))
 }
 
 ///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 #borrow(ctx, params)
-pub extern "C" fn cgl_set_parameter_status(
-  ctx : CGLContextObj,
-  pname : Int32,
-  params : Bytes,
-) -> Int32 = "objc2_CGLSetParameter"
+pub extern "C" fn cgl_set_parameter_status(ctx : CGLContextObj, pname : Int32, params : Bytes) -> Int32 = "objc2_CGLSetParameter"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_parameter_status` returns the raw code.
-pub fn cgl_set_parameter(
-  ctx : CGLContextObj,
-  pname : Int32,
-  params : Bytes,
-) -> Unit raise {
+pub fn cgl_set_parameter(ctx : CGLContextObj, pname : Int32, params : Bytes) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_set_parameter", b"CGLSetParameter")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_parameter_status(ctx, pname, params),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_parameter_status(ctx, pname, params))
 }
 
 ///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 #borrow(ctx, params)
-pub extern "C" fn cgl_get_parameter_status(
-  ctx : CGLContextObj,
-  pname : Int32,
-  params : Bytes,
-) -> Int32 = "objc2_CGLGetParameter"
+pub extern "C" fn cgl_get_parameter_status(ctx : CGLContextObj, pname : Int32, params : Bytes) -> Int32 = "objc2_CGLGetParameter"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_get_parameter_status` returns the raw code.
-pub fn cgl_get_parameter(
-  ctx : CGLContextObj,
-  pname : Int32,
-  params : Bytes,
-) -> Unit raise {
+pub fn cgl_get_parameter(ctx : CGLContextObj, pname : Int32, params : Bytes) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_get_parameter", b"CGLGetParameter")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_get_parameter_status(ctx, pname, params),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_get_parameter_status(ctx, pname, params))
 }
 
 ///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 #borrow(ctx)
-pub extern "C" fn cgl_set_virtual_screen_status(
-  ctx : CGLContextObj,
-  screen : Int32,
-) -> Int32 = "objc2_CGLSetVirtualScreen"
+pub extern "C" fn cgl_set_virtual_screen_status(ctx : CGLContextObj, screen : Int32) -> Int32 = "objc2_CGLSetVirtualScreen"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_virtual_screen_status` returns the raw code.
-pub fn cgl_set_virtual_screen(
-  ctx : CGLContextObj,
-  screen : Int32,
-) -> Unit raise {
+pub fn cgl_set_virtual_screen(ctx : CGLContextObj, screen : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_set_virtual_screen", b"CGLSetVirtualScreen")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_virtual_screen_status(ctx, screen),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_virtual_screen_status(ctx, screen))
 }
 
 ///|
 #borrow(ctx, screen)
-extern "C" fn objc2_ffi_cgl_get_virtual_screen(
-  ctx : CGLContextObj,
-  screen : Bytes,
-) -> Int32 = "objc2_CGLGetVirtualScreen"
+extern "C" fn objc2_ffi_cgl_get_virtual_screen(ctx : CGLContextObj, screen : Bytes) -> Int32 = "objc2_CGLGetVirtualScreen"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
-pub fn cgl_get_virtual_screen_status(
-  ctx : CGLContextObj,
-  screen : Ref[Int32],
-) -> Int32 raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "cgl_get_virtual_screen_status", b"CGLGetVirtualScreen",
-  )
+pub fn cgl_get_virtual_screen_status(ctx : CGLContextObj, screen : Ref[Int]) -> Int32 raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("cgl_get_virtual_screen_status", b"CGLGetVirtualScreen")
   let objc2_screen_buf = @Objc2Runtime.ref_i32_buf(screen)
   defer @Objc2Runtime.ref_i32_back(objc2_screen_buf, screen)
   objc2_ffi_cgl_get_virtual_screen(ctx, objc2_screen_buf)
@@ -1888,15 +1399,9 @@ pub fn cgl_get_virtual_screen_status(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_get_virtual_screen_status` returns the raw code.
-pub fn cgl_get_virtual_screen(
-  ctx : CGLContextObj,
-  screen : Ref[Int32],
-) -> Unit raise {
+pub fn cgl_get_virtual_screen(ctx : CGLContextObj, screen : Ref[Int]) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_get_virtual_screen", b"CGLGetVirtualScreen")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_get_virtual_screen_status(ctx, screen),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_get_virtual_screen_status(ctx, screen))
 }
 
 ///|
@@ -1907,44 +1412,29 @@ pub extern "C" fn cgl_update_context_status(ctx : CGLContextObj) -> Int32 = "obj
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_update_context_status` returns the raw code.
 pub fn cgl_update_context(ctx : CGLContextObj) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_update_context", b"CGLUpdateContext")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_update_context_status(ctx),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_update_context_status(ctx))
 }
 
 ///|
 #borrow(params)
-pub extern "C" fn cgl_set_global_option_status(
-  pname : Int32,
-  params : Bytes,
-) -> Int32 = "objc2_CGLSetGlobalOption"
+pub extern "C" fn cgl_set_global_option_status(pname : Int32, params : Bytes) -> Int32 = "objc2_CGLSetGlobalOption"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_global_option_status` returns the raw code.
 pub fn cgl_set_global_option(pname : Int32, params : Bytes) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_set_global_option", b"CGLSetGlobalOption")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_global_option_status(pname, params),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_global_option_status(pname, params))
 }
 
 ///|
 #borrow(params)
-pub extern "C" fn cgl_get_global_option_status(
-  pname : Int32,
-  params : Bytes,
-) -> Int32 = "objc2_CGLGetGlobalOption"
+pub extern "C" fn cgl_get_global_option_status(pname : Int32, params : Bytes) -> Int32 = "objc2_CGLGetGlobalOption"
 
 ///|
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_get_global_option_status` returns the raw code.
 pub fn cgl_get_global_option(pname : Int32, params : Bytes) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_get_global_option", b"CGLGetGlobalOption")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_get_global_option_status(pname, params),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_get_global_option_status(pname, params))
 }
 
 ///|
@@ -1957,22 +1447,15 @@ pub extern "C" fn cgl_set_option_status(pname : Int32, param : Int32) -> Int32 =
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_set_option_status` returns the raw code.
 pub fn cgl_set_option(pname : Int32, param : Int32) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_set_option", b"CGLSetOption")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_set_option_status(pname, param),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_set_option_status(pname, param))
 }
 
 ///|
 #borrow(param)
 extern "C" fn objc2_ffi_cgl_get_option(pname : Int32, param : Bytes) -> Int32 = "objc2_CGLGetOption"
 
-///|
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
-pub fn cgl_get_option_status(
-  pname : Int32,
-  param : Ref[Int32],
-) -> Int32 raise @Objc2Runtime.CocoaError {
+pub fn cgl_get_option_status(pname : Int32, param : Ref[Int]) -> Int32 raise @Objc2Runtime.CocoaError {
   @Objc2Runtime.require_symbol("cgl_get_option_status", b"CGLGetOption")
   let objc2_param_buf = @Objc2Runtime.ref_i32_buf(param)
   defer @Objc2Runtime.ref_i32_back(objc2_param_buf, param)
@@ -1983,12 +1466,9 @@ pub fn cgl_get_option_status(
 /// Deprecated: macOS 10.14 (at or below the minimum OS).
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_get_option_status` returns the raw code.
-pub fn cgl_get_option(pname : Int32, param : Ref[Int32]) -> Unit raise {
+pub fn cgl_get_option(pname : Int32, param : Ref[Int]) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_get_option", b"CGLGetOption")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_get_option_status(pname, param),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_get_option_status(pname, param))
 }
 
 ///|
@@ -1999,10 +1479,7 @@ pub extern "C" fn cgl_lock_context_status(ctx : CGLContextObj) -> Int32 = "objc2
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_lock_context_status` returns the raw code.
 pub fn cgl_lock_context(ctx : CGLContextObj) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_lock_context", b"CGLLockContext")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_lock_context_status(ctx),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_lock_context_status(ctx))
 }
 
 ///|
@@ -2013,10 +1490,7 @@ pub extern "C" fn cgl_unlock_context_status(ctx : CGLContextObj) -> Int32 = "obj
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `CGLError`; `cgl_unlock_context_status` returns the raw code.
 pub fn cgl_unlock_context(ctx : CGLContextObj) -> Unit raise {
   @Objc2Runtime.require_symbol("cgl_unlock_context", b"CGLUnlockContext")
-  @Objc2Runtime.check_status(
-    @Objc2Runtime.StatusKind::CGLError,
-    cgl_unlock_context_status(ctx),
-  )
+  @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::CGLError, cgl_unlock_context_status(ctx))
 }
 
 ///|

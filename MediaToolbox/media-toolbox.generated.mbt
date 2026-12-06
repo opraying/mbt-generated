@@ -2,44 +2,37 @@
 // CFType is a raw CFTypeRef from opraying/objc2/CoreFoundation (`pub using`).
 // Create/Copy are +1; caller CFRelease.
 
-///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/kmtaudioprocessingtapcreationflag_preeffects
-pub let kMTAudioProcessingTapCreationFlag_PreEffects : UInt32 = 1U
+pub let kMTAudioProcessingTapCreationFlag_PreEffects : UInt = 1U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/kmtaudioprocessingtapcreationflag_posteffects
-pub let kMTAudioProcessingTapCreationFlag_PostEffects : UInt32 = 2U
+pub let kMTAudioProcessingTapCreationFlag_PostEffects : UInt = 2U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/kmtaudioprocessingtapflag_startofstream
-pub let kMTAudioProcessingTapFlag_StartOfStream : UInt32 = 256U
+pub let kMTAudioProcessingTapFlag_StartOfStream : UInt = 256U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/kmtaudioprocessingtapflag_endofstream
-pub let kMTAudioProcessingTapFlag_EndOfStream : UInt32 = 512U
+pub let kMTAudioProcessingTapFlag_EndOfStream : UInt = 512U
 
 ///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/kmtaudioprocessingtapcallbacksversion_0
-pub let kMTAudioProcessingTapCallbacksVersion_0 : Int32 = 0
+pub let kMTAudioProcessingTapCallbacksVersion_0 : Int = 0
 
 ///|
 extern "C" fn objc2_ffi_mt_audio_processing_tap_get_type_id() -> Int64 = "MTAudioProcessingTapGetTypeID"
 
-///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapgettypeid()
 pub fn mt_audio_processing_tap_get_type_id() -> UInt64 {
-  objc2_ffi_mt_audio_processing_tap_get_type_id().reinterpret_as_uint64()
+  (objc2_ffi_mt_audio_processing_tap_get_type_id()).reinterpret_as_uint64()
 }
 
 ///|
 #borrow(allocator, callbacks)
-extern "C" fn objc2_ffi_mt_audio_processing_tap_create(
-  allocator : @CoreFoundation.CFAllocator,
-  callbacks : @Objc2Runtime.Ptr,
-  flags : Int32,
-) -> MTAudioProcessingTap = "objc2_MTAudioProcessingTapCreate"
+extern "C" fn objc2_ffi_mt_audio_processing_tap_create(allocator : @CoreFoundation.CFAllocator, callbacks : @Objc2Runtime.Ptr, flags : Int32) -> MTAudioProcessingTap = "objc2_MTAudioProcessingTapCreate"
 
-///|
 /// Creates a new processing tap.
 ///
 /// This function creates a processing tap.
@@ -65,36 +58,18 @@ extern "C" fn objc2_ffi_mt_audio_processing_tap_create(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapcreate(_:_:_:_:)
-fn objc2_st_mt_audio_processing_tap_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  callbacks : @Objc2Runtime.Ptr,
-  flags : UInt32,
-) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
+fn objc2_st_mt_audio_processing_tap_create(allocator? : @CoreFoundation.CFAllocator, callbacks : @Objc2Runtime.Ptr, flags : UInt) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_mt_audio_processing_tap_create(
-      objc2_allocator_raw,
-      callbacks,
-      flags.reinterpret_as_int(),
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_mt_audio_processing_tap_create(objc2_allocator_raw, callbacks, flags.reinterpret_as_int()))
 }
 
 ///|
 /// Raw form of `mt_audio_processing_tap_create`: the `OSStatus` (0 = success) and the result.
-pub fn mt_audio_processing_tap_create_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  callbacks : @Objc2Runtime.Ptr,
-  flags : UInt32,
-) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) {
-  let objc2_v = objc2_st_mt_audio_processing_tap_create(
-    allocator?,
-    callbacks,
-    flags,
-  )
+pub fn mt_audio_processing_tap_create_status(allocator? : @CoreFoundation.CFAllocator, callbacks : @Objc2Runtime.Ptr, flags : UInt) -> (Int, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) {
+  let objc2_v = objc2_st_mt_audio_processing_tap_create(allocator?=allocator, callbacks, flags)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -126,30 +101,16 @@ pub fn mt_audio_processing_tap_create_status(
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapcreate(_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mt_audio_processing_tap_create_status` returns the raw code.
-pub fn mt_audio_processing_tap_create(
-  allocator? : @CoreFoundation.CFAllocator,
-  callbacks : @Objc2Runtime.Ptr,
-  flags : UInt32,
-) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_v) = mt_audio_processing_tap_create_status(
-    allocator?,
-    callbacks,
-    flags,
-  )
+pub fn mt_audio_processing_tap_create(allocator? : @CoreFoundation.CFAllocator, callbacks : @Objc2Runtime.Ptr, flags : UInt) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise @Objc2Runtime.StatusError {
+  let (objc2_s, objc2_v) = mt_audio_processing_tap_create_status(allocator?=allocator, callbacks, flags)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
 
 ///|
 #borrow(allocator, callbacks, preferred_format)
-extern "C" fn objc2_ffi_mt_audio_processing_tap_create_with_preferred_format(
-  allocator : @CoreFoundation.CFAllocator,
-  callbacks : @Objc2Runtime.Ptr,
-  flags : Int32,
-  preferred_format : @CoreMedia.CMAudioFormatDescription,
-) -> MTAudioProcessingTap = "objc2_MTAudioProcessingTapCreateWithPreferredFormat"
+extern "C" fn objc2_ffi_mt_audio_processing_tap_create_with_preferred_format(allocator : @CoreFoundation.CFAllocator, callbacks : @Objc2Runtime.Ptr, flags : Int32, preferred_format : @CoreMedia.CMAudioFormatDescription) -> MTAudioProcessingTap = "objc2_MTAudioProcessingTapCreateWithPreferredFormat"
 
-///|
 /// Creates a new processing tap.
 ///
 /// This function creates a processing tap.
@@ -180,12 +141,7 @@ extern "C" fn objc2_ffi_mt_audio_processing_tap_create_with_preferred_format(
 /// Since: macOS 27.0, iOS 27.0, tvOS 27.0, visionOS 27.0 (floor macOS 14.0, iOS 17.0, tvOS 17.0, visionOS 1.0); older systems raise CocoaError (is_unavailable()).
 ///
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapcreatewithpreferredformat(_:_:_:_:_:)
-fn objc2_st_mt_audio_processing_tap_create_with_preferred_format(
-  allocator? : @CoreFoundation.CFAllocator,
-  callbacks : @Objc2Runtime.Ptr,
-  flags : UInt32,
-  preferred_format : @CoreMedia.CMAudioFormatDescription?,
-) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
+fn objc2_st_mt_audio_processing_tap_create_with_preferred_format(allocator? : @CoreFoundation.CFAllocator, callbacks : @Objc2Runtime.Ptr, flags : UInt, preferred_format : @CoreMedia.CMAudioFormatDescription?) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? {
   let objc2_allocator_raw = match allocator {
     Some(v) => v
     None => @CoreFoundation.null_cfallocator()
@@ -194,37 +150,15 @@ fn objc2_st_mt_audio_processing_tap_create_with_preferred_format(
     Some(v) => v
     None => @CoreMedia.null_cmaudioformatdescription()
   }
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_mt_audio_processing_tap_create_with_preferred_format(
-      objc2_allocator_raw,
-      callbacks,
-      flags.reinterpret_as_int(),
-      objc2_preferred_format_raw,
-    ),
-  )
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_mt_audio_processing_tap_create_with_preferred_format(objc2_allocator_raw, callbacks, flags.reinterpret_as_int(), objc2_preferred_format_raw))
 }
 
 ///|
 /// Raw form of `mt_audio_processing_tap_create_with_preferred_format`: the `OSStatus` (0 = success) and the result.
-pub fn mt_audio_processing_tap_create_with_preferred_format_status(
-  allocator? : @CoreFoundation.CFAllocator,
-  callbacks : @Objc2Runtime.Ptr,
-  flags : UInt32,
-  preferred_format : @CoreMedia.CMAudioFormatDescription?,
-) -> (Int32, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) raise @Objc2Runtime.CocoaError {
-  @Objc2Runtime.require_symbol(
-    "mt_audio_processing_tap_create_with_preferred_format_status", b"MTAudioProcessingTapCreateWithPreferredFormat",
-  )
-  @Objc2Runtime.require_os(
-    "mt_audio_processing_tap_create_with_preferred_format_status", 270000, 270000,
-    270000, 0, 270000, 270000,
-  )
-  let objc2_v = objc2_st_mt_audio_processing_tap_create_with_preferred_format(
-    allocator?,
-    callbacks,
-    flags,
-    preferred_format,
-  )
+pub fn mt_audio_processing_tap_create_with_preferred_format_status(allocator? : @CoreFoundation.CFAllocator, callbacks : @Objc2Runtime.Ptr, flags : UInt, preferred_format : @CoreMedia.CMAudioFormatDescription?) -> (Int, @Objc2Runtime.CFRetained[MTAudioProcessingTap]?) raise @Objc2Runtime.CocoaError {
+  @Objc2Runtime.require_symbol("mt_audio_processing_tap_create_with_preferred_format_status", b"MTAudioProcessingTapCreateWithPreferredFormat")
+  @Objc2Runtime.require_os("mt_audio_processing_tap_create_with_preferred_format_status", 270000, 270000, 270000, 0, 270000, 270000)
+  let objc2_v = objc2_st_mt_audio_processing_tap_create_with_preferred_format(allocator?=allocator, callbacks, flags, preferred_format)
   (@Objc2Runtime.last_status(), objc2_v)
 }
 
@@ -261,25 +195,10 @@ pub fn mt_audio_processing_tap_create_with_preferred_format_status(
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapcreatewithpreferredformat(_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mt_audio_processing_tap_create_with_preferred_format_status` returns the raw code.
-pub fn mt_audio_processing_tap_create_with_preferred_format(
-  allocator? : @CoreFoundation.CFAllocator,
-  callbacks : @Objc2Runtime.Ptr,
-  flags : UInt32,
-  preferred_format : @CoreMedia.CMAudioFormatDescription?,
-) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise {
-  @Objc2Runtime.require_symbol(
-    "mt_audio_processing_tap_create_with_preferred_format", b"MTAudioProcessingTapCreateWithPreferredFormat",
-  )
-  @Objc2Runtime.require_os(
-    "mt_audio_processing_tap_create_with_preferred_format", 270000, 270000, 270000,
-    0, 270000, 270000,
-  )
-  let (objc2_s, objc2_v) = mt_audio_processing_tap_create_with_preferred_format_status(
-    allocator?,
-    callbacks,
-    flags,
-    preferred_format,
-  )
+pub fn mt_audio_processing_tap_create_with_preferred_format(allocator? : @CoreFoundation.CFAllocator, callbacks : @Objc2Runtime.Ptr, flags : UInt, preferred_format : @CoreMedia.CMAudioFormatDescription?) -> @Objc2Runtime.CFRetained[MTAudioProcessingTap]? raise {
+  @Objc2Runtime.require_symbol("mt_audio_processing_tap_create_with_preferred_format", b"MTAudioProcessingTapCreateWithPreferredFormat")
+  @Objc2Runtime.require_os("mt_audio_processing_tap_create_with_preferred_format", 270000, 270000, 270000, 0, 270000, 270000)
+  let (objc2_s, objc2_v) = mt_audio_processing_tap_create_with_preferred_format_status(allocator?=allocator, callbacks, flags, preferred_format)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_v
 }
@@ -295,21 +214,12 @@ pub fn mt_audio_processing_tap_create_with_preferred_format(
 ///
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapgetstorage(_:)
 #borrow(tap)
-pub extern "C" fn mt_audio_processing_tap_get_storage(
-  tap : MTAudioProcessingTap,
-) -> @Objc2Runtime.Ptr = "MTAudioProcessingTapGetStorage"
+pub extern "C" fn mt_audio_processing_tap_get_storage(tap : MTAudioProcessingTap) -> @Objc2Runtime.Ptr = "MTAudioProcessingTapGetStorage"
 
 ///|
 #borrow(tap, buffer_list_in_out, flags_out, number_frames_out)
-extern "C" fn objc2_ffi_mt_audio_processing_tap_get_source_audio(
-  tap : MTAudioProcessingTap,
-  number_frames : Int64,
-  buffer_list_in_out : @Objc2Runtime.Ptr,
-  flags_out : Bytes,
-  number_frames_out : Bytes,
-) -> Int32 = "objc2_MTAudioProcessingTapGetSourceAudio"
+extern "C" fn objc2_ffi_mt_audio_processing_tap_get_source_audio(tap : MTAudioProcessingTap, number_frames : Int64, buffer_list_in_out : @Objc2Runtime.Ptr, flags_out : Bytes, number_frames_out : Bytes) -> Int32 = "objc2_MTAudioProcessingTapGetSourceAudio"
 
-///|
 /// Used by a processing tap to retrieve source audio.
 ///
 /// This function may only be called from the processing tap's callback.
@@ -338,52 +248,13 @@ extern "C" fn objc2_ffi_mt_audio_processing_tap_get_source_audio(
 /// Returns: An OSStatus result code.
 ///
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapgetsourceaudio(_:_:_:_:_:_:)
-pub fn mt_audio_processing_tap_get_source_audio_status(
-  tap : MTAudioProcessingTap,
-  number_frames : Int64,
-  buffer_list_in_out : @Objc2Runtime.Ptr,
-  flags_out : Ref[UInt32]?,
-  number_frames_out : Ref[Int64]?,
-) -> (Int32, @CoreMedia.CMTimeRange) {
+pub fn mt_audio_processing_tap_get_source_audio_status(tap : MTAudioProcessingTap, number_frames : Int64, buffer_list_in_out : @Objc2Runtime.Ptr, flags_out : Ref[UInt]?, number_frames_out : Ref[Int64]?) -> (Int32, @CoreMedia.CMTimeRange) {
   let objc2_flags_out_buf = @Objc2Runtime.ref_opt_u32_buf(flags_out)
   defer @Objc2Runtime.ref_opt_u32_back(objc2_flags_out_buf, flags_out)
-  let objc2_number_frames_out_buf = @Objc2Runtime.ref_opt_i64_buf(
-    number_frames_out,
-  )
-  defer @Objc2Runtime.ref_opt_i64_back(
-    objc2_number_frames_out_buf, number_frames_out,
-  )
-  let objc2_r = objc2_ffi_mt_audio_processing_tap_get_source_audio(
-    tap, number_frames, buffer_list_in_out, objc2_flags_out_buf, objc2_number_frames_out_buf,
-  )
-  (
-    objc2_r,
-    (
-      {
-        start: {
-          value: @Objc2Runtime.lane_i64(0),
-          timescale: @Objc2Runtime.lane_i32(1),
-          flags: @Objc2Runtime.Bitflags::from_bits(
-            @Objc2Runtime.lane_i32(2)
-            .reinterpret_as_uint()
-            .to_uint64()
-            .reinterpret_as_int64(),
-          ),
-          epoch: @Objc2Runtime.lane_i64(3),
-        },
-        duration: {
-          value: @Objc2Runtime.lane_i64(4),
-          timescale: @Objc2Runtime.lane_i32(5),
-          flags: @Objc2Runtime.Bitflags::from_bits(
-            @Objc2Runtime.lane_i32(6)
-            .reinterpret_as_uint()
-            .to_uint64()
-            .reinterpret_as_int64(),
-          ),
-          epoch: @Objc2Runtime.lane_i64(7),
-        },
-      } : @CoreMedia.CMTimeRange),
-  )
+  let objc2_number_frames_out_buf = @Objc2Runtime.ref_opt_i64_buf(number_frames_out)
+  defer @Objc2Runtime.ref_opt_i64_back(objc2_number_frames_out_buf, number_frames_out)
+  let objc2_r = objc2_ffi_mt_audio_processing_tap_get_source_audio(tap, number_frames, buffer_list_in_out, objc2_flags_out_buf, objc2_number_frames_out_buf)
+  (objc2_r, ({ start: { value: @Objc2Runtime.lane_i64(0), timescale: @Objc2Runtime.lane_i32(1), flags: @Objc2Runtime.Bitflags::from_bits((@Objc2Runtime.lane_i32(2)).reinterpret_as_uint().to_uint64().reinterpret_as_int64()), epoch: @Objc2Runtime.lane_i64(3) }, duration: { value: @Objc2Runtime.lane_i64(4), timescale: @Objc2Runtime.lane_i32(5), flags: @Objc2Runtime.Bitflags::from_bits((@Objc2Runtime.lane_i32(6)).reinterpret_as_uint().to_uint64().reinterpret_as_int64()), epoch: @Objc2Runtime.lane_i64(7) } } : @CoreMedia.CMTimeRange))
 }
 
 ///|
@@ -417,16 +288,8 @@ pub fn mt_audio_processing_tap_get_source_audio_status(
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapgetsourceaudio(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mt_audio_processing_tap_get_source_audio_status` returns the raw code first.
-pub fn mt_audio_processing_tap_get_source_audio(
-  tap : MTAudioProcessingTap,
-  number_frames : Int64,
-  buffer_list_in_out : @Objc2Runtime.Ptr,
-  flags_out : Ref[UInt32]?,
-  number_frames_out : Ref[Int64]?,
-) -> @CoreMedia.CMTimeRange raise @Objc2Runtime.StatusError {
-  let (objc2_s, objc2_r0) = mt_audio_processing_tap_get_source_audio_status(
-    tap, number_frames, buffer_list_in_out, flags_out, number_frames_out,
-  )
+pub fn mt_audio_processing_tap_get_source_audio(tap : MTAudioProcessingTap, number_frames : Int64, buffer_list_in_out : @Objc2Runtime.Ptr, flags_out : Ref[UInt]?, number_frames_out : Ref[Int64]?) -> @CoreMedia.CMTimeRange raise @Objc2Runtime.StatusError {
+  let (objc2_s, objc2_r0) = mt_audio_processing_tap_get_source_audio_status(tap, number_frames, buffer_list_in_out, flags_out, number_frames_out)
   @Objc2Runtime.check_status(@Objc2Runtime.StatusKind::OSStatus, objc2_s)
   objc2_r0
 }
@@ -440,47 +303,24 @@ pub fn mt_audio_processing_tap_get_source_audio(
 pub extern "C" fn mt_register_professional_video_workflow_format_readers() -> Unit = "objc2_MTRegisterProfessionalVideoWorkflowFormatReaders"
 
 ///|
-extern "C" fn objc2_ffi_mt_copy_localized_name_for_media_type(
-  media_type : Int32,
-) -> @CoreFoundation.CFString = "MTCopyLocalizedNameForMediaType"
+extern "C" fn objc2_ffi_mt_copy_localized_name_for_media_type(media_type : Int32) -> @CoreFoundation.CFString = "MTCopyLocalizedNameForMediaType"
 
-///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtcopylocalizednameformediatype(_:)
-pub fn mt_copy_localized_name_for_media_type(
-  media_type : @CoreMedia.CMMediaType,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_mt_copy_localized_name_for_media_type(
-      @Objc2Runtime.enum_to_i32(media_type),
-    ),
-  )
+pub fn mt_copy_localized_name_for_media_type(media_type : @CoreMedia.CMMediaType) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_mt_copy_localized_name_for_media_type(@Objc2Runtime.enum_to_i32(media_type)))
 }
 
 ///|
-extern "C" fn objc2_ffi_mt_copy_localized_name_for_media_sub_type(
-  media_type : Int32,
-  media_sub_type : Int32,
-) -> @CoreFoundation.CFString = "MTCopyLocalizedNameForMediaSubType"
+extern "C" fn objc2_ffi_mt_copy_localized_name_for_media_sub_type(media_type : Int32, media_sub_type : Int32) -> @CoreFoundation.CFString = "MTCopyLocalizedNameForMediaSubType"
 
-///|
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtcopylocalizednameformediasubtype(_:_:)
-pub fn mt_copy_localized_name_for_media_sub_type(
-  media_type : @CoreMedia.CMMediaType,
-  media_sub_type : UInt32,
-) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
-  @Objc2Runtime.CFRetained::adopt(
-    objc2_ffi_mt_copy_localized_name_for_media_sub_type(
-      @Objc2Runtime.enum_to_i32(media_type),
-      media_sub_type.reinterpret_as_int(),
-    ),
-  )
+pub fn mt_copy_localized_name_for_media_sub_type(media_type : @CoreMedia.CMMediaType, media_sub_type : UInt) -> @Objc2Runtime.CFRetained[@CoreFoundation.CFString]? {
+  @Objc2Runtime.CFRetained::adopt(objc2_ffi_mt_copy_localized_name_for_media_sub_type(@Objc2Runtime.enum_to_i32(media_type), media_sub_type.reinterpret_as_int()))
 }
 
 ///|
 /// Method form of `mt_audio_processing_tap_get_storage`.
-pub fn MTAudioProcessingTap::storage(
-  self : MTAudioProcessingTap,
-) -> @Objc2Runtime.Ptr {
+pub fn MTAudioProcessingTap::storage(self : MTAudioProcessingTap) -> @Objc2Runtime.Ptr {
   mt_audio_processing_tap_get_storage(self)
 }
 
@@ -516,32 +356,18 @@ pub fn MTAudioProcessingTap::storage(
 /// Docs: https://developer.apple.com/documentation/mediatoolbox/mtaudioprocessingtapgetsourceaudio(_:_:_:_:_:_:)
 ///
 /// Raises `@Objc2Runtime.StatusError` for a non-zero `OSStatus`; `mt_audio_processing_tap_get_source_audio_status` returns the raw code first.
-pub fn MTAudioProcessingTap::source_audio(
-  self : MTAudioProcessingTap,
-  number_frames : Int64,
-  buffer_list_in_out : @Objc2Runtime.Ptr,
-  flags_out : Ref[UInt32]?,
-  number_frames_out : Ref[Int64]?,
-) -> @CoreMedia.CMTimeRange raise @Objc2Runtime.StatusError {
-  mt_audio_processing_tap_get_source_audio(
-    self, number_frames, buffer_list_in_out, flags_out, number_frames_out,
-  )
+pub fn MTAudioProcessingTap::source_audio(self : MTAudioProcessingTap, number_frames : Int64, buffer_list_in_out : @Objc2Runtime.Ptr, flags_out : Ref[UInt]?, number_frames_out : Ref[Int64]?) -> @CoreMedia.CMTimeRange raise @Objc2Runtime.StatusError {
+  mt_audio_processing_tap_get_source_audio(self, number_frames, buffer_list_in_out, flags_out, number_frames_out)
 }
 
 ///|
 /// Whether `mt_audio_processing_tap_create_with_preferred_format_status` is available on the running OS.
 pub fn mt_audio_processing_tap_create_with_preferred_format_status_available() -> Bool {
-  @Objc2Runtime.os_available(270000, 270000, 270000, 0, 270000, 270000) &&
-  @Objc2Runtime.symbol_available(
-    b"MTAudioProcessingTapCreateWithPreferredFormat",
-  )
+  @Objc2Runtime.os_available(270000, 270000, 270000, 0, 270000, 270000) && @Objc2Runtime.symbol_available(b"MTAudioProcessingTapCreateWithPreferredFormat")
 }
 
 ///|
 /// Whether `mt_audio_processing_tap_create_with_preferred_format` is available on the running OS.
 pub fn mt_audio_processing_tap_create_with_preferred_format_available() -> Bool {
-  @Objc2Runtime.os_available(270000, 270000, 270000, 0, 270000, 270000) &&
-  @Objc2Runtime.symbol_available(
-    b"MTAudioProcessingTapCreateWithPreferredFormat",
-  )
+  @Objc2Runtime.os_available(270000, 270000, 270000, 0, 270000, 270000) && @Objc2Runtime.symbol_available(b"MTAudioProcessingTapCreateWithPreferredFormat")
 }

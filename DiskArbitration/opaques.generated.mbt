@@ -3,10 +3,7 @@
 // Defined here because this framework's headers declare them (Objc2Tools/opaque-owners.tsv).
 
 ///|
-extern "C" fn objc2_ptr_eq(
-  a : @Objc2Runtime.Ptr,
-  b : @Objc2Runtime.Ptr,
-) -> Bool = "objc2_ptr_eq"
+extern "C" fn objc2_ptr_eq(a : @Objc2Runtime.Ptr, b : @Objc2Runtime.Ptr) -> Bool = "objc2_ptr_eq"
 
 ///|
 #external
@@ -75,12 +72,12 @@ pub fn DADisk::try_from_cftype(cf : @Objc2Runtime.CFType) -> DADisk? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for DADisk with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for DADisk with as_cftype(self) {
   objc2_dadisk_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for DADisk with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for DADisk with from_cftype(cf) {
   objc2_dadisk_from_cftype(cf)
 }
 
@@ -95,7 +92,7 @@ pub fn retain_dadisk(p : DADisk) -> @Objc2Runtime.CFRetained[DADisk]? {
 }
 
 ///|
-pub impl Eq for DADisk with fn equal(self, other) {
+pub impl Eq for DADisk with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -146,9 +143,7 @@ extern "C" fn objc2_dasession_to_cftype(p : DASession) -> @Objc2Runtime.CFType =
 
 ///|
 #borrow(p)
-extern "C" fn objc2_dasession_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> DASession = "objc2_assume_object"
+extern "C" fn objc2_dasession_from_cftype(p : @Objc2Runtime.CFType) -> DASession = "objc2_assume_object"
 
 ///|
 pub fn DASession::as_cftype(self : DASession) -> @Objc2Runtime.CFType {
@@ -171,19 +166,17 @@ pub fn DASession::try_from_cftype(cf : @Objc2Runtime.CFType) -> DASession? {
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for DASession with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for DASession with as_cftype(self) {
   objc2_dasession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for DASession with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for DASession with from_cftype(cf) {
   objc2_dasession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_dasession_retained(
-  p : DASession,
-) -> @Objc2Runtime.CFRetained[DASession]? {
+pub fn adopt_dasession_retained(p : DASession) -> @Objc2Runtime.CFRetained[DASession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
@@ -193,7 +186,7 @@ pub fn retain_dasession(p : DASession) -> @Objc2Runtime.CFRetained[DASession]? {
 }
 
 ///|
-pub impl Eq for DASession with fn equal(self, other) {
+pub impl Eq for DASession with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
@@ -239,7 +232,7 @@ pub fn DADissenter::from_ptr(p : @Objc2Runtime.Ptr) -> DADissenter {
 }
 
 ///|
-pub impl Eq for DADissenter with fn equal(self, other) {
+pub impl Eq for DADissenter with equal(self, other) {
   objc2_ptr_eq(self.as_ptr(), other.as_ptr())
 }
 
@@ -268,15 +261,11 @@ pub fn adopt_daapprovalsession(p : DAApprovalSession) -> DAApprovalSession? {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_daapprovalsession_to_ptr(
-  p : DAApprovalSession,
-) -> @Objc2Runtime.Ptr = "objc2_assume_object"
+extern "C" fn objc2_daapprovalsession_to_ptr(p : DAApprovalSession) -> @Objc2Runtime.Ptr = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_daapprovalsession_from_ptr(
-  p : @Objc2Runtime.Ptr,
-) -> DAApprovalSession = "objc2_assume_object"
+extern "C" fn objc2_daapprovalsession_from_ptr(p : @Objc2Runtime.Ptr) -> DAApprovalSession = "objc2_assume_object"
 
 ///|
 pub fn DAApprovalSession::as_ptr(self : DAApprovalSession) -> @Objc2Runtime.Ptr {
@@ -290,9 +279,7 @@ pub fn DAApprovalSession::from_ptr(p : @Objc2Runtime.Ptr) -> DAApprovalSession {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_daapprovalsession_to_dasession(
-  p : DAApprovalSession,
-) -> DASession = "objc2_assume_object"
+extern "C" fn objc2_daapprovalsession_to_dasession(p : DAApprovalSession) -> DASession = "objc2_assume_object"
 
 ///|
 pub fn DAApprovalSession::as_dasession(self : DAApprovalSession) -> DASession {
@@ -301,35 +288,25 @@ pub fn DAApprovalSession::as_dasession(self : DAApprovalSession) -> DASession {
 
 ///|
 #borrow(p)
-extern "C" fn objc2_daapprovalsession_to_cftype(
-  p : DAApprovalSession,
-) -> @Objc2Runtime.CFType = "objc2_assume_object"
+extern "C" fn objc2_daapprovalsession_to_cftype(p : DAApprovalSession) -> @Objc2Runtime.CFType = "objc2_assume_object"
 
 ///|
 #borrow(p)
-extern "C" fn objc2_daapprovalsession_from_cftype(
-  p : @Objc2Runtime.CFType,
-) -> DAApprovalSession = "objc2_assume_object"
+extern "C" fn objc2_daapprovalsession_from_cftype(p : @Objc2Runtime.CFType) -> DAApprovalSession = "objc2_assume_object"
 
 ///|
-pub fn DAApprovalSession::as_cftype(
-  self : DAApprovalSession,
-) -> @Objc2Runtime.CFType {
+pub fn DAApprovalSession::as_cftype(self : DAApprovalSession) -> @Objc2Runtime.CFType {
   objc2_daapprovalsession_to_cftype(self)
 }
 
 ///|
-pub fn DAApprovalSession::from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> DAApprovalSession {
+pub fn DAApprovalSession::from_cftype(cf : @Objc2Runtime.CFType) -> DAApprovalSession {
   objc2_daapprovalsession_from_cftype(cf)
 }
 
 ///|
 /// `Some` when `cf` really is a DAApprovalSession (`DAApprovalSessionGetTypeID`).
-pub fn DAApprovalSession::try_from_cftype(
-  cf : @Objc2Runtime.CFType,
-) -> DAApprovalSession? {
+pub fn DAApprovalSession::try_from_cftype(cf : @Objc2Runtime.CFType) -> DAApprovalSession? {
   if @Objc2Runtime.cf_is_type(cf, b"DAApprovalSessionGetTypeID") {
     Some(objc2_daapprovalsession_from_cftype(cf))
   } else {
@@ -338,33 +315,30 @@ pub fn DAApprovalSession::try_from_cftype(
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for DAApprovalSession with fn as_cftype(self) {
+pub impl @Objc2Runtime.IsCFType for DAApprovalSession with as_cftype(self) {
   objc2_daapprovalsession_to_cftype(self)
 }
 
 ///|
-pub impl @Objc2Runtime.IsCFType for DAApprovalSession with fn from_cftype(cf) {
+pub impl @Objc2Runtime.IsCFType for DAApprovalSession with from_cftype(cf) {
   objc2_daapprovalsession_from_cftype(cf)
 }
 
 ///|
-pub fn adopt_daapprovalsession_retained(
-  p : DAApprovalSession,
-) -> @Objc2Runtime.CFRetained[DAApprovalSession]? {
+pub fn adopt_daapprovalsession_retained(p : DAApprovalSession) -> @Objc2Runtime.CFRetained[DAApprovalSession]? {
   @Objc2Runtime.CFRetained::adopt(p)
 }
 
 ///|
-pub fn retain_daapprovalsession(
-  p : DAApprovalSession,
-) -> @Objc2Runtime.CFRetained[DAApprovalSession]? {
+pub fn retain_daapprovalsession(p : DAApprovalSession) -> @Objc2Runtime.CFRetained[DAApprovalSession]? {
   @Objc2Runtime.CFRetained::retain(p)
 }
 
 ///|
-pub impl Eq for DAApprovalSession with fn equal(self, other) {
+pub impl Eq for DAApprovalSession with equal(self, other) {
   @Objc2Runtime.cf_equal(self.as_cftype(), other.as_cftype())
 }
 
 ///|
 pub extend DAApprovalSession with Eq::{equal, not_equal}
+

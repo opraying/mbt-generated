@@ -49,7 +49,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -1407,7 +1407,7 @@ MOONBIT_FFI_EXPORT void *objc2_browser_engine_kit_blk_v_of_u32_id(void *call, vo
 }
 
 ///|
-static void objc2_browser_engine_kit_blk_v_of_bool_id_s_NSRange_invoke(void *objc2_blk, signed char a0, void * a1, objc2_struct__NSRange a2) {
+static void objc2_browser_engine_kit_blk_v_of_bool_id_s_NSRange_invoke(void *objc2_blk, objc2_BOOL a0, void * a1, objc2_struct__NSRange a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -1433,7 +1433,7 @@ MOONBIT_FFI_EXPORT void *objc2_browser_engine_kit_blk_v_of_bool_id_s_NSRange(voi
 }
 
 ///|
-static void objc2_browser_engine_kit_blk_main_v_of_bool_id_s_NSRange_call(void *objc2_blk, signed char a0, void * a1, objc2_struct__NSRange a2) {
+static void objc2_browser_engine_kit_blk_main_v_of_bool_id_s_NSRange_call(void *objc2_blk, objc2_BOOL a0, void * a1, objc2_struct__NSRange a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -1448,7 +1448,7 @@ static void objc2_browser_engine_kit_blk_main_v_of_bool_id_s_NSRange_call(void *
 }
 
 struct objc2_browser_engine_kit_blk_main_v_of_bool_id_s_NSRange_pkt {
-  signed char a0;
+  objc2_BOOL a0;
   void * a1;
   objc2_struct__NSRange a2;
 };
@@ -1462,7 +1462,7 @@ static void objc2_browser_engine_kit_blk_main_v_of_bool_id_s_NSRange_run(void *o
   objc2_hop_free(k);
 }
 
-static void objc2_browser_engine_kit_blk_main_v_of_bool_id_s_NSRange_invoke(void *objc2_blk, signed char a0, void * a1, objc2_struct__NSRange a2) {
+static void objc2_browser_engine_kit_blk_main_v_of_bool_id_s_NSRange_invoke(void *objc2_blk, objc2_BOOL a0, void * a1, objc2_struct__NSRange a2) {
   if (objc2_is_main_thread() != 0) {
     objc2_browser_engine_kit_blk_main_v_of_bool_id_s_NSRange_call(objc2_blk, a0, a1, a2);
     return;

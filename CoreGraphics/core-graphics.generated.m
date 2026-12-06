@@ -52,7 +52,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -7168,9 +7168,9 @@ void objc2_CGScreenUnregisterMoveCallback(void *callback, void *user_info) {
 ///|
 MOONBIT_FFI_EXPORT
 void *objc2_CGWaitForScreenUpdateRects(int32_t requested_operations, void *current_operation, void *rect_count) {
-  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   objc2_struct_CGScreenUpdateMoveDelta delta;
   __builtin_memset(&delta, 0, sizeof(delta));
+  int32_t objc2_gil_tok_ __attribute__((cleanup(objc2_gil_restore_ptr), unused)) = objc2_gil_release();
   void *rects = 0;
   int32_t os_status = CGWaitForScreenUpdateRects(requested_operations, objc2_bytes_or_null(current_operation), &rects, objc2_bytes_or_null(rect_count), (void *)&delta);
   objc2_set_lane_i64(0, (int64_t)(int32_t)(delta.f0));
@@ -7700,7 +7700,7 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_v_of_ptr(void *call, void *clos
 }
 
 ///|
-static signed char objc2_core_graphics_blk_bool_of_u64_oCGPDFObject_ptr_invoke(void *objc2_blk, uint64_t a0, void * a1, void * a2) {
+static objc2_BOOL objc2_core_graphics_blk_bool_of_u64_oCGPDFObject_ptr_invoke(void *objc2_blk, uint64_t a0, void * a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7713,7 +7713,7 @@ static signed char objc2_core_graphics_blk_bool_of_u64_oCGPDFObject_ptr_invoke(v
     objc2_r = ((int32_t (*)(void *, int64_t, void *, void *))b->call)(objc2_cl, (int64_t)a0, a1, a2);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_core_graphics_blk_bool_of_u64_oCGPDFObject_ptr_desc = {
@@ -7728,7 +7728,7 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_bool_of_u64_oCGPDFObject_ptr(vo
 }
 
 ///|
-static signed char objc2_core_graphics_blk_bool_of_cstr_oCGPDFObject_ptr_invoke(void *objc2_blk, const char * a0, void * a1, void * a2) {
+static objc2_BOOL objc2_core_graphics_blk_bool_of_cstr_oCGPDFObject_ptr_invoke(void *objc2_blk, const char * a0, void * a1, void * a2) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7741,7 +7741,7 @@ static signed char objc2_core_graphics_blk_bool_of_cstr_oCGPDFObject_ptr_invoke(
     objc2_r = ((int32_t (*)(void *, void *, void *, void *))b->call)(objc2_cl, objc2_cstr_to_bytes(a0), a1, a2);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_core_graphics_blk_bool_of_cstr_oCGPDFObject_ptr_desc = {
@@ -7810,7 +7810,7 @@ MOONBIT_FFI_EXPORT void *objc2_core_graphics_blk_v_of_ptr_ptr(void *call, void *
 }
 
 ///|
-static signed char objc2_core_graphics_blk_bool_of_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1) {
+static objc2_BOOL objc2_core_graphics_blk_bool_of_ptr_ptr_invoke(void *objc2_blk, void * a0, void * a1) {
   int32_t objc2_gil_acq_ __attribute__((cleanup(objc2_gil_exit_ptr), unused)) = objc2_gil_enter();
   struct objc2_gen_block *b = (struct objc2_gen_block *)objc2_blk;
   void *objc2_cl = b == 0 ? 0 : __atomic_load_n(&b->closure, __ATOMIC_ACQUIRE);
@@ -7823,7 +7823,7 @@ static signed char objc2_core_graphics_blk_bool_of_ptr_ptr_invoke(void *objc2_bl
     objc2_r = ((int32_t (*)(void *, void *, void *))b->call)(objc2_cl, a0, a1);
     objc2_block_closure_decref(objc2_cl);
   }
-  return (signed char)(objc2_r != 0);
+  return (objc2_BOOL)(objc2_r != 0);
 }
 
 static struct objc2_gen_block_desc objc2_core_graphics_blk_bool_of_ptr_ptr_desc = {

@@ -6,6 +6,8 @@
 #define MOONBIT_FFI_EXPORT
 #endif
 
+void *objc2_id_array_alloc(int64_t n);
+void objc2_id_array_free_ptr(void ***p);
 void *objc2_weak_symbol(void **cache, const char *name, void *fallback);
 
 enum {
@@ -51,7 +53,7 @@ void objc_msgSend_stret(void);
 #if defined(__x86_64__)
 #define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else if (sizeof(RetTy) > 16) { _objc2_out_ = ((SendFnTy)objc_msgSend_stret)(_objc2_r_, __VA_ARGS__); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #else
-#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ((SendFnTy)objc_msgSend)((recv), __VA_ARGS__)
+#define OBJC2_SEND_STRUCT(RetTy, SendFnTy, recv, ...) ({ void *_objc2_r_ = (void *)(recv); RetTy _objc2_out_; if (!_objc2_r_) { __builtin_memset(&_objc2_out_, 0, sizeof(_objc2_out_)); } else { _objc2_out_ = ((SendFnTy)objc_msgSend)(_objc2_r_, __VA_ARGS__); } _objc2_out_; })
 #endif
 #if defined(__arm64__)
 void *objc_claimAutoreleasedReturnValue(void *val);
@@ -1328,7 +1330,10 @@ void objc2_MTLBlitCommandEncoder_copyFromTensor_sourceOrigin_sourceDimensions_so
 MOONBIT_FFI_EXPORT
 void objc2_MTLCommandBuffer_useResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("useResidencySets:count:", useResidencySets:count:);
-  void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
+  void *residency_sets_stack[64];
+  void **residency_sets_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (residency_sets_n > 64) ? (void **)objc2_id_array_alloc(residency_sets_n) : (void **)0;
+  void **residency_sets_ids = (residency_sets_n > 64) ? residency_sets_heap : residency_sets_stack;
+  if (residency_sets_n > 64 && !residency_sets_heap) { residency_sets_ids = residency_sets_stack; residency_sets_n = 0; }
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
   }
@@ -1342,7 +1347,10 @@ void objc2_MTLCommandBuffer_useResidencySets_count_(void *obj, void **residency_
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setBuffers:offsets:withRange:", setBuffers:offsets:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -1369,7 +1377,10 @@ void objc2_MTLComputeCommandEncoder_setBuffer_offset_attributeStride_atIndex_(vo
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setBuffers_offsets_attributeStrides_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, void *strides, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setBuffers:offsets:attributeStrides:withRange:", setBuffers:offsets:attributeStrides:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -1396,7 +1407,10 @@ void objc2_MTLComputeCommandEncoder_setBytes_length_attributeStride_atIndex_(voi
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setVisibleFunctionTables_withBufferRange_(void *obj, void **visible_function_tables, int64_t visible_function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVisibleFunctionTables:withBufferRange:", setVisibleFunctionTables:withBufferRange:);
-  void *visible_function_tables_ids[visible_function_tables_n > 0 ? visible_function_tables_n : 1];
+  void *visible_function_tables_stack[64];
+  void **visible_function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (visible_function_tables_n > 64) ? (void **)objc2_id_array_alloc(visible_function_tables_n) : (void **)0;
+  void **visible_function_tables_ids = (visible_function_tables_n > 64) ? visible_function_tables_heap : visible_function_tables_stack;
+  if (visible_function_tables_n > 64 && !visible_function_tables_heap) { visible_function_tables_ids = visible_function_tables_stack; visible_function_tables_n = 0; }
   for (int64_t visible_function_tables_k = 0; visible_function_tables_k < visible_function_tables_n; visible_function_tables_k++) {
     visible_function_tables_ids[visible_function_tables_k] = objc2_unwrap(visible_function_tables[visible_function_tables_k]);
   }
@@ -1413,7 +1427,10 @@ void objc2_MTLComputeCommandEncoder_setVisibleFunctionTables_withBufferRange_(vo
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setIntersectionFunctionTables_withBufferRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setIntersectionFunctionTables:withBufferRange:", setIntersectionFunctionTables:withBufferRange:);
-  void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
+  void *intersection_function_tables_stack[64];
+  void **intersection_function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (intersection_function_tables_n > 64) ? (void **)objc2_id_array_alloc(intersection_function_tables_n) : (void **)0;
+  void **intersection_function_tables_ids = (intersection_function_tables_n > 64) ? intersection_function_tables_heap : intersection_function_tables_stack;
+  if (intersection_function_tables_n > 64 && !intersection_function_tables_heap) { intersection_function_tables_ids = intersection_function_tables_stack; intersection_function_tables_n = 0; }
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
@@ -1430,7 +1447,10 @@ void objc2_MTLComputeCommandEncoder_setIntersectionFunctionTables_withBufferRang
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setTextures:withRange:", setTextures:withRange:);
-  void *textures_ids[textures_n > 0 ? textures_n : 1];
+  void *textures_stack[64];
+  void **textures_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (textures_n > 64) ? (void **)objc2_id_array_alloc(textures_n) : (void **)0;
+  void **textures_ids = (textures_n > 64) ? textures_heap : textures_stack;
+  if (textures_n > 64 && !textures_heap) { textures_ids = textures_stack; textures_n = 0; }
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
@@ -1447,7 +1467,10 @@ void objc2_MTLComputeCommandEncoder_setTextures_withRange_(void *obj, void **tex
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setSamplerStates:withRange:", setSamplerStates:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -1474,7 +1497,10 @@ void objc2_MTLComputeCommandEncoder_setSamplerState_lodMinClamp_lodMaxClamp_atIn
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_setSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -1555,7 +1581,10 @@ void objc2_MTLComputeCommandEncoder_dispatchThreads_threadsPerThreadgroup_(void 
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_useResources_count_usage_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t usage) {
   void *objc2_s_ = OBJC2_SEL("useResources:count:usage:", useResources:count:usage:);
-  void *resources_ids[resources_n > 0 ? resources_n : 1];
+  void *resources_stack[64];
+  void **resources_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (resources_n > 64) ? (void **)objc2_id_array_alloc(resources_n) : (void **)0;
+  void **resources_ids = (resources_n > 64) ? resources_heap : resources_stack;
+  if (resources_n > 64 && !resources_heap) { resources_ids = resources_stack; resources_n = 0; }
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
   }
@@ -1569,7 +1598,10 @@ void objc2_MTLComputeCommandEncoder_useResources_count_usage_(void *obj, void **
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_useHeaps_count_(void *obj, void **heaps, int64_t heaps_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("useHeaps:count:", useHeaps:count:);
-  void *heaps_ids[heaps_n > 0 ? heaps_n : 1];
+  void *heaps_stack[64];
+  void **heaps_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (heaps_n > 64) ? (void **)objc2_id_array_alloc(heaps_n) : (void **)0;
+  void **heaps_ids = (heaps_n > 64) ? heaps_heap : heaps_stack;
+  if (heaps_n > 64 && !heaps_heap) { heaps_ids = heaps_stack; heaps_n = 0; }
   for (int64_t heaps_k = 0; heaps_k < heaps_n; heaps_k++) {
     heaps_ids[heaps_k] = objc2_unwrap(heaps[heaps_k]);
   }
@@ -1583,7 +1615,10 @@ void objc2_MTLComputeCommandEncoder_useHeaps_count_(void *obj, void **heaps, int
 MOONBIT_FFI_EXPORT
 void objc2_MTLComputeCommandEncoder_memoryBarrierWithResources_count_(void *obj, void **resources, int64_t resources_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("memoryBarrierWithResources:count:", memoryBarrierWithResources:count:);
-  void *resources_ids[resources_n > 0 ? resources_n : 1];
+  void *resources_stack[64];
+  void **resources_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (resources_n > 64) ? (void **)objc2_id_array_alloc(resources_n) : (void **)0;
+  void **resources_ids = (resources_n > 64) ? resources_heap : resources_stack;
+  if (resources_n > 64 && !resources_heap) { resources_ids = resources_stack; resources_n = 0; }
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
   }
@@ -1607,7 +1642,10 @@ void objc2_MTLComputeCommandEncoder_sampleCountersInBuffer_atSampleIndex_withBar
 MOONBIT_FFI_EXPORT
 void objc2_MTLCommandQueue_addResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("addResidencySets:count:", addResidencySets:count:);
-  void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
+  void *residency_sets_stack[64];
+  void **residency_sets_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (residency_sets_n > 64) ? (void **)objc2_id_array_alloc(residency_sets_n) : (void **)0;
+  void **residency_sets_ids = (residency_sets_n > 64) ? residency_sets_heap : residency_sets_stack;
+  if (residency_sets_n > 64 && !residency_sets_heap) { residency_sets_ids = residency_sets_stack; residency_sets_n = 0; }
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
   }
@@ -1621,7 +1659,10 @@ void objc2_MTLCommandQueue_addResidencySets_count_(void *obj, void **residency_s
 MOONBIT_FFI_EXPORT
 void objc2_MTLCommandQueue_removeResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("removeResidencySets:count:", removeResidencySets:count:);
-  void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
+  void *residency_sets_stack[64];
+  void **residency_sets_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (residency_sets_n > 64) ? (void **)objc2_id_array_alloc(residency_sets_n) : (void **)0;
+  void **residency_sets_ids = (residency_sets_n > 64) ? residency_sets_heap : residency_sets_stack;
+  if (residency_sets_n > 64 && !residency_sets_heap) { residency_sets_ids = residency_sets_stack; residency_sets_n = 0; }
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
   }
@@ -1675,7 +1716,10 @@ int64_t objc2_MTLComputePipelineState_recommendedPersistentThreadgroupsPerGridFo
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVertexBuffers:offsets:withRange:", setVertexBuffers:offsets:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -1702,7 +1746,10 @@ void objc2_MTLRenderCommandEncoder_setVertexBuffer_offset_attributeStride_atInde
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexBuffers_offsets_attributeStrides_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, void *strides, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVertexBuffers:offsets:attributeStrides:withRange:", setVertexBuffers:offsets:attributeStrides:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -1729,7 +1776,10 @@ void objc2_MTLRenderCommandEncoder_setVertexBytes_length_attributeStride_atIndex
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVertexTextures:withRange:", setVertexTextures:withRange:);
-  void *textures_ids[textures_n > 0 ? textures_n : 1];
+  void *textures_stack[64];
+  void **textures_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (textures_n > 64) ? (void **)objc2_id_array_alloc(textures_n) : (void **)0;
+  void **textures_ids = (textures_n > 64) ? textures_heap : textures_stack;
+  if (textures_n > 64 && !textures_heap) { textures_ids = textures_stack; textures_n = 0; }
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
@@ -1746,7 +1796,10 @@ void objc2_MTLRenderCommandEncoder_setVertexTextures_withRange_(void *obj, void 
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVertexSamplerStates:withRange:", setVertexSamplerStates:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -1773,7 +1826,10 @@ void objc2_MTLRenderCommandEncoder_setVertexSamplerState_lodMinClamp_lodMaxClamp
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVertexSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setVertexSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -1798,7 +1854,10 @@ void objc2_MTLRenderCommandEncoder_setVertexSamplerStates_lodMinClamps_lodMaxCla
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexVisibleFunctionTables_withBufferRange_(void *obj, void **function_tables, int64_t function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVertexVisibleFunctionTables:withBufferRange:", setVertexVisibleFunctionTables:withBufferRange:);
-  void *function_tables_ids[function_tables_n > 0 ? function_tables_n : 1];
+  void *function_tables_stack[64];
+  void **function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (function_tables_n > 64) ? (void **)objc2_id_array_alloc(function_tables_n) : (void **)0;
+  void **function_tables_ids = (function_tables_n > 64) ? function_tables_heap : function_tables_stack;
+  if (function_tables_n > 64 && !function_tables_heap) { function_tables_ids = function_tables_stack; function_tables_n = 0; }
   for (int64_t function_tables_k = 0; function_tables_k < function_tables_n; function_tables_k++) {
     function_tables_ids[function_tables_k] = objc2_unwrap(function_tables[function_tables_k]);
   }
@@ -1815,7 +1874,10 @@ void objc2_MTLRenderCommandEncoder_setVertexVisibleFunctionTables_withBufferRang
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setVertexIntersectionFunctionTables_withBufferRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVertexIntersectionFunctionTables:withBufferRange:", setVertexIntersectionFunctionTables:withBufferRange:);
-  void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
+  void *intersection_function_tables_stack[64];
+  void **intersection_function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (intersection_function_tables_n > 64) ? (void **)objc2_id_array_alloc(intersection_function_tables_n) : (void **)0;
+  void **intersection_function_tables_ids = (intersection_function_tables_n > 64) ? intersection_function_tables_heap : intersection_function_tables_stack;
+  if (intersection_function_tables_n > 64 && !intersection_function_tables_heap) { intersection_function_tables_ids = intersection_function_tables_stack; intersection_function_tables_n = 0; }
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
@@ -1904,7 +1966,10 @@ void objc2_MTLRenderCommandEncoder_setScissorRects_count_(void *obj, double *sci
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setFragmentBuffers:offsets:withRange:", setFragmentBuffers:offsets:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -1921,7 +1986,10 @@ void objc2_MTLRenderCommandEncoder_setFragmentBuffers_offsets_withRange_(void *o
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setFragmentTextures:withRange:", setFragmentTextures:withRange:);
-  void *textures_ids[textures_n > 0 ? textures_n : 1];
+  void *textures_stack[64];
+  void **textures_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (textures_n > 64) ? (void **)objc2_id_array_alloc(textures_n) : (void **)0;
+  void **textures_ids = (textures_n > 64) ? textures_heap : textures_stack;
+  if (textures_n > 64 && !textures_heap) { textures_ids = textures_stack; textures_n = 0; }
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
@@ -1938,7 +2006,10 @@ void objc2_MTLRenderCommandEncoder_setFragmentTextures_withRange_(void *obj, voi
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setFragmentSamplerStates:withRange:", setFragmentSamplerStates:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -1965,7 +2036,10 @@ void objc2_MTLRenderCommandEncoder_setFragmentSamplerState_lodMinClamp_lodMaxCla
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setFragmentSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setFragmentSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -1990,7 +2064,10 @@ void objc2_MTLRenderCommandEncoder_setFragmentSamplerStates_lodMinClamps_lodMaxC
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentVisibleFunctionTables_withBufferRange_(void *obj, void **function_tables, int64_t function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setFragmentVisibleFunctionTables:withBufferRange:", setFragmentVisibleFunctionTables:withBufferRange:);
-  void *function_tables_ids[function_tables_n > 0 ? function_tables_n : 1];
+  void *function_tables_stack[64];
+  void **function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (function_tables_n > 64) ? (void **)objc2_id_array_alloc(function_tables_n) : (void **)0;
+  void **function_tables_ids = (function_tables_n > 64) ? function_tables_heap : function_tables_stack;
+  if (function_tables_n > 64 && !function_tables_heap) { function_tables_ids = function_tables_stack; function_tables_n = 0; }
   for (int64_t function_tables_k = 0; function_tables_k < function_tables_n; function_tables_k++) {
     function_tables_ids[function_tables_k] = objc2_unwrap(function_tables[function_tables_k]);
   }
@@ -2007,7 +2084,10 @@ void objc2_MTLRenderCommandEncoder_setFragmentVisibleFunctionTables_withBufferRa
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setFragmentIntersectionFunctionTables_withBufferRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setFragmentIntersectionFunctionTables:withBufferRange:", setFragmentIntersectionFunctionTables:withBufferRange:);
-  void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
+  void *intersection_function_tables_stack[64];
+  void **intersection_function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (intersection_function_tables_n > 64) ? (void **)objc2_id_array_alloc(intersection_function_tables_n) : (void **)0;
+  void **intersection_function_tables_ids = (intersection_function_tables_n > 64) ? intersection_function_tables_heap : intersection_function_tables_stack;
+  if (intersection_function_tables_n > 64 && !intersection_function_tables_heap) { intersection_function_tables_ids = intersection_function_tables_stack; intersection_function_tables_n = 0; }
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
@@ -2044,7 +2124,10 @@ void objc2_MTLRenderCommandEncoder_setStencilFrontReferenceValue_backReferenceVa
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setObjectBuffers:offsets:withRange:", setObjectBuffers:offsets:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -2061,7 +2144,10 @@ void objc2_MTLRenderCommandEncoder_setObjectBuffers_offsets_withRange_(void *obj
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setObjectTextures:withRange:", setObjectTextures:withRange:);
-  void *textures_ids[textures_n > 0 ? textures_n : 1];
+  void *textures_stack[64];
+  void **textures_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (textures_n > 64) ? (void **)objc2_id_array_alloc(textures_n) : (void **)0;
+  void **textures_ids = (textures_n > 64) ? textures_heap : textures_stack;
+  if (textures_n > 64 && !textures_heap) { textures_ids = textures_stack; textures_n = 0; }
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
@@ -2078,7 +2164,10 @@ void objc2_MTLRenderCommandEncoder_setObjectTextures_withRange_(void *obj, void 
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setObjectSamplerStates:withRange:", setObjectSamplerStates:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -2105,7 +2194,10 @@ void objc2_MTLRenderCommandEncoder_setObjectSamplerState_lodMinClamp_lodMaxClamp
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setObjectSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setObjectSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setObjectSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -2130,7 +2222,10 @@ void objc2_MTLRenderCommandEncoder_setObjectSamplerStates_lodMinClamps_lodMaxCla
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setMeshBuffers:offsets:withRange:", setMeshBuffers:offsets:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -2147,7 +2242,10 @@ void objc2_MTLRenderCommandEncoder_setMeshBuffers_offsets_withRange_(void *obj, 
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setMeshTextures:withRange:", setMeshTextures:withRange:);
-  void *textures_ids[textures_n > 0 ? textures_n : 1];
+  void *textures_stack[64];
+  void **textures_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (textures_n > 64) ? (void **)objc2_id_array_alloc(textures_n) : (void **)0;
+  void **textures_ids = (textures_n > 64) ? textures_heap : textures_stack;
+  if (textures_n > 64 && !textures_heap) { textures_ids = textures_stack; textures_n = 0; }
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
@@ -2164,7 +2262,10 @@ void objc2_MTLRenderCommandEncoder_setMeshTextures_withRange_(void *obj, void **
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setMeshSamplerStates:withRange:", setMeshSamplerStates:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -2191,7 +2292,10 @@ void objc2_MTLRenderCommandEncoder_setMeshSamplerState_lodMinClamp_lodMaxClamp_a
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setMeshSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setMeshSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setMeshSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -2388,7 +2492,10 @@ void objc2_MTLRenderCommandEncoder_drawIndexedPatches_patchIndexBuffer_patchInde
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setTileBuffers:offsets:withRange:", setTileBuffers:offsets:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -2405,7 +2512,10 @@ void objc2_MTLRenderCommandEncoder_setTileBuffers_offsets_withRange_(void *obj, 
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setTileTextures:withRange:", setTileTextures:withRange:);
-  void *textures_ids[textures_n > 0 ? textures_n : 1];
+  void *textures_stack[64];
+  void **textures_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (textures_n > 64) ? (void **)objc2_id_array_alloc(textures_n) : (void **)0;
+  void **textures_ids = (textures_n > 64) ? textures_heap : textures_stack;
+  if (textures_n > 64 && !textures_heap) { textures_ids = textures_stack; textures_n = 0; }
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
@@ -2422,7 +2532,10 @@ void objc2_MTLRenderCommandEncoder_setTileTextures_withRange_(void *obj, void **
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setTileSamplerStates:withRange:", setTileSamplerStates:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -2449,7 +2562,10 @@ void objc2_MTLRenderCommandEncoder_setTileSamplerState_lodMinClamp_lodMaxClamp_a
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileSamplerStates_lodMinClamps_lodMaxClamps_withRange_(void *obj, void **samplers, int64_t samplers_n, double *lod_min_clamps_d, int64_t *lod_min_clamps_i, int64_t lod_min_clamps_n, double *lod_max_clamps_d, int64_t *lod_max_clamps_i, int64_t lod_max_clamps_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setTileSamplerStates:lodMinClamps:lodMaxClamps:withRange:", setTileSamplerStates:lodMinClamps:lodMaxClamps:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -2474,7 +2590,10 @@ void objc2_MTLRenderCommandEncoder_setTileSamplerStates_lodMinClamps_lodMaxClamp
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileVisibleFunctionTables_withBufferRange_(void *obj, void **function_tables, int64_t function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setTileVisibleFunctionTables:withBufferRange:", setTileVisibleFunctionTables:withBufferRange:);
-  void *function_tables_ids[function_tables_n > 0 ? function_tables_n : 1];
+  void *function_tables_stack[64];
+  void **function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (function_tables_n > 64) ? (void **)objc2_id_array_alloc(function_tables_n) : (void **)0;
+  void **function_tables_ids = (function_tables_n > 64) ? function_tables_heap : function_tables_stack;
+  if (function_tables_n > 64 && !function_tables_heap) { function_tables_ids = function_tables_stack; function_tables_n = 0; }
   for (int64_t function_tables_k = 0; function_tables_k < function_tables_n; function_tables_k++) {
     function_tables_ids[function_tables_k] = objc2_unwrap(function_tables[function_tables_k]);
   }
@@ -2491,7 +2610,10 @@ void objc2_MTLRenderCommandEncoder_setTileVisibleFunctionTables_withBufferRange_
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_setTileIntersectionFunctionTables_withBufferRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setTileIntersectionFunctionTables:withBufferRange:", setTileIntersectionFunctionTables:withBufferRange:);
-  void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
+  void *intersection_function_tables_stack[64];
+  void **intersection_function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (intersection_function_tables_n > 64) ? (void **)objc2_id_array_alloc(intersection_function_tables_n) : (void **)0;
+  void **intersection_function_tables_ids = (intersection_function_tables_n > 64) ? intersection_function_tables_heap : intersection_function_tables_stack;
+  if (intersection_function_tables_n > 64 && !intersection_function_tables_heap) { intersection_function_tables_ids = intersection_function_tables_stack; intersection_function_tables_n = 0; }
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
@@ -2508,7 +2630,10 @@ void objc2_MTLRenderCommandEncoder_setTileIntersectionFunctionTables_withBufferR
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_useResources_count_usage_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t usage) {
   void *objc2_s_ = OBJC2_SEL("useResources:count:usage:", useResources:count:usage:);
-  void *resources_ids[resources_n > 0 ? resources_n : 1];
+  void *resources_stack[64];
+  void **resources_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (resources_n > 64) ? (void **)objc2_id_array_alloc(resources_n) : (void **)0;
+  void **resources_ids = (resources_n > 64) ? resources_heap : resources_stack;
+  if (resources_n > 64 && !resources_heap) { resources_ids = resources_stack; resources_n = 0; }
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
   }
@@ -2522,7 +2647,10 @@ void objc2_MTLRenderCommandEncoder_useResources_count_usage_(void *obj, void **r
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_useResources_count_usage_stages_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t usage, int64_t stages) {
   void *objc2_s_ = OBJC2_SEL("useResources:count:usage:stages:", useResources:count:usage:stages:);
-  void *resources_ids[resources_n > 0 ? resources_n : 1];
+  void *resources_stack[64];
+  void **resources_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (resources_n > 64) ? (void **)objc2_id_array_alloc(resources_n) : (void **)0;
+  void **resources_ids = (resources_n > 64) ? resources_heap : resources_stack;
+  if (resources_n > 64 && !resources_heap) { resources_ids = resources_stack; resources_n = 0; }
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
   }
@@ -2536,7 +2664,10 @@ void objc2_MTLRenderCommandEncoder_useResources_count_usage_stages_(void *obj, v
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_useHeaps_count_(void *obj, void **heaps, int64_t heaps_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("useHeaps:count:", useHeaps:count:);
-  void *heaps_ids[heaps_n > 0 ? heaps_n : 1];
+  void *heaps_stack[64];
+  void **heaps_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (heaps_n > 64) ? (void **)objc2_id_array_alloc(heaps_n) : (void **)0;
+  void **heaps_ids = (heaps_n > 64) ? heaps_heap : heaps_stack;
+  if (heaps_n > 64 && !heaps_heap) { heaps_ids = heaps_stack; heaps_n = 0; }
   for (int64_t heaps_k = 0; heaps_k < heaps_n; heaps_k++) {
     heaps_ids[heaps_k] = objc2_unwrap(heaps[heaps_k]);
   }
@@ -2550,7 +2681,10 @@ void objc2_MTLRenderCommandEncoder_useHeaps_count_(void *obj, void **heaps, int6
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_useHeaps_count_stages_(void *obj, void **heaps, int64_t heaps_n, int64_t count, int64_t stages) {
   void *objc2_s_ = OBJC2_SEL("useHeaps:count:stages:", useHeaps:count:stages:);
-  void *heaps_ids[heaps_n > 0 ? heaps_n : 1];
+  void *heaps_stack[64];
+  void **heaps_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (heaps_n > 64) ? (void **)objc2_id_array_alloc(heaps_n) : (void **)0;
+  void **heaps_ids = (heaps_n > 64) ? heaps_heap : heaps_stack;
+  if (heaps_n > 64 && !heaps_heap) { heaps_ids = heaps_stack; heaps_n = 0; }
   for (int64_t heaps_k = 0; heaps_k < heaps_n; heaps_k++) {
     heaps_ids[heaps_k] = objc2_unwrap(heaps[heaps_k]);
   }
@@ -2564,7 +2698,10 @@ void objc2_MTLRenderCommandEncoder_useHeaps_count_stages_(void *obj, void **heap
 MOONBIT_FFI_EXPORT
 void objc2_MTLRenderCommandEncoder_memoryBarrierWithResources_count_afterStages_beforeStages_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t after, int64_t before) {
   void *objc2_s_ = OBJC2_SEL("memoryBarrierWithResources:count:afterStages:beforeStages:", memoryBarrierWithResources:count:afterStages:beforeStages:);
-  void *resources_ids[resources_n > 0 ? resources_n : 1];
+  void *resources_stack[64];
+  void **resources_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (resources_n > 64) ? (void **)objc2_id_array_alloc(resources_n) : (void **)0;
+  void **resources_ids = (resources_n > 64) ? resources_heap : resources_stack;
+  if (resources_n > 64 && !resources_heap) { resources_ids = resources_stack; resources_n = 0; }
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
   }
@@ -2600,7 +2737,10 @@ int64_t objc2_MTLVisibleFunctionTable_gpuResourceID_f0(void *obj) {
 MOONBIT_FFI_EXPORT
 void objc2_MTLVisibleFunctionTable_setFunctions_withRange_(void *obj, void **functions, int64_t functions_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setFunctions:withRange:", setFunctions:withRange:);
-  void *functions_ids[functions_n > 0 ? functions_n : 1];
+  void *functions_stack[64];
+  void **functions_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (functions_n > 64) ? (void **)objc2_id_array_alloc(functions_n) : (void **)0;
+  void **functions_ids = (functions_n > 64) ? functions_heap : functions_stack;
+  if (functions_n > 64 && !functions_heap) { functions_ids = functions_stack; functions_n = 0; }
   for (int64_t functions_k = 0; functions_k < functions_n; functions_k++) {
     functions_ids[functions_k] = objc2_unwrap(functions[functions_k]);
   }
@@ -2649,7 +2789,10 @@ int64_t objc2_MTLAccelerationStructure_gpuResourceID_f0(void *obj) {
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setBuffers:offsets:withRange:", setBuffers:offsets:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -2666,7 +2809,10 @@ void objc2_MTLArgumentEncoder_setBuffers_offsets_withRange_(void *obj, void **bu
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setTextures_withRange_(void *obj, void **textures, int64_t textures_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setTextures:withRange:", setTextures:withRange:);
-  void *textures_ids[textures_n > 0 ? textures_n : 1];
+  void *textures_stack[64];
+  void **textures_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (textures_n > 64) ? (void **)objc2_id_array_alloc(textures_n) : (void **)0;
+  void **textures_ids = (textures_n > 64) ? textures_heap : textures_stack;
+  if (textures_n > 64 && !textures_heap) { textures_ids = textures_stack; textures_n = 0; }
   for (int64_t textures_k = 0; textures_k < textures_n; textures_k++) {
     textures_ids[textures_k] = objc2_unwrap(textures[textures_k]);
   }
@@ -2683,7 +2829,10 @@ void objc2_MTLArgumentEncoder_setTextures_withRange_(void *obj, void **textures,
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setSamplerStates_withRange_(void *obj, void **samplers, int64_t samplers_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setSamplerStates:withRange:", setSamplerStates:withRange:);
-  void *samplers_ids[samplers_n > 0 ? samplers_n : 1];
+  void *samplers_stack[64];
+  void **samplers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (samplers_n > 64) ? (void **)objc2_id_array_alloc(samplers_n) : (void **)0;
+  void **samplers_ids = (samplers_n > 64) ? samplers_heap : samplers_stack;
+  if (samplers_n > 64 && !samplers_heap) { samplers_ids = samplers_stack; samplers_n = 0; }
   for (int64_t samplers_k = 0; samplers_k < samplers_n; samplers_k++) {
     samplers_ids[samplers_k] = objc2_unwrap(samplers[samplers_k]);
   }
@@ -2710,7 +2859,10 @@ void *objc2_MTLArgumentEncoder_constantDataAtIndex_(void *obj, int64_t index) {
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setRenderPipelineStates_withRange_(void *obj, void **pipelines, int64_t pipelines_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setRenderPipelineStates:withRange:", setRenderPipelineStates:withRange:);
-  void *pipelines_ids[pipelines_n > 0 ? pipelines_n : 1];
+  void *pipelines_stack[64];
+  void **pipelines_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (pipelines_n > 64) ? (void **)objc2_id_array_alloc(pipelines_n) : (void **)0;
+  void **pipelines_ids = (pipelines_n > 64) ? pipelines_heap : pipelines_stack;
+  if (pipelines_n > 64 && !pipelines_heap) { pipelines_ids = pipelines_stack; pipelines_n = 0; }
   for (int64_t pipelines_k = 0; pipelines_k < pipelines_n; pipelines_k++) {
     pipelines_ids[pipelines_k] = objc2_unwrap(pipelines[pipelines_k]);
   }
@@ -2727,7 +2879,10 @@ void objc2_MTLArgumentEncoder_setRenderPipelineStates_withRange_(void *obj, void
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setComputePipelineStates_withRange_(void *obj, void **pipelines, int64_t pipelines_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setComputePipelineStates:withRange:", setComputePipelineStates:withRange:);
-  void *pipelines_ids[pipelines_n > 0 ? pipelines_n : 1];
+  void *pipelines_stack[64];
+  void **pipelines_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (pipelines_n > 64) ? (void **)objc2_id_array_alloc(pipelines_n) : (void **)0;
+  void **pipelines_ids = (pipelines_n > 64) ? pipelines_heap : pipelines_stack;
+  if (pipelines_n > 64 && !pipelines_heap) { pipelines_ids = pipelines_stack; pipelines_n = 0; }
   for (int64_t pipelines_k = 0; pipelines_k < pipelines_n; pipelines_k++) {
     pipelines_ids[pipelines_k] = objc2_unwrap(pipelines[pipelines_k]);
   }
@@ -2744,7 +2899,10 @@ void objc2_MTLArgumentEncoder_setComputePipelineStates_withRange_(void *obj, voi
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setIndirectCommandBuffers_withRange_(void *obj, void **buffers, int64_t buffers_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setIndirectCommandBuffers:withRange:", setIndirectCommandBuffers:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -2761,7 +2919,10 @@ void objc2_MTLArgumentEncoder_setIndirectCommandBuffers_withRange_(void *obj, vo
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setVisibleFunctionTables_withRange_(void *obj, void **visible_function_tables, int64_t visible_function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setVisibleFunctionTables:withRange:", setVisibleFunctionTables:withRange:);
-  void *visible_function_tables_ids[visible_function_tables_n > 0 ? visible_function_tables_n : 1];
+  void *visible_function_tables_stack[64];
+  void **visible_function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (visible_function_tables_n > 64) ? (void **)objc2_id_array_alloc(visible_function_tables_n) : (void **)0;
+  void **visible_function_tables_ids = (visible_function_tables_n > 64) ? visible_function_tables_heap : visible_function_tables_stack;
+  if (visible_function_tables_n > 64 && !visible_function_tables_heap) { visible_function_tables_ids = visible_function_tables_stack; visible_function_tables_n = 0; }
   for (int64_t visible_function_tables_k = 0; visible_function_tables_k < visible_function_tables_n; visible_function_tables_k++) {
     visible_function_tables_ids[visible_function_tables_k] = objc2_unwrap(visible_function_tables[visible_function_tables_k]);
   }
@@ -2778,7 +2939,10 @@ void objc2_MTLArgumentEncoder_setVisibleFunctionTables_withRange_(void *obj, voi
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setIntersectionFunctionTables_withRange_(void *obj, void **intersection_function_tables, int64_t intersection_function_tables_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setIntersectionFunctionTables:withRange:", setIntersectionFunctionTables:withRange:);
-  void *intersection_function_tables_ids[intersection_function_tables_n > 0 ? intersection_function_tables_n : 1];
+  void *intersection_function_tables_stack[64];
+  void **intersection_function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (intersection_function_tables_n > 64) ? (void **)objc2_id_array_alloc(intersection_function_tables_n) : (void **)0;
+  void **intersection_function_tables_ids = (intersection_function_tables_n > 64) ? intersection_function_tables_heap : intersection_function_tables_stack;
+  if (intersection_function_tables_n > 64 && !intersection_function_tables_heap) { intersection_function_tables_ids = intersection_function_tables_stack; intersection_function_tables_n = 0; }
   for (int64_t intersection_function_tables_k = 0; intersection_function_tables_k < intersection_function_tables_n; intersection_function_tables_k++) {
     intersection_function_tables_ids[intersection_function_tables_k] = objc2_unwrap(intersection_function_tables[intersection_function_tables_k]);
   }
@@ -2795,7 +2959,10 @@ void objc2_MTLArgumentEncoder_setIntersectionFunctionTables_withRange_(void *obj
 MOONBIT_FFI_EXPORT
 void objc2_MTLArgumentEncoder_setDepthStencilStates_withRange_(void *obj, void **depth_stencil_states, int64_t depth_stencil_states_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setDepthStencilStates:withRange:", setDepthStencilStates:withRange:);
-  void *depth_stencil_states_ids[depth_stencil_states_n > 0 ? depth_stencil_states_n : 1];
+  void *depth_stencil_states_stack[64];
+  void **depth_stencil_states_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (depth_stencil_states_n > 64) ? (void **)objc2_id_array_alloc(depth_stencil_states_n) : (void **)0;
+  void **depth_stencil_states_ids = (depth_stencil_states_n > 64) ? depth_stencil_states_heap : depth_stencil_states_stack;
+  if (depth_stencil_states_n > 64 && !depth_stencil_states_heap) { depth_stencil_states_ids = depth_stencil_states_stack; depth_stencil_states_n = 0; }
   for (int64_t depth_stencil_states_k = 0; depth_stencil_states_k < depth_stencil_states_n; depth_stencil_states_k++) {
     depth_stencil_states_ids[depth_stencil_states_k] = objc2_unwrap(depth_stencil_states[depth_stencil_states_k]);
   }
@@ -3036,7 +3203,10 @@ void objc2_MTL4RenderCommandEncoder_writeTimestampWithGranularity_afterStage_int
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandBuffer_useResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("useResidencySets:count:", useResidencySets:count:);
-  void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
+  void *residency_sets_stack[64];
+  void **residency_sets_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (residency_sets_n > 64) ? (void **)objc2_id_array_alloc(residency_sets_n) : (void **)0;
+  void **residency_sets_ids = (residency_sets_n > 64) ? residency_sets_heap : residency_sets_stack;
+  if (residency_sets_n > 64 && !residency_sets_heap) { residency_sets_ids = residency_sets_stack; residency_sets_n = 0; }
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
   }
@@ -3076,7 +3246,10 @@ int32_t objc2_MTLSharedEvent_waitUntilSignaledValue_timeoutMS_(void *obj, int64_
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_commit_count_(void *obj, void **command_buffers, int64_t command_buffers_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("commit:count:", commit:count:);
-  void *command_buffers_ids[command_buffers_n > 0 ? command_buffers_n : 1];
+  void *command_buffers_stack[64];
+  void **command_buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (command_buffers_n > 64) ? (void **)objc2_id_array_alloc(command_buffers_n) : (void **)0;
+  void **command_buffers_ids = (command_buffers_n > 64) ? command_buffers_heap : command_buffers_stack;
+  if (command_buffers_n > 64 && !command_buffers_heap) { command_buffers_ids = command_buffers_stack; command_buffers_n = 0; }
   for (int64_t command_buffers_k = 0; command_buffers_k < command_buffers_n; command_buffers_k++) {
     command_buffers_ids[command_buffers_k] = objc2_unwrap(command_buffers[command_buffers_k]);
   }
@@ -3090,7 +3263,10 @@ void objc2_MTL4CommandQueue_commit_count_(void *obj, void **command_buffers, int
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_commit_count_options_(void *obj, void **command_buffers, int64_t command_buffers_n, int64_t count, void *options) {
   void *objc2_s_ = OBJC2_SEL("commit:count:options:", commit:count:options:);
-  void *command_buffers_ids[command_buffers_n > 0 ? command_buffers_n : 1];
+  void *command_buffers_stack[64];
+  void **command_buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (command_buffers_n > 64) ? (void **)objc2_id_array_alloc(command_buffers_n) : (void **)0;
+  void **command_buffers_ids = (command_buffers_n > 64) ? command_buffers_heap : command_buffers_stack;
+  if (command_buffers_n > 64 && !command_buffers_heap) { command_buffers_ids = command_buffers_stack; command_buffers_n = 0; }
   for (int64_t command_buffers_k = 0; command_buffers_k < command_buffers_n; command_buffers_k++) {
     command_buffers_ids[command_buffers_k] = objc2_unwrap(command_buffers[command_buffers_k]);
   }
@@ -3104,7 +3280,10 @@ void objc2_MTL4CommandQueue_commit_count_options_(void *obj, void **command_buff
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_addResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("addResidencySets:count:", addResidencySets:count:);
-  void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
+  void *residency_sets_stack[64];
+  void **residency_sets_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (residency_sets_n > 64) ? (void **)objc2_id_array_alloc(residency_sets_n) : (void **)0;
+  void **residency_sets_ids = (residency_sets_n > 64) ? residency_sets_heap : residency_sets_stack;
+  if (residency_sets_n > 64 && !residency_sets_heap) { residency_sets_ids = residency_sets_stack; residency_sets_n = 0; }
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
   }
@@ -3118,7 +3297,10 @@ void objc2_MTL4CommandQueue_addResidencySets_count_(void *obj, void **residency_
 MOONBIT_FFI_EXPORT
 void objc2_MTL4CommandQueue_removeResidencySets_count_(void *obj, void **residency_sets, int64_t residency_sets_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("removeResidencySets:count:", removeResidencySets:count:);
-  void *residency_sets_ids[residency_sets_n > 0 ? residency_sets_n : 1];
+  void *residency_sets_stack[64];
+  void **residency_sets_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (residency_sets_n > 64) ? (void **)objc2_id_array_alloc(residency_sets_n) : (void **)0;
+  void **residency_sets_ids = (residency_sets_n > 64) ? residency_sets_heap : residency_sets_stack;
+  if (residency_sets_n > 64 && !residency_sets_heap) { residency_sets_ids = residency_sets_stack; residency_sets_n = 0; }
   for (int64_t residency_sets_k = 0; residency_sets_k < residency_sets_n; residency_sets_k++) {
     residency_sets_ids[residency_sets_k] = objc2_unwrap(residency_sets[residency_sets_k]);
   }
@@ -3416,7 +3598,10 @@ void objc2_MTLAccelerationStructureCommandEncoder_writeCompactedAccelerationStru
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_useResources_count_usage_(void *obj, void **resources, int64_t resources_n, int64_t count, int64_t usage) {
   void *objc2_s_ = OBJC2_SEL("useResources:count:usage:", useResources:count:usage:);
-  void *resources_ids[resources_n > 0 ? resources_n : 1];
+  void *resources_stack[64];
+  void **resources_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (resources_n > 64) ? (void **)objc2_id_array_alloc(resources_n) : (void **)0;
+  void **resources_ids = (resources_n > 64) ? resources_heap : resources_stack;
+  if (resources_n > 64 && !resources_heap) { resources_ids = resources_stack; resources_n = 0; }
   for (int64_t resources_k = 0; resources_k < resources_n; resources_k++) {
     resources_ids[resources_k] = objc2_unwrap(resources[resources_k]);
   }
@@ -3430,7 +3615,10 @@ void objc2_MTLAccelerationStructureCommandEncoder_useResources_count_usage_(void
 MOONBIT_FFI_EXPORT
 void objc2_MTLAccelerationStructureCommandEncoder_useHeaps_count_(void *obj, void **heaps, int64_t heaps_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("useHeaps:count:", useHeaps:count:);
-  void *heaps_ids[heaps_n > 0 ? heaps_n : 1];
+  void *heaps_stack[64];
+  void **heaps_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (heaps_n > 64) ? (void **)objc2_id_array_alloc(heaps_n) : (void **)0;
+  void **heaps_ids = (heaps_n > 64) ? heaps_heap : heaps_stack;
+  if (heaps_n > 64 && !heaps_heap) { heaps_ids = heaps_stack; heaps_n = 0; }
   for (int64_t heaps_k = 0; heaps_k < heaps_n; heaps_k++) {
     heaps_ids[heaps_k] = objc2_unwrap(heaps[heaps_k]);
   }
@@ -3576,7 +3764,10 @@ double objc2_MTLRasterizationRateMap_mapPhysicalToScreenCoordinates_forLayer__pa
 MOONBIT_FFI_EXPORT
 void objc2_MTLIntersectionFunctionTable_setBuffers_offsets_withRange_(void *obj, void **buffers, int64_t buffers_n, void *offsets, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setBuffers:offsets:withRange:", setBuffers:offsets:withRange:);
-  void *buffers_ids[buffers_n > 0 ? buffers_n : 1];
+  void *buffers_stack[64];
+  void **buffers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (buffers_n > 64) ? (void **)objc2_id_array_alloc(buffers_n) : (void **)0;
+  void **buffers_ids = (buffers_n > 64) ? buffers_heap : buffers_stack;
+  if (buffers_n > 64 && !buffers_heap) { buffers_ids = buffers_stack; buffers_n = 0; }
   for (int64_t buffers_k = 0; buffers_k < buffers_n; buffers_k++) {
     buffers_ids[buffers_k] = objc2_unwrap(buffers[buffers_k]);
   }
@@ -3599,7 +3790,10 @@ int64_t objc2_MTLIntersectionFunctionTable_gpuResourceID_f0(void *obj) {
 MOONBIT_FFI_EXPORT
 void objc2_MTLIntersectionFunctionTable_setFunctions_withRange_(void *obj, void **functions, int64_t functions_n, int64_t range_location, int64_t range_length) {
   void *objc2_s_ = OBJC2_SEL("setFunctions:withRange:", setFunctions:withRange:);
-  void *functions_ids[functions_n > 0 ? functions_n : 1];
+  void *functions_stack[64];
+  void **functions_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (functions_n > 64) ? (void **)objc2_id_array_alloc(functions_n) : (void **)0;
+  void **functions_ids = (functions_n > 64) ? functions_heap : functions_stack;
+  if (functions_n > 64 && !functions_heap) { functions_ids = functions_stack; functions_n = 0; }
   for (int64_t functions_k = 0; functions_k < functions_n; functions_k++) {
     functions_ids[functions_k] = objc2_unwrap(functions[functions_k]);
   }
@@ -3642,7 +3836,10 @@ void objc2_MTLIntersectionFunctionTable_setOpaqueCurveIntersectionFunctionWithSi
 MOONBIT_FFI_EXPORT
 void objc2_MTLIntersectionFunctionTable_setVisibleFunctionTables_withBufferRange_(void *obj, void **function_tables, int64_t function_tables_n, int64_t buffer_range_location, int64_t buffer_range_length) {
   void *objc2_s_ = OBJC2_SEL("setVisibleFunctionTables:withBufferRange:", setVisibleFunctionTables:withBufferRange:);
-  void *function_tables_ids[function_tables_n > 0 ? function_tables_n : 1];
+  void *function_tables_stack[64];
+  void **function_tables_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (function_tables_n > 64) ? (void **)objc2_id_array_alloc(function_tables_n) : (void **)0;
+  void **function_tables_ids = (function_tables_n > 64) ? function_tables_heap : function_tables_stack;
+  if (function_tables_n > 64 && !function_tables_heap) { function_tables_ids = function_tables_stack; function_tables_n = 0; }
   for (int64_t function_tables_k = 0; function_tables_k < function_tables_n; function_tables_k++) {
     function_tables_ids[function_tables_k] = objc2_unwrap(function_tables[function_tables_k]);
   }
@@ -3697,7 +3894,10 @@ void objc2_MTLIOCommandBuffer_loadTexture_slice_level_size_sourceBytesPerRow_sou
 MOONBIT_FFI_EXPORT
 void objc2_MTLResidencySet_addAllocations_count_(void *obj, void **allocations, int64_t allocations_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("addAllocations:count:", addAllocations:count:);
-  void *allocations_ids[allocations_n > 0 ? allocations_n : 1];
+  void *allocations_stack[64];
+  void **allocations_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (allocations_n > 64) ? (void **)objc2_id_array_alloc(allocations_n) : (void **)0;
+  void **allocations_ids = (allocations_n > 64) ? allocations_heap : allocations_stack;
+  if (allocations_n > 64 && !allocations_heap) { allocations_ids = allocations_stack; allocations_n = 0; }
   for (int64_t allocations_k = 0; allocations_k < allocations_n; allocations_k++) {
     allocations_ids[allocations_k] = objc2_unwrap(allocations[allocations_k]);
   }
@@ -3711,7 +3911,10 @@ void objc2_MTLResidencySet_addAllocations_count_(void *obj, void **allocations, 
 MOONBIT_FFI_EXPORT
 void objc2_MTLResidencySet_removeAllocations_count_(void *obj, void **allocations, int64_t allocations_n, int64_t count) {
   void *objc2_s_ = OBJC2_SEL("removeAllocations:count:", removeAllocations:count:);
-  void *allocations_ids[allocations_n > 0 ? allocations_n : 1];
+  void *allocations_stack[64];
+  void **allocations_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (allocations_n > 64) ? (void **)objc2_id_array_alloc(allocations_n) : (void **)0;
+  void **allocations_ids = (allocations_n > 64) ? allocations_heap : allocations_stack;
+  if (allocations_n > 64 && !allocations_heap) { allocations_ids = allocations_stack; allocations_n = 0; }
   for (int64_t allocations_k = 0; allocations_k < allocations_n; allocations_k++) {
     allocations_ids[allocations_k] = objc2_unwrap(allocations[allocations_k]);
   }
@@ -4313,7 +4516,10 @@ void *objc2_MTLRasterizationRateMapDescriptor_rasterizationRateMapDescriptorWith
   screen_size.f0 = screen_size_f0;
   screen_size.f1 = screen_size_f1;
   screen_size.f2 = screen_size_f2;
-  void *layers_ids[layers_n > 0 ? layers_n : 1];
+  void *layers_stack[64];
+  void **layers_heap __attribute__((cleanup(objc2_id_array_free_ptr), unused)) = (layers_n > 64) ? (void **)objc2_id_array_alloc(layers_n) : (void **)0;
+  void **layers_ids = (layers_n > 64) ? layers_heap : layers_stack;
+  if (layers_n > 64 && !layers_heap) { layers_ids = layers_stack; layers_n = 0; }
   for (int64_t layers_k = 0; layers_k < layers_n; layers_k++) {
     layers_ids[layers_k] = objc2_unwrap(layers[layers_k]);
   }
