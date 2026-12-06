@@ -12,7 +12,7 @@ __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 
 // ReadFile (dll: KERNEL32.dll)
 __declspec(dllimport) int32_t __stdcall ReadFile(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Fileapi_ReadFile(uint64_t a0, uint64_t a1, uint32_t a2, uint64_t a3, uint64_t a4) {
+int32_t win32_nogil_Fileapi_ReadFile(uint64_t a0, uint64_t a1, uint32_t a2, uint64_t a3, uint64_t a4) {
   int32_t tok = win32_gil_release();
   int32_t r = ReadFile(a0, a1, a2, a3, a4);
   unsigned long err = GetLastError();
@@ -23,7 +23,7 @@ MOONBIT_FFI_EXPORT int32_t win32_nogil_Fileapi_ReadFile(uint64_t a0, uint64_t a1
 
 // WriteFile (dll: KERNEL32.dll)
 __declspec(dllimport) int32_t __stdcall WriteFile(uint64_t, uint64_t, uint32_t, uint64_t, uint64_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Fileapi_WriteFile(uint64_t a0, uint64_t a1, uint32_t a2, uint64_t a3, uint64_t a4) {
+int32_t win32_nogil_Fileapi_WriteFile(uint64_t a0, uint64_t a1, uint32_t a2, uint64_t a3, uint64_t a4) {
   int32_t tok = win32_gil_release();
   int32_t r = WriteFile(a0, a1, a2, a3, a4);
   unsigned long err = GetLastError();

@@ -12,7 +12,7 @@ __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 
 // Sleep (dll: KERNEL32.dll)
 __declspec(dllimport) void __stdcall Sleep(uint32_t);
-MOONBIT_FFI_EXPORT void win32_nogil_Synchapi_Sleep(uint32_t a0) {
+void win32_nogil_Synchapi_Sleep(uint32_t a0) {
   int32_t tok = win32_gil_release();
   Sleep(a0);
   unsigned long err = GetLastError();
@@ -22,7 +22,7 @@ MOONBIT_FFI_EXPORT void win32_nogil_Synchapi_Sleep(uint32_t a0) {
 
 // SleepEx (dll: KERNEL32.dll)
 __declspec(dllimport) uint32_t __stdcall SleepEx(uint32_t, int32_t);
-MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_SleepEx(uint32_t a0, int32_t a1) {
+uint32_t win32_nogil_Synchapi_SleepEx(uint32_t a0, int32_t a1) {
   int32_t tok = win32_gil_release();
   uint32_t r = SleepEx(a0, a1);
   unsigned long err = GetLastError();
@@ -33,7 +33,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_SleepEx(uint32_t a0, int32_t a1
 
 // WaitForMultipleObjects (dll: KERNEL32.dll)
 __declspec(dllimport) uint32_t __stdcall WaitForMultipleObjects(uint32_t, uint8_t *, int32_t, uint32_t);
-MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_WaitForMultipleObjects(uint32_t a0, uint8_t * a1, int32_t a2, uint32_t a3) {
+uint32_t win32_nogil_Synchapi_WaitForMultipleObjects(uint32_t a0, uint8_t * a1, int32_t a2, uint32_t a3) {
   int32_t tok = win32_gil_release();
   uint32_t r = WaitForMultipleObjects(a0, a1, a2, a3);
   unsigned long err = GetLastError();
@@ -44,7 +44,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_WaitForMultipleObjects(uint32_t
 
 // WaitForMultipleObjectsEx (dll: KERNEL32.dll)
 __declspec(dllimport) uint32_t __stdcall WaitForMultipleObjectsEx(uint32_t, uint8_t *, int32_t, uint32_t, int32_t);
-MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_WaitForMultipleObjectsEx(uint32_t a0, uint8_t * a1, int32_t a2, uint32_t a3, int32_t a4) {
+uint32_t win32_nogil_Synchapi_WaitForMultipleObjectsEx(uint32_t a0, uint8_t * a1, int32_t a2, uint32_t a3, int32_t a4) {
   int32_t tok = win32_gil_release();
   uint32_t r = WaitForMultipleObjectsEx(a0, a1, a2, a3, a4);
   unsigned long err = GetLastError();
@@ -55,7 +55,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_WaitForMultipleObjectsEx(uint32
 
 // WaitForSingleObject (dll: KERNEL32.dll)
 __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(uint64_t, uint32_t);
-MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_WaitForSingleObject(uint64_t a0, uint32_t a1) {
+uint32_t win32_nogil_Synchapi_WaitForSingleObject(uint64_t a0, uint32_t a1) {
   int32_t tok = win32_gil_release();
   uint32_t r = WaitForSingleObject(a0, a1);
   unsigned long err = GetLastError();
@@ -66,7 +66,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_WaitForSingleObject(uint64_t a0
 
 // WaitForSingleObjectEx (dll: KERNEL32.dll)
 __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(uint64_t, uint32_t, int32_t);
-MOONBIT_FFI_EXPORT uint32_t win32_nogil_Synchapi_WaitForSingleObjectEx(uint64_t a0, uint32_t a1, int32_t a2) {
+uint32_t win32_nogil_Synchapi_WaitForSingleObjectEx(uint64_t a0, uint32_t a1, int32_t a2) {
   int32_t tok = win32_gil_release();
   uint32_t r = WaitForSingleObjectEx(a0, a1, a2);
   unsigned long err = GetLastError();

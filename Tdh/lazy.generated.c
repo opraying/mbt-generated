@@ -12,24 +12,24 @@ void *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *n
 // TdhLoadManifestFromMemory (dll: TDH.dll; since build 18362)
 typedef uint32_t (__stdcall *win32_lazy_Tdh_TdhLoadManifestFromMemory_fn)(uint64_t, uint32_t);
 static void *volatile win32_lazy_Tdh_TdhLoadManifestFromMemory_slot;
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Tdh_TdhLoadManifestFromMemory_ready(void) {
+int32_t win32_lazy_Tdh_TdhLoadManifestFromMemory_ready(void) {
   void *p = win32_lazy_Tdh_TdhLoadManifestFromMemory_slot;
   if (p == NULL) return win32_lazy_resolve(&win32_lazy_Tdh_TdhLoadManifestFromMemory_slot, L"TDH.dll", "TdhLoadManifestFromMemory") != NULL;
   return p != (void *)(uintptr_t)1;
 }
-MOONBIT_FFI_EXPORT uint32_t win32_lazy_Tdh_TdhLoadManifestFromMemory(uint64_t a0, uint32_t a1) {
+uint32_t win32_lazy_Tdh_TdhLoadManifestFromMemory(uint64_t a0, uint32_t a1) {
   return ((win32_lazy_Tdh_TdhLoadManifestFromMemory_fn)win32_lazy_Tdh_TdhLoadManifestFromMemory_slot)(a0, a1);
 }
 
 // TdhUnloadManifestFromMemory (dll: TDH.dll; since build 18362)
 typedef uint32_t (__stdcall *win32_lazy_Tdh_TdhUnloadManifestFromMemory_fn)(uint64_t, uint32_t);
 static void *volatile win32_lazy_Tdh_TdhUnloadManifestFromMemory_slot;
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Tdh_TdhUnloadManifestFromMemory_ready(void) {
+int32_t win32_lazy_Tdh_TdhUnloadManifestFromMemory_ready(void) {
   void *p = win32_lazy_Tdh_TdhUnloadManifestFromMemory_slot;
   if (p == NULL) return win32_lazy_resolve(&win32_lazy_Tdh_TdhUnloadManifestFromMemory_slot, L"TDH.dll", "TdhUnloadManifestFromMemory") != NULL;
   return p != (void *)(uintptr_t)1;
 }
-MOONBIT_FFI_EXPORT uint32_t win32_lazy_Tdh_TdhUnloadManifestFromMemory(uint64_t a0, uint32_t a1) {
+uint32_t win32_lazy_Tdh_TdhUnloadManifestFromMemory(uint64_t a0, uint32_t a1) {
   return ((win32_lazy_Tdh_TdhUnloadManifestFromMemory_fn)win32_lazy_Tdh_TdhUnloadManifestFromMemory_slot)(a0, a1);
 }
 

@@ -12,7 +12,7 @@ __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 
 // accept (dll: WS2_32.dll)
 __declspec(dllimport) uint64_t __stdcall accept(uint64_t, uint64_t, uint64_t);
-MOONBIT_FFI_EXPORT uint64_t win32_nogil_Winsock2_accept(uint64_t a0, uint64_t a1, uint64_t a2) {
+uint64_t win32_nogil_Winsock2_accept(uint64_t a0, uint64_t a1, uint64_t a2) {
   int32_t tok = win32_gil_release();
   uint64_t r = accept(a0, a1, a2);
   unsigned long err = GetLastError();
@@ -23,7 +23,7 @@ MOONBIT_FFI_EXPORT uint64_t win32_nogil_Winsock2_accept(uint64_t a0, uint64_t a1
 
 // connect (dll: WS2_32.dll)
 __declspec(dllimport) int32_t __stdcall connect(uint64_t, uint8_t *, int32_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_connect(uint64_t a0, uint8_t * a1, int32_t a2) {
+int32_t win32_nogil_Winsock2_connect(uint64_t a0, uint8_t * a1, int32_t a2) {
   int32_t tok = win32_gil_release();
   int32_t r = connect(a0, a1, a2);
   unsigned long err = GetLastError();
@@ -34,7 +34,7 @@ MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_connect(uint64_t a0, uint8_t * a
 
 // recv (dll: WS2_32.dll)
 __declspec(dllimport) int32_t __stdcall recv(uint64_t, uint64_t, int32_t, int32_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_recv(uint64_t a0, uint64_t a1, int32_t a2, int32_t a3) {
+int32_t win32_nogil_Winsock2_recv(uint64_t a0, uint64_t a1, int32_t a2, int32_t a3) {
   int32_t tok = win32_gil_release();
   int32_t r = recv(a0, a1, a2, a3);
   unsigned long err = GetLastError();
@@ -45,7 +45,7 @@ MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_recv(uint64_t a0, uint64_t a1, i
 
 // recvfrom (dll: WS2_32.dll)
 __declspec(dllimport) int32_t __stdcall recvfrom(uint64_t, uint64_t, int32_t, int32_t, uint64_t, uint64_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_recvfrom(uint64_t a0, uint64_t a1, int32_t a2, int32_t a3, uint64_t a4, uint64_t a5) {
+int32_t win32_nogil_Winsock2_recvfrom(uint64_t a0, uint64_t a1, int32_t a2, int32_t a3, uint64_t a4, uint64_t a5) {
   int32_t tok = win32_gil_release();
   int32_t r = recvfrom(a0, a1, a2, a3, a4, a5);
   unsigned long err = GetLastError();
@@ -56,7 +56,7 @@ MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_recvfrom(uint64_t a0, uint64_t a
 
 // select (dll: WS2_32.dll)
 __declspec(dllimport) int32_t __stdcall select(int32_t, uint64_t, uint64_t, uint64_t, uint64_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_select(int32_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
+int32_t win32_nogil_Winsock2_select(int32_t a0, uint64_t a1, uint64_t a2, uint64_t a3, uint64_t a4) {
   int32_t tok = win32_gil_release();
   int32_t r = select(a0, a1, a2, a3, a4);
   unsigned long err = GetLastError();
@@ -67,7 +67,7 @@ MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_select(int32_t a0, uint64_t a1, 
 
 // send (dll: WS2_32.dll)
 __declspec(dllimport) int32_t __stdcall send(uint64_t, uint64_t, int32_t, int32_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_send(uint64_t a0, uint64_t a1, int32_t a2, int32_t a3) {
+int32_t win32_nogil_Winsock2_send(uint64_t a0, uint64_t a1, int32_t a2, int32_t a3) {
   int32_t tok = win32_gil_release();
   int32_t r = send(a0, a1, a2, a3);
   unsigned long err = GetLastError();
@@ -78,7 +78,7 @@ MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_send(uint64_t a0, uint64_t a1, i
 
 // sendto (dll: WS2_32.dll)
 __declspec(dllimport) int32_t __stdcall sendto(uint64_t, uint64_t, int32_t, int32_t, uint8_t *, int32_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Winsock2_sendto(uint64_t a0, uint64_t a1, int32_t a2, int32_t a3, uint8_t * a4, int32_t a5) {
+int32_t win32_nogil_Winsock2_sendto(uint64_t a0, uint64_t a1, int32_t a2, int32_t a3, uint8_t * a4, int32_t a5) {
   int32_t tok = win32_gil_release();
   int32_t r = sendto(a0, a1, a2, a3, a4, a5);
   unsigned long err = GetLastError();

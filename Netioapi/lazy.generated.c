@@ -12,12 +12,12 @@ void *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *n
 // GetNetworkConnectivityHint (dll: IPHLPAPI.dll; since build 19041)
 typedef uint32_t (__stdcall *win32_lazy_Netioapi_GetNetworkConnectivityHint_fn)(uint8_t *);
 static void *volatile win32_lazy_Netioapi_GetNetworkConnectivityHint_slot;
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Netioapi_GetNetworkConnectivityHint_ready(void) {
+int32_t win32_lazy_Netioapi_GetNetworkConnectivityHint_ready(void) {
   void *p = win32_lazy_Netioapi_GetNetworkConnectivityHint_slot;
   if (p == NULL) return win32_lazy_resolve(&win32_lazy_Netioapi_GetNetworkConnectivityHint_slot, L"IPHLPAPI.dll", "GetNetworkConnectivityHint") != NULL;
   return p != (void *)(uintptr_t)1;
 }
-MOONBIT_FFI_EXPORT uint32_t win32_lazy_Netioapi_GetNetworkConnectivityHint(uint8_t * a0) {
+uint32_t win32_lazy_Netioapi_GetNetworkConnectivityHint(uint8_t * a0) {
   return ((win32_lazy_Netioapi_GetNetworkConnectivityHint_fn)win32_lazy_Netioapi_GetNetworkConnectivityHint_slot)(a0);
 }
 

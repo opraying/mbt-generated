@@ -12,24 +12,24 @@ void *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *n
 // SslDeserializeCertificateStore (dll: SCHANNEL.dll; since build 18362)
 typedef int32_t (__stdcall *win32_lazy_Schannel_SslDeserializeCertificateStore_fn)(uint8_t *, uint8_t *);
 static void *volatile win32_lazy_Schannel_SslDeserializeCertificateStore_slot;
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Schannel_SslDeserializeCertificateStore_ready(void) {
+int32_t win32_lazy_Schannel_SslDeserializeCertificateStore_ready(void) {
   void *p = win32_lazy_Schannel_SslDeserializeCertificateStore_slot;
   if (p == NULL) return win32_lazy_resolve(&win32_lazy_Schannel_SslDeserializeCertificateStore_slot, L"SCHANNEL.dll", "SslDeserializeCertificateStore") != NULL;
   return p != (void *)(uintptr_t)1;
 }
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Schannel_SslDeserializeCertificateStore(uint8_t * a0, uint8_t * a1) {
+int32_t win32_lazy_Schannel_SslDeserializeCertificateStore(uint8_t * a0, uint8_t * a1) {
   return ((win32_lazy_Schannel_SslDeserializeCertificateStore_fn)win32_lazy_Schannel_SslDeserializeCertificateStore_slot)(a0, a1);
 }
 
 // SslGetExtensions (dll: SCHANNEL.dll; since build 18362)
 typedef int32_t (__stdcall *win32_lazy_Schannel_SslGetExtensions_fn)(uint64_t, uint32_t, uint8_t *, uint8_t, uint8_t *, int32_t);
 static void *volatile win32_lazy_Schannel_SslGetExtensions_slot;
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Schannel_SslGetExtensions_ready(void) {
+int32_t win32_lazy_Schannel_SslGetExtensions_ready(void) {
   void *p = win32_lazy_Schannel_SslGetExtensions_slot;
   if (p == NULL) return win32_lazy_resolve(&win32_lazy_Schannel_SslGetExtensions_slot, L"SCHANNEL.dll", "SslGetExtensions") != NULL;
   return p != (void *)(uintptr_t)1;
 }
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Schannel_SslGetExtensions(uint64_t a0, uint32_t a1, uint8_t * a2, uint8_t a3, uint8_t * a4, int32_t a5) {
+int32_t win32_lazy_Schannel_SslGetExtensions(uint64_t a0, uint32_t a1, uint8_t * a2, uint8_t a3, uint8_t * a4, int32_t a5) {
   return ((win32_lazy_Schannel_SslGetExtensions_fn)win32_lazy_Schannel_SslGetExtensions_slot)(a0, a1, a2, a3, a4, a5);
 }
 

@@ -12,36 +12,36 @@ void *win32_lazy_resolve(void *volatile *slot, const wchar_t *dll, const char *n
 // GetNetworkConnectivityHint (dll: IPHLPAPI.dll; since build 19041)
 typedef uint32_t (__stdcall *win32_lazy_Wcmapi_GetNetworkConnectivityHint_fn)(uint8_t *);
 static void *volatile win32_lazy_Wcmapi_GetNetworkConnectivityHint_slot;
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Wcmapi_GetNetworkConnectivityHint_ready(void) {
+int32_t win32_lazy_Wcmapi_GetNetworkConnectivityHint_ready(void) {
   void *p = win32_lazy_Wcmapi_GetNetworkConnectivityHint_slot;
   if (p == NULL) return win32_lazy_resolve(&win32_lazy_Wcmapi_GetNetworkConnectivityHint_slot, L"IPHLPAPI.dll", "GetNetworkConnectivityHint") != NULL;
   return p != (void *)(uintptr_t)1;
 }
-MOONBIT_FFI_EXPORT uint32_t win32_lazy_Wcmapi_GetNetworkConnectivityHint(uint8_t * a0) {
+uint32_t win32_lazy_Wcmapi_GetNetworkConnectivityHint(uint8_t * a0) {
   return ((win32_lazy_Wcmapi_GetNetworkConnectivityHint_fn)win32_lazy_Wcmapi_GetNetworkConnectivityHint_slot)(a0);
 }
 
 // GetNetworkConnectivityHintForInterface (dll: IPHLPAPI.dll; since build 19041)
 typedef uint32_t (__stdcall *win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_fn)(uint32_t, uint8_t *);
 static void *volatile win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_slot;
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_ready(void) {
+int32_t win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_ready(void) {
   void *p = win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_slot;
   if (p == NULL) return win32_lazy_resolve(&win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_slot, L"IPHLPAPI.dll", "GetNetworkConnectivityHintForInterface") != NULL;
   return p != (void *)(uintptr_t)1;
 }
-MOONBIT_FFI_EXPORT uint32_t win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface(uint32_t a0, uint8_t * a1) {
+uint32_t win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface(uint32_t a0, uint8_t * a1) {
   return ((win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_fn)win32_lazy_Wcmapi_GetNetworkConnectivityHintForInterface_slot)(a0, a1);
 }
 
 // NotifyNetworkConnectivityHintChange (dll: IPHLPAPI.dll; since build 19041)
 typedef uint32_t (__stdcall *win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_fn)(uint64_t, uint64_t, uint8_t, uint8_t *);
 static void *volatile win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_slot;
-MOONBIT_FFI_EXPORT int32_t win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_ready(void) {
+int32_t win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_ready(void) {
   void *p = win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_slot;
   if (p == NULL) return win32_lazy_resolve(&win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_slot, L"IPHLPAPI.dll", "NotifyNetworkConnectivityHintChange") != NULL;
   return p != (void *)(uintptr_t)1;
 }
-MOONBIT_FFI_EXPORT uint32_t win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange(uint64_t a0, uint64_t a1, uint8_t a2, uint8_t * a3) {
+uint32_t win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange(uint64_t a0, uint64_t a1, uint8_t a2, uint8_t * a3) {
   return ((win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_fn)win32_lazy_Wcmapi_NotifyNetworkConnectivityHintChange_slot)(a0, a1, a2, a3);
 }
 

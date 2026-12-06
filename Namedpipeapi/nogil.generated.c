@@ -12,7 +12,7 @@ __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 
 // ConnectNamedPipe (dll: KERNEL32.dll)
 __declspec(dllimport) int32_t __stdcall ConnectNamedPipe(uint64_t, uint64_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Namedpipeapi_ConnectNamedPipe(uint64_t a0, uint64_t a1) {
+int32_t win32_nogil_Namedpipeapi_ConnectNamedPipe(uint64_t a0, uint64_t a1) {
   int32_t tok = win32_gil_release();
   int32_t r = ConnectNamedPipe(a0, a1);
   unsigned long err = GetLastError();

@@ -12,7 +12,7 @@ __declspec(dllimport) void __stdcall SetLastError(unsigned long code);
 
 // GetMessageW (dll: USER32.dll)
 __declspec(dllimport) int32_t __stdcall GetMessageW(uint8_t *, uint64_t, uint32_t, uint32_t);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Winuser_GetMessageW(uint8_t * a0, uint64_t a1, uint32_t a2, uint32_t a3) {
+int32_t win32_nogil_Winuser_GetMessageW(uint8_t * a0, uint64_t a1, uint32_t a2, uint32_t a3) {
   int32_t tok = win32_gil_release();
   int32_t r = GetMessageW(a0, a1, a2, a3);
   unsigned long err = GetLastError();
@@ -23,7 +23,7 @@ MOONBIT_FFI_EXPORT int32_t win32_nogil_Winuser_GetMessageW(uint8_t * a0, uint64_
 
 // MsgWaitForMultipleObjects (dll: USER32.dll)
 __declspec(dllimport) uint32_t __stdcall MsgWaitForMultipleObjects(uint32_t, uint64_t, int32_t, uint32_t, uint32_t);
-MOONBIT_FFI_EXPORT uint32_t win32_nogil_Winuser_MsgWaitForMultipleObjects(uint32_t a0, uint64_t a1, int32_t a2, uint32_t a3, uint32_t a4) {
+uint32_t win32_nogil_Winuser_MsgWaitForMultipleObjects(uint32_t a0, uint64_t a1, int32_t a2, uint32_t a3, uint32_t a4) {
   int32_t tok = win32_gil_release();
   uint32_t r = MsgWaitForMultipleObjects(a0, a1, a2, a3, a4);
   unsigned long err = GetLastError();
@@ -34,7 +34,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_nogil_Winuser_MsgWaitForMultipleObjects(uint32
 
 // MsgWaitForMultipleObjectsEx (dll: USER32.dll)
 __declspec(dllimport) uint32_t __stdcall MsgWaitForMultipleObjectsEx(uint32_t, uint64_t, uint32_t, uint32_t, uint32_t);
-MOONBIT_FFI_EXPORT uint32_t win32_nogil_Winuser_MsgWaitForMultipleObjectsEx(uint32_t a0, uint64_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
+uint32_t win32_nogil_Winuser_MsgWaitForMultipleObjectsEx(uint32_t a0, uint64_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
   int32_t tok = win32_gil_release();
   uint32_t r = MsgWaitForMultipleObjectsEx(a0, a1, a2, a3, a4);
   unsigned long err = GetLastError();
@@ -45,7 +45,7 @@ MOONBIT_FFI_EXPORT uint32_t win32_nogil_Winuser_MsgWaitForMultipleObjectsEx(uint
 
 // WaitMessage (dll: USER32.dll)
 __declspec(dllimport) int32_t __stdcall WaitMessage(void);
-MOONBIT_FFI_EXPORT int32_t win32_nogil_Winuser_WaitMessage(void) {
+int32_t win32_nogil_Winuser_WaitMessage(void) {
   int32_t tok = win32_gil_release();
   int32_t r = WaitMessage();
   unsigned long err = GetLastError();
